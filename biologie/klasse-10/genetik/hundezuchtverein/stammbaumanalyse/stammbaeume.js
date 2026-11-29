@@ -1,4 +1,4 @@
-/* Stammbäume der Stunde 5 (Präsentation und Arbeitsblatt zeigen dieselben Daten).
+/* Stammbäume der Stunde 5 und 6 (Präsentation und Arbeitsblatt zeigen dieselben Daten; H = Stunde 6).
    Namen unter den Symbolen. Generationen mit römischen Ziffern (I, II, III) wie in der Humangenetik üblich:
    P und F1 bleiben den Kreuzungen reinerbiger Eltern aus Stunde 3 und 4 vorbehalten. Ausgefüllt = Merkmal.
    Beispiele beim Menschen, vereinfachte Schulmodelle: Daumenbiegen (Buch S. 129 und 130, rezessiv; fachlich umstritten,
@@ -53,5 +53,14 @@ window.HZ_SB = {
       Max: { name: "Max", g: 1, x: 140, sex: "m", aff: false }, Selin: { name: "Selin", g: 1, x: 310, sex: "w", aff: true },
       Jan: { name: "Jan", g: 1, x: 470, sex: "m", aff: true },
       Mila: { name: "Mila", g: 2, x: 390, sex: "w", aff: false } },
-    fam: [{ p: ["Emre", "Katrin"], k: ["Max", "Selin"] }, { p: ["Selin", "Jan"], k: ["Mila"] }] }
+    fam: [{ p: ["Emre", "Katrin"], k: ["Max", "Selin"] }, { p: ["Selin", "Jan"], k: ["Mila"] }] },
+  /* M9: Exit-Ticket Stunde 6, Familie Peters, Mukoviszidose (autosomal-rezessiv). Regel 1: Peter × Nina ohne Merkmal, Tochter Aylin mit Merkmal → rezessiv.
+     X-chromosomal-rezessiv ist ausgeschlossen: Aylin (XaXa) hätte ihr Xa vom Vater, Peter wäre dann betroffen. Auch Luca hätte von Aylin sicher Xa und wäre betroffen. */
+  H: { art: "mensch", w: 580, h: 390, gens: ["I", "II", "III"], alt: "Stammbaum M9: Peter und Nina haben das Merkmal nicht. Ihr Sohn Tom hat es nicht, ihre Tochter Aylin hat es. Aylin und ihr Partner Ben haben das Merkmal nicht, ihr Sohn Luca auch nicht.",
+    nodes: {
+      Peter: { name: "Peter", g: 0, x: 220, sex: "m", aff: false }, Nina: { name: "Nina", g: 0, x: 400, sex: "w", aff: false },
+      Tom: { name: "Tom", g: 1, x: 140, sex: "m", aff: false }, Aylin: { name: "Aylin", g: 1, x: 310, sex: "w", aff: true },
+      Ben: { name: "Ben", g: 1, x: 470, sex: "m", aff: false },
+      Luca: { name: "Luca", g: 2, x: 390, sex: "m", aff: false } },
+    fam: [{ p: ["Peter", "Nina"], k: ["Tom", "Aylin"] }, { p: ["Aylin", "Ben"], k: ["Luca"] }] }
 };

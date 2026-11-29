@@ -7,6 +7,7 @@ const path = require('path');
 const BASIS = 'http://localhost:8765/biologie/klasse-10/genetik/hundezuchtverein/';
 const JOBS = [
   ['quelle/ab-stammbaum.html', 'stammbaumanalyse/arbeitsblatt-stammbaum.pdf'],
+  ['quelle/ab-gonosomal.html', 'autosomal-gonosomal/arbeitsblatt-gonosomal.pdf'],
 ];
 (async () => {
   const nur = process.argv[2];
