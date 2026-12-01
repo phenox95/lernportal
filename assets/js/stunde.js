@@ -50,7 +50,7 @@
     try { history.replaceState(null, "", "#" + (cur + 1)); } catch (e) { /* ohne Adresszeile */ }
   }
   /* Schrittweiser Aufbau: liefert true, wenn ein Schritt auf- oder zugedeckt wurde (dann nicht blättern) */
-  function aufbau(sl) { return sl && sl.querySelector("[data-aufbau]"); }
+  function aufbau(sl) { return sl && (sl.hasAttribute("data-aufbau") ? sl : sl.querySelector("[data-aufbau]")); }
   function schritte(a) { var m = 0; [].forEach.call(a.querySelectorAll("[data-s]"), function (e) { m = Math.max(m, +e.getAttribute("data-s") || 0); }); return m; }
   /* Stelle tippen vor einem Schritt (data-tippen am Aufbau) */
   function tpFrage(a, n) {

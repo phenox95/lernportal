@@ -284,3 +284,17 @@ html.lp-lesen .tp-frage{display:none}
 .cols2 .aufg .lvl{font-size:14px;padding:2px 8px}
 .cols2 .lz{min-height:30px;font-size:14px;padding:0 10px}
 .cols2 .lz-box{font-size:16px}
+
+/* Bewegung beim Aufdecken eines Schritts (data-aufbau), Muster: Allergie-Stunde.
+   data-bewegung am Schritt [data-s] oder an einem Teil darin (z. B. einer SVG-Gruppe), Verzögerung optional über --lp-d.
+   rein: fliegt von links oben herein · puls: leuchtet zweimal auf · wachsen: zieht sich von links auf (Pfeil, Balken) · auf: geht aus der Mitte auf */
+[data-aufbau] .an[data-bewegung="rein"],[data-aufbau] .an [data-bewegung="rein"]{animation:lp-rein 1s ease-out var(--lp-d,0s) both}
+[data-aufbau] .an[data-bewegung="puls"],[data-aufbau] .an [data-bewegung="puls"]{animation:lp-puls .5s ease-in-out var(--lp-d,.2s) 2}
+[data-aufbau] .an[data-bewegung="wachsen"],[data-aufbau] .an [data-bewegung="wachsen"]{transform-box:fill-box;transform-origin:left center;animation:lp-wachsen 1s ease-out var(--lp-d,0s) both}
+[data-aufbau] .an[data-bewegung="auf"],[data-aufbau] .an [data-bewegung="auf"]{transform-box:fill-box;transform-origin:center;animation:lp-auf .6s cubic-bezier(.3,.7,.4,1.2) var(--lp-d,0s) both}
+@keyframes lp-rein{from{opacity:0;translate:-60px -40px}to{opacity:1;translate:0 0}}
+@keyframes lp-puls{50%{opacity:.35}}
+@keyframes lp-wachsen{from{scale:0 1}to{scale:1 1}}
+@keyframes lp-auf{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+@media (prefers-reduced-motion:reduce){[data-aufbau] [data-bewegung]{animation:none!important}}
+html.lp-lesen [data-aufbau] [data-bewegung]{animation:none}

@@ -10,7 +10,13 @@
    <span data-zaehler data-bis="0.4" data-stellen="2" data-start="600" data-dauer="4000">0,40</span>
      Zählt beim Abspielen gleichmäßig von 0 bis data-bis (Komma, data-stellen Nachkommastellen),
      beginnt nach data-start ms und dauert data-dauer ms. Im HTML steht der Endwert.
-     Mit data-von="2.5" zählt er ab diesem Wert (auch abwärts, z. B. data-von="100" data-bis="99.94"). */
+     Mit data-von="2.5" zählt er ab diesem Wert (auch abwärts, z. B. data-von="100" data-bis="99.94").
+   <section class="slide" data-film data-folge> (Standard für jede Impulsfolie, Muster: Allergie-Stunde)
+     Auftritt in Folge: Die Inhalte der Folie erscheinen beim Zeigen nacheinander (Bild zuerst, dann Texte, Zahlen, Aussagen).
+     Teile sind die Kinder unter Phasenschild, Titel und Minutenangabe. Gibt es nur einen Rahmen (z. B. .split oder .grid2)
+     ohne eigenes data-Attribut, zählen dessen Kinder. Eigene Reihenfolge: data-teil="1", "2" … an den Teilen.
+     Die Folge dauert höchstens etwa 4 Sekunden. Lösungskästen (.lsg-box, .lz-box) und ausgeblendete Teile bleiben außen vor.
+     Ohne "spielt" (Leseansicht, Druck, prefers-reduced-motion) steht das Endbild. Aussehen: Block „Bewegung“ in praesentation-design.css. */
 (function () {
   "use strict";
   var ruhig = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -47,6 +53,35 @@
     film.classList.add("spielt");
     zaehlen(film);
   }
+
+  /* Auftritt in Folge: Teile bestimmen und Verzögerung (--lp-d) setzen */
+  var KOPF = /^(H1|H2|SCRIPT|STYLE|TEMPLATE)$/, AUSSEN = ["phase", "badge", "lsg-box", "lz-box", "hidden", "hide", "tp-frage", "qfb", "fb"];
+  function zaehlt(e) {
+    if (KOPF.test(e.tagName) || e.hidden) return false;
+    for (var i = 0; i < AUSSEN.length; i++) if (e.classList.contains(AUSSEN[i])) return false;
+    return true;
+  }
+  function eigeneDaten(e) {
+    for (var i = 0; i < e.attributes.length; i++) if (/^data-/.test(e.attributes[i].name)) return true;
+    return false;
+  }
+  function teile(film) {
+    var t = [].filter.call(film.children, zaehlt), tiefe = 0;
+    while (t.length === 1 && tiefe < 2 && !eigeneDaten(t[0])) {
+      var k = [].filter.call(t[0].children, zaehlt);
+      if (k.length < 2) break;
+      t = k; tiefe++;
+    }
+    return t;
+  }
+  function folge(film) {
+    var t = teile(film);
+    if (t.some(function (e) { return e.hasAttribute("data-teil"); }))
+      t.sort(function (a, b) { return (+a.getAttribute("data-teil") || 99) - (+b.getAttribute("data-teil") || 99); });
+    var abstand = t.length > 1 ? Math.min(0.9, 3.2 / (t.length - 1)) : 0;
+    t.forEach(function (e, i) { e.classList.add("lp-teil"); e.style.setProperty("--lp-d", (0.3 + i * abstand).toFixed(2) + "s"); });
+  }
+  [].forEach.call(document.querySelectorAll("[data-film][data-folge]"), folge);
 
   [].forEach.call(document.querySelectorAll("[data-film]"), function (film) {
     var folie = film.closest(".slide");
