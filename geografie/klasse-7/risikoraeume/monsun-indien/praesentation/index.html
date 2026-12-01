@@ -80,7 +80,7 @@
 </section>
 
 <!-- 2 Impuls -->
-<section class="slide dark" data-min="2" data-notes="Impuls nur zeigen, nicht erklären. Erst Stille, dann moderieren: Was fällt euch auf? Was überrascht euch? Die Frage nicht vorgeben. Zahlen sind gerundete Mittelwerte. Impuls plus Fragenentwicklung höchstens 5 Minuten.">
+<section class="slide dark" data-film data-folge data-min="2" data-notes="Impuls nur zeigen, nicht erklären. Erst Stille, dann moderieren: Was fällt euch auf? Was überrascht euch? Die Frage nicht vorgeben. Zahlen sind gerundete Mittelwerte. Impuls plus Fragenentwicklung höchstens 5 Minuten.">
 <p class="phase">Einstieg · Impuls</p>
 <h1 class="k">Dasselbe Land, zwei Gesichter</h1>
 <span class="badge">2 Min. · Plenum</span>
@@ -152,10 +152,10 @@
 <text x="8" y="400" class="mo-tx mo-tw" font-size="18">Indischer</text><text x="8" y="422" class="mo-tx mo-tw" font-size="18">Ozean</text>
 <text x="230" y="404" class="mo-tx mo-tw">Land (Tiefland)</text>
 <text x="640" y="404" class="mo-tx mo-tw">Gebirge</text>
-<g data-s="1" class="mo-s1"><path d="M330 330 C335 300 325 285 332 262 M395 330 C400 300 390 285 397 262 M460 330 C465 300 455 285 462 262" class="mo-hitze"/><text x="338" y="250" class="mo-tx mo-tt">heißes Land</text></g>
-<g data-s="2" class="mo-s2"><path d="M30 292 C150 262 260 262 440 268" class="mo-pfeil"/><path d="M440 268 l-18 -10 m18 10 l-18 10" class="mo-pfeil"/><text x="40" y="262" class="mo-tx mo-tt">feuchte Luft</text></g>
-<g data-s="3" class="mo-s3"><path d="M440 268 C560 262 600 230 640 150" class="mo-pfeil"/><path d="M640 150 l-4 20 m4 -20 l-16 12" class="mo-pfeil"/><g class="mo-wolke"><circle cx="610" cy="120" r="30"/><circle cx="650" cy="108" r="26"/><circle cx="582" cy="132" r="22"/><circle cx="636" cy="140" r="24"/></g><path d="M598 168 l-6 22 M622 168 l-6 22 M646 168 l-6 22" class="mo-regen"/></g>
-<g data-s="4" class="mo-s4"><path d="M520 190 C380 172 240 172 120 198" class="mo-pfeil mo-winter"/><path d="M120 198 l18 -10 m-18 10 l18 10" class="mo-pfeil mo-winter"/><text x="200" y="160" class="mo-tx mo-tt">Winter: trockene Luft zum Meer</text></g>
+<g data-s="1" class="mo-s1"><path d="M330 330 C335 300 325 285 332 262 M395 330 C400 300 390 285 397 262 M460 330 C465 300 455 285 462 262" class="mo-hitze" data-bewegung="puls"/><text x="338" y="250" class="mo-tx mo-tt">heißes Land</text></g>
+<g data-s="2" class="mo-s2"><g data-bewegung="wachsen"><path d="M30 292 C150 262 260 262 440 268" class="mo-pfeil"/><path d="M440 268 l-18 -10 m18 10 l-18 10" class="mo-pfeil"/></g><text x="40" y="262" class="mo-tx mo-tt">feuchte Luft</text></g>
+<g data-s="3" class="mo-s3"><g data-bewegung="wachsen"><path d="M440 268 C560 262 600 230 640 150" class="mo-pfeil"/><path d="M640 150 l-4 20 m4 -20 l-16 12" class="mo-pfeil"/></g><g class="mo-wolke" data-bewegung="auf" style="--lp-d:.8s"><circle cx="610" cy="120" r="30"/><circle cx="650" cy="108" r="26"/><circle cx="582" cy="132" r="22"/><circle cx="636" cy="140" r="24"/></g><path d="M598 168 l-6 22 M622 168 l-6 22 M646 168 l-6 22" class="mo-regen" data-bewegung="puls" style="--lp-d:1.4s"/></g>
+<g data-s="4" class="mo-s4"><g data-bewegung="rein"><path d="M520 190 C380 172 240 172 120 198" class="mo-pfeil mo-winter"/><path d="M120 198 l18 -10 m-18 10 l18 10" class="mo-pfeil mo-winter"/></g><text x="200" y="160" class="mo-tx mo-tt">Winter: trockene Luft zum Meer</text></g>
 <g class="tp-orte"><circle class="tp-ort" data-ort="land" data-name="Land" cx="395" cy="318" r="34"/><rect class="tp-ort" data-ort="pfeil" data-name="Pfeil der feuchten Luft" x="60" y="250" width="320" height="38"/><circle class="tp-ort" data-ort="gebirge" data-name="Gebirge mit Wolken und Regen" cx="625" cy="140" r="52"/><rect class="tp-ort" data-ort="winter" data-name="Pfeil im Winter" x="130" y="165" width="380" height="45"/></g>
 </svg><div class="shilfe" style="margin-top:10px;font-size:20px;padding:8px 14px;background:#fff;border:3px dashed var(--g)"><b>Fertig?</b> <b>Erkläre</b>, warum es am Gebirgsrand besonders viel regnet. <i class="lvl" style="margin-left:8px">●●●</i></div></div>
 <div><div class="mo-ab"><div class="tp-frage"></div>
@@ -257,6 +257,7 @@
 }
 </script>
 <script src="../../../../../assets/js/stunde.js" defer></script>
+<script src="../../../../../assets/js/impulsfilm.js" defer></script>
 <script src="../../../../../assets/js/praesentation.js" defer></script>
 </body>
 </html>
