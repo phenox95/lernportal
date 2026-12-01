@@ -142,3 +142,12 @@ body .dark .phase,body .dark .phase[data-ph]{background:rgba(255,255,255,.14);bo
 /* Vorlese-Knopf: Lautsprecher als Linien-Icon per CSS, damit Textwechsel im Skript es nicht löschen */
 .vorl{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .vorl:before{content:"";flex:none;width:1.1em;height:1.1em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* Bewegung (Standard nach der Allergie-Stunde, Regeln in docs/praesentationen.md, Abschnitt „Bewegung“).
+   Impulsfolie mit data-film data-folge: impulsfilm.js gibt jedem Teil die Klasse .lp-teil und seine Verzögerung --lp-d.
+   Nur transform-Teile (translate, scale) und opacity. Ohne .spielt steht das Endbild (Leseansicht, Druck, Bewegung reduzieren). */
+.spielt .lp-teil{animation:lp-auftritt .7s cubic-bezier(.2,.7,.3,1) var(--lp-d,.3s) both}
+.spielt .lp-wachsen{transform-origin:left center;transform-box:fill-box;animation:lp-wachsen 2.2s ease-out var(--lp-d,1.2s) both}
+@keyframes lp-auftritt{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+@keyframes lp-wachsen{from{scale:0 1}to{scale:1 1}}
+@media (prefers-reduced-motion:reduce){.spielt .lp-teil,.spielt .lp-wachsen{animation:none}}

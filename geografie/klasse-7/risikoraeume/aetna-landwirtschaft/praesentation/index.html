@@ -200,7 +200,7 @@
 </section>
 
 <!-- 2 Impuls -->
-<section class="slide dark" data-min="3">
+<section class="slide dark" data-film data-folge data-min="3">
   <p class="phase" data-ph="im">Einstieg · Impuls</p>
   <h1>Leben am Ätna</h1><span class="badge">3 Min. · Plenum</span>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;height:400px">
@@ -543,6 +543,7 @@
 </script>
 <script>/* Ich kann: eine Stufe je Zeile, nichts wird gespeichert */
 [].forEach.call(document.querySelectorAll("[data-selbst] .sb"),function(z){[].forEach.call(z.querySelectorAll("button"),function(b){b.addEventListener("click",function(){[].forEach.call(z.querySelectorAll("button"),function(x){x.classList.remove("an");x.setAttribute("aria-pressed","false")});b.classList.add("an");b.setAttribute("aria-pressed","true");b.blur()})})});</script>
+<script src="../../../../../assets/js/impulsfilm.js" defer></script>
 <script src="../../../../../assets/js/praesentation.js" defer></script>
 </body>
 </html>
