@@ -53,6 +53,29 @@
 .mo-ab .tp-satz{font-size:21px}
 .bkd{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
 .hw{font-size:15px;color:var(--ink3);margin:6px 0 0}
+.meld img{display:block;width:100%;height:170px;object-fit:cover;border-radius:12px;margin:0}
+.meld .foto-q{display:block;font-size:12px;color:var(--ink3);margin:3px 0 8px;line-height:1.3}.meld .foto-q a{color:inherit}
+.meld.foto{display:block;padding:14px 22px}.meld.foto .ct{margin:0 0 2px}.meld.foto .gross{font-size:38px;margin:0 0 4px}.meld.foto p{font-size:23px;line-height:1.3;margin:0 0 4px}.meld.foto small{margin-top:4px;font-size:16px}
+/* Do Now: Diagramm-Detektiv (Abgleich am Board) */
+[data-detektiv] svg{max-height:300px}
+.dd{margin-top:8px;display:grid;gap:6px}
+.dd-frage{margin:0;font-size:19px;line-height:1.3}
+.dd-zeile{display:flex;gap:8px;align-items:center}
+.dd-zeile .b{min-height:44px;padding:0 14px;font-size:17px}
+.dd-rm{margin:0 0 0 6px;font-size:18px;color:var(--ink2);line-height:1.25}
+[data-detektiv] .kd-b{cursor:pointer;outline:none;transition:opacity .2s}
+[data-detektiv] .kd-b:hover,[data-detektiv] .kd-b:focus-visible{opacity:.7}
+[data-detektiv] .kd-b.dd-ok{fill:var(--dk)}
+[data-detektiv] .kd-b.dd-nein{fill:var(--tint);stroke:var(--g);stroke-width:2;stroke-dasharray:5 4}
+.dd-wert{font-size:16px;font-weight:500;fill:var(--ink);font-family:inherit}
+.dd-wert.neu{animation:dd-auf .4s ease-out both}
+.dd-kurve{fill:none;stroke:var(--dk);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.dd-kurve.an{animation:dd-zeichnen 2.4s ease-in-out both}
+.dd-etikett{font-size:15px;fill:var(--dk);font-family:inherit;font-weight:500}
+.dd-etikett.an{animation:dd-auf .5s ease-out var(--lp-d,0s) both}
+@keyframes dd-zeichnen{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@keyframes dd-auf{from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:reduce){.dd-kurve.an,.dd-etikett.an,.dd-wert.neu{animation:none}}
 </style>
 </head>
 <body class="lp-pres" data-root="../../../../../" data-title="Monsun in Indien – Dasselbe Land, zwei Gesichter" data-subject="Geografie" data-grade="Klasse 7">
@@ -61,12 +84,18 @@
 <div id="stage">
 
 <!-- 1 Do Now -->
-<section class="slide" data-min="3" data-notes="Do Now: Wiederholung der Vorstunde (Klimadiagramm lesen), schriftlich und allein, solange Anwesenheit und Organisatorisches laufen. Annahme: Die Vorstunde hat Klimadiagramme oder Niederschlagskarten behandelt, bitte an die tatsächliche Vorstunde anpassen. Das Diagramm ist ein erfundener Übungsort. Abgleich kurz im Plenum oder per Knopf „Lösung zeigen“ (SuS prüfen selbst). Niveau D bis E. SuS mit LRS dürfen sich die Aufgaben vorlesen lassen.">
+<section class="slide" data-min="3" data-notes="Do Now: Wiederholung der Vorstunde (Klimadiagramm lesen), schriftlich und allein, solange Anwesenheit und Organisatorisches laufen. Annahme: Die Vorstunde hat Klimadiagramme oder Niederschlagskarten behandelt, bitte an die tatsächliche Vorstunde anpassen. Das Diagramm ist ein erfundener Übungsort. Abgleich als Diagramm-Detektiv am Board: drei SuS tippen nacheinander die Säule zur Frage an (Losnummer über „Wer ist dran?“), die Klasse zeigt vorher mit Daumen hoch oder runter, ob sie zustimmt. Danach „Verlauf zeigen“ für Aufgabe b). Alternativ Knopf „Lösung zeigen“. Niveau D bis E. SuS mit LRS dürfen sich die Aufgaben vorlesen lassen.">
 <p class="phase">Einstieg · Do Now · Wiederholung</p>
 <h1 class="k">Do Now: Diagramm lesen</h1>
 <span class="badge">3 Min. · allein, schriftlich</span>
 <div class="split" style="grid-template-columns:1.1fr 1fr;gap:28px">
-<div class="frame"><svg viewBox="0 0 520 300" class="kd" role="img" aria-label="Eigene Zeichnung, Säulendiagramm für einen erfundenen Beispielort A, Niederschlag je Monat: Januar 40 mm, Februar 30 mm, März 35 mm, April 45 mm, Mai 60 mm, Juni 80 mm, Juli 100 mm, August 90 mm, September 60 mm, Oktober 50 mm, November 50 mm, Dezember 45 mm."><line x1="64" x2="508" y1="262.0" y2="262.0" class="kd-g"/><text x="56" y="268.0" text-anchor="end" class="kd-t">0</text><line x1="64" x2="508" y1="221.0" y2="221.0" class="kd-g"/><text x="56" y="227.0" text-anchor="end" class="kd-t">20</text><line x1="64" x2="508" y1="180.0" y2="180.0" class="kd-g"/><text x="56" y="186.0" text-anchor="end" class="kd-t">40</text><line x1="64" x2="508" y1="139.0" y2="139.0" class="kd-g"/><text x="56" y="145.0" text-anchor="end" class="kd-t">60</text><line x1="64" x2="508" y1="98.0" y2="98.0" class="kd-g"/><text x="56" y="104.0" text-anchor="end" class="kd-t">80</text><line x1="64" x2="508" y1="57.0" y2="57.0" class="kd-g"/><text x="56" y="63.0" text-anchor="end" class="kd-t">100</text><line x1="64" x2="508" y1="16.0" y2="16.0" class="kd-g"/><text x="56" y="22.0" text-anchor="end" class="kd-t">120</text><text x="14" y="139" class="kd-t" transform="rotate(-90 14 139)" text-anchor="middle">Niederschlag in mm</text><rect x="70.7" y="180.0" width="23.7" height="82.0" class="kd-b"/><text x="82.5" y="286" text-anchor="middle" class="kd-t">J</text><rect x="107.7" y="200.5" width="23.7" height="61.5" class="kd-b"/><text x="119.5" y="286" text-anchor="middle" class="kd-t">F</text><rect x="144.7" y="190.2" width="23.7" height="71.8" class="kd-b"/><text x="156.5" y="286" text-anchor="middle" class="kd-t">M</text><rect x="181.7" y="169.8" width="23.7" height="92.2" class="kd-b"/><text x="193.5" y="286" text-anchor="middle" class="kd-t">A</text><rect x="218.7" y="139.0" width="23.7" height="123.0" class="kd-b"/><text x="230.5" y="286" text-anchor="middle" class="kd-t">M</text><rect x="255.7" y="98.0" width="23.7" height="164.0" class="kd-b"/><text x="267.5" y="286" text-anchor="middle" class="kd-t">J</text><rect x="292.7" y="57.0" width="23.7" height="205.0" class="kd-b"/><text x="304.5" y="286" text-anchor="middle" class="kd-t">J</text><rect x="329.7" y="77.5" width="23.7" height="184.5" class="kd-b"/><text x="341.5" y="286" text-anchor="middle" class="kd-t">A</text><rect x="366.7" y="139.0" width="23.7" height="123.0" class="kd-b"/><text x="378.5" y="286" text-anchor="middle" class="kd-t">S</text><rect x="403.7" y="159.5" width="23.7" height="102.5" class="kd-b"/><text x="415.5" y="286" text-anchor="middle" class="kd-t">O</text><rect x="440.7" y="159.5" width="23.7" height="102.5" class="kd-b"/><text x="452.5" y="286" text-anchor="middle" class="kd-t">N</text><rect x="477.7" y="169.8" width="23.7" height="92.2" class="kd-b"/><text x="489.5" y="286" text-anchor="middle" class="kd-t">D</text><line x1="64" x2="508" y1="262" y2="262" class="kd-a"/><line x1="64" x2="64" y1="16" y2="262" class="kd-a"/></svg><p class="hw">Übungsdiagramm, eigene Zeichnung, die Werte sind erfunden.</p></div>
+<div>
+<div class="frame" data-detektiv><svg viewBox="0 0 520 300" class="kd" role="img" aria-label="Eigene Zeichnung, Säulendiagramm für einen erfundenen Beispielort A, Niederschlag je Monat: Januar 40 mm, Februar 30 mm, März 35 mm, April 45 mm, Mai 60 mm, Juni 80 mm, Juli 100 mm, August 90 mm, September 60 mm, Oktober 50 mm, November 50 mm, Dezember 45 mm."><line x1="64" x2="508" y1="262.0" y2="262.0" class="kd-g"/><text x="56" y="268.0" text-anchor="end" class="kd-t">0</text><line x1="64" x2="508" y1="221.0" y2="221.0" class="kd-g"/><text x="56" y="227.0" text-anchor="end" class="kd-t">20</text><line x1="64" x2="508" y1="180.0" y2="180.0" class="kd-g"/><text x="56" y="186.0" text-anchor="end" class="kd-t">40</text><line x1="64" x2="508" y1="139.0" y2="139.0" class="kd-g"/><text x="56" y="145.0" text-anchor="end" class="kd-t">60</text><line x1="64" x2="508" y1="98.0" y2="98.0" class="kd-g"/><text x="56" y="104.0" text-anchor="end" class="kd-t">80</text><line x1="64" x2="508" y1="57.0" y2="57.0" class="kd-g"/><text x="56" y="63.0" text-anchor="end" class="kd-t">100</text><line x1="64" x2="508" y1="16.0" y2="16.0" class="kd-g"/><text x="56" y="22.0" text-anchor="end" class="kd-t">120</text><text x="14" y="139" class="kd-t" transform="rotate(-90 14 139)" text-anchor="middle">Niederschlag in mm</text><rect x="70.7" y="180.0" width="23.7" height="82.0" class="kd-b"/><text x="82.5" y="286" text-anchor="middle" class="kd-t">J</text><rect x="107.7" y="200.5" width="23.7" height="61.5" class="kd-b"/><text x="119.5" y="286" text-anchor="middle" class="kd-t">F</text><rect x="144.7" y="190.2" width="23.7" height="71.8" class="kd-b"/><text x="156.5" y="286" text-anchor="middle" class="kd-t">M</text><rect x="181.7" y="169.8" width="23.7" height="92.2" class="kd-b"/><text x="193.5" y="286" text-anchor="middle" class="kd-t">A</text><rect x="218.7" y="139.0" width="23.7" height="123.0" class="kd-b"/><text x="230.5" y="286" text-anchor="middle" class="kd-t">M</text><rect x="255.7" y="98.0" width="23.7" height="164.0" class="kd-b"/><text x="267.5" y="286" text-anchor="middle" class="kd-t">J</text><rect x="292.7" y="57.0" width="23.7" height="205.0" class="kd-b"/><text x="304.5" y="286" text-anchor="middle" class="kd-t">J</text><rect x="329.7" y="77.5" width="23.7" height="184.5" class="kd-b"/><text x="341.5" y="286" text-anchor="middle" class="kd-t">A</text><rect x="366.7" y="139.0" width="23.7" height="123.0" class="kd-b"/><text x="378.5" y="286" text-anchor="middle" class="kd-t">S</text><rect x="403.7" y="159.5" width="23.7" height="102.5" class="kd-b"/><text x="415.5" y="286" text-anchor="middle" class="kd-t">O</text><rect x="440.7" y="159.5" width="23.7" height="102.5" class="kd-b"/><text x="452.5" y="286" text-anchor="middle" class="kd-t">N</text><rect x="477.7" y="169.8" width="23.7" height="92.2" class="kd-b"/><text x="489.5" y="286" text-anchor="middle" class="kd-t">D</text><line x1="64" x2="508" y1="262" y2="262" class="kd-a"/><line x1="64" x2="64" y1="16" y2="262" class="kd-a"/></svg><p class="hw">Übungsdiagramm, eigene Zeichnung, die Werte sind erfunden.</p></div>
+<div class="dd" data-detektiv-feld>
+<p class="dd-frage"><b>Detektiv</b> (Abgleich am Board): <span class="dd-auftrag"></span></p>
+<div class="dd-zeile"><button class="b sec" type="button" data-dd-weiter>Weiter</button><button class="b sec" type="button" data-dd-verlauf>Verlauf</button><button class="b sec" type="button" data-dd-neu>Neu</button><p class="dd-rm" role="status" aria-live="polite"></p></div>
+</div>
+</div>
 <div data-zeige-wrap>
 <div class="mint pad">
 <p class="task"><span class="snr">a)</span><span><b>Nenne</b> den Monat mit dem meisten Niederschlag.</span><i class="lvl">●○○</i></p>
@@ -84,9 +113,9 @@
 <p class="phase">Einstieg · Impuls</p>
 <h1 class="k">Dasselbe Land, zwei Gesichter</h1>
 <span class="badge">2 Min. · Plenum</span>
-<div class="split" style="grid-template-columns:1fr 1fr">
-<div class="meld"><div class="ct">Mumbai, Indien · Juli</div><p class="gross">mehr als 600 mm</p><p>Regen in einem Monat. Straßen stehen unter Wasser.</p><small>Mittelwerte, gerundet. Zum Vergleich: In Berlin fallen im Juli etwa 70 mm.</small></div>
-<div class="meld"><div class="ct">Mumbai, Indien · Januar</div><p class="gross">weniger als 5 mm</p><p>Regen in einem Monat. Der Boden ist trocken.</p><small>Mittelwerte, gerundet.</small></div>
+<div class="split" style="grid-template-columns:1fr 1fr;align-items:start">
+<div class="meld foto"><img src="bilder/mumbai-juli.webp" alt="Foto: Eine Straße in Mumbai bei starkem Regen. Menschen gehen mit Regenschirmen, die Straße ist nass." width="600" height="450"><span class="foto-q">Foto (verkleinert): Rakesh Krishna Kumar, Juli 2006, <a href="https://commons.wikimedia.org/wiki/File:Mumbai-rains.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.de">CC BY-SA 2.0</a></span><div class="ct">Mumbai, Indien · Juli</div><p class="gross">mehr als 600 mm</p><p>Regen in einem Monat. Straßen stehen unter Wasser.</p><small>Mittelwerte, gerundet. Zum Vergleich: In Berlin fallen im Juli etwa 70 mm.</small></div>
+<div class="meld foto"><img src="bilder/mumbai-januar.webp" alt="Foto: Die Uferpromenade in Mumbai im Januar. Der Himmel ist klar, die Straße ist trocken." width="600" height="399"><span class="foto-q">Foto (verkleinert): Bahnfrend, Januar 2009, <a href="https://commons.wikimedia.org/wiki/File:Walkeshwar-Chowpatty,_2009.JPG">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.de">CC BY-SA 3.0</a></span><div class="ct">Mumbai, Indien · Januar</div><p class="gross">weniger als 5 mm</p><p>Regen in einem Monat. Der Boden ist trocken.</p><small>Mittelwerte, gerundet.</small></div>
 </div>
 </section>
 
@@ -255,6 +284,57 @@
  ],
  "spiele": ["memory", "quiz", "zuordnen"]
 }
+</script>
+<script>/* Do Now: Diagramm-Detektiv. Säulen antippen, Rückmeldung mit Wert, Verlauf als Linie. Nichts wird gespeichert. */
+(function(){
+  var box=document.querySelector("[data-detektiv]"),feld=document.querySelector("[data-detektiv-feld]");if(!box||!feld)return;
+  var svg=box.querySelector("svg"),bars=[].slice.call(svg.querySelectorAll(".kd-b"));
+  var MON=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+  var WERT=[40,30,35,45,60,80,100,90,60,50,50,45];
+  var FRAGEN=[
+    {t:"<b>Tippe</b> den Monat mit dem meisten Niederschlag an.",ok:[6]},
+    {t:"<b>Tippe</b> den Monat mit dem wenigsten Niederschlag an.",ok:[1]},
+    {t:"<b>Tippe</b> einen Monat an, in dem mehr als 60 mm fallen.",ok:[5,6,7]}];
+  var NS="http://www.w3.org/2000/svg",nr=0,fertig=false;
+  var auftrag=feld.querySelector(".dd-auftrag"),rm=feld.querySelector(".dd-rm");
+  function x(i){var b=bars[i];return +b.getAttribute("x")+ +b.getAttribute("width")/2}
+  function y(i){return +bars[i].getAttribute("y")}
+  function wert(i){
+    var alt=svg.querySelector('.dd-wert[data-i="'+i+'"]');if(alt)return;
+    var t=document.createElementNS(NS,"text");t.setAttribute("x",x(i));t.setAttribute("y",y(i)-6);t.setAttribute("text-anchor","middle");
+    t.setAttribute("class","dd-wert neu");t.setAttribute("data-i",i);t.textContent=WERT[i];svg.appendChild(t);
+  }
+  function frage(n){
+    nr=n;fertig=false;auftrag.innerHTML=FRAGEN[n].t;rm.textContent="";
+    bars.forEach(function(b){b.classList.remove("dd-ok","dd-nein")});
+    [].forEach.call(svg.querySelectorAll(".dd-wert"),function(t){t.remove()});
+  }
+  function tipp(i){
+    if(fertig)return;var f=FRAGEN[nr];wert(i);
+    if(f.ok.indexOf(i)>=0){bars[i].classList.add("dd-ok");fertig=true;rm.textContent="Richtig: "+MON[i]+", "+WERT[i]+" mm.";}
+    else{bars[i].classList.add("dd-nein");rm.textContent=MON[i]+": "+WERT[i]+" mm. Versuche es noch einmal.";}
+  }
+  bars.forEach(function(b,i){
+    b.setAttribute("tabindex","0");b.setAttribute("role","button");b.setAttribute("aria-label",MON[i]+", Säule antippen");
+    b.addEventListener("click",function(e){e.stopPropagation();tipp(i)});
+    b.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();tipp(i)}});
+  });
+  function verlauf(){
+    [].forEach.call(svg.querySelectorAll(".dd-kurve,.dd-etikett"),function(e){e.remove()});
+    var d=bars.map(function(b,i){return(i?"L":"M")+x(i).toFixed(1)+" "+y(i)}).join(" ");
+    var p=document.createElementNS(NS,"path");p.setAttribute("d",d);p.setAttribute("class","dd-kurve");svg.appendChild(p);
+    var len=Math.ceil(p.getTotalLength());p.style.strokeDasharray=len;p.style.setProperty("--len",len);void p.getBoundingClientRect();p.classList.add("an");
+    [["wenig",x(1)+18,165,"middle"],["steigt",x(4)+4,125,"end"],["am meisten",x(6),32,"middle"],["sinkt",x(8)+10,120,"start"]].forEach(function(e,k){
+      var t=document.createElementNS(NS,"text");
+      t.setAttribute("x",e[1]);t.setAttribute("y",e[2]);t.setAttribute("text-anchor",e[3]);t.setAttribute("class","dd-etikett an");
+      t.style.setProperty("--lp-d",(0.5+k*0.6)+"s");t.textContent=e[0];svg.appendChild(t);
+    });
+  }
+  feld.querySelector("[data-dd-weiter]").addEventListener("click",function(){frage((nr+1)%FRAGEN.length)});
+  feld.querySelector("[data-dd-verlauf]").addEventListener("click",verlauf);
+  feld.querySelector("[data-dd-neu]").addEventListener("click",function(){frage(0);[].forEach.call(svg.querySelectorAll(".dd-kurve,.dd-etikett"),function(e){e.remove()})});
+  frage(0);
+})();
 </script>
 <script src="../../../../../assets/js/stunde.js" defer></script>
 <script src="../../../../../assets/js/impulsfilm.js" defer></script>
