@@ -1226,7 +1226,7 @@
   {
     "title": "Gesundheit – Krankheit – Stunde 2: Impfen – ja oder nein?",
     "description": "Impuls mit zwei Aussagen, Ausbruchsspiel, Herdenimmunität-Labor und Debatte in vier Rollen. Mit Do Now und Exit-Ticket.",
-    "type": "Interaktive Präsentation",
+    "type": "Materialseite",
     "path": "biologie/klasse-9/gesundheit/impfen/",
     "subject": "Biologie",
     "grade": "Klasse 9",
@@ -1239,12 +1239,25 @@
     "bne": [
       3
     ],
-    "begriffe": true
+    "begriffe": true,
+    "dateien": [
+      {
+        "titel": "Präsentation zur Stunde",
+        "pfad": "biologie/klasse-9/gesundheit/impfen/praesentation/",
+        "art": "Präsentation"
+      },
+      {
+        "titel": "Arbeitsblatt: Spielblatt, Auswertung und Debatte",
+        "pfad": "biologie/klasse-9/gesundheit/impfen/arbeitsblatt.pdf",
+        "art": "Arbeitsblatt",
+        "stufe": 2
+      }
+    ]
   },
   {
     "title": "Gesundheit – Krankheit – Stunde 3: Impfen – Fortsetzung USA",
     "description": "Masern in den USA: Schätzfrage, Impfquote und Ausbruch-Simulation, Quellencheck, Elimination. Debatte Runde 2 mit Zusatzkarten per QR-Code, Blitzlicht und Exit-Ticket.",
-    "type": "Interaktive Präsentation",
+    "type": "Materialseite",
     "path": "biologie/klasse-9/gesundheit/impfen-usa/",
     "subject": "Biologie",
     "grade": "Klasse 9",
@@ -1263,12 +1276,25 @@
         "grund": "Folgestunde: Die Debatte aus Stunde 1 geht mit aktuellen Zahlen aus den USA in Runde 2 weiter."
       }
     ],
-    "begriffe": true
+    "begriffe": true,
+    "dateien": [
+      {
+        "titel": "Präsentation zur Stunde",
+        "pfad": "biologie/klasse-9/gesundheit/impfen-usa/praesentation/",
+        "art": "Präsentation"
+      },
+      {
+        "titel": "Arbeitsblatt: Masern in den USA",
+        "pfad": "biologie/klasse-9/gesundheit/impfen-usa/arbeitsblatt.pdf",
+        "art": "Arbeitsblatt",
+        "stufe": 2
+      }
+    ]
   },
   {
     "title": "Gesundheit – Krankheit – Stunde 2 und 3: Impfen als Doppelstunde",
     "description": "Beide Impfen-Stunden in einer Präsentation für 90 Minuten: Impuls, Ausbruchsspiel, Debatte Runde 1, Daten aus den USA, Debatte Runde 2 und 3, Blitzlicht mit übernommener Zählung, Tafelbild, Exit-Ticket.",
-    "type": "Interaktive Präsentation",
+    "type": "Materialseite",
     "path": "biologie/klasse-9/gesundheit/impfen-doppelstunde/",
     "subject": "Biologie",
     "grade": "Klasse 9",
@@ -1290,7 +1316,26 @@
         "grund": "Einzelstunde 2 (Fortsetzung USA)."
       }
     ],
-    "begriffe": true
+    "begriffe": true,
+    "dateien": [
+      {
+        "titel": "Präsentation zur Doppelstunde",
+        "pfad": "biologie/klasse-9/gesundheit/impfen-doppelstunde/praesentation/",
+        "art": "Präsentation"
+      },
+      {
+        "titel": "Arbeitsblatt Stunde 2: Spielblatt, Auswertung und Debatte",
+        "pfad": "biologie/klasse-9/gesundheit/impfen/arbeitsblatt.pdf",
+        "art": "Arbeitsblatt",
+        "stufe": 2
+      },
+      {
+        "titel": "Arbeitsblatt Stunde 3: Masern in den USA",
+        "pfad": "biologie/klasse-9/gesundheit/impfen-usa/arbeitsblatt.pdf",
+        "art": "Arbeitsblatt",
+        "stufe": 2
+      }
+    ]
   },
   {
     "title": "Globalisierung als Netz",

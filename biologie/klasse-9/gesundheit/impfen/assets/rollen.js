@@ -43,7 +43,7 @@ window.IMPF_ROLLEN={
      wichtig:'Beide Seiten haben gute Gründe. Das Gesetz muss verhältnismäßig sein.',
      tipp:'Für eine Pflicht sprechen M1, M4 und M6. Dagegen sprechen M2 und M5.',
      satz:['Der Staat darf eingreifen, weil …','Der Staat darf nicht zu weit gehen, weil …'],
-     auf:['Wähle zwei Belege: einen, der für eine Pflicht spricht, und einen, der dagegen spricht.',
+     auf:['Wähle zwei bis drei Belege: mindestens einen, der für eine Pflicht spricht, und einen, der dagegen spricht.',
           'Formuliere zu jedem Beleg ein Argument.',
           'Begründe, welche Seite dich mehr überzeugt.'],
      q:'Wie weit darf der Staat in die Entscheidung von Eltern eingreifen?'}
@@ -92,7 +92,7 @@ window.impfRolleKarte=function(k,runde2){
     r.belege.forEach(function(b,i){h+='<p class="rk-bel" style="margin-left:0"><span class="rk-tag">Neuer Beleg '+(i+1)+'</span>'+b+'</p>';});
     h+='<p class="rk-wer"><b>Dein Auftrag:</b> <b>Entscheide:</b> Stützt der Beleg eines deiner Argumente aus Runde 1 oder schwächt er es? <b>Formuliere</b> dann ein Argument mit dem Beleg.</p>';
   }else{
-    var auf=r.auf||['Wähle im Materialpool zwei Belege, die zu deiner Position passen.','Formuliere zu jedem Beleg ein Argument.','Nenne einen Beleg, der gegen dich spricht, und begründe, warum du bei deiner Position bleibst.'];
+    var auf=r.auf||['Wähle im Materialpool zwei bis drei Belege, die zu deiner Position passen.','Formuliere zu jedem Beleg ein Argument.','Nenne einen Beleg, der gegen dich spricht, und begründe, warum du bei deiner Position bleibst.'];
     h+='<p class="rk-pos"><b>Deine Position:</b> '+r.p+'</p><p class="rk-wer">'+r.w+'</p><p class="rk-wer"><b>Das ist dir wichtig:</b> '+r.wichtig+'</p>';
     h+='<ol class="rk-auf">'+auf.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol>';
     h+='<details class="rk-tipp"><summary>Tipp anzeigen</summary><p>'+r.tipp+'</p></details>';
