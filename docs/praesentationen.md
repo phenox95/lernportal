@@ -203,3 +203,12 @@ Für Stunden mit Aufgaben zum Ausfüllen, Zuordnen und Prüfen gibt es **eine** 
 | Phasenmarke | `<p class="phase">` | Farbe nach Phase (Do Now, Impuls, Erarbeitung, Sicherung, Reflexion) |
 
 Hinweise: Klassennamen `.nr` und `.hilfe` nicht verwenden (kollidieren mit `material.css`). Inhalte der Lehrkraft (Zielkorridor, Erwartungshorizont) kommen nicht in die Folien, nur Lösungen, die Schülerinnen und Schüler selbst per Knopf prüfen.
+
+## Lehrkraft-Begleitansicht (verschlüsselt)
+
+Zu einer Stunde gehört eine Begleitansicht für die Lehrkraft (iPad): Folienvorschau, Ablauf, Impulse, erwartete Antworten, Stolpersteine, Timer. Weil das Portal öffentlich ist, liegt sie **nur verschlüsselt** unter `<stunde>/lehrkraft/index.html`.
+
+- Die Datei ist eine Hülle mit Passwortfeld. Der Inhalt ist mit AES-256-GCM verschlüsselt (Schlüssel per PBKDF2, 600000 Runden). Ohne Passwort ist im Quelltext nichts lesbar. Die Hülle trägt `noindex`.
+- Kein Link in Navigation, Kalender oder `projects.json`.
+- Das Passwort steht **nie** im Repository. Erzeugen: `LP_PASSWORT='…' node tools/lehrkraft-verschluesseln.mjs quelle.html <stunde>/lehrkraft/index.html`. Die unverschlüsselte Quelle liegt nicht im Repository.
+- Klassenarbeiten und Erwartungshorizonte gehören auch verschlüsselt nicht ins Portal. Lehrkrafthinweise nicht mehr in `data-notes` schreiben.
