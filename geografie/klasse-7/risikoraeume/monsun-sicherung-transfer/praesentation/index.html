@@ -6,8 +6,8 @@
 <link rel="icon" href="../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../../../../assets/favicon/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="../../../../../assets/favicon/apple-touch-icon.png">
-<title>Monsun in Indien – Sicherung und Transfer</title>
-<meta name="description" content="Geografie Klasse 7, Leben in Risikoräumen: Folgestunde Monsun (Doppelstunde). Do Now, Impuls, Fragenentwicklung, Sicherung des Arbeitsblatts am Board (Zuordnen, Fehlerjagd, Wirkungskette, Schnitt zum Antippen), Transfer mit Reisbauern-Fall, Maßnahmen ordnen, Empfehlung und Abstimmung.">
+<title>Monsun in Indien – Doppelstunde</title>
+<meta name="description" content="Geografie Klasse 7, Leben in Risikoräumen: Doppelstunde Monsun in Indien. Do Now, Impuls mit zwei Mumbai-Meldungen, Fragenentwicklung, Placemat, Text und Tabelle, Schnitt zum Antippen, Zuordnen, Merksatz, Klimadiagramm Mumbai, Reisbauern-Fall, Maßnahmen ordnen, Empfehlung und Abstimmung.">
 <link rel="stylesheet" href="../../../../../assets/css/material.css">
 <link rel="stylesheet" href="../../../../../assets/css/praesentation-design.css">
 <link rel="stylesheet" href="../../../../../assets/css/praesentation.css">
@@ -15,22 +15,27 @@
 <script src="../../../../../assets/js/prefs.js"></script>
 <script src="../../../../../assets/js/material.js" defer></script>
 <style>
+/* Aussehen steht in praesentation-design.css (Fach Geografie). Hier nur, was diese Stunde zusätzlich braucht. */
+.ct{font-weight:500;font-size:24px;color:var(--dk);margin:0 0 8px}
+.gross{font-size:44px;font-weight:500;line-height:1.2;margin:4px 0 10px}
 .meld{background:#fff;color:var(--ink);border-radius:18px;padding:24px 30px}
-.meld .ct{font-weight:500;font-size:24px;color:var(--g);margin:0 0 8px}
-.meld .gross{font-size:44px;font-weight:500;line-height:1.2;margin:4px 0 10px;color:var(--g)}
-.meld p{font-size:27px;line-height:1.4;margin:0 0 10px}.meld small{display:block;margin-top:12px}
+.meld .ct{color:var(--g)}
+.meld p{font-size:27px;line-height:1.4;margin:0 0 10px}
+.meld .gross{color:var(--g)}
+.meld small{display:block;margin-top:12px}
+.satz{font-size:27px;line-height:1.6;margin:6px 0}
+.lueck.breit{min-width:200px}
 .m1{background:#fff;border:2px solid var(--g);border-radius:16px;padding:14px 20px}
-.m1 .ct{font-weight:500;font-size:22px;color:var(--dk);margin:0 0 6px}.m1 p{font-size:21px;line-height:1.4;margin:0 0 6px}
+.m1 .ct{margin:0 0 6px}
+.m1 p{font-size:20px;line-height:1.35;margin:0 0 5px}
 .wort{background:var(--mint);border-radius:16px;padding:8px 16px;font-size:18px;line-height:1.4}
-.kd{display:block;width:100%;height:auto}.kd-g{stroke:var(--line);stroke-width:1}.kd-a{stroke:var(--ink);stroke-width:2}
-.kd-t{font-size:15px;fill:var(--ink2);font-family:inherit}.kd-n{fill:var(--dk)}.kd-s{fill:#fff;stroke:var(--dk);stroke-width:3;stroke-dasharray:5 4}
-.hw{font-size:15px;color:var(--ink3);margin:6px 0 0}
-.opt-k{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.opt-k .karte{padding:10px 14px}.opt-k .karte p{margin:0;font-size:18px;line-height:1.25}
-.gr{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
-.ks-z{font-size:20px}
-.kd-n,.kd-s{cursor:pointer}
-.kd-w{font-size:15px;font-weight:500;fill:var(--ink);font-family:inherit}
+.kd{display:block;width:100%;height:auto}
+.kd-g{stroke:var(--line);stroke-width:1}
+.kd-a{stroke:var(--ink);stroke-width:2}
+.kd-t{font-size:15px;fill:var(--ink2);font-family:inherit}
+.kd-b{fill:var(--g)}
+.pm-a{fill:#fff;stroke:var(--ink);stroke-width:4}.pm-m{fill:var(--mint);stroke:var(--ink);stroke-width:4}.pm-l{stroke:var(--ink);stroke-width:3}
+.pm-t{font-size:26px;font-weight:500;fill:var(--ink);font-family:inherit}
 .mo-auf{display:grid;grid-template-columns:700px 1fr;gap:20px;align-items:start}
 .mo-svg{display:block;width:100%;border:2px solid var(--g);border-radius:14px}
 .mo-himmel{fill:#fff}
@@ -46,109 +51,131 @@
 .mo-ab{display:grid;gap:8px}
 .mo-ab .karte{padding:8px 14px}.mo-ab .karte p{margin:0;font-size:19px;line-height:1.3}
 .mo-ab .tp-satz{font-size:21px}
+.bkd{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+.hw{font-size:15px;color:var(--ink3);margin:6px 0 0}
+.meld img{display:block;width:100%;height:190px;object-fit:cover;object-position:center 60%;border-radius:12px;margin:0}
+.meld .foto-q{display:block;font-size:12px;color:var(--ink3);margin:3px 0 8px;line-height:1.3}.meld .foto-q a{color:inherit}
+.meld.foto{display:block;padding:14px 22px}.meld.foto .ct{margin:0 0 2px}.meld.foto .gross{font-size:38px;margin:0 0 4px}.meld.foto p{font-size:23px;line-height:1.3;margin:0 0 4px}.meld.foto small{margin-top:4px;font-size:16px}
+/* Do Now: Diagramm-Detektiv (Abgleich am Board) */
+[data-detektiv] svg{max-height:300px}
+.dd{margin-top:8px;display:grid;gap:6px}
+.dd-frage{margin:0;font-size:19px;line-height:1.3}
+.dd-zeile{display:flex;gap:8px;align-items:center}
+.dd-zeile .b{min-height:44px;padding:0 14px;font-size:17px}
+.dd-rm{margin:0 0 0 6px;font-size:18px;color:var(--ink2);line-height:1.25}
+[data-detektiv] .kd-b{cursor:pointer;outline:none;transition:opacity .2s}
+[data-detektiv] .kd-b:hover,[data-detektiv] .kd-b:focus-visible{opacity:.7}
+[data-detektiv] .kd-b.dd-ok{fill:var(--dk)}
+[data-detektiv] .kd-b.dd-nein{fill:var(--tint);stroke:var(--g);stroke-width:2;stroke-dasharray:5 4}
+.dd-wert{font-size:16px;font-weight:500;fill:var(--ink);font-family:inherit}
+.dd-wert.neu{animation:dd-auf .4s ease-out both}
+.dd-kurve{fill:none;stroke:var(--dk);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.dd-kurve.an{animation:dd-zeichnen 2.4s ease-in-out both}
+.dd-etikett{font-size:15px;fill:var(--dk);font-family:inherit;font-weight:500}
+.dd-etikett.an{animation:dd-auf .5s ease-out var(--lp-d,0s) both}
+@keyframes dd-zeichnen{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@keyframes dd-auf{from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:reduce){.dd-kurve.an,.dd-etikett.an,.dd-wert.neu{animation:none}}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.kd-n{fill:var(--dk);cursor:pointer}.kd-s{fill:#fff;stroke:var(--dk);stroke-width:3;stroke-dasharray:5 4;cursor:pointer}
+.kd-w{font-size:15px;font-weight:500;fill:var(--ink);font-family:inherit}
 </style>
 </head>
-<body class="lp-pres" data-root="../../../../../" data-title="Monsun in Indien – Sicherung und Transfer" data-subject="Geografie" data-grade="Klasse 7">
+<body class="lp-pres" data-root="../../../../../" data-title="Monsun in Indien – Doppelstunde" data-subject="Geografie" data-grade="Klasse 7">
 <noscript><p class="lp-noscript"><a href="../../../../../">Zurück zum Portal</a> · Diese Präsentation benötigt JavaScript für die vollständige Darstellung.</p></noscript>
 <div id="buehne">
 <div id="stage">
 
 <!-- 1 Do Now -->
-<section class="slide" data-min="3" data-notes="Do Now: Wiederholung der Vorstunde (Monsun, Sommer und Winter), schriftlich und allein, während Anwesenheit und Organisatorisches laufen. Abgleich kurz mit dem Knopf Lösung. Stolperstein „Monsun ist der Regen“ aufgreifen. LRS: Aussagen dürfen vorgelesen werden.">
+<section class="slide" data-min="3" data-notes="Do Now: Wiederholung der Vorstunde (Klimadiagramm lesen), schriftlich und allein, solange Anwesenheit und Organisatorisches laufen. Annahme: Die Vorstunde hat Klimadiagramme oder Niederschlagskarten behandelt, bitte an die tatsächliche Vorstunde anpassen. Das Diagramm ist ein erfundener Übungsort. Abgleich als Diagramm-Detektiv am Board: drei SuS tippen nacheinander die Säule zur Frage an (Losnummer über „Wer ist dran?“), die Klasse zeigt vorher mit Daumen hoch oder runter, ob sie zustimmt. Danach „Verlauf zeigen“ für Aufgabe b). Alternativ Knopf „Lösung zeigen“. Niveau D bis E. SuS mit LRS dürfen sich die Aufgaben vorlesen lassen.">
 <p class="phase">Einstieg · Do Now · Wiederholung</p>
-<h1 class="k">Do Now: Stimmt das?</h1>
+<h1 class="k">Do Now: Diagramm lesen</h1>
 <span class="badge">3 Min. · allein, schriftlich</span>
-<p class="task s"><span class="snr">1</span><span><b>Entscheide</b> bei jeder Aussage: ja oder nein? Tippe die Zelle an (ja, nein, leer).</span><i class="lvl">●○○</i></p>
-<div data-jn><table class="tab"><thead><tr><th>Aussage zur letzten Stunde</th><th style="text-align:center">stimmt</th></tr></thead><tbody>
-<tr><td>Der Monsun ist ein Wind.</td><td class="jn" data-a="ja"></td></tr>
-<tr><td>Im Sommer weht der Wind vom Meer zum Land.</td><td class="jn" data-a="ja"></td></tr>
-<tr><td>Der Monsun ist der Regen.</td><td class="jn" data-a="nein"></td></tr>
-</tbody></table>
-<div class="ctl"><button class="b chk">Prüfen</button><button class="b sec rst">Neu</button><button class="b lsg" style="background:var(--y);color:var(--ink)">Lösung</button><span class="fb"></span></div></div>
-<p class="task s" style="margin-top:12px"><span class="snr">2</span><span><b>Begründe</b> in einem Satz die Aussage, die nicht stimmt.</span><i class="lvl">●●○</i></p>
-<div class="kasten" contenteditable="true" aria-label="Antwort" style="min-height:70px"></div>
+<div class="split" style="grid-template-columns:1.1fr 1fr;gap:28px">
+<div>
+<div class="frame" data-detektiv><svg viewBox="0 0 520 300" class="kd" role="img" aria-label="Eigene Zeichnung, Säulendiagramm für einen erfundenen Beispielort A, Niederschlag je Monat: Januar 40 mm, Februar 30 mm, März 35 mm, April 45 mm, Mai 60 mm, Juni 80 mm, Juli 100 mm, August 90 mm, September 60 mm, Oktober 50 mm, November 50 mm, Dezember 45 mm."><line x1="64" x2="508" y1="262.0" y2="262.0" class="kd-g"/><text x="56" y="268.0" text-anchor="end" class="kd-t">0</text><line x1="64" x2="508" y1="221.0" y2="221.0" class="kd-g"/><text x="56" y="227.0" text-anchor="end" class="kd-t">20</text><line x1="64" x2="508" y1="180.0" y2="180.0" class="kd-g"/><text x="56" y="186.0" text-anchor="end" class="kd-t">40</text><line x1="64" x2="508" y1="139.0" y2="139.0" class="kd-g"/><text x="56" y="145.0" text-anchor="end" class="kd-t">60</text><line x1="64" x2="508" y1="98.0" y2="98.0" class="kd-g"/><text x="56" y="104.0" text-anchor="end" class="kd-t">80</text><line x1="64" x2="508" y1="57.0" y2="57.0" class="kd-g"/><text x="56" y="63.0" text-anchor="end" class="kd-t">100</text><line x1="64" x2="508" y1="16.0" y2="16.0" class="kd-g"/><text x="56" y="22.0" text-anchor="end" class="kd-t">120</text><text x="14" y="139" class="kd-t" transform="rotate(-90 14 139)" text-anchor="middle">Niederschlag in mm</text><rect x="70.7" y="180.0" width="23.7" height="82.0" class="kd-b"/><text x="82.5" y="286" text-anchor="middle" class="kd-t">J</text><rect x="107.7" y="200.5" width="23.7" height="61.5" class="kd-b"/><text x="119.5" y="286" text-anchor="middle" class="kd-t">F</text><rect x="144.7" y="190.2" width="23.7" height="71.8" class="kd-b"/><text x="156.5" y="286" text-anchor="middle" class="kd-t">M</text><rect x="181.7" y="169.8" width="23.7" height="92.2" class="kd-b"/><text x="193.5" y="286" text-anchor="middle" class="kd-t">A</text><rect x="218.7" y="139.0" width="23.7" height="123.0" class="kd-b"/><text x="230.5" y="286" text-anchor="middle" class="kd-t">M</text><rect x="255.7" y="98.0" width="23.7" height="164.0" class="kd-b"/><text x="267.5" y="286" text-anchor="middle" class="kd-t">J</text><rect x="292.7" y="57.0" width="23.7" height="205.0" class="kd-b"/><text x="304.5" y="286" text-anchor="middle" class="kd-t">J</text><rect x="329.7" y="77.5" width="23.7" height="184.5" class="kd-b"/><text x="341.5" y="286" text-anchor="middle" class="kd-t">A</text><rect x="366.7" y="139.0" width="23.7" height="123.0" class="kd-b"/><text x="378.5" y="286" text-anchor="middle" class="kd-t">S</text><rect x="403.7" y="159.5" width="23.7" height="102.5" class="kd-b"/><text x="415.5" y="286" text-anchor="middle" class="kd-t">O</text><rect x="440.7" y="159.5" width="23.7" height="102.5" class="kd-b"/><text x="452.5" y="286" text-anchor="middle" class="kd-t">N</text><rect x="477.7" y="169.8" width="23.7" height="92.2" class="kd-b"/><text x="489.5" y="286" text-anchor="middle" class="kd-t">D</text><line x1="64" x2="508" y1="262" y2="262" class="kd-a"/><line x1="64" x2="64" y1="16" y2="262" class="kd-a"/></svg><p class="hw">Übungsdiagramm, eigene Zeichnung, die Werte sind erfunden.</p></div>
+<div class="dd" data-detektiv-feld>
+<p class="dd-frage"><b>Detektiv</b> (Abgleich am Board): <span class="dd-auftrag"></span></p>
+<div class="dd-zeile"><button class="b sec" type="button" data-dd-weiter>Weiter</button><button class="b sec" type="button" data-dd-verlauf>Verlauf</button><button class="b sec" type="button" data-dd-neu>Neu</button><p class="dd-rm" role="status" aria-live="polite"></p></div>
+</div>
+</div>
+<div data-zeige-wrap>
+<div class="mint pad">
+<p class="task"><span class="snr">a)</span><span><b>Nenne</b> den Monat mit dem meisten Niederschlag.</span><i class="lvl">●○○</i></p>
+<p class="task"><span class="snr">b)</span><span><b>Beschreibe</b>, wie sich der Niederschlag über das Jahr verändert.</span><i class="lvl">●●○</i></p>
+</div>
+<div class="kasten" contenteditable="true" aria-label="Antwort" style="margin-top:14px;min-height:120px"></div>
+<div style="margin-top:12px"><button class="b" data-zeige>Lösung zeigen</button></div>
+<div class="lsg-box mint" style="font-size:22px;margin-top:10px;padding:12px 18px">a) Juli (100 mm). b) Im Winter fällt wenig Niederschlag. Ab Mai steigt er, im Juli ist er am höchsten, danach sinkt er wieder.</div>
+</div>
+</div>
 </section>
 
 <!-- 2 Impuls -->
-<section class="slide dark" data-min="3" data-notes="Impuls nur zeigen, nicht erklären. Erst Stille, dann moderieren: Was fällt euch auf? Was überrascht euch? Die Leitfrage nicht vorgeben. Die Meldung ist eine eigene, erfundene Beispielmeldung, kein echter Bericht. Zielkorridor: Was geschieht, wenn der Monsun zu spät kommt? Warum ist der Monsun so wichtig? Impuls plus Fragenentwicklung höchstens 10 Minuten (Doppelstunde).">
+<section class="slide dark" data-film data-folge data-min="3" data-notes="Impuls nur zeigen, nicht erklären. Erst Stille, dann moderieren: Was fällt euch auf? Was überrascht euch? Die Frage nicht vorgeben. Zahlen sind gerundete Mittelwerte. Impuls plus Fragenentwicklung höchstens 10 Minuten (Doppelstunde), hier 8.">
 <p class="phase">Einstieg · Impuls</p>
-<h1 class="k">Mitte Juni in Indien</h1>
+<h1 class="k">Dasselbe Land, zwei Gesichter</h1>
 <span class="badge">3 Min. · Plenum</span>
-<div class="meld"><div class="ct">Beispielmeldung (eigene Formulierung)</div><p class="gross">„Wir warten auf den Regen.“</p><p>Die Felder sind trocken. Der Himmel ist blau. Der Kalender zeigt Mitte Juni. Normalerweise hat der Regen schon begonnen.</p><small>Erfundene Beispielmeldung, angelehnt an typische Berichte aus Indien.</small></div>
+<div class="split" style="grid-template-columns:1fr 1fr;align-items:start">
+<div class="meld foto"><img src="bilder/diercke-s28-m1.webp" alt="Foto: Eine Marktstraße in Indien steht unter Wasser. Menschen waten durch das Wasser." width="1400" height="976"><span class="foto-q">Regenzeit in Indien. Bild: Diercke Geographie 7/8, S. 28, M1, Westermann</span><div class="ct">Mumbai, Indien · Juli</div><p class="gross">mehr als 600 mm</p><p>Regen in einem Monat. Straßen stehen unter Wasser.</p><small>Mittelwerte, gerundet. Zum Vergleich: In Berlin fallen im Juli etwa 70 mm.</small></div>
+<div class="meld foto"><img src="bilder/diercke-s28-m3-trocken.webp" alt="Foto: Eine Landschaft in Indien in der Trockenzeit. Der Boden ist braun und trocken." width="1400" height="665"><span class="foto-q">Trockenzeit in Indien. Bild: Diercke Geographie 7/8, S. 28, M3 (Ausschnitt), Westermann</span><div class="ct">Mumbai, Indien · Januar</div><p class="gross">weniger als 5 mm</p><p>Regen in einem Monat. Der Boden ist trocken.</p><small>Mittelwerte, gerundet.</small></div>
+</div>
 </section>
 
 <!-- 3 Fragenentwicklung -->
-<section class="slide" data-min="5" data-notes="Fragenentwicklung: moderieren, nicht vorgeben. SuS nennen Fragen, die Lehrkraft tippt sie ein, die Klasse priorisiert. Mit „→ Leitfrage“ übernehmen. Zielkorridor: Warum ist der Regen so wichtig, und was passiert, wenn er zu spät kommt? Kommen nur Fragen nach Hunger oder Dürre: nachfragen „Was müsst ihr wissen, um das zu beantworten?“. Die Frage an der Tafel fixieren.">
+<section class="slide" data-min="5" data-notes="Fragenentwicklung: Moderieren, nicht vorgeben. SuS nennen Fragen, die Lehrkraft tippt sie ein, die Klasse priorisiert. Mit „→ Leitfrage“ wird die gewählte Frage eingetragen. Abweichende, tragfähige Fragen aufgreifen. Kommt keine Frage, mit Nachfragen lenken. Die fertige Frage an der Tafel fixieren.">
 <p class="phase">Einstieg · Fragenentwicklung</p>
 <h1 class="k">Eure Fragen</h1>
 <span class="badge">5 Min. · Partner, Plenum</span>
-<div data-fragenfeld data-impulse="Was fällt euch auf?|Was überrascht euch?|Was wollt ihr herausfinden?|Welche Frage stellt sich euch?"></div>
+<div data-fragenfeld></div>
 </section>
 
-<!-- 7 Sicherung 1 -->
-<section class="slide" data-min="6" data-notes="Board: SuS ziehen oder tippen die Begriffe in die Felder (Zuordnen), Prüfen färbt, Lösung setzt alles richtig. Danach verbessern alle ihre Tabelle auf dem AB (Aufgabe 2) mit anderer Farbe. Wer das AB nicht hat, notiert die Lösung. Basis: nur die ersten drei Zeilen.">
-<p class="phase">Sicherung 1 · Vergleich</p>
-<h1 class="k">Sommer- und Wintermonsun</h1>
-<span class="badge">6 Min. · allein, Board</span>
-<div data-zuordnen>
-<p class="task s"><span class="snr">1</span><span><b>Ordne</b> die Aussagen zu. <b>Verbessere</b> danach deine Tabelle auf dem AB (Aufgabe 2).</span><i class="lvl">●●○</i></p>
-<table class="tab"><tr><th></th><th>Sommermonsun</th><th>Wintermonsun</th></tr>
-<tr><th>Richtung</th><td><div class="dz" data-ans="vom Meer zum Land"></div></td><td><div class="dz" data-ans="vom Land zum Meer"></div></td></tr>
-<tr><th>Luft</th><td><div class="dz" data-ans="feucht"></div></td><td><div class="dz" data-ans="trocken"></div></td></tr>
-<tr><th>Luftdruck über dem Land</th><td><div class="dz" data-ans="Tief"></div></td><td><div class="dz" data-ans="Hoch"></div></td></tr>
-<tr><th>Niederschlag</th><td><div class="dz" data-ans="viel Regen"></div></td><td><div class="dz" data-ans="kaum Regen"></div></td></tr>
-</table>
-<div class="bank"><span class="dg">Tief</span><span class="dg">vom Meer zum Land</span><span class="dg">kaum Regen</span><span class="dg">feucht</span><span class="dg">Hoch</span><span class="dg">vom Land zum Meer</span><span class="dg">viel Regen</span><span class="dg">trocken</span></div>
-<div class="ctl"><button class="b chk">Prüfen</button><button class="b sec rst">Neu</button><button class="b lsg" style="background:var(--y);color:var(--ink)">Lösung</button><span class="fb"></span></div>
-</div>
-</section>
-
-
-
-<!-- 4 Sicherung 1 -->
-<section class="slide" data-min="5" data-notes="Fehlerjagd: SuS entscheiden allein am Board (Zellen antippen), dann Prüfen. Wer die Hausaufgabe nicht hat, arbeitet ohne Vorlage. Falsche Aussagen laut berichtigen lassen. Lehrkraft hört in den Paaren zu und sammelt typische Fehler. Basis: nur Schritt 2.">
-<p class="phase">Sicherung 1 · Arbeitsblatt Aufgabe 2</p>
-<h1 class="k">Fehlerjagd: Was stimmt?</h1>
-<span class="badge">5 Min. · allein, Partner</span>
-<div class="gr">
+<!-- 4 Placemat -->
+<section class="slide" data-min="8" data-notes="Placemat auf A3 (4er-Gruppen). Vorwissen und Vermutungen zur Leitfrage, noch ohne Material. Phase 1 und 2 still, Phase 3 im Gespräch. Am Ende hängt jede Gruppe die Antwort aus der Mitte an die Tafel (SuS stellen selbst vor, 1 Satz je Gruppe).">
+<p class="phase">Erarbeitung 1 · Vermuten</p>
+<h1 class="k">Placemat zu unserer Frage</h1>
+<span class="badge">8 Min. · 4er-Gruppen</span>
+<div class="split" style="grid-template-columns:1.2fr .9fr;align-items:center">
 <div class="mint pad">
-<p class="task"><span class="snr">1</span><span><b>Entscheide</b> bei jeder Aussage der Beispiellösung: stimmt sie? <small>3 Min. · allein</small></span><i class="lvl">●○○</i></p>
-<p class="task"><span class="snr">2</span><span><b>Berichtige</b> jede falsche Aussage in einem Satz. <small>2 Min. · Partner</small></span><i class="lvl">●●○</i></p>
+<p class="task"><span class="snr">1</span><span><b>Notiere</b> in deinem Feld, was dir zur Frage einfällt. Du darfst zeichnen. <small>3 Min. · still</small></span><i class="lvl">●○○</i></p>
+<p class="task"><span class="snr">2</span><span><b>Lies</b> die anderen Felder. <b>Kommentiere</b> die Ideen schriftlich. <small>2 Min. · still</small></span><i class="lvl">●●○</i></p>
+<p class="task"><span class="snr">3</span><span><b>Einigt</b> euch auf eine Antwort. <b>Schreibt</b> sie in die Mitte und hängt sie an die Tafel. <small>3 Min. · Gespräch</small></span><i class="lvl">●●○</i></p>
 </div>
-<div data-jn><table class="tab"><thead><tr><th>Beispiellösung (eigene Fassung)</th><th style="text-align:center">stimmt</th></tr></thead><tbody>
-<tr><td>Der Südwestmonsun weht im Sommer vom Land zum Meer.</td><td class="jn" data-a="nein"></td></tr>
-<tr><td>Der Südwestmonsun bringt feuchte Luft.</td><td class="jn" data-a="ja"></td></tr>
-<tr><td>Im Sommer liegt über dem heißen Land ein Hoch.</td><td class="jn" data-a="nein"></td></tr>
-<tr><td>Der Nordostmonsun bringt kaum Regen.</td><td class="jn" data-a="ja"></td></tr>
-<tr><td>Der Monsun ist der Regen.</td><td class="jn" data-a="nein"></td></tr>
-</tbody></table>
-<div class="ctl"><button class="b chk">Prüfen</button><button class="b sec rst">Neu</button><button class="b lsg" style="background:var(--y);color:var(--ink)">Lösung</button><span class="fb"></span></div></div>
+<div><svg viewBox="0 0 400 330" width="100%" role="img" aria-label="Placemat: vier Felder außen, Antwort in der Mitte"><rect x="5" y="5" width="390" height="320" class="pm-a"/><rect x="120" y="95" width="160" height="140" class="pm-m"/><line x1="5" y1="5" x2="120" y2="95" class="pm-l"/><line x1="395" y1="5" x2="280" y2="95" class="pm-l"/><line x1="5" y1="325" x2="120" y2="235" class="pm-l"/><line x1="395" y1="325" x2="280" y2="235" class="pm-l"/><g class="pm-t" text-anchor="middle"><text x="200" y="55">Feld 2</text><text x="60" y="170">Feld 1</text><text x="340" y="170">Feld 3</text><text x="200" y="295">Feld 4</text><text x="200" y="158" font-size="22">Unsere</text><text x="200" y="188" font-size="22">Antwort</text></g></svg></div>
 </div>
 </section>
 
-<!-- 5 Sicherung 2 -->
-<section class="slide" data-min="5" data-notes="Sicherung Aufgabe 3 (Erklären): Wirkungskette selbst ordnen, per Prüfen kontrollieren. Danach Lerntempoduett: A erklärt die Kette mit den Satzbausteinen aus dem AB, B prüft mit der geordneten Kette, dann Wechsel mit dem Winter. Lehrkraft hört zu. Stolperstein: Wind und Regen getrennt gedacht. Fertig-Aufgabe: Gebirge (AB Sprinter S1) mündlich. Basis: Kette ordnen und Satz mit Satzbausteinen sprechen.">
-<p class="phase">Sicherung 2 · Arbeitsblatt Aufgabe 3</p>
-<h1 class="k">Wie entsteht der Regen? Die Wirkungskette</h1>
-<span class="badge">5 Min. · allein, Board</span>
-<div data-zuordnen>
-<p class="task s"><span class="snr">1</span><span><b>Ordne</b> die Schritte des Sommermonsuns in die richtige Reihenfolge.</span><i class="lvl">●●○</i></p>
-<div style="display:grid;grid-template-columns:1.3fr 1fr;gap:18px;align-items:start"><table class="tab"><tr><th style="width:80px">Schritt</th><th>Was passiert?</th></tr>
-<tr><th>1</th><td><div class="dz" data-ans="Das Land heizt sich auf."></div></td></tr>
-<tr><th>2</th><td><div class="dz" data-ans="Über dem Land entsteht ein Tief."></div></td></tr>
-<tr><th>3</th><td><div class="dz" data-ans="Feuchte Luft strömt vom Meer zum Land."></div></td></tr>
-<tr><th>4</th><td><div class="dz" data-ans="Am Gebirge steigt die Luft auf und kühlt ab."></div></td></tr>
-<tr><th>5</th><td><div class="dz" data-ans="Wolken entstehen. Es regnet."></div></td></tr></table>
-<div class="bank" style="flex-direction:column;align-items:flex-start"><span class="dg">Am Gebirge steigt die Luft auf und kühlt ab.</span><span class="dg">Das Land heizt sich auf.</span><span class="dg">Wolken entstehen. Es regnet.</span><span class="dg">Feuchte Luft strömt vom Meer zum Land.</span><span class="dg">Über dem Land entsteht ein Tief.</span></div></div>
-<div class="ctl"><button class="b chk">Prüfen</button><button class="b sec rst">Neu</button><button class="b lsg" style="background:var(--y);color:var(--ink)">Lösung</button><span class="fb"></span></div>
+<!-- 5 Erarbeitung 2: Text und Tabelle -->
+<section class="slide" data-min="8" data-notes="Einzelarbeit. Leseauftrag vor dem Text: M1 lesen, danach die Tabelle füllen. Vorlesen durch Partner oder Lehrkraft anbieten (LRS). Basis: nur Aufgabe 1 und die Hälfte der Tabelle. Erweiterung: Aufgabe 3. Fachbegriffe immer gleich benennen: Südwestmonsun, Nordostmonsun.">
+<p class="phase">Erarbeitung 2 · Text auswerten</p>
+<h1 class="k">Zwei Winde im Vergleich</h1>
+<span class="badge">8 Min. · allein</span>
+<div class="split" style="grid-template-columns:1fr 1.1fr;gap:24px">
+<div>
+<div class="m1"><div class="ct">M1 · Der Monsun</div>
+<p>Der Monsun ist ein Wind. Er wechselt im Jahr seine Richtung.</p>
+<p><b>Im Sommer</b> heizt die Sonne das Land stark auf. Die Luft über dem Land steigt auf. Dort entsteht ein Tief. Vom Indischen Ozean strömt feuchte Luft zum Land. Das ist der Südwestmonsun. An den Gebirgen steigt die Luft auf und kühlt ab. Es bilden sich Wolken. Es regnet stark.</p>
+<p><b>Im Winter</b> ist das Land kühler als das Meer. Über dem Land liegt ein Hoch. Die Luft strömt vom Land zum Meer. Das ist der Nordostmonsun. Die Luft ist trocken. Es regnet kaum.</p></div>
+</div>
+<div>
+<div class="mint pad">
+<p class="task"><span class="snr">1</span><span><b>Lies</b> M1. <b>Markiere</b> je Absatz zwei Schlüsselwörter.</span><i class="lvl">●○○</i></p>
+<p class="task"><span class="snr">2</span><span><b>Vergleiche</b> Sommer- und Wintermonsun in der Tabelle.</span><i class="lvl">●●○</i></p>
+</div>
+<table class="tab" style="margin-top:12px"><tr><th></th><th>Sommermonsun</th><th>Wintermonsun</th></tr>
+<tr><th>Richtung</th><td contenteditable="true" aria-label="Richtung Sommer"></td><td contenteditable="true" aria-label="Richtung Winter"></td></tr>
+<tr><th>Niederschlag</th><td contenteditable="true" aria-label="Niederschlag Sommer"></td><td contenteditable="true" aria-label="Niederschlag Winter"></td></tr>
+<tr><th>Folge</th><td contenteditable="true" aria-label="Folge Sommer"></td><td contenteditable="true" aria-label="Folge Winter"></td></tr></table>
+<div class="wort" style="margin-top:12px"><b>Wortspeicher</b> · Süd-west-mon-sun · Nord-ost-mon-sun · Tief · Hoch</div>
+</div>
 </div>
 </section>
 
 <!-- 6 Erarbeitung 3: Schnitt zum Antippen -->
-<section class="slide" data-min="8" data-notes="Partnerarbeit am iPad (QR-Code der Präsentation) oder am Board. Die Frage erscheint vor jedem Schritt, die Stelle wird im Bild angetippt. Falsche Stelle: erneut versuchen. Die Zeichnung ist eigen und stark vereinfacht, nicht maßstabsgetreu.">
+<section class="slide" data-min="6" data-notes="Partnerarbeit am iPad (QR-Code der Präsentation) oder am Board. Die Frage erscheint vor jedem Schritt, die Stelle wird im Bild angetippt. Falsche Stelle: erneut versuchen. Die Zeichnung ist eigen und stark vereinfacht, nicht maßstabsgetreu.">
 <p class="phase">Erarbeitung 3 · Modell erklären</p>
 <h1 class="k">Wie entsteht der Regen?</h1>
-<span class="badge">8 Min. · Partner, am Board tippen</span>
+<span class="badge">6 Min. · Partner, am Board tippen</span>
 <div data-aufbau data-tippen class="mo-auf"><div><svg class="mo-svg" viewBox="0 0 800 440" role="img" aria-label="Eigene Zeichnung: Schnitt durch Indien von links (Indischer Ozean) nach rechts (Himalaya). Die Sonne scheint auf das Land. Schritt für Schritt: Das Land heizt sich auf und über dem Land entsteht ein Tief, feuchte Luft strömt vom Meer zum Land, am Gebirge steigt sie auf und es regnet. Im Winter kehrt sich die Richtung um.">
 <rect width="800" height="440" class="mo-himmel"/>
 <g class="mo-sonne"><circle cx="400" cy="52" r="30"/><path d="M400 8v-8M400 96v8M356 52h-8M444 52h8M369 21l-6-6M431 83l6 6M431 21l6-6M369 83l-6 6"/></g>
@@ -168,15 +195,62 @@
 <div class="karte" data-s="2" data-frage="Wo strömt die feuchte Luft entlang? Tippe den Weg an." data-ort-ok="pfeil"><p><b>② Südwestmonsun:</b> Feuchte Luft strömt vom Meer zum Land.</p></div>
 <div class="karte" data-s="3" data-frage="Wo regnet es besonders stark? Tippe die Stelle an." data-ort-ok="gebirge"><p><b>③ Gebirge:</b> Die Luft steigt auf und kühlt ab. Wolken entstehen. Es regnet.</p></div>
 <div class="karte" data-s="4" data-frage="Welcher Pfeil gehört zum Winter? Tippe ihn an." data-ort-ok="winter"><p><b>④ Winter:</b> Die Richtung dreht sich um. Trockene Luft strömt zum Meer.</p></div></div>
-<p class="task s" style="margin-top:14px"><span class="snr">1</span><span><b>Erkläre</b> deinem Partner mit dem Bild, warum der Südwestmonsun Regen bringt und der Nordostmonsun nicht.</span><i class="lvl">●●○</i></p>
+<p class="task s" style="margin-top:14px"><span class="snr">3</span><span><b>Erkläre</b> deinem Partner mit dem Bild, warum der Südwestmonsun Regen bringt und der Nordostmonsun nicht.</span><i class="lvl">●●○</i></p>
 </div></div>
 </section>
 
+<!-- 7 Sicherung 1 -->
+<section class="slide" data-min="6" data-notes="SuS prüfen selbst: Karten ziehen oder antippen, dann Prüfen, rot heißt noch einmal überlegen. Mit „Lösung“ vergleichen die Paare. Dann vergleichen alle ihre Tabelle aus Folie 5 und verbessern sie. Basis: nur die ersten drei Zeilen.">
+<p class="phase">Sicherung 1 · Vergleich</p>
+<h1 class="k">Sommer- und Wintermonsun</h1>
+<span class="badge">6 Min. · Partner, selbst prüfen</span>
+<div data-zuordnen>
+<p class="task s"><span class="snr">1</span><span><b>Ordne</b> die Aussagen zu. <b>Verbessere</b> danach deine Tabelle von eben.</span><i class="lvl">●●○</i></p>
+<table class="tab"><tr><th></th><th>Sommermonsun</th><th>Wintermonsun</th></tr>
+<tr><th>Richtung</th><td><div class="dz" data-ans="vom Meer zum Land"></div></td><td><div class="dz" data-ans="vom Land zum Meer"></div></td></tr>
+<tr><th>Luft</th><td><div class="dz" data-ans="feucht"></div></td><td><div class="dz" data-ans="trocken"></div></td></tr>
+<tr><th>Luftdruck über dem Land</th><td><div class="dz" data-ans="Tief"></div></td><td><div class="dz" data-ans="Hoch"></div></td></tr>
+<tr><th>Niederschlag</th><td><div class="dz" data-ans="viel Regen"></div></td><td><div class="dz" data-ans="kaum Regen"></div></td></tr>
+</table>
+<div class="bank"><span class="dg">Tief</span><span class="dg">vom Meer zum Land</span><span class="dg">kaum Regen</span><span class="dg">feucht</span><span class="dg">Hoch</span><span class="dg">vom Land zum Meer</span><span class="dg">viel Regen</span><span class="dg">trocken</span></div>
+<div class="ctl"><button class="b chk">Prüfen</button><button class="b sec rst">Neu</button><button class="b lsg" style="background:var(--y);color:var(--ink)">Lösung</button><span class="fb"></span></div>
+</div>
+</section>
 
+<!-- 8 Sicherung 2 -->
+<section class="slide" data-min="4" data-notes="Merksatz zuerst allein ergänzen lassen, dann Paarvergleich, dann per Knopf einblenden. Danach beantworten die SuS die Leitfrage der Klasse mit eigenen Worten (mündlich im Paar). Als Hefteintrag abschreiben.">
+<p class="phase">Sicherung 2 · Merksatz</p>
+<h1 class="k">Unsere Frage beantworten</h1>
+<span class="badge">4 Min. · allein, Partner</span>
+<div class="mint pad" style="margin-bottom:10px"><p class="lf" style="margin:0">Unsere Frage: <span data-leitfrage></span></p></div>
+<p class="lead s"><b>Ergänze</b> den Merksatz. <b>Beantworte</b> danach mit ihm unsere Frage.</p>
+<p class="satz">Der Monsun ist ein <span class="lueck breit" contenteditable="true" aria-label="Lücke 1"></span>, der im Jahr seine <span class="lueck breit" contenteditable="true" aria-label="Lücke 2"></span> wechselt. Im Sommer weht er vom <span class="lueck breit" contenteditable="true" aria-label="Lücke 3"></span> zum Land und bringt <span class="lueck breit" contenteditable="true" aria-label="Lücke 4"></span>. Im Winter weht er vom Land zum Meer. Dann ist es <span class="lueck breit" contenteditable="true" aria-label="Lücke 5"></span>.</p>
+<div style="margin-top:10px"><button class="b" data-zeige>Merksatz zeigen</button></div>
+<div class="lsg-box mint merk" style="font-size:24px;margin-top:10px;padding:14px 22px">Der Monsun ist ein <b>Wind</b>, der im Jahr seine <b>Richtung</b> wechselt. Im Sommer weht er vom <b>Meer</b> zum Land und bringt <b>Regen</b>. Im Winter weht er vom Land zum Meer. Dann ist es <b>trocken</b>.</div>
+</section>
 
-<!-- 6 Transfer 1 -->
+<!-- 9 Transfer -->
+<section class="slide" data-min="10" data-notes="Transfer auf Mumbai mit eigener Zeichnung, Werte sind gerundete Näherungswerte (vor dem Einsatz mit Klimadaten gegenlesen). Einzelarbeit, dann Paarvergleich. Niveaus: a) ●●○, b) ●●○, c) ●●● (Erweiterung). Vorlesen anbieten.">
+<p class="phase">Transfer · Klimadiagramm Mumbai</p>
+<h1 class="k">Der Monsun im Diagramm</h1>
+<span class="badge">10 Min. · allein, Partner, Plenum</span>
+<div class="bkd">
+<div><div class="frame"><svg viewBox="0 0 560 285" class="kd" role="img" aria-label="Eigene Zeichnung, Säulendiagramm für Mumbai, Niederschlag je Monat, gerundete Näherungswerte: Januar 3 mm, Februar 2 mm, März 1 mm, April 2 mm, Mai 12 mm, Juni 520 mm, Juli 830 mm, August 520 mm, September 340 mm, Oktober 85 mm, November 15 mm, Dezember 3 mm."><line x1="64" x2="548" y1="247.0" y2="247.0" class="kd-g"/><text x="56" y="253.0" text-anchor="end" class="kd-t">0</text><line x1="64" x2="548" y1="221.3" y2="221.3" class="kd-g"/><text x="56" y="227.3" text-anchor="end" class="kd-t">100</text><line x1="64" x2="548" y1="195.7" y2="195.7" class="kd-g"/><text x="56" y="201.7" text-anchor="end" class="kd-t">200</text><line x1="64" x2="548" y1="170.0" y2="170.0" class="kd-g"/><text x="56" y="176.0" text-anchor="end" class="kd-t">300</text><line x1="64" x2="548" y1="144.3" y2="144.3" class="kd-g"/><text x="56" y="150.3" text-anchor="end" class="kd-t">400</text><line x1="64" x2="548" y1="118.7" y2="118.7" class="kd-g"/><text x="56" y="124.7" text-anchor="end" class="kd-t">500</text><line x1="64" x2="548" y1="93.0" y2="93.0" class="kd-g"/><text x="56" y="99.0" text-anchor="end" class="kd-t">600</text><line x1="64" x2="548" y1="67.3" y2="67.3" class="kd-g"/><text x="56" y="73.3" text-anchor="end" class="kd-t">700</text><line x1="64" x2="548" y1="41.7" y2="41.7" class="kd-g"/><text x="56" y="47.7" text-anchor="end" class="kd-t">800</text><line x1="64" x2="548" y1="16.0" y2="16.0" class="kd-g"/><text x="56" y="22.0" text-anchor="end" class="kd-t">900</text><text x="14" y="132" class="kd-t" transform="rotate(-90 14 132)" text-anchor="middle">Niederschlag in mm</text><rect x="71.3" y="246.2" width="25.8" height="1.5" class="kd-b"/><text x="84.2" y="271" text-anchor="middle" class="kd-t">J</text><rect x="111.6" y="246.5" width="25.8" height="1.5" class="kd-b"/><text x="124.5" y="271" text-anchor="middle" class="kd-t">F</text><rect x="151.9" y="246.7" width="25.8" height="1.5" class="kd-b"/><text x="164.8" y="271" text-anchor="middle" class="kd-t">M</text><rect x="192.3" y="246.5" width="25.8" height="1.5" class="kd-b"/><text x="205.2" y="271" text-anchor="middle" class="kd-t">A</text><rect x="232.6" y="243.9" width="25.8" height="3.1" class="kd-b"/><text x="245.5" y="271" text-anchor="middle" class="kd-t">M</text><rect x="272.9" y="113.5" width="25.8" height="133.5" class="kd-b"/><text x="285.8" y="271" text-anchor="middle" class="kd-t">J</text><rect x="313.3" y="34.0" width="25.8" height="213.0" class="kd-b"/><text x="326.2" y="271" text-anchor="middle" class="kd-t">J</text><rect x="353.6" y="113.5" width="25.8" height="133.5" class="kd-b"/><text x="366.5" y="271" text-anchor="middle" class="kd-t">A</text><rect x="393.9" y="159.7" width="25.8" height="87.3" class="kd-b"/><text x="406.8" y="271" text-anchor="middle" class="kd-t">S</text><rect x="434.3" y="225.2" width="25.8" height="21.8" class="kd-b"/><text x="447.2" y="271" text-anchor="middle" class="kd-t">O</text><rect x="474.6" y="243.2" width="25.8" height="3.9" class="kd-b"/><text x="487.5" y="271" text-anchor="middle" class="kd-t">N</text><rect x="514.9" y="246.2" width="25.8" height="1.5" class="kd-b"/><text x="527.8" y="271" text-anchor="middle" class="kd-t">D</text><line x1="64" x2="548" y1="247" y2="247" class="kd-a"/><line x1="64" x2="64" y1="16" y2="247" class="kd-a"/></svg><p class="hw">Mumbai, Niederschlag je Monat. Eigene Zeichnung nach gerundeten Näherungswerten.</p></div>
+<div class="shilfe" style="margin-top:14px"><b>Satzbausteine</b><br>Es regnet von … bis … · Im Sommer weht der … · Deshalb …</div></div>
+<div>
+<div class="mint pad">
+<p class="task"><span class="snr">a)</span><span><b>Beschreibe</b>, in welchen Monaten es in Mumbai regnet.</span><i class="lvl">●●○</i></p>
+<p class="task"><span class="snr">b)</span><span><b>Erkläre</b> mit dem Monsun, warum es dann so viel regnet.</span><i class="lvl">●●○</i></p>
+</div>
+<div class="kasten" contenteditable="true" aria-label="Antwort" style="margin-top:12px;min-height:110px"></div>
+<div class="shilfe" style="margin-top:12px;background:#fff;border:3px dashed var(--g)"><b>Fertig?</b> <b>Vergleiche</b> die Regenmenge im Juli in Mumbai mit Berlin (etwa 70 mm). <i class="lvl" style="margin-left:8px">●●●</i></div>
+</div>
+</div>
+</section>
+
+<!-- 11 Transfer 2 -->
 <section class="slide" data-min="12" data-notes="Board: Säulen antippen zeigt den Wert, SuS lesen Werte vor dem Beschreiben ab. Doppelstunde: 5 Min. allein, 3 Min. Paarvergleich, 4 Min. Plenum (2 bis 3 Paare tragen vor, Klasse ergänzt). Transfer für alle, neuer Fall. Einzelarbeit, dann Paarvergleich. Werte im Diagramm sind erfunden (eigene Zeichnung). a) ●○○, b) ●●○. Fertig: Aufgabe c) vorziehen. Vorlesen von M1 anbieten (LRS). Antworten dürfen kurz sein.">
-<p class="phase">Transfer 1 · Neuer Fall</p>
+<p class="phase">Transfer 2 · Neuer Fall</p>
 <h1 class="k">Reisbauern warten auf den Regen</h1>
 <span class="badge">12 Min. · allein, Partner, Plenum</span>
 <div class="gr">
@@ -203,11 +277,11 @@
 </div>
 </section>
 
-<!-- 7 Transfer 2 -->
-<section class="slide" data-min="12" data-notes="Board: SuS ziehen oder tippen die Karten in die Felder (kein richtig oder falsch, es zählt die Begründung). Danach Blitzlicht: Warum hast du B dorthin gelegt? Basis: Aufgabe 1 und eine Maßnahme mit Grund. Regel: Aufgabe 2. Erweiterung: Aufgabe 3. Beutelsbacher Konsens: keine Lösung vorgeben. 6 Min. Board und Paar, 4 Min. Heftnotiz, 2 Min. Blitzlicht.">
-<p class="phase">Transfer 2 · Beurteilen</p>
+<!-- 12 Transfer 3 -->
+<section class="slide" data-min="10" data-notes="Board: SuS ziehen oder tippen die Karten in die Felder (kein richtig oder falsch, es zählt die Begründung). Danach Blitzlicht: Warum hast du B dorthin gelegt? Basis: Aufgabe 1 und eine Maßnahme mit Grund. Regel: Aufgabe 2. Erweiterung: Aufgabe 3. Beutelsbacher Konsens: keine Lösung vorgeben. 6 Min. Board und Paar, 4 Min. Heftnotiz, 2 Min. Blitzlicht.">
+<p class="phase">Transfer 3 · Beurteilen</p>
 <h1 class="k">Was können die Bauern tun?</h1>
-<span class="badge">12 Min. · Board, Paar, Blitzlicht</span>
+<span class="badge">10 Min. · Board, Paar, Blitzlicht</span>
 <div data-sortieren>
 <p class="task s"><span class="snr">1</span><span><b>Ordne</b> die Maßnahmen am Board in die Felder ein. Ziehe die Karte oder tippe sie an.</span><i class="lvl">●○○</i></p>
 <div class="pool"><div class="ks"><span>A · Später säen</span><small>kostet nichts</small></div><div class="ks"><span>B · Brunnen nutzen</span><small>kostet Geld und Strom</small></div><div class="ks"><span>C · Wasser speichern</span><small>Becken bauen dauert</small></div><div class="ks"><span>D · Hirse statt Reis</span><small>braucht weniger Wasser</small></div></div>
@@ -220,15 +294,15 @@
 </section>
 
 <!-- 8b Produkt -->
-<section class="slide" data-min="12" data-notes="Produkt: 4er-Gruppen schreiben eine Empfehlung für das Dorf (Heft oder Blatt, Foto/Abschrift der Kernsätze bleibt bei der Gruppe). Danach stimmt das Board ab (nächste Folie). Basis: Maßnahme wählen, Satzbaustein ergänzen. Erweiterung: zwei Perspektiven. Keine Namen von SuS erfassen. 3 Min. Planen, 7 Min. Schreiben, 2 Min. Prüfen.">
-<p class="phase">Transfer 3 · Produkt</p>
+<section class="slide" data-min="6" data-notes="Produkt: 4er-Gruppen schreiben eine Empfehlung für das Dorf (Heft oder Blatt, Foto/Abschrift der Kernsätze bleibt bei der Gruppe). Danach stimmt das Board ab (nächste Folie). Basis: Maßnahme wählen, Satzbaustein ergänzen. Erweiterung: zwei Perspektiven. Keine Namen von SuS erfassen. 1 Min. Wählen, 4 Min. Schreiben, 1 Min. Prüfen.">
+<p class="phase">Transfer 4 · Produkt</p>
 <h1 class="k">Unsere Empfehlung für das Dorf</h1>
-<span class="badge">12 Min. · 4er-Gruppen</span>
+<span class="badge">6 Min. · 4er-Gruppen</span>
 <div class="gr">
 <div class="mint pad">
-<p class="task"><span class="snr">1</span><span><b>Wählt</b> eine Maßnahme aus A bis D. <small>3 Min.</small></span><i class="lvl">●○○</i></p>
-<p class="task"><span class="snr">2</span><span><b>Empfehlt</b> sie dem Dorf in drei Sätzen. <b>Begründet</b> mit Kosten, Wirkung und Zeit. <small>7 Min.</small></span><i class="lvl">●●○</i></p>
-<p class="task"><span class="snr">3</span><span><b>Prüft</b>, ob eure Begründung zum späten Regen passt. <small>2 Min.</small></span><i class="lvl">●●○</i></p>
+<p class="task"><span class="snr">1</span><span><b>Wählt</b> eine Maßnahme aus A bis D. <small>1 Min.</small></span><i class="lvl">●○○</i></p>
+<p class="task"><span class="snr">2</span><span><b>Empfehlt</b> sie dem Dorf in drei Sätzen. <b>Begründet</b> mit Kosten, Wirkung und Zeit. <small>4 Min.</small></span><i class="lvl">●●○</i></p>
+<p class="task"><span class="snr">3</span><span><b>Prüft</b>, ob eure Begründung zum späten Regen passt. <small>1 Min.</small></span><i class="lvl">●●○</i></p>
 </div>
 <div>
 <div class="kasten" contenteditable="true" aria-label="Empfehlung" style="min-height:190px"></div>
@@ -239,43 +313,32 @@
 </section>
 
 <!-- 8c Abstimmung -->
-<section class="slide" data-min="9" data-notes="Abstimmung am Board: Jede Gruppe kommt und tippt einen Strich für ihre Maßnahme (je Gruppe ein Strich). Danach Begründungsrunde: je eine Gruppe pro Maßnahme mit Stimmen, dann Gegenargument durch eine andere Gruppe. Beutelsbacher Konsens: mehrere Ergebnisse sind in Ordnung, die Klasse einigt sich nicht erzwungen. Es werden keine Stimmen gespeichert.">
+<section class="slide" data-min="5" data-notes="Abstimmung am Board: Jede Gruppe kommt und tippt einen Strich für ihre Maßnahme (je Gruppe ein Strich). Danach Begründungsrunde: je eine Gruppe pro Maßnahme mit Stimmen, dann Gegenargument durch eine andere Gruppe. Beutelsbacher Konsens: mehrere Ergebnisse sind in Ordnung, die Klasse einigt sich nicht erzwungen. Es werden keine Stimmen gespeichert.">
 <p class="phase">Sicherung · Abstimmung am Board</p>
 <h1 class="k">Was empfiehlt die Klasse?</h1>
-<span class="badge">9 Min. · Board, Plenum</span>
+<span class="badge">5 Min. · Board, Plenum</span>
 <div class="gr">
 <div class="mint pad">
-<p class="task"><span class="snr">1</span><span><b>Tippt</b> am Board einen Strich für eure Maßnahme. <small>2 Min.</small></span><i class="lvl">●○○</i></p>
-<p class="task"><span class="snr">2</span><span><b>Begründet</b> eure Wahl vor der Klasse. <small>4 Min.</small></span><i class="lvl">●●○</i></p>
-<p class="task"><span class="snr">3</span><span><b>Nennt</b> ein Gegenargument zu einer anderen Maßnahme. <small>3 Min.</small></span><i class="lvl">●●●</i></p>
+<p class="task"><span class="snr">1</span><span><b>Tippt</b> am Board einen Strich für eure Maßnahme. <small>1 Min.</small></span><i class="lvl">●○○</i></p>
+<p class="task"><span class="snr">2</span><span><b>Begründet</b> eure Wahl vor der Klasse. <small>2 Min.</small></span><i class="lvl">●●○</i></p>
+<p class="task"><span class="snr">3</span><span><b>Nennt</b> ein Gegenargument zu einer anderen Maßnahme. <small>2 Min.</small></span><i class="lvl">●●●</i></p>
 </div>
 <div><p class="tl">Unsere Empfehlungen (antippen = Strich):</p><div class="tally" data-strich style="grid-template-columns:repeat(2,1fr)"><div class="tc"><span class="tn">0</span><span>A · Später säen</span><button class="tm" title="Strich zurück" aria-label="Strich zurück">−</button></div><div class="tc"><span class="tn">0</span><span>B · Brunnen nutzen</span><button class="tm" title="Strich zurück" aria-label="Strich zurück">−</button></div><div class="tc"><span class="tn">0</span><span>C · Wasser speichern</span><button class="tm" title="Strich zurück" aria-label="Strich zurück">−</button></div><div class="tc"><span class="tn">0</span><span>D · Hirse statt Reis</span><button class="tm" title="Strich zurück" aria-label="Strich zurück">−</button></div></div>
 <div class="shilfe" style="margin-top:6px;font-size:18px;padding:6px 12px"><b>Satzbausteine</b> · Ich stimme für …, weil … · Dagegen spricht, dass … · Ich finde …, weil …</div></div>
 </div>
 </section>
 
-<!-- 9 Leitfrage -->
-<section class="slide" data-min="5" data-notes="Die Klasse beantwortet ihre Leitfrage mündlich im Paar, dann 2 bis 3 Antworten im Plenum. Als Hefteintrag in 2 Sätzen festhalten. Gibt es Zeitnot, entfällt die Plenumsrunde.">
-<p class="phase">Sicherung · Leitfrage</p>
-<h1 class="k">Unsere Frage beantworten</h1>
-<span class="badge">5 Min. · allein, Partner, Plenum</span>
-<div class="mint pad" style="margin-bottom:10px"><p class="lf" style="margin:0">Unsere Frage: <span data-leitfrage></span></p></div>
-<p class="task s"><span class="snr">1</span><span><b>Beantworte</b> unsere Frage in zwei Sätzen. <b>Nutze</b> den Südwestmonsun und die Maßnahmen der Bauern.</span><i class="lvl">●●○</i></p>
-<div class="kasten" contenteditable="true" aria-label="Antwort" style="min-height:130px"></div>
-<div class="shilfe" style="margin-top:12px"><b>Satzbausteine</b><br>Der Südwestmonsun bringt … Kommt er zu spät, dann … Die Bauern können …</div>
-</section>
-
-<!-- 9 Exit -->
-<section class="slide" data-min="5" data-notes="Exit-Ticket: Selbsteinschätzung, nichts wird gespeichert. Offene Punkte für die nächste Stunde notieren.">
+<!-- 10 Reflexion -->
+<section class="slide" data-min="4" data-notes="Exit-Ticket: Zettel beim Rausgehen abgeben oder Foto der Antworten. Die Selbsteinschätzung wird nicht gespeichert. Offene Punkte für die nächste Stunde notieren.">
 <p class="phase">Reflexion · Exit-Ticket</p>
 <h1 class="k">Was kann ich jetzt?</h1>
-<span class="badge">5 Min. · allein</span>
+<span class="badge">4 Min. · allein</span>
 <div data-selbst>
+<div class="sb"><span class="t">Ich kann <b>beschreiben</b>, wie der Monsun im Sommer und im Winter weht.</span><span class="st"><button aria-pressed="false">kann ich</button><button aria-pressed="false">fast</button><button aria-pressed="false">noch nicht</button></span></div>
 <div class="sb"><span class="t">Ich kann <b>erklären</b>, warum der Südwestmonsun Regen bringt.</span><span class="st"><button aria-pressed="false">kann ich</button><button aria-pressed="false">fast</button><button aria-pressed="false">noch nicht</button></span></div>
-<div class="sb"><span class="t">Ich kann <b>beschreiben</b>, was ein später Monsun für Bauern bedeutet.</span><span class="st"><button aria-pressed="false">kann ich</button><button aria-pressed="false">fast</button><button aria-pressed="false">noch nicht</button></span></div>
-<div class="sb"><span class="t">Ich kann Maßnahmen <b>beurteilen</b> und meine Wahl <b>begründen</b>.</span><span class="st"><button aria-pressed="false">kann ich</button><button aria-pressed="false">fast</button><button aria-pressed="false">noch nicht</button></span></div>
+<div class="sb"><span class="t">Ich kann ein Klimadiagramm <b>auswerten</b> und die Regenzeit <b>erkennen</b>.</span><span class="st"><button aria-pressed="false">kann ich</button><button aria-pressed="false">fast</button><button aria-pressed="false">noch nicht</button></span></div>
 </div>
-<p class="lead s" style="margin-top:14px"><b>Schreibe</b> eine Frage auf, die für dich noch offen ist.</p>
+<p class="lead s" style="margin-top:14px"><b>Schreibe</b> eine Frage auf, die für dich noch offen ist. <i class="lvl">●○○</i></p>
 <div class="kasten" contenteditable="true" aria-label="Offene Frage" style="min-height:80px"></div>
 </section>
 
@@ -286,25 +349,79 @@
 </div>
 </div>
 
-<!-- ENTWURF: bitte fachlich gegenlesen. -->
+<!-- Spielinhalte für die Belohnungsspiele. Nur Inhalte dieser Stunde.
+     ENTWURF: bitte fachlich gegenlesen. Erst mit "geprueft": true erscheinen die Begriffe auf der Seite begriffe/. -->
 <script type="application/json" id="lp-spiel-daten">
 {
- "titel": "Monsun: Wirkungskette und Folgen",
+ "titel": "Monsun in Indien",
  "geprueft": false,
  "paare": [
+  ["Monsun", "Wind, der im Jahr seine Richtung wechselt", "Mon-sun"],
   ["Südwestmonsun", "Sommerwind, der feuchte Luft vom Meer zum Land bringt", "Süd-west-mon-sun"],
   ["Nordostmonsun", "Winterwind, der trockene Luft vom Land zum Meer bringt", "Nord-ost-mon-sun"],
   ["Regenzeit", "Zeit im Jahr mit sehr viel Regen", "Re-gen-zeit"],
   ["Trockenzeit", "Zeit im Jahr mit kaum Regen", "Tro-cken-zeit"],
-  ["Wirkungskette", "Folge von Ursachen und Wirkungen, die zusammenhängen", "Wir-kungs-ket-te"],
-  ["Maßnahme", "Handlung, mit der man ein Problem lösen will", "Maß-nah-me"]
+  ["Tief", "Gebiet mit niedrigem Luftdruck, dort steigt Luft auf", "Tief"],
+  ["Klimadiagramm", "Diagramm mit Niederschlag und Temperatur je Monat", "Kli-ma-dia-gramm"],
+  ["Gebirge", "Hohe Berge, an denen feuchte Luft aufsteigt und abregnet", "Ge-bir-ge"]
  ],
  "spiele": ["memory", "quiz", "zuordnen"]
 }
 </script>
+<script>/* Do Now: Diagramm-Detektiv. Säulen antippen, Rückmeldung mit Wert, Verlauf als Linie. Nichts wird gespeichert. */
+(function(){
+  var box=document.querySelector("[data-detektiv]"),feld=document.querySelector("[data-detektiv-feld]");if(!box||!feld)return;
+  var svg=box.querySelector("svg"),bars=[].slice.call(svg.querySelectorAll(".kd-b"));
+  var MON=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+  var WERT=[40,30,35,45,60,80,100,90,60,50,50,45];
+  var FRAGEN=[
+    {t:"<b>Tippe</b> den Monat mit dem meisten Niederschlag an.",ok:[6]},
+    {t:"<b>Tippe</b> den Monat mit dem wenigsten Niederschlag an.",ok:[1]},
+    {t:"<b>Tippe</b> einen Monat an, in dem mehr als 60 mm fallen.",ok:[5,6,7]}];
+  var NS="http://www.w3.org/2000/svg",nr=0,fertig=false;
+  var auftrag=feld.querySelector(".dd-auftrag"),rm=feld.querySelector(".dd-rm");
+  function x(i){var b=bars[i];return +b.getAttribute("x")+ +b.getAttribute("width")/2}
+  function y(i){return +bars[i].getAttribute("y")}
+  function wert(i){
+    var alt=svg.querySelector('.dd-wert[data-i="'+i+'"]');if(alt)return;
+    var t=document.createElementNS(NS,"text");t.setAttribute("x",x(i));t.setAttribute("y",y(i)-6);t.setAttribute("text-anchor","middle");
+    t.setAttribute("class","dd-wert neu");t.setAttribute("data-i",i);t.textContent=WERT[i];svg.appendChild(t);
+  }
+  function frage(n){
+    nr=n;fertig=false;auftrag.innerHTML=FRAGEN[n].t;rm.textContent="";
+    bars.forEach(function(b){b.classList.remove("dd-ok","dd-nein")});
+    [].forEach.call(svg.querySelectorAll(".dd-wert"),function(t){t.remove()});
+  }
+  function tipp(i){
+    if(fertig)return;var f=FRAGEN[nr];wert(i);
+    if(f.ok.indexOf(i)>=0){bars[i].classList.add("dd-ok");fertig=true;rm.textContent="Richtig: "+MON[i]+", "+WERT[i]+" mm.";}
+    else{bars[i].classList.add("dd-nein");rm.textContent=MON[i]+": "+WERT[i]+" mm. Versuche es noch einmal.";}
+  }
+  bars.forEach(function(b,i){
+    b.setAttribute("tabindex","0");b.setAttribute("role","button");b.setAttribute("aria-label",MON[i]+", Säule antippen");
+    b.addEventListener("click",function(e){e.stopPropagation();tipp(i)});
+    b.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();tipp(i)}});
+  });
+  function verlauf(){
+    [].forEach.call(svg.querySelectorAll(".dd-kurve,.dd-etikett"),function(e){e.remove()});
+    var d=bars.map(function(b,i){return(i?"L":"M")+x(i).toFixed(1)+" "+y(i)}).join(" ");
+    var p=document.createElementNS(NS,"path");p.setAttribute("d",d);p.setAttribute("class","dd-kurve");svg.appendChild(p);
+    var len=Math.ceil(p.getTotalLength());p.style.strokeDasharray=len;p.style.setProperty("--len",len);void p.getBoundingClientRect();p.classList.add("an");
+    [["wenig",x(1)+18,165,"middle"],["steigt",x(4)+4,125,"end"],["am meisten",x(6),32,"middle"],["sinkt",x(8)+10,120,"start"]].forEach(function(e,k){
+      var t=document.createElementNS(NS,"text");
+      t.setAttribute("x",e[1]);t.setAttribute("y",e[2]);t.setAttribute("text-anchor",e[3]);t.setAttribute("class","dd-etikett an");
+      t.style.setProperty("--lp-d",(0.5+k*0.6)+"s");t.textContent=e[0];svg.appendChild(t);
+    });
+  }
+  feld.querySelector("[data-dd-weiter]").addEventListener("click",function(){frage((nr+1)%FRAGEN.length)});
+  feld.querySelector("[data-dd-verlauf]").addEventListener("click",verlauf);
+  feld.querySelector("[data-dd-neu]").addEventListener("click",function(){frage(0);[].forEach.call(svg.querySelectorAll(".dd-kurve,.dd-etikett"),function(e){e.remove()})});
+  frage(0);
+})();
+</script>
+<script>(function(){var b=document.querySelector("[data-tippwert]");if(!b)return;var svg=b.querySelector("svg"),NS="http://www.w3.org/2000/svg";[].forEach.call(svg.querySelectorAll("rect[data-w]"),function(r){r.setAttribute("tabindex","0");r.setAttribute("role","button");r.setAttribute("aria-label",r.getAttribute("data-m")+", Wert anzeigen");function z(e){e.stopPropagation();var id=r.getAttribute("data-m"),alt=svg.querySelector('text[data-i="'+id+'"]');if(alt){alt.remove();return}var t=document.createElementNS(NS,"text");t.setAttribute("x",+r.getAttribute("x")+20);t.setAttribute("y",+r.getAttribute("y")-4);t.setAttribute("text-anchor","middle");t.setAttribute("class","kd-w");t.setAttribute("data-i",id);t.textContent=r.getAttribute("data-w");svg.appendChild(t)}r.addEventListener("click",z);r.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();z(e)}})})})();</script>
 <script src="../../../../../assets/js/stunde.js" defer></script>
 <script src="../../../../../assets/js/impulsfilm.js" defer></script>
 <script src="../../../../../assets/js/praesentation.js" defer></script>
-<script>(function(){var b=document.querySelector("[data-tippwert]");if(!b)return;var svg=b.querySelector("svg"),NS="http://www.w3.org/2000/svg";[].forEach.call(svg.querySelectorAll("rect[data-w]"),function(r){r.setAttribute("tabindex","0");r.setAttribute("role","button");r.setAttribute("aria-label",r.getAttribute("data-m")+", Wert anzeigen");function z(e){e.stopPropagation();var id=r.getAttribute("data-m"),alt=svg.querySelector('text[data-i="'+id+'"]');if(alt){alt.remove();return}var t=document.createElementNS(NS,"text");t.setAttribute("x",+r.getAttribute("x")+20);t.setAttribute("y",+r.getAttribute("y")-4);t.setAttribute("text-anchor","middle");t.setAttribute("class","kd-w");t.setAttribute("data-i",id);t.textContent=r.getAttribute("data-w");svg.appendChild(t)}r.addEventListener("click",z);r.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();z(e)}})})})();</script>
 </body>
 </html>
