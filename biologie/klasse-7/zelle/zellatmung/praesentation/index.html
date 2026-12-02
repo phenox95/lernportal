@@ -19,20 +19,21 @@
 .eqzeile{flex-wrap:wrap}.eqzeile .eqt{flex:none}
 .m1{font-size:21px;line-height:1.4}.m1 p{margin:0 0 8px;display:grid;grid-template-columns:30px 1fr}.m1 .abs{font-weight:500;color:var(--g)}
 .m1 p.quelle{display:block;font-size:16px;color:var(--ink3);margin:2px 0 0}.m1 p.vl{display:flex;gap:12px;align-items:center;margin:8px 0 0}.vorl{font-size:17px;padding:6px 14px}
-.mv-grid{display:grid;grid-template-columns:790px 1fr;gap:26px;align-items:start}.mv-grid svg{width:100%;height:auto;display:block}
+.mv-grid{display:grid;grid-template-columns:790px 1fr;gap:26px;align-items:start}.mv-grid svg{width:100%;height:auto;display:block}.mvb svg{max-height:316px;margin:0 auto}
 .mv-ctl{display:flex;flex-direction:column;gap:10px}
 html:not(.lp-lesen) .mvb.start .nach{opacity:0}.mvb .nach{transition:opacity .6s}
 @media(prefers-reduced-motion:reduce){.mvb .nach{transition:none}}
 .b:disabled{opacity:.45;cursor:default}
-.tf{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
-.tk{border:2px solid var(--g);border-radius:16px;padding:12px 20px;background:#fff}
-.tk .ct{margin:0;font-size:30px;font-weight:500;color:var(--g)}.tk .ort{font-size:20px;color:var(--ink3);margin:0 0 8px}
-.tk .gl{font-size:24px;line-height:1.4;margin:0}.tk .gl b{color:var(--g)}
-.zkr{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:10px}
-.zkr p{margin:0;font-size:21px;line-height:1.35;padding:8px 14px;border-left:6px solid var(--g);background:var(--mint);border-radius:0 12px 12px 0}
-.zbk{margin-top:10px;font-size:22px;line-height:1.35;padding:10px 20px;border:2px dashed var(--g);border-radius:14px}
-.zbk .antw{margin:6px 0 0}
-.vgl-t{width:100%}.vgl-t td.fill{min-height:50px}
+.vgl-t td{padding:2px 8px;font-size:20px;vertical-align:top}.vgl-t td .eig{min-height:26px;outline:none;padding:0 4px}.vgl-t td .eig:focus-visible{outline:3px solid var(--y);outline-offset:-3px}
+.vgl-t .lsg-box{font-size:16px;margin:0;padding:1px 8px}
+.faden{position:absolute;left:420px;top:42px;display:flex;align-items:center;gap:4px}
+.faden i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:999px;border:1.5px solid var(--ink3);font-size:14px;color:var(--ink2)}
+.faden i.ok{background:var(--g);border-color:var(--g);color:#fff}
+.faden i.jetzt{background:var(--dk);border-color:var(--dk);color:#fff;padding:0 12px;font-size:16px;height:30px}
+.leit{display:none;position:absolute;left:690px;bottom:20px;width:480px;margin:0;font-size:17px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.leit.hat{display:block}
+html.lp-lesen-schmal .faden,html.lp-lesen-schmal .leit{position:static;margin:0 0 10px;width:auto;flex-wrap:wrap;white-space:normal}
+.cl .cp{font-size:21px;padding:8px 14px}.aufg2 .task{font-size:19px;margin:0 0 4px}.aufg2 .cl .cp{font-size:17px;padding:3px 10px;gap:10px}.aufg2 .cp::before{width:24px;height:24px;line-height:20px}.aufg2 .cz{font-size:17px;margin:2px 0 0}.aufg2 .lz{min-height:32px;font-size:15px}
+.vgl-t{width:100%}
 .aufg2{background:var(--mint);border-radius:14px;padding:10px 16px;margin:0 0 12px}.aufg2 .task{margin:0 0 6px}
 .cb input{width:22px;height:22px;vertical-align:middle;margin-right:6px}
 .eigen{min-height:44px;background:#fff;border:2px dashed var(--g);border-radius:10px;padding:4px 12px;font-size:20px;line-height:1.3;outline:none;margin:4px 0 8px}
@@ -59,7 +60,7 @@ html:not(.lp-lesen) .mvb.start .nach{opacity:0}.mvb .nach{transition:opacity .6s
 <div class="ctl"><button class="b chk">Prüfen</button><button class="b sec rst">Neu</button><button class="b lsg" style="background:var(--y);color:var(--ink)">Lösung</button><span class="fb"></span></div></div>
 </section>
 
-<section class="slide" data-film data-folge data-min="2">
+<section class="slide" data-faden="1" data-film data-folge data-min="2">
 <p class="phase" data-ph="im">Einstieg · Impuls</p>
 <h1 class="k">Impuls</h1>
 <span class="badge">Plenum · wir sehen genau hin</span>
@@ -95,18 +96,18 @@ html:not(.lp-lesen) .mvb.start .nach{opacity:0}.mvb .nach{transition:opacity .6s
 <div class="im-txt"><p>Seit Freitag verschlossen.</p><p>In jeder Kanne liegen gleich viele Erbsen.</p><p>Der Raum hat 20 °C.</p></div></div>
 </section>
 
-<section class="slide" data-min="3">
+<section class="slide" data-faden="1" data-min="3">
 <p class="phase" data-ph="im">Einstieg · Fragenentwicklung</p>
 <h1 class="k">Eure Fragen</h1>
 <span class="badge">3 Min. · Plenum</span>
 <div data-fragenfeld></div>
 </section>
 
-<section class="slide" data-min="3">
-<p class="phase" data-ph="er">Erarbeitung 1 · Versuch auswerten</p>
+<section class="slide" data-faden="2" data-min="3">
+<p class="phase" data-ph="er">Erarbeitung · Beobachten</p>
 <h1 class="k">M1: Keimlinge im geschlossenen Glas</h1>
 <span class="badge">3 Min. · allein, im Heft</span>
-<div class="mv-grid"><div class="frame mvb start" style="padding:6px"><svg viewBox="0 0 880 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Versuch in zwei Bildern. Links Beginn: Glas mit Keimlingen und einer Schale mit klarem Kalkwasser. Rechts nach einem Tag: Das Kalkwasser ist milchig, eine Kerze im Glas ist erloschen.">
+<div class="mv-grid"><div><div class="frame mvb start" style="padding:6px"><svg viewBox="0 0 880 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Versuch in zwei Bildern. Links Beginn: Glas mit Keimlingen und einer Schale mit klarem Kalkwasser. Rechts nach einem Tag: Das Kalkwasser ist milchig, eine Kerze im Glas ist erloschen.">
 <rect width="880" height="420" fill="#fff"/>
 <g font-family="Andika,Verdana,sans-serif" fill="#1B2A24">
 <g>
@@ -134,17 +135,17 @@ html:not(.lp-lesen) .mvb.start .nach{opacity:0}.mvb .nach{transition:opacity .6s
 <text x="660" y="364" text-anchor="middle" font-size="22">Kalkwasser: milchig</text>
 <text x="660" y="394" text-anchor="middle" font-size="22">Kerzentest: Flamme erloschen</text>
 </g>
-</g></svg></div>
+</g></svg></div><p class="task s" style="margin-top:10px"><span class="snr">Z1</span><span><b>Halte</b> fest, was wir jetzt wissen.</span><i class="lvl">●●○ E</i></p><div class="eigen" contenteditable="true" role="textbox" aria-label="Zwischenergebnis Z1" data-ph="Im Glas entsteht … und … wird verbraucht."></div></div>
 <div class="mv-ctl"><button class="b" id="mvNach" type="button">Nach 1 Tag zeigen</button>
 <p class="task s"><span class="snr">A1</span><span><b>Werte</b> M1 <b>aus</b>: Welcher Stoff entsteht im Glas? Welcher Stoff wird verbraucht?</span><i class="lvl">●○○ D</i></p>
 <div class="shilfe" style="font-size:19px;padding:8px 14px"><b>Hilfe:</b> Kalkwasser wird mit Kohlenstoffdioxid milchig. Eine Kerze brennt nur mit Sauerstoff.</div>
 <button class="lz" data-lz>Lösung A1</button><div class="lz-box">Es entsteht <b>Kohlenstoffdioxid</b>, denn das Kalkwasser wird milchig. <b>Sauerstoff</b> wird verbraucht, denn die Kerze erlischt.</div></div></div>
 </section>
 
-<section class="slide" data-min="4">
-<p class="phase" data-ph="er">Erarbeitung 1 · Lesen</p>
+<section class="slide" data-faden="3" data-min="4">
+<p class="phase" data-ph="er">Erarbeitung · Lesen</p>
 <h1 class="k">M2: Was passiert in der Zelle?</h1>
-<span class="badge">4 Min. · allein, oder Tandem liest vor</span>
+<span class="badge">4 Min. · allein oder im Tandem</span>
 <div class="split" style="grid-template-columns:1.12fr 1fr;gap:26px">
 <div><div class="frame m1"><p><span class="abs">1</span><span>Alle lebenden Zellen brauchen Energie. Sie brauchen Energie zum Wachsen und zum Bewegen. Die Zelle gewinnt Energie aus <b>Traubenzucker</b>.</span></p><p><span class="abs">2</span><span>Dazu baut die Zelle den Traubenzucker ab. Das geschieht in den <b>Mitochondrien</b>. Die Mitochondrien brauchen dafür <b>Sauerstoff</b>. Dabei entstehen <b>Kohlenstoffdioxid</b> und <b>Wasser</b>.</span></p><p><span class="abs">3</span><span>Außerdem wird <b>Energie</b> frei. Die Zelle nutzt einen Teil der Energie. Der andere Teil wird als Wärme abgegeben. Den ganzen Vorgang nennt man <b>Zellatmung</b>.</span></p><p><span class="abs">4</span><span>Zellatmung läuft in allen lebenden Zellen ab. Sie braucht kein Licht. Sie läuft am Tag und in der Nacht.</span></p><p class="quelle">Eigener Text.</p>
 </div></div>
@@ -152,11 +153,11 @@ html:not(.lp-lesen) .mvb.start .nach{opacity:0}.mvb .nach{transition:opacity .6s
 <p class="task s"><span class="snr">A3</span><span><b>Nenne</b> den Ort der Zellatmung in der Zelle.</span><i class="lvl">●○○ D</i></p>
 <button class="lz" data-lz>Lösung A3</button><div class="lz-box">Die Zellatmung läuft in den <b>Mitochondrien</b> ab (Absatz 2).</div>
 <p class="vl" style="display:flex;gap:12px;align-items:center;margin:14px 0 0"><button class="b sec vorl" type="button">M2 vorlesen</button><span class="tip" style="margin:0">oder: Dein Tandem liest vor.</span></p>
-<div class="shilfe" style="font-size:18px;padding:8px 12px;margin-top:12px"><b>Wortspeicher:</b> Zell-at-mung · Mi-to-chond-ri-um · Trau-ben-zu-cker · Koh-len-stoff-di-oxid</div></div></div>
+<div class="shilfe" style="font-size:18px;padding:8px 12px;margin-top:12px"><b>Wortspeicher:</b> Zell-at-mung · Mi-to-chond-ri-um · Trau-ben-zu-cker · Koh-len-stoff-di-oxid</div><p class="task s" style="margin-top:12px"><span class="snr">Z2</span><span><b>Halte</b> fest, was wir jetzt wissen.</span><i class="lvl">●●○ E</i></p><div class="eigen" contenteditable="true" role="textbox" aria-label="Zwischenergebnis Z2" data-ph="Die Zelle gewinnt Energie aus … mit … in den …"></div></div></div>
 </section>
 
-<section class="slide" data-min="5">
-<p class="phase" data-ph="er">Erarbeitung 1 · Gleichung</p>
+<section class="slide" data-faden="4" data-min="5">
+<p class="phase" data-ph="er">Erarbeitung · Gleichung</p>
 <h1 class="k">Die Wortgleichung der Zellatmung</h1>
 <span class="badge">5 Min. · allein, dann zu zweit</span>
 <div data-zuordnen><p class="task s"><span class="snr">A4</span><span><b>Stelle</b> die Wortgleichung der Zellatmung <b>auf</b>. Nutze M1 und M2.</span><i class="lvl">●●○ E</i></p>
@@ -167,8 +168,8 @@ html:not(.lp-lesen) .mvb.start .nach{opacity:0}.mvb .nach{transition:opacity .6s
 <div class="shilfe" style="margin-top:12px;font-size:20px"><b>Hilfe ●○○:</b> Was geht in die Zelle hinein? Lies Absatz 1 und 2. Was entsteht? Lies Absatz 2 und 3.<br><b>Satzanfang:</b> Die Zelle braucht … und … und bildet …</div></div>
 </section>
 
-<section class="slide" data-min="5">
-<p class="phase" data-ph="er">Erarbeitung 1 · Beschriften</p>
+<section class="slide" data-faden="5" data-min="5">
+<p class="phase" data-ph="er">Erarbeitung · Ort</p>
 <h1 class="k">M3: Wo liegt das Mitochondrium?</h1>
 <span class="badge">5 Min. · allein, dann zu zweit</span>
 <div data-zuordnen><div class="split" style="grid-template-columns:1.6fr 1fr;gap:30px">
@@ -185,7 +186,7 @@ html:not(.lp-lesen) .mvb.start .nach{opacity:0}.mvb .nach{transition:opacity .6s
 <line x1="615" y1="75" x2="567" y2="75" stroke="#1B2A24" stroke-width="3.5" marker-end="url(#zap)"/>
 <line x1="615" y1="265" x2="571" y2="266" stroke="#1B2A24" stroke-width="3.5" marker-end="url(#zap)"/>
 <g font-family="Andika,Verdana,sans-serif" font-weight="700" font-size="19" fill="#1B2A24" text-anchor="middle"><circle cx="281" cy="75" r="15" fill="#fff" stroke="#1B2A24" stroke-width="2.5"/><text x="281" y="81.5">1</text><circle cx="281" cy="265" r="15" fill="#fff" stroke="#1B2A24" stroke-width="2.5"/><text x="281" y="271.5">2</text><circle cx="630" cy="75" r="15" fill="#fff" stroke="#1B2A24" stroke-width="2.5"/><text x="630" y="81.5">3</text><circle cx="630" cy="265" r="15" fill="#fff" stroke="#1B2A24" stroke-width="2.5"/><text x="630" y="271.5">4</text></g>
-</svg><div class="dz ov" data-ans="Zellkern" style="left:14.5%;top:24%;width:196px"></div><div class="dz ov" data-ans="Zellwand" style="left:14.5%;top:76.2%;width:196px"></div><div class="dz ov" data-ans="Chloroplast" style="left:85.5%;top:24%;width:196px"></div><div class="dz ov" data-ans="Mitochondrium" style="left:85.5%;top:76.2%;width:196px"></div></div></div>
+</svg><div class="dz ov" data-ans="Zellkern" style="left:14.5%;top:24%;width:196px"></div><div class="dz ov" data-ans="Zellwand" style="left:14.5%;top:76.2%;width:196px"></div><div class="dz ov" data-ans="Chloroplast" style="left:85.5%;top:24%;width:196px"></div><div class="dz ov" data-ans="Mitochondrium" style="left:85.5%;top:76.2%;width:196px"></div></div><p class="task s" style="margin-top:12px"><span class="snr">Z3</span><span><b>Halte</b> fest, was wir jetzt wissen.</span><i class="lvl">●●○ E</i></p><div class="eigen" contenteditable="true" role="textbox" aria-label="Zwischenergebnis Z3" data-ph="Die Zellatmung läuft in den … einer Zelle."></div></div>
 <div><p class="task s"><span class="snr">A5</span><span><b>Beschrifte</b> die Pfeile 1 bis 4 im Heft.</span><i class="lvl">●○○ D</i></p>
 <p class="tip" style="margin:0 0 4px">Danach prüfen wir hier: Wörter in die Felder ziehen oder antippen.</p>
 <div class="bank"><span class="dg">Zellwand</span><span class="dg">Chloroplast</span><span class="dg">Zellkern</span><span class="dg">Mitochondrium</span></div>
@@ -193,65 +194,65 @@ html:not(.lp-lesen) .mvb.start .nach{opacity:0}.mvb .nach{transition:opacity .6s
 <div class="shilfe" style="font-size:18px;padding:8px 12px;margin-top:10px"><b>Tipp:</b> Das Mitochondrium nennt man auch „Kraftwerk der Zelle“. Auch Pflanzenzellen haben Mitochondrien.</div></div></div></div>
 </section>
 
-<section class="slide" data-min="6">
-<p class="phase" data-ph="si">Sicherung · Tafelbild</p>
-<h1 class="k">Fotosynthese und Zellatmung</h1>
-<span class="badge">6 Min. · Plenum, Pfeil vor deckt auf</span>
-<div data-aufbau>
-<div class="tf">
-<div class="tk"><p class="ct">Fotosynthese</p><p class="ort">im Chloroplast · nur mit Licht</p><p class="gl"><b>Kohlenstoffdioxid + Wasser</b><br>→ <b>Traubenzucker + Sauerstoff</b></p></div>
-<div class="tk" data-s="1"><p class="ct">Zellatmung</p><p class="ort">im Mitochondrium · Tag und Nacht</p><p class="gl"><b>Traubenzucker + Sauerstoff</b><br>→ <b>Kohlenstoffdioxid + Wasser + Energie</b></p></div></div>
-<div class="zkr" data-s="2"><p>Die Fotosynthese bildet Traubenzucker und Sauerstoff. Die Zellatmung braucht beide.</p><p>Die Zellatmung bildet Kohlenstoffdioxid und Wasser. Die Fotosynthese braucht beide.</p></div>
-<div class="zbk" data-s="3"><b>Zurück zum Impuls:</b> Unsere Frage war: <b data-leitfrage></b><br>Woher kam die Wärme in Kanne A?</div>
-<div class="zbk antw" data-s="4" style="border-style:solid;background:var(--mint)">Die keimenden Erbsen betreiben Zellatmung. Dabei wird <b>Energie</b> frei. Ein Teil der Energie wird als <b>Wärme</b> abgegeben. Die gekochten Erbsen in Kanne B sind tot. Ihre Zellen betreiben keine Zellatmung.</div>
-</div>
+<section class="slide" data-faden="6" data-min="3">
+<p class="phase" data-ph="dn">Fortsetzung · Do Now · Wiederholung</p>
+<h1 class="k">Wo waren wir?</h1>
+<span class="badge">3 Min. · allein, im Heft</span>
+<div data-zuordnen><p class="task s"><span class="snr">1</span><span><b>Formuliere</b> unsere Frage von der letzten Stunde. Ein Kind tippt sie ein.</span><i class="lvl">●○○ D</i></p>
+<div class="eigen" id="fragIn" contenteditable="true" role="textbox" aria-label="Unsere Frage" data-ph="Unsere Frage …"></div>
+<p class="task s"><span class="snr">2</span><span><b>Ergänze</b> die Wortgleichung der Zellatmung.</span><i class="lvl">●●○ E</i></p>
+<div class="eqzeile"><div class="dz" data-ans="Traubenzucker|Sauerstoff"></div><b>+</b><div class="dz" data-ans="Traubenzucker|Sauerstoff"></div><span class="pf">→</span><div class="dz" data-ans="Kohlenstoffdioxid|Wasser|Energie"></div><b>+</b><div class="dz" data-ans="Kohlenstoffdioxid|Wasser|Energie"></div><b>+</b><div class="dz" data-ans="Kohlenstoffdioxid|Wasser|Energie"></div></div>
+<div class="bank"><span class="dg">Wasser</span><span class="dg">Energie</span><span class="dg">Sauerstoff</span><span class="dg">Traubenzucker</span><span class="dg">Kohlenstoffdioxid</span></div>
+<div class="ctl"><button class="b chk">Prüfen</button><button class="b sec rst">Neu</button><button class="b lsg" style="background:var(--y);color:var(--ink)">Lösung</button><span class="fb"></span></div></div>
 </section>
 
-<section class="slide" data-min="4">
+<section class="slide" data-faden="6" data-min="6">
+<p class="phase" data-ph="si">Sicherung · Vergleichen</p>
+<h1 class="k">Fotosynthese und Zellatmung im Vergleich</h1>
+<span class="badge">6 Min. · zu zweit, im Heft</span>
+<div><p class="task s"><span class="snr">T1</span><span><b>Vergleiche</b> Fotosynthese und Zellatmung. Füllt die Tabelle zu zweit aus.</span><i class="lvl">●●○ E</i></p>
+<p class="tip" style="margin:-4px 0 6px;font-size:17px">Wortspeicher: Chlo-ro-plast · Mi-to-chond-ri-um · Trau-ben-zu-cker · Sau-er-stoff · Ener-gie</p><table class="tab vgl-t"><thead><tr><th style="width:210px">Merkmal</th><th>Fotosynthese</th><th>Zellatmung</th></tr></thead><tbody><tr><td>Ort in der Zelle</td><td><div class="eig" contenteditable="true" role="textbox" aria-label="Ort in der Zelle, Fotosynthese"></div><div class="lsg-box">Chloroplast</div></td><td><div class="eig" contenteditable="true" role="textbox" aria-label="Ort in der Zelle, Zellatmung"></div><div class="lsg-box">Mitochondrium</div></td></tr><tr><td>Ausgangsstoffe</td><td><div class="eig" contenteditable="true" role="textbox" aria-label="Ausgangsstoffe, Fotosynthese"></div><div class="lsg-box">Kohlenstoffdioxid und Wasser</div></td><td><div class="eig" contenteditable="true" role="textbox" aria-label="Ausgangsstoffe, Zellatmung"></div><div class="lsg-box">Traubenzucker und Sauerstoff</div></td></tr><tr><td>Produkte</td><td><div class="eig" contenteditable="true" role="textbox" aria-label="Produkte, Fotosynthese"></div><div class="lsg-box">Traubenzucker und Sauerstoff</div></td><td><div class="eig" contenteditable="true" role="textbox" aria-label="Produkte, Zellatmung"></div><div class="lsg-box">Kohlenstoffdioxid, Wasser und Energie</div></td></tr><tr><td>Braucht Licht?</td><td><div class="eig" contenteditable="true" role="textbox" aria-label="Braucht Licht?, Fotosynthese"></div><div class="lsg-box">ja</div></td><td><div class="eig" contenteditable="true" role="textbox" aria-label="Braucht Licht?, Zellatmung"></div><div class="lsg-box">nein</div></td></tr><tr><td>Wann?</td><td><div class="eig" contenteditable="true" role="textbox" aria-label="Wann?, Fotosynthese"></div><div class="lsg-box">nur bei Licht</div></td><td><div class="eig" contenteditable="true" role="textbox" aria-label="Wann?, Zellatmung"></div><div class="lsg-box">am Tag und in der Nacht</div></td></tr></tbody></table>
+<div class="ctl" style="margin-top:6px;align-items:center"><button class="b lz" data-zeige type="button">Prüfen: Lösung zeigen</button><span class="task s" style="margin:0 0 0 14px;flex:1"><span class="snr">T2</span><span><b>Beschreibe</b>, was dir bei den Stoffen auffällt.</span><i class="lvl">●●● E–F</i></span></div></div>
+</section>
+
+<section class="slide" data-faden="7" data-min="4">
 <p class="phase" data-ph="si">Sicherung · Merksatz</p>
 <h1 class="k">Unser Merksatz</h1>
-<span class="badge">4 Min. · allein, dann prüfen</span>
-<div data-zuordnen><p class="task s"><span class="snr">A6</span><span><b>Ergänze</b> den Merksatz. Schreibe ihn ins Heft.</span><i class="lvl">●○○ D–E</i></p>
-<div class="merk" style="line-height:2.05;font-size:27px">Bei der Zellatmung bauen die <span class="dz il" data-ans="Mitochondrien" style="min-width:250px"></span> den <span class="dz il" data-ans="Traubenzucker" style="min-width:230px"></span> mit <span class="dz il" data-ans="Sauerstoff" style="min-width:210px"></span> ab. Dabei entstehen Kohlenstoffdioxid, Wasser und <span class="dz il" data-ans="Energie"></span>. <b>Alle lebenden Zellen betreiben Zellatmung, am Tag und in der Nacht.</b></div>
-<div class="bank"><span class="dg">Energie</span><span class="dg">Sauerstoff</span><span class="dg">Mitochondrien</span><span class="dg">Traubenzucker</span></div>
-<div class="ctl"><button class="b chk">Prüfen</button><button class="b sec rst">Neu</button><button class="b lsg" style="background:var(--y);color:var(--ink)">Lösung</button><span class="fb"></span></div>
-<p class="tip">Nicht dasselbe: Beim Atmen holen wir Luft mit der Lunge. Die Zellatmung läuft in den Zellen ab.</p></div>
+<span class="badge">4 Min. · allein, dann Plenum</span>
+<div class="split" style="grid-template-columns:1fr 1fr;gap:30px">
+<div><p class="task s"><span class="snr">A6</span><span><b>Ergänze</b> den Merksatz auf dem Arbeitsblatt. <b>Lies</b> ihn danach deinem Partner vor.</span><i class="lvl">●○○ D–E</i></p>
+<div class="shilfe" style="font-size:19px"><b>Wortspeicher:</b> Mi-to-chond-ri-en · Trau-ben-zu-cker · Sau-er-stoff · Ener-gie</div>
+<button class="lz" data-lz style="margin-top:14px">Vorschlag zeigen</button><div class="lz-box">Bei der Zellatmung bauen die <b>Mitochondrien</b> den <b>Traubenzucker</b> mit <b>Sauerstoff</b> ab. Dabei entstehen Kohlenstoffdioxid, Wasser und <b>Energie</b>. Alle lebenden Zellen betreiben Zellatmung, am Tag und in der Nacht.</div></div>
+<div><p style="font-size:21px;margin:0 0 6px"><b>Prüft</b> den Merksatz der Klasse. Das gehört hinein:</p>
+<div data-checkliste class="cl" style="display:flex;flex-direction:column;gap:8px"><div class="cp">Die Mitochondrien sind der Ort.</div><div class="cp">Traubenzucker und Sauerstoff werden gebraucht.</div><div class="cp">Kohlenstoffdioxid, Wasser und Energie entstehen.</div><div class="cp">Die Zellatmung läuft immer, am Tag und in der Nacht.</div><p class="cz tip" style="margin:6px 0 0"></p></div>
+<p class="tip">Nicht dasselbe: Beim Atmen holen wir Luft mit der Lunge. Die Zellatmung läuft in den Zellen ab.</p></div></div>
 </section>
 
-<section class="slide" data-min="6">
-<p class="phase" data-ph="er">Transfer · Erklären</p>
+<section class="slide" data-faden="8" data-min="6">
+<p class="phase" data-ph="er">Transfer · Anwenden</p>
 <h1 class="k">Zellatmung im Alltag</h1>
-<span class="badge">6 Min. · allein oder zu zweit</span>
-<div class="aufg2"><p class="task"><span class="snr">A7</span><span>Eine Kartoffelknolle liegt im dunklen Keller. <b>Erkläre</b>, warum ihre Zellen trotzdem Zellatmung betreiben.</span><i class="lvl">●●○ E</i></p>
-<div class="shilfe" style="font-size:19px;padding:6px 12px;margin:0 0 6px"><b>Satzanfang:</b> Die Zellen der Kartoffel leben, deshalb … Zellatmung braucht kein …</div>
-<button class="lz" data-lz>Lösung A7</button><div class="lz-box" style="font-size:19px">Die Zellen der Kartoffel leben und brauchen immer Energie. Sie gewinnen die Energie durch Zellatmung in den Mitochondrien. Dafür brauchen sie <b>kein Licht</b>.</div></div>
-<div class="aufg2"><p class="task"><span class="snr">A8</span><span><b>Erläutere</b>, warum Muskelzellen besonders viele Mitochondrien haben.</span><i class="lvl">●●● E–F</i></p>
-<button class="lz" data-lz>Lösung A8</button><div class="lz-box" style="font-size:19px">Muskelzellen bewegen sich viel und brauchen deshalb viel Energie. Die Mitochondrien liefern die Energie durch Zellatmung. Viele Mitochondrien liefern mehr Energie.</div></div>
+<span class="badge">6 Min. · zu zweit, dann tauschen</span>
+<div class="split" style="grid-template-columns:1fr 1fr;gap:26px">
+<div class="aufg2" style="margin:0"><p class="task"><span class="snr">A7</span><span>Eine Kartoffelknolle liegt im dunklen Keller. <b>Erkläre</b>, warum ihre Zellen trotzdem Zellatmung betreiben.</span><i class="lvl">●●○ E</i></p>
+<div class="shilfe" style="font-size:18px;padding:6px 12px;margin:0 0 6px"><b>Satzanfang:</b> Die Zellen der Kartoffel leben, deshalb … Zellatmung braucht kein …</div>
+<p style="font-size:19px;margin:6px 0 4px"><b>Prüfe</b> die Antwort deines Partners:</p>
+<div data-checkliste class="cl" style="display:flex;flex-direction:column;gap:6px"><div class="cp">Die Zellen leben.</div><div class="cp">Lebende Zellen brauchen immer Energie.</div><div class="cp">Zellatmung braucht kein Licht.</div><p class="cz tip" style="margin:4px 0 0"></p></div>
+<button class="lz" data-lz style="margin-top:8px">Vorschlag A7</button><div class="lz-box" style="font-size:18px">Die Zellen der Kartoffel leben und brauchen immer Energie. Sie gewinnen die Energie durch Zellatmung in den Mitochondrien. Dafür brauchen sie <b>kein Licht</b>.</div></div>
+<div class="aufg2" style="margin:0"><p class="task"><span class="snr">A8</span><span><b>Erläutere</b>, warum Muskelzellen besonders viele Mitochondrien haben.</span><i class="lvl">●●● E–F</i></p>
+<div class="shilfe" style="font-size:18px;padding:6px 12px;margin:0 0 6px"><b>Satzanfang:</b> Muskelzellen bewegen sich viel, deshalb … Mitochondrien liefern …</div>
+<p style="font-size:19px;margin:6px 0 4px"><b>Prüfe</b> die Antwort deines Partners:</p>
+<div data-checkliste class="cl" style="display:flex;flex-direction:column;gap:6px"><div class="cp">Muskelzellen bewegen sich viel.</div><div class="cp">Sie brauchen dafür viel Energie.</div><div class="cp">Mitochondrien liefern die Energie.</div><p class="cz tip" style="margin:4px 0 0"></p></div>
+<button class="lz" data-lz style="margin-top:8px">Vorschlag A8</button><div class="lz-box" style="font-size:18px">Muskelzellen bewegen sich viel und brauchen deshalb viel Energie. Die Mitochondrien liefern die Energie durch Zellatmung. Viele Mitochondrien liefern mehr Energie.</div></div></div>
 </section>
 
-<section class="slide" data-min="4">
+<section class="slide" data-faden="9" data-min="4">
 <p class="phase" data-ph="re">Reflexion · Exit-Ticket</p>
 <h1 class="k">Exit-Ticket</h1>
 <span class="badge">4 Min. · allein, auf einem Zettel</span>
 <p class="tip" style="margin:-4px 0 10px;font-size:22px">Unsere Frage von heute: <b data-leitfrage></b></p>
-<p class="task"><span class="snr">A9</span><span><b>Beantworte</b> unsere Frage von heute in zwei Sätzen.</span><i class="lvl">●●○ E</i></p>
+<p class="task"><span class="snr">A9</span><span><b>Beantworte</b> unsere Frage von heute in zwei Sätzen. <b>Erkläre</b> dabei die Wärme in Kanne A.</span><i class="lvl">●●○ E</i></p>
 <div class="shilfe" style="max-width:980px"><b>Satzbausteine:</b><br>Die Zellen bauen in den … Traubenzucker mit … ab.<br>Dabei wird … frei, ein Teil davon ist …</div>
 <p class="task" style="margin-top:20px"><span class="snr">A10</span><span><b>Notiere</b> einen Satz: Das ist mir noch unklar.</span><i class="lvl">●○○ D</i></p>
-</section>
-
-<section class="slide" data-min="3">
-<p class="phase" data-ph="re">Vertiefung · Hausaufgabe, freiwillig</p>
-<h1 class="k">Vergleiche Fotosynthese und Zellatmung</h1>
-<span class="badge">freiwillig · im Heft</span>
-<p class="task s"><span class="snr">A11</span><span><b>Vergleiche</b> Fotosynthese und Zellatmung in einer Tabelle im Heft.</span><i class="lvl">●●○ E</i></p>
-<table class="tab vgl-t"><thead><tr><th style="width:230px">Merkmal</th><th>Fotosynthese</th><th>Zellatmung</th></tr></thead><tbody>
-<tr><td>Ort in der Zelle</td><td class="fill" data-l="Chloroplast"></td><td class="fill" data-l="Mitochondrium"></td></tr>
-<tr><td>Ausgangsstoffe</td><td class="fill" data-l="Kohlenstoffdioxid, Wasser"></td><td class="fill" data-l="Traubenzucker, Sauerstoff"></td></tr>
-<tr><td>Produkte</td><td class="fill" data-l="Traubenzucker, Sauerstoff"></td><td class="fill" data-l="Kohlenstoffdioxid, Wasser, Energie"></td></tr>
-<tr><td>Braucht Licht?</td><td class="fill" data-l="ja"></td><td class="fill" data-l="nein"></td></tr>
-<tr><td>Wann?</td><td class="fill" data-l="nur bei Licht"></td><td class="fill" data-l="Tag und Nacht"></td></tr></tbody></table>
-<div class="ctl"><button class="b lz" data-zeige type="button">Lösung zeigen</button></div>
-<div class="shilfe" style="font-size:18px;padding:8px 12px;margin-top:10px"><b>Wortspeicher:</b> Chlo-ro-plast · Mi-to-chond-ri-um · Trau-ben-zu-cker · Sau-er-stoff · Ener-gie</div>
 </section>
 
 <div id="nummer"></div>
@@ -285,6 +286,29 @@ html:not(.lp-lesen) .mvb.start .nach{opacity:0}.mvb .nach{transition:opacity .6s
 (function () {
   "use strict";
   function $(id) { return document.getElementById(id); }
+  /* Roter Faden: Wegleiste und Leitfrage auf jeder Folie */
+  var STEPS = ["Frage", "Beobachten", "Lesen", "Gleichung", "Ort", "Vergleichen", "Merken", "Anwenden", "Antworten"];
+  [].forEach.call(document.querySelectorAll(".slide[data-faden]"), function (sl) {
+    var n = +sl.getAttribute("data-faden"), f = document.createElement("div");
+    f.className = "faden"; f.setAttribute("role", "img");
+    f.setAttribute("aria-label", "Unser Weg, Schritt " + n + " von " + STEPS.length + ": " + STEPS[n - 1]);
+    f.innerHTML = STEPS.map(function (t, i) {
+      return i + 1 < n ? '<i class="ok" aria-hidden="true">' + (i + 1) + '</i>' : i + 1 === n ? '<i class="jetzt" aria-hidden="true">' + n + " " + t + '</i>' : '<i aria-hidden="true">' + (i + 1) + '</i>';
+    }).join("");
+    sl.insertBefore(f, sl.firstChild);
+    if (n >= 2) {
+      var p = document.createElement("p"); p.className = "leit"; p.innerHTML = 'Unsere Frage: <b data-leitfrage></b>'; sl.appendChild(p);
+      var b = p.querySelector("b");
+      var chk = function () { var t = b.textContent.trim(); p.classList.toggle("hat", !!t && t !== "…"); b.parentNode.title = t; };
+      new MutationObserver(chk).observe(b, { childList: true, characterData: true, subtree: true });
+    }
+  });
+  /* Fortsetzung: Frage von Hand eintragen, gilt dann auf allen Folien */
+  var fi = $("fragIn");
+  if (fi) fi.addEventListener("input", function () {
+    var t = fi.textContent.trim();
+    [].forEach.call(document.querySelectorAll("[data-leitfrage]"), function (e) { e.textContent = t || "…"; });
+  });
   /* M1: zweites Bild erst auf Knopfdruck */
   var mv = document.querySelector(".mvb"), bn = $("mvNach");
   bn.onclick = function () { var an = mv.classList.toggle("start"); bn.textContent = an ? "Nach 1 Tag zeigen" : "Nach 1 Tag ausblenden"; };
