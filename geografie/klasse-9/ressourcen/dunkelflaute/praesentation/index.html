@@ -1,0 +1,367 @@
+<!doctype html>
+<!-- Gestaltung nach dem Skill "unslop" von Damir Sokolovsky (@heydamir), CC BY 4.0, https://github.com/heydamir/unslop -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../../../assets/favicon/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../../../../assets/favicon/apple-touch-icon.png">
+<title>Strom ohne Wind und Sonne</title>
+<meta name="description" content="Doppelstunde Geografie Klasse 9: Dunkelflaute. Ursache, Folgen für Strompreis und Versorgung, vier Lösungsbausteine und ein eigener Vorschlag.">
+<link rel="stylesheet" href="../../../../../assets/css/material.css">
+<link rel="stylesheet" href="../../../../../assets/css/praesentation-design.css">
+<link rel="stylesheet" href="../../../../../assets/css/praesentation.css">
+<script src="../../../../../assets/js/prefs.js"></script>
+<script src="../../../../../assets/js/material.js" defer></script>
+<style>
+.slide>*{max-width:none}
+#nav{position:absolute;left:0;bottom:0;height:6px;width:100%;background:rgba(0,0,0,.08);z-index:6}
+#nav i{display:block;height:100%;width:0;background:var(--y);transition:width .25s}
+.slide .task.s{font-size:23px;margin-bottom:10px}.stack .task.s{font-size:22px;margin-bottom:4px}.slide .task.big{font-size:32px}
+.shilfe.sm{font-size:21px;padding:12px 18px}
+.slide h2{font-size:25px;font-weight:400;margin:0 0 8px;display:flex;gap:10px;align-items:center}
+.q{font-size:17px;line-height:1.3;color:var(--ink3);margin:4px 0 0}.dark .q{color:rgba(255,255,255,.72)}
+.ic{display:block;width:86px;height:86px;margin:0 auto 8px;color:var(--g)}.ic svg{display:block;width:100%;height:100%}
+.ic.s{width:40px;height:40px;margin:0;flex:none}
+.ic3,.ic4{display:grid;gap:20px;margin:6px 0 14px}.ic4{margin:0 0 10px}.ic3{grid-template-columns:repeat(3,1fr);max-width:760px}.ic4{grid-template-columns:repeat(4,1fr)}
+.ic3>div,.ic4>div{border:1.5px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center;font-size:23px;background:#fff}.ic4 .ic{width:44px;height:44px;margin-bottom:4px}.ic4>div{padding:8px 8px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin-bottom:12px}
+.mat{border:1.5px solid var(--line);border-radius:14px;padding:8px 18px;background:#fff;color:var(--ink);margin-bottom:10px;font-size:22px;line-height:1.35}
+.mat p{margin:6px 0}
+.zl div{display:grid;grid-template-columns:28px 1fr;gap:6px}.split2 .zl{font-size:20px}.split2 .zl div{line-height:1.3}.zl i{font-style:normal;font-size:16px;color:var(--ink3);padding-top:6px}
+.split2{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:start;margin-bottom:12px}
+.zeich{display:block;width:100%;height:auto;color:var(--ink)}
+figure.frame{margin:0}figure.frame figcaption{font-size:18px;text-align:center;color:var(--ink2);margin-top:4px}
+.ib{display:grid;width:1100px;max-width:none;grid-template-columns:1fr 480px;gap:28px;align-items:start}
+.ib-r{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ib-r .q{grid-column:1/-1;margin:0}
+.dark .task.s{margin:8px 0 0;font-size:22px}.dark .task .snr{color:var(--ad)}.dark .lvl{color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.35)}.meld{font-size:25px;line-height:1.4;margin:0 0 10px}
+.bal{margin:8px 0}.bal>span{font-size:22px;display:block;margin-bottom:4px}
+.bal-s{height:28px;border-radius:8px;border:1.5px solid rgba(255,255,255,.5)}
+.bal-f{height:100%;border-radius:6px}.bal-f.w{background:rgba(255,255,255,.88)}.bal-f.d{background:var(--ad)}
+.gross{font-size:44px;line-height:1.3;border:2px solid var(--g);border-radius:18px;padding:36px 40px;margin:12px 0 20px;background:var(--tint)}.gross.s{font-size:32px;padding:24px 32px}
+.pr{display:grid;grid-template-columns:360px 1fr 150px;gap:14px;align-items:center;margin:8px 0;font-size:23px}
+.pb{height:32px;border:1.5px solid var(--line);border-radius:8px}.bar{height:100%;border-radius:6px;background:var(--g)}
+.lb{margin:0 0 6px}
+.kette{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr 40px 1fr;gap:6px;align-items:stretch;margin:10px 0 16px}
+.kb{border:2px solid var(--g);border-radius:14px;padding:12px 14px;min-height:130px;font-size:22px;line-height:1.35;background:#fff;color:var(--ink)}
+.kb.v{background:var(--tint)}.kb .ed{display:block;min-height:70px}
+.ar{font-size:34px;text-align:center;align-self:center;color:var(--g)}
+.akt{margin:12px 0}.lsg{border-color:var(--g)}
+.krit{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:18px 0}
+.krit span{text-align:center;border:2px solid var(--g);border-radius:14px;padding:22px 8px;font-size:28px;background:#fff}
+.mod{margin:0;padding-left:1.3em;font-size:23px}.mod li{margin:6px 0}
+.zeile{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:6px 0 10px;font-size:22px}.zeile input{font:inherit;width:3.6em;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px}
+.zz{font-size:40px;text-align:center;border:2px solid var(--g);border-radius:12px;padding:8px;margin:6px 0 10px;min-height:68px}
+.cnts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cnt{font:inherit;font-size:21px;display:grid;grid-template-columns:40px 1fr auto;gap:8px;align-items:center;min-height:56px;border:2px solid var(--g);border-radius:12px;background:#fff;color:var(--ink);padding:4px 12px;cursor:pointer;text-align:left}
+.cnt b{font-size:26px;min-width:1.6em;text-align:right;font-weight:500}
+.tb{display:grid;grid-template-columns:1fr 36px 1fr 36px 1fr;gap:6px;align-items:stretch;margin:6px 0 12px}
+.t1{border:2px solid var(--g);border-radius:12px;padding:12px 14px;font-size:22px;line-height:1.35;background:#fff}
+.faden{position:absolute;left:440px;bottom:16px;display:flex;gap:6px;margin:0;padding:0;list-style:none;font-size:17px;color:var(--ink3);z-index:3}
+.faden li{border:1.5px solid var(--line);border-radius:999px;padding:2px 12px;white-space:nowrap}
+.faden li[aria-current=step]{background:var(--g);border-color:var(--g);color:#fff}
+.dark .faden{color:rgba(255,255,255,.7)}.dark .faden li{border-color:rgba(255,255,255,.3)}.dark .faden li[aria-current=step]{background:var(--ad);border-color:var(--ad);color:#102019}
+@media print{#nav{display:none}}
+</style>
+</head>
+<body class="lp-pres" data-root="../../../../../" data-title="Strom ohne Wind und Sonne" data-subject="Geografie" data-grade="Klasse 9">
+<noscript><p class="lp-noscript"><a href="../../../../../">Zurück zum Portal</a> · Diese Seite benötigt JavaScript für die vollständige Darstellung.</p></noscript>
+<div id="buehne">
+<div id="stage">
+<section class="slide" data-min="3">
+  <p class="phase" data-ph="dn">Do Now · Wiederholung</p>
+  <h1>Wie entsteht Strom aus Sonne, Wind oder Wasser</h1><span class="badge">3 Min. · allein</span>
+  <p class="task big"><span class="snr">·</span><span><b>Erkläre</b> in zwei Sätzen, wie aus einer erneuerbaren Energiequelle Strom entsteht. Wähle eine: Sonne, Wind oder Wasser.</span><i class="lvl">●○○ E</i></p>
+  <div class="ic3">
+    <div><span class="ic"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="9"/><path d="M38 24h6M33.9 33.9l4.2 4.2M24 38v6M14.1 33.9l-4.2 4.2M10 24H4M14.1 14.1l-4.2-4.2M24 10V4M33.9 14.1l4.2-4.2"/></svg></span>Sonne</div>
+    <div><span class="ic"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 46V22"/><circle cx="24" cy="20" r="2.5" fill="currentColor"/><path d="M24 20V4M24 20l14 8M24 20l-14 8"/></svg></span>Wind</div>
+    <div><span class="ic"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 5C24 5 11 20 11 29a13 13 0 0 0 26 0C37 20 24 5 24 5Z"/><path d="M4 44q5-4 10 0t10 0t10 0t10 0"/></svg></span>Wasser</div>
+  </div>
+  <div class="shilfe">Allein und leise. Schreibe in dein Heft. Du darfst dir die Aufgabe vorlesen lassen.</div>
+</section>
+
+<section class="slide dark" data-film data-folge data-min="5">
+  <p class="phase" data-ph="im">Impuls</p>
+  <h1>Eine Meldung aus dem November 2025</h1><span class="badge">5 Min. · Plenum</span>
+  <div class="ib">
+    <div class="ib-l">
+      <p class="meld"><b>M1</b> Wochenende im November 2025: Alle Windräder und Solaranlagen in Deutschland können zusammen 163 GW Strom erzeugen. Sie lieferten zeitweise weniger als 5 GW.</p>
+      <div class="bal"><span>Möglich: <b data-zaehler data-bis="163" data-stellen="0" data-start="0" data-dauer="1800">163</b> GW (alle Anlagen zusammen)</span><div class="bal-s"><div class="bal-f w lp-wachsen" style="width:100%" role="img" aria-label="Balken: 163 von 163 Gigawatt"></div></div></div>
+      <div class="bal"><span>Geliefert: unter 5 GW (zeitweise)</span><div class="bal-s"><div class="bal-f d lp-wachsen" style="width:3.1%" role="img" aria-label="Balken: unter 5 von 163 Gigawatt"></div></div></div>
+      <p class="q">GW = Gigawatt: Das misst, wie viel Strom gleichzeitig erzeugt wird. Im ganzen Jahr 2025 kamen 55,9 % des Stroms aus erneuerbaren Energien.<br>Quelle: ingenieur.de, 13.11.2025 (Prognose Fraunhofer IEE); Fraunhofer ISE, Energy-Charts 2026.</p>
+    </div>
+    <div class="ib-r">
+      <figure class="frame white"><svg viewBox="0 0 220 150" role="img" aria-label="Zeichnung: Ein Windrad steht im dichten Nebel, die Flügel stehen still" class="zeich">
+<rect width="220" height="150" fill="none"/>
+<path d="M10 128h200" stroke="currentColor" stroke-width="2" fill="none"/>
+<path d="M107 128l3-62h-0.0l3 62z" fill="currentColor"/>
+<circle cx="110" cy="62" r="4" fill="currentColor"/>
+<path d="M110 62v-44M110 62l38 22M110 62l-38 22" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/>
+<g stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" opacity=".55"><path d="M14 52h60M130 40h78M24 74h70M120 98h86M8 110h90M150 118h60"/></g>
+</svg><figcaption>Windrad im Nebel</figcaption></figure>
+      <figure class="frame white"><svg viewBox="0 0 220 150" role="img" aria-label="Zeichnung: Eine Solaranlage mit Schnee auf den Modulen, die Sonne steht tief und blass" class="zeich">
+<circle cx="184" cy="30" r="12" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 4"/>
+<path d="M10 128h200" stroke="currentColor" stroke-width="2" fill="none"/>
+<path d="M30 112l30-46h60l30 46z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M45 90h104M52 78h92M75 66l-20 46M105 66l-10 46M135 66l0 46" stroke="currentColor" stroke-width="1.5" fill="none"/>
+<path d="M38 100c14-12 30-8 44-14s28 4 44-4 22-2 34 4l8 12H38z" fill="currentColor" opacity=".25"/>
+<path d="M90 112v16M130 112v16" stroke="currentColor" stroke-width="3"/>
+<g fill="currentColor"><circle cx="24" cy="40" r="2"/><circle cx="50" cy="24" r="2"/><circle cx="84" cy="36" r="2"/><circle cx="130" cy="22" r="2"/><circle cx="160" cy="48" r="2"/></g>
+</svg><figcaption>Solaranlage im Winter</figcaption></figure>
+      <p class="q">Zeichnungen: eigene Grafiken (Lernportal)</p>
+    </div>
+  </div>
+  <p class="task s"><span class="snr">1</span><span><b>Beschreibe</b> M1 und schreibe zwei Beobachtungen auf.</span><i class="lvl">●○○ E</i></p>
+  <ol class="faden" aria-label="Roter Faden der Stunde"><li aria-current="step"><b>1</b> Frage</li><li><b>2</b> Ursache</li><li><b>3</b> Folge</li><li><b>4</b> Urteil</li><li><b>5</b> Vorschlag</li></ol>
+</section>
+
+<section class="slide" data-min="5">
+  <p class="phase" data-ph="im">Fragenentwicklung</p>
+  <h1>Welche Frage stellt sich dir</h1><span class="badge">5 Min. · Paar, Plenum</span>
+  <div class="stack">
+    <p class="task s"><span class="snr">2</span><span><b>Entwickle</b> eine Frage, die M1 bei dir aufwirft. Einigt euch zu zweit auf eine gemeinsame Frage.</span><i class="lvl">●●○ E–F</i></p>
+  </div>
+  <div data-fragenfeld data-impulse="Was fällt euch auf?|Was überrascht euch?|Was wollt ihr herausfinden?|Welche Frage stellt sich euch?"></div>
+</section>
+
+<section class="slide">
+  <p class="phase" data-ph="im">Fragenentwicklung</p>
+  <h1>Unsere Frage für heute</h1>
+  <div class="gross" data-leitfrage>Wähle auf der vorigen Folie eine Frage aus.</div>
+  <div class="shilfe">Schreibe die Frage in dein Heft. Wir kommen am Ende der Stunde darauf zurück.</div>
+  <ol class="faden" aria-label="Roter Faden der Stunde"><li aria-current="step"><b>1</b> Frage</li><li><b>2</b> Ursache</li><li><b>3</b> Folge</li><li><b>4</b> Urteil</li><li><b>5</b> Vorschlag</li></ol>
+</section>
+
+<section class="slide" data-min="10">
+  <p class="phase" data-ph="er">Erarbeitung · Ursache</p>
+  <h1>Warum gibt es Dunkelflauten</h1><span class="badge">10 Min. · allein, Partner</span>
+  <p class="task s"><span class="snr">3</span><span><b>Erkläre</b> mit M2 (Z. 4–6), warum eine Dunkelflaute vor allem im Winter vorkommt.</span><i class="lvl">●●○ E–F</i></p>
+  <div class="split2">
+    <div class="mat zl" aria-label="M2 Text mit Zeilennummern">
+      <div><i>1</i><span>Eine <b>Dunkelflaute</b> ist eine Wetterlage mit wenig Sonne und wenig Wind.</span></div>
+      <div><i>2</i><span>Das gilt für ein großes Gebiet, zum Beispiel für ganz Deutschland.</span></div>
+      <div><i>3</i><span>Dann liefern Solaranlagen und Windräder fast keinen Strom.</span></div>
+      <div><i>4</i><span>Eine Dunkelflaute kommt vor allem im Spätherbst und im Winter vor.</span></div>
+      <div><i>5</i><span>Dann bleibt das Wetter oft mehrere Tage gleich: Nebel, Wolken, Windstille.</span></div>
+      <div><i>6</i><span>Außerdem sind die Tage kurz und die Sonne steht tief.</span></div>
+      <div><i>7</i><span>Das Fraunhofer ISE spricht von einer Dunkelflaute, wenn Wind und Sonne</span></div>
+      <div><i>8</i><span>mindestens 2 Tage lang zusammen weniger als 10 % des Strombedarfs decken.</span></div>
+      <p class="q"><b>M2</b> · Quelle: Vattenfall Magazin (21.10.2026), Definition nach Fraunhofer ISE; Z. 5–6 ergänzt.</p>
+    </div>
+    <div><figure class="frame white"><svg viewBox="0 0 170 110" role="img" aria-label="Sonnenbahn: Im Sommer steigt die Sonne hoch und der Tag ist lang, im Winter steht sie tief und der Tag ist kurz" class="zeich">
+<line x1="4" y1="80" x2="166" y2="80" stroke="currentColor" stroke-width="2"/>
+<path d="M12 80Q85 -14 158 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M52 80Q85 52 118 80" fill="none" stroke="currentColor" stroke-width="2.6"/>
+<circle cx="85" cy="33" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="85" cy="66" r="6" fill="currentColor"/>
+<text x="85" y="14" text-anchor="middle" font-size="10" fill="currentColor">Sommer: hoch, lang</text>
+<text x="85" y="98" text-anchor="middle" font-size="10" fill="currentColor">Winter: tief, kurz</text>
+</svg><figcaption>Sonnenbahn: Sommer und Winter</figcaption></figure>
+    <div class="shilfe sm" style="margin-top:12px"><b>Tipp:</b> Im Winter bleibt das Wetter … Außerdem sind die Tage … Deshalb liefern …</div></div>
+  </div>
+  <ol class="faden" aria-label="Roter Faden der Stunde"><li><b>1</b> Frage</li><li aria-current="step"><b>2</b> Ursache</li><li><b>3</b> Folge</li><li><b>4</b> Urteil</li><li><b>5</b> Vorschlag</li></ol>
+</section>
+
+<section class="slide" data-min="14">
+  <p class="phase" data-ph="er">Erarbeitung · Folge</p>
+  <h1>Was passiert, wenn Wind und Sonne fehlen</h1><span class="badge">14 Min. · allein, Partner</span>
+  <div class="mat zl">
+    <div><i>1</i><span>In einer Dunkelflaute fehlt der Strom aus Wind und Sonne.</span></div>
+    <div><i>2</i><span>Gas- und Kohlekraftwerke und Stromimporte aus dem Ausland springen ein.</span></div>
+    <div><i>3</i><span>Gaskraftwerke lassen sich schnell regeln, sind aber die teuersten Kraftwerke.</span></div>
+    <div><i>4</i><span>Dann bestimmen sie den Preis an der Strombörse.</span></div>
+  </div>
+  <div class="mat">
+    <p class="lb"><b>M3</b> Börsenpreis für Strom in Euro pro MWh <span class="q">(MWh = Megawattstunde, eine Strommenge)</span></p>
+    <div class="pr"><span>Jahresdurchschnitt 2024</span><div class="pb"><div class="bar" style="width:5%"></div></div><b>79 €</b></div>
+    <div class="pr"><span>Dunkelflaute Nov./Dez. 2024, zeitweise</span><div class="pb"><div class="bar" style="width:18%"></div></div><b>über 300 €</b></div>
+    <div class="pr"><span>Spitze in der Dunkelflaute 2024</span><div class="pb"><div class="bar" style="width:55%"></div></div><b>über 900 €</b></div>
+    <p class="q">Quelle: utopia.de, Ratgeber Dunkelflaute (vereinfacht).</p>
+  </div>
+  <ol class="faden" aria-label="Roter Faden der Stunde"><li><b>1</b> Frage</li><li><b>2</b> Ursache</li><li aria-current="step"><b>3</b> Folge</li><li><b>4</b> Urteil</li><li><b>5</b> Vorschlag</li></ol>
+</section>
+
+<section class="slide">
+  <p class="phase" data-ph="er">Erarbeitung · Wirkungskette</p>
+  <h1>Wirkungskette</h1>
+  <p class="task s"><span class="snr">4</span><span><b>Verknüpfe</b> die Ursache aus M2 mit der Folge aus M3. Fülle die Wirkungskette aus.</span><i class="lvl">●●○ E–F</i></p>
+  <div class="kette">
+    <div class="kb v"><b>Ursache</b><br>wenig Sonne und wenig Wind</div><span class="ar" aria-hidden="true">→</span>
+    <div class="kb" contenteditable="true" role="textbox" aria-label="Glied 1 der Kette, hier schreiben"></div><span class="ar" aria-hidden="true">→</span>
+    <div class="kb" contenteditable="true" role="textbox" aria-label="Glied 2 der Kette, hier schreiben"></div><span class="ar" aria-hidden="true">→</span>
+    <div class="kb"><b>Folge</b><br><span contenteditable="true" role="textbox" aria-label="Folge, hier schreiben" class="ed"></span></div>
+  </div>
+  <div class="shilfe"><b>Wortspeicher:</b> Gas-kraft-wer-ke · Koh-le-kraft-wer-ke · Strom-im-por-te · teu-rer · Bör-sen-preis</div>
+  <p class="akt"><button class="b" type="button" id="kp" aria-expanded="false" aria-controls="kl">Prüfe deine Kette</button></p>
+  <div class="mat lsg" id="kl" hidden>
+    <b>Eine mögliche Kette:</b> wenig Sonne und wenig Wind → Gas- und Kohlekraftwerke und Stromimporte springen ein → Gaskraftwerke sind teuer und bestimmen den Börsenpreis → Strom wird teurer. <b>Vergleiche</b> mit deiner Kette.
+  </div>
+  <ol class="faden" aria-label="Roter Faden der Stunde"><li><b>1</b> Frage</li><li><b>2</b> Ursache</li><li aria-current="step"><b>3</b> Folge</li><li><b>4</b> Urteil</li><li><b>5</b> Vorschlag</li></ol>
+</section>
+
+<section class="slide" data-min="16">
+  <p class="phase" data-ph="er">Erarbeitung · Urteil</p>
+  <h1>Zwei Stimmen: Wie sicher ist unser Strom</h1><span class="badge">16 Min. · Partner, allein</span>
+  <div class="zwei">
+    <div class="mat"><h2><span class="ic s"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 42h36"/><path d="M10 42V20L24 8l14 12v22"/><path d="M20 42V30h8v12"/><path d="M24 8V3h7"/></svg></span>Position A: Bundesnetzagentur</h2><p><b>M4</b> Die Behörde sagt: Strom wird auch im Winter nicht knapp. Preisspitzen von 300 € pro MWh sind eingeplant. Deutschland kauft Strom im Ausland, wenn er dort billiger ist. Die Nachbarländer machen das auch.</p></div>
+    <div class="mat"><h2><span class="ic s"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="28" width="28" height="15"/><rect x="26" y="10" width="8" height="18"/><circle cx="32" cy="6" r="3"/><circle cx="40" cy="4" r="2.5"/><path d="M10 34h6M20 34h6"/></svg></span>Position B: Chef eines Energiekonzerns</h2><p>Er sagt: Dunkelflauten kommen regelmäßig vor. Das Stromsystem muss darauf ausgelegt sein. Deshalb braucht Deutschland Kraftwerke, die jederzeit einschaltbar sind.</p></div>
+  </div>
+  <p class="q">Quellen: Bundesnetzagentur, Insight „Dunkelflaute? Kein Grund zur Panik“; Euronews, 13.11.2026 (Uniper). Vereinfacht.</p>
+  <p class="task s"><span class="snr">·</span><span><b>Beschreibe</b> deiner Partnerin oder deinem Partner eine Position in einem Satz. Links nimmt Position A, rechts Position B. (4 Min.)</span><i class="lvl">●○○ E</i></p>
+  <p class="task s"><span class="snr">5</span><span><b>Beurteile</b>, wie sicher unser Strom bei einer Dunkelflaute ist. Beantworte damit auch unsere Frage. Belege je einen Punkt aus M3 und M4.</span><i class="lvl">●●○ F–G</i></p>
+  <div class="shilfe sm"><b>Kriterien:</b> Versorgung · Preis · Klima. <b>Satzanfänge:</b> Ich beurteile die Lage so: … Das zeigt M … Dagegen spricht …</div>
+  <ol class="faden" aria-label="Roter Faden der Stunde"><li><b>1</b> Frage</li><li><b>2</b> Ursache</li><li><b>3</b> Folge</li><li aria-current="step"><b>4</b> Urteil</li><li><b>5</b> Vorschlag</li></ol>
+</section>
+
+<section class="slide" data-min="18">
+  <p class="phase" data-ph="er">Vertiefung · Gruppenpuzzle</p>
+  <h1>Vier Lösungsbausteine</h1><span class="badge">18 Min. · Vierergruppen</span>
+  <div class="zwei">
+    <div class="mat"><h2>1 · Experten (5 Min.)</h2><p>Jede Person der Vierergruppe bekommt eine Karte (A bis D).</p>
+    <p class="task s"><span class="snr">6</span><span><b>Beschreibe</b> mit deiner Karte, wie dein Baustein in einer Dunkelflaute hilft und wo er an Grenzen stößt. Trage es in deine Zeile ein.</span><i class="lvl">●●○ F</i></p></div>
+    <div class="mat"><h2>2 · Austausch (11 Min.)</h2><p>Reihum erklärt jede Person ihren Baustein. Alle füllen die Tabelle aus.</p>
+    <p class="task s"><span class="snr">7</span><span><b>Erkläre</b> deiner Gruppe deinen Baustein. Trage die Erklärungen der anderen in die Tabelle ein.</span><i class="lvl">●●○ F</i></p></div>
+  </div>
+  <div class="ic4">
+    <div><span class="ic"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="35" r="4" fill="currentColor"/><circle cx="24" cy="12" r="4" fill="currentColor"/><circle cx="39" cy="35" r="4" fill="currentColor"/><path d="M12 31l9-15M27 16l9 15M14 36h20"/><path d="M4 44h40" stroke-dasharray="3 3"/></svg></span>A Stromverbund</div>
+    <div><span class="ic"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="14" width="34" height="20" rx="3"/><rect x="39" y="20" width="5" height="8" fill="currentColor"/><rect x="9" y="18" width="6" height="12" fill="currentColor"/><rect x="18" y="18" width="6" height="12" fill="currentColor"/><path d="M5 42h34"/></svg></span>B Speicher</div>
+    <div><span class="ic"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="28" width="28" height="15"/><rect x="26" y="10" width="8" height="18"/><circle cx="32" cy="6" r="3"/><circle cx="40" cy="4" r="2.5"/><path d="M10 34h6M20 34h6"/></svg></span>C Steuerbare Kraftwerke</div>
+    <div><span class="ic"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="20" cy="28" r="14"/><path d="M20 28v-9M20 28l6 4"/><path d="M33 9h12M40 4l5 5-5 5"/></svg></span>D Flexibler Verbrauch</div>
+  </div>
+  <div class="shilfe sm">Bleibt an eurem Tisch. Wer fertig ist, prüft: Passen „Hilfe“ und „Grenze“ zu den Texten?</div>
+  <ol class="faden" aria-label="Roter Faden der Stunde"><li><b>1</b> Frage</li><li><b>2</b> Ursache</li><li><b>3</b> Folge</li><li><b>4</b> Urteil</li><li aria-current="step"><b>5</b> Vorschlag</li></ol>
+</section>
+
+<section class="slide" data-min="3">
+  <p class="phase" data-ph="si">Transfer</p>
+  <h1>Dein Vorschlag</h1><span class="badge">3 Min. · allein</span>
+  <p class="task big"><span class="snr">8</span><span><b>Entwickle</b> einen Vorschlag: Wie soll sich Deutschland auf die nächste Dunkelflaute vorbereiten? Wähle zwei Bausteine. Begründe mit Kriterien.</span><i class="lvl">●●● G</i></p>
+  <div class="krit"><span>Kosten</span><span>Klima</span><span>Tempo</span><span>Dauer der Flaute</span></div>
+  <div class="shilfe">Allein, 3 Minuten. Dann geht es in die Gruppe.</div>
+  <ol class="faden" aria-label="Roter Faden der Stunde"><li><b>1</b> Frage</li><li><b>2</b> Ursache</li><li><b>3</b> Folge</li><li><b>4</b> Urteil</li><li aria-current="step"><b>5</b> Vorschlag</li></ol>
+</section>
+
+<section class="slide" data-min="3">
+  <p class="phase" data-ph="si">Sicherung · Gruppe</p>
+  <h1>Gruppenvorschlag</h1><span class="badge">3 Min. · Gruppe</span>
+  <p class="task big"><span class="snr">9</span><span><b>Vergleiche</b> eure Vorschläge in der Gruppe und einigt euch auf einen. Eine Person stellt ihn der Klasse in einem Satz vor.</span><i class="lvl">●●○ F–G</i></p>
+  <div class="gross s">Wir schlagen vor: … und … , weil …</div>
+  <div class="shilfe">Ihr habt 3 Minuten. Bestimmt eine Sprecherin oder einen Sprecher. Schreibt den Satz in dein Heft.</div>
+  <ol class="faden" aria-label="Roter Faden der Stunde"><li><b>1</b> Frage</li><li><b>2</b> Ursache</li><li><b>3</b> Folge</li><li><b>4</b> Urteil</li><li aria-current="step"><b>5</b> Vorschlag</li></ol>
+</section>
+
+<section class="slide" data-min="5">
+  <p class="phase" data-ph="si">Sicherung · Pitch</p>
+  <h1>Pitch-Runde: Die Klasse moderiert</h1><span class="badge">5 Min. · Plenum</span>
+  <div class="zwei">
+    <div class="mat"><h2>Moderationskarte (2 Schülerinnen oder Schüler)</h2>
+      <ol class="mod"><li>Ziehe eine Gruppe (Knopf rechts).</li><li>Die Gruppe nennt ihren Vorschlag in einem Satz.</li><li>Fragt die Klasse: Überzeugt das? Welches Kriterium passt?</li><li>Klickt die gewählten Bausteine in die Strichliste.</li></ol></div>
+    <div class="mat"><h2>Gruppe ziehen</h2>
+      <p class="zeile"><label>Anzahl Gruppen <input id="gn" type="number" min="2" max="12" value="6" inputmode="numeric"></label> <button class="b" type="button" id="zg">Nächste Gruppe ziehen</button></p>
+      <div class="zz" id="zout" aria-live="polite">–</div>
+      <h2>Strichliste</h2>
+      <div class="cnts">
+        <button type="button" class="cnt" data-n="A"><span class="ic s"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="35" r="4" fill="currentColor"/><circle cx="24" cy="12" r="4" fill="currentColor"/><circle cx="39" cy="35" r="4" fill="currentColor"/><path d="M12 31l9-15M27 16l9 15M14 36h20"/><path d="M4 44h40" stroke-dasharray="3 3"/></svg></span>A Stromverbund <b>0</b></button>
+        <button type="button" class="cnt" data-n="B"><span class="ic s"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="14" width="34" height="20" rx="3"/><rect x="39" y="20" width="5" height="8" fill="currentColor"/><rect x="9" y="18" width="6" height="12" fill="currentColor"/><rect x="18" y="18" width="6" height="12" fill="currentColor"/><path d="M5 42h34"/></svg></span>B Speicher <b>0</b></button>
+        <button type="button" class="cnt" data-n="C"><span class="ic s"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="28" width="28" height="15"/><rect x="26" y="10" width="8" height="18"/><circle cx="32" cy="6" r="3"/><circle cx="40" cy="4" r="2.5"/><path d="M10 34h6M20 34h6"/></svg></span>C Kraftwerke <b>0</b></button>
+        <button type="button" class="cnt" data-n="D"><span class="ic s"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="20" cy="28" r="14"/><path d="M20 28v-9M20 28l6 4"/><path d="M33 9h12M40 4l5 5-5 5"/></svg></span>D Verbrauch <b>0</b></button>
+      </div>
+    </div>
+  </div>
+  <ol class="faden" aria-label="Roter Faden der Stunde"><li><b>1</b> Frage</li><li><b>2</b> Ursache</li><li><b>3</b> Folge</li><li><b>4</b> Urteil</li><li aria-current="step"><b>5</b> Vorschlag</li></ol>
+</section>
+
+<section class="slide" data-min="4">
+  <p class="phase" data-ph="si">Sicherung · Ergebnis</p>
+  <h1>Wir beantworten unsere Frage</h1><span class="badge">4 Min. · Gruppe</span>
+  <p class="lead s">Unsere Frage: <b data-leitfrage>…</b></p>
+  <p class="task s"><span class="snr">10</span><span><b>Erkläre</b> in der Gruppe in zwei Sätzen, wie sicher der Strom bei einer Dunkelflaute ist. Schreibt euren Merksatz in euer Heft.</span><i class="lvl">●●○ F</i></p>
+  <div class="shilfe sm"><b>Satzanfänge:</b> Wenn Wind und Sonne fehlen, … Dadurch … Streitpunkt ist … Hilfreich sind …</div>
+  <p class="akt"><button class="b" type="button" id="tbk" aria-expanded="false" aria-controls="tbb">Vergleiche mit dem Tafelbild</button></p>
+  <div id="tbb" hidden>
+    <div class="tb"><div class="t1">Wind und Sonne fehlen<br><span class="q">Dunkelflaute, meist im Winter</span></div><span class="ar" aria-hidden="true">→</span><div class="t1">Gas- und Kohlekraftwerke und Importe springen ein</div><span class="ar" aria-hidden="true">→</span><div class="t1">Börsenpreis steigt</div></div>
+    <div class="merk"><b>Streitfrage:</b> Reicht das System (A) oder braucht es mehr Reserve (B)? Bausteine helfen, jeder hat eine Grenze.</div>
+  </div>
+  <ol class="faden" aria-label="Roter Faden der Stunde"><li><b>1</b> Frage</li><li><b>2</b> Ursache</li><li><b>3</b> Folge</li><li><b>4</b> Urteil</li><li aria-current="step"><b>5</b> Vorschlag</li></ol>
+</section>
+
+<section class="slide" data-min="3">
+  <p class="phase" data-ph="re">Reflexion</p>
+  <h1>Exit-Ticket</h1><span class="badge">3 Min. · allein</span>
+  <p class="task big"><span class="snr">11</span><span><b>Beurteile</b> allein in zwei Sätzen: Hat sich deine Meinung seit Aufgabe 5 verändert? Begründe.</span><i class="lvl">●●○ F</i></p>
+  <div class="shilfe">Abgabe am Ende der Stunde.</div>
+  <ol class="faden" aria-label="Roter Faden der Stunde"><li><b>1</b> Frage</li><li><b>2</b> Ursache</li><li><b>3</b> Folge</li><li aria-current="step"><b>4</b> Urteil</li><li><b>5</b> Vorschlag</li></ol>
+</section>
+<div id="nav"><i></i></div>
+<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
+<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
+</div>
+</div>
+<script>
+(function(){
+  var buehne=document.getElementById('buehne'),stage=document.getElementById('stage'),balken=document.querySelector('#nav i');
+  var slides=[].slice.call(document.querySelectorAll('.slide')),cur=0;
+  function fit(){var s=Math.min(buehne.clientWidth/1280,buehne.clientHeight/720);stage.style.transform='translate(-50%,-50%) scale('+s+')'}
+  function show(n){
+    cur=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,i){s.classList.toggle('on',i===cur)});
+    balken.style.width=((cur+1)/slides.length*100)+'%';
+    document.getElementById('zur').disabled=cur===0;document.getElementById('vor').disabled=cur===slides.length-1;
+    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+  }
+  function tippt(t){return t&&(t.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(t.tagName))}
+  document.addEventListener('keydown',function(e){
+    if(tippt(e.target)||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&e.target.tagName!=='BUTTON')){e.preventDefault();show(cur+1)}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){show(cur-1)}
+    else if(e.key==='f'||e.key==='F'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(x){}}
+  });
+  document.getElementById('vor').onclick=function(){show(cur+1)};
+  document.getElementById('zur').onclick=function(){show(cur-1)};
+  window.addEventListener('resize',fit);fit();
+  var h=parseInt((location.hash||'').replace('#',''),10);show(isNaN(h)?0:h-1);
+
+  function umschalten(knopf,feld,an,aus){
+    var u=document.getElementById(knopf),f=document.getElementById(feld);
+    u.onclick=function(){var zu=f.hidden;f.hidden=!zu;u.setAttribute('aria-expanded',zu?'true':'false');if(an)u.textContent=zu?aus:an};
+  }
+  umschalten('kp','kl','Prüfe deine Kette','Kette ausblenden');
+  umschalten('tbk','tbb','Vergleiche mit dem Tafelbild','Tafelbild ausblenden');
+
+  /* Gruppe ziehen: jede Nummer einmal, dann von vorn */
+  var pool=[],gn=document.getElementById('gn'),zout=document.getElementById('zout');
+  document.getElementById('zg').onclick=function(){
+    var n=Math.max(2,Math.min(12,+gn.value||6));
+    if(!pool.length)pool=Array.from({length:n},function(_,k){return k+1});
+    var g=pool.splice(Math.floor(Math.random()*pool.length),1)[0];
+    zout.textContent='Gruppe '+g+(pool.length?'':' (die letzte, dann von vorn)');
+  };
+  gn.onchange=function(){pool=[];zout.textContent='–'};
+  /* Strichliste */
+  [].forEach.call(document.querySelectorAll('.cnt'),function(b){b.onclick=function(){var x=b.querySelector('b');x.textContent=+x.textContent+1}});
+})();
+</script>
+<!-- ENTWURF: Spielinhalte bitte fachlich gegenlesen, dann "geprueft": true und "begriffe": true in projects.json. -->
+<script type="application/json" id="lp-spiel-daten">
+{
+ "titel": "Dunkelflaute",
+ "geprueft": false,
+ "paare": [
+ ["Dunkelflaute", "Wetterlage mit wenig Sonne und wenig Wind in einem großen Gebiet", "Dun-kel-flau-te"],
+ ["Gigawatt", "Maß dafür, wie viel Strom gleichzeitig erzeugt wird", "Gi-ga-watt"],
+ ["Strombörse", "Markt, an dem der Preis für Strom entsteht", "Strom-bör-se"],
+ ["Stromimport", "Strom, den Deutschland aus dem Ausland kauft", "Strom-im-port"],
+ ["Speicher", "Anlage, die Strom aufbewahrt, bis er gebraucht wird", "Spei-cher"],
+ ["Stromverbund", "Leitungen, die Länder verbinden und Strom austauschen", "Strom-ver-bund"],
+ ["Gaskraftwerk", "Kraftwerk, das sich schnell ein- und ausschalten lässt", "Gas-kraft-werk"],
+ ["Wirkungskette", "Ursache und Folgen, in Pfeilen von links nach rechts geordnet", "Wir-kungs-ket-te"]
+ ],
+ "spiele": ["memory", "quiz", "zuordnen"]
+}
+</script>
+<script src="../../../../../assets/js/impulsfilm.js" defer></script>
+<script src="../../../../../assets/js/praesentation.js" defer></script>
+</body>
+</html>
