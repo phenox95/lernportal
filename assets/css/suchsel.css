@@ -1,0 +1,55 @@
+/* Lernportal – Suchsel zum Spielen (Skript assets/js/suchsel.js). Nach material.css laden.
+   Nutzt die lp- und lm-Variablen (Fachfarbe, Dunkelmodus, Lesemodus). Gefundene Wörter sind gefüllt UND in der Liste mit ✓ abgehakt,
+   nie nur Farbe. Rückmeldungen tragen Zeichen und Text. */
+
+.ss [hidden] { display: none !important; }
+.ss-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; margin: 0 0 0.75rem; }
+.ss-zaehler { margin: 0; font-weight: 700; }
+.ss-balken { flex: 1 1 8rem; max-width: 16rem; height: 0.7rem; accent-color: var(--lp-akzent); }
+
+/* Wortliste: Kästchen mit Haken, Silben wie auf dem Blatt */
+.ss-woerter { display: flex; flex-wrap: wrap; gap: 0.5rem 0.6rem; margin: 0 0 0.9rem; padding: 0; list-style: none; }
+.ss-woerter li { display: flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0.7rem 0.25rem 0.5rem; border: 1px solid var(--lp-rahmen); border-radius: 0.6rem; background: var(--lp-flaeche); }
+.ss-box { flex: none; display: inline-grid; place-items: center; width: 1.2rem; height: 1.2rem; border: 2px solid var(--lp-text); border-radius: 0.25rem; font-size: 0.95rem; font-weight: 700; line-height: 1; }
+.ss-woerter li.gefunden { background: var(--lp-gruppe); border-color: var(--lp-akzent); }
+.ss-woerter li.gefunden .ss-box { background: var(--lp-akzent); border-color: var(--lp-akzent); color: var(--lp-flaeche); }
+.ss-silben { white-space: nowrap; }
+
+.ss-hinweis { margin: 0 0 0.75rem; font-size: 0.9375rem; color: var(--lp-text2); max-width: 60ch; }
+
+/* Gitter: so breit wie möglich, quadratische Felder. Wischen im Gitter zieht eine Auswahl, Seite scrollt außerhalb. */
+.ss-gitter { display: grid; gap: 2px; width: min(100%, 36rem); touch-action: none; -webkit-user-select: none; user-select: none; }
+.ss-zeile { display: grid; grid-template-columns: repeat(var(--ss-spalten, 15), minmax(0, 1fr)); gap: 2px; }
+.ss-zelle {
+  aspect-ratio: 1; min-width: 0; padding: 0; margin: 0;
+  font: inherit; font-size: clamp(0.8rem, 3.9vw, 1.2rem); font-weight: 600; line-height: 1; text-transform: uppercase;
+  color: var(--lp-text); background: var(--lp-flaeche); border: 1px solid var(--lp-linie); border-radius: 0.3rem; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ss-zelle:focus-visible { outline: 3px solid var(--lp-fokus); outline-offset: 1px; position: relative; z-index: 1; }
+
+/* Auswahl beim Ziehen, Startfeld, Tipp */
+.ss-zelle.ss-wahl { background: var(--lp-feld); box-shadow: inset 0 0 0 3px var(--lp-fokus); }
+.ss-zelle.ss-anker { box-shadow: inset 0 0 0 3px var(--lp-fokus); background: var(--lp-feld); font-weight: 800; }
+.ss-zelle.ss-tipp { outline: 3px dashed var(--lp-text); outline-offset: 1px; position: relative; z-index: 1; font-weight: 800; }
+
+/* Gefunden: gefüllt (zwei Stile im Wechsel, damit Nachbarwörter unterscheidbar bleiben) */
+.ss-zelle.ss-ok1 { background: var(--lp-akzent); border-color: var(--lp-akzent); color: var(--lp-flaeche); font-weight: 800; }
+.ss-zelle.ss-ok2 { background: var(--lp-gruppe); border-color: var(--lp-akzent); box-shadow: inset 0 0 0 3px var(--lp-akzent); color: var(--lp-text); font-weight: 800; }
+
+.ss-rm.falsch { color: var(--lm-bad); }
+.ss-fertig .ss-rm { padding: 0.6rem 0.8rem; border: 2px solid var(--lm-ok); border-radius: 0.6rem; background: var(--lm-ok-bg); }
+
+/* PDF-Download */
+.ss-pdf { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
+.ss-pdf p { margin: 0; max-width: 40rem; }
+.ss-pdf .lm-knopf { display: inline-flex; align-items: center; text-decoration: none; }
+.ss-pdf .lm-knopf:not(.zweit) { color: var(--lp-flaeche); }
+
+@media (prefers-reduced-motion: reduce) { .ss * { transition: none !important; } }
+
+/* Handy: Gitter ragt etwas über den Aufgabenrahmen, Abstände kleiner, damit die Felder größer werden */
+@media (max-width: 40rem) {
+  .ss-gitter { gap: 1px; width: calc(100% + 1rem); margin-inline: -0.5rem; }
+  .ss-zeile { gap: 1px; }
+}
