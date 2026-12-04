@@ -5,6 +5,8 @@ const { chromium } = require('playwright');
 const path = require('path');
 const BASIS = 'http://localhost:8765/biologie/klasse-9/nervensystem/';
 const JOBS = [
+  ['quelle/ab-begleitbogen.html', 'auftakt/arbeitsblatt-begleitbogen.pdf'],
+  ['quelle/ab-placemat.html', 'auftakt/arbeitsblatt-placemat.pdf'],
   ['quelle/ab-reaktionszeit.html', 'reiz-reaktion/arbeitsblatt-reaktionszeit.pdf'],
   ['quelle/ab-sinne.html', 'sinnesorgane/arbeitsblatt-sinne.pdf'],
   ['quelle/ab-stationskarten.html', 'sinnes-stationen/arbeitsblatt-stationskarten.pdf'],
