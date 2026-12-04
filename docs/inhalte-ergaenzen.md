@@ -111,6 +111,20 @@ biologie/klasse-9/auge/
 - **Exit-Games:** Ohne Konten gibt es keine Auswertung für die Lehrkraft. Ergebnisse bleiben im Browser der SuS.
 - Das Beispiel `biologie/klasse-9/beispiel-materialseite/` (Status „Beispiel") enthält nur Platzhalter. Löschen, sobald echtes Material da ist, samt Eintrag in `projects.json`.
 
+### Suchsel zum Spielen (`suchsel.js`)
+
+Jedes Suchsel ist eine Seite mit dem Gitter zum Spielen (Ziehen mit Finger oder Maus, oder erst den ersten und dann den letzten Buchstaben antippen, oder Pfeiltasten und Enter), abgehakter Wortliste, „Tipp“ (erster Buchstabe eines offenen Wortes, Länge und Richtung) und dem Schüler-PDF zum Ausdrucken (`suchsel.pdf` im selben Ordner). Es gibt bewusst keinen Lösungsknopf und nichts wird gespeichert. Dateien: `assets/js/suchsel.js`, `assets/css/suchsel.css` (nach `material.css` und `lernmodul.css` laden).
+
+```html
+<div data-suchsel data-gitter="ZEILE1|ZEILE2|…">
+  <ul class="ss-woerter"><li data-wort="MIKROSKOP">Mi-kro-skop</li> …</ul>
+</div>
+```
+
+`data-gitter`: alle Zeilen in Großbuchstaben, durch `|` getrennt (ß steht als SS). `data-wort`: Wort in Großbuchstaben ohne Silbenstriche, der Text im `li` zeigt die Silben. Rückwärts markierte Wörter zählen auch. Beispiel: `biologie/klasse-7/stoffwechsel/suchsel-verdauung/`.
+
+Eintrag in `projects.json`: `type` „Interaktives Suchsel“, das PDF unter `dateien` als `art: "Arbeitsblatt"`. Geografie-Suchsel stehen mit `reihe` und `folge` ihrer Stunde im selben Block wie die Stunde. Biologie-Suchsel stehen in der Reihe „Suchsel“ des Themenfelds (die Reihe „Zelle“ hat Stunden ohne `folge`, ein Suchsel mit `folge` würde sie durcheinanderbringen). **Die Lösungs-PDFs der Lehrkraft gehören nicht ins Repository.**
+
 ## Impuls der Woche (`impuls.json`)
 
 Ein Foto mit einer Frage, die die SuS zum Material führt. Das Bild soll fachlich etwas beitragen.
