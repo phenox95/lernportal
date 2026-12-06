@@ -21,7 +21,7 @@ html,body{margin:0;height:100%;background:#111;font-family:Andika,Verdana,sans-s
 body{display:flex;flex-direction:column}
 #buehne{position:relative;flex:1;min-height:0;overflow:hidden}
 #stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center}
-.slide{position:absolute;inset:0;display:none;padding:44px 64px 72px;background:var(--paper);overflow:hidden}
+.slide{position:absolute;top:0;right:0;bottom:0;left:0;display:none;padding:44px 64px 72px;background:var(--paper);overflow:hidden}
 .slide.on{display:block}
 .slide.dark{background:var(--dk);color:#F7F3F1}
 
@@ -161,3 +161,6 @@ body[data-subject="Geografie"]{--tint:var(--tf-tint,#F6EAE8)}
 body[data-tf]:not([data-tf="zelle"]){--ad:var(--tf-ad,#5FC8A4)}
 body .phase,body .phase[data-ph]{background:#fff;border:1.5px solid var(--pc);color:var(--ink)}
 }
+/* Touch auf Boards und Tablets: kein Doppeltipp-Zoom (html), kein blaues Aufblitzen, kein Markieren von Text oder Kontextmenü beim langen Drücken auf Knöpfen und Antippfeldern */
+html{touch-action:manipulation}
+#stage button,#stage [role=button],#stage .b,#stage .dg,#stage .opt,#stage .tc,#stage .ks,#stage .cp,#stage td.jn,#stage td.w,#stage td.m,#stage .aufdecken,#stage [data-tippen],.pfeil,#tools button{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}

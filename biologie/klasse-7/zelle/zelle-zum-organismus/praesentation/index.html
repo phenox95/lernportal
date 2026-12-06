@@ -82,7 +82,7 @@ body.editing .ed{outline:2px dashed var(--or);outline-offset:3px;cursor:text}
 /* Fortschritt, Notizfeld und Bildansicht */
 #nav{position:absolute;left:0;bottom:0;height:6px;width:100%;background:rgba(0,0,0,.08);z-index:6}
 #nav i{display:block;height:100%;width:0;background:var(--y);transition:width .25s}
-#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:70;display:none;align-items:center;justify-content:center;cursor:zoom-out}
+#lightbox{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.88);z-index:70;display:none;align-items:center;justify-content:center;cursor:zoom-out}
 #lightbox.on{display:flex}
 #lightbox img{max-width:92vw;max-height:92vh;background:#fff;border-radius:10px;padding:14px}
 #lf:empty:before{content:attr(data-ph);color:#9aa5a0}

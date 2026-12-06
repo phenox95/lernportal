@@ -11,7 +11,7 @@
 [data-vermuten] .vm-status .b.s{margin-left:8px}
 [data-vermuten] .vm-pruefen{position:relative}
 [data-vermuten].vm-zu .vm-pruefen>*{visibility:hidden}
-[data-vermuten].vm-zu .vm-pruefen::after{content:"Erst vermuten, dann prüfen";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:2px dashed var(--line);border-radius:12px;color:var(--ink3);font-size:24px;background:var(--paper,#fff)}
+[data-vermuten].vm-zu .vm-pruefen::after{content:"Erst vermuten, dann prüfen";position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;border:2px dashed var(--line);border-radius:12px;color:var(--ink3);font-size:24px;background:var(--paper,#fff)}
 
 /* ---------- Gemeinsam für Regler der Stunden ---------- */
 .rg-zeile{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0;font-size:22px}
@@ -52,7 +52,7 @@
 .km-ein input{font:inherit;width:120px;min-height:48px;padding:4px 12px;border:2px solid var(--g);border-radius:10px;background:#fff;color:var(--ink)}
 .km-ein .b:disabled{opacity:.45;cursor:default}
 .km-status{font-size:18px;color:var(--ink2);margin:0}
-.km-test{position:absolute;inset:0;background:var(--paper,#fff);display:flex;flex-direction:column;gap:12px;z-index:2}
+.km-test{position:absolute;top:0;right:0;bottom:0;left:0;background:var(--paper,#fff);display:flex;flex-direction:column;gap:12px;z-index:2}
 .km-feld{flex:1;min-height:200px;width:100%;border:2px solid var(--line);border-radius:16px;background:var(--tint);color:var(--ink);font-family:inherit;font-size:40px;font-weight:500;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .km-feld.warte{background:var(--dk);color:#fff;border-color:var(--dk)}
 .km-feld.los{background:var(--g);color:#fff;border-color:var(--g);font-size:72px}

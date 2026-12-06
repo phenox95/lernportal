@@ -52,3 +52,9 @@ Manche Boards laufen mit einem älteren Chrome oder Android-Browser. Dort fehlt 
 - Wichtige Farben (`--ad`, `--tint`, Fachfarben) brauchen einen festen Wert. Feste Mischfarben je Themenfeld (`--tf-ad`, `--tf-tint`, `--tf-summe`) erzeugt `tools/themenfarben.py`.
 - Wer `color-mix()` neu einsetzt, ergänzt einen Ersatz im Block `@supports not (color:color-mix(in srgb,red 50%,blue))` (Muster am Ende von `praesentation-design.css`).
 - SVG-Figuren in einem Impuls nicht nur in einer abgeleiteten Variablen färben, sondern mit festem Ersatzwert, z. B. `stroke="var(--ad,#fff)"` reicht nicht, weil eine ungültige Variable den Ersatz nicht auslöst. Besser eine feste Farbe oder eine Variable mit festem Wert.
+- `inset` nicht verwenden (ältere Browser kennen es nicht), stattdessen `top`, `right`, `bottom`, `left` ausschreiben. Für `cqw` und andere neue Einheiten vorher einen festen Wert setzen (Muster: Lärmampel in `praesentation.css`).
+
+### Touch (Board, Tablet)
+
+- Hover-Hervorhebungen bleiben auf Touch-Geräten nach dem Antippen hängen. `praesentation.js` setzt deshalb bei Finger oder Stift die Klasse `lp-touch` an `html`. Neue `:hover`-Regeln in Präsentationen so schreiben: `html:not(.lp-touch) .feld:not(.an):hover`.
+- Knöpfe und Antippfelder auf der Bühne sind nicht markierbar und ohne Doppeltipp-Zoom (Block am Ende von `praesentation-design.css`). Zum Ziehen gedachte Elemente brauchen `touch-action:none` und Pointer-Events (Muster: `.dg` in `stunde.js`), nicht HTML-Drag-and-drop.

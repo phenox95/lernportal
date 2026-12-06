@@ -4,7 +4,7 @@
 
 .lp-tl {
   --tl-bg: #ffffff; --tl-text: #252a27; --tl-text2: #5f6862; --tl-line: #e1e2dc; --tl-field: #eeeeea; --tl-rahmen: #7d837e; --tl-fokus: #0a6fe0;
-  position: fixed; inset: 0; z-index: 3500; display: grid; place-items: center;
+  position: fixed; top:0;right:0;bottom:0;left:0; z-index: 3500; display: grid; place-items: center;
   padding: max(0.75rem, env(safe-area-inset-top, 0px)) max(0.75rem, env(safe-area-inset-right, 0px)) max(0.75rem, env(safe-area-inset-bottom, 0px)) max(0.75rem, env(safe-area-inset-left, 0px));
   background: rgba(20, 24, 20, 0.55); color: var(--tl-text);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, system-ui, sans-serif;
