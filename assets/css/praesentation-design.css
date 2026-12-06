@@ -151,3 +151,13 @@ body .dark .phase,body .dark .phase[data-ph]{background:rgba(255,255,255,.14);bo
 @keyframes lp-auftritt{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
 @keyframes lp-wachsen{from{scale:0 1}to{scale:1 1}}
 @media (prefers-reduced-motion:reduce){.spielt .lp-teil,.spielt .lp-wachsen{animation:none}}
+/* Ältere Browser ohne color-mix() (z. B. Boards mit älterem Chrome oder Android-Browser): feste Farben statt Mischfarben.
+   Ohne diesen Block wird --ad dort ungültig, und alles in --ad, --y, --o oder --b verschwindet (z. B. der Torwart im Elfmeter-Impuls).
+   Die festen Werte erzeugt tools/themenfarben.py (--tf-ad, --tf-tint) je Themenfeld. Moderne Browser lesen diesen Block nicht. */
+@supports not (color:color-mix(in srgb,red 50%,blue)){
+:root{--tint:#E5EFEC}
+body{--tint:var(--tf-tint,#E5EFEC)}
+body[data-subject="Geografie"]{--tint:var(--tf-tint,#F6EAE8)}
+body[data-tf]:not([data-tf="zelle"]){--ad:var(--tf-ad,#5FC8A4)}
+body .phase,body .phase[data-ph]{background:#fff;border:1.5px solid var(--pc);color:var(--ink)}
+}

@@ -655,3 +655,5 @@ html { scroll-behavior: smooth; }
 .reihe.kompakt .row { min-height: 3rem; padding: 0.55rem 0; }
 .reihe.kompakt .row-meta, .reihe.kompakt .chips, .reihe.kompakt .row-description { display: none; }
 .reihe.kompakt .stunde-mehr { margin-bottom: 0.25rem; }
+/* Ältere Browser ohne color-mix(): Zweitfarbe = Textfarbe */
+@supports not (color:color-mix(in srgb,red 50%,blue)){.fach-intro,.fach-tile{--text-2:var(--text)}}

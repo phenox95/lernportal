@@ -298,3 +298,5 @@ html.lp-lesen .tp-frage{display:none}
 @keyframes lp-auf{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
 @media (prefers-reduced-motion:reduce){[data-aufbau] [data-bewegung]{animation:none!important}}
 html.lp-lesen [data-aufbau] [data-bewegung]{animation:none}
+/* Ältere Browser ohne color-mix(): feste Farbe für den Balken (siehe Ende von praesentation-design.css) */
+@supports not (color:color-mix(in srgb,red 50%,blue)){.summe{background:linear-gradient(90deg,var(--tf-summe,var(--tint,#CADFDA)) var(--p,0%),#fff var(--p,0%))}}
