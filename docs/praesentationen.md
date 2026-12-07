@@ -70,6 +70,7 @@ Regeln:
 - **Bewegung reduzieren:** Bei `prefers-reduced-motion` startet kein Film, alle Auftritte und Schritt-Bewegungen entfallen, der schrittweise Aufbau selbst bleibt (er ist Unterrichtslogik, keine Animation).
 - **Ruhig:** keine Dauerschleifen außer in einer kurzen Impulsszene, kein Blinken, keine Bewegung während die Klasse liest oder schreibt.
 - Code: `assets/js/impulsfilm.js` (Folge, Zähler), Block „Bewegung“ am Ende von `praesentation-design.css` (Auftritt, Wachsen) und am Ende von `stunde.css` (`data-bewegung`).
+- **Klassen, die ein Skript setzt, dürfen keine Layout-Regel auslösen.** `impulsfilm.js` gibt jedem Teil die Klasse `lp-auftritt`, die nur eine Animation trägt. Bis 07.12.2026 hieß sie `lp-teil` und traf damit die Checklisten-Regel `.lp-teil` aus `material.css` (Flex, 70ch, Mindesthöhe): Karten standen nebeneinander, Wörter brachen mitten im Wort. Vor einem neuen Klassennamen im Repo suchen, ob es ihn schon gibt. Nach Änderungen an Bewegung oder gemeinsamen CSS-Dateien `tools/umbruch-pruefen.js` laufen lassen (Wortbrüche und Teile außerhalb der Folie, alle Folien).
 
 ### Link und QR-Code (Teilen)
 
