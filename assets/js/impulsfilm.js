@@ -79,7 +79,7 @@
     if (t.some(function (e) { return e.hasAttribute("data-teil"); }))
       t.sort(function (a, b) { return (+a.getAttribute("data-teil") || 99) - (+b.getAttribute("data-teil") || 99); });
     var abstand = t.length > 1 ? Math.min(0.9, 3.2 / (t.length - 1)) : 0;
-    t.forEach(function (e, i) { e.classList.add("lp-teil"); e.style.setProperty("--lp-d", (0.3 + i * abstand).toFixed(2) + "s"); });
+    t.forEach(function (e, i) { e.classList.add("lp-auftritt"); e.style.setProperty("--lp-d", (0.3 + i * abstand).toFixed(2) + "s"); });
   }
   [].forEach.call(document.querySelectorAll("[data-film][data-folge]"), folge);
 
