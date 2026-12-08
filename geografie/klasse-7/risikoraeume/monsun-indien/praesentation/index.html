@@ -56,6 +56,17 @@
 .meld img{display:block;width:100%;height:190px;object-fit:cover;object-position:center 60%;border-radius:12px;margin:0}
 .meld .foto-q{display:block;font-size:12px;color:var(--ink3);margin:3px 0 8px;line-height:1.3}.meld .foto-q a{color:inherit}
 .meld.foto{display:block;padding:14px 22px}.meld.foto .ct{margin:0 0 2px}.meld.foto .gross{font-size:38px;margin:0 0 4px}.meld.foto p{font-size:23px;line-height:1.3;margin:0 0 4px}.meld.foto small{margin-top:4px;font-size:16px}
+/* Buchbilder: als Tipp zum Aufklappen (.bt), über die ganze Folie */
+.bt-q{display:block;font-size:12px;color:var(--ink3);margin-top:3px;line-height:1.3}
+.bt{display:inline-block}
+.bt>summary{font-size:19px;padding:10px 16px;list-style:none;display:inline-flex;align-items:center;user-select:none}
+.bt>summary::-webkit-details-marker{display:none}
+.bt-fl{position:absolute;top:96px;left:64px;right:64px;bottom:60px;z-index:30;background:#fff;color:var(--ink);border:3px solid var(--g);border-radius:16px;padding:14px 22px;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.bt-kopf{display:flex;justify-content:space-between;align-items:center;font-size:24px}
+.bt-fl img{flex:1 1 auto;min-height:0;width:100%;object-fit:contain}
+.bt-fl .task{margin:0}
+.bt[open] .bt-fl{animation:dd-auf .35s ease-out both}
+@media (prefers-reduced-motion:reduce){.bt[open] .bt-fl{animation:none}}
 /* Do Now: Diagramm-Detektiv (Abgleich am Board) */
 [data-detektiv] svg{max-height:300px}
 .dd{margin-top:8px;display:grid;gap:6px}
@@ -102,7 +113,7 @@
 <p class="task"><span class="snr">b)</span><span><b>Beschreibe</b>, wie sich der Niederschlag über das Jahr verändert.</span><i class="lvl">●●○</i></p>
 </div>
 <div class="kasten" contenteditable="true" aria-label="Antwort" style="margin-top:14px;min-height:120px"></div>
-<div style="margin-top:12px"><button class="b" data-zeige>Lösung zeigen</button></div>
+<div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><button class="b" data-zeige>Lösung zeigen</button><details class="bt"><summary class="b sec">Tipp: Klimadiagramm lesen</summary><div class="bt-fl" role="dialog" aria-label="Tipp: Klimadiagramm lesen"><div class="bt-kopf"><b>Tipp: Klimadiagramm lesen</b><button class="b sec" type="button" data-bt-zu>Schließen</button></div><img src="bilder/diercke-s26-m1-klimadiagramm-lesen.webp" alt="Buchabbildung: Aufbau eines Klimadiagramms am Beispiel Kalkutta. Erklärt werden Name und Höhe der Station, Lage, Temperaturkurve in Rot, Niederschlagssäulen in Blau, die beiden Skalen, die Monatsbuchstaben und die Null-Linie." width="1500" height="765"><span class="bt-q">Bild: Diercke Geographie 7/8, S. 26, M1, Westermann</span></div></details></div>
 <div class="lsg-box mint" style="font-size:22px;margin-top:10px;padding:12px 18px">a) Juli (100 mm). b) Im Winter fällt wenig Niederschlag. Ab Mai steigt er, im Juli ist er am höchsten, danach sinkt er wieder.</div>
 </div>
 </div>
@@ -153,11 +164,12 @@
 <p>Der Monsun ist ein Wind. Er wechselt im Jahr seine Richtung.</p>
 <p><b>Im Sommer</b> heizt die Sonne das Land stark auf. Die Luft über dem Land steigt auf. Dort entsteht ein Tief. Vom Indischen Ozean strömt feuchte Luft zum Land. Das ist der Südwestmonsun. An den Gebirgen steigt die Luft auf und kühlt ab. Es bilden sich Wolken. Es regnet stark.</p>
 <p><b>Im Winter</b> ist das Land kühler als das Meer. Über dem Land liegt ein Hoch. Die Luft strömt vom Land zum Meer. Das ist der Nordostmonsun. Die Luft ist trocken. Es regnet kaum.</p></div>
+<div style="margin-top:10px"><details class="bt"><summary class="b sec">M2 · Niederschläge im Winter und im Sommer</summary><div class="bt-fl" role="dialog" aria-label="M2 · Niederschläge im Winter und im Sommer"><div class="bt-kopf"><b>M2 · Niederschläge im Winter und im Sommer</b><button class="b sec" type="button" data-bt-zu>Schließen</button></div><img src="bilder/diercke-s28-m2-niederschlag.webp" alt="Buchabbildung: zwei Karten von Indien. Links der Winter: fast überall fallen nur 0 bis 60 mm, die Pfeile zeigen vom Land zum Meer. Rechts der Sommer: große Teile Indiens sind dunkelblau mit über 600 mm, die Pfeile zeigen vom Meer zum Land. Eingezeichnet sind Mumbai und Cherrapunji." width="1384" height="575"><span class="bt-q">Bild: Diercke Geographie 7/8, S. 28, M2, Westermann</span></div></details></div>
 </div>
 <div>
 <div class="mint pad">
 <p class="task"><span class="snr">1</span><span><b>Lies</b> M1. <b>Markiere</b> je Absatz zwei Schlüsselwörter.</span><i class="lvl">●○○</i></p>
-<p class="task"><span class="snr">2</span><span><b>Vergleiche</b> Sommer- und Wintermonsun in der Tabelle.</span><i class="lvl">●●○</i></p>
+<p class="task"><span class="snr">2</span><span><b>Vergleiche</b> Sommer- und Wintermonsun in der Tabelle. Nutze M1 und die Karten in M2.</span><i class="lvl">●●○</i></p>
 </div>
 <table class="tab" style="margin-top:12px"><tr><th></th><th>Sommermonsun</th><th>Wintermonsun</th></tr>
 <tr><th>Richtung</th><td contenteditable="true" aria-label="Richtung Sommer"></td><td contenteditable="true" aria-label="Richtung Winter"></td></tr>
@@ -210,7 +222,7 @@
 <tr><th>Niederschlag</th><td><div class="dz" data-ans="viel Regen"></div></td><td><div class="dz" data-ans="kaum Regen"></div></td></tr>
 </table>
 <div class="bank"><span class="dg">Tief</span><span class="dg">vom Meer zum Land</span><span class="dg">kaum Regen</span><span class="dg">feucht</span><span class="dg">Hoch</span><span class="dg">vom Land zum Meer</span><span class="dg">viel Regen</span><span class="dg">trocken</span></div>
-<div class="ctl"><button class="b chk">Prüfen</button><button class="b sec rst">Neu</button><button class="b lsg" style="background:var(--y);color:var(--ink)">Lösung</button><span class="fb"></span></div>
+<div class="ctl"><button class="b chk">Prüfen</button><button class="b sec rst">Neu</button><button class="b lsg" style="background:var(--y);color:var(--ink)">Lösung</button><details class="bt"><summary class="b sec">Schnitt aus dem Buch</summary><div class="bt-fl" role="dialog" aria-label="Schnitt aus dem Buch"><div class="bt-kopf"><b>Schnitt aus dem Buch</b><button class="b sec" type="button" data-bt-zu>Schließen</button></div><img src="bilder/diercke-s29-m4-schnitt.webp" alt="Buchabbildung: Schnitt durch Indien vom Indischen Ozean bis zum Himalaya. Oben Juni bis Oktober: Pfeile vom Meer zum Land, Wolken und Regen, am Himalaya steigt die Luft auf, über dem Land ein Tief. Unten November bis Februar: Pfeile vom Himalaya zum Meer, keine Wolken, über dem Land ein Hoch." width="1400" height="766"><span class="bt-q">Bild: Diercke Geographie 7/8, S. 29, M4, Westermann</span><p class="task"><span class="snr">2</span><span><b>Überprüfe</b> deine Zuordnung mit dem Schnitt. Achte auf die Pfeile und die Wolken.</span><i class="lvl">●●○</i></p></div></details><span class="fb"></span></div>
 </div>
 </section>
 
@@ -241,6 +253,7 @@
 </div>
 <div class="kasten" contenteditable="true" aria-label="Antwort" style="margin-top:12px;min-height:110px"></div>
 <div class="shilfe" style="margin-top:12px;background:#fff;border:3px dashed var(--g)"><b>Fertig?</b> <b>Beurteile</b>, was ein Bauer in Indien tun kann, wenn der Regen in einem Jahr zu spät kommt. <i class="lvl" style="margin-left:8px">●●●</i></div>
+<div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><details class="bt"><summary class="b sec">Tipp: Klimadiagramm lesen</summary><div class="bt-fl" role="dialog" aria-label="Tipp: Klimadiagramm lesen"><div class="bt-kopf"><b>Tipp: Klimadiagramm lesen</b><button class="b sec" type="button" data-bt-zu>Schließen</button></div><img src="bilder/diercke-s26-m1-klimadiagramm-lesen.webp" alt="Buchabbildung: Aufbau eines Klimadiagramms am Beispiel Kalkutta. Erklärt werden Name und Höhe der Station, Lage, Temperaturkurve in Rot, Niederschlagssäulen in Blau, die beiden Skalen, die Monatsbuchstaben und die Null-Linie." width="1500" height="765"><span class="bt-q">Bild: Diercke Geographie 7/8, S. 26, M1, Westermann</span></div></details><details class="bt"><summary class="b sec">M3: Cherrapunji</summary><div class="bt-fl" role="dialog" aria-label="M3: Cherrapunji"><div class="bt-kopf"><b>M3: Cherrapunji</b><button class="b sec" type="button" data-bt-zu>Schließen</button></div><img src="bilder/diercke-s29-m5-cherrapunji.webp" alt="Buchabbildung: Klimadiagramm Cherrapunji, Indien, 1313 m über dem Meer. Jahresniederschlag fast 11 000 mm. Von Mai bis September fallen jeden Monat über 1000 mm, im Juni und Juli über 2000 mm. Im Dezember und Januar fällt fast nichts. Die Skala über 100 mm ist gestaucht." width="447" height="640"><span class="bt-q">Bild: Diercke Geographie 7/8, S. 29, M5, Westermann</span><p class="task"><span class="snr">c)</span><span><b>Vergleiche</b> Cherrapunji mit Mumbai. <b>Erkläre</b> den Unterschied mit der Lage am Gebirge (Karte M2).</span><i class="lvl">●●●</i></p></div></details></div>
 </div>
 </div>
 </section>
@@ -339,5 +352,6 @@
 <script src="../../../../../assets/js/stunde.js" defer></script>
 <script src="../../../../../assets/js/impulsfilm.js" defer></script>
 <script src="../../../../../assets/js/praesentation.js" defer></script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest("[data-bt-zu]");if(b)b.closest("details").open=false});document.addEventListener("keydown",function(e){var o=document.querySelectorAll("details.bt[open]");if(e.key==="Escape"&&o.length){o.forEach(function(d){d.open=false});e.stopPropagation()}},true);</script>
 </body>
 </html>
