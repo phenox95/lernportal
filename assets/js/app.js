@@ -101,6 +101,20 @@
   }
   const gradesOf = project => String(project.grade || "").match(/\d+/g) || [];
   const isVisible = project => project.sichtbar !== false;
+  /* Teil einer Stunde: ein Eintrag, den eine andere Seite schon unter "dateien" führt (z. B. das Lernmodul einer Stunde).
+     Er bleibt such- und filterbar, zählt aber nicht als eigenes Material. */
+  let teilPfade = null;
+  function istTeil(project) {
+    if (!teilPfade) {
+      teilPfade = new Set();
+      projects.filter(isVisible).forEach(p => dateienOf(p).forEach(d => {
+        const k = normPath(String(d.pfad || "").replace(/index\.html?$/i, ""));
+        if (k && k !== normPath(p.path)) teilPfade.add(k);
+      }));
+    }
+    return teilPfade.has(normPath(project.path));
+  }
+  const stundenZahl = liste => liste.filter(p => !istTeil(p)).length;
   const countText = n => n + (n === 1 ? " Material" : " Materialien");
 
   /* Dateien eines Eintrags (optionales Feld "dateien"): nur gültige, sichtbare Zeilen mit Titel und sicherem Pfad */
@@ -293,11 +307,11 @@
   function initHome() {
     const visible = projects.filter(isVisible);
     document.querySelectorAll("[data-fach]").forEach(tile => {
-      const n = visible.filter(p => p.subject === tile.dataset.fach).length;
+      const n = stundenZahl(visible.filter(p => p.subject === tile.dataset.fach));
       tile.querySelector("[data-count]").textContent = countText(n);
     });
     document.querySelectorAll("[data-grade]").forEach(item => {
-      const n = visible.filter(p => gradesOf(p).includes(item.dataset.grade)).length;
+      const n = stundenZahl(visible.filter(p => gradesOf(p).includes(item.dataset.grade)));
       item.querySelector("[data-count]").textContent = countText(n);
     });
 
@@ -688,10 +702,50 @@
       const sel = $(id);
       if (sel && sel.parentElement) sel.parentElement.classList.toggle("aktiv", sel.value !== "Alle");
     });
-    counter.textContent = countText(visible.length);
-    list.innerHTML = visible.length
-      ? `<div class="group">${visible.map(p => row(p, page === "alle", { beschreibung: page === "alle" })).join("")}</div>`
-      : '<p class="empty-message">Für diese Auswahl gibt es noch kein Material.</p>';
+    /* Ohne Suchwort: nach Themenfeld und Reihe gegliedert wie auf der Themenfeld-Seite. Mit Suchwort: flache Trefferliste. */
+    const gegliedert = state.query.trim() === "" && visible.length > 0;
+    counter.textContent = countText(gegliedert ? stundenZahl(visible) : visible.length);
+    list.innerHTML = !visible.length
+      ? '<p class="empty-message">Für diese Auswahl gibt es noch kein Material.</p>'
+      : gegliedert ? gegliederteListe(visible)
+      : `<div class="group">${visible.map(p => row(p, page === "alle", { beschreibung: page === "alle" })).join("")}</div>`;
+    if (gegliedert) kompaktSchalter();
+  }
+
+  /* Liste nach Fach und Themenfeld (Reihenfolge aus themenfelder.json), darin nach Reihe; der Kopf führt zur Themenfeld-Seite */
+  function gegliederteListe(items) {
+    const faecher = [...new Set(items.map(p => p.subject))];
+    const zweiFaecher = faecher.filter(f => f === "Biologie" || f === "Geografie").length > 1;
+    const vergeben = new Set();
+    const teile = [];
+    ["Biologie", "Geografie"].forEach(fach => tfList(fach).forEach(tf => {
+      const mine = items.filter(p => p.subject === fach && themeOf(p) === tfLabel(tf));
+      if (!mine.length) return;
+      mine.forEach(p => vergeben.add(p));
+      const href = root + "themenfeld/?fach=" + encodeURIComponent(fach) + "&nr=" + encodeURIComponent(tf.nr);
+      teile.push(`<section class="tf-abschnitt" data-tf-fach="${escapeHtml(fach)}" data-tf-nr="${escapeHtml(tf.nr)}">
+        <h2 class="tf-abschnitt-titel"><a href="${escapeHtml(href)}"><span class="tf-icon" aria-hidden="true">${icon(tf.icon, 20)}</span><span>${escapeHtml((zweiFaecher ? fach + " · " : "") + (tf.kurz || tf.titel))}</span><span class="tf-abschnitt-nr">${escapeHtml(tf.nr)}</span></a></h2>
+        ${reihenListe(mine, 3)}</section>`);
+    }));
+    const rest = items.filter(p => !vergeben.has(p));
+    if (rest.length) teile.push(`<section class="tf-abschnitt"><h2 class="tf-abschnitt-titel"><span>Weitere</span></h2><div class="group">${rest.map(p => row(p, page === "alle")).join("")}</div></section>`);
+    return teile.join("");
+  }
+
+  /* Lange Reihen: Schalter „Kompakt“ (nur Nummer und Titel), Voreinstellung an, die Wahl bleibt im Browser */
+  function kompaktSchalter() {
+    const kopf = document.querySelector(".site-header");
+    document.documentElement.style.setProperty("--kopf-h", (kopf ? Math.round(kopf.getBoundingClientRect().height) : 56) + "px");
+    let kompakt = true; try { kompakt = localStorage.getItem("lp-liste-kompakt") !== "0"; } catch (e) { /* ok */ }
+    list.querySelectorAll(".reihe-lang").forEach(sec => {
+      const knopf = sec.querySelector(".reihe-kompakt");
+      const setze = an => { sec.classList.toggle("kompakt", an); if (knopf) knopf.setAttribute("aria-pressed", String(an)); };
+      setze(kompakt);
+      if (knopf) knopf.addEventListener("click", () => {
+        kompakt = !sec.classList.contains("kompakt"); try { localStorage.setItem("lp-liste-kompakt", kompakt ? "1" : "0"); } catch (e) { /* ok */ }
+        list.querySelectorAll(".reihe-lang").forEach(x => { x.classList.toggle("kompakt", kompakt); const k = x.querySelector(".reihe-kompakt"); if (k) k.setAttribute("aria-pressed", String(kompakt)); });
+      });
+    });
   }
 
   /* Themenfeld-Auswahl: erst alle offiziellen Themenfelder des Fachs (auch ohne Material), dann weitere Schreibweisen aus projects.json */
@@ -710,7 +764,7 @@
       options: tfList(sub).map(tf => {
         const label = tfLabel(tf);
         known.add(label);
-        return option(label, visible.filter(p => p.subject === sub && themeOf(p) === label).length);
+        return option(label, stundenZahl(visible.filter(p => p.subject === sub && themeOf(p) === label)));
       })
     })).filter(g => g.options.length);
     const extra = [...new Set(visible
@@ -734,9 +788,12 @@
     if (!bneZiele.length) { if (field) field.hidden = true; return; }
     const subject = pageSubject || state.subject;
     const visible = projects.filter(p => isVisible(p) && (subject === "Alle" || p.subject === subject));
-    select.innerHTML = '<option value="Alle">Alle Ziele</option>' + bneZiele.map(z =>
-      `<option value="${z.nr}"${String(z.nr) === state.bne ? " selected" : ""}>${escapeHtml(z.nr + " " + z.kurz)} (${visible.filter(p => bneOf(p).includes(z.nr)).length})</option>`).join("");
-    if (field) field.hidden = false;
+    /* nur Ziele mit Material (und ein schon gewähltes Ziel, etwa aus ?bne=) */
+    const zahl = z => stundenZahl(visible.filter(p => bneOf(p).includes(z.nr)));
+    const ziele = bneZiele.filter(z => zahl(z) > 0 || String(z.nr) === state.bne);
+    select.innerHTML = '<option value="Alle">Alle Ziele</option>' + ziele.map(z =>
+      `<option value="${z.nr}"${String(z.nr) === state.bne ? " selected" : ""}>${escapeHtml(z.nr + " " + z.kurz)} (${zahl(z)})</option>`).join("");
+    if (field) field.hidden = !ziele.length;
   }
 
   /* Überblick über die Themenfelder des Fachs (nur Fachseiten): Klick wählt das Themenfeld im Filter */
@@ -751,7 +808,7 @@
       <div class="tf-group" role="group" aria-label="Klasse ${escapeHtml(g.k)}">
         <p class="tf-head">Klasse ${escapeHtml(g.k)}</p>
         ${g.items.map(tf => {
-          const n = visible.filter(p => p.subject === pageSubject && themeOf(p) === tfLabel(tf)).length;
+          const n = stundenZahl(visible.filter(p => p.subject === pageSubject && themeOf(p) === tfLabel(tf)));
           const href = root + "themenfeld/?fach=" + encodeURIComponent(pageSubject) + "&nr=" + encodeURIComponent(tf.nr);
           return `<a class="tf-row" href="${escapeHtml(href)}" aria-label="${escapeHtml(tf.nr + " " + tf.titel)}">
             <span class="tf-top" data-tf-fach="${escapeHtml(pageSubject)}" data-tf-nr="${escapeHtml(tf.nr)}"><span class="tf-icon">${icon(tf.icon, 22)}</span><span class="tf-nr">${escapeHtml(tf.nr)}</span></span>
@@ -846,22 +903,13 @@
     $("#tf-title").textContent = tf.kurz;
     $("#tf-full").textContent = tf.nr + " " + tf.titel + [tf.verbund, tf.hinweis].filter(Boolean).map(x => " · " + x).join("");
     const items = projects.filter(p => isVisible(p) && p.subject === fach && themeOf(p) === tfLabel(tf));
-    counter.textContent = items.length ? countText(items.length) : "";
+    counter.textContent = items.length ? countText(stundenZahl(items)) : "";
     list.innerHTML = items.length ? reihenListe(items) : '<p class="empty-message">Für dieses Themenfeld gibt es noch kein Material.</p>';
-    /* Höhe der klebenden Kopfleiste merken: die Sprungleiste klebt darunter */
-    const kopf = document.querySelector(".site-header");
-    const kopfHoehe = () => document.documentElement.style.setProperty("--kopf-h", (kopf ? Math.round(kopf.getBoundingClientRect().height) : 56) + "px");
-    kopfHoehe(); window.addEventListener("resize", kopfHoehe);
-    /* Lange Reihen: Schalter „Kompakt“ (nur Nummer und Titel), Voreinstellung an, die Wahl bleibt im Browser */
-    let kompakt = true; try { kompakt = localStorage.getItem("lp-liste-kompakt") !== "0"; } catch (e) { /* ok */ }
-    list.querySelectorAll(".reihe-lang").forEach(sec => {
-      const knopf = sec.querySelector(".reihe-kompakt");
-      const setze = an => { sec.classList.toggle("kompakt", an); if (knopf) knopf.setAttribute("aria-pressed", String(an)); };
-      setze(kompakt);
-      if (knopf) knopf.addEventListener("click", () => {
-        kompakt = !sec.classList.contains("kompakt"); try { localStorage.setItem("lp-liste-kompakt", kompakt ? "1" : "0"); } catch (e) { /* ok */ }
-        list.querySelectorAll(".reihe-lang").forEach(x => { x.classList.toggle("kompakt", kompakt); const k = x.querySelector(".reihe-kompakt"); if (k) k.setAttribute("aria-pressed", String(kompakt)); });
-      });
+    /* Höhe der klebenden Kopfleiste merken (die Sprungleiste klebt darunter) und Schalter „Kompakt“ */
+    kompaktSchalter();
+    window.addEventListener("resize", () => {
+      const kopf = document.querySelector(".site-header");
+      document.documentElement.style.setProperty("--kopf-h", (kopf ? Math.round(kopf.getBoundingClientRect().height) : 56) + "px");
     });
     renderVerbindungen(tf, fach, items);
     initThemenfeldAktuell(tf, fach);
@@ -914,7 +962,8 @@
   }
 
   /* Materialien eines Themenfelds nach Unterrichtsreihe (Sequenz) gruppiert, mit den Zielen der Reihe */
-  function reihenListe(items) {
+  function reihenListe(items, ebene) {
+    const h = ebene === 3 ? "h3" : "h2";
     /* optionales Feld "folge" (Zahl): Reihenfolge innerhalb einer Reihe, Einträge ohne folge behalten ihre Reihenfolge */
     const key = p => Number.isFinite(p.folge) ? p.folge : Infinity;
     items = [...items].sort((a, b) => key(a) === key(b) ? 0 : key(a) < key(b) ? -1 : 1);
@@ -935,7 +984,7 @@
       const nrListe = lang ? [...new Set(nummern)].sort((a, b) => a - b) : [];
       const sprung = nrListe.length ? `<nav class="stunden-sprung" aria-label="Zu einer Stunde springen">${nrListe.map(n => `<a href="#st-${reiheId(name)}-${n}" aria-label="Stunde ${n}">${n}</a>`).join("")}</nav>` : "";
       const kompaktKnopf = lang ? `<button type="button" class="reihe-kompakt" aria-pressed="false" aria-label="Kompakte Liste: nur Nummer und Titel">Kompakt</button>` : "";
-      return `<section class="reihe${lang ? " reihe-lang" : ""}"><div class="reihe-kopf"><h2 class="reihe-titel">${escapeHtml(titel)}</h2><span class="reihe-zahl">${kopfMeta}</span>${ziele}${kompaktKnopf}</div>${sprung}
+      return `<section class="reihe${lang ? " reihe-lang" : ""}"><div class="reihe-kopf"><${h} class="reihe-titel">${escapeHtml(titel)}</${h}><span class="reihe-zahl">${kopfMeta}</span>${ziele}${kompaktKnopf}</div>${sprung}
         <div class="group">${name ? stundenBloecke(mine, name, ohne, lang) : mine.map(p => row(p, false, { ohne })).join("")}</div></section>`;
     };
     const parts = namen.map(n => gruppe("Reihe: " + n, items.filter(p => String(p.reihe || "").trim() === n), n));

@@ -36,7 +36,8 @@ Die Navigation aller Portalseiten kommt aus `assets/js/nav.js` (Liste `SEITEN`).
 
 - **Breites Fenster (ab 46rem):** Kopfleiste mit Biologie, Geografie, Alle Materialien und „Mehr“ (Begriffe, Nachhaltigkeit, Nachrichten, Hilfe).
 - **Handy:** feste Leiste am unteren Rand mit Start, Biologie, Geografie, Alle und „Mehr“. „Mehr“ öffnet ein Blatt mit den übrigen Bereichen (Escape oder Tipp daneben schließt). Der aktive Bereich ist fett und hat eine getönte Marke hinter dem Symbol, also nicht nur Farbe. Flache Fläche mit Linie, kein Glas. Die Leiste beachtet den sicheren Bereich des Geräts (`env(safe-area-inset-bottom)`).
-- Materialseiten und Präsentationen haben diese Leiste bewusst nicht. Dort führt „Zurück zum Portal“ aus dem Material heraus.
+- Materialseiten und Präsentationen haben diese Leiste bewusst nicht. Dort führt „Zurück“ (Kopfleiste bzw. Knopf im Werkzeugrand) eine Ebene höher: zur Materialseite der Stunde oder zur Themenfeld-Seite (`assets/js/rueckweg.js`, siehe docs/inhalte-ergaenzen.md). Materialseiten einer Reihe haben zusätzlich die Leiste „← Nr. 7 · Alle Stunden · Nr. 9 →“.
+- **Alle Materialien und gefilterte Fachliste:** Ohne Suchwort gegliedert nach Themenfeld (Kopf führt zur Themenfeld-Seite) und darin nach Reihe, wie auf der Themenfeld-Seite. Mit Suchwort eine flache Trefferliste. Der Filter „Nachhaltigkeit“ zeigt nur Ziele mit Material.
 
 **Startseite:** Suche, „Zuletzt geöffnet“ (nur wenn vorhanden), Fächer, Klassenstufen, Impuls der Woche, Aktuell, Fächerübergreifend. Die Wege zum Material stehen vor Impuls und Meldungen.
 

@@ -64,6 +64,25 @@
     });
   }
 
+  /* Rückweg: Steht die Seite in projects.json, führt „Zurück“ zur Stunde bzw. zur Themenfeld-Seite statt zur Startseite.
+     rueckweg.js wird nachgeladen; ohne Treffer (oder ohne Netz) bleibt der Link zur Startseite. */
+  function rueckweg(link, root) {
+    const anwenden = ziel => {
+      if (!ziel) return;
+      link.href = ziel.href;
+      link.setAttribute("aria-label", ziel.lang);
+      link.replaceChildren();
+      link.innerHTML = PFEIL;                               // feste, eigene Zeichenkette
+      link.appendChild(neu("span", "", ziel.kurz));
+    };
+    const los = () => window.LPRueckweg && window.LPRueckweg(root).then(anwenden);
+    if (window.LPRueckweg) { los(); return; }
+    const s = document.createElement("script");
+    s.src = root + "assets/js/rueckweg.js";
+    s.onload = los;
+    document.head.appendChild(s);
+  }
+
   function baue() {
     icon();
     const body = document.body;
@@ -93,6 +112,7 @@
     zurueck.innerHTML = PFEIL;                              // feste, eigene Zeichenkette
     zurueck.appendChild(neu("span", "lp-lang", "Zurück zum\u00A0"));
     zurueck.appendChild(neu("span", "", "Portal"));
+    rueckweg(zurueck, wurzel(d.root));
 
     function metaZeile() {
       const meta = neu("p", "lp-meta");
