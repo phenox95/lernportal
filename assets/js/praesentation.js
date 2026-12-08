@@ -110,6 +110,23 @@
     zurueck.setAttribute("aria-label", "Zurück zum Portal");
     zurueck.title = "Zurück zum Portal";
     dock.appendChild(zurueck);
+    /* Steht die Präsentation in projects.json (als Datei einer Materialseite oder selbst als Eintrag),
+       führt der Knopf zur Materialseite der Stunde bzw. zur Themenfeld-Seite (assets/js/rueckweg.js) */
+    (function rueckweg() {
+      const anwenden = ziel => {
+        if (!ziel) return;
+        zurueck.href = ziel.href;
+        zurueck.innerHTML = ICON.zurueck + '<span>Zurück</span>';
+        zurueck.setAttribute("aria-label", ziel.lang);
+        zurueck.title = ziel.lang;
+      };
+      const los = () => window.LPRueckweg && window.LPRueckweg(wurzel).then(anwenden);
+      if (window.LPRueckweg) { los(); return; }
+      const s = document.createElement("script");
+      s.src = wurzel + "assets/js/rueckweg.js";
+      s.onload = los;
+      document.head.appendChild(s);
+    })();
     const voll = knopf("lp-pr-btn", "", "Vollbild (Taste F)");
     voll.innerHTML = ICON.voll;
     voll.title = "Vollbild (F)";

@@ -130,7 +130,13 @@
       if (reihe) {
         const nr = Number.isFinite(eintrag.folge) ? " · Nr. " + eintrag.folge : "";
         if (meta.childNodes.length) meta.appendChild(document.createTextNode(" "));
-        meta.appendChild(neu("span", "lp-reihe", "Reihe " + reihe + nr));
+        const ziel = reiheLink(eintrag);
+        if (ziel) {
+          const a = neu("a", "lp-reihe", "Reihe " + reihe + nr);
+          a.href = ziel;
+          a.setAttribute("aria-label", "Reihe " + reihe + nr + ": alle Stunden der Reihe zeigen");
+          meta.appendChild(a);
+        } else meta.appendChild(neu("span", "lp-reihe", "Reihe " + reihe + nr));
       }
       meta.hidden = !fach && !klasse && !reihe;
     }
@@ -172,6 +178,52 @@
     }
     li.appendChild(aktionen);
     return li;
+  }
+
+  /* Reihe: Link zur Stelle der Stunde auf der Themenfeld-Seite (Anker wie in app.js: id="st-<reihe>-<nr>") */
+  const reiheId = name => String(name || "reihe").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "reihe";
+  function reiheLink(eintrag) {
+    if (!eintrag || !eintrag.themenfeld || !(eintrag.subject === "Biologie" || eintrag.subject === "Geografie")) return "";
+    const anker = eintrag.reihe && Number.isFinite(eintrag.folge) ? "#st-" + reiheId(eintrag.reihe) + "-" + eintrag.folge : "";
+    return root + "themenfeld/?fach=" + encodeURIComponent(eintrag.subject) + "&nr=" + encodeURIComponent(eintrag.themenfeld) + anker;
+  }
+
+  /* Weiter und zurück in der Reihe: Nachbarn mit gleichem Fach, Themenfeld und Reihe, nach Feld "folge".
+     Einträge, die schon als Datei einer anderen Seite gelten (Lernmodul einer Stunde), und Suchsel zählen nicht als eigene Stunde. */
+  function reihenNav(eintrag, alle) {
+    const reihe = String(eintrag.reihe || "").trim();
+    if (!reihe || !Number.isFinite(eintrag.folge)) return;
+    const teil = new Set();
+    alle.forEach(p => { if (p && Array.isArray(p.dateien)) p.dateien.forEach(d => { if (d && normPfad(d.pfad) !== normPfad(p.path)) teil.add(normPfad(d.pfad)); }); });
+    const kandidaten = alle.filter(p => p && p !== eintrag && p.sichtbar !== false && sicherer(p.path)
+      && p.subject === eintrag.subject && String(p.themenfeld || "") === String(eintrag.themenfeld || "")
+      && String(p.reihe || "").trim() === reihe && Number.isFinite(p.folge)
+      && !teil.has(normPfad(p.path)) && !/suchsel/i.test(String(p.type || "")));
+    const vor = kandidaten.filter(p => p.folge < eintrag.folge).sort((a, b) => b.folge - a.folge)[0];
+    const nach = kandidaten.filter(p => p.folge > eintrag.folge).sort((a, b) => a.folge - b.folge)[0];
+    const uebersicht = reiheLink(eintrag);
+    if (!vor && !nach && !uebersicht) return;
+    const nav = neu("nav", "ms-reihe");
+    nav.setAttribute("aria-label", "Reihe " + reihe);
+    const VORSATZ = /^.*?\bStunde\s+\d+\s*:\s*/i;
+    const kurz = p => String(p.title || "").replace(VORSATZ, "");
+    const schritt = (p, richtung) => {
+      const a = neu("a", "ms-reihe-schritt ms-reihe-" + richtung);
+      a.href = sicherer(p.path);
+      a.appendChild(neu("span", "ms-reihe-nr", (richtung === "vor" ? "← " : "") + "Nr. " + p.folge + (richtung === "nach" ? " →" : "")));
+      a.appendChild(neu("span", "ms-reihe-titel", kurz(p)));
+      a.setAttribute("aria-label", (richtung === "vor" ? "Vorige Stunde, Nr. " : "Nächste Stunde, Nr. ") + p.folge + ": " + kurz(p));
+      return a;
+    };
+    nav.appendChild(vor ? schritt(vor, "vor") : neu("span", "ms-reihe-leer"));
+    if (uebersicht) {
+      const a = neu("a", "ms-reihe-alle", "Alle Stunden");
+      a.href = uebersicht;
+      a.setAttribute("aria-label", "Alle Stunden der Reihe " + reihe);
+      nav.appendChild(a);
+    }
+    nav.appendChild(nach ? schritt(nach, "nach") : neu("span", "ms-reihe-leer"));
+    main.appendChild(nav);
   }
 
   /* Querbezüge (optional): Felder "verweise" und "bne" in projects.json, Titel der Ziele aus bne.json */
@@ -314,6 +366,8 @@
       abschnitt.appendChild(ul);
       main.appendChild(abschnitt);
     });
+
+    reihenNav(eintrag, Array.isArray(alle) ? alle : []);
 
     querbezuege(eintrag, Array.isArray(alle) ? alle : [], bne);
 
