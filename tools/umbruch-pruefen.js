@@ -28,7 +28,7 @@ function pruefe(scope, folie) {
   let n;
   while ((n = w.nextNode())) {
     const el = n.parentElement;
-    if (!el || el.closest('script,style,svg,noscript,[hidden],.lsg-box,.lz-box')) continue;
+    if (!el || el.closest('script,style,svg,noscript,[hidden],.lsg-box,.lz-box,details:not([open])>:not(summary)')) continue;
     if (/:\/\/|www\./.test(n.data)) continue;                       // Adressen dürfen umbrechen
     const cs = getComputedStyle(el);
     if (cs.visibility === 'hidden' || cs.display === 'none' || cs.hyphens === 'auto') continue; // Silbentrennung setzt einen Strich
@@ -55,7 +55,7 @@ function pruefe(scope, folie) {
   if (folie) {
     const sr = scope.getBoundingClientRect();
     for (const e of scope.querySelectorAll('*')) {
-      if (e.children.length || !e.textContent.trim() || e.closest('[hidden],.lsg-box,.lz-box,svg')) continue;
+      if (e.children.length || !e.textContent.trim() || e.closest('[hidden],.lsg-box,.lz-box,svg,details:not([open])>:not(summary)')) continue;
       const r = e.getBoundingClientRect();
       if (r.width && r.height && (r.right > sr.right + 4 || r.bottom > sr.bottom + 4))
         funde.push('ragt aus der Folie: „' + e.textContent.trim().slice(0, 40) + '“');
