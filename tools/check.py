@@ -161,6 +161,8 @@ eintraege = {p.get("path") for p in projekte}
 eintraege |= {d.get("pfad") for p in projekte for d in (p.get("dateien") or []) if isinstance(d, dict) and str(d.get("pfad", "")).endswith("/")}
 for idx in ROOT.glob("*/klasse-*/**/index.html"):
     ordner = idx.parent.relative_to(ROOT).as_posix() + "/"
+    if "/lehrkraft/" in ordner:
+        continue  # verschlüsselte Lehrkraft-Begleitansicht, gehört zur Stunde darüber (docs/praesentationen.md)
     if 'http-equiv="refresh"' in idx.read_text(encoding="utf-8", errors="ignore")[:800]:
         continue  # Weiterleitung von einer alten Adresse
     if any(e and (ordner.startswith(e) or e.startswith(ordner)) for e in eintraege):

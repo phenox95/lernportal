@@ -280,6 +280,10 @@
     function marks() { zellen.forEach(function (z) { z.classList.remove("ok", "bad"); }); if (fb) { fb.textContent = ""; fb.className = "fb"; } }
     zellen.forEach(function (z) {
       z.setAttribute("tabindex", "0"); z.setAttribute("role", "button");
+      /* Name für Vorlesen und Bildschirmleser: Aussage der Zeile und aktueller Stand */
+      var zeile = z.parentElement && z.parentElement.cells[0] !== z ? z.parentElement.cells[0].textContent.trim() : "";
+      function nenne() { z.setAttribute("aria-label", (zeile ? zeile + " – " : "") + "Stimmt? " + (z.textContent || "noch offen")); }
+      nenne(); new MutationObserver(nenne).observe(z, { childList: true, characterData: true, subtree: true });
       function t() { z.textContent = z.textContent === "" ? "ja" : (z.textContent === "ja" ? "nein" : ""); marks(); }
       z.addEventListener("click", t);
       z.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); t(); } });
@@ -460,7 +464,12 @@
       var zellen = [].slice.call(tr.querySelectorAll("td.m")), summe = tr.querySelector(".summe");
       function zaehle() { var n = zellen.filter(function (z) { return z.classList.contains("an"); }).length; summe.textContent = n + " von " + zellen.length; summe.style.setProperty("--p", (n / zellen.length * 100) + "%"); }
       zellen.forEach(function (z) {
-        z.setAttribute("tabindex", "0"); z.setAttribute("role", "button");
+        z.setAttribute("tabindex", "0"); z.setAttribute("role", "checkbox");
+        /* Name: Objekt der Zeile und Merkmal der Spalte, Stand als aria-checked */
+        var kopf = root.querySelector("thead tr"), sp = kopf && kopf.cells[z.cellIndex] ? kopf.cells[z.cellIndex].textContent.trim() : "";
+        z.setAttribute("aria-label", [tr.cells[0] ? tr.cells[0].textContent.trim() : "", sp].filter(Boolean).join(": "));
+        function stand() { z.setAttribute("aria-checked", z.classList.contains("an") ? "true" : "false"); }
+        stand(); new MutationObserver(stand).observe(z, { attributes: true, attributeFilter: ["class"] });
         function t() { z.classList.toggle("an"); zaehle(); }
         z.addEventListener("click", t);
         z.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); t(); } });

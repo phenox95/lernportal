@@ -20,6 +20,10 @@ Stil „Digital Library" mit warmer Fachfarbe: Der Aufbau ist ruhig (warmes Wei�
 
 Im Dunkelmodus gelten hellere Varianten (Biologie `#5FC8A4`, Geografie `#EE9A7F`, Tint `#1E322A` bzw. `#352A24`). Neue Farben vor der Verwendung auf Kontrast prüfen (Text 4,5:1, Bedienelemente 3:1). Es gibt keine Verläufe, kein Glas und keine Schatten hinter Text. Ausnahme: die Linien des Schreibraums (`.lp-schreib`) sind ein technisches Linienmuster, keine Farbfläche.
 
+## Schrift
+
+Ziel ist **Andika in allen Formaten**: Präsentationen, Portal- und Materialseiten, Druck-Arbeitsblätter und PDFs. Stand: Präsentationen laden Andika (`assets/fonts/`, `@font-face` in `praesentation-design.css`). Portal (`styles.css`) und Materialseiten (`material.css`) nutzen noch die Systemschrift. Die Umstellung steht aus. Bis dahin neue PDFs immer mit eingebetteter Andika und echtem Text exportieren (Vorlesen).
+
 ## Themenbilder (optional)
 
 Statt nur Typografie kann rechts neben dem Titel ein Themenbild stehen. Das Bild steht neben dem Text, nie darunter oder dahinter. Das Fachmuster bleibt hinter dem Bild sichtbar.
