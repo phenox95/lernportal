@@ -710,7 +710,8 @@
         "grund": "Das Virus ist in Stunde 1 ein Grenzfall des Lebendigen. In Klasse 9 geht es darum, wie Impfen vor Virus-Krankheiten schützt."
       }
     ],
-    "begriffe": true
+    "begriffe": true,
+    "folge": 1
   },
   {
     "title": "Die Zelle – Stunde 2: Wie hat man die Zelle entdeckt?",
@@ -735,7 +736,8 @@
         "art": "Arbeitsblatt"
       }
     ],
-    "begriffe": true
+    "begriffe": true,
+    "folge": 2
   },
   {
     "title": "Die Zelle – Stunde 3: Warum sind Zellen so unterschiedlich groß?",
@@ -767,7 +769,8 @@
         "pfad": "biologie/klasse-7/zelle/zelldifferenzierung/",
         "grund": "Gleiche Reihe: Stunde 3 zeigt an Nervenzelle, roter Blutzelle und Muskelzelle, dass die Form zur Aufgabe passt; Stunde 8 erklärt diese Spezialisierung als Zelldifferenzierung."
       }
-    ]
+    ],
+    "folge": 3
   },
   {
     "title": "Die Zelle – Stunde 4: Mikroskopieren leicht gemacht",
@@ -781,7 +784,8 @@
     "niveau": "D–E",
     "datum": "2026-11-08",
     "reihe": "Zelle",
-    "begriffe": true
+    "begriffe": true,
+    "folge": 4
   },
   {
     "title": "Die Zelle – Stunde 5: Zwiebelzellen unter dem Mikroskop",
@@ -801,7 +805,8 @@
         "pfad": "biologie/klasse-7/zelle/mikroskopieren-leicht-gemacht/",
         "grund": "Die Bedienung des Mikroskops aus Stunde 4 wird in Stunde 5 am Zwiebelpräparat angewendet."
       }
-    ]
+    ],
+    "folge": 5
   },
   {
     "title": "Die Zelle – Stunde 6: Mikroskopische Zeichnung und Pflanzenzelle",
@@ -821,7 +826,8 @@
         "pfad": "biologie/klasse-7/zelle/zwiebelzellen-mikroskopieren/",
         "grund": "Stunde 6 vergleicht und verbessert die mikroskopische Zeichnung, die in Stunde 5 am Zwiebelpräparat entsteht."
       }
-    ]
+    ],
+    "folge": 6
   },
   {
     "title": "Die Zelle – Stunde 7: Zellen bei Tieren",
@@ -838,7 +844,8 @@
       12,
       15
     ],
-    "begriffe": true
+    "begriffe": true,
+    "folge": 7
   },
   {
     "title": "Die Zelle – Stunde 8: Zelldifferenzierung",
@@ -851,7 +858,8 @@
     "dauer": "45 Min.",
     "datum": "2026-11-08",
     "reihe": "Zelle",
-    "begriffe": true
+    "begriffe": true,
+    "folge": 8
   },
   {
     "title": "Die Zelle – Stunde 9: Von der Zelle zum Organismus",
@@ -888,7 +896,8 @@
         "pfad": "biologie/klasse-7/zelle/zelldifferenzierung/",
         "grund": "Die Spezialisierung der Zellen und Gewebe aus Stunde 8 führt zur Ebenenfolge Zelle, Gewebe, Organ, Organismus in Stunde 9."
       }
-    ]
+    ],
+    "folge": 9
   },
   {
     "title": "Die Zelle – Stunde 10: Woher nimmt die Pflanze ihre Masse?",
@@ -921,7 +930,8 @@
         "grund": "Biomasse speichert Sonnenenergie, die Pflanzen durch Fotosynthese gebunden haben."
       }
     ],
-    "begriffe": true
+    "begriffe": true,
+    "folge": 10
   },
   {
     "title": "Die Zelle – Stunde 11: Was braucht die Pflanze?",
@@ -981,7 +991,8 @@
         "grund": "Stunde 11 prüft anhand von Messwerten zu Licht und Kohlenstoffdioxid die Wortgleichung, die in Stunde 10 aufgestellt wird."
       }
     ],
-    "begriffe": true
+    "begriffe": true,
+    "folge": 11
   },
   {
     "title": "Die Zelle – Stunde 12: Priestley und die Maus",
@@ -1019,7 +1030,8 @@
         "grund": "Stunde 12 setzt Licht und Kohlenstoffdioxid als Bedingungen der Fotosynthese aus Stunde 11 voraus."
       }
     ],
-    "begriffe": true
+    "begriffe": true,
+    "folge": 12
   },
   {
     "title": "Die Zelle – Stunde 13: Das Laubblatt",
@@ -1061,7 +1073,8 @@
         "grund": "Das Laubblatt ist ein Organ aus mehreren Geweben, wie in Stunde 9 eingeführt."
       }
     ],
-    "begriffe": true
+    "begriffe": true,
+    "folge": 13
   },
   {
     "title": "Die Zelle – Stunde 14: Die Zellatmung",
@@ -1109,7 +1122,8 @@
         "grund": "Dort wurde das Mitochondrium als Teil der Tierzelle und der Pflanzenzelle eingeführt."
       }
     ],
-    "begriffe": true
+    "begriffe": true,
+    "folge": 14
   },
   {
     "title": "Die Zelle – Stunde 15: Fotosynthese und Zellatmung",
@@ -1150,9 +1164,14 @@
       {
         "pfad": "biologie/klasse-7/zelle/fotosynthese-2/",
         "grund": "Dort wurde die Wortgleichung der Fotosynthese aufgestellt."
+      },
+      {
+        "pfad": "geografie/klasse-9/klimawandel/klima-info/",
+        "grund": "Pflanzen nehmen bei der Fotosynthese Kohlenstoffdioxid auf. Beim Verbrennen von Kohle, Öl und Gas wird es frei und verstärkt den Klimawandel."
       }
     ],
-    "begriffe": true
+    "begriffe": true,
+    "folge": 15
   },
   {
     "title": "Die Zelle – Stunde 16: Zellmodelle vergleichen und beurteilen",
@@ -1188,7 +1207,8 @@
         "pfad": "biologie/klasse-7/zelle/fotosynthese-zellatmung/",
         "grund": "Chloroplast und Mitochondrium als Orte von Fotosynthese und Zellatmung."
       }
-    ]
+    ],
+    "folge": 16
   },
   {
     "title": "Feuerwerk aus der Tiefe – Vulkanausbrüche",
@@ -1444,7 +1464,8 @@
         "art": "Arbeitsblatt",
         "stufe": 2
       }
-    ]
+    ],
+    "folge": 2
   },
   {
     "title": "Globalisierung als Netz",
@@ -1493,7 +1514,13 @@
     "bne": [
       2
     ],
-    "begriffe": true
+    "begriffe": true,
+    "verweise": [
+      {
+        "pfad": "biologie/klasse-7/zelle/fotosynthese-2/",
+        "grund": "Was Pflanzen zum Wachsen brauchen: in Biologie im Versuch, am Ätna im Anbau auf fruchtbarem Vulkanboden."
+      }
+    ]
   },
   {
     "title": "Gesundheit – Krankheit – Stunde 1: Was unterscheidet gesund von krank?",
@@ -2154,7 +2181,13 @@
       }
     ],
     "sichtbar": true,
-    "begriffe": true
+    "begriffe": true,
+    "verweise": [
+      {
+        "pfad": "biologie/klasse-9/gesundheit/impfen/",
+        "grund": "Impfungen und bessere medizinische Versorgung senken die Sterberate. Das verändert die Form der Bevölkerungspyramide."
+      }
+    ]
   },
   {
     "title": "Erdbeben – Stunde 6: Haiti und Chile 2010",
@@ -2378,7 +2411,7 @@
     "themenfeld": "3.1",
     "dauer": "10 Min.",
     "datum": "2026-12-04",
-    "reihe": "Suchsel",
+    "reihe": "Zelle",
     "dateien": [
       {
         "titel": "Suchsel zum Ausdrucken (PDF)",
@@ -2391,7 +2424,8 @@
         "pfad": "biologie/klasse-7/zelle/mikroskopieren-leicht-gemacht/",
         "grund": "Zusatzaufgabe zum Thema Zelle und Mikroskop: Die Fachbegriffe des Mikroskopierens werden in dieser Stunde erarbeitet."
       }
-    ]
+    ],
+    "folge": 6
   },
   {
     "title": "Suchsel: Pflanzen und Photosynthese",
@@ -2403,7 +2437,7 @@
     "themenfeld": "3.1",
     "dauer": "10 Min.",
     "datum": "2026-12-04",
-    "reihe": "Suchsel",
+    "reihe": "Zelle",
     "dateien": [
       {
         "titel": "Suchsel zum Ausdrucken (PDF)",
@@ -2416,7 +2450,8 @@
         "pfad": "biologie/klasse-7/zelle/fotosynthese-1/",
         "grund": "Zusatzaufgabe zu Pflanzen und Photosynthese: Die Fachbegriffe gehören zur Photosynthese-Reihe, die hier beginnt."
       }
-    ]
+    ],
+    "folge": 15
   },
   {
     "title": "Suchsel: Ökosystem Wald",
