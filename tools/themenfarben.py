@@ -18,6 +18,8 @@ def lum(t):
     r, g, b = map(f, t); return .2126 * r + .7152 * g + .0722 * b
 def kontrast(a, b): la, lb = lum(a), lum(b); return (max(la, lb) + .05) / (min(la, lb) + .05)
 def rgb(h): return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
+# Feste Mischfarben für ältere Browser (Boards) ohne color-mix(), siehe Block am Ende von praesentation-design.css
+def mix(h, anteil, mit=(255, 255, 255)): return hx(tuple(round(c * anteil + m * (1 - anteil)) for c, m in zip(rgb(h), mit)))
 out = ["/* Erzeugt von tools/themenfarben.py, nicht von Hand ändern. Eine Tonlage je Themenfeld, siehe docs/gestaltung.md. */"]
 hell, dunkel = [], []
 for fach in ("Biologie", "Geografie"):
@@ -34,7 +36,7 @@ for fach in ("Biologie", "Geografie"):
         sel = f'[data-tf-fach="{fach}"][data-tf-nr="{nr}"]'
         body = f'body[data-subject="{fach}"][data-tf="{slug}"]'
         out.append(f'{sel} {{ --tf-tint: {tint}; --tf-ink: {tink}; }}')
-        out.append(f'{body} {{ --tf: {g}; --tf-g: {g}; --tf-dk: {dk}; --tf-mint: {mint}; --tf-grey: {grey}; --tf-ink0: {ink}; --g: {g}; --dk: {dk}; --mint: {mint}; --grey: {grey}; --ink: {ink}; --fach-rgb: {",".join(map(str, rgb(g)))}; --accent: {g}; --accent-2: {g}; --accent-hover: {dk}; --accent-ink: {g}; --fach-tint: {mint}; --lp-akzent: {g}; }}')
+        out.append(f'{body} {{ --tf: {g}; --tf-g: {g}; --tf-dk: {dk}; --tf-mint: {mint}; --tf-grey: {grey}; --tf-ink0: {ink}; --g: {g}; --dk: {dk}; --mint: {mint}; --grey: {grey}; --ink: {ink}; --fach-rgb: {",".join(map(str, rgb(g)))}; --accent: {g}; --accent-2: {g}; --accent-hover: {dk}; --accent-ink: {g}; --fach-tint: {mint}; --lp-akzent: {g}; --tf-ad: {mix(g, .4)}; --tf-tint: {mix(g, .11)}; --tf-summe: {mix(g, .22)}; }}')
         for lst, pre in ((dunkel, ':root[data-theme="dark"] '), (hell, ':root[data-theme="auto"] ')):
             pass
         d = (f'{sel} {{ --tf-tint: {dtint}; --tf-ink: {dink}; }}',

@@ -8,7 +8,7 @@
 .bs-bild svg { display: block; width: 100%; height: auto; }
 .bs-linien line { stroke: var(--lp-text, var(--ink, #111)); stroke-width: 1.5; }
 .bs-linien circle { fill: var(--lp-text, var(--ink, #111)); }
-.bs-feldebene { position: absolute; inset: 0; pointer-events: none; }
+.bs-feldebene { position: absolute; top:0;right:0;bottom:0;left:0; pointer-events: none; }
 .bs-feld { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; width: 17%; min-width: 5.5rem; min-height: 2.4rem; padding: 0.2rem 0.4rem;
   font: inherit; font-size: clamp(0.72rem, 1.6vw, 1rem); line-height: 1.15; text-align: center; color: var(--lp-text, var(--ink, #111));
   background: var(--lp-bg, var(--paper, #fff)); border: 2px dashed var(--lp-rahmen, var(--line, #999)); border-radius: 10px; cursor: pointer; }

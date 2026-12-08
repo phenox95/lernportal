@@ -16,6 +16,10 @@
   /* Themenfeld-Farbe: Ordnername nach klasse-N (zum Beispiel genetik) wird zu data-tf am body, siehe praesentation-design.css */
   try{var tfm=location.pathname.match(/\/klasse-\d+\/([^\/]+)\//);if(tfm&&document.body&&!document.body.dataset.tf)document.body.dataset.tf=tfm[1]}catch(e){}
 
+  /* Finger oder Stift (Board, Tablet): Klasse lp-touch an html. Damit schalten praesentation.css und stunde.css die Hover-Hervorhebung ab,
+     die auf Touch-Geräten nach dem Antippen hängen bleibt und dann wie eine falsche Auswahl aussieht. Mit der Maus gibt es Hover wie bisher. */
+  document.addEventListener("pointerdown", (e) => { document.documentElement.classList.toggle("lp-touch", e.pointerType === "touch" || e.pointerType === "pen"); }, true);
+
   const stage = document.getElementById("stage");
   if (!stage || window.Praesentation) return;
 

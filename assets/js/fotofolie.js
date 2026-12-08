@@ -19,7 +19,7 @@
 
   var css = document.createElement("style");
   css.textContent =
-    "#" + NS + "{position:fixed;inset:0;z-index:2500;background:rgba(10,18,14,.94);display:none;align-items:center;justify-content:center;overflow:hidden}" +
+    "#" + NS + "{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2500;background:rgba(10,18,14,.94);display:none;align-items:center;justify-content:center;overflow:hidden}" +
     "#" + NS + ".an{display:flex}" +
     "#" + NS + " img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center;transition:transform .15s;touch-action:manipulation;cursor:zoom-in}" +
     "#" + NS + " .leiste{position:absolute;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));display:flex;gap:8px;flex-wrap:wrap;justify-content:center;z-index:2}" +

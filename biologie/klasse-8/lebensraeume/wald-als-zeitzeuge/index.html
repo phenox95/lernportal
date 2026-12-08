@@ -58,9 +58,9 @@
 .luft{display:grid;grid-template-columns:600px 1fr;gap:30px;align-items:start}
 .fragen-liste{height:200px}
 .bildbox{position:relative;border:3px solid var(--g);border-radius:14px;overflow:hidden;background:#222;aspect-ratio:16/10}
-.bildbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.bildbox img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover;background:#000}
 .bildbox .vorn{clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}
-.bildbox .leer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#fff;font-size:23px;line-height:1.35}
+.bildbox .leer{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#fff;font-size:23px;line-height:1.35}
 .bildbox .tag{position:absolute;top:8px;background:rgba(0,0,0,.75);color:#fff;font-weight:700;font-size:20px;padding:3px 12px;border-radius:8px}
 .regler{width:100%;margin:12px 0 0;height:44px;accent-color:var(--g)}
 .laden{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
@@ -96,7 +96,7 @@ svg.scene text{font-family:inherit}
 #svg-arten .lbl,#svg-totholz .lbl{font-size:18px}
 #svg-klima .lbl{font-size:20px}
 #svg-konflikt text{font-size:14px}
-.leaves{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.leaves{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:0;overflow:hidden}
 .leaves .lf{position:absolute;top:-30px;height:auto;opacity:.3;animation:fall linear infinite}
 @keyframes fall{0%{transform:translate(0,-30px) rotate(0)}25%{transform:translate(30px,190px) rotate(110deg)}50%{transform:translate(-20px,380px) rotate(210deg)}75%{transform:translate(26px,560px) rotate(300deg)}100%{transform:translate(0,760px) rotate(380deg)}}
 .glow{animation:glowp 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}

@@ -110,7 +110,7 @@ img { max-width: 100%; display: block; }
   .tab-biologie[aria-current="page"] svg { background: var(--bio-tint); color: var(--bio); }
   .tab-geografie[aria-current="page"] svg { background: var(--geo-tint); color: var(--geo); }
   .tab:active svg { background: var(--field); }
-  .tab-schleier:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 38; background: rgba(0, 0, 0, 0.32); }
+  .tab-schleier:not([hidden]) { display: block; position: fixed; top:0;right:0;bottom:0;left:0; z-index: 38; background: rgba(0, 0, 0, 0.32); }
   .tab-blatt:not([hidden]) {
     display: grid; position: fixed; left: 0.5rem; right: 0.5rem; bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)); z-index: 39;
     max-height: calc(100vh - 8rem); overflow-y: auto; padding: 0.5rem 1rem 0.5rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); box-shadow: var(--shadow);
@@ -219,7 +219,7 @@ body[data-subject="Geografie"] .fach-intro::after { background: var(--geo); -web
 .fach-tile.bio::before { background: var(--bio); }
 .fach-tile.geo::before { background: var(--geo); }
 .fach-tile::after {
-  content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; opacity: 0.35;
+  content: ""; position: absolute; z-index: -1; top:0;right:0;bottom:0;left:0; pointer-events: none; opacity: 0.35;
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: right top; mask-position: right top;
   -webkit-mask-size: auto 100%; mask-size: auto 100%;
 }
@@ -571,7 +571,7 @@ section[aria-labelledby="h-klasse"] .row-meta { margin-top: 0; }
 /* Vorschaubild der Artikelseite, liegt über dem Kürzel (Rückfall, falls das Bild fehlt) */
 .news-quelle { position: relative; width: 4.5rem; height: 3.25rem; }
 .news-kurz { position: relative; }
-.news-bild { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
+.news-bild { position: absolute; top:0;right:0;bottom:0;left:0; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 40rem) { .news-quelle { width: 3.75rem; height: 2.75rem; } }
 
 /* ============ Begriffe (begriffe/, assets/js/begriffe.js) ============
@@ -655,3 +655,5 @@ html { scroll-behavior: smooth; }
 .reihe.kompakt .row { min-height: 3rem; padding: 0.55rem 0; }
 .reihe.kompakt .row-meta, .reihe.kompakt .chips, .reihe.kompakt .row-description { display: none; }
 .reihe.kompakt .stunde-mehr { margin-bottom: 0.25rem; }
+/* Ältere Browser ohne color-mix(): Zweitfarbe = Textfarbe */
+@supports not (color:color-mix(in srgb,red 50%,blue)){.fach-intro,.fach-tile{--text-2:var(--text)}}

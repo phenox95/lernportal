@@ -460,3 +460,5 @@ body.lp-seite[data-dichte="9-10"] { --lp-abstand: 1rem; --lp-radius: 0.5rem; }
 
 .lp-fuss { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--lp-linie); font-size: 0.875rem; color: var(--lp-text2); }
 .lp-noscript { margin: 0; padding: 0.75rem 1rem; background: var(--lp-gruppe); font-family: var(--lp-schrift); }
+/* Ältere Browser ohne color-mix(): Zweitfarbe = Textfarbe */
+@supports not (color:color-mix(in srgb,red 50%,blue)){.lp-titelblock{--lp-text2:var(--lp-text)}}
