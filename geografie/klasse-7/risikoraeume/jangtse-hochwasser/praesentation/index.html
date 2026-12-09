@@ -31,6 +31,15 @@
 .hw{font-size:15px;color:var(--ink3);margin:6px 0 0}
 .bkd{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
 .gr{display:grid;gap:12px}
+.qmap{position:relative;cursor:crosshair}
+.qm{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:5px solid var(--dk);background:rgba(255,255,255,.55);pointer-events:none}
+.qm.falsch{border-style:dashed}
+.qm.lsg{border-color:var(--g)}
+.qm span{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;white-space:nowrap;font-size:15px;font-weight:500;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:0 6px}
+.qbox{margin-top:12px;background:#fff;border:2px solid var(--g);border-radius:16px;padding:12px 18px}
+.qfrage{font-size:26px;line-height:1.3;margin:0 0 8px}
+.qbox .fb{min-height:34px;font-size:20px;margin:0 0 8px}
+.qtools{display:flex;gap:10px;flex-wrap:wrap}
 </style>
 </head>
 <body class="lp-pres" data-root="../../../../../" data-title="Hochwasser am Jangtse" data-subject="Geografie" data-grade="Klasse 7">
@@ -62,7 +71,7 @@
 <p class="phase">Teil 1 · Orientierung</p>
 <h1 class="k">Wo liegt der Jangtse?</h1>
 <span class="badge">6 Min. · Partner</span>
-<div class="split" style="grid-template-columns:1.3fr 1fr;gap:24px"><div><div class="frame"><img src="../bilder/karte-jangtse.jpg" alt="Karte: Der Jangtse in China. Er fließt von Chongqing im Westen über Yichang mit dem Drei-Schluchten-Damm, Wuhan und Nanjing bis zur Mündung bei Shanghai am Pazifischen Ozean." style="display:block;width:100%;height:370px;object-fit:contain"></div><p class="hw">Karte: Schulbuch Diercke, S. 32, M2.</p></div><div><div class="mint pad"><p class="task"><span class="snr">1</span><span><b>Lokalisiere</b> Chongqing, Wuhan, Shanghai und den Drei-Schluchten-Damm in der Karte und im Atlas.</span><i class="lvl">●○○</i></p><p class="task"><span class="snr">2</span><span><b>Beschreibe</b> den Lauf des Jangtse von Chongqing bis zur Mündung.</span><i class="lvl">●●○</i></p></div><div class="kasten" contenteditable="true" aria-label="Antwort" style="margin-top:12px;min-height:120px"></div><div class="wort" style="margin-top:12px"><b>Wortspeicher</b> · Mün-dung · Ne-ben-fluss · Stau-damm</div></div></div>
+<div class="split" style="grid-template-columns:1.3fr 1fr;gap:24px"><div><div class="frame"><div class="qmap" id="qmap" role="img" aria-label="Karte des Jangtse zum Antippen. Gefragt sind Chongqing, Drei-Schluchten-Damm, Wuhan, Shanghai und der Pazifische Ozean."><img src="../bilder/karte-jangtse.jpg" alt="" style="display:block;width:100%;height:auto"></div></div></div><div><div class="mint pad"><p class="task"><span class="snr">1</span><span><b>Lokalisiere</b> die Orte in der Karte. <b>Tippe</b> auf die Stelle, die gefragt ist.</span><i class="lvl">●○○</i></p></div><div class="qbox" id="qbox"><p class="qfrage" id="qfrage" aria-live="polite"></p><p class="fb" id="qfb" role="status" aria-live="polite"></p><div class="qtools"><button class="b" type="button" id="qweiter">Nächste Frage</button><button class="b sec" type="button" id="qloes">Lösung zeigen</button><button class="b sec" type="button" id="qneu">Neu</button></div><p class="hw" id="qstand"></p><p class="hw">Karte: Schulbuch Diercke, S. 32, M2.</p></div></div></div>
 </section>
 
 <section class="slide" data-min="4">
@@ -148,6 +157,30 @@
 <button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
 </div>
 </div>
+<script>
+(function(){
+var F=[{n:"Chongqing",l:"Chongqing",x:2.8,y:77.8,r:7},{n:"den Drei-Schluchten-Damm",l:"Drei-Schluchten-Damm",x:29.3,y:64.6,r:7},{n:"Wuhan",l:"Wuhan",x:47.2,y:65.2,r:6},{n:"Shanghai",l:"Shanghai",x:86.6,y:56.3,r:7},{n:"den Pazifischen Ozean",l:"Pazifischer Ozean",x:90,y:38,r:12}];
+var map=document.getElementById('qmap');if(!map)return;
+var qf=document.getElementById('qfrage'),fb=document.getElementById('qfb'),st=document.getElementById('qstand'),wb=document.getElementById('qweiter');
+var i=0,ok=0,fertig=false,beantwortet=false;
+function weg(){[].forEach.call(map.querySelectorAll('.qm'),function(m){m.remove()})}
+function marker(x,y,cls,txt){var m=document.createElement('div');m.className='qm '+cls;m.style.left=x+'%';m.style.top=y+'%';if(txt){var s=document.createElement('span');s.textContent=txt;m.appendChild(s)}map.appendChild(m)}
+function frage(){weg();beantwortet=false;fb.className='fb';fb.textContent='';wb.disabled=true;
+ if(i>=F.length){fertig=true;qf.textContent='Fertig.';fb.className='fb '+(ok===F.length?'good':'warn');fb.textContent=ok+' von '+F.length+' richtig.';st.textContent='';return}
+ qf.innerHTML='<b>Tippe</b> auf '+F[i].n+'.';st.textContent='Frage '+(i+1)+' von '+F.length}
+map.addEventListener('click',function(e){if(fertig||beantwortet)return;
+ var r=map.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*100,py=(e.clientY-r.top)/r.height*100,t=F[i];
+ var d=Math.sqrt(Math.pow(px-t.x,2)+Math.pow((py-t.y)*r.height/r.width,2));
+ beantwortet=true;wb.disabled=false;
+ if(d<=t.r){ok++;marker(px,py,'','');fb.className='fb good';fb.textContent='Richtig.'}
+ else{marker(px,py,'falsch','');marker(t.x,t.y,'lsg','hier');fb.className='fb warn';fb.textContent='Nicht richtig. Gesucht war: '+t.l+'.'}
+ i++;});
+wb.addEventListener('click',function(){frage()});
+document.getElementById('qneu').addEventListener('click',function(){i=0;ok=0;fertig=false;frage()});
+document.getElementById('qloes').addEventListener('click',function(){weg();F.forEach(function(t){marker(t.x,t.y,'lsg',t.l)})});
+frage();
+})();
+</script>
 <script src="../../../../../assets/js/stunde.js" defer></script>
 <script src="../../../../../assets/js/impulsfilm.js" defer></script>
 <script src="../../../../../assets/js/praesentation.js" defer></script>
