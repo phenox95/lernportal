@@ -440,7 +440,7 @@
     anzeige.textContent = fmt(Math.max(0, rest));
     bild.textContent = (uhr || rest === 0) ? fmt(Math.max(0, rest)) : "";
     tim.taste && tim.taste.classList.toggle("lp-pr-lauf", !!uhr);
-    anzeige.classList.toggle("aus", rest === 0);
+    anzeige.classList.toggle("lp-pr-abgelaufen", rest === 0);
     chipsZeigen();
     miniZeigen();
   }
@@ -619,7 +619,7 @@
   const text = neu("p", "lp-pr-laermtext", "Aus");
   const balken = neu("div", "lp-pr-balken");
   const fuell = neu("i"); balken.appendChild(fuell);
-  balken.appendChild(neu("b", "m1")); balken.appendChild(neu("b", "m2"));
+  balken.appendChild(neu("b", "lp-pr-m1")); balken.appendChild(neu("b", "lp-pr-m2"));
   const meld = neu("p", "lp-pr-hinweis", "Das Mikrofon misst nur die Lautstärke. Es wird nichts aufgenommen oder gesendet.");
   meld.setAttribute("role", "status");
   const lStart = knopf("lp-pr-gross", "Start", "Lärmmessung starten");
@@ -727,7 +727,7 @@
       if (spriteModus()) {
         const sp = SPRITES[SPRFOLGE[i % SPRFOLGE.length]];
         if (sp[0] === "qualle") sw.style.animationDuration = (dauer * 1.7) + "s";
-        const bob = svg("g", { "class": "bob" }, sw);
+        const bob = svg("g", { "class": "lp-pr-bob" }, sw);
         bob.style.animationDelay = "-" + ((i * 1.3) % 3).toFixed(1) + "s";
         const d = svg("g", links ? { transform: "scale(-1 1)" } : {}, bob);
         svg("image", { href: BILDPFAD + "fische/" + sp[0] + ".webp", x: -sp[2] / 2, y: -sp[3] / 2, width: sp[2], height: sp[3], "aria-hidden": "true" }, d);
@@ -793,11 +793,11 @@
   ansichtZeile.appendChild(aBtn); ansichtZeile.appendChild(qBtn); ansichtZeile.appendChild(vBtn);
 
   const db = (v) => Math.max(0, Math.min(100, (v + 70) / 60 * 100));
-  function grenzen() { balken.querySelector(".m1").style.left = db(cfg.gelb) + "%"; balken.querySelector(".m2").style.left = db(cfg.rot) + "%"; }
+  function grenzen() { balken.querySelector(".lp-pr-m1").style.left = db(cfg.gelb) + "%"; balken.querySelector(".lp-pr-m2").style.left = db(cfg.rot) + "%"; }
   function ampelSetzen(s, ruhig) {
     stufe = s;
     lg.classList.toggle("an", s === 0 && !ruhig); ly.classList.toggle("an", s === 1); lr.classList.toggle("an", s === 2);
-    lampen.classList.toggle("aus", !!ruhig);
+    lampen.classList.toggle("lp-pr-lampen-aus", !!ruhig);
     text.textContent = ruhig ? "Aus" : ["Ruhig", "Etwas laut", "Zu laut"][s];
     lae.el.dataset.stufe = ruhig ? "aus" : String(s);
     aquaZeigen();
@@ -813,7 +813,7 @@
     }
     const wert = 20 * Math.log10(Math.sqrt(q / daten.length) + 1e-9);
     if (wert > -150) signalDa = true;                       // irgendein Signal, auch ganz leise
-    if (!signalDa && Date.now() > signalPruefen) { laermAus(ctxA && ctxA.state !== "running" ? "Der Browser hat den Ton blockiert. Tippe noch einmal auf „Start“." : "Das Mikrofon liefert kein Signal. Prüfe, ob ein Mikrofon angeschlossen und eingeschaltet ist."); return; }
+    if (!signalDa && Date.now() > signalPruefen) { { const blockiert = ctxA && ctxA.state !== "running"; laermAus(blockiert ? "Der Browser hat den Ton blockiert. Tippe noch einmal auf „Start“." : "Das Mikrofon liefert kein Signal. Prüfe, ob ein Mikrofon angeschlossen und eingeschaltet ist.", blockiert ? "Noch einmal Start" : "Kein Signal"); } return; }
     glatt = wert > glatt ? glatt * 0.6 + wert * 0.4 : glatt * 0.95 + wert * 0.05;   // schnell hoch, langsam runter
     fuell.style.width = db(glatt) + "%";
     const jetzt = Date.now();
@@ -873,7 +873,7 @@
     if (!ctxA || !ctxA.close) return;
     try { const r = ctxA.close(); if (r && r.catch) r.catch(() => {}); } catch (e) { /* ok */ }
   }
-  function laermAus(nachricht) {
+  function laermAus(nachricht, kurz) {
     cancelAnimationFrame(raf); raf = 0; kalib = null; ruheLetzt = 0;
     if (strom) { strom.getTracks().forEach((t) => t.stop()); strom = null; }
     tonZu(); ctxA = null;
@@ -882,6 +882,7 @@
     lStart.textContent = "Start"; lKal.disabled = true;
     lae.taste && lae.taste.classList.remove("lp-pr-lauf");
     if (nachricht) meld.textContent = nachricht;
+    if (kurz) text.textContent = kurz;                      // Grund groß statt „Aus“, damit er auch im kleinen Fenster sichtbar ist
   }
   /* Mikrofon holen: neuer Weg, sonst der alte (ältere Android-Browser auf Boards).
      Manche Geräte lehnen die Zusatzwünsche (ohne Echo-Unterdrückung usw.) ab, dann ohne sie. */
@@ -896,6 +897,7 @@
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC || window.isSecureContext === false) {
       meld.textContent = "Dieser Browser oder diese Adresse erlaubt keinen Mikrofonzugriff. Die Seite muss über https geöffnet sein.";
+      text.textContent = "Kein Mikrofon";
       return;
     }
     /* Den Ton-Kontext sofort beim Antippen anlegen und starten: Nach der Mikrofon-Abfrage gilt das Antippen
@@ -914,9 +916,13 @@
       }
     } catch (e) {
       strom = null;
-      laermAus(e && e.name === "KeinMikro" ? "Dieser Browser erlaubt keinen Mikrofonzugriff." :
-        e && (e.name === "NotFoundError" || e.name === "DevicesNotFoundError") ? "Kein Mikrofon gefunden." :
-        "Kein Zugriff aufs Mikrofon. Erlaube ihn in den Browsereinstellungen und starte neu.");
+      const name = (e && e.name) || "Fehler";
+      laermAus((name === "KeinMikro" ? "Dieser Browser erlaubt keinen Mikrofonzugriff." :
+        name === "NotFoundError" || name === "DevicesNotFoundError" ? "Kein Mikrofon gefunden. Ist am Board ein Mikrofon eingebaut oder angeschlossen?" :
+        name === "NotAllowedError" || name === "PermissionDeniedError" || name === "SecurityError" ? "Der Browser hat das Mikrofon gesperrt. Tippe oben links neben der Adresse auf das Schloss und erlaube das Mikrofon. Dann neu laden." :
+        name === "NotReadableError" || name === "TrackStartError" ? "Das Mikrofon ist belegt, z. B. von einer anderen App am Board. Schließe sie und starte neu." :
+        "Kein Zugriff aufs Mikrofon.") + " (" + name + ")",
+        name === "NotFoundError" || name === "DevicesNotFoundError" ? "Kein Mikrofon" : "Mikrofon gesperrt");
       return;
     }
     if (lae.el.hidden || !ctxA) { laermAus(); return; }      // inzwischen geschlossen
@@ -940,6 +946,7 @@
     const z = lae.inhalt;
     z.appendChild(ansichtZeile); z.appendChild(riffZeile); z.appendChild(lampen); z.appendChild(tankRahmen); z.appendChild(text); z.appendChild(fischText); z.appendChild(balken);
     const r = neu("div", "lp-pr-reihe"); r.appendChild(lStart); z.appendChild(r);
+    z.appendChild(meld);                                    // Meldung direkt unter „Start“, damit man sie auch im kleinen Fenster sieht
     const tonBtn = knopf("lp-pr-klein", cfg.ton ? "Ton: an" : "Ton: aus", "Signaltöne ein- oder ausschalten");
     tonBtn.setAttribute("aria-pressed", String(!!cfg.ton));
     tonBtn.addEventListener("click", () => {
@@ -977,11 +984,16 @@
     z.appendChild(det);
     spielBtn.addEventListener("click", () => { sterne = 0; ruhe = 0; sterneZeigen(); spielStarten(); });
     sterneZeigen();
-    z.appendChild(meld);
     grenzen(); ampelSetzen(0, true);
     riffSetzen(cfg.riff, false);
     ansichtSetzen(cfg.ansicht === "aqua" ? "aqua" : "ampel", false);
-    lStart.addEventListener("click", () => { if (strom || ctxA) laermAus("Messung beendet."); else laermAn(); });
+    let startZeit = 0;
+    lStart.addEventListener("click", () => {
+      const jetzt = Date.now();
+      if (jetzt - startZeit < 800) return;                  // Doppeltipp oder doppelter Klick vom Board: nicht gleich wieder stoppen
+      startZeit = jetzt;
+      if (strom || ctxA) laermAus("Messung beendet."); else laermAn();
+    });
     lKal.addEventListener("click", () => { if (analyser) { kalib = { summe: 0, n: 0, bis: Date.now() + 3000 }; meld.textContent = "Messe 3 Sekunden …"; } });
     emp.addEventListener("input", () => { cfg.gelb = +emp.value; cfg.rot = cfg.gelb + 10; speichern(SCHL, cfg); grenzen(); });
     lae.beimSchliessen = () => laermAus("Das Mikrofon ist aus.");   // Schließen beendet die Messung

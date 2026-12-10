@@ -60,6 +60,7 @@ Manche Boards laufen mit einem älteren Chrome oder Android-Browser. Dort fehlt 
 - `inset` nicht verwenden (ältere Browser kennen es nicht), stattdessen `top`, `right`, `bottom`, `left` ausschreiben. Für `cqw` und andere neue Einheiten vorher einen festen Wert setzen (Muster: Lärmampel in `praesentation.css`).
 - `aspect-ratio` nicht allein verwenden (ältere Browser: Höhe 0). Stattdessen ein `::before` mit `padding-top` in Prozent (Muster: `.lp-pr-aquarahmen` in `praesentation.css`).
 - Mikrofon und Ton (Lärmampel): den Ton-Kontext direkt beim Antippen anlegen, nicht erst nach der Mikrofon-Abfrage, und die Messung über einen stummen Regler an die Ausgabe hängen. Sonst bleibt der Messwert auf älteren Browsern bei null und die Ampel steht still auf Grün. Liefert das Mikrofon 3 Sekunden lang gar kein Signal, stoppt die Ampel und sagt, warum.
+- Werkzeug-Fenster (Lärmampel, Timer usw.) liegen über den Folien. Jede Klasse darin beginnt mit `lp-pr-`, sonst greifen Folien-Regeln wie `.m1` (Materialkasten) oder `.aus` und verformen das Fenster. Meldungen stehen direkt unter dem Startknopf, nicht am Fensterende.
 
 ### Touch (Board, Tablet)
 
