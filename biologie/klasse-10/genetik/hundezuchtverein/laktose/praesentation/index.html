@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../../../../assets/favicon/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../../../../../assets/favicon/apple-touch-icon.png">
+<title>Der Hundezuchtverein – Stunde 7: Milch für alle?</title>
+<meta name="description" content="Biologie Klasse 10, Themenfeld Genetik: Warum vertragen in Nordeuropa fast alle Erwachsenen Milch, in vielen anderen Regionen aber nur wenige? Laktoseintoleranz als Beispiel für eine Mutation, die in einer bestimmten Umwelt ein Vorteil ist.">
+<link rel="stylesheet" href="../../../../../../assets/css/material.css">
+<link rel="stylesheet" href="../../../../../../assets/css/praesentation-design.css">
+<link rel="stylesheet" href="../../../../../../assets/css/praesentation.css">
+<link rel="stylesheet" href="../../../../../../assets/css/stunde.css">
+<script src="../../../../../../assets/js/prefs.js"></script>
+<script src="../../../../../../assets/js/material.js" defer></script>
+<style>
+/* Nur, was diese Stunde zusätzlich braucht. Farben über Variablen des Designs. */
+.slide{padding-right:132px}.slide .badge{right:132px}
+.mk-karte{border:2px solid var(--g);border-radius:16px;padding:18px 24px;font-size:26px;line-height:1.35;background:#fff;color:var(--ink)}
+.dark .mk-karte{background:rgba(255,255,255,.08);color:#fff;border-color:var(--ad)}
+.mk-zahl{display:block;font-size:64px;line-height:1.1;color:var(--y)}
+.mk-txt{background:#fff;border:2px solid var(--g);border-radius:16px;padding:8px 16px;font-size:18px;line-height:1.3}
+.mk-txt h3{font-size:20px;margin:2px 0 6px;font-weight:500;color:var(--dk)}
+.mk-txt p{margin:0 0 6px}
+
+.mk-tab{width:100%;border-collapse:collapse;font-size:18px}
+.mk-tab th,.mk-tab td{border:2px solid var(--g);padding:3px 8px;text-align:left;vertical-align:top}
+.mk-tab th{background:var(--tint);font-weight:500}
+.mk-tab td.z{text-align:right;white-space:nowrap}
+.mk-kette{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:8px}
+.mk-kette>div{border:2px solid var(--g);border-radius:14px;padding:10px 12px;font-size:20px;line-height:1.3;background:#fff;min-height:110px}
+.mk-kette>div.vg{background:var(--tint)}
+.mk-kette>div.lr{border-style:dashed;color:var(--ink3);display:flex;align-items:center;justify-content:center;font-size:32px}
+.mk-q{font-size:15px;color:var(--ink3);margin:6px 0 0}
+.dark .mk-q{color:#e8efe9}
+</style>
+</head>
+<body class="lp-pres" data-root="../../../../../../" data-title="Der Hundezuchtverein – Stunde 7: Milch für alle?" data-subject="Biologie" data-grade="Klasse 10">
+<noscript><p class="lp-noscript"><a href="../../../../../../">Zurück zum Portal</a> · Diese Seite benötigt JavaScript für die vollständige Darstellung.</p></noscript>
+<div id="buehne">
+<div id="stage">
+
+<!-- 1 DO NOW (Wiederholung Stunde 6) -->
+<section class="slide" data-min="3">
+<p class="phase" data-ph="dn">Do Now</p>
+<h1 class="k">Do Now</h1>
+<span class="badge">3 Min. · allein</span>
+<div class="split" style="grid-template-columns:1.3fr 1fr">
+<div>
+<p class="task big" style="font-size:26px"><span class="snr">DN</span><span><b>Entscheide</b>, ob die Aussage richtig oder falsch ist. <b>Begründe</b> in einem Satz.</span><i class="lvl">●○○ E</i></p>
+<div class="mk-karte" style="font-size:28px;margin-top:10px">„Ein rot-grün-blinder Junge hat das Allel für Rot-Grün-Sehschwäche von seinem Vater geerbt.“</div>
+</div>
+<div>
+<p class="shilfe" style="font-size:21px">Schreibe auf deinen <b>Zettel</b>. Oben stehen Name und Datum. Tipp: Denk an X und Y.</p>
+<div class="row" style="margin-top:12px"><button class="b lz" data-zeige type="button">Abgleich</button></div>
+<div class="lsg-box" style="margin-top:10px"><div class="mk-karte" style="font-size:22px"><b>Falsch.</b> Der Vater gibt seinem Sohn das Y-Chromosom. Das X-Chromosom mit dem Allel kommt von der Mutter.</div></div>
+</div>
+</div>
+</section>
+
+<!-- 2 IMPULS: Schätzfrage -->
+<section class="slide">
+<p class="phase" data-ph="im">Impuls</p>
+<h1 class="k">Schätzt mit den Fingern</h1>
+<span class="badge">1 Min. · Plenum</span>
+<p class="lead s">Zeigt 1, 2, 3 oder 4 Finger. Danach tippt die Lehrkraft die Antwort der Mehrheit an.</p>
+<div data-quiz><div class="fragekarte">Wie viele Erwachsene auf der Welt können Milch nicht gut verdauen?</div><div class="opts" style="grid-template-columns:repeat(4,1fr)">
+<button class="opt" type="button" data-fb="Nein, viel mehr. Weiter geht es mit einem Hund."><b>1</b><span>weniger als 1 von 10</span></button>
+<button class="opt" type="button" data-fb="Nein, viel mehr. Weiter geht es mit einem Hund."><b>2</b><span>etwa 1 von 4</span></button>
+<button class="opt" type="button" data-fb="Nah dran, aber es sind noch mehr. Weiter geht es mit einem Hund."><b>3</b><span>etwa die Hälfte</span></button>
+<button class="opt" type="button" data-ok data-fb="Richtig. Etwa 2 von 3 Erwachsenen weltweit vertragen Milch schlecht."><b>4</b><span>mehr als die Hälfte</span></button>
+</div><p class="qfb" aria-live="polite"></p></div>
+<p class="mk-q">Schätzung: Evershed u. a. (2022), Nature 608 (rund ein Drittel der Erwachsenen verträgt Milch). Das Schulbuch (S. 139) nennt 75 von 100.</p>
+</section>
+
+<!-- 3 IMPULS: Hund und Zahlen -->
+<section class="slide dark" data-film data-folge>
+<p class="phase" data-ph="im">Impuls</p>
+<h1 class="k">Milch vertragen</h1>
+<span class="badge">1 Min. · Plenum</span>
+<div class="grid2" style="gap:28px;margin-top:6px">
+<div class="mk-karte">Ein Welpe trinkt Milch von seiner Mutter.<br><br>Viele <b>erwachsene Hunde</b> bekommen von Milch Durchfall.</div>
+<div class="mk-karte">Erwachsene in <b>Irland</b>: von 100 vertragen Milch
+<span class="mk-zahl"><span data-zaehler data-bis="95" data-stellen="0" data-start="600" data-dauer="1600">95</span></span>
+Erwachsene in <b>China</b>: von 100 vertragen Milch
+<span class="mk-zahl"><span data-zaehler data-bis="5" data-stellen="0" data-start="1600" data-dauer="900">5</span></span></div>
+</div>
+<p class="lead" style="font-size:30px;color:var(--y);margin-top:16px">Murmelt 1 Minute mit eurem Nachbarn: Was überrascht euch?</p>
+<p class="mk-q">Werte gerundet nach Itan u. a. (2010), BMC Evolutionary Biology 10:36, CC BY 2.0; Misselwitz u. a. (2019), Gut 68.</p>
+</section>
+
+<!-- 4 FRAGENENTWICKLUNG -->
+<section class="slide" data-min="3">
+<p class="phase" data-ph="im">Fragenentwicklung</p>
+<h1 class="k">Welche Frage stellt sich euch?</h1>
+<span class="badge">3 Min. · Plenum</span>
+<div data-fragenfeld data-impulse="Was fällt euch auf?|Was überrascht euch?|Was ist hier der Normalfall?|Welche Frage stellt sich euch?"></div>
+</section>
+
+<!-- 5 ERARBEITUNG I: Buchkarte und Diagramm -->
+<section class="slide" data-min="9">
+<p class="phase" data-ph="er">Erarbeitung</p>
+<h1 class="k">Wo vertragen Erwachsene Milch?</h1>
+<span class="badge">9 Min. · zu zweit, dann allein</span>
+<div class="split" style="grid-template-columns:600px 1fr;gap:24px">
+<div class="frame" style="padding:6px"><img src="karte-buch-s139.webp" alt="Schematische Weltkarte: Laktoseintoleranz ist in Nordeuropa, Nordamerika und Australien selten (0 bis 30 Prozent), in Afrika, Arabien, Süd- und Ostasien sowie Südamerika häufig (60 bis 100 Prozent)"><p class="quelle">Weltweite Verteilung der Laktoseintoleranz (schematisch). Quelle: Schulbuch, S. 139, Material A.</p></div>
+<div>
+<p class="task s" style="font-size:21px"><span class="snr">P</span><span><b>Zeige</b> deinem Partner an der Karte: A drei Regionen, in denen Laktoseintoleranz selten ist. B drei Regionen, in denen sie häufig ist.</span><i class="lvl">●○○ D</i></p>
+<p class="task s" style="font-size:21px"><span class="snr">1</span><span><b>Beschreibe</b> die Verteilung (AB, Aufgabe 1).</span><i class="lvl">●○○ E</i></p>
+<p class="task s" style="font-size:21px"><span class="snr">2</span><span><b>Übertrage</b> die Werte aus M1 in ein Säulendiagramm (AB, Aufgabe 2). 1 Kästchen = 10.</span><i class="lvl">●○○ E</i></p>
+<p class="shilfe" style="font-size:18px">Blitzlicht nach 2 Minuten: ein Satz pro Paar. Alle Antworten auf den <b>Zettel</b>, Aufgabennummer davor. Fertig? <b>Vergleiche</b> dein Diagramm mit deinem Nachbarn.</p>
+</div>
+</div>
+</section>
+
+<!-- 6 ERARBEITUNG II: Vermuten -->
+<section class="slide" data-min="1">
+<p class="phase" data-ph="er">Erarbeitung</p>
+<h1 class="k">Erst vermuten</h1>
+<span class="badge">1 Min. · allein</span>
+<p class="task big" style="font-size:30px"><span class="snr">V</span><span><b>Stelle</b> eine Vermutung <b>auf</b>: Warum vertragen gerade in Nordeuropa fast alle Erwachsenen Milch?</span><i class="lvl">●○○ E</i></p>
+<p class="lead s" style="margin-top:16px">Schreibe einen Satz auf deinen Zettel. Nach dem Lesen prüfst du: Haken oder Kreuz dahinter.</p>
+</section>
+
+<!-- 7 ERARBEITUNG II: Lesen und Wirkungskette -->
+<section class="slide" data-min="10">
+<p class="phase" data-ph="er">Erarbeitung</p>
+<h1 class="k">Vorlese-Tandem</h1>
+<span class="badge">10 Min. · zu zweit, dann allein</span>
+<div class="split" style="grid-template-columns:1fr 1fr 1fr;gap:16px">
+<div class="mk-txt"><h3>M2 Laktase: an oder aus?</h3>
+<p>Milchzucker heißt <b>Laktose</b>. Der Darm kann Laktose nur aufnehmen, wenn ein Enzym sie vorher spaltet. Das Enzym heißt <b>Laktase</b>.</p>
+<p>Alle Säugetiere bilden als Baby Laktase. Nach der Stillzeit schaltet der Körper die Laktase fast ganz ab. Das ist der Normalfall.</p>
+<p>Vor mehr als 5000 Jahren entstand bei einem Menschen in Europa oder Westasien zufällig eine <b>Mutation</b>. Mit diesem neuen <b>Allel</b> bleibt die Laktase ein Leben lang an.</p>
+</div>
+<div class="mk-txt"><h3>M3 Hunger, Milch und Kinder</h3>
+<p>Schon vor 9000 Jahren nutzten Bauern in Europa Milch, lange bevor das neue Allel häufig war.</p>
+<p>Bei Hunger und Krankheit war Milch wichtige Nahrung. Ohne Laktase bekam man davon Durchfall. Das kann bei Hunger tödlich sein.</p>
+<p>Menschen mit dem Allel überlebten häufiger und bekamen mehr Kinder. Die Kinder erbten das Allel. So wurde es immer häufiger.</p>
+<p class="mk-q" style="display:block">Eigene Texte nach Evershed u. a. (2022), Nature 608; Misselwitz u. a. (2019), Gut 68. Mit Zeilennummern auf dem AB.</p>
+</div>
+<div>
+<p class="task s" style="font-size:19px"><span class="snr">L</span><span>A liest M2 vor, B liest M3 vor. <b>Markiert</b> pro Absatz höchstens zwei Schlüsselwörter.</span></p>
+<p class="task s" style="font-size:19px"><span class="snr">3a</span><span><b>Übertrage</b> die Wirkungskette (AB) auf den Zettel und <b>ergänze</b> sie.</span><i class="lvl">●○○ F</i></p>
+<p class="task s" style="font-size:19px"><span class="snr">3b</span><span><b>Begründe</b> die Aussage aus dem Buch (S. 139, A1): „Genmutationen müssen sich nicht zwangsläufig negativ auf den Organismus auswirken.“</span><i class="lvl">●●○ G</i></p>
+<p class="shilfe" style="font-size:17px"><b>Prüfe</b> danach deine Vermutung.</p>
+</div>
+</div>
+</section>
+
+<!-- 8 SICHERUNG: Puzzle -->
+<section class="slide" data-min="3">
+<p class="phase" data-ph="si">Sicherung</p>
+<h1 class="k">Die Wirkungskette ordnen</h1>
+<span class="badge">3 Min. · zu zweit, dann Board</span>
+<div data-sortieren>
+<p class="task s"><span class="snr">S1</span><span><b>Ordnet</b> die Karten in die richtige Reihenfolge. Schreibt die Buchstaben auf. Auf ein Zeichen haltet ihr sie hoch. Dann <b>ordnet</b> eine Person am Board.</span><i class="lvl">●○○ F</i></p>
+<div class="pool" style="min-height:60px">
+<div class="ks" data-ziel="3"><span>A · Träger überleben häufiger und bekommen mehr Kinder.</span></div>
+<div class="ks" data-ziel="1"><span>B · Eine zufällige Mutation: Die Laktase bleibt an.</span></div>
+<div class="ks" data-ziel="5"><span>C · Das Allel wird über viele Generationen häufiger.</span></div>
+<div class="ks" data-ziel="2"><span>D · Bei Hunger ist Milch Nahrung. Träger bekommen keinen Durchfall.</span></div>
+<div class="ks" data-ziel="4"><span>E · Die Kinder erben das Allel.</span></div>
+</div>
+<div class="zonen" style="grid-template-columns:repeat(5,1fr);margin-top:8px">
+<div class="zone" data-z="1" style="min-height:130px"><h3 style="font-size:20px">1</h3><div class="inh"></div></div>
+<div class="zone" data-z="2" style="min-height:130px"><h3 style="font-size:20px">2</h3><div class="inh"></div></div>
+<div class="zone" data-z="3" style="min-height:130px"><h3 style="font-size:20px">3</h3><div class="inh"></div></div>
+<div class="zone" data-z="4" style="min-height:130px"><h3 style="font-size:20px">4</h3><div class="inh"></div></div>
+<div class="zone" data-z="5" style="min-height:130px"><h3 style="font-size:20px">5</h3><div class="inh"></div></div>
+</div>
+<div class="ctl"><button class="b chk" type="button">Prüfen</button><button class="b sec rst" type="button">Neu</button><span class="fb"></span></div>
+</div>
+</section>
+
+<!-- 9 SICHERUNG: Merksatz im Aufbau -->
+<section class="slide" data-min="2" data-aufbau>
+<p class="phase" data-ph="si">Sicherung</p>
+<h1 class="k">Unser Merksatz</h1>
+<span class="badge">2 Min. · Plenum</span>
+<p class="tip" style="margin:-4px 0 10px;font-size:22px">Unsere Frage für heute: <b data-leitfrage></b></p>
+<div class="mk-kette">
+<div class="vg">Zufällige Mutation: Laktase bleibt an</div>
+<div data-s="1">Vorteil nur dort, wo es Milch gibt (Hunger, Krankheit)</div>
+<div data-s="2">Träger überleben häufiger, bekommen mehr Kinder</div>
+<div data-s="3">Kinder erben das Allel</div>
+<div data-s="4" class="vg">Allel wird über viele Generationen häufiger</div>
+</div>
+<div class="merk" data-s="5" style="font-size:25px"><b>Merksatz:</b> Mutationen entstehen zufällig. Ob eine Mutation schadet, nützt oder nichts bewirkt, hängt von der Umwelt ab. Ein nützliches Allel wird durch Vererbung über viele Generationen häufiger. Das nennt man natürliche Auslese (<b>Selektion</b>).</div>
+<p class="shilfe" data-s="6" style="font-size:19px;margin-top:10px"><b>Übertrage</b> den Merksatz auf deinen Zettel.</p>
+</section>
+
+<!-- 10 SICHERUNG: Daumen -->
+<section class="slide" data-min="2">
+<p class="phase" data-ph="si">Sicherung</p>
+<h1 class="k">Daumen hoch oder runter</h1>
+<span class="badge">2 Min. · Plenum</span>
+<p class="lead s">Daumen hoch heißt richtig, Daumen runter heißt falsch. Wer anders abstimmt als die Mehrheit, <b>begründet</b>. Dann tippt die Lehrkraft an.</p>
+<div data-jn class="tn tn2"><table class="tab hoch"><thead><tr><th>Aussage</th><th style="text-align:center">richtig?</th></tr></thead><tbody>
+<tr><td>Laktoseintoleranz ist eine Krankheit.</td><td class="jn" data-a="nein"></td></tr>
+<tr><td>Die Mutation entstand, weil die Menschen viel Milch tranken.</td><td class="jn" data-a="nein"></td></tr>
+<tr><td>Ohne Milchtiere hätte das Allel keinen Vorteil gebracht.</td><td class="jn" data-a="ja"></td></tr>
+</tbody></table><div class="ctl"><button class="b chk" type="button">Prüfen</button><button class="b sec rst" type="button">Neu</button><button class="b lsg" type="button">Lösung</button><span class="fb"></span></div></div>
+</section>
+
+<!-- 11 TRANSFER: M4 -->
+<section class="slide" data-min="7">
+<p class="phase" data-ph="er">Transfer</p>
+<h1 class="k">Warum ist die Welt so verschieden?</h1>
+<span class="badge">7 Min. · allein, zu zweit, Plenum</span>
+<div class="split" style="grid-template-columns:1.5fr 1fr;gap:20px">
+<div>
+<table class="mk-tab"><tr><th>Gruppe (Land)</th><th>Traditionelle Lebensweise</th><th>Laktoseintoleranz<br>von 100</th></tr>
+<tr><td>Iren und Finnen</td><td>Rinder, seit Jahrtausenden viel Milch</td><td class="z">5–15</td></tr>
+<tr><td>Beduinen (Saudi-Arabien)</td><td>Hirten mit Kamelen und Ziegen</td><td class="z">20</td></tr>
+<tr><td>Beni Amer (Sudan)</td><td>Hirten mit Rindern und Kamelen</td><td class="z">10</td></tr>
+<tr><td>Yoruba (Nigeria)</td><td>Ackerbau, kaum Milchtiere</td><td class="z">85</td></tr>
+<tr><td>Han (China)</td><td>Ackerbau mit Reis, kaum Milchtiere</td><td class="z">95</td></tr></table>
+<p class="mk-q">M4, Werte gerundet nach Itan u. a. (2010), CC BY 2.0; Misselwitz u. a. (2019). Bei Beduinen und Beni Amer wirken andere Mutationen.</p>
+</div>
+<div>
+<p class="task s" style="font-size:20px"><span class="snr">4a</span><span><b>Stelle</b> eine Vermutung <b>auf</b>, die die unterschiedliche Verteilung erklären kann (Buch S. 139, A3).</span><i class="lvl">●●○ F</i></p>
+<p class="task s" style="font-size:20px"><span class="snr">4b</span><span><b>Begründe</b> sie mit zwei Beispielen aus M4.</span><i class="lvl">●●○ G</i></p>
+<p class="shilfe" style="font-size:18px">Think 3 Min. allein, Pair 2 Min.: einigt euch auf die beste Vermutung, Share 2 Min.: zwei Paare stellen vor.<br>Schnell fertig? AB Aufgabe 5 (●●● H).</p>
+</div>
+</div>
+</section>
+
+<!-- 12 VERTIEFUNG: Buch und Forschung -->
+<section class="slide" data-min="3">
+<p class="phase" data-ph="er">Vertiefung</p>
+<h1 class="k">Zwei Erklärungen für den Vorteil</h1>
+<span class="badge">3 Min. · zu zweit</span>
+<div class="grid2" style="gap:24px">
+<div class="mk-karte" style="font-size:23px"><b>Schulbuch, S. 139</b><br>„Die Säuglinge, die diese Mutation besaßen, konnten nach dem Abstillen mit Kuhmilch ernährt werden.“</div>
+<div class="mk-karte" style="font-size:23px"><b>Forschung 2022 (M3)</b><br>Erwachsene mit dem Allel konnten Milch bei Hunger und Krankheit nutzen, ohne Durchfall zu bekommen.</div>
+</div>
+<p class="task s" style="font-size:22px;margin-top:16px"><span class="snr">Z</span><span><b>Vergleiche</b> die beiden Erklärungen. Was haben sie gemeinsam?</span><i class="lvl">●●● H</i></p>
+<div class="row" style="margin-top:8px"><button class="b lz" data-zeige type="button">Abgleich</button></div>
+<div class="lsg-box" style="margin-top:8px"><div class="mk-karte" style="font-size:20px">Gemeinsam: Wer das Allel hat, kann Milch nutzen, überlebt häufiger und vererbt das Allel. Unterschied: Das Buch nennt Säuglinge nach dem Abstillen, die Forschung 2022 Erwachsene in Notzeiten.</div></div>
+<p class="mk-q">Links: Zitat aus dem Schulbuch, S. 139, Material A. Rechts: nach Evershed u. a. (2022), Nature 608.</p>
+</section>
+
+<!-- 13 REFLEXION -->
+<section class="slide" data-min="3">
+<p class="phase" data-ph="re">Reflexion</p>
+<h1 class="k">Zurück zu unserer Frage</h1>
+<span class="badge">3 Min. · allein</span>
+<div class="mk-karte" style="font-size:24px;margin-bottom:14px"><b>Unsere Frage:</b> <span data-leitfrage>…</span></div>
+<p class="task big" style="font-size:26px"><span class="snr">E</span><span><b>Vervollständige</b> den Satz auf deinem Zettel: Ob eine Mutation schadet oder nützt, hängt davon ab, …</span><i class="lvl">●●○ F</i></p>
+<p class="lead s" style="margin-top:14px">Gib deinen Zettel ab.</p>
+</section>
+
+<div id="nummer"></div>
+<div id="nav"><i></i></div>
+<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
+<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
+</div>
+</div>
+
+<script type="application/json" id="lp-spiel-daten">
+{
+ "titel": "Milch für alle? Mutation als Vorteil",
+ "geprueft": true,
+ "paare": [
+  ["Laktose", "Milchzucker", "Lak-to-se"],
+  ["Laktase", "Enzym, das Milchzucker spaltet", "Lak-ta-se"],
+  ["Laktoseintoleranz", "Erwachsene können Milchzucker kaum verdauen, bei Säugetieren der Normalfall", "Lak-to-se-in-to-le-ranz"],
+  ["Mutation", "Zufällige Veränderung der DNA", "Mu-ta-ti-on"],
+  ["Allel", "Variante eines Gens", "Al-lel"],
+  ["Selektion", "Natürliche Auslese: Ein nützliches Allel wird über viele Generationen häufiger", "Se-lek-ti-on"]
+ ],
+ "spiele": ["memory", "quiz"]
+}
+</script>
+<script src="../../../../../../assets/js/stunde.js" defer></script>
+<script src="../../../../../../assets/js/impulsfilm.js" defer></script>
+<script src="../../../../../../assets/js/praesentation.js" defer></script>
+</body>
+</html>

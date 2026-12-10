@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>AB Milch für alle?</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Andika";font-weight:400;src:url("../../../../../assets/fonts/andika-regular.woff2") format("woff2")}
+@font-face{font-family:"Andika";font-weight:700;src:url("../../../../../assets/fonts/andika-bold.woff2") format("woff2")}
+/* Andika wird bevorzugt; ist sie nicht installiert, greift DejaVu Sans / Verdana. */
+@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Andika", "DejaVu Sans", Verdana, Arial, sans-serif; color:#111;
+       font-size: 9pt; line-height: 1.3; text-align: left; hyphens: manual;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; background:#ddd; }
+.seite { width: 210mm; height: 296mm; padding: 10mm; background:#fff;
+         margin:10mm auto; box-shadow:0 2px 14px rgba(0,0,0,.28);
+         overflow: hidden; position: relative; }
+@media print { body{background:#fff}
+  .seite{margin:0;box-shadow:none;page-break-after:always}
+  .seite:last-child{page-break-after:auto} }
+
+.kopf { display:flex; justify-content:space-between; align-items:flex-end;
+        border-bottom:1.2pt solid #111; padding-bottom:2mm; margin-bottom:4mm; }
+.kopf .titel { font-size:13pt; font-weight:bold; }
+.kopf .sub { font-size:9pt; }
+.kopf .felder { font-size:9pt; text-align:right; }
+.kopf .felder span { display:inline-block; min-width:38mm; border-bottom:0.6pt solid #111; margin-left:2mm; }
+
+.leitfrage { background:#eee; border:1pt solid #111; padding:3mm; margin-bottom:4mm; }
+.leitfrage b { font-size:10.5pt; }
+.linie { border-bottom:0.6pt solid #555; height:9mm; }
+
+h2 { font-size:10.5pt; margin:0 0 1.5mm 0; }
+.mat { border:0.8pt solid #111; padding:3mm; margin-bottom:4mm; }
+.mat .quelle { font-size:7.5pt; color:#333; margin-top:2mm; }
+.zeilen { display:grid; grid-template-columns: 6mm 1fr; column-gap:2mm; }
+.zeilen .nr { font-size:7.5pt; color:#444; text-align:right; padding-top:0.6pt; }
+
+table.daten { border-collapse:collapse; width:100%; }
+table.daten th, table.daten td { border:0.6pt solid #111; padding:1.2mm 2mm; text-align:left; vertical-align:top; }
+table.daten th { background:#eee; }
+table.daten td.zahl { text-align:right; white-space:nowrap; font-weight:bold; }
+
+.aufgabe { display:grid; grid-template-columns: 7mm 1fr 14mm; column-gap:2mm; margin:0 0 2.5mm 0; }
+.aufgabe .num { font-weight:bold; font-size:10pt; }
+.aufgabe .niv { font-size:8pt; text-align:right; border-left:0.6pt solid #111; padding-left:1.5mm; }
+.aufgabe .niv .punkte { font-size:9pt; letter-spacing:0.5pt; }
+.kasten { display:inline-block; width:5mm; height:5mm; border:0.8pt solid #111; vertical-align:middle; margin-right:1.5mm; }
+
+.hilfe { border:0.8pt dashed #111; background:#f2f2f2; padding:2.5mm 3mm; margin-bottom:3mm; }
+.hilfe b.kopf2 { display:block; margin-bottom:1mm; }
+
+.zwei { display:grid; grid-template-columns: 1fr 1fr; column-gap:5mm; }
+
+.kette { display:flex; align-items:stretch; gap:0; margin:2mm 0 3mm 0; }
+.kette .glied { flex:1; border:0.8pt solid #111; min-height:24mm; padding:1.5mm; font-size:8.5pt; }
+.kette .pfeil { width:6mm; display:flex; align-items:center; justify-content:center; font-size:12pt; font-weight:bold; }
+.kette .glied.vorgabe { background:#eee; font-weight:bold; }
+
+.fuss { position:absolute; bottom:5mm; left:10mm; right:10mm; font-size:7pt; color:#555;
+        display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+<!-- ================= SEITE 1 ================= -->
+<section class="seite">
+  <div class="kopf">
+    <div><div class="titel">Milch für alle?</div>
+      <div class="sub">Biologie 10 · Genetik · Der Hundezuchtverein · Stunde 7</div></div>
+    <div class="felder">Name:<span></span><br><br>Klasse:<span style="min-width:20mm"></span></div>
+  </div>
+
+  <div class="leitfrage">
+    <b>So arbeitest du</b><br>
+    Schreibe alle Antworten auf deinen <b>Zettel</b>. Schreibe oben auf den Zettel: Name, Datum und <b>unsere Frage für heute</b>.
+    Schreibe vor jede Antwort die Nummer der Aufgabe.
+  </div>
+
+  <div class="mat">
+    <h2>M1 Wer kann als Erwachsener Milchzucker verdauen?</h2>
+    <p style="margin:0 0 2mm 0">Die Tabelle zeigt: So viele Erwachsene von 100 können Milchzucker <b>kaum verdauen</b>.
+      Sie haben eine <b>Laktoseintoleranz</b>. Die Weltkarte dazu findest du im Buch auf S. 139 und auf der Folie.</p>
+    <table class="daten">
+      <tr><th>Land (Bevölkerungsgruppe)</th><th>Region</th><th style="text-align:right">von 100 Erwachsenen</th></tr>
+      <tr><td>Irland</td><td>Nordeuropa</td><td class="zahl">ca. 5</td></tr>
+      <tr><td>Finnland</td><td>Nordeuropa</td><td class="zahl">ca. 15</td></tr>
+      <tr><td>Türkei</td><td>Westasien</td><td class="zahl">ca. 70</td></tr>
+      <tr><td>Griechenland</td><td>Südeuropa</td><td class="zahl">ca. 75</td></tr>
+      <tr><td>Nigeria (Yoruba)</td><td>Westafrika</td><td class="zahl">ca. 85</td></tr>
+      <tr><td>China (Han)</td><td>Ostasien</td><td class="zahl">ca. 95</td></tr>
+    </table>
+    <div class="quelle">Werte gerundet. Sie schwanken je nach Studie und Testmethode. Quellen: Itan u. a. (2010), BMC Evolutionary Biology 10:36, Tabelle 1, CC BY 2.0;
+      China: Misselwitz u. a. (2019), Gut 68:2080–2091.</div>
+  </div>
+
+  <div class="aufgabe">
+    <div class="num">1</div>
+    <div><b>Beschreibe</b> mithilfe der Karte (Buch S. 139 oder Folie), wo Laktoseintoleranz selten ist und wo sie häufig ist.</div>
+    <div class="niv"><span class="punkte">●○○</span><br>E</div>
+  </div>
+  <div class="aufgabe">
+    <div class="num">2</div>
+    <div><b>Übertrage</b> die Werte aus M1 in ein Säulendiagramm auf deinem Zettel.
+      Tipp: 1 Kästchen hoch = 10 Erwachsene. Schreibe den Ländernamen unter jede Säule.</div>
+    <div class="niv"><span class="punkte">●○○</span><br>E</div>
+  </div>
+
+  <div class="hilfe">
+    <b class="kopf2">Satzbausteine zu Aufgabe 1</b>
+    In Nordeuropa haben nur … von 100 Erwachsenen … · In Afrika und Asien dagegen … · Am häufigsten ist …
+  </div>
+
+  <div class="zwei">
+    <div class="mat">
+      <h2>M2 Laktase: an oder aus?</h2>
+      <div class="zeilen">
+        <div class="nr"></div><div>Milchzucker heißt <b>Laktose</b>. Der Darm kann</div>
+        <div class="nr"></div><div>Laktose nur aufnehmen, wenn ein Enzym</div>
+        <div class="nr"></div><div>sie vorher spaltet. Das Enzym heißt <b>Laktase</b>.</div>
+        <div class="nr"></div><div>Alle Säugetiere bilden als Baby Laktase.</div>
+        <div class="nr">5</div><div>Nach der Stillzeit schaltet der Körper die</div>
+        <div class="nr"></div><div>Laktase fast ganz ab. Das ist der Normalfall.</div>
+        <div class="nr"></div><div>Wer dann viel Milch trinkt, bekommt oft</div>
+        <div class="nr"></div><div>Bauchschmerzen oder Durchfall.</div>
+        <div class="nr"></div><div>Vor mehr als 5000 Jahren entstand bei einem</div>
+        <div class="nr">10</div><div>Menschen in Europa oder Westasien zufällig</div>
+        <div class="nr"></div><div>eine <b>Mutation</b>. Sie veränderte einen</div>
+        <div class="nr"></div><div>DNA-Abschnitt, der das Laktase-Gen an- und</div>
+        <div class="nr"></div><div>abschaltet. Mit diesem neuen <b>Allel</b> bleibt</div>
+        <div class="nr"></div><div>die Laktase ein Leben lang an.</div>
+      </div>
+      <div class="quelle">Eigener Text nach Misselwitz u. a. (2019), Gut 68; Evershed u. a. (2022), Nature 608.</div>
+    </div>
+
+    <div class="mat">
+      <h2>M3 Hunger, Milch und Kinder</h2>
+      <div class="zeilen">
+        <div class="nr"></div><div>Schon vor 9000 Jahren hielten Bauern in</div>
+        <div class="nr"></div><div>Europa Kühe, Schafe und Ziegen. Sie nutzten</div>
+        <div class="nr"></div><div>Milch, lange bevor das neue Allel häufig war.</div>
+        <div class="nr"></div><div>In Hungerzeiten und bei Krankheit war Milch</div>
+        <div class="nr">5</div><div>eine wichtige Nahrung. Menschen ohne Laktase</div>
+        <div class="nr"></div><div>bekamen davon Durchfall. Bei Hunger kann</div>
+        <div class="nr"></div><div>Durchfall tödlich sein. Menschen mit dem</div>
+        <div class="nr"></div><div>Allel konnten die Milch gut nutzen. Sie</div>
+        <div class="nr"></div><div>überlebten häufiger und bekamen mehr Kinder.</div>
+        <div class="nr">10</div><div>Die Kinder erbten das Allel. So wurde das</div>
+        <div class="nr"></div><div>Allel über viele Generationen immer häufiger.</div>
+        <div class="nr"></div><div>Heute haben in Nordeuropa etwa 90 von 100</div>
+        <div class="nr"></div><div>Menschen dieses Allel.</div>
+      </div>
+      <div class="quelle">Eigener Text nach Evershed u. a. (2022), Nature 608: 336–345.</div>
+    </div>
+  </div>
+
+  <div class="fuss"><span>Seite 1 von 2</span><span>Bio 10 · Milch für alle?</span></div>
+</section>
+
+<!-- ================= SEITE 2 ================= -->
+<section class="seite">
+  <div class="aufgabe">
+    <div class="num">3</div>
+    <div>Lies M2 und M3. Markiere pro Absatz höchstens zwei Schlüsselwörter.<br>
+      <span class="kasten"></span>a) <b>Übertrage</b> die Wirkungskette auf deinen Zettel. <b>Ergänze</b> die drei leeren Glieder mit Stichworten aus M2 und M3.</div>
+    <div class="niv"><span class="punkte">●○○</span><br>F</div>
+  </div>
+
+  <div class="kette">
+    <div class="glied vorgabe">Zufällige Mutation: Laktase bleibt an</div>
+    <div class="pfeil">→</div>
+    <div class="glied" style="text-align:center;padding-top:6mm;font-size:14pt">?</div>
+    <div class="pfeil">→</div>
+    <div class="glied" style="text-align:center;padding-top:6mm;font-size:14pt">?</div>
+    <div class="pfeil">→</div>
+    <div class="glied" style="text-align:center;padding-top:6mm;font-size:14pt">?</div>
+    <div class="pfeil">→</div>
+    <div class="glied vorgabe">Allel wird über viele Generationen häufiger</div>
+  </div>
+
+  <div class="aufgabe">
+    <div class="num"></div>
+    <div><span class="kasten"></span>b) <b>Begründe</b> die Aussage aus dem Buch (S. 139, A1): „Genmutationen müssen sich nicht zwangsläufig negativ auf den Organismus auswirken.“ Nutze deine Wirkungskette.</div>
+    <div class="niv"><span class="punkte">●●○</span><br>G</div>
+  </div>
+
+  <div class="zwei">
+    <div class="hilfe">
+      <b class="kopf2">Wortspeicher</b>
+      <b>Lak-to-se</b> = Milchzucker · <b>Lak-ta-se</b> = Enzym, spaltet Laktose ·
+      <b>Mu-ta-ti-on</b> = zufällige Veränderung der DNA · <b>Al-lel</b> = Variante eines Gens ·
+      <b>Vor-teil</b> · <b>Nach-kom-men</b> · <b>ver-er-ben</b>
+    </div>
+    <div class="hilfe">
+      <b class="kopf2">Satzbausteine</b>
+      <b>3b:</b> Durch die Mutation … · Das war ein Vorteil, weil … · Deshalb überlebten … · Die Aussage stimmt also, denn …<br>
+      <b>4:</b> Ich vermute, dass … · Ein Beispiel dafür sind … · Bei … dagegen …
+    </div>
+  </div>
+
+  <div class="mat">
+    <h2>M4 Wie leben die Menschen?</h2>
+    <table class="daten">
+      <tr><th>Bevölkerungsgruppe (Land)</th><th>Traditionelle Lebensweise</th><th style="text-align:right">Laktoseintoleranz<br>(von 100 Erwachsenen)</th></tr>
+      <tr><td>Iren und Finnen</td><td>Bauern mit Rindern, seit Jahrtausenden viel Milch</td><td class="zahl">ca. 5–15</td></tr>
+      <tr><td>Beduinen (Saudi-Arabien)</td><td>Hirten mit Kamelen und Ziegen, viel Milch</td><td class="zahl">ca. 20</td></tr>
+      <tr><td>Beni Amer (Sudan)</td><td>Hirten mit Rindern und Kamelen, viel Milch</td><td class="zahl">ca. 10</td></tr>
+      <tr><td>Yoruba (Nigeria)</td><td>Ackerbau, kaum Milchtiere</td><td class="zahl">ca. 85</td></tr>
+      <tr><td>Han (China)</td><td>Ackerbau mit Reis, kaum Milchtiere</td><td class="zahl">ca. 95</td></tr>
+    </table>
+    <p style="margin:2mm 0 0 0">Info: Bei den Beduinen und den Beni Amer sorgen <b>andere</b> Mutationen dafür, dass die Laktase an bleibt.</p>
+    <div class="quelle">Werte gerundet nach Itan u. a. (2010), BMC Evol. Biol. 10:36, CC BY 2.0; Misselwitz u. a. (2019), Gut 68.</div>
+  </div>
+
+  <div class="aufgabe">
+    <div class="num">4</div>
+    <div><span class="kasten"></span>a) <b>Stelle</b> eine Vermutung <b>auf</b>, die die unterschiedliche Verteilung der Laktoseintoleranz in der Welt erklären kann (Buch S. 139, A3).</div>
+    <div class="niv"><span class="punkte">●●○</span><br>F</div>
+  </div>
+  <div class="aufgabe">
+    <div class="num"></div>
+    <div><span class="kasten"></span>b) <b>Begründe</b> deine Vermutung mit zwei Beispielen aus M4.</div>
+    <div class="niv"><span class="punkte">●●○</span><br>G</div>
+  </div>
+
+  <div class="mat">
+    <h2>M5 Spuren aus der Bronzezeit</h2>
+    <div class="zeilen">
+      <div class="nr"></div><div>Vor etwa 3200 Jahren fand am Fluss Tollense in Mecklenburg-Vorpommern eine große Schlacht statt.</div>
+      <div class="nr"></div><div>Forschende untersuchten die DNA von 14 Kriegern. Nur 1 von 14 hatte das Allel aus M2.</div>
+      <div class="nr"></div><div>Heute vertragen in Europa 85 bis 95 von 100 Menschen Milchzucker.</div>
+    </div>
+    <div class="quelle">Eigener Text nach Burger u. a. (2020), Current Biology 30; gesund.bund.de: Laktoseintoleranz.</div>
+  </div>
+
+  <div class="aufgabe">
+    <div class="num">5</div>
+    <div><b>Beurteile</b> die Aussage von Ben: „Die Menschen haben so lange Milch getrunken, bis sich ihre Gene umgestellt haben.“
+      Nutze M3 und M5.</div>
+    <div class="niv"><span class="punkte">●●●</span><br>H</div>
+  </div>
+
+  <div class="fuss"><span>Seite 2 von 2</span><span>Bio 10 · Milch für alle?</span></div>
+</section>
+
+</body>
+</html>
