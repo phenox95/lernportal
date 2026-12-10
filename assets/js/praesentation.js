@@ -593,7 +593,7 @@
   const lae = panelBauen("laerm", "Lärmampel", 60, 280);
   const SCHL = "lp-pr-laerm";
   const cfg = laden(SCHL, { gelb: -42, rot: -32, ton: true });   // Grenzen in dBFS, je Gerät kalibrierbar; ton = Signaltöne
-  let strom = null, ctxA = null, analyser = null, daten = null, raf = 0, glatt = -90, stufe = 0, rotBis = 0, kalib = null, stummBis = 0, rotTonBis = 0;
+  let strom = null, ctxA = null, analyser = null, daten = null, raf = 0, signalDa = false, signalPruefen = 0, stumm = null, glatt = -90, stufe = 0, rotBis = 0, kalib = null, stummBis = 0, rotTonBis = 0;
   /* Signaltöne: Rot = sanfter, fallender Zweiklang, Stern = kurzer Ding, Ziel = Dreiklang.
      Während und kurz nach einem Ton wird die Ampel nicht neu bewertet, damit der Lautsprecher die Messung nicht auslöst. */
   function ton(noten) {
@@ -803,10 +803,17 @@
     aquaZeigen();
   }
   function messen() {
-    analyser.getFloatTimeDomainData(daten);
     let q = 0;
-    for (let i = 0; i < daten.length; i++) q += daten[i] * daten[i];
+    if (daten instanceof Float32Array) {
+      analyser.getFloatTimeDomainData(daten);
+      for (let i = 0; i < daten.length; i++) q += daten[i] * daten[i];
+    } else {                                                // ältere Browser: nur Byte-Werte (128 = Stille)
+      analyser.getByteTimeDomainData(daten);
+      for (let i = 0; i < daten.length; i++) { const v = (daten[i] - 128) / 128; q += v * v; }
+    }
     const wert = 20 * Math.log10(Math.sqrt(q / daten.length) + 1e-9);
+    if (wert > -150) signalDa = true;                       // irgendein Signal, auch ganz leise
+    if (!signalDa && Date.now() > signalPruefen) { laermAus(ctxA && ctxA.state !== "running" ? "Der Browser hat den Ton blockiert. Tippe noch einmal auf „Start“." : "Das Mikrofon liefert kein Signal. Prüfe, ob ein Mikrofon angeschlossen und eingeschaltet ist."); return; }
     glatt = wert > glatt ? glatt * 0.6 + wert * 0.4 : glatt * 0.95 + wert * 0.05;   // schnell hoch, langsam runter
     fuell.style.width = db(glatt) + "%";
     const jetzt = Date.now();
@@ -862,37 +869,67 @@
     }
     sterneZeigen();
   }
+  function tonZu() {
+    if (!ctxA || !ctxA.close) return;
+    try { const r = ctxA.close(); if (r && r.catch) r.catch(() => {}); } catch (e) { /* ok */ }
+  }
   function laermAus(nachricht) {
     cancelAnimationFrame(raf); raf = 0; kalib = null; ruheLetzt = 0;
     if (strom) { strom.getTracks().forEach((t) => t.stop()); strom = null; }
-    if (ctxA) { try { ctxA.close(); } catch (e) { /* ok */ } ctxA = null; }
-    analyser = null; glatt = -90; fuell.style.width = "0%";
+    tonZu(); ctxA = null;
+    analyser = null; stumm = null; glatt = -90; fuell.style.width = "0%";
     ampelSetzen(0, true);
     lStart.textContent = "Start"; lKal.disabled = true;
     lae.taste && lae.taste.classList.remove("lp-pr-lauf");
     if (nachricht) meld.textContent = nachricht;
   }
+  /* Mikrofon holen: neuer Weg, sonst der alte (ältere Android-Browser auf Boards).
+     Manche Geräte lehnen die Zusatzwünsche (ohne Echo-Unterdrückung usw.) ab, dann ohne sie. */
+  function mikroHolen(wunsch) {
+    const md = navigator.mediaDevices;
+    if (md && md.getUserMedia) return md.getUserMedia(wunsch);
+    const alt = navigator.getUserMedia || navigator.webkitGetUserMedia || navigator.mozGetUserMedia;
+    if (!alt) return Promise.reject({ name: "KeinMikro" });
+    return new Promise((ja, nein) => alt.call(navigator, wunsch, ja, nein));
+  }
   async function laermAn() {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.isSecureContext) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC || window.isSecureContext === false) {
       meld.textContent = "Dieser Browser oder diese Adresse erlaubt keinen Mikrofonzugriff. Die Seite muss über https geöffnet sein.";
       return;
     }
+    /* Den Ton-Kontext sofort beim Antippen anlegen und starten: Nach der Mikrofon-Abfrage gilt das Antippen
+       in älteren Browsern nicht mehr, dann bliebe der Kontext stumm und die Ampel stünde still auf Grün. */
+    tonZu();
+    ctxA = new AC();
+    if (ctxA.resume) { const r = ctxA.resume(); if (r && r.catch) r.catch(() => {}); }
+    lStart.textContent = "Stopp";
     meld.textContent = "Bitte den Mikrofonzugriff erlauben …";
     try {
-      strom = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+      try {
+        strom = await mikroHolen({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+      } catch (e) {
+        if (!e || (e.name !== "OverconstrainedError" && e.name !== "ConstraintNotSatisfiedError" && e.name !== "TypeError")) throw e;
+        strom = await mikroHolen({ audio: true });
+      }
     } catch (e) {
       strom = null;
-      meld.textContent = e && e.name === "NotFoundError" ? "Kein Mikrofon gefunden." : "Kein Zugriff aufs Mikrofon. Erlaube ihn in den Browsereinstellungen und starte neu.";
+      laermAus(e && e.name === "KeinMikro" ? "Dieser Browser erlaubt keinen Mikrofonzugriff." :
+        e && (e.name === "NotFoundError" || e.name === "DevicesNotFoundError") ? "Kein Mikrofon gefunden." :
+        "Kein Zugriff aufs Mikrofon. Erlaube ihn in den Browsereinstellungen und starte neu.");
       return;
     }
-    if (lae.el.hidden) { strom.getTracks().forEach((t) => t.stop()); strom = null; return; }   // inzwischen geschlossen
-    const AC = window.AudioContext || window.webkitAudioContext;
-    ctxA = new AC();
-    try { await ctxA.resume(); } catch (e) { /* ok */ }
+    if (lae.el.hidden || !ctxA) { laermAus(); return; }      // inzwischen geschlossen
+    if (ctxA.state === "suspended" && ctxA.resume) { try { await ctxA.resume(); } catch (e) { /* ok */ } }
     const quelle = ctxA.createMediaStreamSource(strom);
     analyser = ctxA.createAnalyser(); analyser.fftSize = 2048;
-    daten = new Float32Array(analyser.fftSize);
-    quelle.connect(analyser);                               // nicht mit den Lautsprechern verbunden
+    daten = analyser.getFloatTimeDomainData ? new Float32Array(analyser.fftSize) : new Uint8Array(analyser.fftSize);
+    quelle.connect(analyser);
+    /* Über einen stummen Regler (Lautstärke 0) an die Ausgabe hängen: Ältere Browser rechnen sonst nichts,
+       und der Messwert bliebe bei null. Zu hören ist nichts. */
+    stumm = ctxA.createGain(); stumm.gain.value = 0;
+    analyser.connect(stumm); stumm.connect(ctxA.destination);
+    signalDa = false; signalPruefen = Date.now() + 3000;
     lStart.textContent = "Stopp"; lKal.disabled = false;
     lae.taste && lae.taste.classList.add("lp-pr-lauf");
     meld.textContent = "Tipp: Wenn die Klasse leise arbeitet, auf „Kalibrieren“ tippen.";
@@ -944,7 +981,7 @@
     grenzen(); ampelSetzen(0, true);
     riffSetzen(cfg.riff, false);
     ansichtSetzen(cfg.ansicht === "aqua" ? "aqua" : "ampel", false);
-    lStart.addEventListener("click", () => { if (strom) laermAus("Messung beendet."); else laermAn(); });
+    lStart.addEventListener("click", () => { if (strom || ctxA) laermAus("Messung beendet."); else laermAn(); });
     lKal.addEventListener("click", () => { if (analyser) { kalib = { summe: 0, n: 0, bis: Date.now() + 3000 }; meld.textContent = "Messe 3 Sekunden …"; } });
     emp.addEventListener("input", () => { cfg.gelb = +emp.value; cfg.rot = cfg.gelb + 10; speichern(SCHL, cfg); grenzen(); });
     lae.beimSchliessen = () => laermAus("Das Mikrofon ist aus.");   // Schließen beendet die Messung
