@@ -58,6 +58,8 @@ Manche Boards laufen mit einem älteren Chrome oder Android-Browser. Dort fehlt 
 - Wer `color-mix()` neu einsetzt, ergänzt einen Ersatz im Block `@supports not (color:color-mix(in srgb,red 50%,blue))` (Muster am Ende von `praesentation-design.css`).
 - SVG-Figuren in einem Impuls nicht nur in einer abgeleiteten Variablen färben, sondern mit festem Ersatzwert, z. B. `stroke="var(--ad,#fff)"` reicht nicht, weil eine ungültige Variable den Ersatz nicht auslöst. Besser eine feste Farbe oder eine Variable mit festem Wert.
 - `inset` nicht verwenden (ältere Browser kennen es nicht), stattdessen `top`, `right`, `bottom`, `left` ausschreiben. Für `cqw` und andere neue Einheiten vorher einen festen Wert setzen (Muster: Lärmampel in `praesentation.css`).
+- `aspect-ratio` nicht allein verwenden (ältere Browser: Höhe 0). Stattdessen ein `::before` mit `padding-top` in Prozent (Muster: `.lp-pr-aquarahmen` in `praesentation.css`).
+- Mikrofon und Ton (Lärmampel): den Ton-Kontext direkt beim Antippen anlegen, nicht erst nach der Mikrofon-Abfrage, und die Messung über einen stummen Regler an die Ausgabe hängen. Sonst bleibt der Messwert auf älteren Browsern bei null und die Ampel steht still auf Grün. Liefert das Mikrofon 3 Sekunden lang gar kein Signal, stoppt die Ampel und sagt, warum.
 
 ### Touch (Board, Tablet)
 
