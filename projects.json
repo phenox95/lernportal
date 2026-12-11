@@ -1423,6 +1423,37 @@
     ]
   },
   {
+    "title": "Lerncheck: Umgang mit Ressourcen (zur LEK)",
+    "description": "Lerncheck zur LEK in Geografie Jg. 9: Beschreibe, Erkläre, Beurteile. Ich-kann-Liste, Operatorenkarte, Vorgemacht, vier Übungen zu Autos, Erdöl, Steinkohle und E-Fuels mit Tipps, Beispielantworten und Arbeitsblatt zum Drucken.",
+    "type": "Materialseite",
+    "path": "geografie/klasse-9/ressourcen/lerncheck-lek/",
+    "subject": "Geografie",
+    "grade": "Klasse 9",
+    "themenfeld": "3.5",
+    "dauer": "30 Min.",
+    "datum": "2026-12-11",
+    "reihe": "Umgang mit Ressourcen",
+    "verweise": [
+      {
+        "pfad": "geografie/klasse-9/ressourcen/e-fuels/",
+        "grund": "Übung 4 greift E-Fuels und den Vergleich der Wege auf."
+      }
+    ],
+    "dateien": [
+      {
+        "titel": "Übung: Lerncheck mit Selbstprüfung",
+        "pfad": "geografie/klasse-9/ressourcen/lerncheck-lek/uebung/",
+        "art": "Übung"
+      },
+      {
+        "titel": "Arbeitsblatt: Lerncheck zur LEK (Querformat)",
+        "pfad": "geografie/klasse-9/ressourcen/lerncheck-lek/arbeitsblatt-1.pdf",
+        "art": "Arbeitsblatt",
+        "stufe": 2
+      }
+    ]
+  },
+  {
     "title": "Gesundheit – Krankheit – Stunde 2: Impfen – ja oder nein?",
     "description": "Impuls mit zwei Aussagen, Ausbruchsspiel, Herdenimmunität-Labor und Debatte in vier Rollen. Mit Do Now und Exit-Ticket.",
     "type": "Materialseite",
@@ -2545,6 +2576,40 @@
       }
     ],
     "begriffe": true
+  },
+  {
+    "title": "Rohstoff Baumwolle: Wasser, Anbau und Folgen",
+    "description": "Station 1 der Produktionskette einer Jacke mit dem Diercke-Buch (S. 98 und 99). Baumwolle anbauen, Wasserbedarf nachrechnen, die Wirkungskette am Aralsee ordnen und Probleme des Anbaus mit der Landkarte der Globalisierung verknüpfen. Mit Fragenfeld und Arbeitsblatt (2 Seiten).",
+    "type": "Materialseite",
+    "path": "geografie/klasse-10/globalisierung/rohstoff-baumwolle/",
+    "subject": "Geografie",
+    "grade": "Klasse 10",
+    "themenfeld": "3.7",
+    "dauer": "45 Min.",
+    "niveau": "D–H",
+    "datum": "2026-12-11",
+    "reihe": "Globalisierung",
+    "sichtbar": true,
+    "dateien": [
+      {
+        "titel": "Präsentation zur Stunde",
+        "pfad": "geografie/klasse-10/globalisierung/rohstoff-baumwolle/praesentation/",
+        "art": "Präsentation"
+      },
+      {
+        "titel": "Arbeitsblatt (Druck, 2 Seiten)",
+        "pfad": "geografie/klasse-10/globalisierung/rohstoff-baumwolle/arbeitsblatt-1.pdf",
+        "art": "Arbeitsblatt",
+        "stufe": 2
+      }
+    ],
+    "verweise": [
+      {
+        "pfad": "geografie/klasse-10/globalisierung/die-globale-jacke/",
+        "grund": "Gleiche Reihe: Die Jacke zeigt die ganze Produktionskette, diese Stunde vertieft Station 1."
+      }
+    ],
+    "begriffe": false
   },
   {
     "title": "Suchsel: Zelle und Mikroskop",

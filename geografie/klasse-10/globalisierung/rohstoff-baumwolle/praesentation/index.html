@@ -1,0 +1,273 @@
+<!doctype html>
+<!-- Gestaltung nach dem Skill "unslop" von Damir Sokolovsky (@heydamir), CC BY 4.0, https://github.com/heydamir/unslop -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../../../assets/favicon/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../../../../assets/favicon/apple-touch-icon.png">
+<title>Rohstoff Baumwolle: Wasser, Anbau und Folgen</title>
+<meta name="description" content="Geografie Klasse 10, Globalisierung: Station 1 der Produktionskette einer Jacke. Baumwolle anbauen, Wasserbedarf als Richtwert prüfen, Wirkungskette am Beispiel Aralsee ordnen und Folgen für Menschen und Umwelt beurteilen. Mit Do Now, Fragenfeld und Arbeitsblatt (2 Seiten).">
+<link rel="stylesheet" href="../../../../../assets/css/material.css">
+<link rel="stylesheet" href="../../../../../assets/css/praesentation-design.css">
+<link rel="stylesheet" href="../../../../../assets/css/praesentation.css">
+<link rel="stylesheet" href="../../../../../assets/css/stunde.css">
+<script src="../../../../../assets/js/prefs.js"></script>
+<script src="../../../../../assets/js/material.js" defer></script>
+<style>
+/* Aussehen steht in praesentation-design.css (Fach Geografie). Hier nur, was diese Stunde zusätzlich braucht. */
+.zonen.drei{grid-template-columns:repeat(3,1fr)}
+.zone h3{font-size:24px;margin:0 0 6px}
+.jacke-szene{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
+.jacke-szene>div{display:block}
+.jacke-szene svg{width:100%;height:auto;max-height:470px}
+.etikett{background:#fff;color:var(--ink);border:2px solid var(--g);border-radius:16px;padding:20px 26px;font-size:30px;line-height:1.45}
+.etikett .gross{font-size:40px;line-height:1.2;margin:0 0 8px}
+.etikett small{display:block;font-size:20px;color:var(--ink3);margin-top:10px}
+.src{font-size:18px;line-height:1.35;color:var(--grey);margin:10px 0 0}
+.slide.dark .src{color:#E6D3C8}
+.stationen{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.st{background:#fff;border:2px solid var(--g);border-radius:14px;padding:12px 16px;font-size:23px;line-height:1.3;min-height:150px}
+.st b.bu{display:inline-block;min-width:38px;height:38px;line-height:38px;text-align:center;background:var(--g);color:#fff;border-radius:19px;font-weight:500;margin-bottom:6px}
+.kette{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kg{background:#fff;border:2px solid var(--g);border-radius:14px;padding:10px 14px;font-size:22px;line-height:1.3;min-height:132px;position:relative}
+.kg .nr2{display:inline-block;min-width:34px;height:34px;line-height:34px;text-align:center;background:var(--g);color:#fff;border-radius:17px;font-weight:500;margin-right:6px}
+.kg .land{display:block;color:var(--dk);font-size:20px;margin-top:4px}
+.kg .tag{display:inline-block;margin-top:6px;border:2px solid var(--dk);border-radius:999px;padding:0 12px;font-size:19px;background:var(--mint)}
+.merk{font-size:34px;line-height:1.7;background:var(--mint);border-radius:18px;padding:22px 30px}
+.lueck.breit{min-width:250px}
+.merk.auf .lueck{border-bottom:0;background:#fff;border-radius:8px;padding:0 10px}
+.vermut{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:12px 0}
+.vermut button{font:inherit;font-weight:500;font-size:26px;min-height:70px;padding:8px 14px;border-radius:14px;border:2px solid var(--g);background:#fff;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.vermut button[aria-pressed=true]{background:var(--g);color:#fff}
+.lfrage{border:2px dashed var(--g);border-radius:14px;padding:12px 20px;font-size:28px;min-height:64px;margin:0 0 18px;background:#fff}
+.klein{font-size:22px}
+.slide.dark .shilfe{background:rgba(255,255,255,.14);color:#fff}
+.slide.dark .task .snr,.slide.dark .task .lvl{color:#fff}
+.kette{grid-template-columns:repeat(3,1fr)!important}
+.strip{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin:18px 0}
+.strip div{border:2px solid var(--g);border-radius:12px;background:#fff;padding:10px 6px;text-align:center;font-size:20px;line-height:1.25;min-height:110px}
+.strip div b{display:block;font-size:26px}
+.strip div.heute{background:var(--g);color:#fff}
+.spalten{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.mt{background:#fff;border:2px solid var(--g);border-radius:14px;padding:14px 20px;font-size:23px;line-height:1.38}
+.mt h2{font-size:26px;margin:0 0 6px}
+.zl{color:var(--ink);display:grid;grid-template-columns:34px 1fr;gap:2px 10px;font-size:23px;line-height:1.35}
+.zl span:nth-child(odd){color:var(--grey);text-align:right;font-size:19px;padding-top:3px}
+.impuls-bild{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center}
+.impuls-bild svg{width:100%;height:auto;max-height:420px}
+.gross{font-size:56px;line-height:1.1;font-weight:500;margin:0 0 6px}
+.impuls-bild>div{display:block}
+@media print{#nav{display:none}}
+</style>
+</head>
+<body class="lp-pres" data-root="../../../../../" data-title="Rohstoff Baumwolle: Wasser, Anbau und Folgen" data-subject="Geografie" data-grade="Klasse 10">
+<noscript><p class="lp-noscript"><a href="../../../../../">Zurück zum Portal</a> · Diese Präsentation benötigt JavaScript für die vollständige Darstellung.</p></noscript>
+<div id="buehne">
+<div id="stage">
+
+<!-- 1 Do Now -->
+<!-- 1 Do Now -->
+<section class="slide" data-min="3">
+<p class="phase" data-ph="dn">Einstieg · Do Now · Wiederholung</p>
+<h1 class="k" style="margin-bottom:6px">Do Now: Stimmt das?</h1>
+<span class="badge">3 Min. · allein, schriftlich</span>
+<div class="mint pad">
+<p class="task"><span class="snr">1</span><span><b>Entscheide</b> bei jeder Aussage: Stimmt sie oder nicht? Tippe die Zelle an (ja oder nein).</span><i class="lvl">D–E</i></p>
+<div data-jn class="tn"><table class="tab hoch"><thead><tr><th>Aussage zur Jacke der letzten Stunde</th><th style="text-align:center;width:160px">Stimmt?</th></tr></thead><tbody>
+<tr><td>Das Etikett nennt alle Länder der Produktionskette.</td><td class="jn" data-a="nein"></td></tr>
+<tr><td>In unserem Beispiel wird die Jacke in Bangladesch genäht.</td><td class="jn" data-a="ja"></td></tr>
+<tr><td>In unserem Beispiel wächst die Baumwolle in Indien.</td><td class="jn" data-a="ja"></td></tr>
+<tr><td>In unserem Beispiel wird der Stoff in Berlin gewebt.</td><td class="jn" data-a="nein"></td></tr>
+</tbody></table>
+<div class="ctl" style="margin-top:8px"><button class="b chk">Prüfen</button><button class="b sec rst">Neu</button><button class="b lsg" style="background:var(--y);color:var(--ink)">Lösung</button><span class="fb"></span></div></div>
+</div>
+<div class="shilfe klein" style="margin-top:10px">Still und allein. Du darfst dir die Aufgabe von deiner Nachbarin oder deinem Nachbarn vorlesen lassen.</div>
+</section>
+
+<!-- 2 Wo stehen wir -->
+<section class="slide" data-min="2">
+<p class="phase" data-ph="im">Einstieg · Rückblick</p>
+<h1 class="k">Wo stehen wir in der Kette?</h1>
+<span class="badge">2 Min. · Plenum</span>
+<div class="strip">
+<div class="heute"><b>1</b>Baumwolle anbauen</div><div><b>2</b>Spinnen, Weben</div><div><b>3</b>Färben</div><div><b>4</b>Nähen</div><div><b>5</b>Schiff</div><div><b>6</b>Verkauf</div><div><b>7</b>Tragen</div><div><b>8</b>Altkleider</div>
+</div>
+<p class="task"><span class="snr">1</span><span><b>Beschreibe</b>, was auf der Landkarte der Globalisierung noch fast leer war und was zu Station 1 passen könnte.</span><i class="lvl">E</i></p>
+</section>
+
+<!-- 3 Impuls -->
+<section class="slide dark" data-film data-folge data-min="2">
+<p class="phase" data-ph="im">Einstieg · Impuls</p>
+<h1 class="k">Eine Jeans aus Baumwolle</h1>
+<span class="badge">2 Min. · Plenum</span>
+<div class="impuls-bild">
+<svg viewBox="0 0 780 360" role="img" aria-label="Eigene Zeichnung: Links eine Jeans, daneben das Gleichheitszeichen und eine große Badewanne mit der Beschriftung mal 110.">
+<path d="M60 40 H200 L218 320 H140 L130 160 L120 320 H42 Z" fill="#4A6FA5" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+<path d="M60 40 V70 H200 V40" fill="none" stroke="#fff" stroke-width="3"/>
+<path d="M130 70 V160" stroke="#fff" stroke-width="3"/>
+<text x="130" y="350" text-anchor="middle" font-size="22" fill="#fff" font-family="Andika,Verdana,sans-serif">Jeans, etwa 2 kg Baumwolle</text>
+<text x="290" y="200" font-size="64" fill="#fff" font-family="Andika,Verdana,sans-serif">=</text>
+<g transform="translate(380 90) scale(3)"><path d="M0 14 h70 v14 q0 18 -18 18 h-34 q-18 0 -18 -18 z" fill="#fff" fill-opacity=".15" stroke="#fff" stroke-width="3"/><path d="M8 14 v-6 a8 8 0 0 1 16 0" fill="none" stroke="#fff" stroke-width="3"/><path d="M12 46 v6 M58 46 v6" stroke="#fff" stroke-width="3"/></g>
+<text x="490" y="320" text-anchor="middle" font-size="40" fill="#fff" font-family="Andika,Verdana,sans-serif">× 110</text>
+</svg>
+<div>
+<p class="gross">20.000 Liter</p>
+<p style="font-size:30px;margin:0 0 14px">Wasser, so heißt es, für die Baumwolle einer Jeans.</p>
+<p class="src">Nach Angaben aus dem Diercke-Buch (S. 98), umgerechnet. Eigene Zeichnung. Eine Badewanne fasst etwa 180 Liter.</p>
+<p class="task" style="margin-top:14px;color:#fff;font-size:26px"><span class="snr">1</span><span><b>Beschreibe</b>, was du siehst. Sammle Beobachtungen.</span><i class="lvl">D</i></p>
+</div>
+</div>
+</section>
+
+<!-- 4 Fragenentwicklung -->
+<section class="slide" data-min="3">
+<p class="phase" data-ph="im">Einstieg · Fragenentwicklung</p>
+<h1 class="k">Eure Fragen</h1>
+<span class="badge">3 Min. · erst zu zweit, dann Plenum</span>
+<div data-fragenfeld data-impulse="Was fällt euch auf?|Was überrascht euch?|Wie passt das zu Station 1 unserer Jacke?|Welche Frage stellt sich euch?"></div>
+</section>
+
+<!-- 5 Buch -->
+<section class="slide" data-min="6">
+<p class="phase" data-ph="er">Erarbeitung · Material im Buch</p>
+<h1 class="k">Diercke Seite 98 und 99</h1>
+<span class="badge">6 Min. · lesen, Stichworte auf dein Blatt</span>
+<div class="spalten">
+<div class="mt"><h2>Seite 98</h2><b>M2</b> Anbaugebiete der Baumwolle (Karte)<br><b>M3</b> Fakten über Baumwolle (Text mit Stichpunkten)<br><b>Info</b> Gentechnisch veränderte Baumwolle</div>
+<div class="mt"><h2>Seite 99</h2><b>M6</b> Interview mit einem Experten: Probleme des Anbaus<br><b>M7</b> Die bedeutendsten Anbauländer (Tabelle)<br><b>M4, M5</b> Subventionen, Baumwollpreis (Zusatz)</div>
+</div>
+<p class="task" style="margin-top:18px"><span class="snr">1</span><span><b>Lies</b> M3 auf Seite 98. <b>Notiere</b> pro Stichpunkt ein bis zwei Schlüsselwörter auf deinem Blatt.</span><i class="lvl">D–E</i></p>
+<p class="task"><span class="snr">2</span><span><b>Lies</b> danach M6 auf Seite 99. <b>Notiere</b> drei Probleme des Baumwollanbaus auf deinem Blatt.</span><i class="lvl">E–F</i></p>
+<div class="shilfe klein" style="margin-top:10px">Das Buch bleibt sauber: nichts markieren oder hineinschreiben. Du darfst dir die Texte von deiner Nachbarin oder deinem Nachbarn vorlesen lassen.</div>
+</section>
+
+<!-- 6 Aralsee -->
+<section class="slide" data-min="2">
+<p class="phase" data-ph="er">Erarbeitung · Zusatzmaterial</p>
+<h1 class="k">Zusatz: Der Aralsee</h1>
+<span class="badge">2 Min. · lesen</span>
+<div class="mt" style="max-width:1000px"><h2>Aralsee (nicht im Buch)</h2><div class="zl" style="color:var(--ink)">
+<span>1</span><span>1960 war der Aralsee mit 68.000 km² der viertgrößte See der Erde.</span>
+<span>2</span><span>Ab 1960 leitete man Wasser aus den Zuflüssen in Kanäle.</span>
+<span>3</span><span>Damit bewässerte man vor allem Baumwollfelder in Usbekistan.</span>
+<span>4</span><span>Der See bekam weniger Wasser und schrumpfte. Heute ist nur etwa 12 % der Fläche übrig.</span>
+<span>5</span><span>Auf dem Seeboden liegt die neue Wüste Aralkum.</span>
+<span>6</span><span>Salzstaub weht in die Dörfer. Die Fischerei ist zusammengebrochen.</span></div></div>
+<p class="src">Quellen: Lernhelfer; Breckle, Universität Hamburg; SRF; UNCCD. Vereinfacht, Zahlen gerundet. Das Buch erwähnt den Aralsee nur kurz in M6 (S. 99).</p>
+</section>
+
+<!-- 7 Aufträge -->
+<section class="slide" data-min="15">
+<p class="phase" data-ph="er">Erarbeitung</p>
+<h1 class="k">Station 1: Baumwolle anbauen</h1>
+<span class="badge">15 Min. · Partner, Antworten auf eigenes Blatt</span>
+<div class="split" style="grid-template-columns:1.5fr 1fr">
+<div class="mint pad" style="font-size:19px;line-height:1.25;margin-bottom:0;padding-bottom:6px">
+<p class="task"><span class="snr">1</span><span><b>Beschreibe</b> mit M2 und M7: Nenne die drei Anbauländer mit der größten Fläche.</span><i class="lvl">D</i></p>
+<p class="task"><span class="snr">2</span><span><b>Erkläre</b> mit M3: Warum ist Baumwolle „sehr anspruchsvoll“? Nenne drei Bedingungen.</span><i class="lvl">E</i></p>
+<p class="task"><span class="snr">3</span><span><b>Analysiere</b> M3: Rechne den Wasserbedarf einer Jeans aus und vergleiche mit Badewannen.</span><i class="lvl">E–F</i></p>
+<p class="task"><span class="snr">4</span><span><b>Ordne</b> die Karten A bis F zur Wirkungskette Aralsee.</span><i class="lvl">E</i></p>
+<p class="task"><span class="snr">5</span><span><b>Verknüpfe</b> M6 mit unserer Landkarte: Welche Probleme gehören zu „Folgen für Menschen und Umwelt“?</span><i class="lvl">F–G</i></p>
+<p class="task"><span class="snr">6</span><span><b>Beurteile</b>: „Baumwolle ist schlecht für die Umwelt.“ Nutze M3, M6 und den Aralsee.</span><i class="lvl">G–H</i></p>
+</div>
+<div>
+<div class="shilfe klein"><b>So schreibst du</b><br>Eigenes Blatt: Name und Frage der Stunde oben. Nummeriere wie die Aufgaben. Zeichne bei Aufgabe 5 eine Tabelle mit 3 Spalten.</div>
+<div class="shilfe klein" style="margin-top:12px"><b>Wortspeicher</b><br>Be-wäs-se-rung · Re-gen-feld-bau · Wir-kungs-ket-te · Pes-ti-zid · A-ral-see</div>
+<div class="shilfe klein" style="margin-top:12px"><b>Satzbausteine</b><br>Weil … · Dadurch … · Deshalb … · Das hängt davon ab, ob … · Ich beurteile, dass …, weil …</div>
+</div>
+</div>
+</section>
+
+<!-- 8 Sicherung: Wirkungskette -->
+<section class="slide" data-min="4">
+<p class="phase" data-ph="si">Sicherung · Tafelbild</p>
+<h1 class="k">So schrumpft der Aralsee</h1>
+<span class="badge">4 Min. · Plenum</span>
+<div data-aufbau class="kette">
+<div class="kg" data-s="1"><span class="nr2">1</span><b>Baumwollanbau wird stark ausgeweitet</b><span class="land">Usbekistan, ab 1960</span></div>
+<div class="kg" data-s="2"><span class="nr2">2</span><b>Kanäle leiten Flusswasser auf die Felder</b><span class="land">Amudarja, Syrdarja</span></div>
+<div class="kg" data-s="3"><span class="nr2">3</span><b>Weniger Wasser erreicht den See</b></div>
+<div class="kg" data-s="4"><span class="nr2">4</span><b>Der See schrumpft</b><span class="land">68.000 km², heute etwa 12 %</span></div>
+<div class="kg" data-s="5"><span class="nr2">5</span><b>Neue Wüste Aralkum entsteht</b></div>
+<div class="kg" data-s="6"><span class="nr2">6</span><b>Salzstaub, Fischerei weg</b><span class="land">Folgen für Menschen</span></div>
+</div>
+</section>
+
+<!-- 9 Merksatz -->
+<section class="slide" data-min="3">
+<p class="phase" data-ph="si">Sicherung · Merksatz</p>
+<h1 class="k">Merksatz</h1>
+<span class="badge">3 Min. · allein</span>
+<p class="shilfe klein" style="margin:0 0 10px"><b>Unsere Frage für heute:</b></p>
+<div class="lfrage" data-leitfrage aria-live="polite"></div>
+<div class="merk" id="merk">Für den Anbau von Baumwolle wird viel <span class="lueck breit" data-w="Wasser" contenteditable="true">&nbsp;</span> gebraucht. Wird dafür Flusswasser <span class="lueck breit" data-w="abgezweigt" contenteditable="true">&nbsp;</span>, kann ein See <span class="lueck breit" data-w="schrumpfen" contenteditable="true">&nbsp;</span>. Die Folgen tragen <span class="lueck breit" data-w="Menschen" contenteditable="true">&nbsp;</span> und <span class="lueck breit" data-w="Umwelt" contenteditable="true">&nbsp;</span>.</div>
+<p style="margin-top:14px"><button class="b" id="mk" type="button">Vorschlag zeigen</button></p>
+</section>
+
+<!-- 10 Landkarte ergänzen -->
+<section class="slide" data-min="3">
+<p class="phase" data-ph="re">Reflexion · Landkarte</p>
+<h1 class="k">Unsere Landkarte wächst</h1>
+<span class="badge">3 Min. · Partner, Plenum</span>
+<div data-sortieren>
+<p class="task s"><span class="snr">1</span><span><b>Ordne</b> die neuen Karten den Feldern zu und <b>begründe</b>.</span><i class="lvl">F</i></p>
+<div class="pool" style="min-height:64px"><div class="ks"><span>Baumwolle aus Indien</span></div><div class="ks"><span>Wasserbedarf des Anbaus</span></div><div class="ks"><span>Aralsee schrumpft</span></div><div class="ks"><span>Salzstaub in den Dörfern</span></div></div>
+<div class="zonen drei"><div class="zone" data-z="a"><h3>Wege und Räume</h3><div class="inh"></div></div><div class="zone" data-z="b"><h3>Wer handelt?</h3><div class="inh"></div></div><div class="zone" data-z="c"><h3>Folgen für Menschen und Umwelt</h3><div class="inh"></div></div></div>
+<div style="margin-top:10px;display:flex;gap:20px;align-items:center"><button class="b sec rst">Zurücksetzen</button><span class="tip" style="margin:0">Karte ziehen oder antippen, dann das Feld antippen.</span></div>
+</div>
+</section>
+
+<!-- 11 Ich kann -->
+<section class="slide" data-min="1">
+<p class="phase" data-ph="re">Reflexion · Selbsteinschätzung</p>
+<h1 class="k">Ich kann …</h1>
+<span class="badge">1 Min. · allein</span>
+<div data-selbst><p class="lead s" style="margin-bottom:12px">Tippe an, wie sicher du dich fühlst. Das ist nur für dich.</p>
+<div class="sb"><span class="t">Ich kann <b>erklären</b>, warum der Wasserbedarf von Baumwolle verschieden ist.</span><span class="st"><button aria-pressed="false">kann ich</button><button aria-pressed="false">fast</button><button aria-pressed="false">noch nicht</button></span></div>
+<div class="sb"><span class="t">Ich kann eine <b>Wirkungskette</b> vom Baumwollanbau bis zu den Folgen für Menschen <b>ordnen</b>.</span><span class="st"><button aria-pressed="false">kann ich</button><button aria-pressed="false">fast</button><button aria-pressed="false">noch nicht</button></span></div></div>
+<p class="shilfe klein" style="margin-top:16px">Nächste Stunde: Station 4, die Näherei. Wir prüfen eure Vermutung zum Geld.</p>
+</section>
+
+<div id="nummer"></div>
+<div id="nav"><i></i></div>
+<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
+<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
+</div>
+</div>
+
+<!-- Spielinhalte für die Belohnungsspiele. ENTWURF: Spielinhalte bitte fachlich gegenlesen. -->
+<script type="application/json" id="lp-spiel-daten">
+{
+ "titel": "Rohstoff Baumwolle",
+ "geprueft": false,
+ "paare": [
+  ["Baumwolle", "Pflanzenfaser, aus der Stoffe wie T-Shirts gemacht werden", "Baum-wol-le"],
+  ["Bewässerung", "Wasser über Kanäle oder Pumpen auf Felder bringen", "Be-wäs-se-rung"],
+  ["Regenfeldbau", "Anbau, der nur mit Regen auskommt", "Re-gen-feld-bau"],
+  ["Richtwert", "Zahl, die als ungefähre Orientierung dient", "Richt-wert"],
+  ["Wirkungskette", "Reihe von Ursachen und Folgen, die aufeinander folgen", "Wir-kungs-ket-te"],
+  ["Aralsee", "See in Zentralasien, der durch Wasserentnahme für Baumwolle fast verschwand", "A-ral-see"],
+  ["Aralkum", "Neue Wüste auf dem trockenen Boden des Aralsees", "A-ral-kum"]
+ ],
+ "spiele": ["memory", "quiz", "zuordnen"]
+}
+</script>
+<script>
+(function(){
+  /* Merksatz: Vorschlag zeigen */
+  var mk=document.getElementById('mk');
+  if(mk){mk.onclick=function(){var m=document.getElementById('merk');m.classList.add('auf');
+    [].forEach.call(m.querySelectorAll('.lueck'),function(l){l.textContent=l.getAttribute('data-w')});this.style.display='none'}}
+  /* Vermutung: eine Station wählen, nichts wird gespeichert */
+  var vm=document.getElementById('vm');
+  if(vm){var bs=[].slice.call(vm.querySelectorAll('button'));
+    bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})})})}
+})();
+</script>
+<script src="../../../../../assets/js/stunde.js" defer></script>
+<script src="../../../../../assets/js/impulsfilm.js" defer></script>
+<script src="../../../../../assets/js/praesentation.js" defer></script>
+</body>
+</html>
