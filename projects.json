@@ -163,7 +163,13 @@
         "art": "Übung"
       }
     ],
-    "begriffe": true
+    "begriffe": true,
+    "verweise": [
+      {
+        "pfad": "biologie/klasse-9/nervensystem/sinnesorgane/",
+        "grund": "Gleiche Reihe: Nach den Reizarten und Sinneszellen werden Sinnesleistungen nun mit Kontrolle gemessen."
+      }
+    ]
   },
   {
     "title": "Lernlandkarte: Unser Nervensystem",
@@ -2322,6 +2328,10 @@
       {
         "pfad": "biologie/klasse-9/gesundheit/impfen/",
         "grund": "Impfungen und bessere medizinische Versorgung senken die Sterberate. Das verändert die Form der Bevölkerungspyramide."
+      },
+      {
+        "pfad": "geografie/klasse-8/migration/pyramiden/",
+        "grund": "Aufbauende Stunde: Dort werden die Pyramiden gelesen und mit Geburten- und Sterberate erklärt, hier den Phasen des demografischen Übergangs zugeordnet."
       }
     ]
   },
@@ -2363,7 +2373,13 @@
       }
     ],
     "sichtbar": true,
-    "begriffe": false
+    "begriffe": false,
+    "verweise": [
+      {
+        "pfad": "geografie/klasse-8/migration/pyramiden/",
+        "grund": "Gleiche Reihe: China und Indien erscheinen schon in den Pyramiden. Hier wird beurteilt, wie Politik die Geburtenrate beeinflusst."
+      }
+    ]
   },
   {
     "title": "Erdbeben – Stunde 6: Haiti und Chile 2010",
