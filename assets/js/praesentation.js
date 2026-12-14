@@ -592,13 +592,13 @@
      ===================================================================== */
   const lae = panelBauen("laerm", "Lärmampel", 60, 280);
   const SCHL = "lp-pr-laerm";
-  const LAERM_VERSION = "Stand 14.12. C";                 // steht klein unter dem Regler: so sieht man auf einem Foto, welche Fassung läuft
+  const LAERM_VERSION = "Stand 14.12. D";                 // steht klein unter dem Regler: so sieht man auf einem Foto, welche Fassung läuft
   const cfg = laden(SCHL, { gelb: -42, rot: -32, ton: true });   // Grenzen in dBFS, je Gerät kalibrierbar; ton = Signaltöne
   /* Der normale Mikrofonweg (mit automatischer Verstärkung) aus einer Vorversion taugt nicht: Die Verstärkung dreht
      in Ruhe hoch, die Ampel steht dann immer auf Rot. Wer ihn gespeichert hat, misst beim nächsten Start neu ein. */
   let neuEinmessen = false;
   if (cfg.weg || cfg.v !== 3) { delete cfg.weg; cfg.v = 3; neuEinmessen = true; }   // v3: Gleichanteil wird herausgerechnet, alte Grenzen passen nicht mehr
-  let strom = null, ctxA = null, analyser = null, daten = null, raf = 0, signalDa = false, signalPruefen = 0, schallZeit = 0, spanne = [], auto = null, quelle = null, pegelBis = 0, stumm = null, glatt = -90, stufe = 0, rotBis = 0, kalib = null, stummBis = 0, rotTonBis = 0;
+  let strom = null, ctxA = null, analyser = null, daten = null, raf = 0, signalDa = false, signalPruefen = 0, schallZeit = 0, spanne = [], fenster = null, auto = null, quelle = null, pegelBis = 0, stumm = null, glatt = -90, stufe = 0, rotBis = 0, kalib = null, stummBis = 0, rotTonBis = 0;
   /* Signaltöne: Rot = sanfter, fallender Zweiklang, Stern = kurzer Ding, Ziel = Dreiklang.
      Während und kurz nach einem Ton wird die Ampel nicht neu bewertet, damit der Lautsprecher die Messung nicht auslöst. */
   function ton(noten) {
@@ -880,6 +880,21 @@
       pegel.textContent = "Pegel jetzt: " + Math.round(glatt) + " dB · Gelb ab " + cfg.gelb + " · Rot ab " + cfg.rot +
         " · letzte 10 s: " + Math.round(lo) + " bis " + Math.round(hi) + " dB" + (agc ? " · Verstärkung an" : "") + " · " + LAERM_VERSION;
     }
+    /* Gestörtes Mikrofon erkennen (Promethean-Board, 14.12.): Ein echtes Mikrofon schwankt immer. Bleiben alle
+       nicht stummen Rohwerte 10 Sekunden lang laut und auf 1,5 dB gleich, ist das kein Schall (am Board: immer −9 dB,
+       dazwischen Lücken mit völliger Stille). Dann stoppt die Ampel mit klarer Meldung statt Dauer-Rot. */
+    if (!fenster && jetzt > signalPruefen - 2000) fenster = { bis: jetzt + 10000, n: 0, leer: 0, lo: 0, hi: -200 };   // erste Sekunde (Einschwingen des Filters) auslassen
+    if (fenster) fenster.n++;
+    if (fenster && wert <= -150) fenster.leer++;
+    else if (fenster) { if (wert < fenster.lo) fenster.lo = wert; if (wert > fenster.hi) fenster.hi = wert; }
+    if (fenster && jetzt >= fenster.bis) {
+      const f = fenster, anteil = f.leer / f.n; fenster = null;
+      if (f.hi > -40 && f.hi - f.lo < 1.5) {
+        laermAus("Das Mikrofon am Board liefert kein brauchbares Signal (10 Sekunden immer genau " + Math.round(f.hi) + " dB" + (anteil > 0.01 ? ", " + Math.round(anteil * 100) + " % Lücken" : "") + ")" +
+          ". Das ist ein Fehler des Geräts, nicht der Klasse. Abhilfe: ein USB-Mikrofon oder eine USB-Webcam mit Mikrofon anschließen und neu starten.", "Mikrofon gestört");
+        return;
+      }
+    }
     let s = glatt >= cfg.rot ? 2 : glatt >= cfg.gelb ? 1 : 0;
     if (s === 2) rotBis = jetzt + 1500;                    // Rot bleibt kurz stehen, sonst flackert die Ampel
     else if (jetzt < rotBis) s = 2;
@@ -991,7 +1006,7 @@
     stumm = ctxA.createGain(); stumm.gain.value = 0;
     analyser.connect(stumm); stumm.connect(ctxA.destination);
     signalDa = false; signalPruefen = Date.now() + 3000;
-    glatt = -200; meld.dataset.still = "";
+    glatt = -200; meld.dataset.still = ""; fenster = null;
     auto = { summe: 0, n: 0, bis: Date.now() + 2000, immer: neuEinmessen };
     neuEinmessen = false;
     lStart.textContent = "Stopp"; lKal.disabled = false;
