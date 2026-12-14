@@ -9,6 +9,7 @@ const JOBS = [
   ['quelle/ab-stammbaum.html', 'stammbaumanalyse/arbeitsblatt-stammbaum.pdf'],
   ['quelle/ab-gonosomal.html', 'autosomal-gonosomal/arbeitsblatt-gonosomal.pdf'],
   ['quelle/ab-laktose.html', 'laktose/arbeitsblatt-laktose.pdf'],
+  ['quelle/ab-genmutation.html', 'genmutation/arbeitsblatt-genmutation.pdf'],
 ];
 (async () => {
   const nur = process.argv[2];

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../../../../assets/favicon/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../../../../../assets/favicon/apple-touch-icon.png">
+<title>Der Hundezuchtverein – Stunde 8: Genmutationen und ihre Folgen</title>
+<meta name="description" content="Biologie Klasse 10, Themenfeld Genetik: Wie kann ein einziger Buchstabe in der DNA krank machen, obwohl die meisten Mutationen ohne Folgen bleiben? Sichelzellenanämie, Mutagene, Körper- und Keimzellen.">
+<link rel="stylesheet" href="../../../../../../assets/css/material.css">
+<link rel="stylesheet" href="../../../../../../assets/css/praesentation-design.css">
+<link rel="stylesheet" href="../../../../../../assets/css/praesentation.css">
+<link rel="stylesheet" href="../../../../../../assets/css/stunde.css">
+<script src="../../../../../../assets/js/prefs.js"></script>
+<script src="../../../../../../assets/js/material.js" defer></script>
+<style>
+/* Nur, was diese Stunde zusätzlich braucht. Farben über Variablen des Designs. */
+.slide{padding-right:132px}.slide .badge{right:132px}
+.gm-karte{border:2px solid var(--g);border-radius:16px;padding:16px 22px;font-size:25px;line-height:1.35;background:#fff;color:var(--ink)}
+.dark .gm-karte{background:rgba(255,255,255,.08);color:#fff;border-color:var(--ad)}
+.gm-zahl{display:block;font-size:46px;line-height:1.1;color:var(--y)}
+.gm-bild{display:flex;flex-direction:column;align-items:center;gap:4px}
+.gm-bild svg{width:100%;height:auto;max-height:190px}
+.gm-bild p{margin:0;font-size:22px}
+.gm-txt{background:#fff;border:2px solid var(--g);border-radius:16px;padding:8px 16px;font-size:18px;line-height:1.3}
+.gm-txt h3{font-size:20px;margin:2px 0 6px;font-weight:500;color:var(--dk)}
+.gm-txt p{margin:0 0 6px}
+.gm-dna{border-collapse:collapse;font-size:22px}
+.gm-dna th,.gm-dna td{border:2px solid var(--g);padding:4px 10px;text-align:center}
+.gm-dna th{background:var(--tint);font-weight:500;text-align:left}
+.gm-dna td.c{letter-spacing:2px;font-weight:500}
+.gm-dna td.hl{outline:4px solid var(--dk);outline-offset:-4px}
+.gm-code{border-collapse:collapse;font-size:18px}
+.gm-code th,.gm-code td{border:2px solid var(--g);padding:2px 8px;text-align:left}
+.gm-code th{background:var(--tint);font-weight:500}
+.gm-kette{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:8px}
+.gm-kette>div{border:2px solid var(--g);border-radius:14px;padding:10px 12px;font-size:19px;line-height:1.3;background:#fff;min-height:150px}
+.gm-kette>div small{display:block;font-size:15px;color:var(--ink3);margin-bottom:4px}
+.gm-kette>div.vg{background:var(--tint)}
+.gm-q{font-size:15px;color:var(--ink3);margin:6px 0 0}
+.dark .gm-q{color:#e8efe9}
+.gm-tab{width:100%;border-collapse:collapse;font-size:19px}
+.gm-tab th,.gm-tab td{border:2px solid var(--g);padding:3px 8px;text-align:left;vertical-align:top}
+.gm-tab th{background:var(--tint);font-weight:500}
+</style>
+</head>
+<body class="lp-pres" data-root="../../../../../../" data-title="Der Hundezuchtverein – Stunde 8: Genmutationen und ihre Folgen" data-subject="Biologie" data-grade="Klasse 10">
+<noscript><p class="lp-noscript"><a href="../../../../../../">Zurück zum Portal</a> · Diese Seite benötigt JavaScript für die vollständige Darstellung.</p></noscript>
+<div id="buehne">
+<div id="stage">
+
+<!-- 1 DO NOW (Wiederholung Stunde 7) -->
+<section class="slide" data-min="3">
+<p class="phase" data-ph="dn">Do Now</p>
+<h1 class="k">Do Now</h1>
+<span class="badge">3 Min. · allein</span>
+<div class="split" style="grid-template-columns:1.3fr 1fr">
+<div>
+<p class="task big" style="font-size:26px"><span class="snr">DN</span><span><b>Entscheide</b>, ob die Aussage richtig oder falsch ist. <b>Begründe</b> mit einem Beispiel aus der letzten Stunde.</span><i class="lvl">●○○ E</i></p>
+<div class="gm-karte" style="font-size:30px;margin-top:10px">„Eine Mutation ist immer schädlich.“</div>
+</div>
+<div>
+<p class="shilfe" style="font-size:21px">Schreibe auf deinen <b>Zettel</b>. Oben stehen Name und Datum. Tipp: Denk an die Milch.</p>
+<div class="row" style="margin-top:12px"><button class="b lz" data-zeige type="button">Abgleich</button></div>
+<div class="lsg-box" style="margin-top:10px"><div class="gm-karte" style="font-size:22px"><b>Falsch.</b> Die Mutation, durch die die Laktase an bleibt, war ein Vorteil. Wo es Milchtiere gab, konnten Menschen mit diesem Allel Milch nutzen und überlebten häufiger.</div></div>
+</div>
+</div>
+</section>
+
+<!-- 2 IMPULS -->
+<section class="slide dark" data-film data-folge>
+<p class="phase" data-ph="im">Impuls</p>
+<h1 class="k">Ein Buchstabe</h1>
+<span class="badge">2 Min. · Plenum</span>
+<div class="grid3" style="display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:22px;margin-top:4px">
+<div class="gm-karte gm-bild" data-teil="1"><svg viewBox="0 0 300 200" width="300" height="200" role="img" aria-label="runde rote Blutzellen"><g transform="translate(60 60) rotate(0)"><g><ellipse cx="0" cy="0" rx="34" ry="30" fill="#c8463d"/><ellipse cx="0" cy="0" rx="15" ry="12" fill="#e58a80"/></g></g><g transform="translate(150 48) rotate(20)"><g><ellipse cx="0" cy="0" rx="34" ry="30" fill="#c8463d"/><ellipse cx="0" cy="0" rx="15" ry="12" fill="#e58a80"/></g></g><g transform="translate(240 70) rotate(-15)"><g><ellipse cx="0" cy="0" rx="34" ry="30" fill="#c8463d"/><ellipse cx="0" cy="0" rx="15" ry="12" fill="#e58a80"/></g></g><g transform="translate(95 140) rotate(35)"><g><ellipse cx="0" cy="0" rx="34" ry="30" fill="#c8463d"/><ellipse cx="0" cy="0" rx="15" ry="12" fill="#e58a80"/></g></g><g transform="translate(200 150) rotate(-30)"><g><ellipse cx="0" cy="0" rx="34" ry="30" fill="#c8463d"/><ellipse cx="0" cy="0" rx="15" ry="12" fill="#e58a80"/></g></g></svg><p>Rote Blutzellen von Person A</p></div>
+<div class="gm-karte gm-bild" data-teil="2"><svg viewBox="0 0 300 200" width="300" height="200" role="img" aria-label="sichelförmige rote Blutzellen"><g transform="translate(60 60) rotate(0)"><path d="M-40 8 C-34 -34 34 -34 42 6 C28 -6 -24 -6 -40 8 Z" fill="#c8463d"/></g><g transform="translate(150 48) rotate(20)"><path d="M-40 8 C-34 -34 34 -34 42 6 C28 -6 -24 -6 -40 8 Z" fill="#c8463d"/></g><g transform="translate(240 70) rotate(-15)"><path d="M-40 8 C-34 -34 34 -34 42 6 C28 -6 -24 -6 -40 8 Z" fill="#c8463d"/></g><g transform="translate(95 140) rotate(35)"><path d="M-40 8 C-34 -34 34 -34 42 6 C28 -6 -24 -6 -40 8 Z" fill="#c8463d"/></g><g transform="translate(200 150) rotate(-30)"><path d="M-40 8 C-34 -34 34 -34 42 6 C28 -6 -24 -6 -40 8 Z" fill="#c8463d"/></g></svg><p>Rote Blutzellen von Person B</p></div>
+<div class="gm-karte" data-teil="3" style="font-size:23px">Person A und Person B unterscheiden sich im Hämoglobin-Gen in
+<span class="gm-zahl">1 Buchstaben.</span>
+Person B hat Blutarmut, starke Schmerzen und Organschäden.</div>
+</div>
+<div class="gm-karte" data-teil="4" style="margin-top:18px;font-size:24px">Aber: Jedes Baby hat etwa <b style="color:var(--y)">60</b> neue Mutationen, die seine Eltern nicht haben. Meistens merkt man davon nichts.</div>
+<p class="gm-q">Eigene Zeichnung nach Schulbuch, S. 138. Neue Mutationen: Jónsson u. a. (2017), Nature 549.</p>
+</section>
+
+<!-- 3 FRAGENENTWICKLUNG -->
+<section class="slide" data-min="3">
+<p class="phase" data-ph="im">Fragenentwicklung</p>
+<h1 class="k">Welche Frage stellt sich euch?</h1>
+<span class="badge">3 Min. · Plenum</span>
+<div data-fragenfeld data-impulse="Was fällt euch auf?|Was passt hier nicht zusammen?|Was wollt ihr herausfinden?|Welche Frage stellt sich euch?"></div>
+</section>
+
+<!-- 4 ERARBEITUNG I: DNA vergleichen und übersetzen -->
+<section class="slide" data-min="8">
+<p class="phase" data-ph="er">Erarbeitung</p>
+<h1 class="k">Detektivarbeit an der DNA</h1>
+<span class="badge">8 Min. · allein, dann zu zweit</span>
+<div class="split" style="grid-template-columns:1.55fr 1fr;gap:22px">
+<div>
+<table class="gm-dna">
+<tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+<tr><th>Person A</th><td class="c">CAC</td><td class="c">GTG</td><td class="c">GAC</td><td class="c">TGA</td><td class="c">GGA</td><td class="c">CTC</td><td class="c">CTC</td></tr>
+<tr><th>Person B</th><td class="c">CAC</td><td class="c">GTG</td><td class="c">GAC</td><td class="c">TGA</td><td class="c">GGA</td><td class="c">CAC</td><td class="c">CTC</td></tr>
+</table>
+<p class="gm-q" style="margin-bottom:12px">M2 auf dem AB. Anfang des Hämoglobin-Gens (Beta-Kette), Strang, den die Zelle abliest. Nach NCBI, Gen HBB.</p>
+<div class="row" style="gap:18px;align-items:flex-start">
+<table class="gm-code"><tr><th>Triplett</th><th>Aminosäure</th></tr>
+<tr><td>CAC</td><td>Val</td></tr><tr><td>GTG</td><td>His</td></tr><tr><td>GAC</td><td>Leu</td></tr>
+<tr><td>TGA</td><td>Thr</td></tr><tr><td>GGA</td><td>Pro</td></tr><tr><td>CTC</td><td>Glu</td></tr></table>
+<div class="gm-txt" style="flex:1"><h3>M1 Vom Gen zum Protein</h3><p>Die Zelle liest die Basen in Dreiergruppen (<b>Basentriplett</b>). Jedes Triplett steht für einen Baustein des Proteins, eine <b>Aminosäure</b>. Die Reihenfolge der Aminosäuren bestimmt die Form des Proteins.</p></div>
+</div>
+</div>
+<div>
+<p class="task s" style="font-size:21px"><span class="snr">1</span><span><b>Vergleiche</b> die DNA von Person A und Person B. Welches Triplett, welche Base ist anders?</span><i class="lvl">●○○ E</i></p>
+<p class="task s" style="font-size:21px"><span class="snr">2</span><span><b>Ermittle</b> mit der Code-Tabelle die Aminosäuren für A und für B.</span><i class="lvl">●○○ F</i></p>
+<p class="shilfe" style="font-size:18px">Fertig? <b>Vergleiche</b> mit deinem Nachbarn. Dann prüft ihr hier.</p>
+<div class="row" style="margin-top:8px"><button class="b lz" data-zeige type="button">Prüfen</button></div>
+<div class="lsg-box" style="margin-top:8px"><div class="gm-karte" style="font-size:19px">Triplett 6: <b>CTC</b> wird zu <b>CAC</b>. Die Base T ist gegen A ausgetauscht.<br>A: Val – His – Leu – Thr – Pro – <b>Glu</b> – Glu<br>B: Val – His – Leu – Thr – Pro – <b>Val</b> – Glu</div></div>
+</div>
+</div>
+</section>
+
+<!-- 5 ERARBEITUNG I: Wirkungskette -->
+<section class="slide" data-min="6">
+<p class="phase" data-ph="er">Erarbeitung</p>
+<h1 class="k">Vom Buchstaben zur Krankheit</h1>
+<span class="badge">6 Min. · allein</span>
+<div class="split" style="grid-template-columns:1fr 1.1fr;gap:22px">
+<div class="gm-txt"><h3>M3 Was passiert bei Person B?</h3>
+<p>Das veränderte Hämoglobin verklebt, wenn im Blut wenig Sauerstoff ist. Dann werden die roten Blutzellen <b>sichelförmig</b> und starr.</p>
+<p>Die Sichelzellen verstopfen kleine Blutgefäße. Sie zerbrechen auch leichter. Der Körper hat dann zu wenige rote Blutzellen. Das heißt Blutarmut (<b>Anämie</b>).</p>
+<p>Die Organe bekommen zu wenig Sauerstoff. Es kommt zu starken Schmerzen und zu Schäden an Herz, Niere und Gehirn. Die Krankheit heißt <b>Sichelzellenanämie</b>.</p>
+<p class="gm-q">Eigener Text nach Schulbuch, S. 138. Mit Zeilennummern auf dem AB.</p></div>
+<div>
+<p class="task s" style="font-size:19px"><span class="snr">L</span><span>Lest M3 zu zweit: A liest Absatz 1 und 3 vor, B liest Absatz 2 vor. <b>Markiere</b> pro Satz höchstens ein Schlüsselwort.</span></p>
+<p class="task s" style="font-size:21px"><span class="snr">3</span><span><b>Erkläre</b> mit der Wirkungskette auf dem AB, wie der Unterschied in der DNA zur Krankheit führt.</span><i class="lvl">●●○ F–G</i></p>
+<p class="shilfe" style="font-size:18px">Satzbausteine: Weil eine Base ausgetauscht ist, … · Dadurch … · Deshalb …<br>Schnell fertig? Aufgabe 4 (●●○ F).</p>
+</div>
+</div>
+</section>
+
+<!-- 6 SICHERUNG I: Kette im Aufbau und Definition -->
+<section class="slide" data-min="4" data-aufbau>
+<p class="phase" data-ph="si">Sicherung</p>
+<h1 class="k">Ein Buchstabe, viele Folgen</h1>
+<span class="badge">4 Min. · Plenum</span>
+<div class="gm-kette">
+<div class="vg"><small>DNA</small>Triplett 6: CTC wird zu CAC. Eine Base ist ausgetauscht.</div>
+<div data-s="1"><small>Protein</small>Valin statt Glutaminsäure. Das Hämoglobin verklebt bei wenig Sauerstoff.</div>
+<div data-s="2"><small>Zelle</small>Rote Blutzellen werden sichelförmig und starr.</div>
+<div data-s="3"><small>Blut und Gefäße</small>Sichelzellen verstopfen Kapillaren und zerbrechen: Blutarmut.</div>
+<div data-s="4" class="vg"><small>Organe und Körper</small>Zu wenig Sauerstoff: Schmerzen, Schäden an Herz, Niere, Gehirn.</div>
+</div>
+<div class="merk" data-s="5" style="font-size:24px;margin-top:14px"><b>Genmutation</b> (Buch S. 138, A1): eine Veränderung der Basenfolge (Basensequenz) in einem Gen. Schon der Austausch einer einzigen Base kann ein Protein so verändern, dass der ganze Körper krank wird.</div>
+<p class="shilfe" data-s="6" style="font-size:19px;margin-top:10px"><b>Vergleiche</b> mit deiner Kette und deiner Definition. <b>Ergänze</b> mit einer anderen Farbe.</p>
+</section>
+
+<!-- 7 ERARBEITUNG II: Mutagene, Körper- oder Keimzelle -->
+<section class="slide" data-min="8">
+<p class="phase" data-ph="er">Erarbeitung</p>
+<h1 class="k">Wo passiert die Mutation?</h1>
+<span class="badge">8 Min. · allein, dann zu zweit</span>
+<div class="split" style="grid-template-columns:1fr 1.15fr;gap:20px">
+<div class="gm-txt" style="font-size:17px"><h3>M4 Was verändert die DNA?</h3>
+<p>Beim Kopieren der DNA entstehen manchmal zufällig Fehler. <b>Mutagene</b> machen diese Fehler häufiger: UV-Strahlung, radioaktive Strahlung, Tabakrauch, Formalin.</p>
+<p>Das <b>Reparatursystem</b> der Zelle erkennt die meisten Schäden und behebt sie. Deshalb mutieren nur wenige Zellen.</p>
+<p>Eine <b>Körperzelle</b> betrifft nur diesen Menschen. Manchmal teilt sie sich dann ohne Kontrolle: Krebs. Eine <b>Keimzelle</b> (Eizelle, Spermium) gibt die Mutation an das Kind weiter. Sie wird vererbt.</p></div>
+<div data-sortieren>
+<p class="task s" style="font-size:18px;margin-bottom:4px"><span class="snr">5</span><span><b>Entscheide</b> für jeden Fall: Wird die Mutation vererbt? Danach <b>ordnet</b> eine Person am Board.</span><i class="lvl">●○○ E</i></p>
+<div class="pool" style="min-height:60px;display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div class="ks" data-ziel="k"><span>A · Sonnenbrand, später Hautkrebs</span></div>
+<div class="ks" data-ziel="v"><span>B · Mutation im Spermium, ein Kind entsteht</span></div>
+<div class="ks" data-ziel="k"><span>C · Raucherin, Tumor in der Lunge</span></div>
+<div class="ks" data-ziel="v"><span>D · Mutation in Eizelle, Welpe mit neuem Fell</span></div>
+</div>
+<div class="zonen" style="grid-template-columns:1fr 1fr;margin-top:8px">
+<div class="zone" data-z="k" style="min-height:70px"><h3 style="font-size:19px">Körperzelle: nicht vererbt</h3><div class="inh"></div></div>
+<div class="zone" data-z="v" style="min-height:70px"><h3 style="font-size:19px">Keimzelle: wird vererbt</h3><div class="inh"></div></div>
+</div>
+<div class="ctl"><button class="b chk" type="button">Prüfen</button><button class="b sec rst" type="button">Neu</button><span class="fb"></span></div>
+</div>
+</div>
+</section>
+
+<!-- 8 SICHERUNG II: Daumen -->
+<section class="slide" data-min="2">
+<p class="phase" data-ph="si">Sicherung</p>
+<h1 class="k">Daumen hoch oder runter</h1>
+<span class="badge">2 Min. · Plenum</span>
+<p class="lead s">Daumen hoch heißt richtig, Daumen runter heißt falsch. Wer anders abstimmt als die Mehrheit, <b>begründet</b>. Dann tippt die Lehrkraft an.</p>
+<div data-jn class="tn tn2"><table class="tab hoch"><thead><tr><th>Aussage</th><th style="text-align:center">richtig?</th></tr></thead><tbody>
+<tr><td>Wer als Kind oft Sonnenbrand hatte, vererbt Hautkrebs an seine Kinder.</td><td class="jn" data-a="nein"></td></tr>
+<tr><td>Die meisten Schäden an der DNA repariert die Zelle selbst.</td><td class="jn" data-a="ja"></td></tr>
+<tr><td>Man kann vorhersagen, welches Gen durch Tabakrauch verändert wird.</td><td class="jn" data-a="nein"></td></tr>
+</tbody></table><div class="ctl"><button class="b chk" type="button">Prüfen</button><button class="b sec rst" type="button">Neu</button><button class="b lsg" type="button">Lösung</button><span class="fb"></span></div></div>
+</section>
+
+<!-- 9 TRANSFER: Malaria -->
+<section class="slide" data-min="5">
+<p class="phase" data-ph="er">Transfer</p>
+<h1 class="k">Sichelzellen und Malaria</h1>
+<span class="badge">5 Min. · allein, dann zu zweit</span>
+<div class="split" style="grid-template-columns:1.25fr 1fr;gap:20px">
+<div>
+<div class="gm-txt" style="font-size:18px"><h3>M6 Sichelzellen und Malaria</h3>
+<p><b>Malaria</b> ist eine gefährliche Krankheit. Mücken übertragen die Erreger. Sie vermehren sich in den roten Blutzellen.</p>
+<p>Das Sichelzell-Allel ist rezessiv. Menschen mit zwei Sichelzell-Allelen (aa) sind krank. Menschen mit einem Sichelzell-Allel (Aa) sind fast immer gesund. Sie erkranken viel seltener schwer an Malaria.</p></div>
+<table class="gm-tab" style="margin-top:10px"><tr><th>Gebiet</th><th>Malaria</th><th>mit einem Sichelzell-Allel (von 100)</th></tr>
+<tr><td>Teile Afrikas südlich der Sahara</td><td>sehr häufig</td><td>10 bis 40</td></tr>
+<tr><td>Nordeuropa</td><td>keine</td><td>fast 0</td></tr></table>
+<p class="gm-q">Werte gerundet nach WHO (2006), Bericht A59/9; Taylor u. a. (2012), Lancet Infectious Diseases 12.</p>
+</div>
+<div>
+<p class="task s" style="font-size:21px"><span class="snr">6</span><span><b>Stelle</b> eine Vermutung <b>auf</b>, warum das Sichelzell-Allel in Malaria-Gebieten so häufig ist.</span><i class="lvl">●●○ G</i></p>
+<p class="shilfe" style="font-size:18px">Tipp: Denk an die Wirkungskette zur Milch aus Stunde 7.</p>
+<p class="task s" style="font-size:21px"><span class="snr">7</span><span><b>Beurteile</b> die Aussage: „Die Sichelzell-Mutation ist immer schädlich.“</span><i class="lvl">●●● H</i></p>
+</div>
+</div>
+</section>
+
+<!-- 10 REFLEXION -->
+<section class="slide" data-min="3">
+<p class="phase" data-ph="re">Reflexion</p>
+<h1 class="k">Zurück zu unserer Frage</h1>
+<span class="badge">3 Min. · allein</span>
+<div class="gm-karte" style="font-size:24px;margin-bottom:14px"><b>Unsere Frage:</b> <span data-leitfrage>…</span></div>
+<p class="task big" style="font-size:25px"><span class="snr">E</span><span><b>Vervollständige</b> die beiden Sätze auf deinem Zettel:<br>Eine Genmutation hat schwere Folgen, wenn …<br>Viele Mutationen bleiben ohne Folgen, weil …</span><i class="lvl">●●○ F</i></p>
+<p class="lead s" style="margin-top:12px">Gib deinen Zettel ab. Hausaufgabe: Buch S. 138, A3. <b>Begründe</b>, dass der Mukoviszidose ein autosomal-rezessiver Erbgang zugrunde liegt (Buch S. 137).</p>
+</section>
+
+<div id="nummer"></div>
+<div id="nav"><i></i></div>
+<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
+<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
+</div>
+</div>
+
+<script type="application/json" id="lp-spiel-daten">
+{
+ "titel": "Genmutationen und ihre Folgen",
+ "geprueft": true,
+ "paare": [
+  ["Genmutation", "Veränderung der Basenfolge in einem Gen", "Gen-mu-ta-ti-on"],
+  ["Basentriplett", "Drei Basen, die zusammen für eine Aminosäure stehen", "Ba-sen-trip-lett"],
+  ["Aminosäure", "Baustein eines Proteins", "A-mi-no-säu-re"],
+  ["Hämoglobin", "Roter Blutfarbstoff, transportiert Sauerstoff", "Hä-mo-glo-bin"],
+  ["Sichelzellenanämie", "Blutarmut durch sichelförmige rote Blutzellen nach Austausch einer Base", "Si-chel-zel-len-an-ä-mie"],
+  ["Mutagen", "Einfluss, der Mutationen häufiger macht, zum Beispiel UV-Strahlung", "Mu-ta-gen"],
+  ["Keimzelle", "Eizelle oder Spermium, Mutationen darin werden vererbt", "Keim-zel-le"],
+  ["Körperzelle", "Zelle des Körpers, Mutationen darin werden nicht vererbt", "Kör-per-zel-le"]
+ ],
+ "spiele": ["memory", "quiz"]
+}
+</script>
+<script src="../../../../../../assets/js/stunde.js" defer></script>
+<script src="../../../../../../assets/js/impulsfilm.js" defer></script>
+<script src="../../../../../../assets/js/praesentation.js" defer></script>
+</body>
+</html>
