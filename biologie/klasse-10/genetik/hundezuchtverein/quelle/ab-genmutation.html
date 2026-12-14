@@ -82,6 +82,10 @@ table.code td.c { font-weight:bold; letter-spacing:0.6pt; }
 .vkette .glied+.glied::before{content:"↓";position:absolute;top:-3.7mm;left:4mm;font-size:9pt;font-weight:bold}
 .vkette .glied.vorgabe{background:#eee;font-weight:bold}
 .vkette .ebene{display:inline;font-size:7.5pt;font-weight:bold;color:#333;margin-right:2mm}
+table.satz{border-collapse:collapse;width:100%;margin-top:2mm}
+table.satz th{width:16mm;text-align:left;border:0.6pt solid #111;background:#eee;padding:1.5mm 2mm}
+table.satz td{border:0.6pt solid #111;padding:1.5mm 2mm;font-size:11pt;letter-spacing:1pt;font-weight:bold}
+table.satz span.w{display:inline-block;margin-right:3.5mm}
 </style>
 </head>
 <body>
@@ -190,19 +194,19 @@ table.code td.c { font-weight:bold; letter-spacing:0.6pt; }
 
 <!-- ================= SEITE 2 ================= -->
 <section class="seite">
-  <div class="zwei" style="margin-bottom:2.5mm">
+<div class="zwei" style="margin-bottom:2.5mm">
       <div class="hilfe" style="margin-bottom:0">
       <b class="kopf2">Wortspeicher</b>
       <b>Ba-sen-trip-lett</b> = 3 Basen · <b>A-mi-no-säu-re</b> = Baustein eines Proteins ·
-      <b>Hä-mo-glo-bin</b> = roter Blutfarbstoff · <b>Mu-ta-gen</b> = Einfluss, der Mutationen häufiger macht ·
-      <b>Kör-per-zel-le</b> · <b>Keim-zel-le</b> · <b>ver-er-ben</b>
+      <b>Hä-mo-glo-bin</b> = roter Blutfarbstoff · <b>Si-chel-zel-le</b> · <b>Blut-ar-mut</b> = An-ä-mie ·
+      <b>Aus-tausch</b> · <b>Ver-lust</b> · <b>Ein-fü-gen</b>
     </div>
 
     <div class="hilfe" style="margin-bottom:0">
       <b class="kopf2">Satzbausteine</b>
       <b>3:</b> Weil eine Base ausgetauscht ist, … · Dadurch … · Deshalb …<br>
       <b>4:</b> Eine Genmutation ist eine Veränderung der … in einem …<br>
-      <b>5b:</b> Bei Fall … ist eine … betroffen. Deshalb …
+      <b>7:</b> Fehlt nur 1 Base, dann verschieben sich … Deshalb …
     </div>
   </div>
   <div class="aufgabe">
@@ -210,77 +214,37 @@ table.code td.c { font-weight:bold; letter-spacing:0.6pt; }
     <div><b>Definiere</b> den Begriff Genmutation (Buch S. 138, A1). Nutze deine Ergebnisse aus Aufgabe 1 und 2.</div>
     <div class="niv"><span class="punkte">●●○</span><br>F</div>
   </div>
-  <div class="zwei" style="margin-bottom:3mm">
-  <div class="mat" style="margin-bottom:0">
-    <h2>M4 Was verändert die DNA?</h2>
-    <div class="zeilen">
-        <div class="nr"></div><div>Beim Kopieren der DNA entstehen manchmal</div>
-        <div class="nr"></div><div>zufällig Fehler. Manche Einflüsse machen diese</div>
-        <div class="nr"></div><div>Fehler häufiger. Sie heißen <b>Mutagene</b>. Beispiele:</div>
-        <div class="nr"></div><div>UV-Strahlung der Sonne, radioaktive Strahlung,</div>
-        <div class="nr">5</div><div>Tabakrauch und Formalin. Die Zelle hat ein</div>
-        <div class="nr"></div><div><b>Reparatursystem</b>. Es erkennt die meisten</div>
-        <div class="nr"></div><div>Schäden an der DNA und behebt sie. Deshalb</div>
-        <div class="nr"></div><div>mutieren nur wenige Zellen.</div>
-        <div class="nr"></div><div>Bleibt ein Schaden, kommt es auf die Zelle an.</div>
-        <div class="nr">10</div><div>Eine <b>Körperzelle</b> (z. B. Hautzelle) betrifft</div>
-        <div class="nr"></div><div>nur diesen Menschen. Manchmal teilt sie sich</div>
-        <div class="nr"></div><div>dann ohne Kontrolle. So entsteht Krebs.</div>
-        <div class="nr"></div><div>Eine <b>Keimzelle</b> (Eizelle, Spermium) gibt die</div>
-        <div class="nr"></div><div>Mutation an das Kind weiter. Das Kind hat sie</div>
-        <div class="nr">15</div><div>dann in allen Zellen. Sie wird vererbt.</div>
-    </div>
-    <div class="quelle">Eigener Text nach Schulbuch, S. 137–138.</div>
+  
+  <div class="mat">
+    <h2>M4 Ein Satz als Modell</h2>
+    <p>Die Zelle liest die DNA in Dreiergruppen. Im Modell ist jedes Wort ein Triplett und der ganze Satz das Protein.
+      Wie im Original liest die Zelle immer drei Buchstaben, dann die nächsten drei. Leerzeichen gibt es in der DNA nicht.</p>
+    <table class="satz">
+      <tr><th>Original</th><td><span class="w">DER</span><span class="w">HUT</span><span class="w">IST</span><span class="w">ROT</span><span class="w">UND</span><span class="w">DER</span><span class="w">ARM</span><span class="w">TUT</span><span class="w">WEH</span></td></tr>
+      <tr><th>A</th><td><span class="w">DER</span><span class="w">HUT</span><span class="w">IST</span><span class="w">TOT</span><span class="w">UND</span><span class="w">DER</span><span class="w">ARM</span><span class="w">TUT</span><span class="w">WEH</span></td></tr>
+      <tr><th>B</th><td><span class="w">DER</span><span class="w">HUT</span><span class="w">IST</span><span class="w">ROT</span><span class="w">UND</span><span class="w">DER</span><span class="w">ARM</span><span class="w">WEH</span></td></tr>
+      <tr><th>C</th><td><span class="w">DER</span><span class="w">UTI</span><span class="w">STR</span><span class="w">OTU</span><span class="w">NDD</span><span class="w">ERA</span><span class="w">RMT</span><span class="w">UTW</span><span class="w">EH</span></td></tr>
+      <tr><th>D</th><td><span class="w">DER</span><span class="w">HUT</span><span class="w">IST</span><span class="w">ROT</span><span class="w">UND</span><span class="w">DER</span><span class="w">AXR</span><span class="w">MTU</span><span class="w">TWE</span><span class="w">H</span></td></tr>
+    </table>
+    <div class="quelle">Eigenes Modell.</div>
   </div>
-  <div class="mat" style="margin-bottom:0">
-    <h2>M5 Vier Fälle</h2>
-    <div class="faelle" style="grid-template-columns:1fr">
-      <div><b class="f">A</b>Herr J. hatte als Kind oft Sonnenbrand. Mit 55 Jahren bekommt er Hautkrebs am Rücken.</div>
-      <div><b class="f">B</b>In einem Spermium entsteht eine Mutation im Hämoglobin-Gen. Aus diesem Spermium und einer Eizelle entsteht ein Kind.</div>
-      <div><b class="f">C</b>Frau K. raucht seit 30 Jahren. In ihrer Lunge wächst ein Tumor.</div>
-      <div><b class="f">D</b>In einer Eizelle einer Hündin entsteht eine Mutation. Ein Welpe aus dieser Eizelle hat ein neues Fellmerkmal.</div>
-    </div>
-  </div>
-  </div>
-
-
-
 
   <div class="aufgabe">
     <div class="num">5</div>
-    <div><span class="kasten"></span>a) <b>Entscheide</b> für jeden Fall A bis D: Ist eine Körperzelle oder eine Keimzelle betroffen?
-      Wird die Mutation an Kinder vererbt? Lege dazu eine Tabelle an: Fall | Zelle | vererbt?</div>
-    <div class="niv"><span class="punkte">●○○</span><br>E</div>
+    <div><b>Vergleiche</b> die Sätze A bis D mit dem Original. Schreibe für jeden Satz auf:
+      Was wurde verändert (Austausch, Verlust oder Einfügen, wie viele Buchstaben)? Was passiert mit dem Satz?</div>
+    <div class="niv"><span class="punkte">●○○</span><br>E–F</div>
   </div>
-  <div class="aufgabe">
-    <div class="num"></div>
-    <div><span class="kasten"></span>b) <b>Begründe</b> deine Entscheidung für Fall A und Fall B mit M4.</div>
-    <div class="niv"><span class="punkte">●●○</span><br>F</div>
-  </div>
-
-  <div class="mat">
-    <h2>M6 Sichelzellen und Malaria</h2>
-    <p><b>Malaria</b> ist eine gefährliche Krankheit. Mücken übertragen die Erreger. Die Erreger vermehren sich in den roten Blutzellen.
-      Das Allel für Sichelzellen ist rezessiv. Menschen mit zwei Sichelzell-Allelen (aa) sind krank.
-      Menschen mit einem Sichelzell-Allel (Aa) sind fast immer gesund. Sie erkranken außerdem viel seltener schwer an Malaria.</p>
-    <table class="daten" style="margin-top:1.5mm">
-      <tr><th>Gebiet</th><th>Malaria</th><th style="text-align:right">Menschen mit einem Sichelzell-Allel (von 100)</th></tr>
-      <tr><td>Teile Afrikas südlich der Sahara</td><td>sehr häufig</td><td class="zahl">10 bis 40</td></tr>
-      <tr><td>Nordeuropa</td><td>keine</td><td class="zahl">fast 0</td></tr>
-    </table>
-    <div class="quelle">Eigener Text. Werte gerundet nach WHO (2006): Sickle-cell anaemia, Bericht A59/9; Taylor u. a. (2012), Lancet Infectious Diseases 12.</div>
-  </div>
-
   <div class="aufgabe">
     <div class="num">6</div>
-    <div><b>Stelle</b> eine Vermutung <b>auf</b>, warum das Sichelzell-Allel in Malaria-Gebieten so häufig ist.
-      Tipp: Denk an die Wirkungskette zur Milch aus der letzten Stunde.</div>
-    <div class="niv"><span class="punkte">●●○</span><br>G</div>
+    <div><b>Ordne</b> zu: Welcher Satz passt zur Sichelzellenanämie (M2)? Welcher Satz passt zur Mukoviszidose?
+      Bei Mukoviszidose fehlen meist drei Basen hintereinander (Buch S. 137).</div>
+    <div class="niv"><span class="punkte">●●○</span><br>F</div>
   </div>
   <div class="aufgabe">
     <div class="num">7</div>
-    <div><b>Beurteile</b> die Aussage: „Die Sichelzell-Mutation ist immer schädlich.“ Nutze M3 und M6.</div>
-    <div class="niv"><span class="punkte">●●●</span><br>H</div>
+    <div><b>Erkläre</b> mit dem Modell, warum der Verlust von nur einer Base meist schlimmere Folgen hat als der Verlust von drei Basen.</div>
+    <div class="niv"><span class="punkte">●●●</span><br>G–H</div>
   </div>
 
   <div class="fuss"><span>Seite 2 von 2</span><span>Bio 10 · Genmutationen und ihre Folgen</span></div>

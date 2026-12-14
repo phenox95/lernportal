@@ -1908,7 +1908,7 @@
   },
   {
     "title": "Der Hundezuchtverein – Stunde 8: Genmutationen und ihre Folgen",
-    "description": "Wie kann ein einziger Buchstabe in der DNA krank machen, wenn die meisten Mutationen ohne Folgen bleiben? Die SuS entwickeln die Frage aus Sichelzellen und einer Zahl, vergleichen das Hämoglobin-Gen zweier Menschen, ermitteln mit der Code-Tabelle die Aminosäuren, erklären die Sichelzellenanämie als Wirkungskette und definieren Genmutation (Buch S. 138). Danach unterscheiden sie Mutagene sowie Körper- und Keimzellen und übertragen auf Sichelzellen und Malaria. Antworten auf einem eigenen Zettel. Arbeitsblatt (2 Seiten).",
+    "description": "Wie kann ein einziger Buchstabe in der DNA krank machen? Die SuS entwickeln die Frage aus runden und sichelförmigen Blutzellen, vergleichen das Hämoglobin-Gen zweier Menschen, ermitteln mit der Code-Tabelle die Aminosäuren, erklären die Sichelzellenanämie als Wirkungskette und definieren Genmutation (Buch S. 138). Im Transfer vergleichen sie an einem Satzmodell Austausch, Verlust und Einfügen. Antworten auf einem eigenen Zettel. Arbeitsblatt (2 Seiten).",
     "type": "Materialseite",
     "path": "biologie/klasse-10/genetik/hundezuchtverein/genmutation/",
     "subject": "Biologie",
@@ -1936,7 +1936,42 @@
     "verweise": [
       {
         "pfad": "biologie/klasse-10/genetik/hundezuchtverein/laktose/",
-        "grund": "Vorstunde: Die Do Now wiederholt die Laktase-Mutation aus Stunde 7, der Transfer zu Malaria nutzt dieselbe Wirkungskette."
+        "grund": "Vorstunde: Die Do Now wiederholt die Laktase-Mutation aus Stunde 7."
+      }
+    ],
+    "begriffe": true
+  },
+  {
+    "title": "Der Hundezuchtverein – Stunde 9: Warum merkt man die meisten Mutationen nicht?",
+    "description": "Jedes Baby hat etwa 60 neue Mutationen, und UV-Strahlung verändert täglich die DNA der Haut. Warum merkt man meistens nichts? Die SuS erklären Mutagene und Reparatur, entscheiden an vier Fällen, ob eine Körper- oder Keimzelle betroffen ist und ob die Mutation vererbt wird, und übertragen auf Sichelzellen und Malaria (Buch S. 137–138). Antworten auf einem eigenen Zettel. Arbeitsblatt (1 Seite).",
+    "type": "Materialseite",
+    "path": "biologie/klasse-10/genetik/hundezuchtverein/mutagene/",
+    "subject": "Biologie",
+    "grade": "Klasse 10",
+    "themenfeld": "3.7",
+    "reihe": "Der Hundezuchtverein",
+    "folge": 9,
+    "dauer": "45 Min.",
+    "niveau": "E–H",
+    "datum": "2026-12-17",
+    "sichtbar": true,
+    "dateien": [
+      {
+        "titel": "Präsentation zur Stunde",
+        "pfad": "biologie/klasse-10/genetik/hundezuchtverein/mutagene/praesentation/",
+        "art": "Präsentation"
+      },
+      {
+        "titel": "Arbeitsblatt: Warum merkt man die meisten Mutationen nicht?",
+        "pfad": "biologie/klasse-10/genetik/hundezuchtverein/mutagene/arbeitsblatt-mutagene.pdf",
+        "art": "Arbeitsblatt",
+        "stufe": 2
+      }
+    ],
+    "verweise": [
+      {
+        "pfad": "biologie/klasse-10/genetik/hundezuchtverein/genmutation/",
+        "grund": "Vorstunde: Die Do Now wiederholt die Wirkungskette zur Sichelzellenanämie aus Stunde 8."
       }
     ],
     "begriffe": true
