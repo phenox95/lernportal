@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>AB Warum merkt man die meisten Mutationen nicht?</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Andika";font-weight:400;src:url("../../../../../assets/fonts/andika-regular.woff2") format("woff2")}
+@font-face{font-family:"Andika";font-weight:700;src:url("../../../../../assets/fonts/andika-bold.woff2") format("woff2")}
+/* Andika wird bevorzugt; ist sie nicht installiert, greift DejaVu Sans / Verdana. */
+@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Andika", "DejaVu Sans", Verdana, Arial, sans-serif; color:#111;
+       font-size: 9pt; line-height: 1.3; text-align: left; hyphens: manual;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; background:#ddd; }
+.seite { width: 210mm; height: 296mm; padding: 10mm; background:#fff;
+         margin:10mm auto; box-shadow:0 2px 14px rgba(0,0,0,.28);
+         overflow: hidden; position: relative; }
+@media print { body{background:#fff}
+  .seite{margin:0;box-shadow:none;page-break-after:always}
+  .seite:last-child{page-break-after:auto} }
+
+.kopf { display:flex; justify-content:space-between; align-items:flex-end;
+        border-bottom:1.2pt solid #111; padding-bottom:2mm; margin-bottom:4mm; }
+.kopf .titel { font-size:13pt; font-weight:bold; }
+.kopf .sub { font-size:9pt; }
+.kopf .felder { font-size:9pt; text-align:right; }
+.kopf .felder span { display:inline-block; min-width:38mm; border-bottom:0.6pt solid #111; margin-left:2mm; }
+
+.leitfrage { background:#eee; border:1pt solid #111; padding:3mm; margin-bottom:4mm; }
+.leitfrage b { font-size:10.5pt; }
+.linie { border-bottom:0.6pt solid #555; height:9mm; }
+
+h2 { font-size:10.5pt; margin:0 0 1.5mm 0; }
+.mat { border:0.8pt solid #111; padding:3mm; margin-bottom:4mm; }
+.mat .quelle { font-size:7.5pt; color:#333; margin-top:2mm; }
+.zeilen { display:grid; grid-template-columns: 6mm 1fr; column-gap:2mm; }
+.zeilen .nr { font-size:7.5pt; color:#444; text-align:right; padding-top:0.6pt; }
+
+table.daten { border-collapse:collapse; width:100%; }
+table.daten th, table.daten td { border:0.6pt solid #111; padding:1.2mm 2mm; text-align:left; vertical-align:top; }
+table.daten th { background:#eee; }
+table.daten td.zahl { text-align:right; white-space:nowrap; font-weight:bold; }
+
+.aufgabe { display:grid; grid-template-columns: 7mm 1fr 14mm; column-gap:2mm; margin:0 0 2.5mm 0; }
+.aufgabe .num { font-weight:bold; font-size:10pt; }
+.aufgabe .niv { font-size:8pt; text-align:right; border-left:0.6pt solid #111; padding-left:1.5mm; }
+.aufgabe .niv .punkte { font-size:9pt; letter-spacing:0.5pt; }
+.kasten { display:inline-block; width:5mm; height:5mm; border:0.8pt solid #111; vertical-align:middle; margin-right:1.5mm; }
+
+.hilfe { border:0.8pt dashed #111; background:#f2f2f2; padding:2.5mm 3mm; margin-bottom:3mm; }
+.hilfe b.kopf2 { display:block; margin-bottom:1mm; }
+
+.zwei { display:grid; grid-template-columns: 1fr 1fr; column-gap:5mm; }
+
+.kette { display:flex; align-items:stretch; gap:0; margin:2mm 0 3mm 0; }
+.kette .glied { flex:1; border:0.8pt solid #111; min-height:24mm; padding:1.5mm; font-size:8.5pt; }
+.kette .pfeil { width:6mm; display:flex; align-items:center; justify-content:center; font-size:12pt; font-weight:bold; }
+.kette .glied.vorgabe { background:#eee; font-weight:bold; }
+
+.fuss { position:absolute; bottom:5mm; left:10mm; right:10mm; font-size:7pt; color:#555;
+        display:flex; justify-content:space-between; }
+</style>
+<style>
+table.dna { border-collapse:collapse; width:100%; margin-top:1mm; }
+table.dna th, table.dna td { border:0.6pt solid #111; padding:1.2mm 1.5mm; text-align:center; }
+table.dna th { background:#eee; text-align:left; font-weight:bold; }
+table.dna td.code { font-size:10.5pt; letter-spacing:0.6pt; font-weight:bold; }
+table.dna td.leer { height:6mm; }
+table.code { border-collapse:collapse; width:100%; }
+table.code th, table.code td { border:0.6pt solid #111; padding:1mm 1.5mm; text-align:left; }
+table.code th { background:#eee; }
+table.code td.c { font-weight:bold; letter-spacing:0.6pt; }
+.faelle { display:grid; grid-template-columns:1fr 1fr; gap:2mm; }
+.faelle div { border:0.8pt solid #111; padding:2mm; }
+.faelle b.f { font-size:10.5pt; margin-right:1mm; }
+.kette .ebene { display:block; font-size:7.5pt; color:#333; font-weight:bold; margin-bottom:1mm; }
+.vkette{display:flex;flex-direction:column;gap:0;margin:1mm 0 0 9mm}
+.vkette .glied{border:0.8pt solid #111;padding:1mm 2mm;min-height:7.5mm;font-size:8.5pt;position:relative}
+.vkette .glied+.glied{margin-top:3.5mm}
+.vkette .glied+.glied::before{content:"↓";position:absolute;top:-3.7mm;left:4mm;font-size:9pt;font-weight:bold}
+.vkette .glied.vorgabe{background:#eee;font-weight:bold}
+.vkette .ebene{display:inline;font-size:7.5pt;font-weight:bold;color:#333;margin-right:2mm}
+table.satz{border-collapse:collapse;width:100%;margin-top:2mm}
+table.satz th{width:16mm;text-align:left;border:0.6pt solid #111;background:#eee;padding:1.5mm 2mm}
+table.satz td{border:0.6pt solid #111;padding:1.5mm 2mm;font-size:11pt;letter-spacing:1pt;font-weight:bold}
+table.satz span.w{display:inline-block;margin-right:3.5mm}
+</style>
+</head>
+<body>
+<!-- ================= SEITE 1 ================= -->
+<section class="seite">
+  <div class="kopf">
+    <div><div class="titel">Warum merkt man die meisten Mutationen nicht?</div>
+      <div class="sub">Biologie 10 · Genetik · Der Hundezuchtverein · Stunde 9 · Buch S. 137–138</div></div>
+    <div class="felder">Name:<span></span><br><br>Klasse:<span style="min-width:20mm"></span></div>
+  </div>
+
+  <div class="leitfrage">
+    <b>So arbeitest du</b><br>
+    Schreibe alle Antworten auf deinen <b>Zettel</b>: oben Name, Datum und <b>unsere Frage für heute</b>, vor jede Antwort die Nummer der Aufgabe.
+  </div>
+
+<div class="zwei" style="margin-bottom:3mm">
+  <div class="mat" style="margin-bottom:0">
+    <h2>M1 Was verändert die DNA?</h2>
+    <div class="zeilen">
+        <div class="nr"></div><div>Beim Kopieren der DNA entstehen manchmal</div>
+        <div class="nr"></div><div>zufällig Fehler. Manche Einflüsse machen diese</div>
+        <div class="nr"></div><div>Fehler häufiger. Sie heißen <b>Mutagene</b>. Beispiele:</div>
+        <div class="nr"></div><div>UV-Strahlung der Sonne, radioaktive Strahlung,</div>
+        <div class="nr">5</div><div>Tabakrauch und Formalin. Die Zelle hat ein</div>
+        <div class="nr"></div><div><b>Reparatursystem</b>. Es erkennt die meisten</div>
+        <div class="nr"></div><div>Schäden an der DNA und behebt sie. Deshalb</div>
+        <div class="nr"></div><div>mutieren nur wenige Zellen.</div>
+        <div class="nr"></div><div>Bleibt ein Schaden, kommt es auf die Zelle an.</div>
+        <div class="nr">10</div><div>Eine <b>Körperzelle</b> (z. B. Hautzelle) betrifft</div>
+        <div class="nr"></div><div>nur diesen Menschen. Manchmal teilt sie sich</div>
+        <div class="nr"></div><div>dann ohne Kontrolle. So entsteht Krebs.</div>
+        <div class="nr"></div><div>Eine <b>Keimzelle</b> (Eizelle, Spermium) gibt die</div>
+        <div class="nr"></div><div>Mutation an das Kind weiter. Das Kind hat sie</div>
+        <div class="nr">15</div><div>dann in allen Zellen. Sie wird vererbt.</div>
+    </div>
+    <div class="quelle">Eigener Text nach Schulbuch, S. 137–138.</div>
+  </div>
+  <div class="mat" style="margin-bottom:0">
+    <h2>M2 Vier Fälle</h2>
+    <div class="faelle" style="grid-template-columns:1fr">
+      <div><b class="f">A</b>Herr J. hatte als Kind oft Sonnenbrand. Mit 55 Jahren bekommt er Hautkrebs am Rücken.</div>
+      <div><b class="f">B</b>In einem Spermium entsteht eine Mutation im Hämoglobin-Gen. Aus diesem Spermium und einer Eizelle entsteht ein Kind.</div>
+      <div><b class="f">C</b>Frau K. raucht seit 30 Jahren. In ihrer Lunge wächst ein Tumor.</div>
+      <div><b class="f">D</b>In einer Eizelle einer Hündin entsteht eine Mutation. Ein Welpe aus dieser Eizelle hat ein neues Fellmerkmal.</div>
+    </div>
+  </div>
+  </div>
+
+
+
+
+
+  <div class="aufgabe">
+    <div class="num">1</div>
+    <div>Lies M1. Markiere pro Absatz höchstens zwei Schlüsselwörter.<br><b>Erkläre</b> mit M1, warum trotz vieler Mutagene nur wenige Zellen mutieren.</div>
+    <div class="niv"><span class="punkte">●○○</span><br>E</div>
+  </div>
+
+  <div class="aufgabe">
+    <div class="num">2</div>
+    <div><span class="kasten"></span>a) <b>Entscheide</b> für jeden Fall A bis D in M2: Ist eine Körperzelle oder eine Keimzelle betroffen?
+      Wird die Mutation an Kinder vererbt? Lege dazu eine Tabelle an: Fall | Zelle | vererbt?</div>
+    <div class="niv"><span class="punkte">●○○</span><br>E</div>
+  </div>
+  <div class="aufgabe">
+    <div class="num"></div>
+    <div><span class="kasten"></span>b) <b>Begründe</b> deine Entscheidung für Fall A und Fall B mit M1.</div>
+    <div class="niv"><span class="punkte">●●○</span><br>F</div>
+  </div>
+
+
+  <div class="mat">
+    <h2>M3 Sichelzellen und Malaria</h2>
+    <p><b>Malaria</b> ist eine gefährliche Krankheit. Mücken übertragen die Erreger. Die Erreger vermehren sich in den roten Blutzellen.
+      Das Allel für Sichelzellen ist rezessiv. Menschen mit zwei Sichelzell-Allelen (aa) sind krank.
+      Menschen mit einem Sichelzell-Allel (Aa) sind fast immer gesund. Sie erkranken außerdem viel seltener schwer an Malaria.</p>
+    <table class="daten" style="margin-top:1.5mm">
+      <tr><th>Gebiet</th><th>Malaria</th><th style="text-align:right">Menschen mit einem Sichelzell-Allel (von 100)</th></tr>
+      <tr><td>Teile Afrikas südlich der Sahara</td><td>sehr häufig</td><td class="zahl">10 bis 40</td></tr>
+      <tr><td>Nordeuropa</td><td>keine</td><td class="zahl">fast 0</td></tr>
+    </table>
+    <div class="quelle">Eigener Text. Werte gerundet nach WHO (2006): Sickle-cell anaemia, Bericht A59/9; Taylor u. a. (2012), Lancet Infectious Diseases 12.</div>
+  </div>
+
+
+  <div class="aufgabe">
+    <div class="num">3</div>
+    <div><b>Stelle</b> eine Vermutung <b>auf</b>, warum das Sichelzell-Allel in Malaria-Gebieten so häufig ist. Tipp: Denk an die Wirkungskette zur Milch (Stunde 7).</div>
+    <div class="niv"><span class="punkte">●●○</span><br>G</div>
+  </div>
+
+  <div class="aufgabe">
+    <div class="num">4</div>
+    <div><b>Beurteile</b> die Aussage: „Die Sichelzell-Mutation ist immer schädlich.“ Nutze M3 und dein Wissen aus Stunde 8.</div>
+    <div class="niv"><span class="punkte">●●●</span><br>H</div>
+  </div>
+
+
+
+  <div class="zwei">
+    <div class="hilfe">
+      <b class="kopf2">Wortspeicher</b>
+      <b>Mu-ta-gen</b> = Einfluss, der Mutationen häufiger macht · <b>Re-pa-ra-tur-sys-tem</b> ·
+      <b>Kör-per-zel-le</b> = z. B. Haut-, Lungenzelle · <b>Keim-zel-le</b> = Eizelle oder Spermium ·
+      <b>ver-er-ben</b> · <b>misch-er-big</b> = Aa · <b>rein-er-big</b> = aa
+    </div>
+    <div class="hilfe">
+      <b class="kopf2">Satzbausteine</b>
+      <b>1:</b> Mutagene sind … · Trotzdem mutieren nur wenige Zellen, weil …<br>
+      <b>2b:</b> Bei Fall … ist eine … betroffen. Deshalb …<br>
+      <b>3:</b> Menschen mit Aa … · Deshalb überleben … · Die Kinder …
+    </div>
+  </div>
+
+  <div class="fuss"><span>Seite 1 von 1</span><span>Bio 10 · Warum merkt man die meisten Mutationen nicht?</span></div>
+</section>
+
+</body>
+</html>
