@@ -592,12 +592,13 @@
      ===================================================================== */
   const lae = panelBauen("laerm", "Lärmampel", 60, 280);
   const SCHL = "lp-pr-laerm";
+  const LAERM_VERSION = "Stand 14.12. B";                 // steht klein unter dem Regler: so sieht man auf einem Foto, welche Fassung läuft
   const cfg = laden(SCHL, { gelb: -42, rot: -32, ton: true });   // Grenzen in dBFS, je Gerät kalibrierbar; ton = Signaltöne
   /* Der normale Mikrofonweg (mit automatischer Verstärkung) aus einer Vorversion taugt nicht: Die Verstärkung dreht
      in Ruhe hoch, die Ampel steht dann immer auf Rot. Wer ihn gespeichert hat, misst beim nächsten Start neu ein. */
   let neuEinmessen = false;
   if (cfg.weg) { delete cfg.weg; neuEinmessen = true; }
-  let strom = null, ctxA = null, analyser = null, daten = null, raf = 0, signalDa = false, signalPruefen = 0, auto = null, quelle = null, pegelBis = 0, stumm = null, glatt = -90, stufe = 0, rotBis = 0, kalib = null, stummBis = 0, rotTonBis = 0;
+  let strom = null, ctxA = null, analyser = null, daten = null, raf = 0, signalDa = false, signalPruefen = 0, spanne = [], auto = null, quelle = null, pegelBis = 0, stumm = null, glatt = -90, stufe = 0, rotBis = 0, kalib = null, stummBis = 0, rotTonBis = 0;
   /* Signaltöne: Rot = sanfter, fallender Zweiklang, Stern = kurzer Ding, Ziel = Dreiklang.
      Während und kurz nach einem Ton wird die Ampel nicht neu bewertet, damit der Lautsprecher die Messung nicht auslöst. */
   function ton(noten) {
@@ -829,6 +830,7 @@
     const wert = 20 * Math.log10(Math.sqrt(q / daten.length) + 1e-9);
     if (wert > -150) signalDa = true;                       // irgendein Signal, auch ganz leise
     if (!signalDa && Date.now() > signalPruefen) { { const blockiert = ctxA && ctxA.state !== "running"; laermAus(blockiert ? "Der Browser hat den Ton blockiert. Tippe noch einmal auf „Start“." : "Das Mikrofon liefert kein Signal. Prüfe, ob ein Mikrofon angeschlossen und eingeschaltet ist.", blockiert ? "Noch einmal Start" : "Kein Signal"); } return; }
+    if (glatt <= -200) glatt = wert;                         // erster Messwert: ohne Einschwingen von −90 dB
     glatt = wert > glatt ? glatt * 0.6 + wert * 0.4 : glatt * 0.95 + wert * 0.05;   // schnell hoch, langsam runter
     fuell.style.width = db(glatt) + "%";
     const jetzt = Date.now();
@@ -853,7 +855,19 @@
         }
       }
     }
-    if (jetzt >= pegelBis) { pegelBis = jetzt + 300; pegel.textContent = "Pegel jetzt: " + Math.round(glatt) + " dB · Gelb ab " + cfg.gelb + " dB"; }
+    /* Selbstdiagnose: leisester und lautester Wert der letzten 10 Sekunden. Daran sieht man auf einem Foto,
+       ob das Mikrofon Lärm von Ruhe unterscheidet und wo die Grenzen liegen sollten. */
+    if (glatt > -150) spanne.push([jetzt, glatt]);       // digitale Stille (erste Takte) nicht mitzählen
+    while (spanne.length && spanne[0][0] < jetzt - 10000) spanne.shift();
+    if (jetzt >= pegelBis) {
+      pegelBis = jetzt + 300;
+      let lo = 0, hi = -200;
+      spanne.forEach((p) => { if (p[1] < lo) lo = p[1]; if (p[1] > hi) hi = p[1]; });
+      const weg = strom && strom.getAudioTracks && strom.getAudioTracks()[0];
+      const agc = weg && weg.getSettings ? weg.getSettings().autoGainControl : undefined;
+      pegel.textContent = "Pegel jetzt: " + Math.round(glatt) + " dB · Gelb ab " + cfg.gelb + " · Rot ab " + cfg.rot +
+        " · letzte 10 s: " + Math.round(lo) + " bis " + Math.round(hi) + " dB" + (agc ? " · Verstärkung an" : "") + " · " + LAERM_VERSION;
+    }
     let s = glatt >= cfg.rot ? 2 : glatt >= cfg.gelb ? 1 : 0;
     if (s === 2) rotBis = jetzt + 1500;                    // Rot bleibt kurz stehen, sonst flackert die Ampel
     else if (jetzt < rotBis) s = 2;
@@ -901,7 +915,7 @@
     try { const r = ctxA.close(); if (r && r.catch) r.catch(() => {}); } catch (e) { /* ok */ }
   }
   function laermAus(nachricht, kurz) {
-    cancelAnimationFrame(raf); raf = 0; kalib = null; auto = null; ruheLetzt = 0; pegel.textContent = "";
+    cancelAnimationFrame(raf); raf = 0; kalib = null; auto = null; spanne = []; ruheLetzt = 0; pegel.textContent = "";
     if (strom) { strom.getTracks().forEach((t) => t.stop()); strom = null; }
     tonZu(); ctxA = null;
     analyser = null; stumm = null; quelle = null; glatt = -90; fuell.style.width = "0%";
@@ -963,6 +977,7 @@
     stumm = ctxA.createGain(); stumm.gain.value = 0;
     analyser.connect(stumm); stumm.connect(ctxA.destination);
     signalDa = false; signalPruefen = Date.now() + 3000;
+    glatt = -200;
     auto = { summe: 0, n: 0, bis: Date.now() + 2000, immer: neuEinmessen };
     neuEinmessen = false;
     lStart.textContent = "Stopp"; lKal.disabled = false;
