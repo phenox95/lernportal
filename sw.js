@@ -69,7 +69,11 @@ self.addEventListener("fetch", event => {
   if (url.origin !== self.location.origin || url.pathname.indexOf(new URL(self.registration.scope).pathname) !== 0) return;
 
   const istSeite = request.mode === "navigate";
-  const netz = fetch(request).then(response => { ablegen(request, response); return response; });
+  /* Skripte, Stile und Daten immer beim Server nachfragen, ob es eine neue Fassung gibt (no-cache: kurze Rückfrage,
+     unveränderte Dateien kommen als 304 ohne neuen Download). Sonst nimmt der Browser bis zu 10 Minuten
+     die alte Datei aus seinem eigenen Zwischenspeicher, und eine Korrektur wirkt auf dem Board erst später. */
+  const frisch = !istSeite && /\.(js|css|json)$/.test(url.pathname);
+  const netz = fetch(frisch ? new Request(request, { cache: "no-cache" }) : request).then(response => { ablegen(request, response); return response; });
 
   if (!istSeite) {
     event.respondWith(netz.catch(() => ausSpeicher(request, false).then(treffer => treffer || Response.error())));
