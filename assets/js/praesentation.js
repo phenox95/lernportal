@@ -593,7 +593,7 @@
   const lae = panelBauen("laerm", "Lärmampel", 60, 280);
   const SCHL = "lp-pr-laerm";
   const cfg = laden(SCHL, { gelb: -42, rot: -32, ton: true });   // Grenzen in dBFS, je Gerät kalibrierbar; ton = Signaltöne
-  let strom = null, ctxA = null, analyser = null, daten = null, raf = 0, signalDa = false, signalPruefen = 0, stumm = null, glatt = -90, stufe = 0, rotBis = 0, kalib = null, stummBis = 0, rotTonBis = 0;
+  let strom = null, ctxA = null, analyser = null, daten = null, raf = 0, signalDa = false, signalPruefen = 0, auto = null, pegelBis = 0, stumm = null, glatt = -90, stufe = 0, rotBis = 0, kalib = null, stummBis = 0, rotTonBis = 0;
   /* Signaltöne: Rot = sanfter, fallender Zweiklang, Stern = kurzer Ding, Ziel = Dreiklang.
      Während und kurz nach einem Ton wird die Ampel nicht neu bewertet, damit der Lautsprecher die Messung nicht auslöst. */
   function ton(noten) {
@@ -626,9 +626,10 @@
   const lKal = knopf("lp-pr-klein", "Kalibrieren", "Mit der jetzigen Lautstärke als ruhig kalibrieren");
   lKal.disabled = true;
   const emp = document.createElement("input");
-  emp.type = "range"; emp.min = "-60"; emp.max = "-15"; emp.step = "1"; emp.value = String(cfg.gelb);
+  emp.type = "range"; emp.min = "-95"; emp.max = "-15"; emp.step = "1"; emp.value = String(cfg.gelb);
   emp.id = "lp-pr-emp"; emp.className = "lp-pr-regler";
   const empLabel = neu("label", "", "Empfindlichkeit (links: empfindlicher)");
+  const pegel = neu("span", "lp-pr-hinweis lp-pr-pegel", "");
   empLabel.htmlFor = "lp-pr-emp";
 
   /* ---------- Aquarium-Ansicht: jeder Ruhe-Stern ist ein Fisch.
@@ -792,7 +793,9 @@
   addEventListener("keydown", (e) => { if (e.key === "Escape" && lae.el.classList.contains("vollfenster") && !lae.el.hidden) vollSetzen(false); });
   ansichtZeile.appendChild(aBtn); ansichtZeile.appendChild(qBtn); ansichtZeile.appendChild(vBtn);
 
-  const db = (v) => Math.max(0, Math.min(100, (v + 70) / 60 * 100));
+  /* Anzeige von −100 bis −10 dBFS: Manche Board-Mikrofone sind sehr leise (ohne automatische Verstärkung),
+     ihr Pegel liegt dann weit unter −70 und der Balken bliebe leer. */
+  const db = (v) => Math.max(0, Math.min(100, (v + 100) / 90 * 100));
   function grenzen() { balken.querySelector(".lp-pr-m1").style.left = db(cfg.gelb) + "%"; balken.querySelector(".lp-pr-m2").style.left = db(cfg.rot) + "%"; }
   function ampelSetzen(s, ruhig) {
     stufe = s;
@@ -821,12 +824,26 @@
       kalib.summe += wert; kalib.n++;
       if (jetzt >= kalib.bis) {
         const m = kalib.summe / kalib.n; kalib = null;
-        cfg.gelb = Math.round(Math.max(-60, Math.min(-15, m + 8)));
+        cfg.gelb = Math.round(Math.max(-95, Math.min(-15, m + 8)));
         cfg.rot = cfg.gelb + 10;
         emp.value = String(cfg.gelb); speichern(SCHL, cfg); grenzen();
         meld.textContent = "Kalibriert: Das jetzige Niveau gilt als ruhig.";
       }
     }
+    /* Die ersten 2 Sekunden: Liegt der Pegel weit unter der Grenze für Gelb, ist das Mikrofon sehr leise.
+       Dann die Grenzen einmal automatisch daran anpassen, sonst schlägt die Ampel nie aus. */
+    if (auto) {
+      auto.summe += wert; auto.n++;
+      if (jetzt >= auto.bis) {
+        const m = auto.summe / auto.n; auto = null;
+        if (m + 15 < cfg.gelb) {
+          cfg.gelb = Math.round(Math.max(-95, m + 8)); cfg.rot = cfg.gelb + 10;
+          emp.value = String(cfg.gelb); speichern(SCHL, cfg); grenzen();
+          meld.textContent = "Das Mikrofon ist sehr leise. Die Ampel hat sich angepasst. Am besten einmal in Ruhe auf „Kalibrieren“ tippen.";
+        }
+      }
+    }
+    if (jetzt >= pegelBis) { pegelBis = jetzt + 300; pegel.textContent = "Pegel jetzt: " + Math.round(glatt) + " dB · Gelb ab " + cfg.gelb + " dB"; }
     let s = glatt >= cfg.rot ? 2 : glatt >= cfg.gelb ? 1 : 0;
     if (s === 2) rotBis = jetzt + 1500;                    // Rot bleibt kurz stehen, sonst flackert die Ampel
     else if (jetzt < rotBis) s = 2;
@@ -860,7 +877,7 @@
   function ruheTick(jetzt, s) {
     const dt = ruheLetzt ? Math.min(0.5, (jetzt - ruheLetzt) / 1000) : 0;
     ruheLetzt = jetzt;
-    if (kalib || sterne >= pk.ziel) return;                 // beim Kalibrieren und nach dem Ziel wird nicht gezählt
+    if (kalib || auto || sterne >= pk.ziel) return;               // beim Kalibrieren und nach dem Ziel wird nicht gezählt
     if (s === 0) ruhe += dt;                                // Grün: Balken füllt sich
     else if (s === 2) ruhe = 0;                             // Rot: Balken beginnt von vorn, Sterne bleiben
     if (ruhe >= pk.takt) {
@@ -874,7 +891,7 @@
     try { const r = ctxA.close(); if (r && r.catch) r.catch(() => {}); } catch (e) { /* ok */ }
   }
   function laermAus(nachricht, kurz) {
-    cancelAnimationFrame(raf); raf = 0; kalib = null; ruheLetzt = 0;
+    cancelAnimationFrame(raf); raf = 0; kalib = null; auto = null; ruheLetzt = 0; pegel.textContent = "";
     if (strom) { strom.getTracks().forEach((t) => t.stop()); strom = null; }
     tonZu(); ctxA = null;
     analyser = null; stumm = null; glatt = -90; fuell.style.width = "0%";
@@ -936,6 +953,7 @@
     stumm = ctxA.createGain(); stumm.gain.value = 0;
     analyser.connect(stumm); stumm.connect(ctxA.destination);
     signalDa = false; signalPruefen = Date.now() + 3000;
+    auto = { summe: 0, n: 0, bis: Date.now() + 2000 };
     lStart.textContent = "Stopp"; lKal.disabled = false;
     lae.taste && lae.taste.classList.add("lp-pr-lauf");
     meld.textContent = "Tipp: Wenn die Klasse leise arbeitet, auf „Kalibrieren“ tippen.";
@@ -955,7 +973,7 @@
       if (cfg.ton) ton([[660, 0.3]]);                       // Hörprobe
     });
     const r2 = neu("div", "lp-pr-reihe"); r2.appendChild(lKal); r2.appendChild(tonBtn); z.appendChild(r2);
-    const rg = neu("div", "lp-pr-regelzeile"); rg.appendChild(empLabel); rg.appendChild(emp); z.appendChild(rg);
+    const rg = neu("div", "lp-pr-regelzeile"); rg.appendChild(empLabel); rg.appendChild(emp); rg.appendChild(pegel); z.appendChild(rg);
     /* Sterne und Einstellungen */
     z.appendChild(sternAnz); z.appendChild(sternBalken); z.appendChild(spielBtn);
     const det = document.createElement("details"); det.className = "lp-pr-details";
