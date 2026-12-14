@@ -27,13 +27,14 @@
 .gm-txt{background:#fff;border:2px solid var(--g);border-radius:16px;padding:8px 16px;font-size:18px;line-height:1.3}
 .gm-txt h3{font-size:20px;margin:2px 0 6px;font-weight:500;color:var(--dk)}
 .gm-txt p{margin:0 0 6px}
-.gm-dna{border-collapse:collapse;font-size:22px}
-.gm-dna th,.gm-dna td{border:2px solid var(--g);padding:4px 10px;text-align:center}
+.gm-dna{border-collapse:collapse;font-size:21px}
+.gm-dna th{white-space:nowrap}
+.gm-dna th,.gm-dna td{border:2px solid var(--g);padding:2px 8px;text-align:center}
 .gm-dna th{background:var(--tint);font-weight:500;text-align:left}
 .gm-dna td.c{letter-spacing:2px;font-weight:500}
 .gm-dna td.hl{outline:4px solid var(--dk);outline-offset:-4px}
-.gm-code{border-collapse:collapse;font-size:18px}
-.gm-code th,.gm-code td{border:2px solid var(--g);padding:2px 8px;text-align:left}
+.gm-code{border-collapse:collapse;font-size:16px}
+.gm-code th,.gm-code td{border:2px solid var(--g);padding:0 8px;text-align:left}
 .gm-code th{background:var(--tint);font-weight:500}
 .gm-kette{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:8px}
 .gm-kette>div{border:2px solid var(--g);border-radius:14px;padding:10px 12px;font-size:19px;line-height:1.3;background:#fff;min-height:150px}
@@ -48,6 +49,18 @@
 .gm-satz th,.gm-satz td{border:2px solid var(--g);padding:4px 8px;text-align:left}
 .gm-satz th{background:var(--tint);font-weight:500;width:84px;font-size:17px}
 .gm-satz td{font-size:20px;letter-spacing:1px;word-spacing:6px;white-space:nowrap;font-weight:500}
+/* Antippen: Lösung erscheint umrahmt an der Stelle */
+.gm-dna td.tp{cursor:pointer;vertical-align:top;min-width:70px}
+.gm-dna td.tp .c{display:block}
+.gm-dna td.tp .gm-as{display:block;font-size:16px;line-height:1.1;letter-spacing:0;color:var(--dk);visibility:hidden}
+.gm-dna td.tp.an .gm-as{visibility:visible}
+.gm-dna td.tp.diff.an{outline:4px solid var(--dk);outline-offset:-5px}
+.gm-dna td.tp.diff.an .bs{border:2px solid var(--dk);border-radius:4px;padding:0 2px}
+.gm-satz tr.sm{cursor:pointer}
+.gm-satz .w{display:inline-block;border:2px solid transparent;border-radius:6px;padding:0 2px}
+.gm-satz tr.an .w.mk{border-color:var(--dk);background:var(--tint)}
+.gm-satz .gm-info{display:block;font-size:15px;letter-spacing:0;word-spacing:0;font-weight:400;color:var(--dk);visibility:hidden;white-space:normal}
+.gm-satz tr.an .gm-info{visibility:visible}
 </style>
 </head>
 <body class="lp-pres" data-root="../../../../../../" data-title="Der Hundezuchtverein – Stunde 8: Genmutationen und ihre Folgen" data-subject="Biologie" data-grade="Klasse 10">
@@ -104,10 +117,10 @@ Person B hat Blutarmut, starke Schmerzen und Organschäden.</div>
 <span class="badge">10 Min. · allein, dann zu zweit</span>
 <div class="split" style="grid-template-columns:1.55fr 1fr;gap:22px">
 <div>
-<table class="gm-dna">
+<table class="gm-dna" data-tippen-loesung>
 <tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
-<tr><th>Person A</th><td class="c">CAC</td><td class="c">GTG</td><td class="c">GAC</td><td class="c">TGA</td><td class="c">GGA</td><td class="c">CTC</td><td class="c">CTC</td></tr>
-<tr><th>Person B</th><td class="c">CAC</td><td class="c">GTG</td><td class="c">GAC</td><td class="c">TGA</td><td class="c">GGA</td><td class="c">CAC</td><td class="c">CTC</td></tr>
+<tr><th>Person A</th><td class="tp" tabindex="0" role="button" aria-label="Triplett 1 aufdecken"><span class="c">CAC</span><span class="gm-as">Val</span></td><td class="tp" tabindex="0" role="button" aria-label="Triplett 2 aufdecken"><span class="c">GTG</span><span class="gm-as">His</span></td><td class="tp" tabindex="0" role="button" aria-label="Triplett 3 aufdecken"><span class="c">GAC</span><span class="gm-as">Leu</span></td><td class="tp" tabindex="0" role="button" aria-label="Triplett 4 aufdecken"><span class="c">TGA</span><span class="gm-as">Thr</span></td><td class="tp" tabindex="0" role="button" aria-label="Triplett 5 aufdecken"><span class="c">GGA</span><span class="gm-as">Pro</span></td><td class="tp diff" tabindex="0" role="button" aria-label="Triplett 6 aufdecken"><span class="c">C<span class="bs">T</span>C</span><span class="gm-as">Glu</span></td><td class="tp" tabindex="0" role="button" aria-label="Triplett 7 aufdecken"><span class="c">CTC</span><span class="gm-as">Glu</span></td></tr>
+<tr><th>Person B</th><td class="tp" tabindex="0" role="button" aria-label="Triplett 1 aufdecken"><span class="c">CAC</span><span class="gm-as">Val</span></td><td class="tp" tabindex="0" role="button" aria-label="Triplett 2 aufdecken"><span class="c">GTG</span><span class="gm-as">His</span></td><td class="tp" tabindex="0" role="button" aria-label="Triplett 3 aufdecken"><span class="c">GAC</span><span class="gm-as">Leu</span></td><td class="tp" tabindex="0" role="button" aria-label="Triplett 4 aufdecken"><span class="c">TGA</span><span class="gm-as">Thr</span></td><td class="tp" tabindex="0" role="button" aria-label="Triplett 5 aufdecken"><span class="c">GGA</span><span class="gm-as">Pro</span></td><td class="tp diff" tabindex="0" role="button" aria-label="Triplett 6 aufdecken"><span class="c">C<span class="bs">A</span>C</span><span class="gm-as">Val</span></td><td class="tp" tabindex="0" role="button" aria-label="Triplett 7 aufdecken"><span class="c">CTC</span><span class="gm-as">Glu</span></td></tr>
 </table>
 <p class="gm-q" style="margin-bottom:12px">M2 auf dem AB. Anfang des Hämoglobin-Gens (Beta-Kette), Strang, den die Zelle abliest. Nach NCBI, Gen HBB.</p>
 <div class="row" style="gap:18px;align-items:flex-start">
@@ -120,9 +133,8 @@ Person B hat Blutarmut, starke Schmerzen und Organschäden.</div>
 <div>
 <p class="task s" style="font-size:21px"><span class="snr">1</span><span><b>Vergleiche</b> die DNA von Person A und Person B. Welches Triplett, welche Base ist anders?</span><i class="lvl">●○○ E</i></p>
 <p class="task s" style="font-size:21px"><span class="snr">2</span><span><b>Ermittle</b> mit der Code-Tabelle die Aminosäuren für A und für B.</span><i class="lvl">●○○ F</i></p>
-<p class="shilfe" style="font-size:18px">Fertig? <b>Vergleiche</b> mit deinem Nachbarn. Dann prüft ihr hier.</p>
-<div class="row" style="margin-top:8px"><button class="b lz" data-zeige type="button">Prüfen</button></div>
-<div class="lsg-box" style="margin-top:8px"><div class="gm-karte" style="font-size:19px">Triplett 6: <b>CTC</b> wird zu <b>CAC</b>. Die Base T ist gegen A ausgetauscht.<br>A: Val – His – Leu – Thr – Pro – <b>Glu</b> – Glu<br>B: Val – His – Leu – Thr – Pro – <b>Val</b> – Glu</div></div>
+<p class="shilfe" style="font-size:18px">Fertig? <b>Vergleiche</b> mit deinem Nachbarn. Dann <b>tippt</b> ein Triplett am Board an: Darunter erscheint die Aminosäure.</p>
+<div class="row" style="margin-top:8px;gap:10px"><button class="lz" type="button" data-tl-alle>Alle aufdecken</button><button class="lz" type="button" data-tl-neu>Neu</button></div>
 </div>
 </div>
 </section>
@@ -167,18 +179,17 @@ Person B hat Blutarmut, starke Schmerzen und Organschäden.</div>
 <p class="phase" data-ph="er">Transfer</p>
 <h1 class="k">Ein Satz als Modell</h1>
 <span class="badge">9 Min. · allein, dann zu zweit</span>
-<p class="lead s" style="font-size:20px;margin:0 0 8px">Die Zelle liest immer drei Buchstaben, dann die nächsten drei. Im Modell ist jedes Wort ein Triplett, der Satz ist das Protein.</p>
+<p class="lead s" style="font-size:20px;margin:0 0 8px">Die Zelle liest immer drei Buchstaben, dann die nächsten drei. Im Modell ist jedes Wort ein Triplett, der Satz ist das Protein. Zum Prüfen einen Satz antippen.</p>
 <div class="split" style="grid-template-columns:1.5fr 1fr;gap:18px">
 <div>
-<table class="gm-satz">
-<tr><th>Original</th><td>DER HUT IST ROT UND DER ARM TUT WEH</td></tr>
-<tr><th>A</th><td>DER HUT IST TOT UND DER ARM TUT WEH</td></tr>
-<tr><th>B</th><td>DER HUT IST ROT UND DER ARM WEH</td></tr>
-<tr><th>C</th><td>DER UTI STR OTU NDD ERA RMT UTW EH</td></tr>
-<tr><th>D</th><td>DER HUT IST ROT UND DER AXR MTU TWE H</td></tr>
+<table class="gm-satz" data-tippen-loesung>
+<tr><th>Original</th><td><span class="w">DER</span><span class="w">HUT</span><span class="w">IST</span><span class="w">ROT</span><span class="w">UND</span><span class="w">DER</span><span class="w">ARM</span><span class="w">TUT</span><span class="w">WEH</span></td></tr>
+<tr class="sm" tabindex="0" role="button" aria-label="Satz A aufdecken"><th>A</th><td><span class="w">DER</span><span class="w">HUT</span><span class="w">IST</span><span class="w mk">TOT</span><span class="w">UND</span><span class="w">DER</span><span class="w">ARM</span><span class="w">TUT</span><span class="w">WEH</span><span class="gm-info">Austausch: 1 Buchstabe · wie Sichelzellen</span></td></tr>
+<tr class="sm" tabindex="0" role="button" aria-label="Satz B aufdecken"><th>B</th><td><span class="w">DER</span><span class="w">HUT</span><span class="w">IST</span><span class="w">ROT</span><span class="w">UND</span><span class="w">DER</span><span class="w">ARM</span><span class="w mk lucke">&nbsp;&nbsp;&nbsp;</span><span class="w">WEH</span><span class="gm-info">Verlust: 3 Buchstaben · wie Mukoviszidose</span></td></tr>
+<tr class="sm" tabindex="0" role="button" aria-label="Satz C aufdecken"><th>C</th><td><span class="w">DER</span><span class="w mk">UTI</span><span class="w mk">STR</span><span class="w mk">OTU</span><span class="w mk">NDD</span><span class="w mk">ERA</span><span class="w mk">RMT</span><span class="w mk">UTW</span><span class="w mk">EH</span><span class="gm-info">Verlust: 1 Buchstabe · ab hier Unsinn</span></td></tr>
+<tr class="sm" tabindex="0" role="button" aria-label="Satz D aufdecken"><th>D</th><td><span class="w">DER</span><span class="w">HUT</span><span class="w">IST</span><span class="w">ROT</span><span class="w">UND</span><span class="w">DER</span><span class="w mk">AXR</span><span class="w mk">MTU</span><span class="w mk">TWE</span><span class="w mk">H</span><span class="gm-info">Einfügen: 1 Buchstabe · ab hier Unsinn</span></td></tr>
 </table>
-<div class="row" style="margin-top:10px"><button class="b lz" data-zeige type="button">Prüfen</button></div>
-<div class="lsg-box" style="margin-top:6px"><div class="gm-karte" style="font-size:18px">A: 1 Buchstabe ausgetauscht, 1 Wort anders, Rest gleich. B: 3 Buchstaben verloren, 1 Wort fehlt, Rest lesbar. C: 1 Buchstabe verloren, ab da Unsinn. D: 1 Buchstabe eingefügt, ab da Unsinn.<br>Sichelzellenanämie passt zu A, Mukoviszidose zu B.</div></div>
+<div class="row" style="margin-top:8px;gap:10px"><button class="lz" type="button" data-tl-alle>Alle aufdecken</button><button class="lz" type="button" data-tl-neu>Neu</button></div>
 </div>
 <div>
 <p class="task s" style="font-size:19px"><span class="snr">5</span><span><b>Vergleiche</b> A bis D mit dem Original: Was wurde verändert? Was passiert mit dem Satz?</span><i class="lvl">●○○ E–F</i></p>
@@ -256,6 +267,22 @@ Person B hat Blutarmut, starke Schmerzen und Organschäden.</div>
   "quiz"
  ]
 }
+</script>
+<script>
+/* Antippen: Triplett oder Satz zeigt die Lösung an Ort und Stelle (nur diese Stunde) */
+document.addEventListener("DOMContentLoaded",function(){
+ [].forEach.call(document.querySelectorAll("[data-tippen-loesung]"),function(t){
+  var ziele=t.querySelectorAll("td.tp, tr.sm"), sl=t.closest(".slide");
+  function um(e){e.classList.toggle("an")}
+  [].forEach.call(ziele,function(e){
+   e.addEventListener("click",function(){um(e)});
+   e.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();ev.stopPropagation();um(e)}});
+  });
+  var a=sl.querySelector("[data-tl-alle]"), n=sl.querySelector("[data-tl-neu]");
+  if(a)a.addEventListener("click",function(){[].forEach.call(ziele,function(e){e.classList.add("an")})});
+  if(n)n.addEventListener("click",function(){[].forEach.call(ziele,function(e){e.classList.remove("an")})});
+ });
+});
 </script>
 <script src="../../../../../../assets/js/stunde.js" defer></script>
 <script src="../../../../../../assets/js/impulsfilm.js" defer></script>
