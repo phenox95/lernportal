@@ -592,13 +592,13 @@
      ===================================================================== */
   const lae = panelBauen("laerm", "Lärmampel", 60, 280);
   const SCHL = "lp-pr-laerm";
-  const LAERM_VERSION = "Stand 14.12. B";                 // steht klein unter dem Regler: so sieht man auf einem Foto, welche Fassung läuft
+  const LAERM_VERSION = "Stand 14.12. C";                 // steht klein unter dem Regler: so sieht man auf einem Foto, welche Fassung läuft
   const cfg = laden(SCHL, { gelb: -42, rot: -32, ton: true });   // Grenzen in dBFS, je Gerät kalibrierbar; ton = Signaltöne
   /* Der normale Mikrofonweg (mit automatischer Verstärkung) aus einer Vorversion taugt nicht: Die Verstärkung dreht
      in Ruhe hoch, die Ampel steht dann immer auf Rot. Wer ihn gespeichert hat, misst beim nächsten Start neu ein. */
   let neuEinmessen = false;
-  if (cfg.weg) { delete cfg.weg; neuEinmessen = true; }
-  let strom = null, ctxA = null, analyser = null, daten = null, raf = 0, signalDa = false, signalPruefen = 0, spanne = [], auto = null, quelle = null, pegelBis = 0, stumm = null, glatt = -90, stufe = 0, rotBis = 0, kalib = null, stummBis = 0, rotTonBis = 0;
+  if (cfg.weg || cfg.v !== 3) { delete cfg.weg; cfg.v = 3; neuEinmessen = true; }   // v3: Gleichanteil wird herausgerechnet, alte Grenzen passen nicht mehr
+  let strom = null, ctxA = null, analyser = null, daten = null, raf = 0, signalDa = false, signalPruefen = 0, schallZeit = 0, spanne = [], auto = null, quelle = null, pegelBis = 0, stumm = null, glatt = -90, stufe = 0, rotBis = 0, kalib = null, stummBis = 0, rotTonBis = 0;
   /* Signaltöne: Rot = sanfter, fallender Zweiklang, Stern = kurzer Ding, Ziel = Dreiklang.
      Während und kurz nach einem Ton wird die Ampel nicht neu bewertet, damit der Lautsprecher die Messung nicht auslöst. */
   function ton(noten) {
@@ -822,13 +822,25 @@
     let q = 0;
     if (daten instanceof Float32Array) {
       analyser.getFloatTimeDomainData(daten);
-      for (let i = 0; i < daten.length; i++) q += daten[i] * daten[i];
+      /* Gleichanteil abziehen: Das Board-Mikrofon lieferte einen festen Versatz (konstant −9 dB, ohne jede Schwankung).
+         Gemessen wird nur die Schwankung um den Mittelwert, also der Schall. */
+      let mw = 0;
+      for (let i = 0; i < daten.length; i++) mw += daten[i];
+      mw /= daten.length;
+      for (let i = 0; i < daten.length; i++) { const v = daten[i] - mw; q += v * v; }
     } else {                                                // ältere Browser: nur Byte-Werte (128 = Stille)
       analyser.getByteTimeDomainData(daten);
-      for (let i = 0; i < daten.length; i++) { const v = (daten[i] - 128) / 128; q += v * v; }
+      let mw = 0;
+      for (let i = 0; i < daten.length; i++) mw += daten[i];
+      mw /= daten.length;
+      for (let i = 0; i < daten.length; i++) { const v = (daten[i] - mw) / 128; q += v * v; }
     }
     const wert = 20 * Math.log10(Math.sqrt(q / daten.length) + 1e-9);
-    if (wert > -150) signalDa = true;                       // irgendein Signal, auch ganz leise
+    if (wert > -150) { signalDa = true; schallZeit = Date.now(); }   // irgendein Signal, auch ganz leise
+    else if (signalDa && Date.now() - schallZeit > 5000 && meld.dataset.still !== "1") {
+      meld.dataset.still = "1";                              // nur einmal melden
+      meld.textContent = "Das Mikrofon liefert gerade nur Stille. Vielleicht nutzt eine andere App am Board das Mikrofon. Tippe auf „Stopp“ und wieder auf „Start“.";
+    }
     if (!signalDa && Date.now() > signalPruefen) { { const blockiert = ctxA && ctxA.state !== "running"; laermAus(blockiert ? "Der Browser hat den Ton blockiert. Tippe noch einmal auf „Start“." : "Das Mikrofon liefert kein Signal. Prüfe, ob ein Mikrofon angeschlossen und eingeschaltet ist.", blockiert ? "Noch einmal Start" : "Kein Signal"); } return; }
     if (glatt <= -200) glatt = wert;                         // erster Messwert: ohne Einschwingen von −90 dB
     glatt = wert > glatt ? glatt * 0.6 + wert * 0.4 : glatt * 0.95 + wert * 0.05;   // schnell hoch, langsam runter
@@ -971,13 +983,15 @@
     quelle = ctxA.createMediaStreamSource(strom);
     analyser = ctxA.createAnalyser(); analyser.fftSize = 2048;
     daten = analyser.getFloatTimeDomainData ? new Float32Array(analyser.fftSize) : new Uint8Array(analyser.fftSize);
-    quelle.connect(analyser);
+    /* Hochpass bei 80 Hz vor der Messung: entfernt Gleichanteil und Brummen (Lüftung, Netzbrummen), Sprache bleibt. */
+    const hp = ctxA.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 80;
+    quelle.connect(hp); hp.connect(analyser);
     /* Über einen stummen Regler (Lautstärke 0) an die Ausgabe hängen: Ältere Browser rechnen sonst nichts,
        und der Messwert bliebe bei null. Zu hören ist nichts. */
     stumm = ctxA.createGain(); stumm.gain.value = 0;
     analyser.connect(stumm); stumm.connect(ctxA.destination);
     signalDa = false; signalPruefen = Date.now() + 3000;
-    glatt = -200;
+    glatt = -200; meld.dataset.still = "";
     auto = { summe: 0, n: 0, bis: Date.now() + 2000, immer: neuEinmessen };
     neuEinmessen = false;
     lStart.textContent = "Stopp"; lKal.disabled = false;
