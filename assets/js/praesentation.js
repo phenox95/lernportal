@@ -593,7 +593,7 @@
   const lae = panelBauen("laerm", "Lärmampel", 60, 280);
   const SCHL = "lp-pr-laerm";
   const cfg = laden(SCHL, { gelb: -42, rot: -32, ton: true });   // Grenzen in dBFS, je Gerät kalibrierbar; ton = Signaltöne
-  let strom = null, ctxA = null, analyser = null, daten = null, raf = 0, signalDa = false, signalPruefen = 0, auto = null, pegelBis = 0, stumm = null, glatt = -90, stufe = 0, rotBis = 0, kalib = null, stummBis = 0, rotTonBis = 0;
+  let strom = null, ctxA = null, analyser = null, daten = null, raf = 0, signalDa = false, signalPruefen = 0, auto = null, quelle = null, pegelBis = 0, stumm = null, glatt = -90, stufe = 0, rotBis = 0, kalib = null, stummBis = 0, rotTonBis = 0;
   /* Signaltöne: Rot = sanfter, fallender Zweiklang, Stern = kurzer Ding, Ziel = Dreiklang.
      Während und kurz nach einem Ton wird die Ampel nicht neu bewertet, damit der Lautsprecher die Messung nicht auslöst. */
   function ton(noten) {
@@ -835,8 +835,17 @@
     if (auto) {
       auto.summe += wert; auto.n++;
       if (jetzt >= auto.bis) {
-        const m = auto.summe / auto.n; auto = null;
-        if (m + 15 < cfg.gelb) {
+        const m = auto.summe / auto.n, immer = auto.immer; auto = null;
+        if (m < -80 && cfg.weg !== "standard") {
+          /* Fast nichts vom Rohmikrofon (Rauschboden): Manche Boards liefern ohne ihre eigene Sprachverarbeitung
+             kaum ein Signal. Dann einmal auf den normalen Mikrofonweg umschalten und das fürs Gerät merken. */
+          cfg.weg = "standard"; speichern(SCHL, cfg);
+          mikroWechseln();
+        } else if (immer) {
+          cfg.gelb = Math.round(Math.max(-95, Math.min(-15, m + 8))); cfg.rot = cfg.gelb + 10;
+          emp.value = String(cfg.gelb); speichern(SCHL, cfg); grenzen();
+          meld.textContent = "Das Mikrofon ist eingemessen. Ist die Klasse gerade nicht ruhig, später in Ruhe auf „Kalibrieren“ tippen.";
+        } else if (m + 15 < cfg.gelb) {
           cfg.gelb = Math.round(Math.max(-95, m + 8)); cfg.rot = cfg.gelb + 10;
           emp.value = String(cfg.gelb); speichern(SCHL, cfg); grenzen();
           meld.textContent = "Das Mikrofon ist sehr leise. Die Ampel hat sich angepasst. Am besten einmal in Ruhe auf „Kalibrieren“ tippen.";
@@ -894,7 +903,7 @@
     cancelAnimationFrame(raf); raf = 0; kalib = null; auto = null; ruheLetzt = 0; pegel.textContent = "";
     if (strom) { strom.getTracks().forEach((t) => t.stop()); strom = null; }
     tonZu(); ctxA = null;
-    analyser = null; stumm = null; glatt = -90; fuell.style.width = "0%";
+    analyser = null; stumm = null; quelle = null; glatt = -90; fuell.style.width = "0%";
     ampelSetzen(0, true);
     lStart.textContent = "Start"; lKal.disabled = true;
     lae.taste && lae.taste.classList.remove("lp-pr-lauf");
@@ -909,6 +918,22 @@
     const alt = navigator.getUserMedia || navigator.webkitGetUserMedia || navigator.mozGetUserMedia;
     if (!alt) return Promise.reject({ name: "KeinMikro" });
     return new Promise((ja, nein) => alt.call(navigator, wunsch, ja, nein));
+  }
+  /* Auf den normalen Mikrofonweg wechseln (mit der Sprachverarbeitung des Geräts), danach neu einmessen.
+     Solange gewechselt wird, zählen keine Sterne (auto ist gesetzt). */
+  async function mikroWechseln() {
+    auto = { summe: 0, n: 0, bis: Infinity, immer: true };
+    meld.textContent = "Das Mikrofon ist sehr leise. Ich schalte auf den normalen Mikrofonweg um …";
+    let neuStrom;
+    try { neuStrom = await mikroHolen({ audio: true }); } catch (e) { auto = null; meld.textContent = "Umschalten ging nicht. Die Ampel misst weiter, aber sehr ungenau."; return; }
+    if (!ctxA || !analyser) { neuStrom.getTracks().forEach((t) => t.stop()); return; }   // inzwischen gestoppt
+    if (strom) strom.getTracks().forEach((t) => t.stop());
+    if (quelle) { try { quelle.disconnect(); } catch (e) { /* ok */ } }
+    strom = neuStrom;
+    quelle = ctxA.createMediaStreamSource(strom); quelle.connect(analyser);
+    glatt = -90;
+    auto = { summe: 0, n: 0, bis: Date.now() + 2000, immer: true };
+    meld.textContent = "Umgeschaltet. Bitte 2 Sekunden ruhig sein, die Ampel misst sich ein …";
   }
   async function laermAn() {
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -926,7 +951,7 @@
     meld.textContent = "Bitte den Mikrofonzugriff erlauben …";
     try {
       try {
-        strom = await mikroHolen({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+        strom = await mikroHolen(cfg.weg === "standard" ? { audio: true } : { audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
       } catch (e) {
         if (!e || (e.name !== "OverconstrainedError" && e.name !== "ConstraintNotSatisfiedError" && e.name !== "TypeError")) throw e;
         strom = await mikroHolen({ audio: true });
@@ -944,7 +969,7 @@
     }
     if (lae.el.hidden || !ctxA) { laermAus(); return; }      // inzwischen geschlossen
     if (ctxA.state === "suspended" && ctxA.resume) { try { await ctxA.resume(); } catch (e) { /* ok */ } }
-    const quelle = ctxA.createMediaStreamSource(strom);
+    quelle = ctxA.createMediaStreamSource(strom);
     analyser = ctxA.createAnalyser(); analyser.fftSize = 2048;
     daten = analyser.getFloatTimeDomainData ? new Float32Array(analyser.fftSize) : new Uint8Array(analyser.fftSize);
     quelle.connect(analyser);
