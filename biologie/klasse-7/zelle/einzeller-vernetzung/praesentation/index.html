@@ -23,6 +23,7 @@
 .abb .cap{margin:0;font-size:16px;color:var(--ink3);text-align:center}
 .tn td,.tn th{font-size:22px}.tn td.jn{height:40px;width:210px;text-align:center}
 .vgl-t td,.vgl-t th{font-size:21px;vertical-align:top}.vgl-t td.fill{min-height:54px}
+.einz{cursor:pointer}.einz:hover{background:var(--tint)}.einz:focus-visible{outline:2px solid var(--y)}.tab td.fill.einz.auf:empty::before{visibility:visible}
 .merk-z{font-size:30px;line-height:2;max-width:1100px}.merk-z .dz{display:inline-block;min-width:190px;vertical-align:middle}
 </style>
 <script src="../../../../../assets/js/prefs.js"></script>
@@ -96,13 +97,13 @@
 <p class="phase" data-ph="si">Sicherung · Kontrolle A1</p>
 <h1 class="k">Kontrolle A1</h1>
 <span class="badge">3 Min. · Plenum</span>
-<p class="task s"><span class="snr">K1</span><span><b>Prüfe</b> deine Tabelle. Eine Person <b>nennt</b> eine Antwort, die Klasse <b>korrigiert</b>.</span><i class="lvl">●○○ E</i></p>
+<p class="task s"><span class="snr">K1</span><span><b>Prüfe</b> deine Tabelle. Eine Person <b>nennt</b> eine Antwort, die Klasse <b>korrigiert</b>. Tippe ein Feld an, um die Antwort zu zeigen.</span><i class="lvl">●○○ E</i></p>
 <table class="tab vgl-t"><thead><tr><th style="width:250px">Aufgabe</th><th>Mensch</th><th>Amöbe</th><th>Pantoffeltierchen</th></tr></thead><tbody>
-<tr><td>Sich fortbewegen</td><td>Muskeln und Knochen</td><td class="fill" data-l="Scheinfüßchen"></td><td class="fill" data-l="Wimpern"></td></tr>
-<tr><td>Nahrung aufnehmen</td><td>Mund</td><td class="fill" data-l="Zelle umfließt die Nahrung"></td><td class="fill" data-l="Zellmund"></td></tr>
-<tr><td>Nahrung verdauen</td><td>Magen und Darm</td><td class="fill" data-l="Nahrungsbläschen"></td><td class="fill" data-l="Nahrungsbläschen"></td></tr>
-<tr><td>Reste ausscheiden</td><td>After</td><td class="fill" data-l="Zellmembran"></td><td class="fill" data-l="Zellafter"></td></tr>
-<tr><td>Wasser abgeben</td><td>Nieren</td><td class="fill" data-l="pulsierendes Bläschen"></td><td class="fill" data-l="pulsierende Bläschen"></td></tr></tbody></table>
+<tr><td>Sich fortbewegen</td><td>Muskeln und Knochen</td><td class="fill einz" tabindex="0" role="button" aria-label="Antwort zeigen" data-l="Scheinfüßchen"></td><td class="fill einz" tabindex="0" role="button" aria-label="Antwort zeigen" data-l="Wimpern"></td></tr>
+<tr><td>Nahrung aufnehmen</td><td>Mund</td><td class="fill einz" tabindex="0" role="button" aria-label="Antwort zeigen" data-l="Zelle umfließt die Nahrung"></td><td class="fill einz" tabindex="0" role="button" aria-label="Antwort zeigen" data-l="Zellmund"></td></tr>
+<tr><td>Nahrung verdauen</td><td>Magen und Darm</td><td class="fill einz" tabindex="0" role="button" aria-label="Antwort zeigen" data-l="Nahrungsbläschen"></td><td class="fill einz" tabindex="0" role="button" aria-label="Antwort zeigen" data-l="Nahrungsbläschen"></td></tr>
+<tr><td>Reste ausscheiden</td><td>After</td><td class="fill einz" tabindex="0" role="button" aria-label="Antwort zeigen" data-l="Zellmembran"></td><td class="fill einz" tabindex="0" role="button" aria-label="Antwort zeigen" data-l="Zellafter"></td></tr>
+<tr><td>Wasser abgeben</td><td>Nieren</td><td class="fill einz" tabindex="0" role="button" aria-label="Antwort zeigen" data-l="pulsierendes Bläschen"></td><td class="fill einz" tabindex="0" role="button" aria-label="Antwort zeigen" data-l="pulsierende Bläschen"></td></tr></tbody></table>
 <div class="ctl"><button class="b lz" data-zeige type="button">Lösung zeigen</button></div>
 </section>
 
@@ -174,6 +175,10 @@
  ],
  "spiele": ["memory", "quiz", "zuordnen"]
 }
+</script>
+<script>
+document.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest("td.einz");if(c)c.classList.toggle("auf")});
+document.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("einz")){e.preventDefault();e.target.classList.toggle("auf")}});
 </script>
 <script src="../../../../../assets/js/stunde.js" defer></script>
 <script src="../../../../../assets/js/impulsfilm.js" defer></script>
