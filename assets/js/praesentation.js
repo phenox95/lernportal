@@ -593,6 +593,10 @@
   const lae = panelBauen("laerm", "Lärmampel", 60, 280);
   const SCHL = "lp-pr-laerm";
   const cfg = laden(SCHL, { gelb: -42, rot: -32, ton: true });   // Grenzen in dBFS, je Gerät kalibrierbar; ton = Signaltöne
+  /* Der normale Mikrofonweg (mit automatischer Verstärkung) aus einer Vorversion taugt nicht: Die Verstärkung dreht
+     in Ruhe hoch, die Ampel steht dann immer auf Rot. Wer ihn gespeichert hat, misst beim nächsten Start neu ein. */
+  let neuEinmessen = false;
+  if (cfg.weg) { delete cfg.weg; neuEinmessen = true; }
   let strom = null, ctxA = null, analyser = null, daten = null, raf = 0, signalDa = false, signalPruefen = 0, auto = null, quelle = null, pegelBis = 0, stumm = null, glatt = -90, stufe = 0, rotBis = 0, kalib = null, stummBis = 0, rotTonBis = 0;
   /* Signaltöne: Rot = sanfter, fallender Zweiklang, Stern = kurzer Ding, Ziel = Dreiklang.
      Während und kurz nach einem Ton wird die Ampel nicht neu bewertet, damit der Lautsprecher die Messung nicht auslöst. */
@@ -626,7 +630,7 @@
   const lKal = knopf("lp-pr-klein", "Kalibrieren", "Mit der jetzigen Lautstärke als ruhig kalibrieren");
   lKal.disabled = true;
   const emp = document.createElement("input");
-  emp.type = "range"; emp.min = "-95"; emp.max = "-15"; emp.step = "1"; emp.value = String(cfg.gelb);
+  emp.type = "range"; emp.min = "-130"; emp.max = "-15"; emp.step = "1"; emp.value = String(cfg.gelb);
   emp.id = "lp-pr-emp"; emp.className = "lp-pr-regler";
   const empLabel = neu("label", "", "Empfindlichkeit (links: empfindlicher)");
   const pegel = neu("span", "lp-pr-hinweis lp-pr-pegel", "");
@@ -795,7 +799,15 @@
 
   /* Anzeige von −100 bis −10 dBFS: Manche Board-Mikrofone sind sehr leise (ohne automatische Verstärkung),
      ihr Pegel liegt dann weit unter −70 und der Balken bliebe leer. */
-  const db = (v) => Math.max(0, Math.min(100, (v + 100) / 90 * 100));
+  const db = (v) => Math.max(0, Math.min(100, (v + 120) / 110 * 100));
+  /* Grenzen aus dem Ruhepegel m: Gelb knapp darüber, Rot noch etwas höher.
+     Sehr leise Mikrofone (Board: Ruhe um −105 dB, Lärm um −90 dB) haben wenig Spielraum, deshalb dort engere Abstände. */
+  const abstand = (gelb) => gelb < -74 ? 6 : 10;
+  function einmessen(m) {
+    cfg.gelb = Math.round(Math.max(-130, Math.min(-15, m + (m < -80 ? 6 : 8))));
+    cfg.rot = cfg.gelb + abstand(cfg.gelb);
+    emp.value = String(cfg.gelb); speichern(SCHL, cfg); grenzen();
+  }
   function grenzen() { balken.querySelector(".lp-pr-m1").style.left = db(cfg.gelb) + "%"; balken.querySelector(".lp-pr-m2").style.left = db(cfg.rot) + "%"; }
   function ampelSetzen(s, ruhig) {
     stufe = s;
@@ -824,9 +836,7 @@
       kalib.summe += wert; kalib.n++;
       if (jetzt >= kalib.bis) {
         const m = kalib.summe / kalib.n; kalib = null;
-        cfg.gelb = Math.round(Math.max(-95, Math.min(-15, m + 8)));
-        cfg.rot = cfg.gelb + 10;
-        emp.value = String(cfg.gelb); speichern(SCHL, cfg); grenzen();
+        einmessen(m);
         meld.textContent = "Kalibriert: Das jetzige Niveau gilt als ruhig.";
       }
     }
@@ -836,19 +846,10 @@
       auto.summe += wert; auto.n++;
       if (jetzt >= auto.bis) {
         const m = auto.summe / auto.n, immer = auto.immer; auto = null;
-        if (m < -80 && cfg.weg !== "standard") {
-          /* Fast nichts vom Rohmikrofon (Rauschboden): Manche Boards liefern ohne ihre eigene Sprachverarbeitung
-             kaum ein Signal. Dann einmal auf den normalen Mikrofonweg umschalten und das fürs Gerät merken. */
-          cfg.weg = "standard"; speichern(SCHL, cfg);
-          mikroWechseln();
-        } else if (immer) {
-          cfg.gelb = Math.round(Math.max(-95, Math.min(-15, m + 8))); cfg.rot = cfg.gelb + 10;
-          emp.value = String(cfg.gelb); speichern(SCHL, cfg); grenzen();
-          meld.textContent = "Das Mikrofon ist eingemessen. Ist die Klasse gerade nicht ruhig, später in Ruhe auf „Kalibrieren“ tippen.";
-        } else if (m + 15 < cfg.gelb) {
-          cfg.gelb = Math.round(Math.max(-95, m + 8)); cfg.rot = cfg.gelb + 10;
-          emp.value = String(cfg.gelb); speichern(SCHL, cfg); grenzen();
-          meld.textContent = "Das Mikrofon ist sehr leise. Die Ampel hat sich angepasst. Am besten einmal in Ruhe auf „Kalibrieren“ tippen.";
+        /* Pegel weit unter Gelb (leises Mikrofon) oder alte Grenzen aus einer Vorversion: neu einmessen */
+        if (immer || m + 15 < cfg.gelb) {
+          einmessen(m);
+          meld.textContent = "Die Ampel hat sich auf dieses Mikrofon eingestellt. War es gerade nicht ruhig, später in Ruhe auf „Kalibrieren“ tippen.";
         }
       }
     }
@@ -919,22 +920,6 @@
     if (!alt) return Promise.reject({ name: "KeinMikro" });
     return new Promise((ja, nein) => alt.call(navigator, wunsch, ja, nein));
   }
-  /* Auf den normalen Mikrofonweg wechseln (mit der Sprachverarbeitung des Geräts), danach neu einmessen.
-     Solange gewechselt wird, zählen keine Sterne (auto ist gesetzt). */
-  async function mikroWechseln() {
-    auto = { summe: 0, n: 0, bis: Infinity, immer: true };
-    meld.textContent = "Das Mikrofon ist sehr leise. Ich schalte auf den normalen Mikrofonweg um …";
-    let neuStrom;
-    try { neuStrom = await mikroHolen({ audio: true }); } catch (e) { auto = null; meld.textContent = "Umschalten ging nicht. Die Ampel misst weiter, aber sehr ungenau."; return; }
-    if (!ctxA || !analyser) { neuStrom.getTracks().forEach((t) => t.stop()); return; }   // inzwischen gestoppt
-    if (strom) strom.getTracks().forEach((t) => t.stop());
-    if (quelle) { try { quelle.disconnect(); } catch (e) { /* ok */ } }
-    strom = neuStrom;
-    quelle = ctxA.createMediaStreamSource(strom); quelle.connect(analyser);
-    glatt = -90;
-    auto = { summe: 0, n: 0, bis: Date.now() + 2000, immer: true };
-    meld.textContent = "Umgeschaltet. Bitte 2 Sekunden ruhig sein, die Ampel misst sich ein …";
-  }
   async function laermAn() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC || window.isSecureContext === false) {
@@ -951,7 +936,7 @@
     meld.textContent = "Bitte den Mikrofonzugriff erlauben …";
     try {
       try {
-        strom = await mikroHolen(cfg.weg === "standard" ? { audio: true } : { audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+        strom = await mikroHolen({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
       } catch (e) {
         if (!e || (e.name !== "OverconstrainedError" && e.name !== "ConstraintNotSatisfiedError" && e.name !== "TypeError")) throw e;
         strom = await mikroHolen({ audio: true });
@@ -978,7 +963,8 @@
     stumm = ctxA.createGain(); stumm.gain.value = 0;
     analyser.connect(stumm); stumm.connect(ctxA.destination);
     signalDa = false; signalPruefen = Date.now() + 3000;
-    auto = { summe: 0, n: 0, bis: Date.now() + 2000 };
+    auto = { summe: 0, n: 0, bis: Date.now() + 2000, immer: neuEinmessen };
+    neuEinmessen = false;
     lStart.textContent = "Stopp"; lKal.disabled = false;
     lae.taste && lae.taste.classList.add("lp-pr-lauf");
     meld.textContent = "Tipp: Wenn die Klasse leise arbeitet, auf „Kalibrieren“ tippen.";
@@ -1038,7 +1024,7 @@
       if (strom || ctxA) laermAus("Messung beendet."); else laermAn();
     });
     lKal.addEventListener("click", () => { if (analyser) { kalib = { summe: 0, n: 0, bis: Date.now() + 3000 }; meld.textContent = "Messe 3 Sekunden …"; } });
-    emp.addEventListener("input", () => { cfg.gelb = +emp.value; cfg.rot = cfg.gelb + 10; speichern(SCHL, cfg); grenzen(); });
+    emp.addEventListener("input", () => { cfg.gelb = +emp.value; cfg.rot = cfg.gelb + abstand(cfg.gelb); speichern(SCHL, cfg); grenzen(); });
     lae.beimSchliessen = () => laermAus("Das Mikrofon ist aus.");   // Schließen beendet die Messung
   })();
   dockKnopf("laerm", ICON.ampel, "Lärmampel", "L").appendChild(sternLabel);
