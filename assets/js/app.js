@@ -732,7 +732,7 @@
     return teile.join("");
   }
 
-  /* Lange Reihen: Schalter „Kompakt“ (nur Nummer und Titel), Voreinstellung an, die Wahl bleibt im Browser */
+  /* Reihen ab zwei Einträgen: Schalter „Kompakt“ (nur Nummer und Titel), Voreinstellung an, die Wahl bleibt im Browser */
   function kompaktSchalter() {
     const kopf = document.querySelector(".site-header");
     document.documentElement.style.setProperty("--kopf-h", (kopf ? Math.round(kopf.getBoundingClientRect().height) : 56) + "px");
@@ -938,7 +938,7 @@
   /* Eine Nummer je Stunde: Einträge einer Reihe mit derselben Nummer bilden einen Block. Die erste Zeile trägt die Nummer,
      weitere Einträge stehen ohne Nummer darunter. Ein Eintrag, dessen Seite die erste Zeile schon unter "dateien" führt, erscheint nicht noch einmal. */
   const reiheId = name => String(name || "reihe").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "reihe";
-  const LANG = 6;                                          // ab so vielen Stunden: Sprungleiste und eingeklappte Zusatzmaterialien
+  const LANG = 6;                                          // ab so vielen Stunden: Sprungleiste
   function stundenBloecke(mine, name, ohne, lang) {
     const bloecke = [];
     mine.forEach(p => {
@@ -952,7 +952,7 @@
       const [kopf, ...rest] = eintraege;
       const schon = new Set(dateienOf(kopf).map(d => norm(d.pfad)));
       const teile = rest.filter(p => !schon.has(norm(p.path)));
-      /* Lange Reihen: weitere Materialien einer Stunde (Lernmodul, Simulation, Übung) stehen eingeklappt unter der Hauptzeile */
+      /* Reihen mit Kompakt-Schalter: weitere Materialien einer Stunde (Suchsel, Lernmodul, Übung) stehen eingeklappt unter der Hauptzeile */
       const mehr = !teile.length ? "" : lang
         ? `<details class="stunde-mehr"><summary>${teile.length === 1 ? "1 weiteres Material" : teile.length + " weitere Materialien"}</summary>${teile.map(p => row(p, false, { nr, ohne, teil: true })).join("")}</details>`
         : teile.map(p => row(p, false, { nr, ohne, teil: true })).join("");
@@ -980,8 +980,10 @@
       const stunden = nummern.length && nummern.every(n => n != null) ? new Set(nummern).size : 0;
       const zahl = stunden ? stunden + (stunden === 1 ? " Stunde" : " Stunden") : countText(mine.length);
       const kopfMeta = [zahl, ...ohne.map(f => mine[0][f])].map(escapeHtml).join(" · ");
-      const lang = !!name && stunden >= LANG;
-      const nrListe = lang ? [...new Set(nummern)].sort((a, b) => a - b) : [];
+      /* Kompakt-Schalter und eingeklappte Zusatzmaterialien in jeder Reihe mit mindestens zwei Einträgen (wie bisher nur in langen Bio-Reihen);
+         die Sprungleiste erst ab LANG Stunden */
+      const lang = mine.length >= 2;
+      const nrListe = name && stunden >= LANG ? [...new Set(nummern)].sort((a, b) => a - b) : [];
       const sprung = nrListe.length ? `<nav class="stunden-sprung" aria-label="Zu einer Stunde springen">${nrListe.map(n => `<a href="#st-${reiheId(name)}-${n}" aria-label="Stunde ${n}">${n}</a>`).join("")}</nav>` : "";
       const kompaktKnopf = lang ? `<button type="button" class="reihe-kompakt" aria-pressed="false" aria-label="Kompakte Liste: nur Nummer und Titel">Kompakt</button>` : "";
       return `<section class="reihe${lang ? " reihe-lang" : ""}"><div class="reihe-kopf"><${h} class="reihe-titel">${escapeHtml(titel)}</${h}><span class="reihe-zahl">${kopfMeta}</span>${ziele}${kompaktKnopf}</div>${sprung}
