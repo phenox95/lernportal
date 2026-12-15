@@ -45,6 +45,36 @@ for d in sorted(mitpraes | hat):
     reihe, nr, kt = kurz(t)
     stunden.append(dict(d=d, fach=teile[0], klasse=int(teile[1].split("-")[1]), feld=teile[2], reihe=reihe, nr=nr, titel=kt, voll=t, fertig=d in hat))
 
+# Titel, Nummer und Teile aus projects.json übernehmen, damit die Übersicht der Reihenfolge im Portal folgt
+import json
+proj = {}
+try:
+    for pr in json.load(open("projects.json", encoding="utf-8")):
+        teil_n = 0
+        for f in pr.get("dateien", []):
+            if f.get("art") != "Präsentation":
+                continue
+            pf = f["pfad"].rstrip("/")
+            dd = pf[: -len("/praesentation")] if pf.endswith("/praesentation") else pf
+            m = re.search(r"Teil\s+(\d+)", f.get("titel", ""))
+            proj.setdefault(dd, (pr["path"], pr["title"], pr.get("folge"), m.group(1) if m else None))
+except Exception:
+    proj = {}
+zeilen = OrderedDict()
+for s_ in stunden:
+    s_["teile"] = [(None, s_["d"], s_["fertig"])]
+    if s_["d"] in proj:
+        pp, pt, pn, tn = proj[s_["d"]]
+        s_["titel"], s_["nr"], s_["reihe"] = pt, pn, ""
+        s_["teile"] = [(tn, s_["d"], s_["fertig"])]
+        if pp in zeilen:
+            zeilen[pp]["teile"] += s_["teile"]
+            zeilen[pp]["teile"].sort(key=lambda x: x[0] or "")
+            zeilen[pp]["fertig"] = zeilen[pp]["fertig"] or s_["fertig"]
+            zeilen[pp]["voll"] += " " + s_["voll"]
+            continue
+        zeilen[pp] = s_
+stunden = [z for z in stunden if z["d"] not in proj or zeilen.get(proj[z["d"]][0]) is z]
 gruppen = OrderedDict()
 for s_ in sorted(stunden, key=lambda x: (x["fach"], x["klasse"], x["feld"], x["nr"] if x["nr"] is not None else 999, x["voll"])):
     gruppen.setdefault((s_["fach"], s_["klasse"], s_["feld"]), []).append(s_)
@@ -59,7 +89,13 @@ for (fach, klasse, feld), items in gruppen.items():
         badge = f'<span class="nr">{s_["nr"]}</span>' if s_["nr"] is not None else '<span class="nr leer">·</span>'
         reihe = f'<span class="reihe">{E(s_["reihe"])}</span>' if s_["reihe"] and s_["nr"] is None else ""
         suche = E((s_["voll"] + " " + feld).lower())
-        if s_["fertig"]:
+        if len(s_["teile"]) > 1:
+            links = "".join(
+                f'<a href="../{dd}/lehrkraft/" data-id="{E(dd)}" data-t="{E(s_["titel"])} · Teil {E(tn or str(i + 1))}"><span class="t">Teil {E(tn or str(i + 1))}</span></a>' if ok else
+                f'<span class="aus2">Teil {E(tn or str(i + 1))} <em>in Arbeit</em></span>'
+                for i, (tn, dd, ok) in enumerate(s_["teile"]))
+            li += f'<li class="mehr" data-q="{suche}"><div class="zeile">{badge}<span class="t2">{E(s_["titel"])}</span><span class="teile">{links}</span></div></li>'
+        elif s_["fertig"]:
             li += f'<li data-q="{suche}"><a href="../{s_["d"]}/lehrkraft/" data-id="{E(s_["d"])}">{badge}<span class="t">{reihe}{E(s_["titel"])}</span></a></li>'
         else:
             li += f'<li class="aus" data-q="{suche}">{badge}<span class="t">{E(s_["titel"])} <em>in Arbeit</em></span></li>'
@@ -85,6 +121,7 @@ details.g>summary::-webkit-details-marker{{display:none}}details.g>summary::afte
 ul{{list-style:none;margin:0 0 6px;padding:0}}li{{border-top:1px solid var(--line)}}li a,li.aus{{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 0;color:var(--ink);text-decoration:none}}li a:hover .t{{text-decoration:underline}}
 li a .t::after{{content:" →";color:var(--g)}}.nr{{flex:none;min-width:34px;height:34px;border-radius:9px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:15px;font-weight:700}}.nr.leer{{color:var(--m)}}
 .reihe{{display:block;font-size:13px;color:var(--m);font-weight:400}}.t{{font-weight:600}}li.aus{{color:var(--m)}}li.aus em{{font-size:13px;font-style:normal;border:1px solid var(--line);border-radius:8px;padding:1px 6px;margin-left:6px}}
+li.mehr .zeile{{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 0;flex-wrap:wrap}}.t2{{font-weight:600;flex:1 1 200px}}.teile{{display:flex;gap:8px}}.teile a{{min-height:44px;padding:0 14px;border:2px solid var(--g);border-radius:22px;color:var(--ink);display:flex;align-items:center}}.teile a .t::after{{content:""}}.teile a:hover{{background:var(--g);color:#fff}}.aus2{{color:var(--m);font-size:14px}}
 .leer-meldung{{display:none;color:var(--m);padding:20px 4px}}
 </style></head><body><main><h1>Lehrkraft</h1>
 <p class="sub">Begleitansichten für den Unterricht (iPad). {E(status)}. <a href="../">Zum Portal</a></p>
@@ -106,7 +143,7 @@ var K="lp-lehrkraft-zuletzt";function lies(){{try{{return JSON.parse(localStorag
 function zeige(){{var l=lies(),box=document.getElementById("zuletzt"),ul=document.getElementById("zl");ul.innerHTML="";
 l.slice(0,3).forEach(function(x){{var li=document.createElement("li"),a=document.createElement("a");a.href=x.h;var t=document.createElement("span");t.className="t";t.textContent=x.t;a.appendChild(t);li.appendChild(a);ul.appendChild(li)}});box.hidden=!l.length}}
 document.getElementById("liste").addEventListener("click",function(e){{var a=e.target.closest("a[data-id]");if(!a)return;
-var t=a.querySelector(".t").textContent.replace(/ →$/,""),l=lies().filter(function(x){{return x.h!==a.getAttribute("href")}});l.unshift({{h:a.getAttribute("href"),t:t}});
+var t=a.dataset.t||a.querySelector(".t").textContent.replace(/ →$/,""),l=lies().filter(function(x){{return x.h!==a.getAttribute("href")}});l.unshift({{h:a.getAttribute("href"),t:t}});
 try{{localStorage.setItem(K,JSON.stringify(l.slice(0,5)))}}catch(er){{}}}});
 zeige();an()}})();
 </script></main></body></html>"""
