@@ -66,7 +66,7 @@ Stand: 18.11.2026. Diese Datei fasst zusammen, wie das Portal aufgebaut ist und 
 
 ## 5. Gestaltung
 
-- Portal und Materialseiten: ruhiger Stil „Digital Library“, warmes Weiß `#f7f7f4`, **Systemschrift** (keine Schriftdatei). Fachfarben: Biologie grün (`#0F6E56`), Geografie rostrot (`#A9442B`). Fachfarbe nur für Punkt, Linie, Rahmen, Tönung, Muster, **nie für Text**. Keine Verläufe, kein Glas, keine harten Schatten. Kontrast: Text 4,5:1, Bedienelemente 3:1, Bedienelemente mindestens 44 px.
+- Portal und Materialseiten: ruhiger Stil „Digital Library“, warmes Weiß `#f7f7f4`, Schrift **Andika** (`assets/fonts/`, Systemschrift als Ersatz). Fachfarben: Biologie grün (`#0F6E56`), Geografie rostrot (`#A9442B`). Fachfarbe nur für Punkt, Linie, Rahmen, Tönung, Muster, **nie für Text**. Keine Verläufe, kein Glas, keine harten Schatten. Kontrast: Text 4,5:1, Bedienelemente 3:1, Bedienelemente mindestens 44 px.
 - Präsentationen: Schrift **Andika** (lokal in `assets/fonts/`), gemeinsames Design über `praesentation-design.css`, Farbe je Themenfeld über `data-tf` (aus dem Ordnernamen). Eigene Farben nur über `var(--g)`, `--dk`, `--mint`, `--fach-rgb`.
 - Arbeitsblätter (Master-Anweisung): OpenDyslexic 9 pt, Rand 10 mm, nur Schwarz/Weiß/Grau, Zeichenbudget je A4-Seite, **nie** Schrift oder Ränder verkleinern, um Platz zu gewinnen. LRS-Fassung 12 pt, gleiche Aufgaben, weniger Text.
 - Jg. 7–8 freundlich-sachlich mit viel Weißraum, Jg. 9–10 nüchtern und dicht.
