@@ -120,7 +120,10 @@
         zurueck.setAttribute("aria-label", ziel.lang);
         zurueck.title = ziel.lang;
       };
-      const los = () => window.LPRueckweg && window.LPRueckweg(wurzel).then(anwenden);
+      const los = () => {
+        if (window.LPRueckweg) window.LPRueckweg(wurzel).then(anwenden);
+        if (window.LPReihe) window.LPReihe(wurzel).then(reiheEintragen);
+      };
       if (window.LPRueckweg) { los(); return; }
       const s = document.createElement("script");
       s.src = wurzel + "assets/js/rueckweg.js";
@@ -1491,6 +1494,28 @@
     eintrag("Leseansicht", "", () => { schalte("weitere", false); lesenSetzen(true); }, "Leseansicht: alle Folien untereinander");
     z.appendChild(raster);
   })();
+
+  /* Eigenständige Präsentation einer Reihe (selbst Eintrag in projects.json mit "reihe" und "folge"):
+     vorige und nächste Stunde unten in „Weitere Werkzeuge“ und am Ende der Leseansicht (assets/js/rueckweg.js, LPReihe) */
+  function reiheEintragen(r) {
+    if (!r || document.querySelector(".lp-pr-stunden")) return;
+    const leiste = (klasse) => {
+      const nav = neu("nav", klasse);
+      nav.setAttribute("aria-label", "Andere Stunden der Reihe");
+      [["vor", r.vor], ["nach", r.nach]].forEach(([richtung, z]) => {
+        if (!z) { nav.appendChild(neu("span", "lp-pr-stunden-leer")); return; }
+        const a = neu("a", "lp-pr-klein lp-pr-stunden-" + richtung);
+        a.href = z.href;
+        a.appendChild(neu("span", "lp-pr-stunden-nr", richtung === "vor" ? "← Nr. " + z.nr : "Nr. " + z.nr + " →"));
+        a.appendChild(neu("span", "lp-pr-stunden-titel", z.titel));
+        a.setAttribute("aria-label", (richtung === "vor" ? "Vorige Stunde, Nr. " : "Nächste Stunde, Nr. ") + z.nr + ": " + z.titel);
+        nav.appendChild(a);
+      });
+      return nav;
+    };
+    mw.inhalt.appendChild(leiste("lp-pr-stunden"));
+    (document.getElementById("buehne") || stage.parentNode).appendChild(leiste("lp-pr-stunden lp-pr-stunden-lesen"));
+  }
 
   /* ---------- Folienwechsel erkennen (Striche gehören zur Folie) ---------- */
   function folieAktualisieren() {

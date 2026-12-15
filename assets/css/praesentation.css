@@ -394,6 +394,15 @@ html:not(.lp-touch) .lp-pr-mini-zu:hover{ background: rgba(255,255,255,.2); }
 /* ---------- Weitere Werkzeuge ---------- */
 .lp-pr-raster { display: grid; gap: 8px; }
 .lp-pr-wahl { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 52px; font-size: 18px; text-align: left; }
+/* Vorige und nächste Stunde einer Reihe (eigenständige Präsentation): in „Weitere Werkzeuge“ und am Ende der Leseansicht */
+.lp-pr-stunden { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 14px; }
+.lp-pr-stunden a { display: flex; flex-direction: column; gap: 2px; min-height: 52px; padding: 8px 12px; text-decoration: none; color: inherit; }
+.lp-pr-stunden-lesen .lp-pr-stunden-nach { text-align: right; }
+.lp-pr-stunden-nr { font-weight: 700; }
+.lp-pr-stunden-titel { font-size: 15px; line-height: 1.25; }
+.lp-pr-stunden-lesen { display: none; }
+html.lp-lesen .lp-pr-stunden-lesen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); max-width: var(--lese-breite, 1280px); margin: 0 auto 32px; padding: 0 8px; }
+html.lp-lesen .lp-pr-stunden-lesen a { border: 2px solid var(--lp-linie, #e1e2dc); border-radius: 14px; background: #fff; font-size: 18px; }
 .lp-pr-wahl kbd { font: 700 14px Verdana, Arial, sans-serif; min-width: 28px; padding: 2px 8px; text-align: center; border: 2px solid var(--lp-pr-ink); border-radius: 8px; background: #fff; }
 .lp-pr-klein.on kbd { color: var(--lp-pr-ink); }
 .lp-pr-zufallzahl { font: 700 110px/1.1 Verdana, Arial, sans-serif; text-align: center; font-variant-numeric: tabular-nums; min-height: 1.1em; }

@@ -4,7 +4,10 @@
    2. Die Seite ist selbst ein Eintrag mit Themenfeld: zurück zur Themenfeld-Seite, an die Stelle der Stunde.
    3. Die Seite liegt in einem Unterordner eines Eintrags (z. B. <stunde>/uebung/): zurück zu diesem Eintrag.
    Sonst bleibt der Weg zur Startseite. Wird von material.js und praesentation.js bei Bedarf nachgeladen.
-   window.LPRueckweg(root) liefert ein Promise mit { href, kurz, lang } oder null. */
+   window.LPRueckweg(root) liefert ein Promise mit { href, kurz, lang } oder null.
+   window.LPReihe(root) liefert für einen eigenen Eintrag mit "reihe" und "folge" (z. B. eine eigenständige Präsentation)
+   ein Promise mit { vor, nach } (je { href, nr, titel } oder null), sonst null. Regeln wie in materialseite.js (reihenNav):
+   gleiches Fach, Themenfeld und Reihe; Dateien einer anderen Seite und Suchsel zählen nicht als eigene Stunde. */
 (() => {
   "use strict";
   if (window.LPRueckweg) return;
@@ -32,18 +35,48 @@
     };
   }
 
-  window.LPRueckweg = function (root) {
+  /* eigener Pfad relativ zur Portalwurzel und die beiden Listen, einmal geladen */
+  let cache = null;
+  function laden(root) {
     if (!window.fetch) return Promise.resolve(null);
     const basis = new URL(root, location.href).pathname;
     let eigen = decodeURIComponent(location.pathname);
     if (!eigen.startsWith(basis)) return Promise.resolve(null);
     eigen = norm(eigen.slice(basis.length));
     if (!eigen) return Promise.resolve(null);
-    return Promise.all([
+    if (!cache) cache = Promise.all([
       fetch(root + "projects.json").then(r => (r.ok ? r.json() : [])),
       fetch(root + "themenfelder.json").then(r => (r.ok ? r.json() : {})).catch(() => ({}))
-    ]).then(([projekte, tfs]) => {
-      const alle = (Array.isArray(projekte) ? projekte : []).filter(sichtbar);
+    ]).then(([projekte, tfs]) => ({ alle: (Array.isArray(projekte) ? projekte : []).filter(sichtbar), tfs }));
+    return cache.then(d => ({ eigen, alle: d.alle, tfs: d.tfs }));
+  }
+
+  window.LPReihe = function (root) {
+    return laden(root).then(d => {
+      if (!d) return null;
+      const { eigen, alle } = d;
+      const selbst = alle.find(p => norm(p.path) === eigen);
+      const reihe = selbst && String(selbst.reihe || "").trim();
+      if (!reihe || !Number.isFinite(selbst.folge)) return null;
+      const teil = new Set();
+      alle.forEach(p => { if (Array.isArray(p.dateien)) p.dateien.forEach(x => { if (x && norm(x.pfad) !== norm(p.path)) teil.add(norm(x.pfad)); }); });
+      if (teil.has(eigen)) return null;                    // gehört zu einer Materialseite, die zeigt die Reihe selbst
+      const kandidaten = alle.filter(p => p !== selbst && p.subject === selbst.subject
+        && String(p.themenfeld || "") === String(selbst.themenfeld || "")
+        && String(p.reihe || "").trim() === reihe && Number.isFinite(p.folge)
+        && !teil.has(norm(p.path)) && !/suchsel/i.test(String(p.type || "")) && !/^[a-z]+:|^\/\//i.test(p.path));
+      const VORSATZ = /^.*?\bStunde\s+\d+\s*:\s*/i;
+      const ziel = p => p ? { href: root + norm(p.path), nr: p.folge, titel: String(p.title || "").replace(VORSATZ, "") } : null;
+      const vor = kandidaten.filter(p => p.folge < selbst.folge).sort((a, b) => b.folge - a.folge)[0];
+      const nach = kandidaten.filter(p => p.folge > selbst.folge).sort((a, b) => a.folge - b.folge)[0];
+      return vor || nach ? { vor: ziel(vor), nach: ziel(nach) } : null;
+    }).catch(() => null);
+  };
+
+  window.LPRueckweg = function (root) {
+    return laden(root).then(d => {
+      if (!d) return null;
+      const { eigen, alle, tfs } = d;
       /* 1. in den Dateien einer Materialseite */
       const eltern = alle.find(p => norm(p.path) !== eigen && Array.isArray(p.dateien)
         && p.dateien.some(d => d && d.sichtbar !== false && norm(d.pfad) === eigen));
