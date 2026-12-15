@@ -7,7 +7,7 @@
 <link rel="icon" href="../../../../../assets/favicon/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="../../../../../assets/favicon/apple-touch-icon.png">
 <title>Hochwasser am Jangtse – Ursachen und Folgen</title>
-<meta name="description" content="Geografie Klasse 7, Leben in Risikoräumen: Hochwasser am Jangtse. Teil 1: Do Now, Impuls, Fragenentwicklung, Karte, Pegeldiagramm, Ursachenkette. Teil 2: Folgen, Wirkungskette, Vergleich mit Indien.">
+<meta name="description" content="Geografie Klasse 7, Leben in Risikoräumen: Hochwasser am Jangtse. Teil 1: Do Now, Impuls, Fragenentwicklung, Karte, Pegeldiagramm, Ursachenkette. Teil 2: Folgen, Wirkungskette, Pegel-Barometer.">
 <link rel="stylesheet" href="../../../../../assets/css/material.css">
 <link rel="stylesheet" href="../../../../../assets/css/praesentation-design.css">
 <link rel="stylesheet" href="../../../../../assets/css/praesentation.css">
@@ -60,6 +60,23 @@
 .qfrage{font-size:26px;line-height:1.3;margin:0 0 8px}
 .qbox .fb{min-height:34px;font-size:20px;margin:0 0 8px}
 .qtools{display:flex;gap:10px;flex-wrap:wrap}
+.pm{display:grid;gap:8px}
+.pm-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pm-m{font-size:20px;color:var(--ink2);margin-right:4px}
+.pm-sp{flex:1}
+.pm-bar button{font:inherit;font-size:20px;min-height:44px;min-width:44px;padding:0 16px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;touch-action:manipulation;display:inline-flex;align-items:center;gap:8px}
+.pm-bar button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.pm-bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+.pm-bar svg circle{fill:currentColor;stroke:none}
+.pm-feld{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border-bottom:2px solid var(--ink)}
+.pm-s{display:flex;flex-direction:column}
+.pm-st{display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:center;gap:2px;min-height:190px;padding:4px}
+.pm-st svg{width:34px;height:34px;fill:none;stroke:var(--dk);stroke-width:3;stroke-linecap:round}
+.pm-st svg.ich{fill:var(--g);stroke:none}
+.pm-l{font:inherit;font-size:34px;min-height:64px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.pm-s:nth-child(even) .pm-l{background:var(--mint)}
+.pm-t{font-size:18px;color:var(--ink2);min-height:26px;margin-top:6px;text-align:center}
+.pm-mini{display:block;width:100%;height:auto}
 </style>
 </head>
 <body class="lp-pres" data-root="../../../../../" data-title="Hochwasser am Jangtse" data-subject="Geografie" data-grade="Klasse 7">
@@ -143,10 +160,10 @@
 <div data-fragenfeld></div>
 </section>
 
-<section class="slide" data-min="12">
+<section class="slide" data-min="10">
 <p class="phase">Teil 2 · Erarbeitung 1 · Text auswerten</p>
 <h1 class="k">Was richtet das Hochwasser an?</h1>
-<span class="badge">12 Min. · allein, Partner</span>
+<span class="badge">10 Min. · allein, Partner</span>
 <div class="split" style="grid-template-columns:1fr 1.1fr;gap:24px"><div><div class="m1"><div class="ct">M4 · Folgen</div><p>Im Juni 2010 regnet es in China tagelang sehr stark. Dutzende Flüsse treten über die Ufer. Staudämme brechen. Es gibt Erdrutsche. Straßen werden beschädigt und der Strom fällt aus. Tausende Häuser werden zerstört.</p><p>Mehr als 10 Millionen Menschen sind betroffen. Über 500 000 Hektar Ackerland werden zerstört. Der Schaden beträgt mehr als 14 Milliarden Yuan (1,65 Milliarden Euro).</p><p class="hw">Nach Spiegel, 20.06.2010 (Schulbuch Diercke, S. 33, M5), vereinfacht.</p></div></div><div><div class="mint pad"><p class="task"><span class="snr">6</span><span><b>Lies</b> M4 und <b>nenne</b> je zwei Folgen für Menschen, Landwirtschaft und Stadt.</span><i class="lvl">●○○</i></p></div><table class="tab" style="margin-top:12px"><tr><th>Menschen</th><th>Landwirtschaft</th><th>Stadt</th></tr><tr><td contenteditable="true" aria-label="Menschen"></td><td contenteditable="true" aria-label="Landwirtschaft"></td><td contenteditable="true" aria-label="Stadt"></td></tr><tr><td contenteditable="true" aria-label="Menschen 2"></td><td contenteditable="true" aria-label="Landwirtschaft 2"></td><td contenteditable="true" aria-label="Stadt 2"></td></tr></table><div class="wort" style="margin-top:12px"><b>Wortspeicher</b> · Ern-te-aus-fall · Not-un-ter-kunft · Über-schwem-mung</div><img src="../bilder/zerstoerte-haeuser.jpg" alt="Foto: Zerstörte Häuser an einem Flussufer, vor den Häusern liegen Steine und Geröll." style="display:block;width:100%;height:120px;object-fit:cover;border-radius:12px;margin-top:6px"><p class="hw">Foto: Schulbuch Diercke, S. 33, M3.</p></div></div>
 </section>
 
@@ -157,18 +174,29 @@
 <div data-aufbau class="gr" style="grid-template-columns:1fr"><div class="karte" data-s="1" style="padding:10px 16px"><p style="margin:0;font-size:24px"><b>1</b> · Frühjahr Schneeschmelze, Sommer Monsunregen.</p></div><div class="karte" data-s="2" style="padding:10px 16px"><p style="margin:0;font-size:24px"><b>2</b> · Der Pegel steigt. Der Fluss tritt über die Ufer.</p></div><div class="karte" data-s="3" style="padding:10px 16px"><p style="margin:0;font-size:24px"><b>3</b> · Felder, Straßen und Häuser stehen unter Wasser.</p></div><div class="karte" data-s="4" style="padding:10px 16px"><p style="margin:0;font-size:24px"><b>4</b> · Die Ernte fällt aus. Menschen verlassen ihre Häuser.</p></div></div><div class="mint pad" style="margin-top:12px"><p class="task"><span class="snr">7</span><span><b>Verknüpfe</b> Ursachen und Folgen zu einer Wirkungskette. <b>Prüfe</b> die Kette deines Partners.</span><i class="lvl">●●○</i></p></div>
 </section>
 
-<section class="slide" data-min="12">
-<p class="phase">Teil 2 · Transfer · Vergleich</p>
-<h1 class="k">Indien und Jangtse</h1>
-<span class="badge">12 Min. · allein, Partner</span>
-<div class="split" style="grid-template-columns:1fr 1.2fr;gap:24px"><div><table class="tab"><tr><th></th><th>Indien</th><th>Jangtse</th></tr><tr><th>Wind</th><td>Südwestmonsun</td><td contenteditable="true" aria-label="Wind Jangtse"></td></tr><tr><th>Regenzeit</th><td>Juni bis September</td><td contenteditable="true" aria-label="Regenzeit Jangtse"></td></tr><tr><th>Folge</th><td>Überschwemmung</td><td contenteditable="true" aria-label="Folge Jangtse"></td></tr></table><div class="shilfe" style="margin-top:12px"><b>Satzbausteine</b><br>Beide … · Anders als in Indien … · Der Unterschied ist …</div></div><div><div class="mint pad"><p class="task"><span class="snr">8</span><span><b>Vergleiche</b> Indien und den Jangtse in der Tabelle.</span><i class="lvl">●●○</i></p></div><div class="kasten" contenteditable="true" aria-label="Antwort" style="margin-top:12px;min-height:100px"></div><div class="shilfe" style="margin-top:12px;background:#fff;border:3px dashed var(--g)"><b>Fertig?</b> <b>Beurteile</b>, warum viele Menschen trotz Hochwasser am Fluss leben. <b>Nenne</b> Vor- und Nachteile. <i class="lvl" style="margin-left:8px">●●●</i></div></div></div>
+<section class="slide" data-min="7">
+<p class="phase">Teil 2 · Transfer · Pegel-Barometer</p>
+<h1 class="k">Wer bleibt am Fluss?</h1>
+<span class="badge">7 Min. · allein</span>
+<div class="split" style="grid-template-columns:1.2fr 1fr;gap:24px;align-items:start"><div><div class="mint pad"><p class="task"><span class="snr">8</span><span><b>Lies</b> deine Rollenkarte. <b>Entscheide</b>: Bleibt die Person am Fluss oder zieht sie weg? Wähle eine Zahl von 0 bis 5.</span><i class="lvl">●○○</i></p></div><div class="mint pad" style="margin-top:12px"><p class="task"><span class="snr">9</span><span><b>Begründe</b> deine Entscheidung mit weil oder deshalb. Nutze die Wirkungskette.</span><i class="lvl">●●○</i></p></div><div class="shilfe" style="margin-top:12px"><b>Satzbausteine</b><br>Die Person bleibt, weil … · Die Person zieht weg, weil … · Deshalb setze ich mein Kreuz bei …</div></div><div><svg class="pm-mini" viewBox="0 0 420 150" role="img" aria-label="Pegelmesser mit sechs Stufen. Links 0 Ich bleibe am Fluss, rechts 5 Ich ziehe weg."><g stroke="var(--ink)" stroke-width="2"><rect x="10" y="30" width="66" height="56" fill="#fff"/><rect x="76" y="30" width="66" height="56" fill="var(--mint)"/><rect x="142" y="30" width="66" height="56" fill="#fff"/><rect x="208" y="30" width="66" height="56" fill="var(--mint)"/><rect x="274" y="30" width="66" height="56" fill="#fff"/><rect x="340" y="30" width="66" height="56" fill="var(--mint)"/></g><g font-size="30" text-anchor="middle" fill="var(--ink)" font-family="inherit"><text x="43" y="70">0</text><text x="109" y="70">1</text><text x="175" y="70">2</text><text x="241" y="70">3</text><text x="307" y="70">4</text><text x="373" y="70">5</text></g><g font-size="17" fill="var(--ink2)" font-family="inherit"><text x="10" y="112">Ich bleibe am Fluss</text><text x="406" y="112" text-anchor="end">Ich ziehe weg</text></g></svg><div class="wort" style="margin-top:12px"><b>Wortspeicher</b> · Über-schwem-mung · Ern-te-aus-fall · Ein-zugs-ge-biet · Pe-gel</div><p class="hw">Die Personen auf den Karten sind erfunden.</p></div></div>
 </section>
 
 <section class="slide" data-min="5">
-<p class="phase">Teil 2 · Reflexion · Exit-Ticket</p>
-<h1 class="k">Was kann ich jetzt?</h1>
-<span class="badge">5 Min. · allein</span>
-<div data-selbst><div class="sb"><span class="t">Ich kann <b>nennen</b>, welche Folgen ein Hochwasser hat.</span><span class="st"><button aria-pressed="false">kann ich</button><button aria-pressed="false">fast</button><button aria-pressed="false">noch nicht</button></span></div><div class="sb"><span class="t">Ich kann Ursachen und Folgen zu einer Kette <b>verknüpfen</b>.</span><span class="st"><button aria-pressed="false">kann ich</button><button aria-pressed="false">fast</button><button aria-pressed="false">noch nicht</button></span></div><div class="sb"><span class="t">Ich kann den Jangtse mit Indien <b>vergleichen</b>.</span><span class="st"><button aria-pressed="false">kann ich</button><button aria-pressed="false">fast</button><button aria-pressed="false">noch nicht</button></span></div></div><p class="lead s" style="margin-top:14px">Menschen bauen Deiche und Dämme. <b>Vermute</b>, wie das gegen Hochwasser helfen kann. <i class="lvl">●●○</i></p><div class="kasten" contenteditable="true" aria-label="Exit-Ticket" style="min-height:90px"></div>
+<p class="phase">Teil 2 · Transfer · Pegel-Barometer</p>
+<h1 class="k">Pegelmesser der Klasse</h1>
+<span class="badge">5 Min. · Plenum</span>
+<div class="pm" data-pegelmesser>
+<div class="pm-bar"><span class="pm-m">Kreuz setzen für</span><button type="button" class="pm-modus" data-modus="rolle" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 18 18M18 6 6 18"/></svg>Rolle</button><button type="button" class="pm-modus" data-modus="ich" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Ich selbst</button><span class="pm-sp"></span><button type="button" data-zurueck>Zurück</button><button type="button" data-leeren>Leeren</button></div>
+<div class="pm-feld"><div class="pm-s"><div class="pm-st" data-st="0"></div><button type="button" class="pm-l" data-n="0" aria-label="Stufe 0, Ich bleibe am Fluss">0</button><span class="pm-t">Ich bleibe am Fluss</span></div><div class="pm-s"><div class="pm-st" data-st="1"></div><button type="button" class="pm-l" data-n="1" aria-label="Stufe 1">1</button><span class="pm-t"></span></div><div class="pm-s"><div class="pm-st" data-st="2"></div><button type="button" class="pm-l" data-n="2" aria-label="Stufe 2">2</button><span class="pm-t"></span></div><div class="pm-s"><div class="pm-st" data-st="3"></div><button type="button" class="pm-l" data-n="3" aria-label="Stufe 3">3</button><span class="pm-t"></span></div><div class="pm-s"><div class="pm-st" data-st="4"></div><button type="button" class="pm-l" data-n="4" aria-label="Stufe 4">4</button><span class="pm-t"></span></div><div class="pm-s"><div class="pm-st" data-st="5"></div><button type="button" class="pm-l" data-n="5" aria-label="Stufe 5, Ich ziehe weg">5</button><span class="pm-t">Ich ziehe weg</span></div></div>
+<div class="mint pad" style="margin-top:8px"><p class="task"><span class="snr">10</span><span><b>Setze</b> ein Kreuz für deine Rolle. Danach <b>beurteile</b> für dich: Würdest du selbst am Fluss leben? <b>Setze</b> einen Punkt.</span><i class="lvl">●●○</i></p></div>
+</div>
+</section>
+
+<section class="slide" data-min="5">
+<p class="phase">Teil 2 · Reflexion · Pegel-Barometer</p>
+<h1 class="k">Was fällt euch auf?</h1>
+<span class="badge">5 Min. · Plenum, allein</span>
+<div class="split" style="grid-template-columns:1fr 1fr;gap:24px;align-items:start"><div class="gr"><div class="karte" style="padding:10px 16px"><p style="margin:0;font-size:24px">Welche Rollen stehen nah beieinander? Welche stehen allein?</p></div><div class="karte" style="padding:10px 16px"><p style="margin:0;font-size:24px">Wo stehen die Punkte der Klasse? Warum dort?</p></div><div class="karte" style="padding:10px 16px"><p style="margin:0;font-size:24px">Wer würde seine Meinung ändern? Welche Information fehlt?</p></div></div><div><div class="mint pad"><p class="task"><span class="snr">11</span><span><b>Entwickle</b> eine Idee: Was müsste passieren, damit die Kreuze nach links wandern? <b>Schreibe</b> sie auf einen Zettel.</span><i class="lvl">●●○</i></p></div><div class="shilfe" style="margin-top:12px"><b>Satzbausteine</b><br>Es müsste …, damit … · Wenn …, dann …</div><div class="kasten" contenteditable="true" aria-label="Meine Idee" style="margin-top:12px;min-height:100px"></div><p class="hw">Die Zettel kommen an die Tafel. Am Donnerstag geht es um Hochwasserschutz.</p></div></div>
 </section>
 
 <div id="nummer"></div>
@@ -199,6 +227,18 @@ wb.addEventListener('click',function(){frage()});
 document.getElementById('qneu').addEventListener('click',function(){i=0;ok=0;fertig=false;frage()});
 document.getElementById('qloes').addEventListener('click',function(){weg();F.forEach(function(t){marker(t.x,t.y,'lsg',t.l)})});
 frage();
+})();
+</script>
+<script>
+(function(){
+var w=document.querySelector('[data-pegelmesser]');if(!w)return;
+var modus='rolle',log=[];
+var X='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg>',O='<svg class="ich" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>';
+function neu(){[].forEach.call(w.querySelectorAll('.pm-st'),function(e){e.innerHTML=''});log.forEach(function(m){w.querySelector('[data-st="'+m.n+'"]').insertAdjacentHTML('beforeend',m.m==='ich'?O:X)})}
+[].forEach.call(w.querySelectorAll('.pm-modus'),function(b){b.addEventListener('click',function(){modus=b.getAttribute('data-modus');[].forEach.call(w.querySelectorAll('.pm-modus'),function(c){c.setAttribute('aria-pressed',String(c===b))})})});
+[].forEach.call(w.querySelectorAll('.pm-l'),function(b){b.addEventListener('click',function(){log.push({n:b.getAttribute('data-n'),m:modus});neu()})});
+w.querySelector('[data-zurueck]').addEventListener('click',function(){log.pop();neu()});
+w.querySelector('[data-leeren]').addEventListener('click',function(){log=[];neu()});
 })();
 </script>
 <script src="../../../../../assets/js/stunde.js" defer></script>
