@@ -22,7 +22,15 @@ Im Dunkelmodus gelten hellere Varianten (Biologie `#5FC8A4`, Geografie `#EE9A7F`
 
 ## Schrift
 
-Ziel ist **Andika in allen Formaten**: Präsentationen, Portal- und Materialseiten, Druck-Arbeitsblätter und PDFs. Stand: Präsentationen laden Andika (`assets/fonts/`, `@font-face` in `praesentation-design.css`). Portal (`styles.css`) und Materialseiten (`material.css`) nutzen noch die Systemschrift. Die Umstellung steht aus. Bis dahin neue PDFs immer mit eingebetteter Andika und echtem Text exportieren (Vorlesen).
+**Andika in allen Formaten**: Präsentationen, Portal- und Materialseiten, Druck-Arbeitsblätter und PDFs. Die Schriftdateien liegen in `assets/fonts/` (SIL Open Font License, je etwa 25 KB). Eingebunden per `@font-face` in `praesentation-design.css` und `praesentation.css` (Präsentationen), `styles.css` (Portal, Variable `--font-body`) und `material.css` (Materialseiten, Variable `--lp-schrift`). Dahinter steht die Systemschrift als Ersatz. Die Dateien enthalten nur lateinische Zeichen: ● ○ ≈ € und tiefgestellte Ziffern (CO₂) zeigt der Browser in der Ersatzschrift. Es gibt nur Normal (400) und Fett (700), Halbfett wird als Fett dargestellt.
+
+**PDFs:** neue PDFs immer mit eingebetteter Andika und echtem Text exportieren (Vorlesen). Stand 15.12.2026 haben 15 von 93 PDFs eine andere Schrift. Dafür liegt keine Quelldatei im Repo, sie müssen aus dem Original (Word, Canva) neu exportiert werden:
+- Biologie 7 Zelle: `entdeckung-der-zelle/arbeitsblatt-1.pdf` (Calibri), `zellgroesse-und-form/arbeitsblatt-1.pdf` (Calibri), `zelle-zum-organismus/arbeitsblatt-2.pdf` (Verdana), `fotosynthese-2/arbeitsblatt-a.pdf`, `-b.pdf`, `arbeitsblatt-do-now-sicherung.pdf` (Inter, Noto, Roboto)
+- Biologie 9 Gesundheit: `impfen/arbeitsblatt.pdf` (Calibri), `allergie/arbeitsblatt.pdf` (Arial, Open Sauce)
+- Geografie 7 Risikoräume: `erdbeben-tokio-2/beobachtungsbogen.pdf`, `gruppenzettel.pdf`, `massnahmenkarten-namensschilder.pdf`, `erdbeben-haiti-chile/arbeitsblatt-1.pdf` (OpenDyslexic)
+- `biologie/klasse-9/beispiel-materialseite/` (3 Platzhalter-PDFs, Helvetica, nicht sichtbar)
+
+Prüfen: `pdffonts datei.pdf` zeigt die eingebetteten Schriften.
 
 ## Themenbilder (optional)
 

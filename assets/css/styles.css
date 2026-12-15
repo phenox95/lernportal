@@ -2,9 +2,12 @@
    Wenige Elemente: warmes Weiß, dunkler Text, feine Linien, dezente Fachfarben nur als Punkt oder Linie.
    Keine Verläufe, kein Glas, keine Schatten, keine Bildkacheln.
    Alle Maße in rem, damit der Lesemodus (Schriftgröße) überall wirkt.
-   Schrift: Systemschrift des Geräts, es wird keine Schriftdatei geladen. */
+   Schrift: Andika (assets/fonts/, SIL Open Font License), Systemschrift als Ersatz. */
 
 @import url("themenfarben.css");
+
+@font-face { font-family: Andika; src: url(../fonts/andika-regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Andika; src: url(../fonts/andika-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 
 :root {
   color-scheme: light dark;
@@ -24,7 +27,7 @@
   --shadow-hover: 0 2px 4px rgba(31, 36, 32, 0.08), 0 20px 36px -18px rgba(31, 36, 32, 0.38);
   --radius: 0.75rem;
   --font-system: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, system-ui, sans-serif;
-  --font-body: var(--font-system);
+  --font-body: Andika, var(--font-system);
   --lh: 1.5;
 }
 :root[data-theme="dark"] {
