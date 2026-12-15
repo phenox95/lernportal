@@ -709,7 +709,7 @@
       ? '<p class="empty-message">Für diese Auswahl gibt es noch kein Material.</p>'
       : gegliedert ? gegliederteListe(visible)
       : `<div class="group">${visible.map(p => row(p, page === "alle", { beschreibung: page === "alle" })).join("")}</div>`;
-    if (gegliedert) kompaktSchalter();
+    if (gegliedert) { kompaktSchalter(); faltLeiste(filtering); }
   }
 
   /* Liste nach Fach und Themenfeld (Reihenfolge aus themenfelder.json), darin nach Reihe; der Kopf führt zur Themenfeld-Seite */
@@ -723,13 +723,51 @@
       if (!mine.length) return;
       mine.forEach(p => vergeben.add(p));
       const href = root + "themenfeld/?fach=" + encodeURIComponent(fach) + "&nr=" + encodeURIComponent(tf.nr);
-      teile.push(`<section class="tf-abschnitt" data-tf-fach="${escapeHtml(fach)}" data-tf-nr="${escapeHtml(tf.nr)}">
-        <h2 class="tf-abschnitt-titel"><a href="${escapeHtml(href)}"><span class="tf-icon" aria-hidden="true">${icon(tf.icon, 20)}</span><span>${escapeHtml((zweiFaecher ? fach + " · " : "") + (tf.kurz || tf.titel))}</span><span class="tf-abschnitt-nr">${escapeHtml(tf.nr)}</span></a></h2>
-        ${reihenListe(mine, 3)}</section>`);
+      const kurz = (zweiFaecher ? fach + " · " : "") + (tf.kurz || tf.titel);
+      const anzahl = stundenZahl(mine);
+      const id = "tf-" + fach.toLowerCase() + "-" + String(tf.nr).replace(/\./g, "-");
+      teile.push(`<details class="tf-abschnitt tf-fold" id="${escapeHtml(id)}" data-tf-fach="${escapeHtml(fach)}" data-tf-nr="${escapeHtml(tf.nr)}" data-kurz="${escapeHtml(kurz)}" data-n="${anzahl}">
+        <summary class="tf-abschnitt-titel"><span class="tf-icon" aria-hidden="true">${icon(tf.icon, 20)}</span><span class="tf-fold-text">${escapeHtml(kurz)}</span><span class="tf-abschnitt-nr">${escapeHtml(tf.nr)}</span><span class="tf-fold-zahl">${anzahl}</span><span class="tf-fold-pfeil" aria-hidden="true">${icon("down", 18)}</span></summary>
+        <p class="tf-fold-link"><a href="${escapeHtml(href)}">Zur Themenfeld-Seite ${escapeHtml(tf.nr)}</a></p>
+        ${reihenListe(mine, 3)}</details>`);
     }));
     const rest = items.filter(p => !vergeben.has(p));
     if (rest.length) teile.push(`<section class="tf-abschnitt"><h2 class="tf-abschnitt-titel"><span>Weitere</span></h2><div class="group">${rest.map(p => row(p, page === "alle")).join("")}</div></section>`);
     return teile.join("");
+  }
+
+  /* Themenfelder aufklappbar: Sprungleiste mit Anzahl, „Alle aufklappen/zuklappen“. Ohne Filter ist nur das erste Themenfeld offen. */
+  function faltLeiste(filtering) {
+    const folds = [...list.querySelectorAll("details.tf-fold")];
+    if (!folds.length) return;
+    const offen = filtering || page === "fach" || folds.length === 1;
+    folds.forEach((d, i) => { d.open = offen || i === 0; });
+    const chips = folds.map(d => `<button type="button" class="tf-sprung" data-ziel="${escapeHtml(d.id)}">${escapeHtml(d.dataset.kurz)} <span>${d.dataset.n}</span></button>`).join("");
+    const leiste = document.createElement("div");
+    leiste.className = "tf-leiste";
+    leiste.innerHTML = `<div class="tf-sprungleiste" role="group" aria-label="Zu einem Themenfeld springen">${chips}</div>`
+      + (folds.length > 1 ? `<button type="button" class="tf-alle" aria-pressed="false">Alle aufklappen</button>` : "");
+    list.prepend(leiste);
+    const alleKnopf = leiste.querySelector(".tf-alle");
+    const sync = () => {
+      if (!alleKnopf) return;
+      const alleOffen = folds.every(d => d.open);
+      alleKnopf.textContent = alleOffen ? "Alle zuklappen" : "Alle aufklappen";
+      alleKnopf.setAttribute("aria-pressed", String(alleOffen));
+    };
+    folds.forEach(d => d.addEventListener("toggle", sync));
+    if (alleKnopf) alleKnopf.addEventListener("click", () => { const an = !folds.every(d => d.open); folds.forEach(d => { d.open = an; }); });
+    leiste.addEventListener("click", e => {
+      const b = e.target.closest(".tf-sprung");
+      if (!b) return;
+      const d = document.getElementById(b.dataset.ziel);
+      if (!d) return;
+      d.open = true;
+      const kopf = document.querySelector(".site-header");
+      d.scrollIntoView({ behavior: "smooth", block: "start" });
+      d.querySelector("summary").focus({ preventScroll: true });
+    });
+    sync();
   }
 
   /* Lange Reihen: Schalter „Kompakt“ (nur Nummer und Titel), Voreinstellung an, die Wahl bleibt im Browser */

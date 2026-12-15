@@ -667,3 +667,23 @@ html { scroll-behavior: smooth; }
 .reihe.kompakt .stunde-mehr { margin-bottom: 0.25rem; }
 /* Ältere Browser ohne color-mix(): Zweitfarbe = Textfarbe */
 @supports not (color:color-mix(in srgb,red 50%,blue)){.fach-intro,.fach-tile{--text-2:var(--text)}}
+
+/* Alle Materialien: Themenfelder aufklappbar, Sprungleiste */
+.tf-fold { margin-top: 1rem; scroll-margin-top: calc(var(--kopf-h, 56px) + 0.5rem); }
+.tf-fold > summary { list-style: none; display: flex; align-items: center; gap: 0.6rem; min-height: 3.25rem; padding: 0.4rem 0; cursor: pointer; font-size: 1.15rem; font-weight: 700; }
+.tf-fold > summary::-webkit-details-marker { display: none; }
+.tf-fold > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.tf-fold-text { flex: 1; min-width: 0; }
+.tf-fold-zahl { font-size: 0.875rem; font-weight: 700; padding: 0.1rem 0.55rem; border: 1px solid var(--rahmen); border-radius: 2rem; color: var(--text-2); }
+.tf-fold-pfeil { display: inline-flex; transition: transform 0.15s; }
+.tf-fold[open] > summary .tf-fold-pfeil { transform: rotate(180deg); }
+.tf-fold-link { margin: 0 0 0.5rem; font-size: 0.9375rem; }
+.tf-leiste { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.5rem; margin: 0.5rem 0 0.75rem; }
+.tf-sprungleiste { display: flex; flex-wrap: wrap; gap: 0.4rem; flex: 1; min-width: 0; }
+.tf-sprung, .tf-alle { min-height: 2.75rem; padding: 0 0.85rem; border: 1px solid var(--rahmen); border-radius: 2rem; background: var(--surface); color: var(--text); font: inherit; font-size: 0.875rem; font-weight: 700; cursor: pointer; }
+.tf-sprung span { color: var(--text-2); margin-left: 0.25rem; }
+.tf-sprung:hover, .tf-alle:hover { border-color: var(--text); }
+.tf-alle { background: var(--text); color: var(--surface); border-radius: 0.6rem; }
+.tf-sprung:focus-visible, .tf-alle:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .tf-fold-pfeil { transition: none; } }
+@media (max-width: 700px) { .tf-leiste { flex-direction: column; } .tf-sprungleiste { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 0.25rem; scroll-snap-type: x proximity; } .tf-sprung { flex: none; white-space: nowrap; } .tf-alle { align-self: flex-start; } }
