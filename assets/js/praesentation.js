@@ -453,20 +453,45 @@
       if (c.el.textContent !== text) c.el.textContent = text;
     });
   }
+  /* Endsignal: dreimal ein aufsteigender Glocken-Dreiklang (E5, Gis5, H5), gut 4 Sekunden.
+     Glockenklang = Grundton plus leiser Oberton; die Tonlage um 700–1000 Hz kommt auch aus kleinen Board-Lautsprechern.
+     Ein Kompressor (falls vorhanden) macht das Signal lauter, ohne zu übersteuern. Start oder Zurücksetzen bricht es ab. */
+  let klang = null;
+  function klangAus() {
+    if (!klang) return;
+    try { klang.gain.cancelScheduledValues(0); klang.gain.value = 0; } catch (e) { /* ok */ }
+    klang = null;
+  }
   function piep() {
     try {
       audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-      [0, 0.35, 0.7].forEach((t) => {
-        const o = audio.createOscillator(), g = audio.createGain();
-        o.frequency.value = 880; g.gain.value = 0.15;
-        o.connect(g); g.connect(audio.destination);
-        o.start(audio.currentTime + t); o.stop(audio.currentTime + t + 0.2);
+      if (audio.resume) audio.resume();
+      klangAus();
+      const haupt = audio.createGain();
+      haupt.gain.value = 0.9;
+      if (audio.createDynamicsCompressor) { const k = audio.createDynamicsCompressor(); haupt.connect(k); k.connect(audio.destination); }
+      else haupt.connect(audio.destination);
+      klang = haupt;
+      const t0 = audio.currentTime + 0.05;
+      [0, 1.3, 2.6].forEach((runde, r) => {
+        [659, 831, 988].forEach((f, i) => {
+          const t = t0 + runde + i * 0.18, d = (r === 2 && i === 2) ? 1.8 : 1.1;
+          [[f, 0.32], [f * 2.76, 0.06]].forEach(([fr, laut]) => {
+            const o = audio.createOscillator(), g = audio.createGain();
+            o.type = "sine"; o.frequency.value = fr;
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.exponentialRampToValueAtTime(laut, t + 0.015);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+            o.connect(g); g.connect(haupt); o.start(t); o.stop(t + d + 0.05);
+          });
+        });
       });
     } catch (e) { /* ohne Ton weiter */ }
   }
   function timerStop() { clearInterval(uhr); uhr = null; startBtn.textContent = rest > 0 && rest < gesamt ? "Weiter" : "Start"; }
-  function setze(sek, behalten) { if (!behalten) aktivChip = null; timerStop(); gesamt = rest = Math.max(0, Math.min(99 * 60 + 59, sek)); startBtn.textContent = "Start"; status.textContent = ""; zeitZeigen(); }
+  function setze(sek, behalten) { klangAus(); if (!behalten) aktivChip = null; timerStop(); gesamt = rest = Math.max(0, Math.min(99 * 60 + 59, sek)); startBtn.textContent = "Start"; status.textContent = ""; zeitZeigen(); }
   function timerStart() {
+    klangAus();
     if (uhr) { timerStop(); zeitZeigen(); return; }
     if (rest <= 0) rest = gesamt;
     try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (e) { /* ok */ }
