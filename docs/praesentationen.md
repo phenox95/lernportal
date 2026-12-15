@@ -213,3 +213,14 @@ Zu einer Stunde gehört eine Begleitansicht für die Lehrkraft (iPad): Folienvor
 - Kein Link in Navigation, Kalender oder `projects.json`.
 - Das Passwort steht **nie** im Repository. Erzeugen: `LP_PASSWORT='…' node tools/lehrkraft-verschluesseln.mjs quelle.html <stunde>/lehrkraft/index.html`. Die unverschlüsselte Quelle liegt nicht im Repository.
 - Klassenarbeiten und Erwartungshorizonte gehören auch verschlüsselt nicht ins Portal. Lehrkrafthinweise nicht mehr in `data-notes` schreiben.
+
+### Pflicht bei neuem Material
+
+Zu jeder neuen Stunde mit Präsentation gehört die Begleitansicht, im selben Arbeitsgang und mit dem Merge (Wunsch von Felix, 15.12.2026). Jede Sitzung, die Material anlegt, baut die Ansicht gleich mit:
+
+1. **Eigene Ansicht je Präsentation.** Hat eine Stunde zwei Präsentationen (Teil 1 und Teil 2), bekommt jede ihre Ansicht unter ihrem Ordner (`<ordner>/lehrkraft/index.html`). Inhalt, Aufgaben, Minuten und Lösungen werden gegen die echte Präsentation und die PDF-Arbeitsblätter und Lernmodule geprüft, nicht aus dem Gedächtnis geschrieben.
+2. **Mit Lösungen und mit Leitfragen-Vorschlägen** (Kasten oben und in der Phase Fragenentwicklung).
+3. **Übersicht neu erzeugen**: `python3 tools/lehrkraft-uebersicht.py ue.html`, dann verschlüsseln nach `lehrkraft/index.html`. Titel, Nummer und Reihenfolge kommen aus `projects.json`.
+4. `python3 tools/check.py`, Pull Request, nach grünem Check mergen.
+5. **Das Passwort steht nie im Repository**, auch nicht in Skripten, Workflows oder Pull-Request-Texten. Es kommt als `LP_PASSWORT` aus der Umgebung der Sitzung. Fehlt es, die Ansicht nicht bauen, sondern Felix um das Passwort bitten.
+6. Unverschlüsselte Quellen (Generator, Lektions-JSONs, Skizzen) bleiben privat außerhalb des Repositorys. Klassenarbeiten und Erwartungshorizonte nie ins Portal.
