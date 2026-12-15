@@ -24,7 +24,8 @@ header h1{margin:2px 0 0;font-size:26px;line-height:1.2}
 main{max-width:34rem;margin:0 auto;padding:14px 16px 40px}
 .schritt{border:3px solid var(--g);border-radius:16px;padding:12px 14px;margin:0 0 14px;background:#fff}
 .schritt.fertig{border-color:var(--line)}
-.aufgabe{display:grid;grid-template-columns:30px 1fr;gap:8px;margin:0 0 10px;font-size:19px}
+.aufgabe{display:grid;grid-template-columns:30px 1fr auto;gap:8px;margin:0 0 10px;font-size:19px}
+.lvl{font-style:normal;font-size:15px;align-self:start;color:var(--grey);border:1.5px solid var(--line);border-radius:8px;padding:1px 8px}
 .nr{font-weight:700;color:var(--g);font-size:22px}
 b.op{color:var(--dk)}
 .hint{font-size:15px;color:var(--grey);margin:6px 0 0}
@@ -74,13 +75,13 @@ summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:p
 <main>
 
 <section class="schritt" id="s1">
-  <p class="aufgabe"><span class="nr">1</span><span><b class="op">Leite</b> aus der Modellkarte M4 <b class="op">ab</b>, wie viele von 20 Welpen langes Fell haben. Stelle die Zahl ein, bevor du wirfst.</span></p>
+  <p class="aufgabe"><span class="nr">1</span><span><b class="op">Leite</b> aus der Modellkarte M4 <b class="op">ab</b>, wie viele von 20 Welpen langes Fell haben. Stelle die Zahl ein, bevor du wirfst.</span><i class="lvl">F</i></p>
   <div class="stepper"><button type="button" id="minus" aria-label="Eins weniger">−</button><input id="pred" type="number" inputmode="numeric" min="0" max="20" value="" placeholder="?" aria-label="Meine Vorhersage, 0 bis 20"><button type="button" id="plus" aria-label="Eins mehr">+</button></div>
   <p class="hint" id="predHint">Schreibe dieselbe Zahl in dein Logbuch, Seite 5.</p>
 </section>
 
 <section class="schritt" id="s2">
-  <p class="aufgabe"><span class="nr">2</span><span><b class="op">Wirf</b> beide Münzen für 20 Welpen. Kopf = K, Zahl = l. Langes Fell zeigt ein Welpe nur bei <b>l und l</b>.</span></p>
+  <p class="aufgabe"><span class="nr">2</span><span><b class="op">Wirf</b> beide Münzen für 20 Welpen. Kopf = K, Zahl = l. Langes Fell zeigt ein Welpe nur bei <b>l und l</b>.</span><i class="lvl">E</i></p>
   <div class="muenzen" aria-hidden="true"><div class="coin" id="c1">?</div><div class="coin" id="c2">?</div></div>
   <p class="ergebnis-zeile" id="wurf" aria-live="polite">&nbsp;</p>
   <div class="row"><button type="button" class="b gross" id="one" disabled>Welpe werfen</button></div>
@@ -89,7 +90,7 @@ summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:p
 </section>
 
 <section class="schritt" id="s3">
-  <p class="aufgabe"><span class="nr">3</span><span><b class="op">Trage</b> die Strichliste in dein Logbuch ein (Seite 5). Dein Ergebnis siehst du unten.</span></p>
+  <p class="aufgabe"><span class="nr">3</span><span><b class="op">Trage</b> die Strichliste in dein Logbuch ein (Seite 5). Dein Ergebnis siehst du unten.</span><i class="lvl">E</i></p>
   <div class="tally" id="tally"></div>
   <table id="strich"><thead><tr><th>Münzen</th><th>Striche</th><th>Anzahl</th></tr></thead><tbody>
     <tr><td>K und K</td><td class="s" data-s="KK"></td><td class="n" data-n="KK">0</td></tr>
@@ -99,7 +100,7 @@ summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:p
 </section>
 
 <section class="schritt" id="s4" hidden>
-  <p class="aufgabe"><span class="nr">4</span><span><b class="op">Vergleiche</b> deine Vorhersage mit deinem Ergebnis. <b class="op">Nenne</b> deiner Lehrkraft deine Zahl für die Klassentabelle.</span></p>
+  <p class="aufgabe"><span class="nr">4</span><span><b class="op">Vergleiche</b> deine Vorhersage mit deinem Ergebnis. <b class="op">Nenne</b> deiner Lehrkraft deine Zahl für die Klassentabelle.</span><i class="lvl">F</i></p>
   <div class="erg" aria-live="polite">
     <div>Welpen mit langem Fell:</div>
     <div class="gross"><span id="eL">0</span> von 20</div>
