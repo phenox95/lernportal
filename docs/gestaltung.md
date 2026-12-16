@@ -63,7 +63,8 @@ Seit 16.12.2026 nutzt das Portal Piktogramme von [ARASAAC](https://arasaac.org) 
 **Einsatz:**
 
 - Wortspeicher: Piktogramm vor dem Wort, `<img class="lp-pikto" src="…/assets/img/piktogramme/ohr.png" alt="" width="240" height="240">` im `li`.
-- Operatoren: Piktogramm in `<strong class="lp-op">` vor dem Verb. Immer dasselbe Bild für denselben Operator.
+- Operatoren: Piktogramm in `<strong class="lp-op">` vor dem Verb. Immer dasselbe Bild für denselben Operator. Bisher gibt es `op-erklaeren` und `op-ordnen`. Für beschreiben, entscheiden und vergleichen hat ARASAAC nur Strichfiguren (bzw. „wählen“ ergab „telefonieren“), diese Operatoren bleiben vorerst ohne Bild.
+- **Ein Stil:** Nur ausgemalte Standardbilder, keine Strichfiguren (ARASAAC `schematic`). Das Werkzeug lädt nur den Standardstil und trägt `stil` in die Liste ein. `check.py` meldet einen Fehler, wenn eine Seite Stile mischt.
 - Später möglich: Stationen- und Ablaufkarten, Regeln und Werkzeuge in Präsentationen (Timer, Lärmampel), Druckblätter mit der `-sw`-Datei.
 - **Nie als einziger Bedeutungsträger.** Das Wort steht immer daneben, deshalb `alt=""`. Nur dort, wo das Bild den Begriff wirklich zeigt (Ohr, Knie, Thermometer). Für abstrakte Fachbegriffe (Sinneszelle, Reflexbogen) lieber kein Piktogramm als ein irreführendes.
 - Keine Piktogramme mit Gewalt- oder Sexualbezug (filtert das Werkzeug). Keine erkennbaren Personen: ARASAAC-Figuren sind gezeichnet, das ist unproblematisch.
