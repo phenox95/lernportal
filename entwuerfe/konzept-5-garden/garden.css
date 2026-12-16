@@ -213,7 +213,8 @@ body { caret-color: var(--color-ink); }
 .einstieg.geo { --fach: var(--color-geo); }
 @media (min-width: 52em) { .einstieg.bio { padding-right: var(--space-xl); } .einstieg.geo { padding-left: var(--space-xl); } }
 .einstieg .fachwort { display: block; font-family: var(--font-body); font-size: var(--text-md); font-weight: 700; letter-spacing: 0; color: var(--fach); margin-bottom: var(--space-xs); }
-.einstieg h2 { margin: 0 0 var(--space-lg); padding-top: var(--space-xl); }
+.einstieg h2 { margin: 0 0 var(--space-sm); padding-top: var(--space-xl); color: var(--fach); }
+.einstieg .satz { margin-bottom: var(--space-md); }
 .einstieg .zahlen { display: -webkit-flex; display: flex; -webkit-align-items: baseline; align-items: baseline; margin-bottom: var(--space-md); }
 .einstieg .figur { font-size: var(--text-figure); line-height: 0.9; margin-right: var(--space-md); }
 .einstieg .zahlen span:last-child { max-width: 11em; line-height: 1.35; }

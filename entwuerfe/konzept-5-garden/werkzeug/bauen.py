@@ -156,11 +156,11 @@ def einstieg(fach, klasse, text):
     mit = sum(1 for t in felder[fach] if anzahl(fach, t["nr"]))
     ziel = PORTAL + ("biologie/" if fach == "Biologie" else "geografie/")
     return """<section class="einstieg %(k)s" aria-labelledby="h-%(k)s">
-      <h2 id="h-%(k)s"><span class="fachwort">%(fach)s</span>%(ueber)s</h2>
-      <p class="zahlen"><span class="figur">%(mat)d</span><span><b>Materialien</b> in %(mit)d von 8 Themenfeldern</span></p>
+      <h2 id="h-%(k)s">%(fach)s</h2>
+      <p class="satz"><b>%(mat)d Materialien</b> in %(mit)d von 8 Themenfeldern.</p>
       <ul class="tfliste" aria-label="Themenfelder mit den meisten Materialien">%(liste)s</ul>
       <a class="pfeil" href="%(ziel)s">Alle Themenfelder in %(fach)s <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
-    </section>""" % {"k": "bio" if fach == "Biologie" else "geo", "fach": fach, "ueber": klasse, "mat": mat, "mit": mit, "text": text,
+    </section>""" % {"k": "bio" if fach == "Biologie" else "geo", "fach": fach, "mat": mat, "mit": mit,
                      "liste": tf_liste(fach), "ziel": ziel}
 
 
@@ -236,21 +236,11 @@ def start(daten):
     <figcaption><span class="legende-farbe kalt" aria-hidden="true"></span>kühler als im Mittel 1951 bis 1980, <span class="legende-farbe warm" aria-hidden="true"></span>wärmer. Die wärmsten Jahre: %(w)s.
       <span class="quelle">Daten: NASA GISS, GISTEMP v4, gemeinfrei, über github.com/datasets/global-temp (CC BY 4.0). Farbskala nach Ed Hawkins, eigene Darstellung.</span></figcaption>
   </figure>
-  <p class="lies-so"><b>Lies so:</b> Suche den ersten roten Streifen. Zähle dann, wie viele blaue Streifen danach noch kommen.</p>
+  <p class="lies-so"><b>Lies so:</b> Suche den ersten roten Streifen. Zähle dann, wie viele blaue Streifen danach noch kommen. Mehr dazu: <a href="%(p)sgeografie/klasse-9/klimawandel/klima-info/">Klimawandel und Klimaschutz</a>, <a href="%(p)sgeografie/klasse-9/ressourcen/dunkelflaute/">Strom ohne Wind und Sonne</a>.</p>
 </section>
 
-<section class="tinte" aria-labelledby="h-klima">
-  <div class="rahmen">
-    <h2 id="h-klima">Klima und Nachhaltigkeit gehören in beide Fächer.</h2>
-    <p>Die Geografie fragt nach Räumen, Konflikten und Lösungen. Die Biologie fragt nach Lebensräumen und den Lebewesen darin.</p>
-    <ul class="links">
-      <li><a href="%(p)sgeografie/klasse-9/klimawandel/klima-info/">Klimawandel und Klimaschutz</a></li>
-      <li><a href="%(p)sgeografie/klasse-9/ressourcen/dunkelflaute/">Strom ohne Wind und Sonne</a></li>
-    </ul>
-  </div>
-</section>
 
-<section class="abschnitt rahmen ohne-linie" aria-labelledby="h-meldungen">
+<section class="abschnitt rahmen" aria-labelledby="h-meldungen">
   <div class="abschnitt-kopf">
     <h2 id="h-meldungen">Aus den Nachrichten</h2>
     <p class="mass">In einfachen Worten.</p>
