@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biologie – Lernportal (Entwurf 1)</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/system.css">
+<link rel="stylesheet" href="css/editorial.css">
+<link rel="stylesheet" href="css/seiten.css">
+<script src="js/lesemodus.js"></script>
+</head>
+<body data-fach="bio">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<div class="entwurf-hinweis"><div class="rahmen">Entwurf 1 „Scientific Editorial“: Prototyp zur Ansicht. Links zu einzelnen Materialien führen ins bestehende Portal. <a href="lernmodul.html">Lernmodul-Beispiel</a></div></div>
+<header class="kopf">
+ <div class="rahmen">
+  <div class="kopf-innen">
+   <a class="marke" href="index.html"><span class="marke-name">Lern<i>portal</i></span><span class="marke-zusatz">Biologie und Geografie, Klasse 7 bis 10</span></a>
+   <div class="kopf-knoepfe">
+    <button class="knopf-text" id="lesen-knopf" type="button" aria-expanded="false" aria-controls="lesen">Lesemodus</button>
+    <button class="knopf-text" id="menue-knopf" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
+   </div>
+  </div>
+  <nav class="nav" id="nav" aria-label="Hauptnavigation"><ul><li><a href="index.html">Startseite</a></li><li><a href="biologie.html" aria-current="page">Biologie</a></li><li><a href="geografie.html">Geografie</a></li><li><a href="klimawandel.html">Themen entdecken</a></li><li><a href="materialien.html">Materialien</a></li><li><a href="https://phenox95.github.io/lernportal/begriffe/">Begriffe</a></li><li class="nav-unter"><ul><li><a href="https://phenox95.github.io/lernportal/bne/">Nachhaltigkeit</a></li><li><a href="https://phenox95.github.io/lernportal/nachrichten/">Nachrichten</a></li><li><a href="https://phenox95.github.io/lernportal/hilfe/">Hilfe</a></li></ul></li></ul></nav>
+ </div>
+</header>
+<section class="lesen" id="lesen" hidden aria-labelledby="lesen-titel">
+ <div class="rahmen lesen-innen">
+  <h2 id="lesen-titel" tabindex="-1">Lesemodus</h2>
+  <p>Stell die Seite so ein, dass du gut lesen kannst. Die Einstellung bleibt nur auf diesem Gerät.</p>
+  <div class="lesen-gruppen">
+   <fieldset><legend>Schriftgröße</legend><div class="wahl"><button type="button" data-einstellung="groesse" data-wert="1" aria-pressed="false">A</button><button type="button" data-einstellung="groesse" data-wert="2" aria-pressed="false">A+</button><button type="button" data-einstellung="groesse" data-wert="3" aria-pressed="false">A++</button><button type="button" data-einstellung="groesse" data-wert="4" aria-pressed="false">A+++</button></div></fieldset>
+   <fieldset><legend>Zeilenabstand</legend><div class="wahl"><button type="button" data-einstellung="abstand" data-wert="normal" aria-pressed="false">Normal</button><button type="button" data-einstellung="abstand" data-wert="weit" aria-pressed="false">Weit</button></div></fieldset>
+   <fieldset><legend>Schriftart</legend><div class="wahl"><button type="button" data-einstellung="schrift" data-wert="andika" aria-pressed="false">Andika</button><button type="button" data-einstellung="schrift" data-wert="atkinson" aria-pressed="false">Atkinson</button><button type="button" data-einstellung="schrift" data-wert="einheitlich" aria-pressed="false">Nur eine Schrift</button></div></fieldset>
+   <fieldset><legend>Farben</legend><div class="wahl"><button type="button" data-einstellung="kontrast" data-wert="papier" aria-pressed="false">Papier</button><button type="button" data-einstellung="kontrast" data-wert="hoch" aria-pressed="false">Hoher Kontrast</button><button type="button" data-einstellung="kontrast" data-wert="dunkel" aria-pressed="false">Dunkel</button></div></fieldset>
+   <fieldset><legend>Ruhige Seite</legend><div class="wahl"><button type="button" data-einstellung="ruhig" data-wert="aus" aria-pressed="false">Aus</button><button type="button" data-einstellung="ruhig" data-wert="an" aria-pressed="false">An</button></div></fieldset>
+  </div>
+  <p style="margin-top:1rem"><button class="knopf-text" type="button" id="lesen-zuruecksetzen">Alles zurücksetzen</button></p>
+ </div>
+</section>
+<main id="inhalt">
+
+<section class="fachkopf rahmen" aria-labelledby="fach-h">
+ <div class="raster">
+  <div class="fachkopf-text">
+   <p class="kennung">Fach</p>
+   <h1 class="titel-xl" id="fach-h">Biologie</h1>
+   <p class="vorspann">Wie ist ein Lebewesen gebaut? Wie arbeiten Zellen, Organe und Nerven zusammen? Und wie wird ein Merkmal vererbt?</p>
+   <nav class="fachnav" aria-label="In diesem Fach"><p class="meta">In diesem Fach</p><ul><li><a href="#k78">Klasse 7 und 8</a></li><li><a href="#k910">Klasse 9 und 10</a></li><li><a href="#ueben">Üben und Nachschlagen</a></li></ul></nav>
+  </div>
+  <figure class="abb fachkopf-bild"><div class="abb-zuschnitt h-gross"><img src="bilder/bio-nervenzellen.webp" alt="Auf schwarzem Grund leuchten viele grüne Punkte. Feine grüne Fäden verbinden sie zu einem Netz." loading="eager"></div><figcaption>Nervenzellen einer Ratte, im Labor gezüchtet. Ein Eiweiß lässt sie grün leuchten (Fluoreszenz).<span class="quelle">Bild: ManuelSchottdorf, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:GFP_Neurons.png" rel="noopener">Wikimedia Commons</a>, verkleinert</span></figcaption></figure>
+ </div>
+</section>
+
+<section class="rahmen abschnitt" id="k78" aria-labelledby="k78-h">
+ <div class="abschnitt-kopf"><p class="abschnitt-nr">Klasse 7 und 8</p><h2 id="k78-h">Zellen, Lebensräume, Stoffwechsel</h2><p class="meta">Kernbereich: Stunden aus dem Unterricht, in der Reihenfolge der Reihe.</p></div>
+
+ <article class="tf tf-gross raster" aria-labelledby="tf31">
+  <figure class="abb tf-bild"><div class="abb-zuschnitt h-gross"><img src="bilder/bio-zwiebelzellen.webp" alt="Lange, schmale Zellen liegen wie Ziegel nebeneinander. Die Zellwände sind als dunkle Linien zu sehen." loading="lazy"></div><figcaption>Zellen der Zwiebelhaut im Lichtmikroskop, 40-fach vergrößert. Die dunklen Linien sind Zellwände.<span class="quelle">Foto: loganrickert, <a href="https://creativecommons.org/licenses/by/2.0/deed.de" rel="license noopener">CC BY 2.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Onion_Epidermis_Cells_W.M._40x_-_276.jpg" rel="noopener">Wikimedia Commons</a>, verkleinert</span></figcaption></figure>
+  <div class="tf-text">
+   <p class="tf-nr zahl">3.1</p>
+   <h3 id="tf31" class="tf-titel">Die Zelle: kleinste Funktionseinheit des Lebendigen</h3>
+   <p>In 18 Stunden vom ersten Blick durchs Mikroskop bis zur Frage, woher eine Pflanze ihre Masse nimmt.</p>
+   <ol class="verzeichnis"><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-7/zelle/kennzeichen-des-lebendigen/"><span class="v-nr">1</span><span><span class="v-titel">Stunde 1: Kennzeichen des Lebendigen</span><span class="v-art">Präsentation, Klasse 7</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-7/zelle/mikroskopieren-leicht-gemacht/"><span class="v-nr">2</span><span><span class="v-titel">Stunde 4: Mikroskopieren leicht gemacht</span><span class="v-art">Präsentation, Klasse 7</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-7/zelle/zwiebelzellen-mikroskopieren/"><span class="v-nr">3</span><span><span class="v-titel">Stunde 5: Zwiebelzellen unter dem Mikroskop</span><span class="v-art">Präsentation, Klasse 7</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-7/zelle/fotosynthese-1/"><span class="v-nr">4</span><span><span class="v-titel">Stunde 10: Woher nimmt die Pflanze ihre Masse?</span><span class="v-art">Stunde, Klasse 7</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-7/zelle/einzeller-vernetzung/"><span class="v-nr">5</span><span><span class="v-titel">Stunde 18: Einzeller – eine Zelle macht alles</span><span class="v-art">Stunde, Klasse 7</span></span></a></li></ol>
+   <a class="weiter" href="https://phenox95.github.io/lernportal/themenfeld/?fach=Biologie&amp;nr=3.1">Alle 18 Stunden der Reihe</a>
+  </div>
+ </article>
+
+ <div class="raster tf-paar">
+  <article class="tf tf-mit-bild" aria-labelledby="tf32">
+   <figure class="abb "><div class="abb-zuschnitt h-mittel"><img src="bilder/bio-buchenwald.webp" alt="Hohe, schlanke Baumstämme. Die Sonne scheint durch hellgrüne Blätter." loading="lazy"></div><figcaption>Buchenwald im Gegenlicht.<span class="quelle">Foto: Gerda Arendt, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.de" rel="license noopener">CC0</a>, <a href="https://commons.wikimedia.org/wiki/File:Beech_forest,_Ehrenbach,_foliage_against_sun.jpg" rel="noopener">Wikimedia Commons</a>, verkleinert</span></figcaption></figure>
+   <p class="tf-nr zahl">3.2</p>
+   <h3 id="tf32" class="tf-titel">Lebensräume und ihre Bewohner</h3>
+   <ol class="verzeichnis"><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-8/lebensraeume/wald-als-zeitzeuge/"><span class="v-nr"></span><span><span class="v-titel">Der Wald als Zeitzeuge: Exkursion Königswald</span><span class="v-art">Präsentation, Klasse 8</span></span></a></li></ol>
+  </article>
+  <div class="tf tf-rest">
+   <p class="meta">Weitere Themenfelder</p>
+   <ol class="verzeichnis">
+    <li><div class="v-zeile"><span class="v-nr">3.3</span><span><span class="v-titel">Stoffwechsel des Menschen</span><span class="v-text">Bisher Suchsel zu Ernährung, Verdauung, Atmung, Blut und Skelett.</span></span></div></li>
+    <li><div class="v-zeile"><span class="v-nr">3.4</span><span><span class="v-titel">Sexualität, Fortpflanzung und Entwicklung</span><span class="v-text">Bisher ein Suchsel zu Pubertät und Sexualität.</span></span></div></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section class="rahmen abschnitt" id="k910" aria-labelledby="k910-h">
+ <div class="abschnitt-kopf"><p class="abschnitt-nr">Klasse 9 und 10</p><h2 id="k910-h">Nerven, Gesundheit, Vererbung</h2><p class="meta">Kernbereich: Stunden aus dem Unterricht.</p></div>
+
+ <article class="tf tf-text-gross" aria-labelledby="tf36">
+  <div class="raster">
+   <div class="tf-spalte-links">
+    <p class="tf-nr zahl">3.6</p>
+    <h3 id="tf36" class="tf-titel tf-titel-gross">Bau und Funktion des Nervensystems</h3>
+    <p>Ein Elfmeter dauert 0,4 Sekunden. In dieser Zeit sieht der Torwart den Ball, entscheidet und springt. Wie schafft das Nervensystem das?</p>
+    <p class="tf-kennzahl"><span class="zahl">21</span> Materialien, davon 7 Lernmodule und Simulationen</p>
+   </div>
+   <div class="tf-spalte-rechts">
+    <p class="meta">Die Stunden</p>
+    <ol class="verzeichnis"><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/auftakt/"><span class="v-nr">1</span><span><span class="v-titel">Auftakt: Was leistet unser Nervensystem?</span><span class="v-art">Stunde, Klasse 9</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/reiz-reaktion/"><span class="v-nr">2</span><span><span class="v-titel">Reiz und Reaktion</span><span class="v-art">Stunde, Klasse 9</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/sinnesorgane/"><span class="v-nr">3</span><span><span class="v-titel">Sinnesorgane und Reizarten</span><span class="v-art">Stunde, Klasse 9</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/auge-stunde/"><span class="v-nr">4</span><span><span class="v-titel">Das Auge: Bau und Bildentstehung</span><span class="v-art">Stunde, Klasse 9</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/nervenzelle-stunde/"><span class="v-nr">5</span><span><span class="v-titel">Nervenzelle: Bau und Mikroskopie</span><span class="v-art">Stunde, Klasse 9</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/erregungsleitung-stunde/"><span class="v-nr">6</span><span><span class="v-titel">Erregungsleitung: Schnecke oder Rennwagen?</span><span class="v-art">Stunde, Klasse 9</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/signalweg-stunde/"><span class="v-nr">7</span><span><span class="v-titel">Vom Reiz zur Reaktion: Warum zuckt die Hand zuerst?</span><span class="v-art">Stunde, Klasse 9</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/reflex-stunde/"><span class="v-nr">8</span><span><span class="v-titel">Kniesehnenreflex und Reaktionszeit</span><span class="v-art">Stunde, Klasse 9</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/synapse-stunde/"><span class="v-nr">9</span><span><span class="v-titel">Synapse: Wie springt das Signal über die Lücke?</span><span class="v-art">Stunde, Klasse 9</span></span></a></li></ol>
+    <p class="meta" style="margin-top:2rem">Selbst ausprobieren</p>
+    <ol class="verzeichnis"><li><a href="lernmodul.html"><span class="v-nr">→</span><span><span class="v-titel">Wettlauf der Signale: Wozu die Myelinscheide?</span><span class="v-text">Lernmodul im neuen Entwurf ansehen.</span><span class="v-art">Lernmodul, Klasse 9</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/kniereflex/"><span class="v-nr">→</span><span><span class="v-titel">Der Kniesehnenreflex Schritt für Schritt</span><span class="v-text">Schrittfilm zum Reflexbogen: Erst vermuten, dann sehen, wie das Signal vom Muskel über das Rückenmark zurück zum Muskel läuft.</span><span class="v-art">Lernmodul, Klasse 9</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/synapse/"><span class="v-nr">→</span><span><span class="v-titel">Synapsen-Baukasten: Wie springt das Signal über die Lücke?</span><span class="v-text">Löse ein Signal an der Synapse aus, verfolge Bläschen, Transmitter und Rezeptoren und teste, was Stoff X am Modell verändert.</span><span class="v-art">Lernmodul, Klasse 9</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/kurzsichtigkeit/"><span class="v-nr">→</span><span><span class="v-titel">Kurzsichtigkeit und Brille</span><span class="v-text">Untersuche den Strahlengang und teste Brillen.</span><span class="v-art">Simulation, Klasse 9</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/beschriften/"><span class="v-nr">→</span><span><span class="v-titel">Beschriften üben: Nervenzelle und Reflexbogen</span><span class="v-text">Nervenzelle und Reflexbogen beschriften: Wörter ziehen oder antippen, auf drei Niveaus, mit Selbstprüfung.</span><span class="v-art">Übung, Klasse 9</span></span></a></li></ol>
+   </div>
+  </div>
+ </article>
+
+ <div class="raster tf-paar tf-paar-umgekehrt">
+  <article class="tf tf-mit-bild" aria-labelledby="tf35">
+   <figure class="abb "><div class="abb-zuschnitt h-mittel"><img src="bilder/bio-pollenkorn.webp" alt="Eine graue Kugel mit vielen spitzen Stacheln, schwarz-weiß." loading="lazy"></div><figcaption>Pollenkorn einer Strohblume im Rasterelektronenmikroskop. Das Bild ist 0,04 mm breit.<span class="quelle">Bild: Pavel.Somov, <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license noopener">CC BY 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Pollen_grain_of_Helichrysum.png" rel="noopener">Wikimedia Commons</a>, verkleinert</span></figcaption></figure>
+   <p class="tf-nr zahl">3.5</p>
+   <h3 id="tf35" class="tf-titel">Gesundheit und Krankheit</h3>
+   <ol class="verzeichnis"><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/gesundheit/gesund-oder-krank/"><span class="v-nr">1</span><span><span class="v-titel">Stunde 1: Was unterscheidet gesund von krank?</span><span class="v-art">Stunde, Klasse 9</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/gesundheit/impfen/"><span class="v-nr">2</span><span><span class="v-titel">Stunde 2: Impfen – ja oder nein?</span><span class="v-art">Stunde, Klasse 9</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/gesundheit/allergie/"><span class="v-nr">3</span><span><span class="v-titel">Stunde 5: Allergie</span><span class="v-art">Stunde, Klasse 9</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/gesundheit/gesund-leben/"><span class="v-nr">4</span><span><span class="v-titel">Stunde 6: Gesund leben</span><span class="v-art">Stunde, Klasse 9</span></span></a></li></ol>
+   <a class="weiter" href="https://phenox95.github.io/lernportal/themenfeld/?fach=Biologie&amp;nr=3.5">Alle 8 Materialien</a>
+  </article>
+  <article class="tf tf-mit-bild" aria-labelledby="tf37">
+   <figure class="abb "><div class="abb-zuschnitt h-gross"><img src="bilder/bio-welpen.webp" alt="Vier schlafende Welpen liegen eng aneinander, zwei hellbraun, zwei weiß mit Flecken." loading="lazy"></div><figcaption>Neugeborene Welpen aus einem Wurf. Sie haben verschiedene Fellfarben.<span class="quelle">Foto: Wasir kasab, <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="license noopener">CC BY 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Indian_pariah_dog_puppy_litter.jpg" rel="noopener">Wikimedia Commons</a>, verkleinert</span></figcaption></figure>
+   <p class="tf-nr zahl">3.7</p>
+   <h3 id="tf37" class="tf-titel">Genetik: Der Hundezuchtverein</h3>
+   <p>Eine Züchterin will wissen, welche Farbe die nächsten Welpen haben. Daraus entstehen Mendels Regeln.</p>
+   <ol class="verzeichnis"><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-10/genetik/hundezuchtverein/teil-2/"><span class="v-nr">1</span><span><span class="v-titel">Teil 2: Hypothesen und Münzmodell</span><span class="v-art">Präsentation, Klasse 10</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-10/genetik/hundezuchtverein/mendel-regel-2/"><span class="v-nr">2</span><span><span class="v-titel">Stunde 4: Mendels zweite Regel</span><span class="v-art">Stunde, Klasse 10</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-10/genetik/hundezuchtverein/stammbaumanalyse/"><span class="v-nr">3</span><span><span class="v-titel">Stunde 5: Stammbaumanalyse</span><span class="v-art">Stunde, Klasse 10</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-10/genetik/hundezuchtverein/laktose/"><span class="v-nr">4</span><span><span class="v-titel">Stunde 7: Milch für alle?</span><span class="v-art">Stunde, Klasse 10</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-10/genetik/hundezuchtverein/genmutation/"><span class="v-nr">5</span><span><span class="v-titel">Stunde 8: Genmutationen und ihre Folgen</span><span class="v-art">Stunde, Klasse 10</span></span></a></li></ol>
+   <a class="weiter" href="https://phenox95.github.io/lernportal/themenfeld/?fach=Biologie&amp;nr=3.7">Alle 10 Materialien</a>
+  </article>
+ </div>
+ <ol class="verzeichnis tf-leer"><li><div class="v-zeile"><span class="v-nr">3.8</span><span><span class="v-titel">Evolution</span><span class="v-text">Noch kein Material.</span></span></div></li></ol>
+</section>
+
+<section class="rahmen abschnitt" id="ueben" aria-labelledby="ueben-h">
+ <div class="abschnitt-kopf"><p class="abschnitt-nr">Ergänzung</p><h2 id="ueben-h">Üben und Nachschlagen</h2><p class="meta">Für zu Hause, zum Wiederholen und vor einer Arbeit.</p></div>
+ <dl class="register">
+  <div><dt><a href="https://phenox95.github.io/lernportal/begriffe/?fach=Biologie&amp;nr=3.6">Begriffe üben</a></dt><dd>Fachbegriffe je Themenfeld nachlesen und mit Karten üben.</dd></div>
+  <div><dt><a href="https://phenox95.github.io/lernportal/suchsel/">Suchsel</a></dt><dd>14 Rätsel mit Fachbegriffen aus Klasse 7, am Bildschirm oder als PDF.</dd></div>
+  <div><dt><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/beschriften/">Beschriften üben</a></dt><dd>Nervenzelle und Reflexbogen auf drei Niveaus.</dd></div>
+  <div><dt><a href="https://phenox95.github.io/lernportal/fakten/">Fakten-Check</a></dt><dd>Stimmt das? Aussagen prüfen, zum Beispiel zum Impfen.</dd></div>
+ </dl>
+</section>
+
+</main>
+<footer class="fuss"><div class="rahmen fuss-innen">
+ <p style="margin:0">Lernportal für Biologie und Geografie an einer Berliner ISS. Ohne Anmeldung, ohne Werbung.</p>
+ <ul><li><a href="https://phenox95.github.io/lernportal/hilfe/">Hilfe</a></li><li><a href="https://phenox95.github.io/lernportal/impressum/">Impressum</a></li><li><a href="https://phenox95.github.io/lernportal/datenschutz/">Datenschutz</a></li><li><a href="LIZENZEN.md">Bildquellen</a></li></ul>
+</div></footer>
+</body>
+</html>

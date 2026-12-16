@@ -1,0 +1,141 @@
+/* ==========================================================================
+   Lernmodul „Scientific Editorial“ (Entwurf 1)
+   Werkbank statt Magazin: schmale Kopfleiste, große Arbeitsfläche,
+   Aufgabe immer sichtbar, Weiter und Zurück immer an derselben Stelle.
+   Dieser Aufbau gilt für alle Lernmodule und Simulationen.
+   ========================================================================== */
+.lm { padding-bottom: 5.5rem; }  /* Platz für die feste Fußleiste */
+.lm-kopf { border-bottom: var(--haar); background: var(--papier); }
+.lm-kopf-innen { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: var(--a-2) var(--rand); min-height: 3.5rem; }
+.lm-zurueck { text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; min-height: var(--tippflaeche); }
+.lm-zurueck-text { display: none; margin-left: 0.3em; }
+.lm-name { display: none; margin: 0; font-family: var(--schrift-titel); font-size: 1.3rem; }
+.lm-art { font-family: var(--schrift-text); font-size: var(--groesse-klein); color: var(--akzent-text); font-weight: 700; margin-right: var(--a-3); }
+@media (min-width: 48rem) { .lm-zurueck-text, .lm-name { display: inline; } }
+
+/* Schrittleiste: Nummer und Wort, erledigte Schritte mit Haken */
+.lm-schritte { border-top: var(--haar); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.lm-schritte ol { list-style: none; margin: 0; padding: 0 var(--rand); display: flex; }
+.lm-schritte li { flex: 1 0 auto; }
+.lm-schritte button { font: inherit; font-size: 0.95rem; background: none; border: 0; border-bottom: 3px solid transparent; color: var(--graphit-2);
+  min-height: var(--tippflaeche); padding: 0 var(--a-3); cursor: pointer; width: 100%; text-align: left; white-space: nowrap; }
+.lm-s-nr { font-family: var(--schrift-titel); font-style: italic; margin-right: 0.2em; }
+.lm-schritte button[aria-current="step"] { color: var(--graphit); font-weight: 700; border-bottom-color: var(--akzent); }
+.lm-schritte button.erledigt .lm-s-nr::after { content: " ✓"; font-style: normal; }
+
+/* Zwei Bereiche: Aufgabe und Arbeitsfläche */
+.lm-flaeche { display: block; padding: var(--a-5) var(--rand) 0; max-width: 90rem; margin: 0 auto; }
+/* Handy und Tablet hochkant: ab Schritt 2 steht das Modell oben, die Aufgabe darunter */
+@media (max-width: 63.99rem) {
+  .lm-flaeche.mit-modell { display: -webkit-box; display: flex; flex-direction: column; }
+  .lm-flaeche.mit-modell .lm-arbeit { order: -1; margin: 0 0 var(--a-5); }
+}
+.lm-aufgabe { outline: none; }
+.lm-arbeit { margin-top: var(--a-6); }
+@media (min-width: 64rem) {
+  .lm-flaeche { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-column-gap: 3rem; column-gap: 3rem; align-items: start; }
+  .lm-arbeit { margin-top: 0; position: -webkit-sticky; position: sticky; top: 1rem; }
+}
+html[data-ruhig="an"] .lm-flaeche { display: block; max-width: 48rem; }
+
+.lm-schritt-nr { font-family: var(--schrift-titel); font-style: italic; color: var(--akzent-text); margin: 0 0 var(--a-2); }
+.lm-schritt h1 { font-size: 2.2rem; font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: var(--a-4); }
+.lm-schritt > p { margin: 0 0 var(--a-3); }
+
+.lm-auftrag { border-top: var(--stark); margin-top: var(--a-5); padding-top: var(--a-3); }
+.lm-auftrag-kopf { display: flex; align-items: baseline; font-weight: 700; color: var(--graphit-2); font-size: var(--groesse-klein); margin: 0 0 var(--a-2); }
+.lm-niveau { letter-spacing: 0.1em; color: var(--graphit); margin-right: var(--a-3); }
+.lm-auftrag p { margin: 0 0 var(--a-3); }
+.lm textarea, .lm-messung input { width: 100%; font: inherit; color: var(--graphit); background: var(--papier-hell);
+  border: 1px solid var(--graphit); border-radius: 0; padding: var(--a-3); line-height: 1.5; }
+.lm-messung input { min-height: var(--tippflaeche); max-width: 9rem; }
+
+.lm-wahl { display: block; }
+.lm-wahl button { display: block; width: 100%; text-align: left; font: inherit; color: var(--graphit); background: var(--papier-hell);
+  border: 1px solid var(--graphit); border-radius: var(--radius-bedien); min-height: 3rem; padding: var(--a-2) var(--a-4); margin-bottom: var(--a-2); cursor: pointer; }
+.lm-wahl button[aria-pressed="true"] { background: var(--graphit); color: var(--papier); font-weight: 700; }
+.lm-wahl button[aria-pressed="true"]::before { content: "✓ "; }
+.lm-hinweis { font-size: var(--groesse-klein); color: var(--graphit-2); }
+
+/* Ja/Nein-Tabelle */
+.lm-tabelle { width: 100%; border-collapse: collapse; margin: var(--a-3) 0 var(--a-4); font-size: 1rem; }
+.lm-tabelle th, .lm-tabelle td { border-top: var(--haar); padding: var(--a-2) var(--a-2) var(--a-2) 0; text-align: left; vertical-align: middle; }
+.lm-tabelle thead th { font-size: var(--groesse-klein); color: var(--graphit-2); border-top: 0; }
+.lm-tabelle tbody th { font-weight: 400; }
+.jn { display: flex; }
+.jn button { font: inherit; font-size: 0.95rem; min-height: var(--tippflaeche); min-width: 3.2rem; background: var(--papier-hell); color: var(--graphit);
+  border: 1px solid var(--graphit); margin-right: -1px; cursor: pointer; border-radius: 0; }
+.jn button[aria-pressed="true"] { background: var(--graphit); color: var(--papier); font-weight: 700; }
+td.ok { box-shadow: inset 0 -3px 0 var(--richtig); }
+td.nicht { box-shadow: inset 0 -3px 0 var(--falsch); }
+td .marke { display: block; font-size: 0.8rem; font-weight: 700; margin-top: 0.2rem; }
+td.ok .marke { color: var(--richtig); }
+td.nicht .marke { color: var(--falsch); }
+
+/* Rückmeldung: immer mit Wort und Satz, nie nur Farbe */
+.lm-rueck { border-left: 4px solid var(--graphit); background: var(--papier-hell); padding: var(--a-3) var(--a-4); margin: var(--a-3) 0; }
+.lm-rueck.gut { border-color: var(--richtig); background: var(--richtig-flaeche); }
+.lm-rueck.fast { border-color: var(--falsch); background: var(--falsch-flaeche); }
+.lm-rueck b { display: block; }
+
+.lm-hilfe { margin-top: var(--a-4); border-top: var(--haar); }
+.lm-hilfe summary { cursor: pointer; font-weight: 700; min-height: var(--tippflaeche); display: flex; align-items: center; }
+.lm-wortspeicher, .lm-bausteine { list-style: none; margin: 0 0 var(--a-3); padding: 0; }
+.lm-wortspeicher li, .lm-bausteine li { padding: var(--a-2) 0; border-top: var(--haar); }
+.lm-wortspeicher b { display: block; letter-spacing: 0.02em; }
+.lm-bausteine li { font-style: italic; }
+.lm-check { border: 0; padding: 0; margin: var(--a-5) 0 0; }
+.lm-check legend { font-weight: 700; margin-bottom: var(--a-2); }
+.lm-check label { display: flex; align-items: flex-start; padding: var(--a-2) 0; border-top: var(--haar); cursor: pointer; }
+.lm-check input { width: 1.4rem; height: 1.4rem; margin: 0.15rem var(--a-3) 0 0; flex: 0 0 auto; accent-color: var(--graphit); }
+.lm-datenschutz { font-size: var(--groesse-klein); color: var(--graphit-2); margin-top: var(--a-6); }
+
+/* Arbeitsfläche */
+.lm-arbeit-titel { font-size: var(--groesse-klein); color: var(--graphit-2); border-top: var(--stark); padding-top: var(--a-2); margin: 0 0 var(--a-4); }
+.lm-arbeit-titel b { color: var(--graphit); margin-right: 0.3em; }
+.lm-modell { margin: 0; }
+.lm-modell-box { position: relative; background: var(--papier-hell); border: var(--haar); }
+.lm-modell-box svg { display: block; width: 100%; height: auto; }
+.lm-sperre { display: none; }
+.lm-modell-box.gesperrt svg { opacity: 0.25; }
+.lm-modell-box.gesperrt .lm-sperre { display: flex; position: absolute; top: 0; left: 0; right: 0; bottom: 0; margin: 0;
+  align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; text-align: center; padding: var(--a-4); }
+.lm-steuerung { display: block; margin-top: var(--a-4); }
+.lm-zeiten { display: grid; grid-template-columns: 1fr 1fr; grid-column-gap: var(--a-4); column-gap: var(--a-4); margin: var(--a-4) 0 0; }
+.lm-zeiten div { border-top: 3px solid var(--graphit); padding-top: var(--a-2); }
+.lm-zeiten div + div { border-top-color: var(--akzent); }
+.lm-zeiten dt { font-size: var(--groesse-klein); color: var(--graphit-2); }
+.lm-zeiten dd { margin: 0; font-family: var(--schrift-titel); font-size: 2rem; line-height: 1.2; }
+@media (min-width: 48rem) { .lm-steuerung { display: flex; align-items: flex-end; } .lm-zeiten { flex: 1; margin: 0 0 0 var(--a-6); } }
+.lm-regler { margin-top: var(--a-5); border-top: var(--haar); padding-top: var(--a-3); }
+.lm-regler-zeile { display: flex; align-items: center; margin-top: var(--a-2); }
+.lm-regler input { flex: 1; min-width: 0; height: var(--tippflaeche); accent-color: var(--akzent-text); }
+.lm-regler output { font-weight: 700; min-width: 6rem; text-align: right; }
+.lm-quelle { font-size: 0.8125rem; color: var(--graphit-2); margin-top: var(--a-4); }
+
+.lm-impuls { background: var(--papier-hell); border: var(--haar); padding: var(--a-4) var(--a-5) var(--a-5); }
+.lm-impuls .lm-arbeit-titel { border-top: 0; padding-top: 0; }
+.lm-tempo { margin-bottom: var(--a-5); }
+.lm-tempo-zahl { font-family: var(--schrift-titel); font-size: 1.5rem; margin: 0; }
+.lm-tempo-zahl span { font-size: 3.5rem; line-height: 1; }
+.lm-tempo-balken { height: 1.25rem; min-width: 4px; background: var(--graphit); margin: var(--a-2) 0; }
+.lm-tempo + .lm-tempo .lm-tempo-balken { background: var(--akzent); }
+.lm-tempo .meta { margin: 0; }
+
+/* SVG-Modell */
+.m-axon { stroke: var(--graphit); stroke-width: 6; stroke-linecap: round; }
+.m-myelin { fill: var(--bio-flaeche); stroke: var(--bio-text); stroke-width: 2; }
+.m-myelin.kaputt { fill: none; stroke-dasharray: 6 5; stroke: var(--falsch); }
+.m-zelle { fill: var(--papier-tief); stroke: var(--graphit); stroke-width: 2; }
+.m-muskel { fill: var(--geo-flaeche); stroke: var(--geo-text); stroke-width: 2; }
+.m-text { fill: var(--graphit); font-family: var(--schrift-text); font-size: 24px; font-weight: 700; }
+.m-text-klein { fill: var(--graphit-2); font-family: var(--schrift-text); font-size: 20px; }
+.m-signal { fill: var(--geo); stroke: var(--papier-hell); stroke-width: 3; }
+.m-spur { stroke: var(--geo); stroke-width: 4; opacity: 0.55; fill: none; }
+
+/* Feste Fußleiste: Zurück und Weiter immer an derselben Stelle */
+.lm-fuss { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--papier); border-top: var(--stark);
+  display: flex; align-items: center; justify-content: space-between; padding: var(--a-2) var(--rand);
+  padding-bottom: calc(var(--a-2) + env(safe-area-inset-bottom, 0px)); }
+.lm-fuss-stand { margin: 0; font-size: var(--groesse-klein); color: var(--graphit-2); }
+.lm-fuss button[disabled], .knopf-voll[disabled] { opacity: 0.45; cursor: not-allowed; }

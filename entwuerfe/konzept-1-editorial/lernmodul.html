@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wettlauf der Signale – Lernmodul (Entwurf 1)</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/system.css">
+<link rel="stylesheet" href="css/editorial.css">
+<link rel="stylesheet" href="css/lernmodul.css">
+<script src="js/lesemodus.js"></script>
+<script src="js/lernmodul.js" defer></script>
+</head>
+<body data-fach="bio" class="lm">
+<a class="sprung" href="#aufgabe">Zur Aufgabe springen</a>
+<header class="lm-kopf">
+ <div class="lm-kopf-innen">
+  <a class="lm-zurueck" href="biologie.html#k910" aria-label="Zurück zur Biologie, Nervensystem">← <span class="lm-zurueck-text">Biologie, Nervensystem</span></a>
+  <p class="lm-name"><span class="lm-art">Lernmodul, Klasse 9</span> Wettlauf der Signale</p>
+  <button class="knopf-text" id="lesen-knopf" type="button" aria-expanded="false" aria-controls="lesen">Lesemodus</button>
+ </div>
+ <nav class="lm-schritte" aria-label="Schritte">
+  <ol>
+   <li><button type="button" data-geh="1"><span class="lm-s-nr">1</span> Einstieg</button></li>
+   <li><button type="button" data-geh="2"><span class="lm-s-nr">2</span> Vermuten</button></li>
+   <li><button type="button" data-geh="3"><span class="lm-s-nr">3</span> Beobachten</button></li>
+   <li><button type="button" data-geh="4"><span class="lm-s-nr">4</span> Erklären</button></li>
+   <li><button type="button" data-geh="5"><span class="lm-s-nr">5</span> Anwenden</button></li>
+  </ol>
+ </nav>
+</header>
+<section class="lesen" id="lesen" hidden aria-labelledby="lesen-titel">
+ <div class="rahmen lesen-innen">
+  <h2 id="lesen-titel" tabindex="-1">Lesemodus</h2>
+  <p>Stell die Seite so ein, dass du gut lesen kannst. Die Einstellung bleibt nur auf diesem Gerät.</p>
+  <div class="lesen-gruppen">
+   <fieldset><legend>Schriftgröße</legend><div class="wahl"><button type="button" data-einstellung="groesse" data-wert="1" aria-pressed="false">A</button><button type="button" data-einstellung="groesse" data-wert="2" aria-pressed="false">A+</button><button type="button" data-einstellung="groesse" data-wert="3" aria-pressed="false">A++</button><button type="button" data-einstellung="groesse" data-wert="4" aria-pressed="false">A+++</button></div></fieldset>
+   <fieldset><legend>Zeilenabstand</legend><div class="wahl"><button type="button" data-einstellung="abstand" data-wert="normal" aria-pressed="false">Normal</button><button type="button" data-einstellung="abstand" data-wert="weit" aria-pressed="false">Weit</button></div></fieldset>
+   <fieldset><legend>Schriftart</legend><div class="wahl"><button type="button" data-einstellung="schrift" data-wert="andika" aria-pressed="false">Andika</button><button type="button" data-einstellung="schrift" data-wert="atkinson" aria-pressed="false">Atkinson</button><button type="button" data-einstellung="schrift" data-wert="einheitlich" aria-pressed="false">Nur eine Schrift</button></div></fieldset>
+   <fieldset><legend>Farben</legend><div class="wahl"><button type="button" data-einstellung="kontrast" data-wert="papier" aria-pressed="false">Papier</button><button type="button" data-einstellung="kontrast" data-wert="hoch" aria-pressed="false">Hoher Kontrast</button><button type="button" data-einstellung="kontrast" data-wert="dunkel" aria-pressed="false">Dunkel</button></div></fieldset>
+   <fieldset><legend>Ruhige Seite</legend><div class="wahl"><button type="button" data-einstellung="ruhig" data-wert="aus" aria-pressed="false">Aus</button><button type="button" data-einstellung="ruhig" data-wert="an" aria-pressed="false">An</button></div></fieldset>
+  </div>
+  <p style="margin-top:1rem"><button class="knopf-text" type="button" id="lesen-zuruecksetzen">Alles zurücksetzen</button></p>
+ </div>
+</section>
+
+<main class="lm-flaeche" id="inhalt">
+ <section class="lm-aufgabe" id="aufgabe" aria-live="polite" tabindex="-1">
+
+  <div class="lm-schritt" data-schritt="1">
+   <p class="lm-schritt-nr">Schritt 1 von 5</p>
+   <h1>Schnecke oder Rennwagen?</h1>
+   <p>Manche Nervenfasern leiten ein Signal mit etwa <b>1 Meter pro Sekunde</b>. Das ist so schnell wie langsames Gehen.</p>
+   <p>Andere Nervenfasern schaffen etwa <b>100 Meter pro Sekunde</b>. Das sind 360 km/h, so schnell wie ein Rennwagen.</p>
+   <p>Beide Nervenfasern sind in deinem Körper.</p>
+   <div class="lm-auftrag">
+    <p class="lm-auftrag-kopf"><span class="lm-niveau" aria-label="Niveau: Basis">●○○</span> Gemeinsam in der Klasse</p>
+    <p><b>Formuliert</b> eine Frage, die ihr heute klären wollt. Schreibt sie hier auf.</p>
+    <label class="visuell-versteckt" for="frage">Unsere Frage für heute</label>
+    <textarea id="frage" rows="2" placeholder="Unsere Frage für heute: …"></textarea>
+   </div>
+  </div>
+
+  <div class="lm-schritt" data-schritt="2" hidden>
+   <p class="lm-schritt-nr">Schritt 2 von 5</p>
+   <h1>Was glaubst du?</h1>
+   <p>Im Modell siehst du zwei Nervenfasern. Sie sind gleich lang.</p>
+   <p>Die <b>obere</b> hat keine <b>Myelinscheide</b>. Das Signal muss jedes Stück des Axons entlanglaufen.</p>
+   <p>Die <b>untere</b> hat eine Myelinscheide. Das Signal springt von <b>Schnürring</b> zu Schnürring.</p>
+   <div class="lm-auftrag">
+    <p class="lm-auftrag-kopf"><span class="lm-niveau" aria-label="Niveau: Basis">●○○</span> Vermutung</p>
+    <p><b>Vermute:</b> Welches Signal kommt zuerst am Ziel an?</p>
+    <div class="lm-wahl" role="group" aria-label="Deine Vermutung">
+     <button type="button" data-vermutung="oben" aria-pressed="false">Das obere, ohne Myelinscheide</button>
+     <button type="button" data-vermutung="unten" aria-pressed="false">Das untere, mit Myelinscheide</button>
+     <button type="button" data-vermutung="gleich" aria-pressed="false">Beide gleichzeitig</button>
+    </div>
+    <p class="lm-hinweis" id="vermutung-hinweis">Wähle eine Antwort. Danach kannst du das Modell starten.</p>
+   </div>
+  </div>
+
+  <div class="lm-schritt" data-schritt="3" hidden>
+   <p class="lm-schritt-nr">Schritt 3 von 5</p>
+   <h1>Starte den Wettlauf</h1>
+   <p>Drück im Modell auf <b>Wettlauf starten</b>. Beobachte beide Signale genau. Du kannst so oft starten, wie du willst.</p>
+   <p class="lm-rueck" id="vergleich" hidden></p>
+   <div class="lm-auftrag">
+    <p class="lm-auftrag-kopf"><span class="lm-niveau" aria-label="Niveau: Basis">●○○</span> Aufgabe 1</p>
+    <p><b>Beschreibe</b> deine Beobachtungen. Entscheide in jeder Zeile: ja oder nein.</p>
+    <table class="lm-tabelle">
+     <thead><tr><th scope="col">Aussage</th><th scope="col">ohne Myelin&shy;scheide</th><th scope="col">mit Myelin&shy;scheide</th></tr></thead>
+     <tbody>
+      <tr data-zeile="0" data-loesung="ja,nein"><th scope="row">Das Signal läuft jedes Stück des Axons entlang.</th><td data-spalte="0"></td><td data-spalte="1"></td></tr>
+      <tr data-zeile="1" data-loesung="nein,ja"><th scope="row">Das Signal springt von Schnürring zu Schnürring.</th><td data-spalte="0"></td><td data-spalte="1"></td></tr>
+      <tr data-zeile="2" data-loesung="ja,nein"><th scope="row">Das Signal braucht für 1 Meter etwa 1 Sekunde.</th><td data-spalte="0"></td><td data-spalte="1"></td></tr>
+     </tbody>
+    </table>
+    <button class="knopf-voll" type="button" id="pruefen-1">Prüfen</button>
+    <p class="lm-rueck" id="rueck-1" hidden></p>
+   </div>
+   <details class="lm-hilfe"><summary>Wortspeicher</summary>
+    <ul class="lm-wortspeicher"><li><b>My-e-lin-schei-de</b> Hülle um das Axon, wie die Isolierung eines Kabels</li><li><b>Schnür-ring</b> Lücke zwischen zwei Abschnitten der Myelinscheide</li><li><b>A-xon</b> langer Fortsatz der Nervenzelle, leitet das Signal</li><li><b>Ner-ven-fa-ser</b> Axon mit seiner Hülle</li></ul>
+   </details>
+  </div>
+
+  <div class="lm-schritt" data-schritt="4" hidden>
+   <p class="lm-schritt-nr">Schritt 4 von 5</p>
+   <h1>Warum ist das untere Signal schneller?</h1>
+   <div class="lm-auftrag">
+    <p class="lm-auftrag-kopf"><span class="lm-niveau" aria-label="Niveau: Standard">●●○</span> Aufgabe 2</p>
+    <p><b>Erkläre</b>, warum das Signal mit Myelinscheide schneller am Ziel ist.</p>
+    <label class="visuell-versteckt" for="antwort-2">Deine Erklärung</label>
+    <textarea id="antwort-2" rows="5"></textarea>
+    <details class="lm-hilfe" open><summary>Satzbausteine</summary>
+     <ul class="lm-bausteine"><li>Ohne Myelinscheide muss das Signal …</li><li>Mit Myelinscheide springt das Signal …</li><li>Darum …</li></ul>
+    </details>
+    <fieldset class="lm-check"><legend>Prüf dich selbst: Steht das in deiner Erklärung?</legend>
+     <label><input type="checkbox"> Ich nenne beide Nervenfasern.</label>
+     <label><input type="checkbox"> Ich schreibe, wie sich das Signal ohne Myelinscheide bewegt.</label>
+     <label><input type="checkbox"> Ich verwende das Wort <b>Schnürring</b>.</label>
+     <label><input type="checkbox"> Ich verbinde Ursache und Folge mit <b>darum</b> oder <b>deshalb</b>.</label>
+    </fieldset>
+   </div>
+  </div>
+
+  <div class="lm-schritt" data-schritt="5" hidden>
+   <p class="lm-schritt-nr">Schritt 5 von 5</p>
+   <h1>Wenn die Myelinscheide beschädigt ist</h1>
+   <p>Bei der Krankheit <b>Multiple Sklerose (MS)</b> wird die Myelinscheide an manchen Stellen beschädigt.</p>
+   <div class="lm-auftrag">
+    <p class="lm-auftrag-kopf"><span class="lm-niveau" aria-label="Niveau: Erweitert">●●●</span> Aufgabe 3</p>
+    <p>a) <b>Untersuche</b> mit dem Regler im Modell, wie sich die Zeit mit 1, 2 und 4 beschädigten Abschnitten ändert. Trag die Zeiten ein.</p>
+    <table class="lm-tabelle lm-messung">
+     <thead><tr><th scope="col">beschädigte Abschnitte</th><th scope="col">Zeit für 1 Meter</th></tr></thead>
+     <tbody>
+      <tr><th scope="row">1</th><td><label class="visuell-versteckt" for="t1">Zeit bei 1</label><input id="t1" inputmode="decimal" data-soll="1"></td></tr>
+      <tr><th scope="row">2</th><td><label class="visuell-versteckt" for="t2">Zeit bei 2</label><input id="t2" inputmode="decimal" data-soll="2"></td></tr>
+      <tr><th scope="row">4</th><td><label class="visuell-versteckt" for="t4">Zeit bei 4</label><input id="t4" inputmode="decimal" data-soll="4"></td></tr>
+     </tbody>
+    </table>
+    <button class="knopf-voll" type="button" id="pruefen-3">Prüfen</button>
+    <p class="lm-rueck" id="rueck-3" hidden></p>
+    <p style="margin-top:1.5rem">b) <b>Erläutere</b>, welche Folgen das für Bewegungen haben kann, zum Beispiel beim Gehen.</p>
+    <label class="visuell-versteckt" for="antwort-3">Deine Erläuterung</label>
+    <textarea id="antwort-3" rows="4"></textarea>
+    <details class="lm-hilfe"><summary>Satzbausteine</summary>
+     <ul class="lm-bausteine"><li>Mit … beschädigten Abschnitten braucht das Signal …</li><li>Wenn das Signal zu spät am Muskel ankommt, …</li></ul>
+    </details>
+   </div>
+  </div>
+  <p class="lm-datenschutz">Deine Eingaben bleiben auf diesem Gerät. Nichts wird gespeichert oder übertragen.</p>
+ </section>
+
+ <section class="lm-arbeit" aria-label="Arbeitsfläche">
+  <div class="lm-impuls" id="impuls-flaeche">
+   <p class="lm-arbeit-titel">Zwei Nervenfasern im Vergleich</p>
+   <div class="lm-tempo"><p class="lm-tempo-zahl"><span>1</span> m/s</p><div class="lm-tempo-balken" style="width:1%"></div><p class="meta">wie langsames Gehen</p></div>
+   <div class="lm-tempo"><p class="lm-tempo-zahl"><span>100</span> m/s</p><div class="lm-tempo-balken" style="width:100%"></div><p class="meta">wie ein Rennwagen (360 km/h)</p></div>
+   <p class="meta">Die Balken haben den richtigen Maßstab: 100 m/s ist 100-mal so lang wie 1 m/s.</p>
+   <p class="lm-quelle">Quelle: eigener Text, gerundete Werte</p>
+  </div>
+
+  <figure class="lm-modell" id="modell-flaeche" hidden>
+   <figcaption class="lm-arbeit-titel"><b>M1</b> Modell: Wettlauf der Signale</figcaption>
+   <div class="lm-modell-box gesperrt" id="modell-box">
+    <svg id="modell" viewBox="0 0 800 290" role="img" aria-labelledby="modell-beschr">
+     <desc id="modell-beschr">Zwei gleich lange Nervenfasern übereinander, jeweils mit Zellkörper links und Muskel rechts. Die obere hat keine Myelinscheide. Die untere hat acht Abschnitte Myelinscheide mit Schnürringen dazwischen.</desc>
+    </svg>
+    <p class="lm-sperre" id="sperre">Erst vermuten, dann starten</p>
+   </div>
+   <div class="lm-steuerung">
+    <button class="knopf-voll" type="button" id="start" disabled>Wettlauf starten</button>
+    <dl class="lm-zeiten" aria-live="polite">
+     <div><dt>ohne Myelinscheide</dt><dd id="zeit-oben">–</dd></div>
+     <div><dt>mit Myelinscheide</dt><dd id="zeit-unten">–</dd></div>
+    </dl>
+   </div>
+   <div class="lm-regler" id="regler-block" hidden>
+    <label for="schaden"><b>Beschädigte Abschnitte</b> der Myelinscheide</label>
+    <div class="lm-regler-zeile"><input type="range" id="schaden" min="0" max="8" step="1" value="0"><output for="schaden" id="schaden-wert">0 von 8</output></div>
+   </div>
+   <p class="lm-quelle">Die Zeiten gelten für eine 1 Meter lange Nervenfaser. Das Modell läuft in Zeitlupe. Die Bewegung ist nicht maßstabsgetreu, die Zeiten schon. Eigene, stark vereinfachte Zeichnung, CC BY 4.0. Werte gerundet.</p>
+  </figure>
+ </section>
+</main>
+
+<nav class="lm-fuss" aria-label="Weiter und zurück">
+ <button class="knopf-text" type="button" id="zurueck">← Zurück</button>
+ <p class="lm-fuss-stand" id="stand">Schritt 1 von 5</p>
+ <button class="knopf-voll" type="button" id="weiter">Weiter →</button>
+</nav>
+</body>
+</html>
