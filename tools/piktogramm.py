@@ -124,9 +124,11 @@ def cmd_laden(args):
     neu = 0
     for e in d["eintraege"]:
         if not e.get("id"):
-            t = suchen(e["suche"]) or (suchen(e["suche_es"], "es") if e.get("suche_es") else [])
+            t = [x for x in suchen(e["suche"]) if not x.get("schematic")]
+            if not t and e.get("suche_es"):
+                t = [x for x in suchen(e["suche_es"], "es") if not x.get("schematic")]
             if not t:
-                print(f"KEIN TREFFER  {e['name']} ({e['suche']})")
+                print(f"KEIN TREFFER im Standardstil  {e['name']} ({e['suche']})")
                 continue
             e["id"] = t[0]["_id"]
             e["schlagwort"] = schlagwort(t[0])
