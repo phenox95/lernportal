@@ -159,7 +159,7 @@ def einstieg(fach, klasse, text):
       <h2 id="h-%(k)s"><span class="fachwort">%(fach)s</span>%(ueber)s</h2>
       <p class="zahlen"><span class="figur">%(mat)d</span><span><b>Materialien</b> in %(mit)d von 8 Themenfeldern</span></p>
       <ul class="tfliste" aria-label="Themenfelder mit den meisten Materialien">%(liste)s</ul>
-      <a class="knopf voll" href="%(ziel)s">Alle Themenfelder in %(fach)s</a>
+      <a class="pfeil" href="%(ziel)s">Alle Themenfelder in %(fach)s <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
     </section>""" % {"k": "bio" if fach == "Biologie" else "geo", "fach": fach, "ueber": klasse, "mat": mat, "mit": mit, "text": text,
                      "liste": tf_liste(fach), "ziel": ziel}
 
