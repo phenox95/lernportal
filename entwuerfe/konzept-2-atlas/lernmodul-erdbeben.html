@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Wo bebt die Erde? · Lernmodul (Entwurf 2: Atlas)</title>
+<link rel="stylesheet" href="atlas.css">
+<style>
+  /* Lernmodul: Arbeitsfläche statt Portal. Schmale Leiste oben, große Karte,
+     Aufgabe daneben (breit) oder darunter (Handy). Ein Schritt nach dem anderen. */
+  body { min-height: 100vh; }
+  .leiste { display: flex; align-items: center; border-bottom: 1px solid var(--linie-stark); padding: 0 var(--rand); min-height: 3.5rem; background: var(--papier); }
+  .leiste .zurueck { margin-right: 1rem; color: var(--tinte); white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
+  .leiste .modulname { font-family: var(--serif); font-weight: 600; font-size: 1.1rem; margin-right: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fortschritt { display: flex; align-items: center; margin: 0 .5rem; font-size: .85rem; color: var(--tinte-2); }
+  .fortschritt ol { list-style: none; margin: 0 .5rem 0 0; padding: 0; display: flex; }
+  .fortschritt li { width: 1.6rem; height: .4rem; background: var(--linie); margin-right: 3px; }
+  .fortschritt li.fertig { background: var(--tinte); }
+  .fortschritt li.jetzt { background: var(--geo); }
+  @media (max-width: 40rem) { .fortschritt .wort { display: none; } .leiste .zurueck span { display: none; } }
+
+  .arbeit { display: grid; grid-template-columns: 1fr; }
+  .arbeit > * { min-width: 0; }
+  @media (min-width: 64rem) { .arbeit { grid-template-columns: 1fr 26rem; min-height: calc(100vh - 3.5rem); } }
+  .flaeche { padding: 1rem var(--rand); border-bottom: 1px solid var(--linie-stark); }
+  @media (min-width: 64rem) { .flaeche { border-bottom: 0; border-right: 1px solid var(--linie-stark); padding: 1.5rem 2rem; } }
+  .kartenrahmen { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .kartenrahmen svg { min-width: 620px; }
+  .kartenhinweis { font-size: .85rem; color: var(--tinte-2); margin: .3rem 0 0; }
+  @media (min-width: 40rem) { .kartenhinweis.mobil { display: none; } }
+  .werkzeuge { display: flex; flex-wrap: wrap; align-items: center; margin-top: .6rem; }
+  .werkzeuge > * { margin: 0 .6rem .5rem 0; }
+
+  .zelle { fill: transparent; cursor: pointer; }
+  .zelle:hover { fill: rgba(37,41,35,.06); }
+  .zelle.gewaehlt { fill: url(#schraffur); stroke: var(--tinte); stroke-width: 2.5; }
+  .zelle:focus { outline: none; stroke: var(--tinte); stroke-width: 3; stroke-dasharray: 4 3; }
+  .zellen.aus .zelle { cursor: default; }
+  .beben circle { fill: var(--geo); fill-opacity: .55; stroke: var(--geo-text); stroke-width: .6; }
+  .platten { fill: none; stroke: var(--tinte); stroke-width: 1.4; stroke-dasharray: 6 3; }
+  .zelltext { font: 700 13px var(--schrift); fill: var(--tinte); paint-order: stroke; stroke: var(--papier); stroke-width: 3px; pointer-events: none; }
+
+  .aufgabe { padding: 1.25rem var(--rand) 3rem; }
+  @media (min-width: 64rem) { .aufgabe { padding: 1.5rem 2rem; } }
+  .aufgabe .kopfzeile { display: flex; justify-content: space-between; align-items: baseline; font-size: .85rem; color: var(--tinte-2); margin-bottom: .5rem; }
+  .aufgabe h1 { font-size: 1.6rem; margin: 0 0 .75rem; }
+  .auftrag { font-size: 1.1em; }
+  .wahl { list-style: none; padding: 0; margin: 1rem 0; }
+  .wahl label { display: flex; align-items: flex-start; padding: .7rem .5rem; border: 1px solid var(--linie-stark); margin-bottom: -1px; cursor: pointer; min-height: 48px; }
+  .wahl input { width: 1.25rem; height: 1.25rem; margin: .2rem .7rem 0 0; flex: none; accent-color: #252923; }
+  .wahl label.richtig { border-left: 5px solid var(--bio); }
+  .wahl label.falsch { border-left: 5px solid var(--geo); }
+  .orte-tabelle { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+  .orte-tabelle th, .orte-tabelle td { border-bottom: 1px solid var(--linie); padding: .5rem .3rem .5rem 0; text-align: left; }
+  .orte-tabelle th { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.1rem; }
+  .orte-tabelle .segment button { min-height: 40px; padding: .2rem .6rem; }
+  .knopfreihe { display: flex; flex-wrap: wrap; margin-top: 1rem; }
+  .knopfreihe > * { margin: 0 .6rem .6rem 0; }
+  details.hilfe { border-top: 1px solid var(--linie-stark); margin-top: 1.5rem; }
+  details.hilfe summary { cursor: pointer; font-weight: 700; padding: .7rem 0; min-height: 44px; }
+  .merksatz { border: 2px solid var(--tinte); padding: 1rem; margin: 1rem 0; font-size: 1.1em; }
+  .satzbausteine { list-style: none; padding: 0; margin: .5rem 0; }
+  .satzbausteine li { padding: .3rem 0; border-bottom: 1px solid var(--linie); }
+</style>
+</head>
+<body class="geo">
+<header class="leiste">
+  <a class="zurueck" href="geografie.html#tf-3.1">←<span>&nbsp;Risikoräume</span></a>
+  <span class="modulname">Wo bebt die Erde?</span>
+  <div class="fortschritt" aria-label="Fortschritt"><ol id="balken"><li></li><li></li><li></li><li></li></ol><span class="wort" id="schritt-text">Schritt 1 von 4</span></div>
+  <button class="knopf-text" id="lesen-knopf" type="button" aria-expanded="false" aria-controls="lesen-feld">Lesen</button>
+</header>
+<div class="lesen-feld" id="lesen-feld" role="region" aria-label="Lesemodus"><div class="blatt">
+  <fieldset><legend>Schriftgröße</legend><div class="segment" data-pref="groesse"><button type="button" value="1">A</button><button type="button" value="2">A+</button><button type="button" value="3">A++</button></div></fieldset>
+  <fieldset><legend>Zeilenabstand</legend><div class="segment" data-pref="zeile"><button type="button" value="normal">Normal</button><button type="button" value="weit">Weit</button></div></fieldset>
+  <fieldset><legend>Schrift</legend><div class="segment" data-pref="schrift"><button type="button" value="zwei">Mit Serifen</button><button type="button" value="einheitlich">Nur Andika</button></div></fieldset>
+  <fieldset><legend>Darstellung</legend><div class="segment" data-pref="kontrast"><button type="button" value="papier">Papier</button><button type="button" value="hoch">Hoher Kontrast</button><button type="button" value="dunkel">Dunkel</button></div></fieldset>
+</div></div>
+
+<main class="arbeit" id="inhalt">
+  <section class="flaeche" aria-label="Arbeitsfläche Karte">
+    <div class="kartenrahmen"><svg id="karte" role="group" aria-label="Weltkarte mit Planquadraten A bis L und 1 bis 6"></svg></div>
+    <p class="kartenhinweis mobil">Wische, um die ganze Karte zu sehen.</p>
+    <div class="werkzeuge">
+      <button class="knopf leise" type="button" id="platten-knopf" aria-pressed="false" hidden>Plattengrenzen zeigen</button>
+      <span class="legende" id="karten-legende" style="border:0;padding:0" hidden><ul>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="margin-right:.4rem"><circle cx="8" cy="8" r="6" fill="#B56F4C" fill-opacity=".55" stroke="#8F4E2E"/></svg>Erdbeben ab Magnitude 4,5 (größerer Kreis: stärker)</li>
+        <li id="legende-platten" hidden><svg width="28" height="10" viewBox="0 0 28 10" aria-hidden="true" style="margin-right:.4rem"><line x1="0" x2="28" y1="5" y2="5" stroke="#252923" stroke-width="1.6" stroke-dasharray="6 3"/></svg>Plattengrenze</li>
+      </ul></span>
+    </div>
+    <p class="quelle" id="quelle"></p>
+  </section>
+
+  <section class="aufgabe" aria-live="polite">
+    <div id="schritt"></div>
+    <details class="hilfe">
+      <summary>Wortspeicher</summary>
+      <dl class="wortspeicher" style="border:0">
+        <dt>Erdplatte (Erd-plat-te)</dt><dd>Großes Stück der äußeren Erdschale. Die Platten bewegen sich langsam.</dd>
+        <dt>Plattengrenze (Plat-ten-gren-ze)</dt><dd>Linie, an der zwei Erdplatten aneinanderstoßen oder auseinandergehen.</dd>
+        <dt>Erdbeben (Erd-be-ben)</dt><dd>Der Boden bewegt sich ruckartig, wenn sich Spannung zwischen Erdplatten löst.</dd>
+        <dt>Magnitude (Mag-ni-tu-de)</dt><dd>Maß für die Stärke eines Erdbebens.</dd>
+        <dt>Planquadrat (Plan-qua-drat)</dt><dd>Feld auf der Karte, benannt mit Buchstabe und Zahl, zum Beispiel K2.</dd>
+      </dl>
+    </details>
+  </section>
+</main>
+
+<script src="daten.js"></script>
+<script src="atlas.js"></script>
+<script>
+(function () {
+  var D = window.ATLAS, A = window.Atlas, el = A.el, esc = A.esc, K = D.karte;
+  var svg = document.getElementById("karte");
+  var k = A.karte(svg, { planquadrate: true, rand: true, id: "lm" });
+  var defs = svg.querySelector("defs");
+  var pat = el("pattern", { id: "schraffur", width: 8, height: 8, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" });
+  pat.appendChild(el("line", { x1: 0, y1: 0, x2: 0, y2: 8, stroke: "#252923", "stroke-width": 1.5, "stroke-opacity": .45 }));
+  defs.appendChild(pat);
+  document.getElementById("quelle").textContent = "Erdbeben: " + D.bebenQuelle + ", 30 Tage bis " + D.bebenAbruf.split("-").reverse().join(".") + ". Plattengrenzen: Peter Bird (2003), ODC-BY 1.0. Karte: Equal Earth, Natural Earth.";
+
+  /* Ebenen */
+  var gPlatten = el("path", { d: D.platten, "class": "platten", "clip-path": "url(#lm-clip)", visibility: "hidden" });
+  var gBeben = el("g", { "class": "beben", visibility: "hidden", "aria-hidden": "true", "clip-path": "url(#lm-clip)" });
+  D.beben.slice().sort(function (a, b) { return b[2] - a[2]; }).forEach(function (b) { gBeben.appendChild(el("circle", { cx: b[0], cy: b[1], r: Math.max(1.6, (b[2] - 4) * 2.4) })); });
+  svg.appendChild(gBeben); svg.appendChild(gPlatten);
+
+  /* Planquadrate zum Antippen */
+  var SB = K.b / K.spalten, ZH = K.h / K.zeilen, BUCH = "ABCDEFGHIJKL";
+  var zahl = {}; D.beben.forEach(function (b) { var n = BUCH[Math.min(11, Math.floor(b[0] / SB))] + (Math.min(5, Math.floor(b[1] / ZH)) + 1); zahl[n] = (zahl[n] || 0) + 1; });
+  var gZellen = el("g", { "class": "zellen" }), gText = el("g", {}), gewaehlt = [];
+  for (var z = 0; z < K.zeilen; z++) for (var s = 0; s < K.spalten; s++) (function (name, x, y) {
+    var r = el("rect", { x: x, y: y, width: SB, height: ZH, "class": "zelle", tabindex: 0, role: "checkbox", "aria-checked": "false", "aria-label": "Planquadrat " + name });
+    function tippen() {
+      if (schritt !== 0) return;
+      var i = gewaehlt.indexOf(name);
+      if (i >= 0) gewaehlt.splice(i, 1); else if (gewaehlt.length < 3) gewaehlt.push(name); else return;
+      r.classList.toggle("gewaehlt", i < 0); r.setAttribute("aria-checked", i < 0);
+      zeigen();
+    }
+    r.addEventListener("click", tippen);
+    r.addEventListener("keydown", function (e) { if (e.key === " " || e.key === "Enter") { e.preventDefault(); tippen(); } });
+    r._name = name; gZellen.appendChild(r);
+  })(BUCH[s] + (z + 1), s * SB, z * ZH);
+  svg.appendChild(gZellen); svg.appendChild(gText);
+  var maxZelle = Object.keys(zahl).sort(function (a, b) { return zahl[b] - zahl[a]; })[0];
+
+  /* Schritte */
+  var schritt = 0, ergebnis = {}, box = document.getElementById("schritt");
+  var ORTE = [["Tokio", "hoch", "Tokio liegt dort, wo drei Erdplatten zusammenstoßen. Auf der Karte siehst du viele Beben."],
+              ["Haiti", "hoch", "Haiti liegt an der Grenze zwischen zwei Platten. 2010 zerstörte ein Beben große Teile der Hauptstadt."],
+              ["Ätna", "hoch", "Sizilien liegt nah an der Grenze zwischen Afrikanischer und Eurasischer Platte. Es gibt Vulkane und Erdbeben."],
+              ["Berlin", "gering", "Berlin liegt weit weg von jeder Plattengrenze. Starke Erdbeben sind dort sehr selten."]];
+
+  function kopf(nr, niveau, stufe) {
+    return '<div class="kopfzeile"><span>Schritt ' + (nr + 1) + ' von 4 · Niveau ' + stufe + '</span><span class="niveau" aria-label="Niveau">' + niveau + '</span></div>';
+  }
+  function vorlesenKnopf() { return "speechSynthesis" in window ? '<button class="knopf leise" type="button" data-vorlesen>Vorlesen</button>' : ""; }
+
+  function zeigen() {
+    [].forEach.call(document.querySelectorAll("#balken li"), function (li, i) { li.className = i < schritt ? "fertig" : i === schritt ? "jetzt" : ""; });
+    document.getElementById("schritt-text").textContent = schritt < 4 ? "Schritt " + (schritt + 1) + " von 4" : "Geschafft";
+    gZellen.classList.toggle("aus", schritt !== 0);
+    var h = "";
+    if (schritt === 0) {
+      h = kopf(0, "●○○", "D") + '<h1>Vermute zuerst</h1><p class="auftrag"><span class="op">Vermute:</span> Wo auf der Welt bebt die Erde oft? Tippe auf der Karte <b>3 Planquadrate</b> an.</p>' +
+        '<p>Deine Wahl: <b>' + (gewaehlt.length ? gewaehlt.join(", ") : "noch keine") + '</b> (' + gewaehlt.length + ' von 3)</p>' +
+        '<div class="knopfreihe"><button class="knopf" type="button" id="weiter" ' + (gewaehlt.length === 3 ? "" : "disabled") + '>Beben zeigen</button>' + vorlesenKnopf() + '</div>' +
+        '<p class="klein">Tipp: Denke an Länder, aus denen du Meldungen über Erdbeben kennst.</p>';
+    } else if (schritt === 1) {
+      var treffer = gewaehlt.map(function (n) { return n + ": <b>" + (zahl[n] || 0) + "</b>"; }).join(" · ");
+      h = kopf(1, "●●○", "E") + '<h1>Beobachte die Karte</h1><p>Auf der Karte siehst du jetzt alle ' + D.beben.length + ' starken Erdbeben aus 30 Tagen.</p>' +
+        '<div class="rueck"><b>Erdbeben in deinen Planquadraten</b>' + treffer + '<br><span class="klein">Die meisten Beben hatte ' + maxZelle + ' mit ' + zahl[maxZelle] + '.</span></div>' +
+        '<p class="auftrag"><span class="op">Beschreibe:</span> Wie sind die Erdbeben auf der Erde verteilt? Wähle die beste Beschreibung.</p>' +
+        '<ul class="wahl" id="wahl">' +
+        '<li><label><input type="radio" name="v" value="a">Die Erdbeben sind gleichmäßig über die ganze Erde verteilt.</label></li>' +
+        '<li><label><input type="radio" name="v" value="b">Die Erdbeben liegen in langen, schmalen Bändern, oft an den Küsten des Pazifiks.</label></li>' +
+        '<li><label><input type="radio" name="v" value="c">Die Erdbeben liegen vor allem in der Mitte der Kontinente.</label></li></ul>' +
+        '<div id="rm"></div><div class="knopfreihe"><button class="knopf" type="button" id="pruefen">Prüfen</button>' + vorlesenKnopf() + '</div>';
+    } else if (schritt === 2) {
+      h = kopf(2, "●●○", "F") + '<h1>Finde die Ursache</h1><p>Schalte unter der Karte die <b>Plattengrenzen</b> ein. Vergleiche sie mit den Bändern aus Erdbeben.</p>' +
+        '<p class="auftrag"><span class="op">Erkläre:</span> Warum liegen die Erdbeben in Bändern? Wähle den richtigen Satz.</p>' +
+        '<ul class="wahl" id="wahl">' +
+        '<li><label><input type="radio" name="v" value="a">Erdbeben entstehen dort, wo es auf der Erde besonders heiß ist.</label></li>' +
+        '<li><label><input type="radio" name="v" value="b">Erdbeben entstehen vor allem an Plattengrenzen. Dort stoßen Erdplatten zusammen, gleiten aneinander vorbei oder gehen auseinander.</label></li>' +
+        '<li><label><input type="radio" name="v" value="c">Erdbeben entstehen dort, wo viele Menschen wohnen und viel gebaut wird.</label></li></ul>' +
+        '<div id="rm"></div><div class="knopfreihe"><button class="knopf" type="button" id="pruefen">Prüfen</button>' + vorlesenKnopf() + '</div>';
+    } else if (schritt === 3) {
+      h = kopf(3, "●●●", "F–G") + '<h1>Wende es an</h1><p class="auftrag"><span class="op">Beurteile:</span> Wie hoch ist das Erdbebenrisiko an diesen vier Orten? Nutze die Karte.</p>' +
+        '<table class="orte-tabelle"><tbody>' + ORTE.map(function (o, i) {
+          return '<tr><th scope="row">' + o[0] + '</th><td><div class="segment" data-ort="' + i + '"><button type="button" value="hoch" aria-pressed="false">hoch</button><button type="button" value="gering" aria-pressed="false">gering</button></div></td></tr>';
+        }).join("") + '</tbody></table><div id="rm"></div><div class="knopfreihe"><button class="knopf" type="button" id="pruefen">Prüfen</button>' + vorlesenKnopf() + '</div>' +
+        '<details class="hilfe" style="margin-top:.5rem"><summary>Satzbausteine</summary><ul class="satzbausteine"><li>… liegt nah an / weit weg von einer Plattengrenze.</li><li>Auf der Karte sehe ich dort viele / wenige Erdbeben.</li><li>Deshalb ist das Risiko hoch / gering.</li></ul></details>';
+    } else {
+      h = '<div class="kopfzeile"><span>Ergebnis</span><span class="niveau">●●●</span></div><h1>Das hast du herausgefunden</h1>' +
+        '<div class="merksatz"><b>Merksatz:</b> Erdbeben sind nicht zufällig verteilt. Sie liegen in schmalen Bändern entlang der <b>Plattengrenzen</b>. Orte an einer Plattengrenze, wie Tokio oder Haiti, haben ein hohes Erdbebenrisiko.</div>' +
+        '<p><span class="op">Schreibe</span> den Merksatz in dein Heft. <span class="op">Begründe</span> darunter für einen Ort aus Schritt 4 deine Einschätzung in zwei Sätzen.</p>' +
+        '<p class="klein">Deine Vermutung am Anfang: ' + gewaehlt.join(", ") + '. Zusammen ' + gewaehlt.reduce(function (s, n) { return s + (zahl[n] || 0); }, 0) + ' Beben.</p>' +
+        '<div class="knopfreihe"><a class="knopf" href="' + A.link("geografie/klasse-7/risikoraeume/erdbeben-tokio-1/") + '">Weiter: Alarm für Tokio</a><button class="knopf leise" type="button" id="neu">Noch einmal</button></div>';
+    }
+    box.innerHTML = h;
+    binden();
+  }
+
+  function rueck(ok, text) { var r = document.getElementById("rm"); r.innerHTML = '<div class="rueck ' + (ok ? "richtig" : "falsch") + '"><b>' + (ok ? "Richtig." : "Noch nicht.") + '</b>' + text + '</div>'; }
+  function binden() {
+    var w = document.getElementById("weiter");
+    if (w) w.addEventListener("click", function () { schritt = 1; gBeben.setAttribute("visibility", "visible"); document.getElementById("karten-legende").hidden = false; zeigen(); });
+    var v = box.querySelector("[data-vorlesen]");
+    if (v) v.addEventListener("click", function () { A.vorlesen(box.querySelector(".auftrag").textContent + " " + [].map.call(box.querySelectorAll(".wahl label, .orte-tabelle th"), function (l) { return l.textContent; }).join(". ")); });
+    var n = document.getElementById("neu");
+    if (n) n.addEventListener("click", function () { location.reload(); });
+    [].forEach.call(box.querySelectorAll(".orte-tabelle .segment"), function (g) {
+      [].forEach.call(g.querySelectorAll("button"), function (b) { b.addEventListener("click", function () {
+        ergebnis[g.getAttribute("data-ort")] = b.value; [].forEach.call(g.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x === b); });
+      }); });
+    });
+    var p = document.getElementById("pruefen");
+    if (!p) return;
+    p.addEventListener("click", function () {
+      if (schritt === 1 || schritt === 2) {
+        var c = box.querySelector("input:checked");
+        if (!c) { rueck(false, "Wähle zuerst eine Antwort."); return; }
+        [].forEach.call(box.querySelectorAll(".wahl label"), function (l) { l.classList.remove("richtig", "falsch"); });
+        var ok = c.value === "b";
+        c.parentNode.classList.add(ok ? "richtig" : "falsch");
+        if (schritt === 1) rueck(ok, ok ? "Die Beben bilden lange Linien, zum Beispiel rund um den Pazifik. Man nennt das den Pazifischen Feuerring." : "Schau genau hin: Wo gibt es viele Kreise, wo gibt es keine? Folge den Kreisen mit dem Finger.");
+        else rueck(ok, ok ? "Die Bänder aus Erdbeben folgen den Plattengrenzen fast genau." : "Vergleiche die gestrichelten Linien mit den Kreisen. Wo liegen beide übereinander?");
+        if (ok) { p.textContent = "Weiter"; p.onclick = function () { schritt++; if (schritt === 2) document.getElementById("platten-knopf").hidden = false; zeigen(); }; }
+      } else if (schritt === 3) {
+        var fehlt = ORTE.some(function (o, i) { return !ergebnis[i]; });
+        if (fehlt) { rueck(false, "Entscheide dich für jeden Ort."); return; }
+        var falsch = ORTE.filter(function (o, i) { return ergebnis[i] !== o[1]; });
+        rueck(!falsch.length, ORTE.map(function (o, i) { return (ergebnis[i] === o[1] ? "✓ " : "✗ ") + "<b>" + o[0] + ":</b> " + o[2]; }).join("<br>"));
+        if (!document.getElementById("ergebnis-knopf")) {
+          var e = document.createElement("button"); e.type = "button"; e.className = "knopf"; e.id = "ergebnis-knopf"; e.textContent = "Zum Ergebnis";
+          e.addEventListener("click", function () { schritt = 4; zeigen(); });
+          p.parentNode.insertBefore(e, p.nextSibling); p.className = "knopf leise"; p.textContent = "Noch einmal prüfen";
+        }
+      }
+    });
+  }
+  var pk = document.getElementById("platten-knopf");
+  pk.addEventListener("click", function () {
+    var an = pk.getAttribute("aria-pressed") !== "true";
+    pk.setAttribute("aria-pressed", an); pk.textContent = an ? "Plattengrenzen ausblenden" : "Plattengrenzen zeigen";
+    gPlatten.setAttribute("visibility", an ? "visible" : "hidden"); document.getElementById("legende-platten").hidden = !an;
+  });
+  var gOrte = null;
+  var _zeigen = zeigen;
+  zeigen = function () {
+    _zeigen();
+    if (schritt >= 3 && !gOrte) gOrte = A.orte(k, D.orte.filter(function (o) { return ["Tokio", "Haiti", "Ätna", "Berlin"].indexOf(o.n) >= 0; }), function () {});
+  };
+  zeigen();
+})();
+</script>
+</body>
+</html>

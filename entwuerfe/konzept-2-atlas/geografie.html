@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Geografie · Lernportal (Entwurf 2: Atlas)</title>
+<link rel="stylesheet" href="atlas.css">
+<style>
+  /* Fachseite Geografie: Ordnung nach Raum und Maßstabsebene (lokal, regional, global) */
+  .geo-kopf { padding: 2.5rem 0 1rem; display: grid; grid-template-columns: 1fr; grid-gap: 1rem 3rem; }
+  .geo-kopf h1 { margin: 0; }
+  @media (min-width: 60rem) { .geo-kopf { grid-template-columns: 6fr 5fr; padding-top: 4rem; align-items: end; } }
+  .band img { width: 100%; height: 11rem; object-fit: cover; }
+  @media (min-width: 60rem) { .band img { height: 16rem; } }
+
+  .ebenen-blatt { display: grid; grid-template-columns: 1fr; grid-gap: 1.5rem 2.5rem; margin-top: 3.5rem; }
+  @media (min-width: 60rem) { .ebenen-blatt { grid-template-columns: 1fr 19rem; } }
+  .schalter { border: 0; padding: 0; margin: 0 0 1rem; }
+  .schalter legend { font-weight: 700; margin-bottom: .4rem; }
+  .schalter label { display: flex; align-items: center; min-height: 44px; border-bottom: 1px solid var(--linie); cursor: pointer; }
+  .schalter input { width: 1.25rem; height: 1.25rem; margin: 0 .6rem 0 0; accent-color: #8F4E2E; }
+  .schalter .nr { font-family: var(--serif); color: var(--geo-text); width: 2.2rem; }
+  .ortsregister { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  .ortsregister th { text-align: left; font-weight: 700; font-size: .8rem; color: var(--tinte-2); border-bottom: 1px solid var(--linie-stark); padding: .3rem .4rem .3rem 0; }
+  .ortsregister td { border-bottom: 1px solid var(--linie); padding: .45rem .4rem .45rem 0; vertical-align: top; }
+  .ortsregister tr.aus { display: none; }
+  .ortsregister tr.gewaehlt td { background: var(--geo-flaeche); }
+  .ortsregister button { background: none; border: 0; padding: 0; cursor: pointer; text-align: left; font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--tinte); text-decoration: underline; text-underline-offset: .18em; min-height: 32px; }
+
+  .ebene { margin-top: 5rem; }
+  .ebene-kopf { display: grid; grid-template-columns: 1fr; grid-gap: .5rem 3rem; border-top: 3px solid var(--geo); padding-top: 1rem; margin-bottom: 2rem; }
+  @media (min-width: 60rem) { .ebene-kopf { grid-template-columns: 5fr 7fr; } }
+  .ebene-kopf .massstabsebene { font-size: .9rem; font-weight: 700; color: var(--geo-text); margin: 0 0 .3rem; }
+  .tf-block { display: grid; grid-template-columns: 1fr; grid-gap: 1.5rem 3rem; margin-bottom: 3rem; }
+  @media (min-width: 60rem) { .tf-block { grid-template-columns: 5fr 7fr; } .tf-block.umgekehrt > :first-child { order: 2; } }
+  .tf-block h3 { font-size: 1.5rem; margin-bottom: .2rem; }
+  .tf-block .rlp { font-size: .85rem; color: var(--tinte-2); margin: 0 0 .8rem; }
+  .tf-block figure img { width: 100%; height: 15rem; object-fit: cover; }
+  .reihe-titel { font-family: var(--schrift); font-size: 1rem; font-weight: 700; margin: 1.25rem 0 .4rem; color: var(--tinte-2); }
+  .reihe-titel:first-child { margin-top: 0; }
+  .strom-legende { list-style: none; padding: 0; margin: .3rem 0 0; font-size: .85rem; display: flex; flex-wrap: wrap; }
+  .strom-legende li { margin-right: 1.2rem; display: flex; align-items: center; }
+  .strom-legende svg { width: 28px; height: 10px; margin-right: .4rem; display: inline-block; }
+  .diagramm .wind { stroke: var(--tinte); stroke-width: 2.5; fill: none; }
+  .diagramm .sonne { stroke: var(--geo); stroke-width: 2; fill: none; stroke-dasharray: 5 3; }
+  .diagramm .fossil { stroke: var(--tinte-2); stroke-width: 1.25; fill: none; }
+  .diagramm .flaute { fill: var(--geo-flaeche); }
+</style>
+</head>
+<body class="geo">
+<a class="sr" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf"><div class="blatt">
+  <a class="marke" href="index.html"><b>Lernportal</b><span>Atlas für Biologie und Geografie · Klasse 7 bis 10</span></a>
+  <nav class="nav" aria-label="Hauptnavigation">
+    <a href="index.html">Start</a><a href="biologie.html">Biologie</a><a href="geografie.html" aria-current="page">Geografie</a><a href="klimawandel.html">Themen entdecken</a><a href="https://phenox95.github.io/lernportal/begriffe/">Begriffe</a>
+  </nav>
+  <a class="knopf-text ab-tablet" href="register.html">Register</a>
+  <button class="knopf-text" id="lesen-knopf" type="button" aria-expanded="false" aria-controls="lesen-feld">Lesen</button>
+  <button class="knopf-text nur-mobil" id="menue-knopf" type="button" aria-expanded="false" aria-controls="menue-blatt">Menü</button>
+</div></header>
+<div class="menue-blatt" id="menue-blatt"><div class="blatt"><ol>
+  <li><a href="index.html">Start</a></li><li><a href="biologie.html">Biologie</a></li><li><a href="geografie.html">Geografie</a></li>
+  <li><a href="klimawandel.html">Themen entdecken</a></li><li><a href="https://phenox95.github.io/lernportal/begriffe/">Begriffe</a></li><li><a href="register.html">Register aller Materialien</a></li>
+  <li class="gruppe">Beikarten</li>
+  <li><a href="https://phenox95.github.io/lernportal/bne/">Nachhaltigkeit</a></li><li><a href="https://phenox95.github.io/lernportal/nachrichten/">Nachrichten</a></li><li><a href="https://phenox95.github.io/lernportal/fakten/">Fakten-Check</a></li><li><a href="https://phenox95.github.io/lernportal/kalender/">Kalender</a></li>
+</ol></div></div>
+<div class="lesen-feld" id="lesen-feld" role="region" aria-label="Lesemodus"><div class="blatt">
+  <fieldset><legend>Schriftgröße</legend><div class="segment" data-pref="groesse"><button type="button" value="1">A</button><button type="button" value="2">A+</button><button type="button" value="3">A++</button></div></fieldset>
+  <fieldset><legend>Zeilenabstand</legend><div class="segment" data-pref="zeile"><button type="button" value="normal">Normal</button><button type="button" value="weit">Weit</button></div></fieldset>
+  <fieldset><legend>Schrift</legend><div class="segment" data-pref="schrift"><button type="button" value="zwei">Mit Serifen</button><button type="button" value="einheitlich">Nur Andika</button></div></fieldset>
+  <fieldset><legend>Darstellung</legend><div class="segment" data-pref="kontrast"><button type="button" value="papier">Papier</button><button type="button" value="hoch">Hoher Kontrast</button><button type="button" value="dunkel">Dunkel</button></div></fieldset>
+</div></div>
+
+
+<main id="inhalt" class="blatt">
+  <div class="blattleiste"><span><b>Geografie</b> · Blatt G · geordnet nach Raum</span><span>Klasse 7 bis 10 · 8 Themenfelder</span></div>
+
+  <section class="geo-kopf">
+    <h1>Geografie</h1>
+    <p class="vorspann" style="margin:0">Vor der Haustür, in einer Region, auf der ganzen Welt: Geografie schaut auf Räume in verschiedenen Größen. Wir nennen das <b>Maßstabsebenen</b>.</p>
+  </section>
+  <figure class="band">
+    <img src="bilder/blue-marble-band.webp" width="1600" height="578" alt="Satellitenbild der ganzen Erde, flach ausgebreitet: grüne und braune Kontinente, blaue Ozeane, weiße Wolken und Eis.">
+    <figcaption><span class="nr">Abb. 1</span><span class="titel">Die Erde aus dem All, zusammengesetzt aus vielen Satellitenbildern</span>
+      <span class="quelle">„Blue Marble“, NASA Goddard Space Flight Center (Reto Stöckli, Robert Simmon), visibleearth.nasa.gov, gemeinfrei, Ausschnitt</span></figcaption>
+  </figure>
+
+  <section class="ebenen-blatt" aria-labelledby="karte-titel">
+    <figure>
+      <div class="kartenrahmen" id="rahmen-geo"><svg id="geokarte" role="group" aria-labelledby="karte-titel"></svg></div>
+      <p class="wisch-hinweis">Wische, um die ganze Karte zu sehen.</p>
+      <figcaption><span class="nr">Karte 2</span><span class="titel" id="karte-titel">Unsere Orte, nach Themenfeld ein- und ausblendbar</span>
+        <span class="quelle">Equal Earth, Küsten: Natural Earth, gemeinfrei</span></figcaption>
+    </figure>
+    <div>
+      <fieldset class="schalter" id="ebenen"><legend>Ebenen der Karte</legend></fieldset>
+      <table class="ortsregister" aria-label="Ortsregister">
+        <thead><tr><th scope="col">Ort</th><th scope="col">Feld</th><th scope="col">Thema</th></tr></thead>
+        <tbody id="ortsregister"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div id="ebenen-inhalt"></div>
+
+  <section class="ebene" aria-labelledby="flecken-titel">
+    <div class="ebene-kopf" style="border-top-style:dashed;border-top-color:var(--linie-stark)">
+      <div><p class="massstabsebene">Noch nicht kartiert</p><h2 id="flecken-titel">Weiße Flecken</h2></div>
+      <p id="flecken"></p>
+    </div>
+  </section>
+</main>
+<footer class="fuss"><div class="blatt">
+  <div><b>Entwurf 2 „Digitaler Wissensatlas“.</b> Prototyp, getrennt vom Lernportal. Inhalte und Links kommen aus dem echten Portal (Stand 16.12.2026). Schriften: Andika und Source Serif 4 (beide SIL Open Font License).</div>
+  <div><a href="register.html">Register aller Materialien</a><br><a href="https://phenox95.github.io/lernportal/hilfe/">Hilfe</a></div>
+  <div><a href="https://phenox95.github.io/lernportal/impressum/">Impressum</a><br><a href="https://phenox95.github.io/lernportal/datenschutz/">Datenschutz</a></div>
+</div></footer>
+<script src="daten.js"></script>
+<script src="atlas.js"></script>
+<script>
+(function () {
+  var D = window.ATLAS, A = window.Atlas, esc = A.esc, el = A.el;
+  var geo = D.materialien.filter(function (m) { return m.f === "Geografie"; });
+  var tf = {}; D.themenfelder.Geografie.forEach(function (t) { tf[t.nr] = t; });
+  var aktiv = { "3.1": true, "3.2": true, "3.5": true, "3.6": true, "3.7": true };
+
+  /* Karte mit Ebenen */
+  var svg = document.getElementById("geokarte");
+  var k = A.karte(svg, { planquadrate: true, rand: true, id: "geo" });
+  var gOrte = null, reg = document.getElementById("ortsregister");
+  function zeichne() {
+    if (gOrte) svg.removeChild(gOrte);
+    gOrte = A.orte(k, D.orte, waehle, function (o) { return aktiv[o.nr]; });
+    [].forEach.call(reg.querySelectorAll("tr"), function (tr) { tr.classList.toggle("aus", !aktiv[tr.getAttribute("data-nr")]); });
+  }
+  function waehle(o) {
+    [].forEach.call(reg.querySelectorAll("tr"), function (tr) { tr.classList.toggle("gewaehlt", tr.getAttribute("data-ort") === o.n); });
+    var ziel = document.getElementById("tf-" + o.nr); if (ziel) ziel.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  reg.innerHTML = D.orte.map(function (o) {
+    return '<tr data-nr="' + o.nr + '" data-ort="' + esc(o.n) + '"><td><button type="button">' + esc(o.n) + '</button></td><td><span class="fund">' + o.pq + '</span></td><td>' + esc(o.thema) + ' <span class="klein">(' + o.nr + ')</span></td></tr>';
+  }).join("");
+  [].forEach.call(reg.querySelectorAll("button"), function (b, i) { b.addEventListener("click", function () { waehle(D.orte[i]); }); });
+  var fs = document.getElementById("ebenen");
+  Object.keys(aktiv).forEach(function (nr) {
+    var lab = document.createElement("label");
+    lab.innerHTML = '<input type="checkbox" checked value="' + nr + '"><span class="nr">' + nr + '</span>' + esc(tf[nr].kurz);
+    lab.querySelector("input").addEventListener("change", function (e) { aktiv[nr] = e.target.checked; zeichne(); });
+    fs.appendChild(lab);
+  });
+  zeichne();
+  var rg = document.getElementById("rahmen-geo"); rg.scrollLeft = (rg.scrollWidth - rg.clientWidth) * 0.45;
+
+  /* Maßstabsebenen mit Themenfeldern */
+  var EBENEN = [
+    { name: "Lokal", titel: "Vor der Haustür", text: "Strom, Heizung, Verkehr: Hier geht es um Entscheidungen in Berlin und in Deutschland. Du kannst sie selbst beobachten.",
+      felder: [{ nr: "3.5", text: "Woher kommt unser Strom, wenn kein Wind weht? Du wertest echte Messwerte aus und beurteilst Lösungen für die Energiewende.", abb: "strom" }] },
+    { name: "Regional", titel: "Ein Raum, ein Risiko", text: "Ein Vulkan auf Sizilien, ein Monsun in Indien, ein Fluss in China: Du untersuchst, warum Menschen in Risikoräumen leben und wie sie sich schützen.",
+      felder: [{ nr: "3.1", text: "Warum bauen Menschen Wein an einem aktiven Vulkan an? Du erklärst Naturgefahren und vergleichst, wie gut Länder vorbereitet sind.", abb: "aetna" },
+               { nr: "3.2", text: "Zwei Familien, in Nigeria und in Berlin: Du liest Bevölkerungspyramiden und erklärst, warum Bevölkerungen wachsen oder schrumpfen.", umgekehrt: true }] },
+    { name: "Global", titel: "Die ganze Welt", text: "Eine Jacke reist um die Welt, Staaten verhandeln über das Klima: Du erkennst, wie Orte weltweit miteinander verbunden sind.",
+      felder: [{ nr: "3.6", text: "Wie verhandeln fast 200 Staaten über das Klima? Du prüfst Quellen und spielst eine Weltklimakonferenz nach.", thema: "klimawandel.html" },
+               { nr: "3.7", text: "Von der Baumwolle bis zum Altkleider-Container: Du verfolgst die Produktionskette einer Jacke und ordnest Folgen am Aralsee.", umgekehrt: true }] }
+  ];
+  var html = "";
+  EBENEN.forEach(function (e) {
+    html += '<section class="ebene"><div class="ebene-kopf"><div><p class="massstabsebene">Maßstabsebene: ' + e.name + '</p><h2>' + esc(e.titel) + '</h2></div><p class="vorspann" style="font-size:1.08em">' + esc(e.text) + '</p></div>';
+    e.felder.forEach(function (f) {
+      var t = tf[f.nr];
+      var ms = A.sortiert(geo.filter(function (m) { return m.tf === f.nr; }));
+      var haupt = ms.filter(function (m) { return m.a !== "Interaktives Suchsel"; }), such = ms.filter(function (m) { return m.a === "Interaktives Suchsel"; });
+      var reihen = {}; haupt.forEach(function (m) { var r = m.r || "Einzelne Stunden"; (reihen[r] = reihen[r] || []).push(m); });
+      var links = '<div><h3>' + esc(t.kurz) + '</h3><p class="rlp">Themenfeld ' + f.nr + ': ' + esc(t.t) + ' · Klasse ' + t.kl + '</p><p>' + esc(f.text) + '</p>';
+      if (f.thema) links += '<p><a class="knopf" href="' + f.thema + '">Themenübersicht öffnen</a></p>';
+      if (f.abb === "aetna") links += '<figure><img src="bilder/aetna.webp" alt="Kraterlandschaft am Ätna mit dunklen Lavafeldern." loading="lazy"><figcaption><span class="titel">Ätna, Silvestri-Krater</span><span class="quelle">Foto: Walter Isack, CC BY-SA 3.0 AT, Wikimedia Commons, Ausschnitt</span></figcaption></figure>';
+      if (f.abb === "strom") links += '<figure><svg id="strom" role="img" aria-labelledby="strom-cap"></svg><ul class="strom-legende" aria-hidden="true"><li><svg viewBox="0 0 28 10"><line x1="0" x2="28" y1="5" y2="5" class="wind" style="stroke:var(--tinte);stroke-width:2.5"/></svg>Wind</li><li><svg viewBox="0 0 28 10"><line x1="0" x2="28" y1="5" y2="5" style="stroke:var(--geo);stroke-width:2;stroke-dasharray:5 3"/></svg>Sonne</li><li><svg viewBox="0 0 28 10"><line x1="0" x2="28" y1="5" y2="5" style="stroke:var(--tinte-2);stroke-width:1.25"/></svg>Kohle und Gas</li><li><svg viewBox="0 0 28 10"><rect width="28" height="10" style="fill:var(--geo-flaeche)"/></svg>Wind und Sonne unter 6 GW</li></ul>' +
+        '<figcaption><span class="nr">Abb. 2</span><span class="titel" id="strom-cap">Strom in Deutschland, 3. bis 16. November 2026, in Gigawatt</span><span class="quelle">' + esc(D.strom.quelle) + '</span></figcaption></figure>';
+      links += '</div>';
+      var rechts = '<div id="tf-' + f.nr + '" style="scroll-margin-top:1rem">';
+      Object.keys(reihen).forEach(function (r) { rechts += '<h4 class="reihe-titel">Reihe: ' + esc(r) + ' (' + reihen[r].length + ')</h4>' + A.liste(reihen[r], { max: 4 }); });
+      if (such.length) rechts += '<details class="mehr"><summary>Dazu ' + such.length + ' Suchsel</summary>' + A.liste(such) + '</details>';
+      rechts += '</div>';
+      html += '<div class="tf-block' + (f.umgekehrt ? " umgekehrt" : "") + '">' + links + rechts + '</div>';
+    });
+    html += '</section>';
+  });
+  document.getElementById("ebenen-inhalt").innerHTML = html;
+
+  /* Abb. 2: Strom aus Wind, Sonne, Kohle und Gas (SMARD) */
+  var s = D.strom, sv = document.getElementById("strom");
+  if (sv) {
+    var W = 520, H = 230, l = 34, r = 8, t = 10, u = 26, n = s.zeit.length;
+    sv.setAttribute("viewBox", "0 0 " + W + " " + H); sv.setAttribute("class", "diagramm");
+    var X = function (i) { return l + i / (n - 1) * (W - l - r); }, Y = function (v) { return t + (1 - v / 45) * (H - t - u); };
+    for (var i = 0; i < n; i++) if (s.wind[i] + s.sonne[i] < 6) sv.appendChild(el("rect", { x: X(i) - 1.6, y: t, width: 3.2, height: H - t - u, "class": "flaute" }));
+    [0, 10, 20, 30, 40].forEach(function (v) { sv.appendChild(el("line", { x1: l, x2: W - r, y1: Y(v), y2: Y(v), "class": "hilfslinie" })); sv.appendChild(el("text", { x: l - 6, y: Y(v) + 4, "text-anchor": "end" }, v)); });
+    s.zeit.forEach(function (z, i) { if (z.slice(11, 13) === "01" && (+z.slice(8, 10)) % 3 === 0) sv.appendChild(el("text", { x: X(i), y: H - 8, "text-anchor": "middle" }, (+z.slice(8, 10)) + ".11.")); });
+    ["wind", "sonne", "fossil"].forEach(function (k) { sv.appendChild(el("path", { "class": k, d: s[k].map(function (v, i) { return (i ? "L" : "M") + X(i).toFixed(1) + "," + Y(v).toFixed(1); }).join("") })); });
+  }
+
+  /* Weiße Flecken */
+  document.getElementById("flecken").textContent = "Zu diesen Themenfeldern gibt es noch keine Stunde: " + D.themenfelder.Geografie.filter(function (t) {
+    return !geo.some(function (m) { return m.tf === t.nr; });
+  }).map(function (t) { return t.nr + " " + t.kurz + " (Klasse " + t.kl + ")"; }).join(", ") + ".";
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Klimawandel · Themen entdecken · Lernportal (Entwurf 2: Atlas)</title>
+<link rel="stylesheet" href="atlas.css">
+<style>
+  /* Themenübersicht: visuelles Inhaltsverzeichnis. Die Daten sind das Titelbild. */
+  .thema-kopf { display: grid; grid-template-columns: 1fr; grid-gap: 1rem 3rem; padding: 2.5rem 0 2rem; }
+  .thema-kopf h1 { margin: 0; }
+  @media (min-width: 60rem) { .thema-kopf { grid-template-columns: 6fr 5fr; padding-top: 4rem; align-items: end; } }
+  .streifen-wrap { position: relative; }
+  #streifen { width: 100%; height: 9rem; display: block; }
+  @media (min-width: 60rem) { #streifen { height: 15rem; } }
+  .streifen-achse { display: flex; justify-content: space-between; font-size: .85rem; color: var(--tinte-2); padding-top: .3rem; font-variant-numeric: tabular-nums; }
+  .skala { display: flex; align-items: center; font-size: .85rem; margin-top: .4rem; }
+  .skala i { display: inline-block; width: 9rem; height: .7rem; margin: 0 .5rem; border: 1px solid var(--linie-stark);
+    background: #46616B; background: linear-gradient(90deg, #46616B, #8498A0, #F3F0E8, #B56F4C, #8F4E2E); }
+
+  .tafeln { display: grid; grid-template-columns: 1fr; grid-gap: 2.5rem; margin-top: 4rem; }
+  @media (min-width: 60rem) { .tafeln { grid-template-columns: 1fr 1fr 1fr; } }
+  .tafel h3 { font-size: 1.15rem; margin-bottom: .3rem; }
+  .lies-so { font-size: .9rem; border-left: 3px solid var(--klima); padding-left: .6rem; margin: .5rem 0 0; }
+  .diagramm .kurve.zwei { stroke: var(--klima-text); stroke-dasharray: 5 3; }
+
+  .kette { margin-top: 5rem; }
+  .kette-raster { display: grid; grid-template-columns: 1fr; grid-gap: 0; border-top: 1px solid var(--linie-stark); }
+  @media (min-width: 60rem) { .kette-raster { grid-template-columns: repeat(4, 1fr); } }
+  .glied { padding: 1.25rem 1.25rem 1.5rem 0; border-bottom: 1px solid var(--linie); position: relative; }
+  @media (min-width: 60rem) {
+    .glied { border-bottom: 0; border-right: 1px solid var(--linie); padding: 1.25rem 1.25rem 1.5rem; }
+    .glied:first-child { padding-left: 0; } .glied:last-child { border-right: 0; }
+    .glied::after { content: "→"; position: absolute; right: -.55rem; top: 1.1rem; background: var(--papier); font-size: 1.1rem; line-height: 1; padding: .1rem 0; }
+    .glied:last-child::after { display: none; }
+  }
+  .glied .schritt { font-family: var(--serif); font-size: 2.4rem; line-height: 1; color: var(--klima-text); }
+  .glied h3 { margin: .4rem 0 .3rem; font-size: 1.3rem; }
+  .glied .frage { font-size: .95rem; color: var(--tinte-2); min-height: 3em; }
+  .glied .mliste a { grid-template-columns: 1.1rem 1fr; }
+  .glied .mliste .mz { grid-column: 2; text-align: left; }
+  .glied .fleck { font-size: .9rem; border: 1px dashed var(--linie-stark); padding: .6rem .7rem; }
+
+  .unten { display: grid; grid-template-columns: 1fr; grid-gap: 3rem 4rem; margin-top: 5rem; }
+  @media (min-width: 60rem) { .unten { grid-template-columns: 7fr 5fr; } }
+  .begriffe { -webkit-columns: 2 16rem; columns: 2 16rem; -webkit-column-gap: 2.5rem; column-gap: 2.5rem; margin: 0; border-top: 1px solid var(--linie-stark); padding-top: .75rem; }
+  .begriffe div { -webkit-column-break-inside: avoid; break-inside: avoid; padding: .45rem 0; border-bottom: 1px solid var(--linie); }
+  .begriffe dt { font-weight: 700; }
+  .begriffe dd { margin: 0; font-size: .95em; }
+  .bezug { border-top: 3px solid var(--bio); padding-top: .75rem; margin-top: 2.5rem; }
+  .bezug .klein b { color: var(--bio-text); }
+</style>
+</head>
+<body class="klima">
+<a class="sr" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf"><div class="blatt">
+  <a class="marke" href="index.html"><b>Lernportal</b><span>Atlas für Biologie und Geografie · Klasse 7 bis 10</span></a>
+  <nav class="nav" aria-label="Hauptnavigation">
+    <a href="index.html">Start</a><a href="biologie.html">Biologie</a><a href="geografie.html">Geografie</a><a href="klimawandel.html" aria-current="page">Themen entdecken</a><a href="https://phenox95.github.io/lernportal/begriffe/">Begriffe</a>
+  </nav>
+  <a class="knopf-text ab-tablet" href="register.html">Register</a>
+  <button class="knopf-text" id="lesen-knopf" type="button" aria-expanded="false" aria-controls="lesen-feld">Lesen</button>
+  <button class="knopf-text nur-mobil" id="menue-knopf" type="button" aria-expanded="false" aria-controls="menue-blatt">Menü</button>
+</div></header>
+<div class="menue-blatt" id="menue-blatt"><div class="blatt"><ol>
+  <li><a href="index.html">Start</a></li><li><a href="biologie.html">Biologie</a></li><li><a href="geografie.html">Geografie</a></li>
+  <li><a href="klimawandel.html">Themen entdecken</a></li><li><a href="https://phenox95.github.io/lernportal/begriffe/">Begriffe</a></li><li><a href="register.html">Register aller Materialien</a></li>
+  <li class="gruppe">Beikarten</li>
+  <li><a href="https://phenox95.github.io/lernportal/bne/">Nachhaltigkeit</a></li><li><a href="https://phenox95.github.io/lernportal/nachrichten/">Nachrichten</a></li><li><a href="https://phenox95.github.io/lernportal/fakten/">Fakten-Check</a></li><li><a href="https://phenox95.github.io/lernportal/kalender/">Kalender</a></li>
+</ol></div></div>
+<div class="lesen-feld" id="lesen-feld" role="region" aria-label="Lesemodus"><div class="blatt">
+  <fieldset><legend>Schriftgröße</legend><div class="segment" data-pref="groesse"><button type="button" value="1">A</button><button type="button" value="2">A+</button><button type="button" value="3">A++</button></div></fieldset>
+  <fieldset><legend>Zeilenabstand</legend><div class="segment" data-pref="zeile"><button type="button" value="normal">Normal</button><button type="button" value="weit">Weit</button></div></fieldset>
+  <fieldset><legend>Schrift</legend><div class="segment" data-pref="schrift"><button type="button" value="zwei">Mit Serifen</button><button type="button" value="einheitlich">Nur Andika</button></div></fieldset>
+  <fieldset><legend>Darstellung</legend><div class="segment" data-pref="kontrast"><button type="button" value="papier">Papier</button><button type="button" value="hoch">Hoher Kontrast</button><button type="button" value="dunkel">Dunkel</button></div></fieldset>
+</div></div>
+
+
+<main id="inhalt" class="blatt">
+  <div class="blattleiste"><span><b>Themen entdecken</b> · Geografie 3.6 · Klasse 9 und 10</span><span>Verbindung zu Biologie 3.1</span></div>
+
+  <section class="thema-kopf">
+    <div>
+      <p class="klein" style="margin:0 0 .5rem">Themenfeld 3.6: Klimawandel und Klimaschutz als Beispiel für internationale Konflikte und Konfliktlösungen</p>
+      <h1>Klimawandel</h1>
+    </div>
+    <p class="vorspann" style="margin:0">Die Erde wird wärmer. Das zeigen Messungen seit fast 150 Jahren. Hier siehst du, was die Forschung misst, welche Folgen das hat und wie Staaten darüber streiten.</p>
+  </section>
+
+  <figure class="streifen-wrap">
+    <svg id="streifen" preserveAspectRatio="none" role="img" aria-labelledby="streifen-cap"></svg>
+    <div class="streifen-achse" aria-hidden="true"><span>1880</span><span>1920</span><span>1960</span><span>2000</span><span>2025</span></div>
+    <div class="skala" aria-hidden="true">kälter <i></i> wärmer als 1951 bis 1980</div>
+    <figcaption><span class="nr">Abb. 1</span><span class="titel" id="streifen-cap">Ein Streifen für jedes Jahr von 1880 bis 2025: weltweite Temperatur an Land und auf dem Meer</span>
+      <span class="quelle">Daten: NASA GISS, GISTEMP v4, Abweichung vom Mittel 1951 bis 1980, gemeinfrei; Aufbereitung datasets/global-temp (CC BY 4.0). Darstellung nach der Idee der „Warming Stripes“ von Ed Hawkins.</span></figcaption>
+  </figure>
+
+  <section class="tafeln" aria-label="Messreihen">
+    <figure class="tafel">
+      <h3>Mehr CO₂ in der Luft</h3>
+      <svg id="d-co2" role="img" aria-labelledby="co2-cap"></svg>
+      <p class="lies-so"><b>Lies so:</b> 1959 waren es 316 Teile pro Million (ppm). 2025 waren es 427.</p>
+      <figcaption><span class="nr">Abb. 2</span><span class="titel" id="co2-cap">CO₂ in der Luft am Mauna Loa (Hawaii), Jahresmittel in ppm</span><span class="quelle">NOAA Global Monitoring Laboratory, gemeinfrei; Aufbereitung datasets/co2-ppm</span></figcaption>
+    </figure>
+    <figure class="tafel">
+      <h3>Es wird wärmer</h3>
+      <svg id="d-temp" role="img" aria-labelledby="temp-cap"></svg>
+      <p class="lies-so"><b>Lies so:</b> Die Null ist das Mittel von 1951 bis 1980. 2024 lag die Welt 1,28 °C darüber.</p>
+      <figcaption><span class="nr">Abb. 3</span><span class="titel" id="temp-cap">Abweichung der Welttemperatur in °C</span><span class="quelle">NASA GISS, GISTEMP v4, gemeinfrei</span></figcaption>
+    </figure>
+    <figure class="tafel">
+      <h3>Das Meer steigt</h3>
+      <svg id="d-meer" role="img" aria-labelledby="meer-cap"></svg>
+      <p class="lies-so"><b>Lies so:</b> Seit 1880 ist der Meeresspiegel um mehr als 20 Zentimeter gestiegen.</p>
+      <figcaption><span class="nr">Abb. 4</span><span class="titel" id="meer-cap">Meeresspiegel weltweit in mm, verglichen mit 1880</span><span class="quelle">US EPA mit Daten von CSIRO (bis 2013, durchgezogen) und NOAA (Satelliten ab 1993, gestrichelt); Aufbereitung datasets/sea-level-rise (PDDL 1.0)</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="kette" aria-labelledby="kette-titel">
+    <h2 id="kette-titel">Das Thema in vier Schritten</h2>
+    <p>Lies von links nach rechts. Jeder Schritt baut auf dem vorigen auf. Du kannst aber auch direkt einsteigen.</p>
+    <div class="kette-raster" id="kette"></div>
+  </section>
+
+  <section class="unten">
+    <div>
+      <h2>Begriffe zum Thema</h2>
+      <p class="klein">Aus den geprüften Begriffslisten der Materialien „Klimawandel: Fakten, Mythen, Gespräche“ und „Mini-COP31“.</p>
+      <dl class="begriffe" id="begriffe"></dl>
+      <p style="margin-top:1rem"><a href="https://phenox95.github.io/lernportal/begriffe/?fach=Geografie&amp;nr=3.6">Begriffe üben</a></p>
+    </div>
+    <aside>
+      <h2>Beikarte: COP31</h2>
+      <figure>
+        <svg id="beikarte" role="img" aria-labelledby="beikarte-cap"></svg>
+        <figcaption><span class="nr">Karte 3</span><span class="titel" id="beikarte-cap">Antalya (Türkei), Ort der Weltklimakonferenz im November 2026</span><span class="quelle">Equal Earth, Natural Earth, gemeinfrei</span></figcaption>
+      </figure>
+      <p style="margin-top:1rem" id="cop-meldung"></p>
+      <div class="bezug">
+        <p class="klein"><b>Verbindung zu Biologie 3.1: Die Zelle</b></p>
+        <p>Fotosynthese und Kohlenstoffkreislauf: Pflanzen nehmen CO₂ auf, der Klimawandel verändert die Bedingungen.</p>
+        <p><a href="biologie.html#tf-3.1">Zur Zelle in Biologie</a></p>
+      </div>
+    </aside>
+  </section>
+</main>
+<footer class="fuss"><div class="blatt">
+  <div><b>Entwurf 2 „Digitaler Wissensatlas“.</b> Prototyp, getrennt vom Lernportal. Inhalte und Links kommen aus dem echten Portal (Stand 16.12.2026). Schriften: Andika und Source Serif 4 (beide SIL Open Font License).</div>
+  <div><a href="register.html">Register aller Materialien</a><br><a href="https://phenox95.github.io/lernportal/hilfe/">Hilfe</a></div>
+  <div><a href="https://phenox95.github.io/lernportal/impressum/">Impressum</a><br><a href="https://phenox95.github.io/lernportal/datenschutz/">Datenschutz</a></div>
+</div></footer>
+<script src="daten.js"></script>
+<script src="atlas.js"></script>
+<script>
+(function () {
+  var D = window.ATLAS, A = window.Atlas, esc = A.esc, el = A.el;
+
+  /* Abb. 1: Streifen. Farbskala aus den Atlasfarben: Blaugrau (kälter) – Papier – Terrakotta (wärmer) */
+  var stufen = [[70, 97, 107], [132, 152, 160], [243, 240, 232], [181, 111, 76], [143, 78, 46]];
+  function farbe(t) {
+    t = Math.max(0, Math.min(1, t)); var x = t * (stufen.length - 1), i = Math.min(stufen.length - 2, Math.floor(x)), f = x - i;
+    return "rgb(" + [0, 1, 2].map(function (c) { return Math.round(stufen[i][c] + (stufen[i + 1][c] - stufen[i][c]) * f); }).join(",") + ")";
+  }
+  var sv = document.getElementById("streifen"), T = D.temp, n = T.length;
+  sv.setAttribute("viewBox", "0 0 " + n + " 10");
+  T.forEach(function (p, i) {
+    var r = el("rect", { x: i, y: 0, width: 1.05, height: 10, fill: farbe((p[1] + 0.6) / 1.9) });
+    r.appendChild(el("title", {}, p[0] + ": " + (p[1] > 0 ? "+" : "") + A.zahl(p[1], 2) + " °C"));
+    sv.appendChild(r);
+  });
+
+  /* Abb. 2 bis 4 */
+  A.linie(document.getElementById("d-co2"), [{ werte: D.co2, klasse: "fach", ende: "427" }],
+    { w: 360, h: 200, x0: 1955, x1: 2025, y0: 300, y1: 440, xTicks: [1960, 1990, 2020], yTicks: [300, 340, 380, 420], yFormat: String });
+  A.linie(document.getElementById("d-temp"), [{ werte: T, klasse: "fach", ende: "+1,28 °C (2024)" }],
+    { w: 360, h: 200, x0: 1880, x1: 2025, y0: -0.6, y1: 1.4, xTicks: [1880, 1950, 2020], yTicks: [-0.5, 0, 0.5, 1], yFormat: function (v) { return (v > 0 ? "+" : "") + A.zahl(v); } });
+  var M = D.meer.werte;
+  var t2024 = T.filter(function (p) { return p[0] === 2024; })[0];
+  A.linie(document.getElementById("d-meer"), [
+      { werte: M.filter(function (r) { return r[1] != null; }).map(function (r) { return [r[0], r[1]]; }), klasse: "fach" },
+      { werte: M.filter(function (r) { return r[4] != null; }).map(function (r) { return [r[0], r[4]]; }), klasse: "zwei", ende: "259 mm" }],
+    { w: 360, h: 200, x0: 1880, x1: 2025, y0: -20, y1: 280, xTicks: [1880, 1950, 2020], yTicks: [0, 100, 200], yFormat: String });
+
+  /* Vier Schritte mit echten Materialien */
+  var KETTE = [
+    { t: "Ursachen", f: "Warum wird es wärmer, und wem kann ich glauben?", p: ["geografie/klasse-9/klimawandel/klima-info/", "geografie/klasse-9/klimawandel/quellen-pruefen/"] },
+    { t: "Folgen", f: "Was bedeutet die Erwärmung für Menschen und Räume?", p: [], fleck: "Noch kein eigenes Material. Nutze Abb. 4 und die Reihe Risikoräume in Klasse 7." },
+    { t: "Konflikte", f: "Warum ist es so schwer, sich weltweit zu einigen?", p: ["geografie/klasse-9/klimawandel/mini-cop31/", "geografie/klasse-10/globalisierung/weltklimakonferenz-cop31/"] },
+    { t: "Lösungen", f: "Was können Staaten, Städte und wir selbst tun?", p: ["geografie/klasse-9/ressourcen/erneuerbare-energien/", "geografie/klasse-9/ressourcen/dunkelflaute/", "geografie/klasse-9/ressourcen/e-fuels/", "geografie/klasse-9/klimawandel/escape-climate-change/"] }
+  ];
+  document.getElementById("kette").innerHTML = KETTE.map(function (g, i) {
+    var ms = g.p.map(A.material).filter(Boolean);
+    return '<div class="glied"><div class="schritt">' + (i + 1) + '</div><h3>' + g.t + '</h3><p class="frage">' + esc(g.f) + '</p>' +
+      (ms.length ? A.liste(ms) : '<p class="fleck">' + esc(g.fleck) + '</p>') + '</div>';
+  }).join("");
+
+  /* Begriffe, alphabetisch */
+  var B = D.begriffeKlima.slice().sort(function (a, b) { return a[0].localeCompare(b[0], "de"); });
+  document.getElementById("begriffe").innerHTML = B.map(function (b) { return '<div><dt>' + esc(b[0]) + '</dt><dd>' + esc(b[1]) + '</dd></div>'; }).join("");
+
+  /* Beikarte */
+  var ant = D.orte.filter(function (o) { return o.n === "Antalya"; })[0];
+  var k = A.karte(document.getElementById("beikarte"), { id: "bei", ausschnitt: [ant.x - 75, ant.y - 45, 150, 90] });
+  A.orte(k, D.orte.filter(function (o) { return o.n === "Antalya"; }), function () { location.href = A.link("geografie/klasse-9/klimawandel/mini-cop31/"); });
+  var cop = D.nachrichten.filter(function (n) { return /COP31/.test(n.t); })[0];
+  if (cop) document.getElementById("cop-meldung").innerHTML = '<span class="klein">Meldung vom 22.11.2026, ' + esc(cop.q) + ':</span><br><a href="' + esc(cop.l) + '">' + esc(cop.t) + '</a>';
+})();
+</script>
+</body>
+</html>
