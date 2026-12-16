@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Biologie · Lernportal (Entwurf 2: Atlas)</title>
+<link rel="stylesheet" href="atlas.css">
+<style>
+  /* Fachseite Biologie: Ordnung nach Größe. Links eine senkrechte Maßstabsleiste,
+     die beim Lesen mitläuft und zeigt, in welcher Größenordnung du gerade bist. */
+  .bio-kopf { display: grid; grid-template-columns: 1fr; grid-gap: 1.5rem 3rem; padding: 2.5rem 0 3rem; border-bottom: 1px solid var(--linie-stark); }
+  .bio-kopf h1 { margin: 0 0 1rem; }
+  .bio-kopf figure img { width: 100%; max-width: 22rem; height: auto; }
+  @media (min-width: 60rem) { .bio-kopf { grid-template-columns: 7fr 4fr; padding-top: 4rem; } .bio-kopf figure { justify-self: end; } }
+
+  .zoom { display: grid; grid-template-columns: 1fr; grid-gap: 0 3rem; }
+  @media (min-width: 60rem) { .zoom { grid-template-columns: 9rem 1fr; } }
+  .leiter { position: -webkit-sticky; position: sticky; top: 0; z-index: 3; background: var(--papier); border-bottom: 1px solid var(--linie-stark); margin: 0 calc(-1 * var(--rand)); padding: 0 var(--rand); overflow-x: auto; }
+  .leiter ol { display: flex; border-left: 0 !important; padding: 0 !important; }
+  .leiter li { padding: .5rem 1rem .5rem 0 !important; white-space: nowrap; }
+  .leiter li::before { display: none; }
+  .leiter li.aktiv::after { left: auto !important; right: .3rem; top: .4rem !important; }
+  .leiter li.aktiv { box-shadow: inset 0 -3px 0 var(--bio); }
+  @media (min-width: 60rem) {
+    .leiter { margin: 0; padding: 0; border-bottom: 0; overflow: visible; }
+    .leiter ol { display: block; border-left: 1px solid var(--tinte) !important; padding: 0 0 0 1rem !important; }
+    .leiter li { padding: .55rem 0 !important; white-space: normal; }
+    .leiter li::before { display: block; }
+    .leiter li.aktiv { box-shadow: none; }
+    .leiter li.aktiv::after { left: -1.33rem !important; right: auto; top: .8rem !important; }
+    .leiter { top: 1rem; align-self: start; padding-top: 2rem; }
+  }
+  .leiter ol { list-style: none; margin: 0; padding: 0 0 0 1rem; border-left: 1px solid var(--tinte); position: relative; }
+  .leiter li { position: relative; padding: .55rem 0; font-size: .85rem; color: var(--tinte-2); }
+  .leiter li::before { content: ""; position: absolute; left: -1rem; top: 1.05rem; width: .6rem; border-top: 1px solid var(--tinte); }
+  .leiter a { color: var(--tinte-2); text-decoration: none; display: block; }
+  .leiter .exp { font-variant-numeric: tabular-nums; display: block; color: var(--tinte); }
+  .leiter li.aktiv a { color: var(--tinte); font-weight: 700; }
+  .leiter li.aktiv::after { content: ""; position: absolute; left: -1.33rem; top: .8rem; width: .6rem; height: .6rem; background: var(--bio); border-radius: 50%; }
+
+  .stufe { padding: 3rem 0 3.5rem; border-bottom: 1px solid var(--linie-stark); scroll-margin-top: 1rem; }
+  .stufe-kopf { display: grid; grid-template-columns: 1fr; grid-gap: .5rem 2.5rem; margin-bottom: 1.5rem; }
+  @media (min-width: 50rem) { .stufe-kopf { grid-template-columns: 1fr 1fr; } }
+  .groesse { font-size: .9rem; color: var(--bio-text); font-weight: 700; margin: 0 0 .3rem; }
+  .stufe h2 { margin-bottom: .3rem; }
+  .rlp { font-size: .85rem; color: var(--tinte-2); margin: 0; }
+  .einstieg { margin-top: 1rem; }
+  .stufe-bild img { width: 100%; height: 16rem; object-fit: cover; }
+  .zahlbild { border-top: 3px solid var(--bio); padding-top: .5rem; }
+  .zahlbild .zahl { font-family: var(--serif); font-size: 5rem; line-height: 1; font-weight: 600; color: var(--bio-text); font-variant-numeric: lining-nums; }
+  .zahlbild p { margin: .5rem 0 0; }
+  .reihe-titel { font-family: var(--schrift); font-size: 1rem; font-weight: 700; margin: 1.5rem 0 .5rem; color: var(--tinte-2); }
+
+  .flecken { margin-top: 3rem; padding: 1.25rem; border: 1px dashed var(--linie-stark);
+    background-image: repeating-linear-gradient(135deg, transparent 0 9px, rgba(37,41,35,.06) 9px 10px); }
+  .flecken h2 { font-size: 1.5rem; }
+  .flecken ul { margin: 0; padding-left: 1.2rem; }
+</style>
+</head>
+<body class="bio">
+<a class="sr" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf"><div class="blatt">
+  <a class="marke" href="index.html"><b>Lernportal</b><span>Atlas für Biologie und Geografie · Klasse 7 bis 10</span></a>
+  <nav class="nav" aria-label="Hauptnavigation">
+    <a href="index.html">Start</a><a href="biologie.html" aria-current="page">Biologie</a><a href="geografie.html">Geografie</a><a href="klimawandel.html">Themen entdecken</a><a href="https://phenox95.github.io/lernportal/begriffe/">Begriffe</a>
+  </nav>
+  <a class="knopf-text ab-tablet" href="register.html">Register</a>
+  <button class="knopf-text" id="lesen-knopf" type="button" aria-expanded="false" aria-controls="lesen-feld">Lesen</button>
+  <button class="knopf-text nur-mobil" id="menue-knopf" type="button" aria-expanded="false" aria-controls="menue-blatt">Menü</button>
+</div></header>
+<div class="menue-blatt" id="menue-blatt"><div class="blatt"><ol>
+  <li><a href="index.html">Start</a></li><li><a href="biologie.html">Biologie</a></li><li><a href="geografie.html">Geografie</a></li>
+  <li><a href="klimawandel.html">Themen entdecken</a></li><li><a href="https://phenox95.github.io/lernportal/begriffe/">Begriffe</a></li><li><a href="register.html">Register aller Materialien</a></li>
+  <li class="gruppe">Beikarten</li>
+  <li><a href="https://phenox95.github.io/lernportal/bne/">Nachhaltigkeit</a></li><li><a href="https://phenox95.github.io/lernportal/nachrichten/">Nachrichten</a></li><li><a href="https://phenox95.github.io/lernportal/fakten/">Fakten-Check</a></li><li><a href="https://phenox95.github.io/lernportal/kalender/">Kalender</a></li>
+</ol></div></div>
+<div class="lesen-feld" id="lesen-feld" role="region" aria-label="Lesemodus"><div class="blatt">
+  <fieldset><legend>Schriftgröße</legend><div class="segment" data-pref="groesse"><button type="button" value="1">A</button><button type="button" value="2">A+</button><button type="button" value="3">A++</button></div></fieldset>
+  <fieldset><legend>Zeilenabstand</legend><div class="segment" data-pref="zeile"><button type="button" value="normal">Normal</button><button type="button" value="weit">Weit</button></div></fieldset>
+  <fieldset><legend>Schrift</legend><div class="segment" data-pref="schrift"><button type="button" value="zwei">Mit Serifen</button><button type="button" value="einheitlich">Nur Andika</button></div></fieldset>
+  <fieldset><legend>Darstellung</legend><div class="segment" data-pref="kontrast"><button type="button" value="papier">Papier</button><button type="button" value="hoch">Hoher Kontrast</button><button type="button" value="dunkel">Dunkel</button></div></fieldset>
+</div></div>
+
+
+<main id="inhalt" class="blatt">
+  <div class="blattleiste"><span><b>Biologie</b> · Blatt B · geordnet nach Größe</span><span>Klasse 7 bis 10 · 8 Themenfelder</span></div>
+
+  <section class="bio-kopf">
+    <div>
+      <h1>Biologie</h1>
+      <p class="vorspann">Vom Wald bis zum Erbgut: Wir zoomen Schritt für Schritt hinein. Jeder Abschnitt ist eine Größenordnung. Die Maßstabsleiste zeigt dir, wo du gerade bist.</p>
+      <div class="legende" style="margin-top:2rem"><h2>Legende</h2><ul>
+        <li><span class="sig bio" aria-hidden="true"></span>Materialseite</li>
+        <li><span class="sig bio praes" aria-hidden="true"></span>Präsentation</li>
+        <li><span class="sig bio modul" aria-hidden="true"></span>Lernmodul, Übung</li>
+        <li><span class="sig bio sim" aria-hidden="true"></span>Simulation</li>
+        <li><span class="sig bio suchsel" aria-hidden="true"></span>Suchsel</li>
+      </ul></div>
+    </div>
+    <figure class="bild-hoch">
+      <img src="bilder/cajal-purkinje.webp" width="611" height="715" alt="Federzeichnung von zwei Nervenzellen aus dem Kleinhirn. Oben verzweigen sich viele feine Äste wie eine Baumkrone, unten führt ein langer Fortsatz nach unten.">
+      <figcaption><span class="nr">Abb. 1</span><span class="titel">Nervenzellen im Kleinhirn, gezeichnet 1899</span>
+        <span class="quelle">Santiago Ramón y Cajal, Tusche auf Papier, gemeinfrei, Wikimedia Commons (PurkinjeCell.jpg)</span></figcaption>
+    </figure>
+  </section>
+
+  <div class="zoom">
+    <nav class="leiter" aria-label="Maßstab: Sprung zu einer Größenordnung">
+      <ol id="leiter"></ol>
+    </nav>
+    <div id="stufen"></div>
+  </div>
+
+  <section class="flecken" aria-labelledby="flecken-titel">
+    <h2 id="flecken-titel">Weiße Flecken</h2>
+    <p>Wie auf alten Landkarten gibt es Gebiete, die noch nicht erkundet sind. Zu diesen Themenfeldern gibt es noch keine Stunde:</p>
+    <ul id="flecken"></ul>
+  </section>
+</main>
+<footer class="fuss"><div class="blatt">
+  <div><b>Entwurf 2 „Digitaler Wissensatlas“.</b> Prototyp, getrennt vom Lernportal. Inhalte und Links kommen aus dem echten Portal (Stand 16.12.2026). Schriften: Andika und Source Serif 4 (beide SIL Open Font License).</div>
+  <div><a href="register.html">Register aller Materialien</a><br><a href="https://phenox95.github.io/lernportal/hilfe/">Hilfe</a></div>
+  <div><a href="https://phenox95.github.io/lernportal/impressum/">Impressum</a><br><a href="https://phenox95.github.io/lernportal/datenschutz/">Datenschutz</a></div>
+</div></footer>
+<script src="daten.js"></script>
+<script src="atlas.js"></script>
+<script>
+(function () {
+  var D = window.ATLAS, A = window.Atlas, esc = A.esc;
+  var bio = D.materialien.filter(function (m) { return m.f === "Biologie"; });
+  var tf = {}; D.themenfelder.Biologie.forEach(function (t) { tf[t.nr] = t; });
+
+  /* Von groß nach klein. Größenangaben gerundet, Text in einfacher Sprache. */
+  var STUFEN = [
+    { nr: "3.2", exp: 3, mass: "rund 1 Kilometer: ein Wald", text: "Ein Wald ist mehr als Bäume. Pflanzen, Tiere, Pilze und Boden hängen voneinander ab. Bei der Exkursion liest du am Wald ab, was früher war.",
+      bild: { zahl: "6", unter: "Phasen hat die Exkursion zum Königswald: beobachten, forschen, Luftbilder vergleichen, planen." } },
+    { nr: "3.6", exp: 0, mass: "rund 1 Meter: ein Mensch, eine Nervenzelle", text: "In 0,4 Sekunden springt ein Torwart zum Ball. Dafür arbeiten Sinnesorgane, Nerven und Gehirn zusammen. Du verfolgst das Signal vom Reiz bis zur Reaktion.",
+      bild: { zahl: "0,4 s", unter: "So lange hat ein Torwart beim Elfmeter Zeit. Startfrage der Reihe Nervensystem." } },
+    { nr: "3.1", exp: -4, mass: "rund 0,1 Millimeter: eine Zelle", text: "Alle Lebewesen bestehen aus Zellen. Du lernst das Mikroskop kennen, zeichnest Zellen und findest heraus, woher eine Pflanze ihre Masse nimmt.",
+      foto: { src: "bilder/zwiebelzellen.webp", alt: "Zwiebelzellen unter dem Mikroskop: lange, schmale Zellen mit dunklen Wänden.", cap: "Zwiebelhaut, 400-fach vergrößert", q: "Foto: loganrickert, CC BY 2.0, Wikimedia Commons" } },
+    { nr: "3.5", exp: -6, mass: "rund 1 Mikrometer: Bakterien und Viren", text: "Was heißt gesund, was heißt krank? Du untersuchst Erreger, Impfungen und Allergien. Dann triffst du begründete Entscheidungen.",
+      bild: { zahl: "95 %", unter: "So viele Menschen müssen gegen Masern geimpft sein, damit Herdenimmunität entsteht (Richtwert der WHO)." } },
+    { nr: "3.7", exp: -9, mass: "rund 2 Nanometer: die DNA", text: "Warum sieht ein Welpe aus wie seine Eltern, aber nicht genau gleich? Im Hundezuchtverein findest du Mendels Regeln selbst heraus.",
+      bild: { zahl: "60", unter: "neue Mutationen hat jedes Baby ungefähr. Warum merkt man die meisten nicht? Stunde 9 der Reihe." } }
+  ];
+
+  var html = "", leiter = "";
+  STUFEN.forEach(function (s) {
+    var t = tf[s.nr];
+    var ms = A.sortiert(bio.filter(function (m) { return m.tf === s.nr; }));
+    var haupt = ms.filter(function (m) { return m.a !== "Interaktives Suchsel"; }), such = ms.filter(function (m) { return m.a === "Interaktives Suchsel"; });
+    var reihen = {}; haupt.forEach(function (m) { var r = m.r || "Einzelne Stunden"; (reihen[r] = reihen[r] || []).push(m); });
+    var erste = haupt[0];
+    var abb = s.foto ? '<figure class="stufe-bild"><img src="' + s.foto.src + '" alt="' + esc(s.foto.alt) + '" loading="lazy"><figcaption><span class="titel">' + esc(s.foto.cap) + '</span><span class="quelle">' + esc(s.foto.q) + '</span></figcaption></figure>'
+      : '<div class="zahlbild"><div class="zahl">' + esc(s.bild.zahl) + '</div><p>' + esc(s.bild.unter) + '</p></div>';
+    html += '<section class="stufe" id="tf-' + s.nr + '" data-exp="' + s.exp + '"><div class="stufe-kopf"><div>' +
+      '<p class="groesse">' + A.hoch(s.exp) + ' · ' + esc(s.mass) + '</p><h2>' + esc(t.kurz) + '</h2>' +
+      '<p class="rlp">Themenfeld ' + s.nr + ': ' + esc(t.t) + ' · Klasse ' + t.kl + '</p>' +
+      '<p style="margin-top:1rem">' + esc(s.text) + '</p>' +
+      (erste ? '<p class="einstieg"><a class="knopf" href="' + A.link(erste.p) + '">Einstieg: ' + esc(erste.t.replace(/^.*? – Stunde 1: /, "")) + '</a></p>' : "") +
+      '</div>' + abb + '</div>';
+    Object.keys(reihen).forEach(function (r) {
+      html += '<h3 class="reihe-titel">Reihe: ' + esc(r) + ' (' + reihen[r].length + ')</h3>' + A.liste(reihen[r], { max: 5 });
+    });
+    if (such.length) html += '<details class="mehr"><summary>Dazu ' + such.length + ' Suchsel</summary>' + A.liste(such) + '</details>';
+    html += '</section>';
+    leiter += '<li data-ziel="tf-' + s.nr + '"><a href="#tf-' + s.nr + '"><span class="exp">' + A.hoch(s.exp) + '</span>' + esc(t.kurz) + '</a></li>';
+  });
+  document.getElementById("stufen").innerHTML = html;
+  document.getElementById("leiter").innerHTML = leiter;
+
+  /* Weiße Flecken: Themenfelder ohne Stunde */
+  document.getElementById("flecken").innerHTML = D.themenfelder.Biologie.filter(function (t) {
+    return !bio.some(function (m) { return m.tf === t.nr && m.a !== "Interaktives Suchsel"; });
+  }).map(function (t) {
+    var n = bio.filter(function (m) { return m.tf === t.nr; }).length;
+    return '<li><b>' + t.nr + ' ' + esc(t.kurz) + '</b> (Klasse ' + t.kl + ')' + (n ? ': bisher nur ' + n + ' Suchsel' : "") + '</li>';
+  }).join("");
+
+  /* Mitlaufender Maßstab: zeigt die Größenordnung des sichtbaren Abschnitts */
+  if ("IntersectionObserver" in window) {
+    var punkte = document.querySelectorAll("#leiter li");
+    var io = new IntersectionObserver(function (eintraege) {
+      eintraege.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        [].forEach.call(punkte, function (li) { li.classList.toggle("aktiv", li.getAttribute("data-ziel") === e.target.id); });
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    [].forEach.call(document.querySelectorAll(".stufe"), function (s) { io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

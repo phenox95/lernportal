@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Register aller Materialien · Lernportal (Entwurf 2: Atlas)</title>
+<link rel="stylesheet" href="atlas.css">
+<style>
+  /* Materialübersicht als Atlasregister: schnell erfassbar, eine Zeile je Material */
+  .reg-kopf { padding: 2.5rem 0 1.5rem; display: grid; grid-template-columns: 1fr; grid-gap: 1rem 3rem; }
+  @media (min-width: 60rem) { .reg-kopf { grid-template-columns: 6fr 5fr; align-items: end; padding-top: 4rem; } }
+  .reg-kopf h1 { margin: 0; }
+  .filter { border-top: 1px solid var(--linie-stark); border-bottom: 1px solid var(--linie-stark); padding: 1rem 0; display: grid; grid-template-columns: 1fr; grid-gap: 1rem 2rem; }
+  @media (min-width: 60rem) { .filter { grid-template-columns: 2fr 3fr; } }
+  .suche label { display: block; font-weight: 700; margin-bottom: .35rem; }
+  .suche input { width: 100%; min-height: 48px; padding: .5rem .75rem; border: 2px solid var(--tinte); background: var(--papier); border-radius: 0; font-size: 1.05em; }
+  .gruppen { display: grid; grid-template-columns: 1fr; grid-gap: .8rem; }
+  .gruppen fieldset { border: 0; margin: 0; padding: 0; }
+  .gruppen legend { font-weight: 700; margin-bottom: .3rem; padding: 0; }
+  .stand { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: .8rem 0; font-size: .95rem; }
+  .stand .segment button { min-height: 40px; }
+
+  .tabelle { width: 100%; border-collapse: collapse; }
+  .tabelle caption { text-align: left; }
+  .tabelle thead th { text-align: left; font-size: .8rem; font-weight: 700; color: var(--tinte-2); padding: .4rem .6rem .4rem 0; border-bottom: 1px solid var(--linie-stark); }
+  .tabelle td { padding: .7rem .8rem .7rem 0; border-bottom: 1px solid var(--linie); vertical-align: top; }
+  .tabelle .gk td { padding: 1.6rem 0 .4rem; border-bottom: 1px solid var(--linie-stark); }
+  .tabelle .gk h2 { font-size: 1.35rem; margin: 0; }
+  .tabelle .gk .klein { margin-left: .5rem; }
+  .tabelle .s { width: 1.4rem; padding-top: .95rem; }
+  .tabelle .t a { font-weight: 700; color: var(--tinte); }
+  .tabelle .t p { margin: .15rem 0 0; font-size: .92em; color: var(--tinte-2); max-width: 46rem; }
+  .tabelle .k, .tabelle .f, .tabelle .fs { white-space: nowrap; font-size: .92em; }
+  .bio-z .t a { text-decoration-color: var(--bio); } .geo-z .t a { text-decoration-color: var(--geo); }
+  /* Handy: Tabelle wird zur Liste */
+  @media (max-width: 49.99rem) {
+    .tabelle thead { display: none; }
+    .tabelle, .tabelle tbody, .tabelle tr, .tabelle td { display: block; width: 100%; }
+    .tabelle tr.zeile { display: grid; grid-template-columns: 1.4rem 1fr; border-bottom: 1px solid var(--linie); padding: .6rem 0; }
+    .tabelle tr.zeile td { border: 0; padding: 0; }
+    .tabelle tr.zeile .s { grid-row: span 2; padding-top: .3rem; }
+    .tabelle tr.zeile .meta { grid-column: 2; font-size: .85rem; color: var(--tinte-2); }
+    .tabelle tr.zeile .k, .tabelle tr.zeile .f, .tabelle tr.zeile .fs, .tabelle tr.zeile .th { display: none; }
+  }
+  @media (min-width: 50rem) { .tabelle .meta { display: none; } }
+  .leer-hinweis { padding: 2rem 0; font-size: 1.1em; }
+</style>
+</head>
+<body>
+<a class="sr" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf"><div class="blatt">
+  <a class="marke" href="index.html"><b>Lernportal</b><span>Atlas für Biologie und Geografie · Klasse 7 bis 10</span></a>
+  <nav class="nav" aria-label="Hauptnavigation">
+    <a href="index.html">Start</a><a href="biologie.html">Biologie</a><a href="geografie.html">Geografie</a><a href="klimawandel.html">Themen entdecken</a><a href="https://phenox95.github.io/lernportal/begriffe/">Begriffe</a>
+  </nav>
+  <a class="knopf-text ab-tablet" href="register.html">Register</a>
+  <button class="knopf-text" id="lesen-knopf" type="button" aria-expanded="false" aria-controls="lesen-feld">Lesen</button>
+  <button class="knopf-text nur-mobil" id="menue-knopf" type="button" aria-expanded="false" aria-controls="menue-blatt">Menü</button>
+</div></header>
+<div class="menue-blatt" id="menue-blatt"><div class="blatt"><ol>
+  <li><a href="index.html">Start</a></li><li><a href="biologie.html">Biologie</a></li><li><a href="geografie.html">Geografie</a></li>
+  <li><a href="klimawandel.html">Themen entdecken</a></li><li><a href="https://phenox95.github.io/lernportal/begriffe/">Begriffe</a></li><li><a href="register.html">Register aller Materialien</a></li>
+  <li class="gruppe">Beikarten</li>
+  <li><a href="https://phenox95.github.io/lernportal/bne/">Nachhaltigkeit</a></li><li><a href="https://phenox95.github.io/lernportal/nachrichten/">Nachrichten</a></li><li><a href="https://phenox95.github.io/lernportal/fakten/">Fakten-Check</a></li><li><a href="https://phenox95.github.io/lernportal/kalender/">Kalender</a></li>
+</ol></div></div>
+<div class="lesen-feld" id="lesen-feld" role="region" aria-label="Lesemodus"><div class="blatt">
+  <fieldset><legend>Schriftgröße</legend><div class="segment" data-pref="groesse"><button type="button" value="1">A</button><button type="button" value="2">A+</button><button type="button" value="3">A++</button></div></fieldset>
+  <fieldset><legend>Zeilenabstand</legend><div class="segment" data-pref="zeile"><button type="button" value="normal">Normal</button><button type="button" value="weit">Weit</button></div></fieldset>
+  <fieldset><legend>Schrift</legend><div class="segment" data-pref="schrift"><button type="button" value="zwei">Mit Serifen</button><button type="button" value="einheitlich">Nur Andika</button></div></fieldset>
+  <fieldset><legend>Darstellung</legend><div class="segment" data-pref="kontrast"><button type="button" value="papier">Papier</button><button type="button" value="hoch">Hoher Kontrast</button><button type="button" value="dunkel">Dunkel</button></div></fieldset>
+</div></div>
+
+
+<main id="inhalt" class="blatt">
+  <div class="blattleiste"><span><b>Register</b> · alle Materialien beider Fächer</span><span>Stand 16. Dezember 2026</span></div>
+  <section class="reg-kopf">
+    <h1>Register</h1>
+    <p class="vorspann" style="margin:0">Jedes Material steht hier in einer Zeile. Suche nach einem Wort oder wähle Fach, Klasse und Format. Die <b>Fundstelle</b> sagt dir, wo es im Atlas liegt.</p>
+  </section>
+
+  <section class="filter" aria-label="Suche und Filter">
+    <div class="suche">
+      <label for="q">Suche</label>
+      <input id="q" type="search" placeholder="zum Beispiel Vulkan, Zelle, Impfen" autocomplete="off">
+      <div class="legende" style="margin-top:1rem"><h2>Legende</h2><ul>
+        <li><span class="sig" aria-hidden="true"></span>Materialseite</li>
+        <li><span class="sig praes" aria-hidden="true"></span>Präsentation</li>
+        <li><span class="sig modul" aria-hidden="true"></span>Lernmodul, Übung</li>
+        <li><span class="sig sim" aria-hidden="true"></span>Simulation</li>
+        <li><span class="sig suchsel" aria-hidden="true"></span>Suchsel</li>
+      </ul><p class="klein" style="margin:.2rem 0 0">Form zeigt das Format. Grün ist Biologie, Terrakotta ist Geografie.</p></div>
+    </div>
+    <div class="gruppen">
+      <fieldset><legend>Fach</legend><div class="segment" data-filter="fach">
+        <button type="button" value="" aria-pressed="true">Alle</button><button type="button" value="Biologie" aria-pressed="false">Biologie</button><button type="button" value="Geografie" aria-pressed="false">Geografie</button></div></fieldset>
+      <fieldset><legend>Klasse</legend><div class="segment" data-filter="klasse">
+        <button type="button" value="" aria-pressed="true">Alle</button><button type="button" value="7" aria-pressed="false">7</button><button type="button" value="8" aria-pressed="false">8</button><button type="button" value="9" aria-pressed="false">9</button><button type="button" value="10" aria-pressed="false">10</button></div></fieldset>
+      <fieldset><legend>Format</legend><div class="segment" data-filter="format">
+        <button type="button" value="" aria-pressed="true">Alle</button><button type="button" value="Materialseite" aria-pressed="false">Materialseite</button><button type="button" value="Präsentation" aria-pressed="false">Präsentation</button><button type="button" value="Lernmodul" aria-pressed="false">Lernmodul</button><button type="button" value="Übung" aria-pressed="false">Übung</button><button type="button" value="Simulation" aria-pressed="false">Simulation</button><button type="button" value="Suchsel" aria-pressed="false">Suchsel</button></div></fieldset>
+    </div>
+  </section>
+
+  <div class="stand">
+    <p id="anzahl" aria-live="polite" style="margin:0"></p>
+    <div class="segment" data-filter="ordnung" aria-label="Ordnung"><button type="button" value="thema" aria-pressed="true">Nach Thema</button><button type="button" value="abc" aria-pressed="false">A bis Z</button></div>
+  </div>
+
+  <table class="tabelle">
+    <caption class="sr">Materialien mit Fach, Klasse, Thema, Format und Fundstelle</caption>
+    <thead><tr><th scope="col"><span class="sr">Format-Zeichen</span></th><th scope="col">Titel</th><th scope="col">Klasse</th><th scope="col">Thema</th><th scope="col">Format</th><th scope="col">Fundstelle</th></tr></thead>
+    <tbody id="liste"></tbody>
+  </table>
+  <p class="leer-hinweis" id="leer" hidden>Nichts gefunden. Probiere ein anderes Wort oder setze einen Filter auf „Alle“.</p>
+</main>
+<footer class="fuss"><div class="blatt">
+  <div><b>Entwurf 2 „Digitaler Wissensatlas“.</b> Prototyp, getrennt vom Lernportal. Inhalte und Links kommen aus dem echten Portal (Stand 16.12.2026). Schriften: Andika und Source Serif 4 (beide SIL Open Font License).</div>
+  <div><a href="register.html">Register aller Materialien</a><br><a href="https://phenox95.github.io/lernportal/hilfe/">Hilfe</a></div>
+  <div><a href="https://phenox95.github.io/lernportal/impressum/">Impressum</a><br><a href="https://phenox95.github.io/lernportal/datenschutz/">Datenschutz</a></div>
+</div></footer>
+<script src="daten.js"></script>
+<script src="atlas.js"></script>
+<script>
+(function () {
+  var D = window.ATLAS, A = window.Atlas, esc = A.esc;
+  var tfName = {}; ["Biologie", "Geografie"].forEach(function (f) { D.themenfelder[f].forEach(function (t) { tfName[f + t.nr] = t; }); });
+  var BIO_EXP = { "3.1": -4, "3.2": 3, "3.5": -6, "3.6": 0, "3.7": -9 };
+  var pq = {}; D.orte.forEach(function (o) { o.m.forEach(function (p) { if (!pq[p]) pq[p] = o.pq; }); });
+  function fund(m) { return m.f === "Biologie" ? (BIO_EXP[m.tf] != null ? A.hoch(BIO_EXP[m.tf]) : "") : (pq[m.p] || (m.p.indexOf("/ressourcen/") > 0 ? "G1" : "")); }
+  function klasse(m) { return String(m.k).replace("Klasse ", ""); }
+  var F = { fach: "", klasse: "", format: "", ordnung: "thema" }, q = document.getElementById("q");
+
+  function passt(m) {
+    if (F.fach && m.f !== F.fach) return false;
+    if (F.klasse && klasse(m).split("/").indexOf(F.klasse) < 0) return false;
+    if (F.format && A.formatName(m.a) !== F.format) return false;
+    var w = q.value.trim().toLowerCase();
+    if (w) { var text = (m.t + " " + m.b + " " + (m.r || "") + " " + (tfName[m.f + m.tf] ? tfName[m.f + m.tf].t : "")).toLowerCase(); if (text.indexOf(w) < 0) return false; }
+    return true;
+  }
+  function zeile(m) {
+    var t = tfName[m.f + m.tf], thema = (m.tf ? m.tf + " " : "") + (m.r || (t ? t.kurz : "")), fs = fund(m);
+    return '<tr class="zeile ' + (m.f === "Biologie" ? "bio-z" : "geo-z") + '"><td class="s">' + A.sig(m.a, m.f) + '</td><td class="t"><a href="' + A.link(m.p) + '">' + esc(m.t) + '</a><p>' + esc(m.b) + '</p></td>' +
+      '<td class="meta">' + esc(m.f) + " · Kl. " + esc(klasse(m)) + " · " + A.formatName(m.a) + (fs ? " · Fundstelle " + fs.replace(/<\/?sup>/g, "") : "") + '</td>' +
+      '<td class="k">Kl. ' + esc(klasse(m)) + '</td><td class="th">' + esc(thema) + '</td><td class="f">' + A.formatName(m.a) + '</td><td class="fs">' + (fs ? '<span class="fund">' + fs + '</span>' : "") + '</td></tr>';
+  }
+  function zeigen() {
+    var ms = D.materialien.filter(passt), html = "";
+    if (F.ordnung === "abc") {
+      ms.sort(function (a, b) { return a.t.localeCompare(b.t, "de"); });
+      var b0 = "";
+      ms.forEach(function (m) { var b = m.t.charAt(0).toUpperCase(); if (b !== b0) { html += '<tr class="gk"><td colspan="6"><h2>' + esc(b) + '</h2></td></tr>'; b0 = b; } html += zeile(m); });
+    } else {
+      ms.sort(function (a, b) { return (a.f + a.tf + (a.r || "~")).localeCompare(b.f + b.tf + (b.r || "~")) || (/Suchsel/.test(a.a) - /Suchsel/.test(b.a)) || (a.fo == null ? 99 : a.fo) - (b.fo == null ? 99 : b.fo) || (a.datum < b.datum ? -1 : 1); });
+      var g0 = "";
+      ms.forEach(function (m) {
+        var g = m.f + m.tf;
+        if (g !== g0) { var t = tfName[g]; html += '<tr class="gk"><td colspan="6"><h2>' + esc(m.f) + ' ' + esc(m.tf || "") + ' · ' + esc(t ? t.kurz : "Weitere") + '</h2></td></tr>'; g0 = g; }
+        html += zeile(m);
+      });
+    }
+    document.getElementById("liste").innerHTML = html;
+    document.getElementById("anzahl").innerHTML = "<b>" + ms.length + "</b> von " + D.materialien.length + " Materialien";
+    document.getElementById("leer").hidden = ms.length > 0;
+  }
+  [].forEach.call(document.querySelectorAll("[data-filter]"), function (g) {
+    var key = g.getAttribute("data-filter");
+    [].forEach.call(g.querySelectorAll("button"), function (b) {
+      b.addEventListener("click", function () {
+        F[key] = b.value;
+        [].forEach.call(g.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x === b); });
+        zeigen();
+      });
+    });
+  });
+  q.addEventListener("input", zeigen);
+  zeigen();
+})();
+</script>
+</body>
+</html>

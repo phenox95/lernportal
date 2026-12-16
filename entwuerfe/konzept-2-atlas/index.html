@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lernportal · Atlas für Biologie und Geografie (Entwurf 2)</title>
+<link rel="stylesheet" href="atlas.css">
+<style>
+  /* Startseite: Titelblatt mit Karte als Titelbild */
+  .aufschlag { display: grid; grid-template-columns: 1fr; grid-gap: 1rem 3rem; padding: 2.5rem 0 1.5rem; }
+  .aufschlag h1 { max-width: 15ch; margin: 0; }
+  .aufschlag .vorspann { margin: 0; align-self: end; }
+  @media (min-width: 60rem) { .aufschlag { grid-template-columns: 7fr 4fr; padding-top: 4rem; } }
+
+  .weltblatt { display: grid; grid-template-columns: 1fr; grid-gap: 1.25rem 2.5rem; border-top: 1px solid var(--linie-stark); padding-top: 1rem; }
+  @media (min-width: 60rem) { .weltblatt { grid-template-columns: 1fr 17rem; } }
+  .ortsangabe { border-top: 3px solid var(--geo); padding-top: .75rem; min-height: 12rem; }
+  .ortsangabe .ortname { margin-bottom: .2rem; font-style: italic; font-weight: 400; font-size: 1.6rem; }
+  .ortsangabe .mliste { list-style: none; margin: .5rem 0 0; padding: 0; }
+  .ortsangabe .mliste li { padding: .45rem 0; border-top: 1px solid var(--linie); }
+  .ortsangabe .mliste a { display: flex; align-items: baseline; text-decoration: none; color: var(--tinte); }
+  .ortsangabe .mliste .sig { margin-right: .5rem; }
+  .ortsangabe .mliste a:hover span:last-child { text-decoration: underline; }
+
+  .groessen { margin-top: 3rem; border-top: 1px solid var(--linie-stark); padding-top: 1rem; }
+  .groessen-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; }
+  .leiste-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 calc(-1 * var(--rand)); padding: 0 var(--rand); }
+  .leiste-scroll svg { min-width: 900px; }
+  .massstab-svg .dek { stroke: var(--tinte); stroke-width: 1; }
+  .massstab-svg .band { fill: var(--bio-flaeche); }
+  .massstab-svg .z { font: 13px var(--schrift); fill: var(--tinte-2); }
+  .massstab-svg .ding { font: italic 15px var(--serif); fill: var(--tinte); }
+  .massstab-svg .mass { font: 12px var(--schrift); fill: var(--tinte-2); }
+  .massstab-svg .p { fill: var(--bio); stroke: var(--papier); stroke-width: 1.5; }
+  .massstab-svg a:hover .ding, .massstab-svg a:focus .ding { text-decoration: underline; }
+
+  .faecher { display: grid; grid-template-columns: 1fr; grid-gap: 3rem; margin-top: 5rem; }
+  @media (min-width: 60rem) { .faecher { grid-template-columns: 5fr 7fr; grid-gap: 4rem; } }
+  .fach-kopf { display: grid; grid-template-columns: 1fr; grid-gap: 1rem; margin-bottom: 1.25rem; }
+  .fach-kopf h2 a { color: inherit; text-decoration: none; }
+  .fach-kopf h2 a:hover { text-decoration: underline; }
+  .fach-kopf .ordnung { font-size: .9rem; color: var(--tinte-2); border-left: 3px solid var(--fach); padding-left: .6rem; }
+  .bio-spalte { --fach: var(--bio); --fach-text: var(--bio-text); }
+  .geo-spalte { --fach: var(--geo); --fach-text: var(--geo-text); }
+  .bio-spalte .bild-quer img { height: 13rem; object-fit: cover; }
+  .geo-spalte .bild-quer img { height: 13rem; object-fit: cover; object-position: center 40%; }
+
+  .woche { display: grid; grid-template-columns: 1fr; grid-gap: 1.5rem 3rem; margin-top: 5rem; border-top: 1px solid var(--linie-stark); padding-top: 1.25rem; }
+  @media (min-width: 60rem) { .woche { grid-template-columns: 4fr 5fr 3fr; } }
+  .woche .frage { font-family: var(--serif); font-size: 1.9rem; line-height: 1.2; font-weight: 600; margin: 0; }
+
+  .zweispaltig { display: grid; grid-template-columns: 1fr; grid-gap: 3rem 4rem; margin-top: 5rem; }
+  @media (min-width: 60rem) { .zweispaltig { grid-template-columns: 1fr 1fr; } }
+  .module { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linie-stark); }
+  .module li { border-bottom: 1px solid var(--linie); }
+  .module a { display: grid; grid-template-columns: 1.2rem 1fr; grid-gap: .2rem .6rem; padding: .7rem 0; text-decoration: none; color: var(--tinte); }
+  .module a .sig { margin-top: .4rem; }
+  .module b { display: block; }
+  .module .klein { grid-column: 2; }
+  .module a:hover b { text-decoration: underline; }
+
+  .ziele-svg .balken { fill: var(--klima); }
+  .ziele-svg .balken.null { fill: none; stroke: var(--linie-stark); stroke-dasharray: 2 2; }
+  .ziele-svg text { font: 12px var(--schrift); fill: var(--tinte-2); }
+  .ziele-svg .wert { fill: var(--tinte); font-weight: 700; }
+
+  .meldungen { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linie-stark); }
+  .meldungen li { display: grid; grid-template-columns: 5.2rem 1fr; grid-gap: .75rem; padding: .8rem 0; border-bottom: 1px solid var(--linie); }
+  .meldungen time { font-size: .85rem; color: var(--tinte-2); font-variant-numeric: tabular-nums; padding-top: .15rem; }
+  .meldungen a { font-weight: 700; color: var(--tinte); }
+  .meldungen p { margin: .2rem 0 0; font-size: .92em; }
+</style>
+</head>
+<body>
+<a class="sr" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf"><div class="blatt">
+  <a class="marke" href="index.html"><b>Lernportal</b><span>Atlas für Biologie und Geografie · Klasse 7 bis 10</span></a>
+  <nav class="nav" aria-label="Hauptnavigation">
+    <a href="index.html" aria-current="page">Start</a><a href="biologie.html">Biologie</a><a href="geografie.html">Geografie</a><a href="klimawandel.html">Themen entdecken</a><a href="https://phenox95.github.io/lernportal/begriffe/">Begriffe</a>
+  </nav>
+  <a class="knopf-text ab-tablet" href="register.html">Register</a>
+  <button class="knopf-text" id="lesen-knopf" type="button" aria-expanded="false" aria-controls="lesen-feld">Lesen</button>
+  <button class="knopf-text nur-mobil" id="menue-knopf" type="button" aria-expanded="false" aria-controls="menue-blatt">Menü</button>
+</div></header>
+<div class="menue-blatt" id="menue-blatt"><div class="blatt"><ol>
+  <li><a href="index.html">Start</a></li><li><a href="biologie.html">Biologie</a></li><li><a href="geografie.html">Geografie</a></li>
+  <li><a href="klimawandel.html">Themen entdecken</a></li><li><a href="https://phenox95.github.io/lernportal/begriffe/">Begriffe</a></li><li><a href="register.html">Register aller Materialien</a></li>
+  <li class="gruppe">Beikarten</li>
+  <li><a href="https://phenox95.github.io/lernportal/bne/">Nachhaltigkeit</a></li><li><a href="https://phenox95.github.io/lernportal/nachrichten/">Nachrichten</a></li><li><a href="https://phenox95.github.io/lernportal/fakten/">Fakten-Check</a></li><li><a href="https://phenox95.github.io/lernportal/kalender/">Kalender</a></li>
+</ol></div></div>
+<div class="lesen-feld" id="lesen-feld" role="region" aria-label="Lesemodus"><div class="blatt">
+  <fieldset><legend>Schriftgröße</legend><div class="segment" data-pref="groesse"><button type="button" value="1">A</button><button type="button" value="2">A+</button><button type="button" value="3">A++</button></div></fieldset>
+  <fieldset><legend>Zeilenabstand</legend><div class="segment" data-pref="zeile"><button type="button" value="normal">Normal</button><button type="button" value="weit">Weit</button></div></fieldset>
+  <fieldset><legend>Schrift</legend><div class="segment" data-pref="schrift"><button type="button" value="zwei">Mit Serifen</button><button type="button" value="einheitlich">Nur Andika</button></div></fieldset>
+  <fieldset><legend>Darstellung</legend><div class="segment" data-pref="kontrast"><button type="button" value="papier">Papier</button><button type="button" value="hoch">Hoher Kontrast</button><button type="button" value="dunkel">Dunkel</button></div></fieldset>
+</div></div>
+
+<main id="inhalt" class="blatt">
+  <div class="blattleiste"><span><b>Titelblatt</b> · Stand 16. Dezember 2026</span><span>111 Materialien · 2 Fächer · Klasse 7 bis 10</span></div>
+
+  <section class="aufschlag">
+    <h1>Erkunde, wie Leben und Erde funktionieren.</h1>
+    <p class="vorspann">Hier findest du Material für Biologie und Geografie. Geografie ordnet nach <b>Orten</b>. Biologie ordnet nach <b>Größe</b>. Tippe auf einen Punkt und fang an.</p>
+  </section>
+
+  <section class="weltblatt" aria-labelledby="karte-titel">
+    <figure>
+      <div class="kartenrahmen" id="rahmen-start"><svg id="weltkarte" role="group" aria-labelledby="karte-titel"></svg></div>
+      <p class="wisch-hinweis">Wische, um die ganze Karte zu sehen.</p>
+      <figcaption><span class="nr">Karte 1</span><span class="titel" id="karte-titel">Orte, an denen wir in Geografie forschen</span>
+        <span class="quelle">Projektion: Equal Earth (flächentreu). Küsten: Natural Earth, gemeinfrei. Planquadrate A bis L und 1 bis 6 wie im Schulatlas.</span></figcaption>
+    </figure>
+    <aside class="ortsangabe" id="ortsangabe" aria-live="polite">
+      <p class="klein">Ortsangabe</p>
+      <h3 class="ortname">Wähle einen Ort</h3>
+      <p>Jeder Punkt ist ein Ort aus dem Unterricht. Tippe einen Punkt oder einen Namen an. Dann siehst du das Material dazu.</p>
+      <div class="ortsknoepfe" id="ortsknoepfe"></div>
+      <div class="legende"><h3>Legende</h3><ul>
+        <li><span class="sig geo" aria-hidden="true"></span>Materialseite</li>
+        <li><span class="sig geo praes" aria-hidden="true"></span>Präsentation</li>
+        <li><span class="sig geo modul" aria-hidden="true"></span>Lernmodul, Übung</li>
+        <li><span class="sig geo sim" aria-hidden="true"></span>Simulation</li>
+      </ul></div>
+    </aside>
+  </section>
+
+  <section class="groessen" aria-labelledby="massstab-titel">
+    <div class="groessen-kopf">
+      <h2 id="massstab-titel" style="font-size:1.4rem">Die zweite Karte: Biologie nach Größe</h2>
+      <p class="klein" style="margin:0">Jeder Strich ist zehnmal größer als der davor. Wische zur Seite.</p>
+    </div>
+    <div class="leiste-scroll"><svg id="massstab" class="massstab-svg" role="group" aria-label="Maßstab von 1 Nanometer bis 10 Kilometer mit Themen der Biologie"></svg></div>
+  </section>
+
+  <section class="faecher">
+    <div class="bio-spalte">
+      <div class="fach-kopf">
+        <figure class="bild-quer"><img src="bilder/zwiebelzellen.webp" width="1280" height="960" alt="Zellen aus der Haut einer Zwiebel unter dem Mikroskop. Lange, schmale Zellen mit dunklen Zellwänden und je einem Zellkern." loading="lazy">
+          <figcaption><span class="nr">Abb. 1</span><span class="titel">Zwiebelhaut, 400-fach vergrößert</span><span class="quelle">Foto: loganrickert, CC BY 2.0, Wikimedia Commons (Onion Epidermis Cells W.M. 40x - 276.jpg)</span></figcaption></figure>
+        <h2><a href="biologie.html">Biologie</a></h2>
+        <p class="ordnung">Geordnet nach Größe: vom Erbgut bis zum Wald.</p>
+      </div>
+      <ol class="inhalt" id="inhalt-bio"></ol>
+    </div>
+    <div class="geo-spalte">
+      <div class="fach-kopf">
+        <figure class="bild-quer"><img src="bilder/aetna.webp" width="1200" height="675" alt="Kraterlandschaft am Ätna: dunkle Lavafelder und kleine Krater unter blauem Himmel." loading="lazy">
+          <figcaption><span class="nr">Abb. 2</span><span class="titel">Ätna, Silvestri-Krater (Sizilien)</span><span class="quelle">Foto: Walter Isack, CC BY-SA 3.0 AT, Wikimedia Commons (Etna Crateri Silvestri 2012.JPG), Ausschnitt</span></figcaption></figure>
+        <h2><a href="geografie.html">Geografie</a></h2>
+        <p class="ordnung">Geordnet nach Raum: vom Ort vor der Haustür bis zur ganzen Welt.</p>
+      </div>
+      <ol class="inhalt" id="inhalt-geo"></ol>
+    </div>
+  </section>
+
+  <section class="woche" aria-labelledby="woche-titel">
+    <div>
+      <p class="klein" id="woche-titel">Thema der Woche · ab 14. Dezember · Klasse 9</p>
+      <p class="frage" id="woche-frage"></p>
+    </div>
+    <figure class="bild-quer"><img src="bilder/thermostat.webp" width="1200" height="675" alt="" id="woche-bild" loading="lazy">
+      <figcaption><span class="quelle" id="woche-quelle"></span></figcaption></figure>
+    <div><p id="woche-text"></p><p><a class="knopf leise" id="woche-link" href="#">Zum Material</a></p></div>
+  </section>
+
+  <section class="zweispaltig">
+    <div>
+      <h2>Selbst ausprobieren</h2>
+      <p>Lernmodule und Simulationen: Du vermutest, probierst aus und prüfst selbst.</p>
+      <ul class="module" id="module"></ul>
+      <p style="margin-top:1rem"><a href="lernmodul-erdbeben.html">Neues Beispiel im Atlas-Stil: Wo bebt die Erde?</a></p>
+    </div>
+    <div>
+      <h2>Nachhaltigkeit</h2>
+      <p>Die 17 Ziele für nachhaltige Entwicklung. Die Balken zeigen, wie viele Materialien es zu jedem Ziel gibt.</p>
+      <figure>
+        <svg id="ziele" class="ziele-svg" role="img" aria-labelledby="ziele-cap"></svg>
+        <figcaption><span class="nr">Abb. 3</span><span class="titel" id="ziele-cap">Materialien je Nachhaltigkeitsziel (SDG 1 bis 17)</span><span class="quelle">Zählung aus dem Feld „bne“ der Materialliste, Stand 16.12.2026. Gestrichelt: noch kein Material.</span></figcaption>
+      </figure>
+      <p><a href="https://phenox95.github.io/lernportal/bne/">Alle Ziele mit Material</a></p>
+    </div>
+  </section>
+
+  <section class="zweispaltig" style="grid-template-columns:1fr">
+    <div>
+      <h2>Was gerade passiert</h2>
+      <ol class="meldungen" id="meldungen"></ol>
+      <p style="margin-top:1rem"><a href="https://phenox95.github.io/lernportal/nachrichten/">Alle Meldungen und das Themenarchiv</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="fuss"><div class="blatt">
+  <div><b>Entwurf 2 „Digitaler Wissensatlas“.</b> Prototyp, getrennt vom Lernportal. Inhalte und Links kommen aus dem echten Portal (Stand 16.12.2026). Schriften: Andika und Source Serif 4 (beide SIL Open Font License).</div>
+  <div><a href="register.html">Register aller Materialien</a><br><a href="https://phenox95.github.io/lernportal/hilfe/">Hilfe</a></div>
+  <div><a href="https://phenox95.github.io/lernportal/impressum/">Impressum</a><br><a href="https://phenox95.github.io/lernportal/datenschutz/">Datenschutz</a></div>
+</div></footer>
+
+<script src="daten.js"></script>
+<script src="atlas.js"></script>
+<script>
+(function () {
+  var D = window.ATLAS, A = window.Atlas, esc = A.esc;
+  var ohneSuchsel = D.materialien.filter(function (m) { return m.a !== "Interaktives Suchsel"; });
+
+  /* Karte 1 mit Orten */
+  var k = A.karte(document.getElementById("weltkarte"), { planquadrate: true, rand: true, id: "start" });
+  var box = document.getElementById("ortsangabe");
+  var tfName = {}; D.themenfelder.Geografie.forEach(function (t) { tfName[t.nr] = t.t; });
+  function zeigeOrt(o) {
+    var items = o.m.map(function (p) { var m = A.material(p); return m ? '<li><a href="' + A.link(m.p) + '">' + A.sig(m.a, m.f) + '<span>' + esc(m.t) + '</span></a></li>' : ""; }).join("");
+    box.innerHTML = '<p class="klein">Ortsangabe · Planquadrat <span class="fund">' + o.pq + '</span></p>' +
+      '<h3 class="ortname">' + esc(o.n) + '</h3><p class="klein" style="margin:0">' + esc(o.thema) + ' · Themenfeld ' + o.nr + ': ' + esc(tfName[o.nr]) + '</p><ul class="mliste">' + items + '</ul>' +
+      '<p class="klein" style="margin-top:1rem">Anderer Ort:</p><div class="ortsknoepfe" id="ortsknoepfe"></div>';
+    knoepfe();
+  }
+  function knoepfe() {
+    var kb = document.getElementById("ortsknoepfe");
+    kb.innerHTML = D.orte.map(function (o, i) { return '<button type="button" data-i="' + i + '">' + esc(o.n) + '</button>'; }).join("");
+    [].forEach.call(kb.querySelectorAll("button"), function (b) { b.addEventListener("click", function () { zeigeOrt(D.orte[+b.getAttribute("data-i")]); }); });
+  }
+  A.orte(k, D.orte, zeigeOrt);
+  knoepfe();
+  var rs = document.getElementById("rahmen-start"); rs.scrollLeft = (rs.scrollWidth - rs.clientWidth) * 0.45;
+
+  /* Maßstab der Biologie (log10 m) */
+  var DINGE = [
+    [-8.7, "DNA-Doppelhelix", "2 nm", "3.7", "Genetik"],
+    [-6.8, "Masernvirus", "0,15 µm", "3.5", "Gesundheit"],
+    [-5.7, "Bakterium", "2 µm", "3.5", "Gesundheit"],
+    [-3.5, "Zwiebelzelle", "0,3 mm", "3.1", "Zelle"],
+    [-1.6, "Auge", "2,4 cm", "3.6", "Nervensystem"],
+    [0.05, "Nervenzelle", "über 1 m", "3.6", "Nervensystem"],
+    [3, "Wald am Sacrower See", "rund 1 km", "3.2", "Lebensräume"]
+  ];
+  var svg = document.getElementById("massstab"), el = A.el, W = 1000, H = 150, l = 30, r = 30;
+  svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+  function X(e) { return l + (e + 9) / 13 * (W - l - r); }
+  svg.appendChild(el("rect", { x: l, y: 96, width: W - l - r, height: 8, "class": "band" }));
+  svg.appendChild(el("line", { x1: l, x2: W - r, y1: 104, y2: 104, "class": "dek" }));
+  var EINH = { "-9": "1 nm", "-6": "1 µm", "-3": "1 mm", "0": "1 m", "3": "1 km", "4": "10 km" };
+  for (var e = -9; e <= 4; e++) {
+    svg.appendChild(el("line", { x1: X(e), x2: X(e), y1: 96, y2: 112, "class": "dek" }));
+    if (EINH[e]) svg.appendChild(el("text", { x: X(e), y: 130, "text-anchor": "middle", "class": "z" }, EINH[e]));
+  }
+  var REIHE = [0, 1, 0, 1, 0, 1, 0];
+  DINGE.forEach(function (d, i) {
+    var a = el("a", { href: "biologie.html#tf-" + d[3] });
+    var y = REIHE[i] ? 52 : 22, x = X(d[0]);
+    var anker = i === 0 ? "start" : i === DINGE.length - 1 ? "end" : "middle", tx = i === 0 ? x - 8 : i === DINGE.length - 1 ? x + 8 : x;
+    a.appendChild(el("line", { x1: x, x2: x, y1: y + 22, y2: 96, "class": "dek", "stroke-dasharray": "2 2" }));
+    a.appendChild(el("circle", { cx: x, cy: 100, r: 6, "class": "p" }));
+    a.appendChild(el("text", { x: tx, y: y, "text-anchor": anker, "class": "ding" }, d[1]));
+    a.appendChild(el("text", { x: tx, y: y + 16, "text-anchor": anker, "class": "mass" }, d[2] + " · " + d[4]));
+    a.appendChild(el("title", {}, d[1] + ", " + d[2] + ": Themenfeld " + d[3] + " " + d[4]));
+    svg.appendChild(a);
+  });
+
+  /* Inhaltsverzeichnisse der Fächer */
+  function verzeichnis(fach, ziel) {
+    var html = "";
+    D.themenfelder[fach].forEach(function (t) {
+      var n = ohneSuchsel.filter(function (m) { return m.f === fach && m.tf === t.nr; }).length;
+      var href = (fach === "Biologie" ? "biologie.html" : "geografie.html") + "#tf-" + t.nr;
+      html += '<li' + (n ? "" : ' class="leer"') + '><a href="' + href + '"><span class="nr">' + t.nr + '</span><span class="t">' + esc(t.kurz || t.t) +
+        '</span><span class="z">' + (n ? n + (n === 1 ? " Material" : " Materialien") : "noch leer") + " · Kl. " + t.kl + '</span></a></li>';
+    });
+    document.getElementById(ziel).innerHTML = html;
+  }
+  verzeichnis("Biologie", "inhalt-bio"); verzeichnis("Geografie", "inhalt-geo");
+
+  /* Thema der Woche (impuls.json) */
+  var w = D.woche;
+  document.getElementById("woche-frage").textContent = w.frage;
+  document.getElementById("woche-text").textContent = w.erklaerung;
+  document.getElementById("woche-quelle").textContent = w.bildQuelle;
+  document.getElementById("woche-bild").alt = w.bildAlt;
+  document.getElementById("woche-link").href = A.link(w.material[0]);
+
+  /* Lernmodule und Simulationen */
+  var mod = ["geografie/klasse-9/klimawandel/klima-info/", "biologie/klasse-9/nervensystem/kurzsichtigkeit/", "geografie/klasse-8/migration/mystery-familien/",
+    "biologie/klasse-9/nervensystem/synapse/", "biologie/klasse-10/genetik/hundezuchtverein/muenzwurf/", "biologie/klasse-9/nervensystem/erregungsleitung/"].map(A.material).filter(Boolean);
+  document.getElementById("module").innerHTML = mod.map(function (m) {
+    return '<li><a href="' + A.link(m.p) + '">' + A.sig(m.a, m.f) + '<b>' + esc(m.t) + '</b><span class="klein">' + esc(m.f) + " · " + esc(m.k) + " · " + A.formatName(m.a) + '</span></a></li>';
+  }).join("");
+
+  /* Nachhaltigkeitsziele als Balken */
+  var zs = document.getElementById("ziele"), ZW = 520, ZH = 170, bw = ZW / 17, max = 8;
+  zs.setAttribute("viewBox", "0 0 " + ZW + " " + ZH);
+  D.ziele.forEach(function (z, i) {
+    var h = z.n / max * 110, x = i * bw + 3;
+    if (z.n) zs.appendChild(el("rect", { x: x, y: 130 - h, width: bw - 6, height: h, "class": "balken" }));
+    else zs.appendChild(el("rect", { x: x + .5, y: 124, width: bw - 7, height: 6, "class": "balken null" }));
+    if (z.n) zs.appendChild(el("text", { x: x + (bw - 6) / 2, y: 124 - h, "text-anchor": "middle", "class": "wert" }, z.n));
+    zs.appendChild(el("text", { x: x + (bw - 6) / 2, y: 148, "text-anchor": "middle" }, z.nr));
+    var t = el("title", {}, "Ziel " + z.nr + " " + z.t + ": " + z.n + " Materialien"); zs.lastChild.appendChild(t);
+  });
+  zs.appendChild(el("text", { x: 0, y: 166 }, "Ziel 13 Klimaschutz und Ziel 3 Gesundheit haben je 8 Materialien."));
+
+  /* Meldungen */
+  document.getElementById("meldungen").innerHTML = D.nachrichten.slice(0, 4).map(function (n) {
+    var d = n.d.split("-");
+    return '<li><time datetime="' + n.d + '">' + d[2] + "." + d[1] + "." + d[0].slice(2) + '</time><div><a href="' + esc(n.l) + '">' + esc(n.t) + '</a> <span class="klein">' + esc(n.q) + '</span><p>' + esc(n.e) + '</p></div></li>';
+  }).join("");
+})();
+</script>
+</body>
+</html>
