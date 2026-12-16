@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wettlauf der Signale – Lernmodul (Entwurf 3)</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="schrift/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="lernraum.css">
+<link rel="stylesheet" href="seiten.css">
+<script src="lernraum.js"></script>
+<style>
+  /* Nur für dieses Modell. Alles andere kommt aus lernraum.css (Abschnitt 8). */
+  .modell { width: 100%; height: auto; display: block; background: var(--papier); border: var(--haar) solid var(--tinte); }
+  .modell text { font-family: var(--schrift-text); font-size: 22px; fill: var(--tinte); }
+  .modell .klein-t { font-size: 18px; fill: var(--grau); }
+  .axon { stroke: var(--tinte); stroke-width: 6; }
+  .myelin { fill: var(--papier-2); stroke: var(--tinte); stroke-width: 2; }
+  .myelin.kaputt { fill: none; stroke-dasharray: 6 5; stroke: var(--falsch); }
+  .koerper { fill: var(--papier-2); stroke: var(--tinte); stroke-width: 2; }
+  .ziel { fill: none; stroke: var(--tinte); stroke-width: 2; }
+  .signal { fill: var(--aktion); }
+  .signal-ring { fill: none; stroke: var(--aktion); stroke-width: 3; }
+  .zeiten { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: var(--haar) solid var(--tinte); }
+  .zeiten div { padding: 0.75rem 0; border-bottom: var(--haar) solid var(--linie); }
+  .zeiten div + div { padding-left: 1rem; border-left: var(--haar) solid var(--linie); }
+  .zeiten b { display: block; font-family: var(--schrift-titel); font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .regler { display: grid; gap: 0.5rem; }
+  .regler input { width: 100%; accent-color: var(--aktion); min-height: 2.75rem; }
+  .messtabelle { width: 100%; border-collapse: collapse; }
+  .messtabelle th, .messtabelle td { text-align: left; padding: 0.5rem 0.5rem 0.5rem 0; border-bottom: var(--haar) solid var(--linie); vertical-align: middle; }
+  .messtabelle input { width: 7rem; font: inherit; padding: 0.4rem 0.5rem; border: var(--haar) solid var(--rand); background: var(--papier); color: var(--tinte); min-height: 2.75rem; }
+  .messtabelle .rm { font-size: var(--t-klein); }
+  .niveau { font-size: var(--t-klein); color: var(--grau); letter-spacing: 0.1em; }
+  .pruefliste { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+  .pruefliste label { display: flex; gap: 0.75rem; align-items: flex-start; }
+  .pruefliste input { width: 1.25rem; height: 1.25rem; margin-top: 0.25rem; accent-color: var(--aktion); flex: none; }
+  .muster { border-left: var(--dick) solid var(--tinte); padding-left: 1rem; }
+  .ende h2 { font-size: var(--t-h2); margin-bottom: 1rem; }
+  [hidden] { display: none !important; }
+  @media (max-width: 40em) {
+    .schritte .lang { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .schritte li.jetzt .lang { position: static; width: auto; height: auto; clip: auto; }
+    .modell text { font-size: 40px; }
+    .modell .klein-t { font-size: 32px; }
+  }
+</style>
+</head>
+<body class="bio modus-modul">
+<a class="sprung" href="#auftrag">Zur Aufgabe</a>
+<header class="modul-kopf">
+  <a class="knopf" href="biologie.html#tf-3-6" aria-label="Zurück zur Biologie, Nervensystem">← Zurück</a>
+  <span class="titel">Wettlauf der Signale</span>
+  <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+</header>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+<nav aria-label="Fortschritt" style="padding:0.75rem var(--rand-seite) 0">
+  <ol class="schritte" id="schritte">
+    <li>1<span class="lang"> Vermuten</span></li><li>2<span class="lang"> Beobachten</span></li><li>3<span class="lang"> Untersuchen</span></li><li>4<span class="lang"> Erklären</span></li>
+  </ol>
+</nav>
+
+<main class="modul" id="inhalt">
+  <section class="modul-auftrag" id="auftrag" aria-live="polite">
+    <p class="kennzeile"><span class="fach-wort bio">Biologie</span><span>Klasse 9</span><span>Nervensystem</span><span id="schritt-text">Schritt 1 von 4</span></p>
+
+    <!-- Schritt 1 -->
+    <div data-schritt="1">
+      <p class="niveau" aria-label="Niveau: Mindestniveau">●○○</p>
+      <h1 class="frage frage-mittel" style="font-size:var(--t-frage);margin-bottom:1rem">Welches Signal ist zuerst am Muskel?</h1>
+      <p class="auftrag">Zwei Nervenfasern sind gleich lang, je 1 Meter. Die obere hat <b>keine Myelinscheide</b>. Die untere hat <b>eine Myelinscheide</b>.</p>
+      <p class="auftrag" style="margin-top:1rem"><span class="operator">Vermute:</span> Welches Signal kommt zuerst am Muskel an?</p>
+      <div class="auswahl" role="radiogroup" aria-label="Deine Vermutung" style="margin-top:1rem">
+        <label><input type="radio" name="vermutung" value="oben"> <span>das obere Signal (ohne Myelinscheide)</span></label>
+        <label><input type="radio" name="vermutung" value="unten"> <span>das untere Signal (mit Myelinscheide)</span></label>
+        <label><input type="radio" name="vermutung" value="gleich"> <span>beide gleichzeitig</span></label>
+      </div>
+    </div>
+
+    <!-- Schritt 2 -->
+    <div data-schritt="2" hidden>
+      <p class="niveau" aria-label="Niveau: Mindestniveau">●○○</p>
+      <p class="auftrag"><span class="operator">Starte</span> den Wettlauf rechts. Schau dir an, wie sich die zwei Signale bewegen.</p>
+      <p class="auftrag" style="margin-top:1rem"><span class="operator">Vergleiche</span> danach das Ergebnis mit deiner Vermutung.</p>
+      <div class="rueckmeldung" id="rm-2" hidden></div>
+    </div>
+
+    <!-- Schritt 3 -->
+    <div data-schritt="3" hidden>
+      <p class="niveau" aria-label="Niveau: Regelniveau">●●○</p>
+      <p class="auftrag">Bei der Krankheit <b>Multiple Sklerose (MS)</b> wird die Myelinscheide an manchen Stellen beschädigt.</p>
+      <p class="auftrag" style="margin-top:1rem"><span class="operator">Untersuche</span> mit dem Regler: Wie lange braucht das untere Signal bei 1, 2 und 4 beschädigten Abschnitten? Trage die Zeiten in die Tabelle ein.</p>
+      <details class="hilfe"><summary>Tipp</summary><p>Stelle den Regler auf 1. Starte den Wettlauf. Lies die Zeit unter „mit Myelinscheide“ ab. Mache dasselbe mit 2 und mit 4.</p></details>
+    </div>
+
+    <!-- Schritt 4 -->
+    <div data-schritt="4" hidden>
+      <p class="niveau" aria-label="Niveau: Regelniveau">●●○</p>
+      <p class="auftrag"><span class="operator">Erkläre</span>, warum das Signal mit Myelinscheide schneller am Muskel ist.</p>
+      <p class="klein grau" style="margin-top:0.75rem">Schreibe 2 bis 3 Sätze rechts in das Feld. Prüfe dann selbst mit der Musterlösung.</p>
+      <details class="hilfe" open><summary>Satzbausteine</summary>
+        <ul class="wortspeicher"><li>Ohne Myelinscheide muss das Signal …</li><li>Mit Myelinscheide springt das Signal …</li><li>Darum …</li></ul>
+      </details>
+      <div class="hilfe">
+        <p class="operator" style="margin-bottom:0.25rem">Für Profis <span class="niveau" aria-label="Niveau: Erweiterungsniveau">●●●</span></p>
+        <p><span class="operator">Erläutere</span>, welche Folgen eine beschädigte Myelinscheide für das Gehen haben kann.</p>
+      </div>
+    </div>
+
+    <!-- Ende -->
+    <div data-schritt="5" hidden class="ende">
+      <h2>Geschafft.</h2>
+      <p class="auftrag">Du hast vermutet, beobachtet, gemessen und erklärt. Nimm deinen Text mit in die nächste Stunde.</p>
+      <p style="margin-top:1.5rem"><a class="pfeil operator" href="biologie.html#tf-3-6">Zurück zum Nervensystem</a></p>
+      <p style="margin-top:0.5rem"><a class="pfeil" href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/synapse/">Weiter: Synapsen-Baukasten</a></p>
+    </div>
+
+    <details class="hilfe" id="wortspeicher"><summary>Wortspeicher</summary>
+      <ul class="wortspeicher">
+        <li><b>Myelinscheide</b> <span>My-e-lin-schei-de</span>: Hülle um das Axon</li>
+        <li><b>Schnürring</b> <span>Schnür-ring</span>: Lücke zwischen zwei Abschnitten der Hülle</li>
+        <li><b>Axon</b> <span>A-xon</span>: langer Fortsatz der Nervenzelle</li>
+        <li><b>Nervenfaser</b> <span>Ner-ven-fa-ser</span>: Axon mit Hülle</li>
+      </ul>
+    </details>
+    <p style="margin-top:1rem"><button class="knopf" type="button" id="vorlesen" hidden>Aufgabe vorlesen</button></p>
+  </section>
+
+  <section class="modul-flaeche" aria-label="Arbeitsfläche">
+    <figure style="margin:0">
+      <svg class="modell" id="modell" viewBox="0 0 1000 330" role="img" aria-labelledby="modell-titel">
+        <title id="modell-titel">Zwei gleich lange Nervenfasern übereinander, jeweils mit Zellkörper links und Muskel rechts. Die obere hat keine Myelinscheide. Die untere hat acht Abschnitte Myelinscheide mit Schnürringen dazwischen.</title>
+        <text x="20" y="40">ohne Myelinscheide</text>
+        <circle class="koerper" cx="60" cy="100" r="34"/>
+        <line class="axon" x1="94" y1="100" x2="900" y2="100"/>
+        <rect class="ziel" x="910" y="70" width="70" height="60"/>
+        <text x="945" y="160" text-anchor="middle" class="klein-t">Muskel</text>
+        <circle class="signal" id="sig-oben" cx="94" cy="100" r="13"/>
+
+        <text x="20" y="200">mit Myelinscheide</text>
+        <circle class="koerper" cx="60" cy="260" r="34"/>
+        <line class="axon" x1="94" y1="260" x2="900" y2="260"/>
+        <g id="myelin"></g>
+        <rect class="ziel" x="910" y="230" width="70" height="60"/>
+        <text x="945" y="320" text-anchor="middle" class="klein-t">Muskel</text>
+        <text x="195" y="320" text-anchor="middle" class="klein-t">Schnürring</text>
+        <line x1="195" y1="298" x2="195" y2="282" stroke="currentColor" stroke-width="1.5"/>
+        <circle class="signal" id="sig-unten" cx="94" cy="260" r="13"/>
+      </svg>
+      <figcaption class="klein grau" style="margin-top:0.5rem">Das Modell läuft in Zeitlupe. Die Bewegung ist nicht maßstabsgetreu, die Zeiten schon. Werte gerundet: etwa 1 m/s ohne und etwa 100 m/s mit Myelinscheide. Eigene, stark vereinfachte Zeichnung.</figcaption>
+    </figure>
+
+    <div class="zeiten" aria-live="polite">
+      <div>ohne Myelinscheide<b id="zeit-oben">–</b></div>
+      <div>mit Myelinscheide<b id="zeit-unten">–</b></div>
+    </div>
+
+    <div id="regler-bereich" class="regler" hidden>
+      <label for="regler"><span class="operator">Beschädigte Abschnitte:</span> <b id="regler-wert">0</b> von 8</label>
+      <input type="range" id="regler" min="0" max="8" step="1" value="0">
+    </div>
+
+    <p><button class="knopf aktion" type="button" id="start" hidden>Wettlauf starten</button></p>
+
+    <div id="tabelle-bereich" hidden>
+      <table class="messtabelle">
+        <caption class="vh">Deine Messwerte</caption>
+        <thead><tr><th scope="col">Beschädigte Abschnitte</th><th scope="col">Zeit in Sekunden</th><th scope="col"><span class="vh">Rückmeldung</span></th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><input inputmode="decimal" data-d="1" aria-label="Zeit bei 1 beschädigten Abschnitt"></td><td class="rm" id="rm-d1"></td></tr>
+          <tr><td>2</td><td><input inputmode="decimal" data-d="2" aria-label="Zeit bei 2 beschädigten Abschnitten"></td><td class="rm" id="rm-d2"></td></tr>
+          <tr><td>4</td><td><input inputmode="decimal" data-d="4" aria-label="Zeit bei 4 beschädigten Abschnitten"></td><td class="rm" id="rm-d4"></td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:1rem"><button class="knopf" type="button" id="pruefen-3">Prüfen</button></p>
+      <div class="rueckmeldung" id="rm-3" hidden style="margin-top:1rem"></div>
+    </div>
+
+    <div id="schreib-bereich" hidden>
+      <label for="text-4" class="operator">Deine Erklärung</label>
+      <textarea class="schreib" id="text-4" style="margin-top:0.5rem"></textarea>
+      <p class="klein grau">Dein Text bleibt auf diesem Gerät. Er wird nicht gespeichert oder verschickt.</p>
+      <p style="margin-top:1rem"><button class="knopf" type="button" id="muster-knopf">Mit Musterlösung vergleichen</button></p>
+      <div id="muster" hidden style="margin-top:1rem">
+        <p class="muster">Ohne Myelinscheide muss das Signal jedes Stück des Axons entlanglaufen. Mit Myelinscheide springt das Signal von Schnürring zu Schnürring. Darum legt es denselben Weg viel schneller zurück, etwa 100-mal so schnell.</p>
+        <p class="operator" style="margin:1rem 0 0.5rem">Prüfe deinen Text. Hast du …</p>
+        <ul class="pruefliste">
+          <li><label><input type="checkbox"> <span>gesagt, was ohne Myelinscheide passiert?</span></label></li>
+          <li><label><input type="checkbox"> <span>das Springen von Schnürring zu Schnürring genannt?</span></label></li>
+          <li><label><input type="checkbox"> <span>mit „darum“ oder „deshalb“ die Folge erklärt?</span></label></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="modul-fuss">
+  <button class="knopf" type="button" id="zurueck" disabled>Zurück</button>
+  <button class="knopf voll" type="button" id="weiter" disabled>Weiter</button>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var SEG = 8, X0 = 94, X1 = 900, SEGB = (X1 - X0) / SEG;
+  var REIHE = [3, 6, 1, 4, 7, 0, 2, 5];           /* in dieser Reihenfolge werden Abschnitte beschädigt */
+  var schritt = 1, vermutung = "", gelaufen = false, defekt = 0, laeuft = false;
+  var $ = function (id) { return document.getElementById(id); };
+  var ns = "http://www.w3.org/2000/svg";
+
+  function kaputt(i) { return REIHE.indexOf(i) < defekt; }
+  function zeichneMyelin() {
+    var g = $("myelin"); while (g.firstChild) g.removeChild(g.firstChild);
+    for (var i = 0; i < SEG; i++) {
+      var r = document.createElementNS(ns, "rect");
+      r.setAttribute("x", X0 + i * SEGB + 5); r.setAttribute("y", 246);
+      r.setAttribute("width", SEGB - 10); r.setAttribute("height", 28);
+      r.setAttribute("class", "myelin" + (kaputt(i) ? " kaputt" : ""));
+      g.appendChild(r);
+    }
+  }
+  /* echte Zeiten in Sekunden für 1 m Nervenfaser */
+  function zeitUnten(d) { return (SEG - d) * (0.125 / 100) + d * (0.125 / 1); }
+  function sek(t) { return t.toFixed(2).replace(".", ",") + " s"; }
+
+  function wettlauf() {
+    if (laeuft) return;
+    laeuft = true; $("start").disabled = true;
+    var oben = $("sig-oben"), unten = $("sig-unten");
+    $("zeit-oben").textContent = "…"; $("zeit-unten").textContent = "…";
+    /* Zeitlupe: ohne Hülle 0,75 s je Abschnitt, mit Hülle 0,12 s je Sprung */
+    var plan = [], t = 0;
+    for (var i = 0; i < SEG; i++) { var dauer = kaputt(i) ? 750 : 120; plan.push({ von: t, bis: t + dauer, i: i }); t += dauer; }
+    var endeUnten = t, endeOben = SEG * 750;
+    var ruhig = document.documentElement.getAttribute("data-ruhe") === "an" || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var start = null;
+    function bild(jetzt) {
+      if (!start) start = jetzt;
+      var z = ruhig ? 1e9 : jetzt - start;
+      oben.setAttribute("cx", X0 + Math.min(1, z / endeOben) * (X1 - X0));
+      var xu = X1;
+      for (var k = 0; k < plan.length; k++) {
+        var p = plan[k];
+        if (z < p.bis) {
+          var anteil = (z - p.von) / (p.bis - p.von);
+          xu = X0 + p.i * SEGB + (kaputt(p.i) ? anteil * SEGB : (anteil < 0.5 ? 0 : SEGB));
+          break;
+        }
+      }
+      unten.setAttribute("cx", xu);
+      if (z >= endeUnten && $("zeit-unten").textContent === "…") $("zeit-unten").textContent = sek(zeitUnten(defekt));
+      if (z >= endeOben) {
+        $("zeit-oben").textContent = sek(1);
+        laeuft = false; $("start").disabled = false; gelaufen = true; nachLauf(); return;
+      }
+      requestAnimationFrame(bild);
+    }
+    requestAnimationFrame(bild);
+  }
+
+  function nachLauf() {
+    if (schritt === 2) {
+      var rm = $("rm-2"); rm.hidden = false;
+      if (vermutung === "unten") { rm.className = "rueckmeldung gut"; rm.innerHTML = "<b>Deine Vermutung stimmt.</b>Das Signal mit Myelinscheide ist etwa 100-mal schneller am Muskel."; }
+      else { rm.className = "rueckmeldung falsch"; rm.innerHTML = "<b>Deine Vermutung stimmt nicht.</b>Das Signal mit Myelinscheide ist zuerst am Muskel, etwa 100-mal schneller. Im nächsten Schritt findest du heraus, warum."; }
+    }
+    knoepfe();
+  }
+
+  function zeige(n) {
+    schritt = n;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-schritt]"), function (el) { el.hidden = +el.getAttribute("data-schritt") !== n; });
+    var li = $("schritte").children;
+    for (var i = 0; i < li.length; i++) { li[i].className = i + 1 < n ? "fertig" : i + 1 === n ? "jetzt" : ""; if (i + 1 === n) li[i].setAttribute("aria-current", "step"); else li[i].removeAttribute("aria-current"); }
+    $("schritt-text").textContent = n <= 4 ? "Schritt " + n + " von 4" : "Fertig";
+    $("start").hidden = !(n === 2 || n === 3);
+    $("regler-bereich").hidden = n !== 3;
+    $("tabelle-bereich").hidden = n !== 3;
+    $("schreib-bereich").hidden = n !== 4;
+    if (n !== 3) { defekt = 0; $("regler").value = 0; $("regler-wert").textContent = "0"; zeichneMyelin(); }
+    if (n === 2) gelaufen = false;
+    knoepfe();
+    if (window.innerWidth < 960) $("auftrag").scrollIntoView({ block: "start" });
+  }
+  function knoepfe() {
+    $("zurueck").disabled = schritt === 1;
+    var ok = schritt === 1 ? !!vermutung : schritt === 2 ? gelaufen : schritt <= 4;
+    $("weiter").disabled = !ok || schritt === 5;
+    $("weiter").textContent = schritt === 4 ? "Fertig" : "Weiter";
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="vermutung"]'), function (r) {
+    r.addEventListener("change", function () {
+      vermutung = r.value;
+      Array.prototype.forEach.call(document.querySelectorAll(".auswahl label"), function (l) { l.classList.toggle("gewaehlt", l.contains(r)); });
+      knoepfe();
+    });
+  });
+  $("start").addEventListener("click", wettlauf);
+  $("regler").addEventListener("input", function () { defekt = +this.value; $("regler-wert").textContent = defekt; zeichneMyelin(); $("zeit-unten").textContent = "–"; });
+  $("pruefen-3").addEventListener("click", function () {
+    var alle = true;
+    Array.prototype.forEach.call(document.querySelectorAll(".messtabelle input"), function (inp) {
+      var d = +inp.getAttribute("data-d"), soll = zeitUnten(d), ist = parseFloat(String(inp.value).replace(",", ".").replace(/[^0-9.]/g, ""));
+      var rm = $("rm-d" + d), gut = !isNaN(ist) && Math.abs(ist - soll) < 0.015;
+      rm.textContent = isNaN(ist) ? "Noch leer." : gut ? "Stimmt." : "Prüfe noch einmal.";
+      inp.style.borderWidth = gut ? "2px" : ""; inp.style.borderColor = gut ? "var(--gut)" : "";
+      inp.style.borderStyle = !gut && !isNaN(ist) ? "dashed" : "";
+      if (!gut) alle = false;
+    });
+    var rm3 = $("rm-3"); rm3.hidden = false;
+    if (alle) { rm3.className = "rueckmeldung gut"; rm3.innerHTML = "<b>Alle Zeiten stimmen.</b>Je mehr Abschnitte beschädigt sind, desto länger braucht das Signal. Mit 4 beschädigten Abschnitten ist es etwa 50-mal langsamer als mit gesunder Myelinscheide."; }
+    else { rm3.className = "rueckmeldung falsch"; rm3.innerHTML = "<b>Noch nicht alle Zeiten stimmen.</b>Stelle den Regler auf die Zahl in der Zeile. Starte den Wettlauf und lies die Zeit unter „mit Myelinscheide“ ab."; }
+  });
+  $("muster-knopf").addEventListener("click", function () { $("muster").hidden = false; this.hidden = true; });
+  $("weiter").addEventListener("click", function () { if (schritt < 5) zeige(schritt + 1); });
+  $("zurueck").addEventListener("click", function () { if (schritt > 1) zeige(schritt - 1); });
+
+  /* Vorlesen mit der Stimme des Geräts (nur wenn eine deutsche Stimme da ist) */
+  if ("speechSynthesis" in window) {
+    var knopf = $("vorlesen");
+    function stimmen() { var v = speechSynthesis.getVoices().filter(function (s) { return /^de/i.test(s.lang); }); knopf.hidden = !v.length; return v; }
+    stimmen(); speechSynthesis.onvoiceschanged = stimmen;
+    knopf.addEventListener("click", function () {
+      if (speechSynthesis.speaking) { speechSynthesis.cancel(); knopf.textContent = "Aufgabe vorlesen"; return; }
+      var aktiv = document.querySelector('[data-schritt="' + schritt + '"]');
+      var u = new SpeechSynthesisUtterance(aktiv.innerText.replace(/[●○]/g, ""));
+      u.lang = "de-DE"; u.rate = 0.9; var v = stimmen(); if (v.length) u.voice = v[0];
+      u.onend = function () { knopf.textContent = "Aufgabe vorlesen"; };
+      knopf.textContent = "Vorlesen stoppen"; speechSynthesis.speak(u);
+    });
+  }
+
+  zeichneMyelin();
+  zeige(1);
+})();
+</script>
+</body>
+</html>

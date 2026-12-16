@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start – Lernportal (Entwurf 3)</title>
+<meta name="description" content="Lernportal für Biologie und Geografie, Klasse 7 bis 10">
+<meta name="robots" content="noindex">
+<link rel="preload" href="schrift/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schrift/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="lernraum.css">
+<link rel="stylesheet" href="seiten.css">
+<script src="lernraum.js"></script>
+</head>
+<body class="start">
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<p class="prototyp">Entwurf 3 „Lernraum“ · Prototyp, nicht das echte Portal · <a href="uebersicht.html">Alle Entwurfsseiten</a></p>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="index.html">Lernportal <span>Bio Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="biologie.html" class="bio">Biologie</a><a href="geografie.html" class="geo">Geografie</a><a href="klimawandel.html" class="">Themen</a><a href="materialien.html" class="">Materialien</a><a href="https://phenox95.github.io/lernportal/begriffe/" class="">Begriffe</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="index.html">Start</a></li><li><a href="biologie.html">Biologie</a></li><li><a href="geografie.html">Geografie</a></li><li><a href="klimawandel.html">Themen</a></li><li><a href="materialien.html">Materialien</a></li><li><a href="https://phenox95.github.io/lernportal/begriffe/">Begriffe</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein grau" style="margin-bottom:1rem">So liest du am besten. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+<main id="inhalt">
+
+<section class="rahmen seitenkopf raster start-kopf">
+  <div class="s-1-9">
+    <p class="kennzeile"><span><b>Biologie und Geografie</b></span><span>Klasse 7 bis 10</span><span>frei, ohne Anmeldung</span></p>
+    <h1>Natur, Mensch und Erde. Eine Frage nach der anderen.</h1>
+  </div>
+  <div class="s-8-12 start-rand">
+    <p>Hier findest du alles aus dem Unterricht: Präsentationen, Lernmodule und Übungen. Lies nach, was in der Stunde dran war. Übe in deinem Tempo.</p>
+    <form class="suche" action="materialien.html" role="search">
+      <label for="q" class="operator">Suche ein Thema</label>
+      <div class="suche-zeile"><input id="q" name="q" type="search" placeholder="zum Beispiel Vulkan" autocomplete="off"><button class="knopf voll" type="submit">Suchen</button></div>
+    </form>
+  </div>
+</section>
+
+<figure class="bild randlos titelbild">
+  <img class="daten" src="bilder/erde.webp" width="1600" height="800" alt="Satellitenbild der ganzen Erde als flache Weltkarte: grüne und braune Kontinente, blaue Ozeane, weißes Eis an den Polen.">
+  <figcaption>Die ganze Erde auf einem Bild, zusammengesetzt aus vielen Satellitenaufnahmen. Bild: „Blue Marble“, NASA Goddard Space Flight Center, Reto Stöckli, gemeinfrei.</figcaption>
+</figure>
+
+<section class="abschnitt rahmen raster faecher" aria-labelledby="h-faecher">
+  <h2 id="h-faecher" class="vh">Die zwei Fächer</h2>
+  <a class="fach-tor bio s-1-6" href="biologie.html">
+    <span class="kennzeile"><span>58 Materialien</span><span>5 Themenfelder</span></span>
+    <span class="fach-wort-gross">Biologie</span>
+    <span class="lead">Wie funktioniert Leben? Von der Zelle bis zum Nervensystem.</span>
+    <ul class="tf-mini"><li><span class="zeile-nr">3.1</span> Zelle</li><li><span class="zeile-nr">3.2</span> Lebensräume</li><li><span class="zeile-nr">3.5</span> Gesundheit</li><li><span class="zeile-nr">3.6</span> Nervensystem</li><li><span class="zeile-nr">3.7</span> Genetik</li></ul>
+    <span class="pfeil operator">Zur Biologie</span>
+  </a>
+  <a class="fach-tor geo s-7-12" href="geografie.html">
+    <span class="kennzeile"><span>29 Materialien</span><span>5 Themenfelder</span></span>
+    <span class="fach-wort-gross">Geografie</span>
+    <span class="lead">Wie leben Menschen mit der Erde? Und was macht der Mensch mit ihr?</span>
+    <ul class="tf-mini"><li><span class="zeile-nr">3.1</span> Risikoräume</li><li><span class="zeile-nr">3.2</span> Migration</li><li><span class="zeile-nr">3.5</span> Ressourcen</li><li><span class="zeile-nr">3.6</span> Klimawandel</li><li><span class="zeile-nr">3.7</span> Globalisierung</li></ul>
+    <span class="pfeil operator">Zur Geografie</span>
+  </a>
+</section>
+
+<section class="abschnitt rahmen" aria-labelledby="h-fragen">
+  <div class="raster abschnitt-kopf">
+    <h2 id="h-fragen" class="s-1-6">Gerade im Unterricht</h2>
+    <p class="s-7-12 grau mass">Mit diesen Fragen arbeiten Klassen gerade. Wähle eine Frage. Dahinter liegt die ganze Stunde zum Nachlesen.</p>
+  </div>
+  <ul class="treppe"><li class="treppe-t1"><a class="zeile" href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/signalweg-stunde/"><p class="kennzeile"><span class="fach-wort bio">Biologie</span><span>Klasse 9</span><span>3.6 Nervensystem</span><span><b>Stunde</b></span></p><span class="frage frage-gross">Warum zuckt die Hand zuerst?</span><span class="zeile-text">Vom Reiz zur Reaktion: Warum zuckt die Hand zuerst?</span></a></li><li class="treppe-t2"><a class="zeile" href="https://phenox95.github.io/lernportal/biologie/klasse-7/zelle/fotosynthese-1/"><p class="kennzeile"><span class="fach-wort bio">Biologie</span><span>Klasse 7</span><span>3.1 Zelle</span><span><b>Stunde</b></span></p><span class="frage frage-gross">Woher nimmt die Pflanze ihre Masse?</span><span class="zeile-text">Die Zelle – Stunde 10: Woher nimmt die Pflanze ihre Masse?</span></a></li><li class="treppe-t3"><a class="zeile" href="https://phenox95.github.io/lernportal/geografie/klasse-9/ressourcen/dunkelflaute/"><p class="kennzeile"><span class="fach-wort geo">Geografie</span><span>Klasse 9</span><span>3.5 Ressourcen</span><span><b>Stunde</b></span></p><span class="frage frage-gross">Warum gibt es Dunkelflauten?</span><span class="zeile-text">Dunkelflaute: Strom ohne Wind und Sonne</span></a></li><li class="treppe-t4"><a class="zeile" href="https://phenox95.github.io/lernportal/biologie/klasse-10/genetik/hundezuchtverein/laktose/"><p class="kennzeile"><span class="fach-wort bio">Biologie</span><span>Klasse 10</span><span>3.7 Genetik</span><span><b>Stunde</b></span></p><span class="frage frage-gross">Warum vertragen in Nordeuropa fast alle Erwachsenen Milch?</span><span class="zeile-text">Der Hundezuchtverein – Stunde 7: Milch für alle?</span></a></li><li class="treppe-t2"><a class="zeile" href="https://phenox95.github.io/lernportal/geografie/klasse-9/ressourcen/e-fuels/"><p class="kennzeile"><span class="fach-wort geo">Geografie</span><span>Klasse 9</span><span>3.5 Ressourcen</span><span><b>Stunde</b></span></p><span class="frage frage-gross">Retten E-Fuels den Verbrenner?</span><span class="zeile-text">E-Fuels und Verbrenner-Aus</span></a></li></ul>
+</section>
+
+<section class="abschnitt invers" aria-labelledby="h-module">
+  <div class="rahmen raster">
+    <div class="s-1-5">
+      <h2 id="h-module">Ausprobieren</h2>
+      <p class="mass" style="margin-top:1rem">Lernmodule und Simulationen. Du arbeitest Schritt für Schritt und prüfst selbst. Am Handy, am Tablet und am Rechner.</p>
+    </div>
+    <ol class="index mit-nr s-6-12"><li><a class="zeile" href="lernmodul.html"><span class="zeile-nr">01</span><span><span class="zeile-titel">Wettlauf der Signale: Wozu die Myelinscheide?</span> <span class="klein grau">(als Entwurf ausgearbeitet)</span><br><span class="zeile-text">Modell zur Erregungsleitung: vermuten, zwei Signale um die Wette laufen lassen und mit einem Regler zeigen, was beschädigte Myelinscheiden bei Multipler Sklerose bewirken.</span></span><span class="zeile-rechts klein">Lernmodul<br>Biologie, Klasse 9</span></a></li><li><a class="zeile" href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/kurzsichtigkeit/"><span class="zeile-nr">02</span><span><span class="zeile-titel">Kurzsichtigkeit und Brille</span><br><span class="zeile-text">Untersuche den Strahlengang und teste Brillen.</span></span><span class="zeile-rechts klein">Simulation<br>Biologie, Klasse 9</span></a></li><li><a class="zeile" href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/synapse/"><span class="zeile-nr">03</span><span><span class="zeile-titel">Synapsen-Baukasten: Wie springt das Signal über die Lücke?</span><br><span class="zeile-text">Löse ein Signal an der Synapse aus, verfolge Bläschen, Transmitter und Rezeptoren und teste, was Stoff X am Modell verändert.</span></span><span class="zeile-rechts klein">Lernmodul<br>Biologie, Klasse 9</span></a></li><li><a class="zeile" href="https://phenox95.github.io/lernportal/geografie/klasse-8/migration/mystery-familien/"><span class="zeile-nr">04</span><span><span class="zeile-titel">Mystery: Zwei Familien</span><br><span class="zeile-text">Digitales Mystery (Akte mit 14 Hinweisen): Zwei erfundene Familien, in Nigeria und Berlin, mit sehr unterschiedlicher Kinderzahl. 14 Karten antippen und in Gruppen ordnen, dann Ursachen der Geburtenrate erklären und mit dem Modell des demografischen Übergangs verknüpfen. Stichwörter: Geburtenrate, Kindersterblichkeit, Altersvorsorge, Bildung, Mystery.</span></span><span class="zeile-rechts klein">Übung<br>Geografie, Klasse 8</span></a></li><li><a class="zeile" href="https://phenox95.github.io/lernportal/geografie/klasse-9/klimawandel/klima-info/"><span class="zeile-nr">05</span><span><span class="zeile-titel">Klimawandel: Fakten, Mythen, Gespräche</span><br><span class="zeile-text">Was die Forschung sagt, fünf Mythen im Check, Tricks der Desinformation und Tipps für ruhige Gespräche. Stichwörter: Klimaleugnung, Fake News, Faktencheck.</span></span><span class="zeile-rechts klein">Lernmodul<br>Geografie, Klasse 9/10</span></a></li><li><a class="zeile" href="https://phenox95.github.io/lernportal/biologie/klasse-10/genetik/hundezuchtverein/muenzwurf/"><span class="zeile-nr">06</span><span><span class="zeile-titel">Der Hundezuchtverein – Münzwurf auf dem Handy</span><br><span class="zeile-text">Werkzeug für Schülerinnen und Schüler: Vorhersage einstellen, 20 Welpen mit zwei Münzen werfen, Strichliste, Vergleich mit dem Modell. Nichts wird gespeichert oder gesendet.</span></span><span class="zeile-rechts klein">Übung<br>Biologie, Klasse 10</span></a></li></ol>
+  </div>
+</section>
+
+<section class="abschnitt ohne-linie" aria-labelledby="h-nachhaltig">
+  <div class="rahmen raster">
+    <p class="kennzeile s-1-12"><span><b>Nachhaltigkeit</b></span><span>Ziele für nachhaltige Entwicklung</span></p>
+    <h2 id="h-nachhaltig" class="s-1-8">Jeder Streifen ist ein Jahr.</h2>
+  </div>
+  <figure class="bild streifen">
+    <img class="daten" src="bilder/streifen.webp" width="1600" height="600" alt="Viele senkrechte Streifen nebeneinander. Von links nach rechts wechselt die Farbe von dunkelblau über hellblau und weiß zu orange und dunkelrot.">
+    <figcaption class="rahmen"><span class="streifen-achse"><span>1850</span><span>2018</span></span>Blau heißt: kühler als im Durchschnitt. Rot heißt: wärmer. Bild: Ed Hawkins (SVG: CarlinMack), CC BY-SA 4.0, Wikimedia Commons.</figcaption>
+  </figure>
+  <div class="rahmen raster" style="margin-top:2rem">
+    <ul class="index s-1-12 sdg">
+      <li><a class="zeile" href="https://phenox95.github.io/lernportal/biologie/klasse-9/gesundheit/impfen/"><span class="zahl-mittel">3</span><span><span class="zeile-titel">Gesundheit und Wohlergehen</span><br><span class="zeile-text">Impfen – ja oder nein? Biologie, Klasse 9</span></span></a></li>
+      <li><a class="zeile" href="https://phenox95.github.io/lernportal/geografie/klasse-9/ressourcen/dunkelflaute/"><span class="zahl-mittel">7</span><span><span class="zeile-titel">Bezahlbare und saubere Energie</span><br><span class="zeile-text">Dunkelflaute: Strom ohne Wind und Sonne. Geografie, Klasse 9</span></span></a></li>
+      <li><a class="zeile" href="klimawandel.html"><span class="zahl-mittel">13</span><span><span class="zeile-titel">Maßnahmen zum Klimaschutz</span><br><span class="zeile-text">Themenseite Klimawandel: vier Fragen, alle Materialien</span></span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="abschnitt rahmen raster" aria-labelledby="h-meldungen">
+  <div class="s-1-4">
+    <h2 id="h-meldungen">Aus der Welt</h2>
+    <p class="grau" style="margin-top:1rem">Ausgewählte Meldungen. Unter jeder Meldung steht in einfachen Worten, worum es geht.</p>
+  </div>
+  <div class="s-5-12"><article class="meldung"><p class="kennzeile"><span>6.12.2026</span><span><b>tagesschau.de</b></span><span>Geografie</span></p><h3><a href="https://www.tagesschau.de/wirtschaft/energie/energiewende-strom-speicher-100.html" rel="noopener">Wo die Energiewende gerade in Fahrt kommt</a></h3><p class="grau mass">Der Bericht zeigt, wie in Norddeutschland Batteriespeicher und Wasserstoff entstehen. Sie sollen Strom speichern, wenn viel Wind weht, und ihn später abgeben. Das ist eine Antwort auf Zeiten ohne Wind und Sonne.</p></article><article class="meldung"><p class="kennzeile"><span>22.11.2026</span><span><b>ZDFheute</b></span><span>Geografie</span></p><h3><a href="https://www.zdfheute.de/politik/ausland/cop-31-klimakonferenz-antalya-100.html" rel="noopener">COP31: Weltklimakonferenz in Antalya endet ergebnislos</a></h3><p class="grau mass">Die Weltklimakonferenz endete ohne gemeinsame Abschlusserklärung. Streitpunkt war der Ausstieg aus Kohle, Öl und Gas. Passt zur Frage, was Einzelne und was Staaten beim Klimaschutz ändern können.</p></article><article class="meldung"><p class="kennzeile"><span>22.11.2026</span><span><b>Bundesumweltministerium (BMUKN)</b></span><span>Geografie</span></p><h3><a href="https://www.bundesumweltministerium.de/pressemitteilung/weltklimakonferenz-in-antalya-keine-abschlusserklaerung-aber-konkrete-fortschritte-bei-umsetzung" rel="noopener">Weltklimakonferenz in Antalya: Keine Abschlusserklärung, aber konkrete Fortschritte bei Umsetzung</a></h3><p class="grau mass">Das ist die Sicht der Bundesregierung: Sie betont Fortschritte neben den Verhandlungen, etwa bei Strom statt Öl und Gas. Vergleiche mit dem Medienbericht zum Scheitern der Konferenz.</p></article><article class="meldung"><p class="kennzeile"><span>18.11.2026</span><span><b>tagesschau.de</b></span><span>Biologie</span></p><h3><a href="https://www.tagesschau.de/ausland/amerika/masern-usa-118.html" rel="noopener">Warum die USA nicht mehr masernfrei sind</a></h3><p class="grau mass">In den USA gibt es so viele Masernfälle wie seit über 35 Jahren nicht. Darum gelten die USA nicht mehr als masernfrei. Der Bericht fragt nach den Gründen. Gut zum Vergleich: Was passiert, wenn weniger Menschen geimpft sind?</p></article></div>
+</section>
+
+</main>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke" style="margin-bottom:.5rem">Lernportal</p><p class="klein grau mass">Materialien für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="biologie.html">Biologie</a></li><li><a href="geografie.html">Geografie</a></li><li><a href="materialien.html">Alle Materialien</a></li><li><a href="https://phenox95.github.io/lernportal/begriffe/">Begriffe</a></li></ul>
+    <ul class="klein"><li><a href="https://phenox95.github.io/lernportal/hilfe/">Hilfe</a></li><li><a href="https://phenox95.github.io/lernportal/impressum/">Impressum</a></li><li><a href="https://phenox95.github.io/lernportal/datenschutz/">Datenschutz</a></li><li><a href="README.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>
