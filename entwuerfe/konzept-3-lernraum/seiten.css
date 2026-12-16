@@ -130,7 +130,7 @@ html[data-kontrast="hoch"] .invers { background: #000; color: #fff; }
 @media (max-width: 51.99em) { .bild-paar .bild img { height: 14rem; } }
 
 /* ---------- Themenübersicht: visuelles Inhaltsverzeichnis ---------- */
-.thema-kopf h1 { font-size: var(--t-riesig); line-height: 0.85; letter-spacing: -0.05em; }
+.thema-kopf h1 { font-size: 2.5rem; font-size: clamp(2.25rem, 10.5vw, 10rem); line-height: 0.85; letter-spacing: -0.05em; }
 .fragen-index { list-style: none; padding: 0; counter-reset: fragen; }
 .fragen-index > li { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--a2) var(--a4); padding: var(--a6) 0; border-top: var(--haar) solid var(--tinte); }
 @media (min-width: 52em) { .fragen-index > li { grid-template-columns: minmax(0, 2fr) minmax(0, 5fr) minmax(0, 5fr); } }
