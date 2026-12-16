@@ -58,5 +58,30 @@
     img.onload = function () { var s = box.querySelector('svg'); if (s) s.replaceWith(img); };
     img.alt = box.dataset.alt; img.width = 1280; img.height = 720; img.src = box.dataset.bild;
   });
+  // Urteil: Optionen aus den Gruppenüberschriften der SuS
+  var optionen = document.querySelector('.my-optionen');
+  var knopf = document.querySelector('.my-schliessen');
+  function baueOptionen() {
+    var alt = (document.querySelector('.my-optionen input:checked') || {}).value;
+    optionen.textContent = '';
+    for (var n = 1; n <= 4; n++) {
+      var t = (document.getElementById('ue' + n).value || '').trim() || ('Gruppe ' + n);
+      var l = document.createElement('label'); l.className = 'my-opt';
+      var r = document.createElement('input'); r.type = 'radio'; r.name = 'urteil'; r.value = n;
+      if (String(n) === alt) r.checked = true;
+      var s = document.createElement('span'); s.textContent = t;
+      l.appendChild(r); l.appendChild(s); optionen.appendChild(l);
+    }
+    knopf.disabled = !optionen.querySelector('input:checked');
+  }
+  for (var q = 1; q <= 4; q++) document.getElementById('ue' + q).addEventListener('input', baueOptionen);
+  optionen.addEventListener('change', function () { knopf.disabled = false; document.querySelector('.my-schliessen-hinweis').hidden = true; });
+  baueOptionen();
+  knopf.addEventListener('click', function () {
+    var w = document.getElementById('wendung');
+    w.hidden = false; w.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    knopf.textContent = 'Fall abgeschlossen ✓'; knopf.disabled = true;
+    melde('Fall abgeschlossen.');
+  });
   fortschritt();
 }());
