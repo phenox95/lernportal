@@ -26,8 +26,8 @@
    ========================================================================== */
 
 /* 1  Schriften -------------------------------------------------------------- */
-@font-face { font-family: "Bricolage Grotesque"; src: url("schrift/bricolage-grotesque.woff2") format("woff2");
-  font-weight: 400 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("schrift/archivo.woff2") format("woff2");
+  font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap; }
 @font-face { font-family: "Andika"; src: url("schrift/andika-regular.woff2") format("woff2");
   font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Andika"; src: url("schrift/andika-bold.woff2") format("woff2");
@@ -57,7 +57,7 @@
   --falsch: #9B3426;        /* Rückmeldung falsch (immer mit Text) */
 
   /* Schriften */
-  --schrift-titel: "Bricolage Grotesque", "Andika", system-ui, sans-serif;
+  --schrift-titel: "Archivo", "Andika", system-ui, sans-serif;
   --schrift-text: "Andika", "Atkinson Hyperlegible Next", Verdana, sans-serif;
 
   /* Typo-Skala (rem, folgt der Schriftgröße im Lesemodus) */
@@ -107,6 +107,9 @@ html[data-ruhe="an"] *, html[data-ruhe="an"] *::before, html[data-ruhe="an"] *::
 }
 
 /* 4  Grundelemente ------------------------------------------------------------ */
+/* Titelschrift leicht breit: gibt Überschriften Charakter, bleibt gut lesbar */
+h1, h2, h3, h4, .frage, .zahl, .zahl-mittel, .marke, .menue-liste a, .fach-wort-gross, .ort, .tf-gross .n, .tf-gross .t, .reihe .n, .zeile-nr, .zeiten b { font-stretch: 112%; }
+html[data-schrift="andika"] *, html[data-schrift="atkinson"] * { font-stretch: normal; }
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: var(--papier); color: var(--tinte); font-family: var(--schrift-text);
   font-size: var(--t-text); line-height: var(--zeilen); -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; }
@@ -293,3 +296,7 @@ textarea.schreib { width: 100%; min-height: 9rem; font: inherit; color: var(--ti
 .hilfe summary::-webkit-details-marker { display: none; }
 .hilfe summary::before { content: "+"; display: inline-block; width: 1.25em; font-weight: 700; }
 .hilfe[open] summary::before { content: "\2013"; }
+/* Abschnittslinie bündig mit dem Inhalt, wenn .abschnitt und .rahmen zusammen stehen */
+.abschnitt.rahmen { border-top: 0; background-image: linear-gradient(var(--tinte), var(--tinte)); background-repeat: no-repeat;
+  background-size: calc(100% - 2 * var(--rand-seite)) 1px; background-position: center top; }
+.abschnitt.rahmen.ohne-linie { background-image: none; }

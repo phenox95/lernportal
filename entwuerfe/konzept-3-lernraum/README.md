@@ -26,7 +26,7 @@ Inhalte sind echt: Titel, Beschreibungen, Klassen und Themenfelder stammen aus `
 
 Alles steht in **`lernraum.css`** (Variablen, Lesemodus, Grundelemente, Raster, Bausteine, Lernmodul) mit Kommentar am Anfang. `seiten.css` enthält nur die Kompositionen der Seitentypen. `lernraum.js` setzt den Lesemodus und klappt Menü und Lesemodus-Feld auf.
 
-- **Schrift:** Überschriften *Bricolage Grotesque* (Groteskschrift mit Charakter), Text *Andika* wie im Portal. Bewusst **keine Serifenschrift**: Die bleibt Entwurf 1 vorbehalten, damit sich die Entwürfe wirklich unterscheiden. Im Lesemodus wählbar: alles in Andika, oder Atkinson Hyperlegible Next.
+- **Schrift:** Überschriften *Archivo* in leicht breitem Schnitt (font-stretch 112 %, Groteskschrift mit Charakter). Bricolage Grotesque wurde verworfen, weil sie auf KI-generierten Seiten inzwischen sehr häufig ist, Text *Andika* wie im Portal. Bewusst **keine Serifenschrift**: Die bleibt Entwurf 1 vorbehalten, damit sich die Entwürfe wirklich unterscheiden. Im Lesemodus wählbar: alles in Andika, oder Atkinson Hyperlegible Next.
 - **Farben:** Papier `#F4F2EC`, Tinte `#1D201B`, Grau `#565A51`. Biologie Salbei `#3D6A4C`, Geografie Terrakotta `#A04B2C`, Interaktion Blaugrau `#2E5A6E`. Alle Textfarben mit mindestens 4,5:1 auf Papier geprüft, Rahmen von Bedienelementen 3,3:1.
 - **Farbe als Orientierung:** senkrechter Fachstreifen am linken Rand, Fachfarbe nur an Nummern, Linien und Unterstreichungen. Alles Bedienbare ist blaugrau oder schwarz umrandet.
 - **Formen:** keine Rundungen, keine Schatten, keine Icons. Haarlinien statt Kästen, große Zahlen als Anker, Pfeile als Textzeichen.
@@ -37,7 +37,7 @@ Alles steht in **`lernraum.css`** (Variablen, Lesemodus, Grundelemente, Raster, 
 
 | Datei | Urheber, Lizenz |
 |---|---|
-| `schrift/bricolage-grotesque.woff2` | The Bricolage Grotesque Project Authors (Mathieu Triay), SIL Open Font License 1.1, `schrift/OFL-bricolagegrotesque.txt` |
+| `schrift/archivo.woff2` | The Archivo Project Authors (Omnibus-Type), SIL Open Font License 1.1, `schrift/OFL-archivo.txt` |
 | `schrift/atkinson-hyperlegible-next.woff2` | The Atkinson Hyperlegible Next Project Authors (Braille Institute), SIL OFL 1.1, `schrift/OFL-atkinsonhyperlegiblenext.txt` |
 | `schrift/andika-*.woff2` | SIL International, SIL OFL 1.1, `schrift/OFL-andika.txt` (Kopie aus `assets/fonts/`) |
 | `bilder/erde.webp` | „Blue Marble“, NASA Goddard Space Flight Center, Reto Stöckli, gemeinfrei (aus `daten/hoehe/`) |
