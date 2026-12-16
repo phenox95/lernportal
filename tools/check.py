@@ -375,6 +375,13 @@ for i, m in enumerate(my.get("mythen", [])):
     if len(m.get("fakt", "")) > 520:
         wrn(f"{mm}: fakt ist {len(m['fakt'])} Zeichen lang (Ziel: kurze Sätze, höchstens ca. 500 Zeichen)")
 
+# Piktogramme (OpenMoji): Liste, Dateien, Quellenzeile auf jeder Seite
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import piktogramm
+_pf, _pw = piktogramm.pruefen()
+fehler.extend(_pf)
+warn.extend(_pw)
+
 for m in warn:
     print("WARNUNG ", m)
 for m in fehler:

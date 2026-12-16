@@ -42,6 +42,37 @@ Statt nur Typografie kann rechts neben dem Titel ein Themenbild stehen. Das Bild
 
 Die Fachseiten zeigen Fotos (`assets/img/fach/biologie.webp`, `geografie.webp`), der Impuls der Woche ein Foto (`assets/img/impuls/blatt.webp`). Zum Ersetzen: Datei gleichen Namens überschreiben, Alternativtext und Bildunterschrift im HTML bzw. `bildAlt` und `bildQuelle` in `impuls.json` anpassen. **Vor der Veröffentlichung** müssen in den Bildunterschriften Urheber und Lizenz stehen (derzeit steht dort „Quelle und Lizenz ergänzen").
 
+## Piktogramme (OpenMoji)
+
+Seit 16.12.2026 nutzt das Portal Piktogramme als Lesehilfe, vor allem für Schülerinnen und Schüler mit DaZ oder LRS. Sammlung: [OpenMoji](https://openmoji.org) (HfG Schwäbisch Gmünd), flach und einheitlich, passt zum ruhigen Portalstil. Felix hat am 16.12.2026 OpenMoji gewählt, nach einem Vergleich mit ARASAAC (zu kindlich, uneinheitlich), Health Icons und Tabler Icons (zu viele Lücken).
+
+**Lizenz:** CC BY-SA 4.0. Bearbeitete Bilder stehen unter derselben Lizenz.
+
+**Quellenzeile:** Jede Seite und jedes Druckblatt mit Piktogrammen trägt diese Zeile (auf Materialseiten als `<p class="lp-fuss lp-pikto-quelle">` vor `</main>`, Muster in `vorlage/index.html`):
+
+> Piktogramme: OpenMoji (https://openmoji.org), Lizenz CC BY-SA 4.0
+
+**Ablage:** Kein Hotlink. Die Bilder liegen in `assets/img/piktogramme/`: `<name>.svg` (Farbe, Bildschirm) und `<name>-sw.svg` (Schwarz-Weiß, Druckblätter), je 1 bis 3 KB. Die Liste mit OpenMoji-Code und englischem Namen steht in `piktogramme.json`. Alle Bilder stammen aus derselben OpenMoji-Version (`VERSION` in `tools/piktogramm.py`), damit sie gleich aussehen. Operatoren heißen `op-…` (z. B. `op-erklaeren`), damit derselbe Operator überall dasselbe Bild hat.
+
+**Neues Piktogramm:**
+
+1. `python3 tools/piktogramm.py suche ear` zeigt passende Codes (Suche auf Englisch). Ansehen auf https://openmoji.org/library/
+2. `python3 tools/piktogramm.py neu ohr 1F442` trägt den Eintrag ein und holt beide Bilder (über raw.githubusercontent.com, im Container erreichbar).
+3. Bild ansehen und prüfen, ob es den Begriff wirklich zeigt.
+
+**Einsatz:**
+
+- Wortspeicher: Piktogramm vor dem Wort, `<img class="lp-pikto" src="…/assets/img/piktogramme/ohr.svg" alt="" width="72" height="72">` im `li`.
+- Operatoren: Piktogramm in `<strong class="lp-op">` vor dem Verb. Bisher: erklären (Lehrkraft an der Tafel), ordnen (sortierte Liste), vergleichen (Waage), beschreiben (Notizzettel mit Stift). Für entscheiden gibt es noch kein passendes Bild.
+- **Ein Stil auf einem Blatt:** nur OpenMoji, nicht mit anderen Sammlungen oder Emoji des Betriebssystems mischen.
+- Druck: die `-sw.svg`-Fassung. Auf Materialseiten wird das Bild beim Drucken grau.
+- **Nie als einziger Bedeutungsträger.** Das Wort steht immer daneben, deshalb `alt=""`. Nur dort, wo das Bild den Begriff wirklich zeigt (Ohr, Nase, Thermometer). Für abstrakte Fachbegriffe (Sinneszelle, Rückenmark, Fotosynthese) lieber kein Piktogramm als ein irreführendes.
+- Dunkelmodus: `.lp-pikto` hat einen weißen Grund, sonst verschwinden die schwarzen Linien.
+
+`python3 tools/check.py` prüft: beide Dateien zu jedem Eintrag vorhanden, jedes Piktogramm einer Seite steht in der Liste, Quellenzeile (OpenMoji, BY-SA) auf jeder Seite mit Piktogrammen, `alt` gesetzt.
+
+Erste Seiten (16.12.2026): `biologie/klasse-9/nervensystem/sinnesorgane/uebung/`, `biologie/klasse-9/nervensystem/kniereflex/`, `vorlage/`.
+
 ## Navigation
 
 Die Navigation aller Portalseiten kommt aus `assets/js/nav.js` (Liste `SEITEN`). Ein neuer Bereich wird nur dort eingetragen. Die Links im HTML (`<nav class="top-nav">`) sind der Rückfall ohne JavaScript.
