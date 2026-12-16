@@ -56,7 +56,7 @@ Das Skript prüft `projects.json` und `themenfelder.json`: Pflichtfelder, Format
 | Präsentationen: Grundaufbau, Stift, Timer, Lärmampel, Teilen mit QR-Code, Leseansicht (Nachlesen auf dem Handy), Fragenfeld, Belohnungsspiele, Begriffe-Seite | [docs/praesentationen.md](docs/praesentationen.md) |
 | Ideen und Prototypen: Browser-Funktionen, Sensoren, Datenpipeline, Rückkanal ohne Server | [docs/ideen-native-nutzung.md](docs/ideen-native-nutzung.md) |
 | Ideen und Recherche nach Fach und Themenfeld geordnet (Lizenz-Ampel, Lücken) | [docs/ideen-nach-themenfeld.md](docs/ideen-nach-themenfeld.md) |
-| Gestaltung, Favicon, Themenbilder, Lesemodus | [docs/gestaltung.md](docs/gestaltung.md) |
+| Gestaltung, Favicon, Themenbilder, Piktogramme (ARASAAC), Lesemodus | [docs/gestaltung.md](docs/gestaltung.md) |
 | GitHub Pages, Rechtstexte, eigene Domain, App und Offline-Speicher | [docs/betrieb.md](docs/betrieb.md) |
 
 **Wichtig:** Alles im Repository ist öffentlich. Nie unverschlüsselt hochladen: Erwartungshorizonte, Lehrkrafthinweise, Lösungen für die Lehrkraft. Klassenarbeiten gar nicht, auch nicht verschlüsselt. Einzige Ausnahme ist die verschlüsselte Lehrkraft-Begleitansicht unter `<stunde>/lehrkraft/` (siehe [docs/praesentationen.md](docs/praesentationen.md), Abschnitt „Lehrkraft-Begleitansicht“). Lösungen, die die Schülerinnen und Schüler selbst per Knopf prüfen, sind erlaubt. Mehr dazu in [docs/inhalte-ergaenzen.md](docs/inhalte-ergaenzen.md).

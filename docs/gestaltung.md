@@ -42,6 +42,38 @@ Statt nur Typografie kann rechts neben dem Titel ein Themenbild stehen. Das Bild
 
 Die Fachseiten zeigen Fotos (`assets/img/fach/biologie.webp`, `geografie.webp`), der Impuls der Woche ein Foto (`assets/img/impuls/blatt.webp`). Zum Ersetzen: Datei gleichen Namens überschreiben, Alternativtext und Bildunterschrift im HTML bzw. `bildAlt` und `bildQuelle` in `impuls.json` anpassen. **Vor der Veröffentlichung** müssen in den Bildunterschriften Urheber und Lizenz stehen (derzeit steht dort „Quelle und Lizenz ergänzen").
 
+## Piktogramme (ARASAAC)
+
+Seit 16.12.2026 nutzt das Portal Piktogramme von [ARASAAC](https://arasaac.org) als Lesehilfe, vor allem für Schülerinnen und Schüler mit DaZ oder LRS.
+
+**Lizenz:** CC BY-NC-SA 4.0. Autor Sergio Palao, Eigentum der Regierung von Aragón. Erlaubt ist nur nichtkommerzielle Nutzung, Bearbeitungen (z. B. zugeschnittene oder umgefärbte Piktogramme) stehen unter derselben Lizenz. Das Portal ist nichtkommerziell. Nutzungsbedingungen: https://aulaabierta.arasaac.org/en/terms-of-use
+
+**Quellenzeile:** Jede Seite und jedes Druckblatt mit Piktogrammen trägt diese Zeile (auf Materialseiten als `<p class="lp-fuss lp-pikto-quelle">` vor `</main>`, Muster in `vorlage/index.html`):
+
+> Piktogramme: Sergio Palao, ARASAAC (https://arasaac.org), Eigentum der Regierung von Aragón, Lizenz CC BY-NC-SA 4.0
+
+**Ablage:** Kein Hotlink. Die Bilder liegen in `assets/img/piktogramme/`: `<name>.png` (Farbe, Bildschirm) und `<name>-sw.png` (Schwarz-Weiß, Druckblätter), je 240 px. Die Liste mit ARASAAC-Nummer, Schlagwort und Link steht in `assets/img/piktogramme/piktogramme.json`. Operatoren heißen `op-…` (z. B. `op-erklaeren`), damit derselbe Operator überall dasselbe Bild hat.
+
+**Neues Piktogramm:**
+
+1. `python3 tools/piktogramm.py neu ohr Ohr --es oreja` trägt Name, deutsches und optional spanisches Suchwort ein (auf arasaac.org vorher nachsehen, welches Bild passt; mit `--id 1234` lässt sich die Nummer direkt setzen).
+2. `python3 tools/piktogramm.py laden` holt Nummer und Bilder (braucht Netz zu api.arasaac.org und Pillow). Im Cloud-Container ist arasaac.org gesperrt: Dann die geänderte Liste auf einen Branch pushen. Die GitHub Action „Piktogramme laden“ holt die Bilder und legt sie als Commit dazu.
+3. Bild ansehen. Der erste Treffer passt nicht immer (Beispiel: „Nerv“ ergab „nervös“). Dann Eintrag löschen oder `id` von Hand setzen und die PNG-Dateien entfernen.
+
+**Einsatz:**
+
+- Wortspeicher: Piktogramm vor dem Wort, `<img class="lp-pikto" src="…/assets/img/piktogramme/ohr.png" alt="" width="240" height="240">` im `li`.
+- Operatoren: Piktogramm in `<strong class="lp-op">` vor dem Verb. Immer dasselbe Bild für denselben Operator.
+- Später möglich: Stationen- und Ablaufkarten, Regeln und Werkzeuge in Präsentationen (Timer, Lärmampel), Druckblätter mit der `-sw`-Datei.
+- **Nie als einziger Bedeutungsträger.** Das Wort steht immer daneben, deshalb `alt=""`. Nur dort, wo das Bild den Begriff wirklich zeigt (Ohr, Knie, Thermometer). Für abstrakte Fachbegriffe (Sinneszelle, Reflexbogen) lieber kein Piktogramm als ein irreführendes.
+- Keine Piktogramme mit Gewalt- oder Sexualbezug (filtert das Werkzeug). Keine erkennbaren Personen: ARASAAC-Figuren sind gezeichnet, das ist unproblematisch.
+- Druck: Schwarz-Weiß-Datei verwenden. Auf Materialseiten wird das Bild beim Drucken grau.
+- Dunkelmodus: `.lp-pikto` hat einen weißen Grund, sonst verschwinden die schwarzen Linien.
+
+`python3 tools/check.py` prüft: Bilder zu jedem Eintrag vorhanden, jedes Piktogramm einer Seite steht in der Liste, Quellenzeile (ARASAAC, BY-NC-SA) auf jeder Seite mit Piktogrammen, `alt` gesetzt.
+
+Erste Seiten (16.12.2026): `biologie/klasse-9/nervensystem/sinnesorgane/uebung/`, `biologie/klasse-9/nervensystem/kniereflex/`, `vorlage/`.
+
 ## Navigation
 
 Die Navigation aller Portalseiten kommt aus `assets/js/nav.js` (Liste `SEITEN`). Ein neuer Bereich wird nur dort eingetragen. Die Links im HTML (`<nav class="top-nav">`) sind der Rückfall ohne JavaScript.
