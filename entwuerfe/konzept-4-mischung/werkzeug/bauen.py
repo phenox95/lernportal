@@ -52,6 +52,7 @@ def kopf(titel, beschreibung, seite, body_klasse=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%s</title>
+<meta name="claude:search" content="Entwurf für ein Lernportal Biologie und Geografie, Klasse 7 bis 10. Ein Lineal ordnet alle Themenfelder nach Größe, von der Erde bis zur DNA. Kühles Weiß, Textmarker-Gelb, Fotos mit Bildzeile, Lesemodus.">
 <meta name="description" content="%s">
 <meta name="robots" content="noindex">
 <link rel="preload" href="schrift/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
