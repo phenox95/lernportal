@@ -23,7 +23,7 @@
 .gross{font-size:44px;line-height:1.3;margin:24px 0}
 .zahl{font-size:96px;line-height:1.1;margin:8px 0}
 .link{font-size:30px;background:var(--tint);border-left:6px solid var(--g);padding:14px 20px;border-radius:10px;margin:18px 0}
-</style>
+.qrzeile{display:grid;grid-template-columns:1fr 250px;gap:24px;align-items:center;margin:8px 0 26px}.qrbox{background:#fff;padding:6px;border:2px solid var(--g);border-radius:10px;width:250px;height:250px}.qrbox svg{display:block;width:100%;height:100%}.kurzurl{font-size:24px;margin:0;word-break:break-all;color:var(--ink2)}</style>
 </head>
 <body class="lp-pres" data-root="../../../../../" data-title="Mystery: Zwei Familien" data-subject="Geografie" data-grade="Klasse 8">
 <noscript><p class="lp-noscript"><a href="../../../../../">Zurück zum Portal</a> · Diese Seite benötigt JavaScript für die vollständige Darstellung.</p></noscript>
@@ -64,7 +64,7 @@
 <h1 class="k">Die Akte</h1>
 <span class="badge">8 Min. · Gruppe</span>
 <p class="task"><span class="snr">1</span><span><b>Ordne</b> die 14 Hinweise in Gruppen. <b>Schreibe</b> zu jeder Gruppe eine Überschrift.</span><i class="lvl">●●○ E</i></p>
-<p class="link">Öffnet das Mystery am Gerät: Portal, Geografie, Klasse 8, „Mystery: Zwei Familien“.<br>Oder tippt den Link: <a href="../">Mystery öffnen</a></p>
+<div class="qrzeile"><div><p class="link">Öffnet das Mystery am Handy oder Tablet: Scannt den Code.<br>Oder: Portal, Geografie, Klasse 8, „Mystery: Zwei Familien“.</p><p class="kurzurl" id="kurzurl"></p></div><div class="qrbox" id="qrbox" role="img" aria-label="QR-Code zur Mystery-Seite"></div></div>
 <div class="shilfe">Tipp: Lest die Hinweise laut vor. Lest zuerst das Beispiel zu den Überschriften.</div>
 </section>
 
@@ -138,6 +138,19 @@
  ["Sterberate", "Sie zeigt, wie viele Menschen in einem Land sterben", "Ster-be-ra-te"]
  ]
 }
+</script>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script defer>
+/* QR-Code lokal erzeugt (assets/js/qrcode.js), nichts wird gesendet. Ziel: die Mystery-Seite eine Ebene höher. */
+window.addEventListener("DOMContentLoaded", function () {
+  var url = new URL("../", location.href); url.search = ""; url.hash = "";
+  var t = document.getElementById("kurzurl"); if (t) t.textContent = url.href.replace(/^https?:\/\//, "");
+  var b = document.getElementById("qrbox");
+  if (b && /^https?:$/.test(location.protocol) && typeof window.qrcode === "function") {
+    var c = window.qrcode(0, "M"); c.addData(url.href); c.make();
+    b.innerHTML = c.createSvgTag({ cellSize: 8, margin: 16, scalable: true });
+  } else if (b) { b.style.display = "none"; }
+});
 </script>
 <script src="../../../../../assets/js/stunde.js" defer></script>
 <script src="../../../../../assets/js/impulsfilm.js" defer></script>
