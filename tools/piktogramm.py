@@ -62,8 +62,16 @@ def suchen(wort, sprache="de"):
     # Keine Piktogramme mit Gewalt- oder Sexualbezug
     treffer = [t for t in treffer if not t.get("violence") and not t.get("sex")]
     w = wort.lower()
-    genau = [t for t in treffer if any(k.get("keyword", "").lower() == w for k in t.get("keywords", []))]
-    return genau + [t for t in treffer if t not in genau]
+
+    def rang(t):
+        genau = any(k.get("keyword", "").lower() == w for k in t.get("keywords", []))
+        # Einheitlicher Stil: zuerst ausgemalte Standardbilder, Strichfiguren (schematic) zuletzt
+        return (bool(t.get("schematic")), not genau)
+    return sorted(treffer, key=rang)
+
+
+def stil(t):
+    return "schematisch" if t.get("schematic") else "standard"
 
 
 def schlagwort(t):
@@ -88,7 +96,7 @@ def bild(pid, farbe):
 
 def cmd_suche(args):
     for t in suchen(args[0], args[1] if len(args) > 1 else "de")[:15]:
-        print(f"{t['_id']:>6}  {schlagwort(t):30}  https://arasaac.org/pictograms/de/{t['_id']}")
+        print(f"{t['_id']:>6}  {stil(t):12} {schlagwort(t):30}  https://arasaac.org/pictograms/de/{t['_id']}")
 
 
 def cmd_neu(args):
@@ -122,6 +130,7 @@ def cmd_laden(args):
                 continue
             e["id"] = t[0]["_id"]
             e["schlagwort"] = schlagwort(t[0])
+            e["stil"] = stil(t[0])
             print(f"gefunden      {e['name']}: {e['id']} „{e['schlagwort']}“")
         for farbe, endung in ((True, ".png"), (False, "-sw.png")):
             ziel = os.path.join(ORDNER, e["name"] + endung)
@@ -143,9 +152,13 @@ def pruefen():
         return fehler, warn
     d = liste_laden()
     namen = set()
+    stile_je_name = {}
     for e in d.get("eintraege", []):
         n = e.get("name", "?")
         namen.add(n)
+        stile_je_name[n] = e.get("stil")
+        if e.get("id") and e.get("stil") not in ("standard", "schematisch"):
+            warn.append(f"piktogramme.json {n}: stil fehlt (standard oder schematisch)")
         if not e.get("suche"):
             fehler.append(f"piktogramme.json {n}: suche fehlt")
         if not e.get("id"):
@@ -168,6 +181,9 @@ def pruefen():
             if not gefunden:
                 continue
             rel = os.path.relpath(pfad, WURZEL)
+            stile = {stile_je_name.get(n) for n in gefunden if stile_je_name.get(n)}
+            if len(stile) > 1:
+                fehler.append(f"{rel}: Piktogramme in gemischtem Stil ({', '.join(sorted(stile))}), auf einer Seite nur einen Stil")
             for n in sorted(gefunden - namen):
                 fehler.append(f"{rel}: Piktogramm „{n}“ steht nicht in piktogramme.json")
             if "ARASAAC" not in text or "BY-NC-SA" not in text:
