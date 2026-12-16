@@ -1173,84 +1173,17 @@
      SPIELE (Belohnung): allgemeine Spiele in assets/games/, Inhalte liefert jede Präsentation selbst
      ===================================================================== */
   const BASIS = (document.currentScript && document.currentScript.src || "").replace(/js\/praesentation\.js.*$/, "");
+  /* Gemeinsame Hilfen, Spielliste und Auswahl stehen in assets/games/kern.js (wird beim Start des Spiels geladen) */
   const LP = window.LPSpiele = window.LPSpiele || {};
   LP.reg = LP.reg || {};
-  LP.hilfe = {
-    el: neu,
-    knopf,
-    mischen(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; },
-    zeit(sek) { return Math.floor(sek / 60) + ":" + String(Math.floor(sek % 60)).padStart(2, "0"); },
-    /* Aufgabe mit Operator vorn (fett), darunter der Inhalt, z. B. die Erklärung in Anführungszeichen */
-    frage(el, auftrag, inhalt) {
-      el.textContent = "";
-      const a = neu("span", "lp-pr-auftrag"), i = auftrag.indexOf(" ");
-      a.appendChild(neu("b", "", i > 0 ? auftrag.slice(0, i) : auftrag));
-      if (i > 0) a.appendChild(document.createTextNode(auftrag.slice(i)));
-      el.appendChild(a);
-      if (inhalt) el.appendChild(document.createTextNode(inhalt));
-    },
-    /* Rückmeldung: Text plus Linien-Symbol (Haken oder Kreuz), nie nur Farbe. art: "gut", "falsch" oder leer */
-    rueck(el, art, text) {
-      el.textContent = text || "";
-      el.classList.toggle("lp-pr-gut", art === "gut");
-      el.classList.toggle("lp-pr-falsch", art === "falsch");
-      if (!el.hasAttribute("role")) el.setAttribute("role", "status");
-    },
-    /* Am Beamer läuft das Spiel nach kurzer Pause von selbst weiter (die Lehrkraft liest vor) */
-    weiter(feld, los, ms) { setTimeout(los, ms || 1600); },
-    vorlesen() { return null; },
-    /* Mehrspieler: Auswahl der Anzahl (Teams oder Spieler), dann los(n) */
-    anzahl(feld, text, werte, los) {
-      const box = neu("div", "lp-pr-spielwahl"), reihe = neu("div", "lp-pr-buchstaben");
-      box.appendChild(neu("p", "lp-pr-spieltext", text));
-      werte.forEach((w) => { const b = knopf("lp-pr-karte", String(w), w + " auswählen"); b.addEventListener("click", () => { box.remove(); los(w); }); reihe.appendChild(b); });
-      box.appendChild(reihe); feld.appendChild(box);
-    },
-    /* Punktetafel für n Teams (bei n = 1 nur „Punkte“) */
-    tafel(feld, n, name) {
-      name = name || "Team";
-      const el = neu("div", "lp-pr-tafel"), z = [], p = [];
-      for (let i = 0; i < n; i++) { p.push(0); const s = neu("span", "lp-pr-team", ""); z.push(s); el.appendChild(s); }
-      const zeige = () => z.forEach((s, i) => { s.textContent = (n === 1 ? "Punkte: " + p[i] : name + " " + (i + 1) + ": " + p[i]) + (s.classList.contains("dran") ? " (ist dran)" : ""); });
-      zeige(); feld.appendChild(el);
-      return {
-        punkte: p,
-        dran(i) { z.forEach((s, j) => { s.classList.toggle("dran", j === i); if (j === i) s.setAttribute("aria-current", "true"); else s.removeAttribute("aria-current"); }); zeige(); },
-        punkt(i) { p[i]++; zeige(); },
-        sieger() {
-          const m = Math.max.apply(null, p), w = p.map((x, i) => (x === m ? i : -1)).filter((i) => i >= 0);
-          return n === 1 ? p[0] + " Punkte" : (w.length > 1 ? "Unentschieden" : name + " " + (w[0] + 1) + " gewinnt") + " (" + p.join(" : ") + ")";
-        }
-      };
-    }
-  };
-  // Duell und Erklären fehlen hier mit Absicht: Sie brauchen ein Gerät in der Hand (Duell: Tablet zwischen zwei Spielern, Erklären: geheime Karte). Sie laufen nur auf der Begriffe-Seite.
-  const SPIELE = ["memory", "quiz", "zuordnen", "wortsalat", "reihum", "dreierreihe", "domino", "buchstabenraten", "stimmts"];
-  const EIGNUNG = {                                        // Mindestanzahl brauchbarer Paare je Spiel
-    memory: (p) => p.length >= 4, quiz: (p) => p.length >= 4, zuordnen: (p) => p.length >= 4,
-    wortsalat: (p) => p.filter((x) => /^[A-Za-zÄÖÜäöüß]{3,14}$/.test(x.b)).length >= 3,
-    reihum: (p) => p.length >= 4, dreierreihe: (p) => p.length >= 9, domino: (p) => p.length >= 4, stimmts: (p) => p.length >= 4,
-    buchstabenraten: (p) => p.filter((x) => /^[A-Za-zÄÖÜäöüß]{3,18}$/.test(x.b)).length >= 3
-  };
-  let letztesSpiel = "";
   function spielDaten() {
     const el = document.getElementById("lp-spiel-daten");
     if (!el) return null;
     try {
       const d = JSON.parse(el.textContent);
       const paare = (d.paare || []).filter((x) => Array.isArray(x) && x[0] && x[1]).map((x) => ({ b: String(x[0]), e: String(x[1]), s: x[2] ? String(x[2]) : "" }));
-      return { titel: d.titel || "", paare, erlaubt: Array.isArray(d.spiele) ? d.spiele : SPIELE };
+      return { titel: d.titel || "", paare, erlaubt: Array.isArray(d.spiele) ? d.spiele : null };
     } catch (e) { return null; }
-  }
-  function ladeSpiel(name) {
-    return new Promise((ok, nein) => {
-      if (LP.reg[name]) return ok(LP.reg[name]);
-      const sk = document.createElement("script");
-      sk.src = BASIS + "games/" + name + ".js";
-      sk.onload = () => (LP.reg[name] ? ok(LP.reg[name]) : nein(new Error("leer")));
-      sk.onerror = () => nein(new Error("fehlt"));
-      document.head.appendChild(sk);
-    });
   }
   function spielStarten() {
     const d = spielDaten();
@@ -1268,19 +1201,30 @@
     const esc = (e) => { if (e.key === "Escape") ende(); };
     document.addEventListener("keydown", esc, true);
     zu.addEventListener("click", ende);
+    zu.focus();
     if (!d || !d.paare.length) { feld.appendChild(neu("p", "lp-pr-spieltext", "Für diese Präsentation sind noch keine Spielinhalte hinterlegt.")); return; }
-    const frei = SPIELE.filter((n) => d.erlaubt.indexOf(n) >= 0 && EIGNUNG[n](d.paare));
-    const wahl = frei.filter((n) => n !== letztesSpiel);
-    const name = (wahl.length ? wahl : frei)[Math.floor(Math.random() * (wahl.length ? wahl.length : frei.length))];
-    if (!name) { feld.appendChild(neu("p", "lp-pr-spieltext", "Es sind zu wenige Spielinhalte hinterlegt (mindestens 4 Paare).")); return; }
-    letztesSpiel = name;
     feld.appendChild(neu("p", "lp-pr-spieltext", "Spiel wird geladen …"));
-    ladeSpiel(name).then((spiel) => {
+    const fehler = () => { if (aktiv) { feld.textContent = ""; feld.appendChild(neu("p", "lp-pr-spieltext", "Das Spiel konnte nicht geladen werden.")); } };
+    ladeKern().then(() => {
+      const name = LP.waehle(LP.freie(d.paare, d.erlaubt, "praesentation"));
       if (!aktiv) return;
-      feld.textContent = "";
-      titel.textContent = "Belohnung: " + spiel.titel;
-      spiel.start({ feld, paare: d.paare, hilfe: LP.hilfe, ende });
-    }).catch(() => { if (aktiv) { feld.textContent = ""; feld.appendChild(neu("p", "lp-pr-spieltext", "Das Spiel konnte nicht geladen werden.")); } });
+      if (!name) { feld.textContent = ""; feld.appendChild(neu("p", "lp-pr-spieltext", "Es sind zu wenige Spielinhalte hinterlegt (mindestens 4 Paare).")); return; }
+      return LP.laden(BASIS + "games/", name).then((spiel) => {
+        if (!aktiv) return;
+        feld.textContent = "";
+        titel.textContent = "Belohnung: " + spiel.titel;
+        spiel.start({ feld, paare: d.paare, hilfe: LP.hilfeBauen("praesentation"), ende });
+      });
+    }).catch(fehler);
+  }
+  function ladeKern() {
+    return new Promise((ok, nein) => {
+      if (LP.kern) return ok();
+      const sk = document.createElement("script");
+      sk.src = BASIS + "games/kern.js";
+      sk.onload = ok; sk.onerror = () => nein(new Error("fehlt"));
+      document.head.appendChild(sk);
+    });
   }
   window.Praesentation = window.Praesentation || {};
   /* =====================================================================

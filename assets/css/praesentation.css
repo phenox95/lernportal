@@ -443,3 +443,26 @@ html.lp-lesen .lp-pr-aus { display: none !important; }
 .lp-pr-datum[hidden] { display: none; }
 @media print { .lp-pr-datum { display: none !important; } }
 html.lp-lesen .lp-pr-datum { display: none !important; }
+
+/* ---------- Spiele: Spaltenraster (Handy bis Beamer) ---------- */
+.lp-pr-spalten2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lp-pr-spalten3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lp-pr-memory { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(96px, 1fr); flex: 1; }
+.lp-pr-memory .lp-pr-karte { font-size: clamp(15px, 1.7vw, 24px); overflow-wrap: anywhere; padding: 8px; }
+.lp-pr-vorrat { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lp-pr-karte { overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .lp-pr-memory { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lp-pr-vorrat { grid-template-columns: minmax(0, 1fr); }
+  .lp-pr-domino { font-size: 16px; }
+  .lp-pr-spalten3 .lp-pr-karte { padding: 8px 4px; font-size: clamp(15px, 4.2vw, 20px); }
+  .lp-pr-spielfeld { gap: 16px; }
+}
+@media (max-width: 480px) {
+  .lp-pr-memory { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(88px, auto); }
+  .lp-pr-spalten2 { grid-template-columns: minmax(0, 1fr); }
+  .lp-pr-duell .lp-pr-spalten2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Duell: jede Seite behält genug Höhe, die Fläche scrollt bei Bedarf */
+.lp-pr-duellseite { min-height: 220px; }
+.lp-pr-spiel .lp-pr-links { align-self: flex-start; }

@@ -10,8 +10,7 @@
       let n = 0, richtig = 0; const t0 = Date.now();
       const info = h.el("div", "lp-pr-sinfo"), zaehler = h.el("span", "", ""), zeit = h.el("span", "", "0:00");
       info.appendChild(zaehler); if (!h.ohneZeit) info.appendChild(zeit);
-      const frage = h.el("p", "lp-pr-frage"), karten = h.el("div", "lp-pr-karten"), sagt = h.el("p", "lp-pr-spieltext", "");
-      karten.style.gridTemplateColumns = "repeat(2, 1fr)";
+      const frage = h.el("p", "lp-pr-frage"), karten = h.el("div", "lp-pr-karten lp-pr-spalten2"), sagt = h.el("p", "lp-pr-spieltext", "");
       feld.appendChild(info); feld.appendChild(frage); feld.appendChild(karten); feld.appendChild(sagt);
       const vl = h.vorlesen(frage);
       const uhr = setInterval(() => { if (!document.body.contains(karten)) return clearInterval(uhr); zeit.textContent = h.zeit((Date.now() - t0) / 1000); }, 500);

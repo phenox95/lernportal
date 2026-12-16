@@ -16,15 +16,13 @@
       feld.appendChild(auftrag);
       feld.appendChild(info);
       const sagt = h.el("p", "lp-pr-spieltext", ""); sagt.setAttribute("role", "status");
-      const gitter = h.el("div", "lp-pr-karten");
-      gitter.style.gridTemplateColumns = "repeat(4, 1fr)"; gitter.style.gridAutoRows = "1fr"; gitter.style.flex = "1";
+      const gitter = h.el("div", "lp-pr-karten lp-pr-memory");
       feld.appendChild(gitter); feld.appendChild(sagt);
       const t0 = Date.now(); let offen = [], z = 0, paareGefunden = 0, sperre = false;
       const uhr = setInterval(() => { if (!document.body.contains(gitter)) return clearInterval(uhr); zeit.textContent = h.zeit((Date.now() - t0) / 1000); }, 500);
       const zuKarte = (x, nr) => { x.classList.remove("auf"); x.classList.add("zu"); x.textContent = ""; x.setAttribute("aria-label", "Karte " + nr + " umdrehen"); };
       karten.forEach((k, nr) => {
         const b = h.knopf("lp-pr-karte zu", "", "Karte " + (nr + 1) + " umdrehen");
-        b.style.fontSize = "clamp(14px, 1.7vw, 24px)";
         b.addEventListener("click", () => {
           if (sperre || b.classList.contains("auf") || b.classList.contains("ok")) return;
           b.classList.remove("zu"); b.classList.add("auf"); b.textContent = k.t; b.removeAttribute("aria-label");

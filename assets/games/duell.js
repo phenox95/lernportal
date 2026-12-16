@@ -15,8 +15,7 @@
       const seiten = [0, 1].map((i) => {
         const el = h.el("div", "lp-pr-duellseite" + (i === 1 ? " oben" : ""));
         el.setAttribute("aria-label", i === 1 ? "Seite Spieler 2 (oben)" : "Seite Spieler 1 (unten)");
-        const s = { el, stand: h.el("p", "lp-pr-duellstand"), frage: h.el("p", "lp-pr-duellfrage"), knoepfe: h.el("div", "lp-pr-karten"), meldung: h.el("p", "lp-pr-duellstand"), btn: [] };
-        s.knoepfe.style.gridTemplateColumns = "repeat(2, 1fr)";
+        const s = { el, stand: h.el("p", "lp-pr-duellstand"), frage: h.el("p", "lp-pr-duellfrage"), knoepfe: h.el("div", "lp-pr-karten lp-pr-spalten2"), meldung: h.el("p", "lp-pr-duellstand"), btn: [] };
         [s.stand, s.frage, s.knoepfe, s.meldung].forEach((x) => el.appendChild(x));
         return s;
       });

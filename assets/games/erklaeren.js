@@ -28,13 +28,12 @@
           h.frage(auftrag, "Erkläre den Begriff mit eigenen Worten.", "Sage das Wort nicht, auch keinen Wortteil. Zeige nicht darauf.");
           buehne.appendChild(auftrag);
           const hilfeText = h.el("p", "lp-pr-spieltext", ""), reihe = h.el("div", "lp-pr-buchstaben");
-          const hilfeBtn = h.knopf("lp-pr-klein", "Erklärung zeigen (Hilfe)"), ja = h.knopf("lp-pr-karte", "Gefunden: 1 Punkt"), nein = h.knopf("lp-pr-karte", "Nicht gefunden");
+          const hilfeBtn = h.knopf("lp-pr-klein lp-pr-links", "Erklärung zeigen (Hilfe)"), ja = h.knopf("lp-pr-karte", "Gefunden: 1 Punkt"), nein = h.knopf("lp-pr-karte", "Nicht gefunden");
           hilfeBtn.addEventListener("click", () => { hilfeText.textContent = "Hilfe: " + r.e; hilfeBtn.hidden = true; });
           ja.addEventListener("click", () => { tafel.punkt(t); k++; zwischen(); });
           nein.addEventListener("click", () => { k++; zwischen(); });
           reihe.appendChild(ja); reihe.appendChild(nein);
           buehne.appendChild(hilfeBtn); buehne.appendChild(hilfeText); buehne.appendChild(reihe);
-          hilfeBtn.style.alignSelf = "flex-start";
         }
         zwischen();
       }

@@ -9,8 +9,8 @@
       let folge = []; while (folge.length < 8) folge = folge.concat(h.mischen(paare));
       folge = folge.slice(0, 8).map((p) => { const stimmt = Math.random() < 0.5; return { p, stimmt, e: stimmt ? p.e : h.mischen(paare.filter((x) => x !== p))[0].e }; });
       let n = 0, richtig = 0;
-      const info = h.el("div", "lp-pr-sinfo"), zaehler = h.el("span", ""), frage = h.el("p", "lp-pr-frage"), karten = h.el("div", "lp-pr-karten"), sagt = h.el("p", "lp-pr-spieltext", "");
-      karten.style.gridTemplateColumns = "repeat(2, 1fr)"; info.appendChild(zaehler);
+      const info = h.el("div", "lp-pr-sinfo"), zaehler = h.el("span", ""), frage = h.el("p", "lp-pr-frage"), karten = h.el("div", "lp-pr-karten lp-pr-spalten2"), sagt = h.el("p", "lp-pr-spieltext", "");
+      info.appendChild(zaehler);
       [info, frage, karten, sagt].forEach((x) => feld.appendChild(x));
       const vl = h.vorlesen(frage);
       function runde() {
