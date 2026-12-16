@@ -170,8 +170,8 @@ def start(daten):
     for fach, pfad, frage in FRAGEN:
         p = projekt(pfad)
         fragen.append('<li><a class="zeile" href="%s%s"><span><span class="zeile-frage">%s</span>'
-                      '<span class="zeile-text">Stunde: %s</span></span><span class="zeile-info"><span class="fach">%s</span>, %s, Themenfeld %s</span></a></li>'
-                      % (PORTAL, pfad, e(frage), e(stunden_titel(p)), fach, e(p["grade"]), p["themenfeld"]))
+                      '</span><span class="zeile-info"><span class="fach">%s</span>, %s</span></a></li>'
+                      % (PORTAL, pfad, e(frage), fach, e(p["grade"])))
     module = []
     for pfad, text in MODULE:
         p = projekt(pfad)
@@ -185,8 +185,8 @@ def start(daten):
 <section class="titel rahmen" aria-labelledby="h-start">
   <div class="titel-text">
     <div>
-      <h1 id="h-start">Vom Wald bis zum Gletscher.</h1>
-      <p class="lead" style="margin-top:1.25rem">Stunden und Übungen für Klasse&nbsp;7 bis&nbsp;10, zum Selbstentdecken.</p>
+      <h1 id="h-start">Biologie und Geografie zum Selbermachen.</h1>
+      <p class="lead" style="margin-top:1.25rem">Stunden, Übungen und Lernmodule für Klasse&nbsp;7 bis&nbsp;10.</p>
     </div>
     <form class="suche" action="%(p)salle/" role="search">
       <label for="q">Suche ein Thema</label>
@@ -204,12 +204,12 @@ def start(daten):
     %(geo)s
 </div>
 
-<section class="abschnitt rahmen" aria-labelledby="h-fragen">
+<section class="abschnitt kurz rahmen" aria-labelledby="h-fragen">
   <div class="abschnitt-kopf">
     <h2 id="h-fragen">Gerade im Unterricht</h2>
     <p class="mass">Mit diesen Fragen arbeiten Klassen gerade.</p>
   </div>
-  <ul class="zeilen">%(fragen)s</ul>
+  <ul class="zeilen kompakt">%(fragen)s</ul>
 </section>
 
 <section class="band" aria-labelledby="h-module">

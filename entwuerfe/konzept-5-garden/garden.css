@@ -75,11 +75,11 @@
   --space-xs: 0.5rem; --space-sm: 0.75rem; --space-md: 1rem; --space-lg: 1.5rem;
   --space-xl: 2.5rem; --space-2xl: 4rem; --space-3xl: 7.5rem;
   --container: 80rem; --gutter: 1.25rem; --measure: 36em;
-  --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px;
+  --radius-card: 4px; --radius-pill: 4px; --rule-hair: 1px;
   --dur-short: 160ms;
 }
 @supports (width: clamp(1rem, 1vw, 2rem)) {
-  :root { --text-section: clamp(1.75rem, 1.2rem + 2.2vw, 3rem); --text-display: clamp(2.5rem, 1.3rem + 4.5vw, 5rem);
+  :root { --text-section: clamp(1.75rem, 1.2rem + 2.2vw, 3rem); --text-display: clamp(2.25rem, 1.2rem + 3.6vw, 4.25rem);
     --text-figure: clamp(5rem, 3rem + 9vw, 10rem); --gutter: clamp(1rem, 4vw, 3.5rem); }
 }
 :root[data-theme="kontrast"] {
@@ -147,8 +147,8 @@ body { caret-color: var(--color-ink); }
 @media (min-width: 52em) { .abschnitt-kopf { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: end; } }
 
 /* 5  Knöpfe -------------------------------------------------------------------- */
-.knopf { display: inline-block; white-space: nowrap; min-height: 2.75rem; padding: var(--space-xs) var(--space-lg); border: 1px solid var(--color-rule-2);
-  border-radius: var(--radius-pill); background: transparent; color: var(--color-ink); font-weight: 700; text-decoration: none; cursor: pointer; line-height: 1.5; }
+.knopf { display: inline-block; white-space: nowrap; min-height: 2.75rem; padding: var(--space-xs) var(--space-lg); border: 1px solid var(--color-ink);
+  border-radius: var(--radius-card); background: transparent; color: var(--color-ink); font-weight: 700; text-decoration: none; cursor: pointer; line-height: 1.5; }
 .knopf:hover { border-color: var(--color-ink); text-decoration: none; }
 .knopf.voll { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
 .knopf.voll:hover { background: var(--color-ink); border-color: var(--color-ink); }
@@ -274,3 +274,12 @@ body { caret-color: var(--color-ink); }
 @media print { .hinweis, .kopf, .feld, .suche { display: none; } body { background: var(--color-druck-papier); color: var(--color-druck-tinte); } }
 
 @media (min-width: 40em) { .marke span { display: inline; } }
+
+/* Fragen kompakt: zwei Spalten, nur Frage und Fach */
+.zeilen.kompakt .zeile { padding: var(--space-md) 0; grid-template-columns: minmax(0, 1fr); }
+.zeilen.kompakt .zeile-frage { font-size: 1.375rem; }
+@media (min-width: 52em) {
+  .zeilen.kompakt { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: 0 var(--space-xl); }
+  .zeilen.kompakt .zeile { grid-template-columns: minmax(0, 1fr); }
+}
+.abschnitt.kurz { padding-top: var(--space-2xl); padding-bottom: var(--space-2xl); }
