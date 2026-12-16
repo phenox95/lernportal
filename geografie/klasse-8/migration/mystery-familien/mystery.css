@@ -31,3 +31,25 @@
 .my-ziel .my-inhalt{display:flex;flex-direction:column;gap:.5rem}
 .my-neu{margin-top:1rem;font:inherit;padding:.55rem 1rem;border:2px solid var(--lp-text);border-radius:.6rem;background:var(--lp-flaeche);color:var(--lp-text);cursor:pointer;min-height:2.75rem}
 @media (prefers-reduced-motion:no-preference){.my-karte{transition:outline-color .15s}}
+
+/* Spannender Einstieg: Akte, Stempel, Fortschritt. Farbe ergänzt nur, Zeichen und Text tragen die Bedeutung. */
+.my-hero{background:#2a1a14;color:#fbf3ea;border-radius:1rem;padding:1.2rem 1.1rem 1rem;margin:0 0 1.2rem;box-shadow:var(--lp-schatten-stark)}
+.my-etikett{margin:0 0 .5rem;display:flex;gap:.7rem;align-items:center;font-size:.9rem;letter-spacing:.04em;text-transform:none}
+.my-stempel{display:inline-block;border:2px solid #f0a58a;color:#f0a58a;border-radius:.3rem;padding:.1rem .55rem;font-weight:700;transform:rotate(-3deg)}
+.my-titel{margin:.2rem 0 .5rem;font-size:clamp(1.6rem,5.5vw,2.4rem);line-height:1.15;letter-spacing:-.02em}
+.my-teaser{margin:0 0 1rem;font-size:1.1rem;color:#f0dccd}
+.my-hero .my-bild{border-color:#fbf3ea}
+.my-hero .my-land{background:#fbf3ea;color:#2a1a14}
+.my-hero .my-bild img{display:block;width:100%;height:auto}
+.my-hero .lp-quelle{color:#d9c3b3;margin:.7rem 0 0}
+.my-auftrag-text{margin:0 0 .6rem;font-weight:700}
+.my-fortschritt{display:flex;align-items:center;gap:.8rem;margin:0 0 .8rem;flex-wrap:wrap}
+.my-balken{flex:1 1 10rem;height:.9rem;border:2px solid var(--lp-text);border-radius:1rem;overflow:hidden;background:var(--lp-flaeche)}
+.my-fuell{height:100%;width:0;background:var(--lp-geo)}
+.my-zaehler{font-weight:700;font-size:.95rem}
+.my-h2{font-size:1.4rem;margin:1.6rem 0 .6rem;letter-spacing:-.01em}
+.my-karte{box-shadow:0 2px 0 var(--lp-text)}
+.my-karte:hover{background:var(--lp-gruppe)}
+.my-ziel .my-karte{box-shadow:none}
+.my-fertig{border-left:6px solid var(--lp-geo);padding-left:.7rem}
+@media (prefers-reduced-motion:no-preference){.my-fuell{transition:width .35s}}
