@@ -1,0 +1,16 @@
+name: Vorschaubilder der Meldungen
+# Prüft die Vorschaubilder in nachrichten.json (tools/vorschaubilder.py): Lädt jedes Bild noch, und welches
+# og:image hätte die Artikelseite für fehlende oder kaputte Bilder? Nur Bericht, ändert nichts im Repository.
+# Läuft bei Pull Requests, die nachrichten.json ändern, und von Hand (Actions -> Vorschaubilder der Meldungen -> Run workflow).
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: [nachrichten.json, tools/vorschaubilder.py]
+permissions:
+  contents: read
+jobs:
+  bilder:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/vorschaubilder.py --github | tee -a "$GITHUB_STEP_SUMMARY"
