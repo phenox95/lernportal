@@ -53,3 +53,27 @@
 .my-ziel .my-karte{box-shadow:none}
 .my-fertig{border-left:6px solid var(--lp-geo);padding-left:.7rem}
 @media (prefers-reduced-motion:no-preference){.my-fuell{transition:width .35s}}
+
+/* Abschluss: Urteil, Wendung, Fall geschlossen */
+.my-optionen{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));margin:.4rem 0}
+.my-wahl{border:0;padding:0;margin:0}
+.my-opt{display:flex;gap:.6rem;align-items:center;border:2px solid var(--lp-text);border-radius:.7rem;padding:.6rem .8rem;background:var(--lp-flaeche);cursor:pointer;min-height:2.75rem}
+.my-opt input{width:1.3rem;height:1.3rem;flex:none}
+.my-opt:has(input:checked){background:var(--lp-gruppe);outline:3px solid var(--lp-fokus);outline-offset:2px}
+.my-opt:has(input:checked) span::after{content:" ✓ gewählt"}
+.my-schliessen{margin-top:.8rem;font:inherit;font-weight:700;font-size:1.05rem;padding:.7rem 1.2rem;border:2px solid var(--lp-text);border-radius:.7rem;background:var(--lp-geo);color:#fff;cursor:pointer;min-height:3rem}
+.my-schliessen:disabled{background:var(--lp-feld);color:var(--lp-text2);cursor:not-allowed}
+.my-schliessen:focus-visible{outline:3px solid var(--lp-fokus);outline-offset:2px}
+.my-schliessen-hinweis{margin:.4rem 0 0;font-size:.9rem;color:var(--lp-text2)}
+.my-wendung{background:#2a1a14;color:#fbf3ea;border-radius:1rem;padding:1.2rem 1.1rem;margin:1.2rem 0;box-shadow:var(--lp-schatten-stark)}
+.my-wendung[hidden]{display:none}
+.my-titel-klein{font-size:clamp(1.3rem,4.5vw,1.8rem);margin:.3rem 0 .6rem;line-height:1.2}
+.my-wendung-text{font-size:1.1rem;margin:.4rem 0}
+.my-wendung-schreib{width:100%;background:#fbf3ea;color:#2a1a14}
+.my-quelle-hell{color:#d9c3b3}
+.my-zu{margin-top:1rem;border-top:2px dashed #f0a58a;padding-top:1rem}
+.my-gross{font-size:1.4rem;padding:.3rem 1rem;transform:rotate(-4deg);margin-bottom:.8rem}
+.my-neu-akte{font-size:1.1rem;margin:.6rem 0}
+.my-zu .lp-label{color:#f0dccd}
+@media (prefers-reduced-motion:no-preference){.my-wendung:not([hidden]){animation:myein .5s ease-out}@keyframes myein{from{opacity:0;transform:translateY(.6rem)}to{opacity:1;transform:none}}}
+.my-wendung{scroll-margin-top:4.5rem}
