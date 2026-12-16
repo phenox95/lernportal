@@ -11,8 +11,7 @@
         let folge = []; while (folge.length < n * 3) folge = folge.concat(h.mischen(paare));
         folge = folge.slice(0, n * 3);
         const tafel = h.tafel(feld, n);
-        const frage = h.el("p", "lp-pr-frage"), karten = h.el("div", "lp-pr-karten"), sagt = h.el("p", "lp-pr-spieltext", "");
-        karten.style.gridTemplateColumns = "repeat(2, 1fr)";
+        const frage = h.el("p", "lp-pr-frage"), karten = h.el("div", "lp-pr-karten lp-pr-spalten2"), sagt = h.el("p", "lp-pr-spieltext", "");
         feld.appendChild(frage); feld.appendChild(karten); feld.appendChild(sagt);
         const vl = h.vorlesen(frage);
         let k = 0;

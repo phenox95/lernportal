@@ -10,8 +10,7 @@
       const h = hilfe;
       const brett = h.mischen(paare).slice(0, 9), besitz = new Array(9).fill(-1);
       const tafel = h.tafel(feld, 2);
-      const frage = h.el("p", "lp-pr-frage"), sagt = h.el("p", "lp-pr-spieltext", ""), gitter = h.el("div", "lp-pr-karten");
-      gitter.style.gridTemplateColumns = "repeat(3, 1fr)";
+      const frage = h.el("p", "lp-pr-frage"), sagt = h.el("p", "lp-pr-spieltext", ""), gitter = h.el("div", "lp-pr-karten lp-pr-spalten3");
       feld.appendChild(frage); feld.appendChild(gitter); feld.appendChild(sagt);
       const vl = h.vorlesen(frage);
       let t = 0, r = null, aus = false, warten = false;

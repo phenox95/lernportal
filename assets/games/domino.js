@@ -15,9 +15,8 @@
         const auftrag = h.el("p", "lp-pr-spieltext");
         h.frage(auftrag, "Lege die passende Karte an.", "Die letzte Karte der Kette endet rechts mit einer Erklärung. Links auf der neuen Karte steht der passende Begriff.");
         feld.appendChild(auftrag);
-        const reihe = h.el("div", "lp-pr-kette"), sagt = h.el("p", "lp-pr-frage", ""), rueck = h.el("p", "lp-pr-spieltext", ""), vorrat = h.el("div", "lp-pr-karten");
+        const reihe = h.el("div", "lp-pr-kette"), sagt = h.el("p", "lp-pr-frage", ""), rueck = h.el("p", "lp-pr-spieltext", ""), vorrat = h.el("div", "lp-pr-karten lp-pr-vorrat");
         reihe.setAttribute("aria-label", "Kette");
-        vorrat.style.gridTemplateColumns = "repeat(2, 1fr)";
         feld.appendChild(reihe); feld.appendChild(sagt); feld.appendChild(rueck); feld.appendChild(vorrat);
         const vl = h.vorlesen(sagt);
         let t = 0;
