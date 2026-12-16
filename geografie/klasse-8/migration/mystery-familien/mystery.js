@@ -83,5 +83,19 @@
     knopf.textContent = 'Fall abgeschlossen ✓'; knopf.disabled = true;
     melde('Fall abgeschlossen.');
   });
+  // Anstoß für die Fragenentwicklung: erst Beobachtungsfragen, dann Satzanfänge. Nimmt die Leitfrage nicht vorweg.
+  Array.prototype.forEach.call(document.querySelectorAll('.my-anstoss'), function (b) {
+    b.addEventListener('click', function () {
+      var ziel = document.getElementById(b.getAttribute('aria-controls'));
+      ziel.hidden = false; b.setAttribute('aria-expanded', 'true');
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.my-anfang'), function (b) {
+    b.addEventListener('click', function () {
+      var f = document.getElementById('frage');
+      f.value = b.textContent.replace(/…\?$/, '… ').replace(/…$/, '… ').replace(/\?$/, '');
+      f.focus(); f.setSelectionRange(f.value.indexOf('…') + 0, f.value.indexOf('…') + 1);
+    });
+  });
   fortschritt();
 }());

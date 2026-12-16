@@ -31,6 +31,26 @@
       <span class="lp-label" id="einstieg">Unsere Frage an die Akte</span>
       <label class="lp-sr" for="frage">Unsere Frage für heute</label>
       <input class="my-input my-frage" id="frage" type="text" maxlength="140" autocomplete="off" placeholder="Schreibt hier eure Frage auf">
+      <div class="my-hilfe-frage">
+        <button type="button" class="my-anstoss" aria-expanded="false" aria-controls="anstoss1">Brauchst du einen Anstoß?</button>
+        <div class="my-stufe" id="anstoss1" hidden>
+          <span class="lp-label">Anstoß 1: Schau genau hin</span>
+          <ul class="lp-bausteine">
+            <li><strong class="lp-op">Vergleiche</strong> Land 1 und Land 2. Was fällt dir auf?</li>
+            <li><strong class="lp-op">Beschreibe</strong>: Wie viele Menschen siehst du? Wie wohnen sie?</li>
+            <li>Welche Zahl oder welches Bild überrascht dich?</li>
+          </ul>
+          <button type="button" class="my-anstoss" aria-expanded="false" aria-controls="anstoss2">Noch mehr Hilfe</button>
+        </div>
+        <div class="my-stufe" id="anstoss2" hidden>
+          <span class="lp-label">Anstoß 2: Satzanfänge (antippen, dann weiterschreiben)</span>
+          <ul class="my-anfaenge">
+            <li><button type="button" class="my-anfang">Warum …?</button></li>
+            <li><button type="button" class="my-anfang">Woran liegt es, dass …?</button></li>
+            <li><button type="button" class="my-anfang">Was hat … mit … zu tun?</button></li>
+          </ul>
+        </div>
+      </div>
     </aside>
 
     <section class="lp-material" aria-labelledby="m1">
