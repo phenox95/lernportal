@@ -1,118 +1,63 @@
 {
-  "_hinweis": "Piktogramme von ARASAAC. Liste pflegen mit tools/piktogramm.py, Regeln in docs/gestaltung.md (Abschnitt Piktogramme).",
-  "quelle": "Piktogramme: Sergio Palao, ARASAAC (https://arasaac.org), Eigentum der Regierung von Aragón, Lizenz CC BY-NC-SA 4.0",
-  "lizenz": "CC BY-NC-SA 4.0",
-  "lizenzLink": "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de",
+  "_hinweis": "Piktogramme von OpenMoji. Liste pflegen mit tools/piktogramm.py, Regeln in docs/gestaltung.md (Abschnitt Piktogramme).",
+  "quelle": "Piktogramme: OpenMoji (https://openmoji.org), Lizenz CC BY-SA 4.0",
+  "lizenz": "CC BY-SA 4.0",
+  "lizenzLink": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
   "eintraege": [
     {
-      "name": "fotosynthese",
-      "suche": "Fotosynthese",
-      "suche_es": "fotosíntesis",
-      "id": 32687,
-      "schlagwort": "fotosíntesis",
-      "stil": "standard",
-      "link": "https://arasaac.org/pictograms/de/32687",
-      "abgerufen": "2026-12-16"
+      "name": "bein",
+      "code": "1F9B5",
+      "openmoji": "leg"
     },
     {
       "name": "gleichgewicht",
-      "suche": "Gleichgewicht",
-      "suche_es": "equilibrio",
-      "id": 11256,
-      "schlagwort": "Gleichgewicht",
-      "stil": "standard",
-      "link": "https://arasaac.org/pictograms/de/11256",
-      "abgerufen": "2026-12-16"
+      "code": "1F938",
+      "openmoji": "person cartwheeling"
     },
     {
       "name": "hoeren",
-      "suche": "hören",
-      "suche_es": "oír",
-      "id": 2381,
-      "schlagwort": "hören",
-      "stil": "standard",
-      "link": "https://arasaac.org/pictograms/de/2381",
-      "abgerufen": "2026-12-16"
-    },
-    {
-      "name": "knie",
-      "suche": "Knie",
-      "suche_es": "rodilla",
-      "id": 2810,
-      "schlagwort": "Knie",
-      "stil": "standard",
-      "link": "https://arasaac.org/pictograms/de/2810",
-      "abgerufen": "2026-12-16"
+      "code": "1F442",
+      "openmoji": "ear"
     },
     {
       "name": "muskel",
-      "suche": "Muskel",
-      "suche_es": "músculo",
-      "id": 2891,
-      "schlagwort": "Muskel",
-      "stil": "standard",
-      "link": "https://arasaac.org/pictograms/de/2891",
-      "abgerufen": "2026-12-16"
+      "code": "1F4AA",
+      "openmoji": "flexed biceps"
+    },
+    {
+      "name": "op-beschreiben",
+      "code": "1F4DD",
+      "openmoji": "memo"
     },
     {
       "name": "op-erklaeren",
-      "suche": "erklären",
-      "suche_es": "explicar",
-      "id": 8579,
-      "schlagwort": "erklären",
-      "stil": "standard",
-      "link": "https://arasaac.org/pictograms/de/8579",
-      "abgerufen": "2026-12-16"
+      "code": "1F9D1-200D-1F3EB",
+      "openmoji": "teacher"
     },
     {
       "name": "op-ordnen",
-      "suche": "ordnen",
-      "suche_es": "ordenar",
-      "id": 10139,
-      "schlagwort": "gruppieren",
-      "stil": "standard",
-      "link": "https://arasaac.org/pictograms/de/10139",
-      "abgerufen": "2026-12-16"
+      "code": "E265",
+      "openmoji": "sort"
+    },
+    {
+      "name": "op-vergleichen",
+      "code": "2696",
+      "openmoji": "balance scale"
     },
     {
       "name": "riechen",
-      "suche": "riechen",
-      "suche_es": "oler",
-      "id": 2486,
-      "schlagwort": "riechen",
-      "stil": "standard",
-      "link": "https://arasaac.org/pictograms/de/2486",
-      "abgerufen": "2026-12-16"
+      "code": "1F443",
+      "openmoji": "nose"
     },
     {
       "name": "tasten",
-      "suche": "tasten",
-      "suche_es": "tocar",
-      "id": 3293,
-      "schlagwort": "fühlen",
-      "stil": "standard",
-      "link": "https://arasaac.org/pictograms/de/3293",
-      "abgerufen": "2026-12-16"
+      "code": "1F446",
+      "openmoji": "backhand index pointing up"
     },
     {
       "name": "thermometer",
-      "suche": "Thermometer",
-      "suche_es": "termómetro",
-      "id": 32051,
-      "schlagwort": "Fieberthermometer",
-      "stil": "standard",
-      "link": "https://arasaac.org/pictograms/de/32051",
-      "abgerufen": "2026-12-16"
-    },
-    {
-      "name": "wirbelsaeule",
-      "suche": "Wirbelsäule",
-      "suche_es": "columna vertebral",
-      "id": 16619,
-      "schlagwort": "Wirbelsäule",
-      "stil": "standard",
-      "link": "https://arasaac.org/pictograms/de/16619",
-      "abgerufen": "2026-12-16"
+      "code": "1F321",
+      "openmoji": "thermometer"
     }
   ]
 }

@@ -42,36 +42,34 @@ Statt nur Typografie kann rechts neben dem Titel ein Themenbild stehen. Das Bild
 
 Die Fachseiten zeigen Fotos (`assets/img/fach/biologie.webp`, `geografie.webp`), der Impuls der Woche ein Foto (`assets/img/impuls/blatt.webp`). Zum Ersetzen: Datei gleichen Namens überschreiben, Alternativtext und Bildunterschrift im HTML bzw. `bildAlt` und `bildQuelle` in `impuls.json` anpassen. **Vor der Veröffentlichung** müssen in den Bildunterschriften Urheber und Lizenz stehen (derzeit steht dort „Quelle und Lizenz ergänzen").
 
-## Piktogramme (ARASAAC)
+## Piktogramme (OpenMoji)
 
-Seit 16.12.2026 nutzt das Portal Piktogramme von [ARASAAC](https://arasaac.org) als Lesehilfe, vor allem für Schülerinnen und Schüler mit DaZ oder LRS.
+Seit 16.12.2026 nutzt das Portal Piktogramme als Lesehilfe, vor allem für Schülerinnen und Schüler mit DaZ oder LRS. Sammlung: [OpenMoji](https://openmoji.org) (HfG Schwäbisch Gmünd), flach und einheitlich, passt zum ruhigen Portalstil. Felix hat am 16.12.2026 OpenMoji gewählt, nach einem Vergleich mit ARASAAC (zu kindlich, uneinheitlich), Health Icons und Tabler Icons (zu viele Lücken).
 
-**Lizenz:** CC BY-NC-SA 4.0. Autor Sergio Palao, Eigentum der Regierung von Aragón. Erlaubt ist nur nichtkommerzielle Nutzung, Bearbeitungen (z. B. zugeschnittene oder umgefärbte Piktogramme) stehen unter derselben Lizenz. Das Portal ist nichtkommerziell. Nutzungsbedingungen: https://aulaabierta.arasaac.org/en/terms-of-use
+**Lizenz:** CC BY-SA 4.0. Bearbeitete Bilder stehen unter derselben Lizenz.
 
 **Quellenzeile:** Jede Seite und jedes Druckblatt mit Piktogrammen trägt diese Zeile (auf Materialseiten als `<p class="lp-fuss lp-pikto-quelle">` vor `</main>`, Muster in `vorlage/index.html`):
 
-> Piktogramme: Sergio Palao, ARASAAC (https://arasaac.org), Eigentum der Regierung von Aragón, Lizenz CC BY-NC-SA 4.0
+> Piktogramme: OpenMoji (https://openmoji.org), Lizenz CC BY-SA 4.0
 
-**Ablage:** Kein Hotlink. Die Bilder liegen in `assets/img/piktogramme/`: `<name>.png` (Farbe, Bildschirm) und `<name>-sw.png` (Schwarz-Weiß, Druckblätter), je 240 px. Die Liste mit ARASAAC-Nummer, Schlagwort und Link steht in `assets/img/piktogramme/piktogramme.json`. Operatoren heißen `op-…` (z. B. `op-erklaeren`), damit derselbe Operator überall dasselbe Bild hat.
+**Ablage:** Kein Hotlink. Die Bilder liegen in `assets/img/piktogramme/`: `<name>.svg` (Farbe, Bildschirm) und `<name>-sw.svg` (Schwarz-Weiß, Druckblätter), je 1 bis 3 KB. Die Liste mit OpenMoji-Code und englischem Namen steht in `piktogramme.json`. Alle Bilder stammen aus derselben OpenMoji-Version (`VERSION` in `tools/piktogramm.py`), damit sie gleich aussehen. Operatoren heißen `op-…` (z. B. `op-erklaeren`), damit derselbe Operator überall dasselbe Bild hat.
 
 **Neues Piktogramm:**
 
-1. `python3 tools/piktogramm.py neu ohr Ohr --es oreja` trägt Name, deutsches und optional spanisches Suchwort ein (auf arasaac.org vorher nachsehen, welches Bild passt; mit `--id 1234` lässt sich die Nummer direkt setzen).
-2. `python3 tools/piktogramm.py laden` holt Nummer und Bilder (braucht Netz zu api.arasaac.org und Pillow). Im Cloud-Container ist arasaac.org gesperrt: Dann die geänderte Liste auf einen Branch pushen. Die GitHub Action „Piktogramme laden“ holt die Bilder und legt sie als Commit dazu.
-3. Bild ansehen. Der erste Treffer passt nicht immer (Beispiel: „Nerv“ ergab „nervös“). Dann Eintrag löschen oder `id` von Hand setzen und die PNG-Dateien entfernen.
+1. `python3 tools/piktogramm.py suche ear` zeigt passende Codes (Suche auf Englisch). Ansehen auf https://openmoji.org/library/
+2. `python3 tools/piktogramm.py neu ohr 1F442` trägt den Eintrag ein und holt beide Bilder (über raw.githubusercontent.com, im Container erreichbar).
+3. Bild ansehen und prüfen, ob es den Begriff wirklich zeigt.
 
 **Einsatz:**
 
-- Wortspeicher: Piktogramm vor dem Wort, `<img class="lp-pikto" src="…/assets/img/piktogramme/ohr.png" alt="" width="240" height="240">` im `li`.
-- Operatoren: Piktogramm in `<strong class="lp-op">` vor dem Verb. Immer dasselbe Bild für denselben Operator. Bisher gibt es `op-erklaeren` und `op-ordnen`. Für beschreiben, entscheiden und vergleichen hat ARASAAC nur Strichfiguren (bzw. „wählen“ ergab „telefonieren“), diese Operatoren bleiben vorerst ohne Bild.
-- **Ein Stil:** Nur ausgemalte Standardbilder, keine Strichfiguren (ARASAAC `schematic`). Das Werkzeug lädt nur den Standardstil und trägt `stil` in die Liste ein. `check.py` meldet einen Fehler, wenn eine Seite Stile mischt.
-- Später möglich: Stationen- und Ablaufkarten, Regeln und Werkzeuge in Präsentationen (Timer, Lärmampel), Druckblätter mit der `-sw`-Datei.
-- **Nie als einziger Bedeutungsträger.** Das Wort steht immer daneben, deshalb `alt=""`. Nur dort, wo das Bild den Begriff wirklich zeigt (Ohr, Knie, Thermometer). Für abstrakte Fachbegriffe (Sinneszelle, Reflexbogen) lieber kein Piktogramm als ein irreführendes.
-- Keine Piktogramme mit Gewalt- oder Sexualbezug (filtert das Werkzeug). Keine erkennbaren Personen: ARASAAC-Figuren sind gezeichnet, das ist unproblematisch.
-- Druck: Schwarz-Weiß-Datei verwenden. Auf Materialseiten wird das Bild beim Drucken grau.
+- Wortspeicher: Piktogramm vor dem Wort, `<img class="lp-pikto" src="…/assets/img/piktogramme/ohr.svg" alt="" width="72" height="72">` im `li`.
+- Operatoren: Piktogramm in `<strong class="lp-op">` vor dem Verb. Bisher: erklären (Lehrkraft an der Tafel), ordnen (sortierte Liste), vergleichen (Waage), beschreiben (Notizzettel mit Stift). Für entscheiden gibt es noch kein passendes Bild.
+- **Ein Stil auf einem Blatt:** nur OpenMoji, nicht mit anderen Sammlungen oder Emoji des Betriebssystems mischen.
+- Druck: die `-sw.svg`-Fassung. Auf Materialseiten wird das Bild beim Drucken grau.
+- **Nie als einziger Bedeutungsträger.** Das Wort steht immer daneben, deshalb `alt=""`. Nur dort, wo das Bild den Begriff wirklich zeigt (Ohr, Nase, Thermometer). Für abstrakte Fachbegriffe (Sinneszelle, Rückenmark, Fotosynthese) lieber kein Piktogramm als ein irreführendes.
 - Dunkelmodus: `.lp-pikto` hat einen weißen Grund, sonst verschwinden die schwarzen Linien.
 
-`python3 tools/check.py` prüft: Bilder zu jedem Eintrag vorhanden, jedes Piktogramm einer Seite steht in der Liste, Quellenzeile (ARASAAC, BY-NC-SA) auf jeder Seite mit Piktogrammen, `alt` gesetzt.
+`python3 tools/check.py` prüft: beide Dateien zu jedem Eintrag vorhanden, jedes Piktogramm einer Seite steht in der Liste, Quellenzeile (OpenMoji, BY-SA) auf jeder Seite mit Piktogrammen, `alt` gesetzt.
 
 Erste Seiten (16.12.2026): `biologie/klasse-9/nervensystem/sinnesorgane/uebung/`, `biologie/klasse-9/nervensystem/kniereflex/`, `vorlage/`.
 

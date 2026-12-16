@@ -375,7 +375,7 @@ for i, m in enumerate(my.get("mythen", [])):
     if len(m.get("fakt", "")) > 520:
         wrn(f"{mm}: fakt ist {len(m['fakt'])} Zeichen lang (Ziel: kurze Sätze, höchstens ca. 500 Zeichen)")
 
-# Piktogramme (ARASAAC): Liste, Dateien, Quellenzeile auf jeder Seite
+# Piktogramme (OpenMoji): Liste, Dateien, Quellenzeile auf jeder Seite
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import piktogramm
 _pf, _pw = piktogramm.pruefen()

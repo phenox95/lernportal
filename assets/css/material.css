@@ -445,7 +445,7 @@ body.lp-seite[data-dichte="9-10"] { --lp-abstand: 1rem; --lp-radius: 0.5rem; }
 .lp-woerter { display: flex; flex-wrap: wrap; gap: 0.5rem 0.6rem; margin: 0; padding: 0; list-style: none; }
 .lp-woerter li { padding: 0.25rem 0.7rem; border: 1px solid var(--lp-rahmen); border-radius: 0.6rem; background: var(--lp-flaeche); }
 .lp-wort { white-space: nowrap; }
-/* Piktogramme (ARASAAC, siehe docs/gestaltung.md): Lesehilfe neben dem Wort, nie allein.
+/* Piktogramme (OpenMoji, siehe docs/gestaltung.md): Lesehilfe neben dem Wort, nie allein.
    Weißer Grund, damit die schwarzen Linien auch im Dunkelmodus sichtbar bleiben. */
 img.lp-pikto, .lp-seite img.lp-pikto { display: inline-block; width: 3em; height: 3em; max-width: none; padding: 0.1em; margin-right: 0.4em; vertical-align: middle; background: #fff; border-radius: 0.3em; object-fit: contain; }
 .lp-woerter li:has(.lp-pikto) { display: inline-flex; align-items: center; padding-left: 0.35rem; }
