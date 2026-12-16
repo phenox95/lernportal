@@ -1,0 +1,276 @@
+/* Hallmark · shape: Titelblatt mit einem Foto, zwei Einstiege, redaktionelle Reihen · genre: editorial · theme: garden · job: try · idea: "Vom Wald bis zum Gletscher: ein Foto zeigt Biologie und Geografie in einem Bild." (Lernportal Klasse 7 bis 10)
+ * paper: #F3F5E9 (Garden, auf Grün-Weiß gekühlt, kein Creme) · accent: #1F6A19 (Blattgrün, unter 5 % der Fläche) · display: Vollkorn 600 · body: Andika (statt Hanken Grotesk, wegen LRS) · hero: Überschrift links, Foto in voller Breite
+ * axes: light/roman-serif/chromatic-green · posture: Committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, Geografie braucht eine zweite Signalfarbe (Blau), die Garden nicht vorsieht */
+/* Hallmark · dismissed 3 · die Linie über den beiden Einstiegen ist die Fachmarke (Bio grün, Geo blau) und steht immer mit dem Fachwort */
+/* Hallmark · dismissed 49b · Meldungstitel und Linkzeilen sind ganze Sätze und dürfen auf dem Handy umbrechen; gekürzt würde der Sinn verloren gehen */
+/* Hallmark · dismissed 71 · das Fachwort über der Überschrift ist ihr Vorspann und gehört zu ihr, es ist keine eigene Überschrift */
+/* Hallmark · dismissed 58 · die Nachrichten sind drei kurze Meldungen mit je einer Zeile Erklärung; mehr Kürzen nähme die einfache Sprache weg */
+/* Hallmark · dismissed 44d · zwei Einstiege nebeneinander sind die Aufgabe der Startseite, kein Kartenraster */
+/* ==========================================================================
+   Entwurf 5 „Garden“: Startseite (Prototyp, nicht produktiv)
+   Theme: Hallmark „Garden“ (Vollkorn 600, Blattgrün, Haarlinien, Fotos bei Tageslicht).
+   Abweichungen von Garden, bewusst:
+   - Fließtext in Andika statt Hanken Grotesk (Lesbarkeit für LRS und DaZ).
+   - Farben als Hex statt oklch() (ältere Boards kennen oklch nicht).
+   - Papier kühler (Grünstich statt Hafer), weil Creme als KI-Look gilt.
+   - Geografie bekommt ein Gewässerblau als zweite Orientierungsfarbe.
+   Regeln für ältere Boards: kein color-mix(), kein :has(), kein inset,
+   keine Einzel-Transforms, clamp() mit Ersatzwert davor, grid-gap statt gap.
+   ========================================================================== */
+
+/* 1  Schriften -------------------------------------------------------------- */
+@font-face { font-family: "Vollkorn"; src: url("schrift/vollkorn-600-latin.woff2") format("woff2");
+  font-weight: 600; font-style: normal; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Vollkorn"; src: url("schrift/vollkorn-600-latin-ext.woff2") format("woff2");
+  font-weight: 600; font-style: normal; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Andika"; src: url("schrift/andika-regular.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Andika"; src: url("schrift/andika-bold.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("schrift/atkinson-hyperlegible-next.woff2") format("woff2");
+  font-weight: 200 800; font-style: normal; font-display: swap; }
+
+/* 2  Token ------------------------------------------------------------------
+   Kontraste gegen --color-paper (#F3F5E9), gerechnet nach WCAG:
+   ink 16,2:1 · ink-2 10,6:1 · accent 6,2:1 · geo 6,8:1 · muted 5,9:1 */
+:root {
+  --color-paper: #F3F5E9;
+  --color-paper-2: #E8ECDC;
+  --color-paper-3: #DAE1CE;
+  --color-ink: #072311;
+  --color-ink-2: #223C28;
+  --color-muted: #4D5D4C;
+  --color-rule: #BFC6B0;
+  --color-rule-2: #8C9F86;
+  --color-accent: #1F6A19;        /* Blattgrün, Biologie und Hauptknopf */
+  --color-accent-2: #C3DBA6;      /* helles Blatt, nur auf dunkler Tinte */
+  --color-accent-ink: #F8F5EA;
+  --color-geo: #1F5F7A;           /* Gewässerblau, Geografie */
+  --color-focus: #1F6A19;
+  --color-moos: #E4EBD2;          /* Moostönung der Bänder */
+  --color-tinte: #072311;         /* Band in grüner Tinte */
+  --color-tinte-ink: #E9EFDD;
+  --color-tinte-kopf: #F4F6EC;
+  --color-druck-papier: #FDFDF8;
+  --color-druck-tinte: #0A0F0A;
+  --color-kalt: #2166AC;
+  --color-warm: #B2182B;
+
+  --font-display: "Vollkorn", Georgia, "Times New Roman", serif;
+  --font-body: "Andika", "Atkinson Hyperlegible Next", Verdana, sans-serif;
+  --font-outlier: "Atkinson Hyperlegible Next", "Andika", Verdana, sans-serif;
+
+  --text-sm: 0.9375rem;
+  --text-md: 1.125rem;
+  --text-lead: 1.3125rem;
+  --text-title: 1.5rem;
+  --text-section: 2.25rem;
+  --text-display: 3.25rem;
+  --text-figure: 6rem;
+  --zeilen: 1.6;
+
+  --space-xs: 0.5rem; --space-sm: 0.75rem; --space-md: 1rem; --space-lg: 1.5rem;
+  --space-xl: 2.5rem; --space-2xl: 4rem; --space-3xl: 7.5rem;
+  --container: 80rem; --gutter: 1.25rem; --measure: 36em;
+  --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px;
+  --dur-short: 160ms;
+}
+@supports (width: clamp(1rem, 1vw, 2rem)) {
+  :root { --text-section: clamp(1.75rem, 1.2rem + 2.2vw, 3rem); --text-display: clamp(2.5rem, 1.3rem + 4.5vw, 5rem);
+    --text-figure: clamp(5rem, 3rem + 9vw, 10rem); --gutter: clamp(1rem, 4vw, 3.5rem); }
+}
+:root[data-theme="kontrast"] {
+  --color-paper: #FEFEFE; --color-paper-2: #FEFEFE; --color-paper-3: #FEFEFE;
+  --color-ink: #050505; --color-ink-2: #050505; --color-muted: #050505; --color-rule: #050505; --color-rule-2: #050505;
+  --color-accent: #0F4A12; --color-geo: #0B3A55; --color-moos: #FEFEFE; --color-tinte: #050505; --color-accent-2: #FEFEFE;
+}
+:root[data-theme="dunkel"] {
+  --color-paper: #11170F; --color-paper-2: #192216; --color-paper-3: #223020;
+  --color-ink: #E9EFDD; --color-ink-2: #B9C4AE; --color-muted: #93A08A; --color-rule: #34432F; --color-rule-2: #566A50;
+  --color-accent: #A5D486; --color-accent-ink: #11170F; --color-geo: #8EC3E0; --color-focus: #A5D486;
+  --color-moos: #192216; --color-tinte: #0A0F09; --color-accent-2: #A5D486;
+}
+
+/* 3  Lesemodus (garden.js setzt die Attribute an <html>) --------------------- */
+html { font-size: 100%; }
+html[data-groesse="gross"] { font-size: 112.5%; }
+html[data-groesse="sehr-gross"] { font-size: 131.25%; }
+html[data-abstand="weit"] { --zeilen: 1.95; }
+html[data-abstand="weit"] p, html[data-abstand="weit"] li { word-spacing: 0.1em; letter-spacing: 0.01em; }
+html[data-schrift="andika"] { --font-display: "Andika", Verdana, sans-serif; }
+html[data-schrift="atkinson"] { --font-display: var(--font-outlier); --font-body: var(--font-outlier); }
+html[data-ruhe="an"] *, html[data-ruhe="an"] *::before, html[data-ruhe="an"] *::after { animation: none !important; transition: none !important; }
+
+/* 4  Grundelemente ------------------------------------------------------------ */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink-2); font-family: var(--font-body); font-variant-numeric: lining-nums;
+  font-size: var(--text-md); line-height: var(--zeilen); -webkit-text-size-adjust: 100%; }
+h1, h2, h3, h4 { font-variant-numeric: lining-nums; margin: 0; font-family: var(--font-display); font-weight: 600; color: var(--color-ink); line-height: 1.08;
+  letter-spacing: -0.012em; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { font-size: var(--text-display); line-height: 1.04; }
+h2 { font-size: var(--text-section); }
+h3 { font-size: var(--text-title); line-height: 1.2; }
+p, ul, ol, figure, dl { margin: 0; }
+p + p { margin-top: 0.8em; }
+p, li, figcaption { text-wrap: pretty; }
+::placeholder { color: var(--color-muted); opacity: 1; }
+img { display: block; max-width: 100%; height: auto; }
+svg { display: block; }
+a { color: var(--color-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-color: var(--color-accent); text-decoration-thickness: 3px; }
+a:active { color: var(--color-muted); }
+b, strong { font-weight: 700; }
+button, input { font: inherit; color: inherit; }
+::selection { background: var(--color-accent-2); color: var(--color-ink); }
+html { scrollbar-color: var(--color-muted) var(--color-paper); }
+body { caret-color: var(--color-ink); }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sprung { position: absolute; left: var(--space-md); top: 0; z-index: 50; -webkit-transform: translateY(-120%); transform: translateY(-120%);
+  background: var(--color-accent); color: var(--color-accent-ink); padding: var(--space-xs) var(--space-md); }
+.sprung:focus { -webkit-transform: none; transform: none; }
+.rahmen { max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
+.lead { font-size: var(--text-lead); line-height: 1.45; max-width: 30em; color: var(--color-ink-2); }
+.mass { max-width: var(--measure); }
+.klein { font-size: var(--text-sm); line-height: 1.5; }
+.neben { color: var(--color-muted); }
+.figur { font-family: var(--font-display); font-weight: 600; font-variant-numeric: lining-nums proportional-nums; color: var(--color-ink); }
+.abschnitt { position: relative; padding-top: var(--space-3xl); padding-bottom: var(--space-3xl); }
+.abschnitt::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); border-top: var(--rule-hair) solid var(--color-rule-2); }
+.abschnitt.ohne-linie::before { display: none; }
+.abschnitt-kopf { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-md) var(--space-xl); margin-bottom: var(--space-xl); }
+@media (min-width: 52em) { .abschnitt-kopf { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: end; } }
+
+/* 5  Knöpfe -------------------------------------------------------------------- */
+.knopf { display: inline-block; white-space: nowrap; min-height: 2.75rem; padding: var(--space-xs) var(--space-lg); border: 1px solid var(--color-rule-2);
+  border-radius: var(--radius-pill); background: transparent; color: var(--color-ink); font-weight: 700; text-decoration: none; cursor: pointer; line-height: 1.5; }
+.knopf:hover { border-color: var(--color-ink); text-decoration: none; }
+.knopf.voll { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.knopf.voll:hover { background: var(--color-ink); border-color: var(--color-ink); }
+.knopf:active { background: var(--color-paper-3); }
+.knopf.voll:active { background: var(--color-ink-2); border-color: var(--color-ink-2); color: var(--color-accent-ink); }
+.knopf[disabled], .knopf[aria-disabled="true"] { border-color: var(--color-rule); color: var(--color-muted); cursor: not-allowed; background: transparent; }
+.knopf[aria-expanded="true"] { background: var(--color-paper-3); }
+
+/* 6  Kopf, Menü, Lesemodus, Fuß -------------------------------------------------- */
+.hinweis { margin: 0; padding: var(--space-xs) var(--gutter); background: var(--color-paper-3); font-size: var(--text-sm); text-align: center; color: var(--color-ink); }
+.kopf { border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+.kopf .rahmen { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; min-height: 4.5rem; }
+.marke { font-family: var(--font-display); font-weight: 600; font-size: 1.75rem; color: var(--color-ink); text-decoration: none; letter-spacing: -0.012em; margin-right: auto; }
+.marke span { display: none; font-family: var(--font-body); font-weight: 400; font-size: var(--text-sm); color: var(--color-muted); margin-left: 0.6em; letter-spacing: 0; }
+.hauptnav { display: none; margin-right: var(--space-lg); }
+.hauptnav a { margin-left: var(--space-lg); text-decoration: none; }
+.hauptnav a:hover, .hauptnav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
+.kopf .knopf { margin-left: var(--space-xs); }
+@media (min-width: 62em) { .hauptnav { display: block; } .knopf-menue { display: none; } }
+.feld { display: none; border-bottom: var(--rule-hair) solid var(--color-rule-2); background: var(--color-paper-2); padding: var(--space-lg) 0; }
+.feld.offen { display: block; }
+.menue-liste { list-style: none; padding: 0; font-family: var(--font-display); font-size: 1.75rem; }
+.menue-liste a { display: block; padding: var(--space-xs) 0; text-decoration: none; }
+.lesen-gruppen { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-lg); }
+@media (min-width: 40em) { .lesen-gruppen { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); } }
+.lesen-gruppe { border: 0; margin: 0; padding: 0; min-width: 0; }
+.lesen-gruppe legend { font-weight: 700; padding: 0; margin-bottom: 0.4rem; color: var(--color-ink); }
+.wahl label { display: block; }
+.wahl span { display: block; min-height: 2.75rem; padding: 0.55rem var(--space-md); border: 1px solid var(--color-rule-2); border-radius: var(--radius-card); margin-bottom: 0.35rem; cursor: pointer; }
+.wahl input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.wahl input:checked + span { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); font-weight: 700; }
+.wahl input:focus-visible + span { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.fuss { border-top: var(--rule-hair) solid var(--color-rule-2); padding: var(--space-2xl) 0; margin-top: var(--space-3xl); }
+.fuss .rahmen { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-xl); }
+@media (min-width: 52em) { .fuss .rahmen { grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr); } }
+.fuss ul { list-style: none; padding: 0; }
+.fuss li { margin-bottom: 0.3rem; }
+
+/* 7  Startseite: Titel und Foto ---------------------------------------------------- */
+.titel { padding-top: var(--space-xl); }
+.titel-text { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-lg) var(--space-xl); align-items: end; }
+@media (min-width: 62em) { .titel-text { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); } }
+.suche label { display: block; font-weight: 700; color: var(--color-ink); margin-bottom: 0.35rem; }
+.suche-zeile { display: -webkit-flex; display: flex; }
+.suche input { -webkit-flex: 1 1 auto; flex: 1 1 auto; min-width: 0; min-height: 2.75rem; padding: 0 var(--space-md); background: var(--color-paper); border: 1px solid var(--color-muted);
+  border-radius: var(--radius-card); margin-right: var(--space-xs); }
+.foto { margin-top: var(--space-xl); }
+.foto img { width: 100%; height: 20rem; object-fit: cover; border-radius: var(--radius-card); outline: 1px solid var(--color-rule); outline-offset: -1px; }
+@media (min-width: 52em) { .foto img { height: 22rem; } }
+.foto figcaption, .bildzeile { margin-top: 0.6rem; font-size: var(--text-sm); line-height: 1.45; color: var(--color-muted); max-width: 40em; }
+.bildzeile b { color: var(--color-ink); }
+
+/* 8  Zwei Einstiege ----------------------------------------------------------------- */
+.einstiege { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: 0; margin-top: var(--space-3xl); }
+@media (min-width: 52em) { .einstiege { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .einstieg + .einstieg { border-left: var(--rule-hair) solid var(--color-rule-2); } }
+.einstieg { padding: 0 0 var(--space-xl); border-top: 4px solid var(--fach); margin-top: -1px; }
+.einstieg.bio { --fach: var(--color-accent); }
+.einstieg.geo { --fach: var(--color-geo); }
+@media (min-width: 52em) { .einstieg.bio { padding-right: var(--space-xl); } .einstieg.geo { padding-left: var(--space-xl); } }
+.einstieg .fachwort { display: block; font-family: var(--font-body); font-size: var(--text-md); font-weight: 700; letter-spacing: 0; color: var(--fach); margin-bottom: var(--space-xs); }
+.einstieg h2 { margin: 0 0 var(--space-lg); padding-top: var(--space-xl); }
+.einstieg .zahlen { display: -webkit-flex; display: flex; -webkit-align-items: baseline; align-items: baseline; margin-bottom: var(--space-md); }
+.einstieg .figur { font-size: var(--text-figure); line-height: 0.9; margin-right: var(--space-md); }
+.einstieg .zahlen span:last-child { max-width: 11em; line-height: 1.35; }
+.einstieg.geo .knopf.voll { background: var(--color-geo); border-color: var(--color-geo); }
+.einstieg.geo .knopf.voll:hover { background: var(--color-ink); border-color: var(--color-ink); }
+.knopf:active { background: var(--color-paper-3); }
+.knopf.voll:active { background: var(--color-ink-2); border-color: var(--color-ink-2); color: var(--color-accent-ink); }
+.knopf[disabled], .knopf[aria-disabled="true"] { border-color: var(--color-rule); color: var(--color-muted); cursor: not-allowed; background: transparent; }
+.einstieg .tfliste { list-style: none; padding: 0; margin: var(--space-lg) 0 var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); }
+.einstieg .tfliste li { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.einstieg .tfliste a { display: -webkit-flex; display: flex; padding: 0.55rem 0; text-decoration: none; color: var(--color-ink); }
+.einstieg .tfliste a:hover { text-decoration: underline; text-decoration-color: var(--color-accent); }
+.einstieg .tfliste .nr { min-width: 2.6rem; font-variant-numeric: lining-nums tabular-nums; color: var(--color-muted); }
+
+/* 9  Reihen: Fragen und Module ------------------------------------------------------- */
+.zeilen { list-style: none; padding: 0; border-top: var(--rule-hair) solid var(--color-rule-2); }
+.zeilen li { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.zeile { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-xs) var(--space-xl); padding: var(--space-lg) 0; text-decoration: none; color: var(--color-ink-2); }
+@media (min-width: 52em) { .zeile { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: baseline; } }
+.zeile:hover .zeile-frage, .zeile:hover .zeile-titel { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 3px; }
+.zeile-frage { font-family: var(--font-display); font-weight: 600; font-size: 1.75rem; line-height: 1.15; color: var(--color-ink); letter-spacing: -0.012em; }
+.zeile-titel { font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; line-height: 1.2; color: var(--color-ink); }
+.zeile-text { display: block; margin-top: 0.3rem; max-width: 38em; }
+.zeile-info { font-size: var(--text-sm); color: var(--color-muted); }
+.zeile-info .fach { font-weight: 700; color: var(--color-ink); }
+.band { color: var(--color-ink-2); background: var(--color-moos); padding: var(--space-3xl) 0; margin-top: var(--space-3xl); }
+.band .zeilen { border-top-color: var(--color-muted); }
+.band .zeilen li { border-bottom-color: var(--color-rule-2); }
+
+/* 10  Daten: ein Streifen je Jahr ------------------------------------------------------ */
+.daten-kopf { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-md) var(--space-xl); align-items: end; margin-bottom: var(--space-lg); }
+@media (min-width: 52em) { .daten-kopf { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.daten-kopf .figur { font-size: var(--text-figure); line-height: 0.9; }
+.abb { margin: 0; }
+.abb img.daten { width: 100%; height: 11rem; border-radius: var(--radius-card); }
+.achse { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; margin-top: 0.3rem; font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: lining-nums tabular-nums; }
+.abb figcaption { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); max-width: 40em; }
+.legende-farbe { display: inline-block; width: 0.9rem; height: 0.9rem; border-radius: 2px; margin: 0 0.35em 0 0.2em; vertical-align: -0.1em; }
+.legende-farbe.kalt { background: var(--color-kalt); }
+.legende-farbe.warm { background: var(--color-warm); }
+.quelle { display: block; margin-top: 0.3rem; }
+.lies-so { margin-top: var(--space-lg); max-width: var(--measure); }
+
+/* 11  Aussage in Tinte (Klima und Nachhaltigkeit) --------------------------------------- */
+.tinte { background: var(--color-tinte); color: var(--color-tinte-ink); padding: var(--space-3xl) 0; }
+.tinte h2 { color: var(--color-tinte-kopf); max-width: 18em; }
+.tinte p { max-width: 36em; margin-top: var(--space-lg); color: var(--color-tinte-ink); }
+.tinte a { color: var(--color-accent-2); }
+.tinte a:hover { text-decoration-color: var(--color-tinte-kopf); }
+.tinte .links { list-style: none; padding: 0; margin-top: var(--space-xl); }
+.tinte .links li { margin-bottom: var(--space-xs); }
+
+/* 12  Nachrichten ---------------------------------------------------------------------- */
+.meldungen { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-xl); }
+@media (min-width: 52em) { .meldungen { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.meldung { border-top: var(--rule-hair) solid var(--color-rule-2); padding-top: var(--space-md); }
+.meldung h3 { margin: var(--space-xs) 0; }
+.meldung h3 a { text-decoration: none; }
+.meldung h3 a:hover { text-decoration: underline; text-decoration-color: var(--color-accent); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media print { .hinweis, .kopf, .feld, .suche { display: none; } body { background: var(--color-druck-papier); color: var(--color-druck-tinte); } }
+
+@media (min-width: 40em) { .marke span { display: inline; } }
