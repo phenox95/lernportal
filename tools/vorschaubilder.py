@@ -11,7 +11,8 @@ Aufruf (aus dem Hauptordner):
   python3 tools/vorschaubilder.py --schreiben  fehlende oder kaputte Bilder durch das og:image der Artikelseite ersetzen
   python3 tools/vorschaubilder.py --github     zusätzlich Hinweise für GitHub Actions ausgeben (Workflow vorschaubilder.yml)
 
-Nur Meldungen aus erlaubteQuellen; es wird nichts heruntergeladen und im Portal abgelegt.
+Es wird nichts heruntergeladen und im Portal abgelegt. Vorschläge vor dem Eintragen ansehen:
+kein Bild mit erkennbaren Personen (dann bleibt das Kürzel der Quelle).
 """
 import html, json, pathlib, re, sys, urllib.request
 
