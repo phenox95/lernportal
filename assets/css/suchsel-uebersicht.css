@@ -1,0 +1,12 @@
+/* Übersicht aller Suchsel (suchsel/). Ergänzt styles.css, nur Maße in rem. */
+.su-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 0.75rem; }
+.su-knopf { min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--line, #d9d4c8); border-radius: 0.5rem; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.su-knopf[aria-pressed="true"] { border-width: 2px; font-weight: 700; }
+.su-gruppe { margin: 2rem 0 0; }
+.su-gruppe h2 { margin: 0 0 0.5rem; font-size: 1.125rem; }
+.su-gruppe h3 { margin: 1.25rem 0 0.25rem; font-size: 0.9375rem; font-weight: 700; color: var(--text-2); }
+.su-liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line, #d9d4c8); }
+.su-liste li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.5rem 0; border-bottom: 1px solid var(--line, #d9d4c8); }
+.su-liste a.su-titel { font-weight: 700; min-height: 2.75rem; display: inline-flex; align-items: center; }
+.su-liste a.su-titel:hover { text-decoration: underline; }
+.su-meta { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; font-size: 0.875rem; color: var(--text-2); }
