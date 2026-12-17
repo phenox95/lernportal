@@ -515,3 +515,7 @@ body { caret-color: var(--color-ink); }
 .wahl-modus .phase { margin-right: var(--space-lg); }
 .modus-text { font-size: var(--text-lead); line-height: 1.45; max-width: 32em; }
 .treib-liste { margin-top: var(--space-md); }
+
+.schritte { margin: var(--space-md) 0; padding-left: 1.4rem; }
+.schritte li { margin-bottom: var(--space-xs); padding-bottom: 0.1rem; border-bottom: 2px solid transparent; }
+.schritte li.aktiv { font-weight: 700; border-bottom-color: var(--color-ink); }

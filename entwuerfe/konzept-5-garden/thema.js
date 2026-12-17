@@ -16,6 +16,13 @@
   var gT = document.getElementById("treib-teilchen"), statisch = document.getElementById("treib-statisch");
   var zaehler = document.getElementById("treib-zaehler"), zRaus = document.getElementById("z-raus"), zRueck = document.getElementById("z-rueck"), zText = document.getElementById("z-text");
   var legStat = document.getElementById("leg-stat"), legSim = document.getElementById("leg-sim"), steuer = document.getElementById("treib-steuer"), pause = document.getElementById("treib-pause");
+  var schritte = wurzel.querySelectorAll("#treib-schritte li"), sperre = 0;
+  function zeige(n) {
+    var jetzt = Date.now();
+    if (jetzt < sperre) return;
+    sperre = jetzt + 1800;
+    for (var s = 0; s < schritte.length; s++) schritte[s].className = schritte[s].getAttribute("data-s") === String(n) ? "aktiv" : "";
+  }
   var bildtext = document.getElementById("treib-bildtext");
   function ruhig() {
     var an = document.documentElement.getAttribute("data-ruhe") === "an";
@@ -68,9 +75,10 @@
   function startSonne() {
     var ziel = 120 + Math.random() * 230;
     var p = { typ: "sonne", x: 78, y: 58, ax: 78, ay: 58, bx: ziel, by: ERDE, v: 150, el: neu("p-sonne", 3.6), gesehen: [] };
-    teilchen.push(p);
+    teilchen.push(p); zeige(1);
   }
   function startWaerme(x, y, aufwaerts, winkelMax) {
+    if (y >= ERDE) zeige(2);
     var w = (Math.random() * 2 - 1) * winkelMax * Math.PI / 180;
     var ry = aufwaerts ? WELTALL : ERDE;
     var dy = ry - y, dx = Math.tan(w) * Math.abs(dy);
@@ -99,7 +107,7 @@
           if (ddx * ddx + ddy * ddy < 324) { p.gesehen.push(g); if (Math.random() < 0.9) { hit = gl[g]; break; } }
         }
         if (hit) {
-          pulse.push({ g: hit, t: 0, ausgesendet: false, mx: parseFloat(hit.getAttribute("data-x")), my: parseFloat(hit.getAttribute("data-y")) });
+          zeige(3); pulse.push({ g: hit, t: 0, ausgesendet: false, mx: parseFloat(hit.getAttribute("data-x")), my: parseFloat(hit.getAttribute("data-y")) });
           gT.removeChild(p.el); teilchen.splice(i, 1); continue;
         }
       }

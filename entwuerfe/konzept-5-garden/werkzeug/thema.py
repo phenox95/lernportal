@@ -88,6 +88,11 @@ SEITE += """<main id="inhalt" class="fach-geo">
       </div>
       <p class="modus-text" data-modus="wenig"><b>Früher.</b> Das Sonnenlicht erwärmt die Erde. Die Erde strahlt Wärme ab. Ein Teil geht ins Weltall, ein Teil wird von Gasen wie CO₂ aufgenommen und zur Erde zurückgeschickt. So bleibt es im Mittel etwa 15 °C warm. Ohne diesen natürlichen Treibhauseffekt wäre es auf der Erde viel kälter.</p>
       <p class="modus-text" data-modus="mehr" hidden><b>Mehr Treibhausgase.</b> Verbrennen wir Kohle, Öl und Gas, gelangt mehr CO₂ in die Luft. Die Luft nimmt mehr Wärme auf und schickt mehr zur Erde zurück. Weniger Wärme gelangt ins Weltall. Die Erde wird wärmer.</p>
+      <ol class="schritte" id="treib-schritte">
+        <li data-s="1"><b>Sonnenlicht</b> kommt durch die Luft und erwärmt die Erde.</li>
+        <li data-s="2">Die warme Erde gibt <b>Wärme</b> nach oben ab.</li>
+        <li data-s="3"><b>Treibhausgase</b> fangen Wärme auf. Sie schicken etwa die Hälfte zur Erde zurück. Mehr Gase fangen mehr Wärme auf.</li>
+      </ol>
       <ul class="beschr treib-liste" id="leg-stat">@@LEGENDE@@</ul>
       <ul class="beschr treib-liste" id="leg-sim" hidden>
         <li><span class="p-sonne" aria-hidden="true"></span>Sonnenlicht</li>
