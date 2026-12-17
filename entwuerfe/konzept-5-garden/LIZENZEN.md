@@ -29,3 +29,4 @@ Alle Fotos von Wikimedia Commons, verkleinert und als WebP gespeichert. Keine er
 - Keine erkennbaren Personen im Bild.
 - `bilder/insel-relief.webp`: eigene Berechnung (werkzeug/hoehen.py), Schummerung der erfundenen Insel aus einer Formel, kein echtes Gelände. Keine Fremdquelle.
 - Farbverlauf der Inselkarte nach den Regeln von Patterson und Jenny, „The Development and Rationale of Cross-blended Hypsometric Tints“ (Cartographic Perspectives 69): stufenlose Rampe Grün, Gelb, Khaki, Braun, graues Violett, leichte Schummerung. Es sind nur Regeln übernommen, keine Daten oder Farbwerte.
+- `werkzeug/lucide-art/*.svg` (book-open, grid-3x3, presentation, puzzle, pencil-line, activity, printer): Lucide, ISC-Lizenz, wie die übrigen Symbole (bilder/LICENSE-lucide.txt). Sie stehen als Art-Symbole in der Materialübersicht und sind nie der einzige Bedeutungsträger, daneben steht der Name.

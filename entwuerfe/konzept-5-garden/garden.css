@@ -572,3 +572,25 @@ body { caret-color: var(--color-ink); }
 .reise.js .reise-zahl { display: block; position: absolute; z-index: 1; right: var(--gutter); top: var(--space-md); margin: 0; font-family: var(--font-display); font-size: clamp(2.5rem, 9vw, 6rem); line-height: 1; color: var(--color-tinte-kopf); }
 .reise.js .reise-schritt { display: block; position: absolute; left: var(--gutter); bottom: var(--space-lg); margin: 0; color: var(--color-tinte-ink); }
 .reise-text .groesse { color: var(--color-tinte-kopf); }
+
+.mat-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#material-liste [hidden] { display: none; }
+.mat-fach { margin-top: var(--space-xl); border-top: 4px solid var(--fach); }
+.mat-fach.bio { --fach: var(--color-accent); }
+.mat-fach.geo { --fach: var(--color-geo); }
+.mat-fach > h2 { margin: var(--space-md) 0 var(--space-sm); color: var(--fach); }
+.mat-feld { margin-top: var(--space-lg); }
+.mat-feld-kopf { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin: 0 0 var(--space-xs); padding-bottom: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule-2); font-size: 1.25rem; }
+.mat-feld-kopf .sym { -webkit-flex: none; flex: none; margin-right: var(--space-sm); color: var(--fach); }
+.mat-feld-titel { -webkit-flex: 1 1 auto; flex: 1 1 auto; }
+.mat-feld-titel .nr { color: var(--color-muted); font-variant-numeric: lining-nums tabular-nums; margin-right: var(--space-xs); }
+.mat-zahl { font-family: var(--font-body); white-space: nowrap; margin-left: var(--space-md); font-weight: 400; font-size: var(--text-sm); }
+.mat-liste { list-style: none; padding: 0; margin: 0; }
+@media (min-width: 62em) { .mat-liste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: 0 var(--space-xl); } }
+.mat-liste li { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.mat-zeile { display: block; padding: var(--space-sm) 0; color: var(--color-ink); text-decoration: none; }
+.mat-titel { display: block; font-weight: 700; }
+.mat-zeile:hover .mat-titel { text-decoration: underline; text-decoration-color: var(--fach); }
+.mat-meta { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin-top: 0.15rem; color: var(--color-muted); }
+.mat-meta .sym-art { margin-right: 0.4rem; color: var(--fach); }
+.mat-klasse { margin-left: var(--space-md); }
