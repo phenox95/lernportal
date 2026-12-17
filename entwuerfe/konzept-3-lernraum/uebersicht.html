@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Übersicht Entwurf 3 – Lernportal (Entwurf 3)</title>
+<meta name="description" content="Übersicht der Prototypen">
+<meta name="claude:search" content="Entwurf für ein Lernportal Biologie und Geografie, Klasse 7 bis 10: ruhiger, typografischer Lernraum mit großen Fragen, Linien statt Karten und Lesemodus. Seite: Übersicht Entwurf 3.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="schrift/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schrift/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="lernraum.css">
+<link rel="stylesheet" href="seiten.css">
+<script src="lernraum.js"></script>
+</head>
+<body class="">
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<p class="prototyp">Entwurf 3 „Lernraum“ · Prototyp, nicht das echte Portal · <a href="uebersicht.html">Alle Entwurfsseiten</a></p>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="index.html">Lernportal <span>Bio Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="biologie.html" class="bio">Biologie</a><a href="geografie.html" class="geo">Geografie</a><a href="klimawandel.html" class="">Themen</a><a href="materialien.html" class="">Materialien</a><a href="https://phenox95.github.io/lernportal/begriffe/" class="">Begriffe</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="index.html">Start</a></li><li><a href="biologie.html">Biologie</a></li><li><a href="geografie.html">Geografie</a></li><li><a href="klimawandel.html">Themen</a></li><li><a href="materialien.html">Materialien</a></li><li><a href="https://phenox95.github.io/lernportal/begriffe/">Begriffe</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein grau" style="margin-bottom:1rem">So liest du am besten. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+<main id="inhalt">
+
+<section class="rahmen seitenkopf raster">
+  <div class="s-1-9"><p class="kennzeile"><span><b>Entwurf 3</b></span><span>Contemporary Learning Space</span><span>Stand 16.12.2026</span></p><h1>Lernraum</h1>
+  <p class="lead" style="margin-top:1.5rem">Ein ruhiger Raum zum Lernen. Typografie, Raster und Linien tragen die Gestaltung. Jede Einheit beginnt mit einer Frage. Farbe zeigt nur das Fach und was man bedienen kann.</p></div>
+</section>
+<section class="rahmen"><ol class="index mit-nr"><li><a class="zeile" href="index.html"><span class="zeile-nr">01</span><span><span class="zeile-titel">Startseite</span><br><span class="zeile-text">Titelblatt. Ein Leitsatz, ein großes Bild, zwei Fachtore, Fragen aus dem Unterricht als Treppe, Daten als Band.</span></span><span class="zeile-rechts klein pfeil">ansehen</span></a></li><li><a class="zeile" href="biologie.html"><span class="zeile-nr">02</span><span><span class="zeile-titel">Fachübersicht Biologie</span><br><span class="zeile-text">Inhaltsverzeichnis mit Kapiteln. Links das feste Verzeichnis der Themenfelder, rechts je Kapitel die Reihe in Unterrichtsfolge und „Selbst ausprobieren“.</span></span><span class="zeile-rechts klein pfeil">ansehen</span></a></li><li><a class="zeile" href="geografie.html"><span class="zeile-nr">03</span><span><span class="zeile-titel">Fachübersicht Geografie</span><br><span class="zeile-text">Doppeljahrgänge nebeneinander, dann Orte mit Koordinaten statt Kacheln. Bild und Text wechseln die Seite.</span></span><span class="zeile-rechts klein pfeil">ansehen</span></a></li><li><a class="zeile" href="klimawandel.html"><span class="zeile-nr">04</span><span><span class="zeile-titel">Themenübersicht Klimawandel</span><br><span class="zeile-text">Visuelles Inhaltsverzeichnis: Wärmestreifen als Bild, das Thema in vier Fragen, zu jeder Frage das Material. Zwei Sichten auf die COP31.</span></span><span class="zeile-rechts klein pfeil">ansehen</span></a></li><li><a class="zeile" href="materialien.html"><span class="zeile-nr">05</span><span><span class="zeile-titel">Materialübersicht</span><br><span class="zeile-text">Register mit Suche und Filtern (Fach, Klasse, Format). Alle 111 sichtbaren Einträge aus projects.json.</span></span><span class="zeile-rechts klein pfeil">ansehen</span></a></li><li><a class="zeile" href="lernmodul.html"><span class="zeile-nr">06</span><span><span class="zeile-titel">Lernmodul</span><br><span class="zeile-text">Eigener Modus ohne Hauptnavigation: Aufgabe links, große Arbeitsfläche rechts, vier Schritte, Rückmeldung in Worten. Voll bedienbar.</span></span><span class="zeile-rechts klein pfeil">ansehen</span></a></li></ol>
+<p class="grau klein" style="margin-top:2rem">Probiere oben rechts „Lesen“: Schriftgröße, Zeilenabstand, Schrift, Kontrast und Bewegung. Die Einstellung gilt für alle Entwurfsseiten. Links zu einzelnen Stunden führen ins echte Portal.</p></section>
+
+</main>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke" style="margin-bottom:.5rem">Lernportal</p><p class="klein grau mass">Materialien für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="biologie.html">Biologie</a></li><li><a href="geografie.html">Geografie</a></li><li><a href="materialien.html">Alle Materialien</a></li><li><a href="https://phenox95.github.io/lernportal/begriffe/">Begriffe</a></li></ul>
+    <ul class="klein"><li><a href="https://phenox95.github.io/lernportal/hilfe/">Hilfe</a></li><li><a href="https://phenox95.github.io/lernportal/impressum/">Impressum</a></li><li><a href="https://phenox95.github.io/lernportal/datenschutz/">Datenschutz</a></li><li><a href="README.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>
