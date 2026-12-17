@@ -528,3 +528,10 @@ body { caret-color: var(--color-ink); }
 .thermo-name { margin-right: var(--space-md); }
 .thermo-rohr { position: relative; display: block; width: 10rem; height: 0.9rem; border: 2px solid var(--color-ink); border-radius: 0.5rem; overflow: hidden; margin-right: var(--space-md); }
 .thermo-fuell { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: var(--color-warmpfeil); -webkit-transform-origin: left center; transform-origin: left center; }
+
+/* 16 Materialübersicht */
+.filter { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin-bottom: var(--space-md); }
+.filter-feld { margin: 0 var(--space-lg) var(--space-md) 0; min-width: 11rem; }
+.filter-feld label { display: block; margin-bottom: var(--space-xs); }
+.filter-feld select, .filter-feld input { width: 100%; min-height: 2.75rem; font: inherit; color: var(--color-ink); background: var(--color-paper); border: 2px solid var(--color-ink); border-radius: 0; padding: 0 var(--space-sm); }
+#material-liste li[hidden] { display: none; }
