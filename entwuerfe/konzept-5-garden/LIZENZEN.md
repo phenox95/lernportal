@@ -22,3 +22,8 @@ Alle Fotos von Wikimedia Commons, verkleinert und als WebP gespeichert. Keine er
 ## Symbole
 
 - Lucide 1.2.100 (Paket `@iconify-json/lucide`), Lizenz ISC, `bilder/LICENSE-lucide.txt`. Verwendet: microscope, leaf, refresh-ccw, heart, cross, zap, dna, trees, mountain, arrow-left-right, globe, scale, droplet, thermometer, network, flag.
+
+## Mikroskopfoto Mitose (biologie.html)
+
+- `bilder/mitose-zwiebelwurzel.webp`: Josef Reischig, „Mitosis (261 13) Pressed; root meristem of onion (cells in prophase, metaphase, anaphase, telophase)“, Wikimedia Commons, CC BY-SA 3.0 (Archiv von Josef Reischig, gespendet von den Erben, Wikimedia Česká republika). Auf 1280 px Breite verkleinert und als WebP gespeichert, sonst unverändert. Quelle: https://commons.wikimedia.org/wiki/File:Mitosis_(261_13)_Pressed;_root_meristem_of_onion_(cells_in_prophase,_metaphase,_anaphase,_telophase).jpg
+- Keine erkennbaren Personen im Bild.

@@ -153,6 +153,8 @@
         if (k === i) knoepfe[k].setAttribute("aria-current", "step"); else knoepfe[k].removeAttribute("aria-current");
       }
       zurueck.disabled = i === 0; weiter.disabled = i === PH.length - 1;
+      var nr = document.querySelectorAll(".mikro-nr");
+      for (var z = 0; z < nr.length; z++) nr[z].className = "mikro-nr" + (parseInt(nr[z].getAttribute("data-phase"), 10) === i ? " aktiv" : "");
     }
     var marken = svg.querySelectorAll(".marken");
     function versteckeMarken() { for (var m = 0; m < marken.length; m++) marken[m].setAttribute("class", "marken"); }

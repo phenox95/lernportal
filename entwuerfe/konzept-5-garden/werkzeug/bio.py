@@ -210,6 +210,23 @@ SEITE += """<main id="inhalt" class="fach-bio">
         </div>
       </div>
     </div>
+    <figure class="mikro" id="mikro">
+      <div class="mikro-bild">
+        <img src="bilder/mitose-zwiebelwurzel.webp" width="1280" height="819" alt="Mikroskopbild einer Zwiebelwurzelspitze mit vielen violett gefärbten Zellen. Die meisten Zellen sind rund und haben einen Zellkern. Vier Zellen sind in der Teilung: eine mit dünnen Chromosomenfäden, eine mit Chromosomen in einer Reihe, eine mit zwei auseinandergezogenen Chromosomengruppen und eine mit zwei neuen Kernen.">
+        <span class="mikro-nr" style="left:17.6%%;top:20.1%%" data-phase="1">A</span>
+        <span class="mikro-nr" style="left:78.9%%;top:27%%" data-phase="2">B</span>
+        <span class="mikro-nr" style="left:80.5%%;top:47.6%%" data-phase="3">C</span>
+        <span class="mikro-nr" style="left:89.8%%;top:22.6%%" data-phase="4">D</span>
+      </div>
+      <figcaption class="klein neben"><b>So sieht es echt aus.</b> Wurzelspitze der Zwiebel unter dem Mikroskop, gefärbt. A Prophase, B Metaphase, C Anaphase, D Telophase. Die vielen runden Zellen mit Kern sind in der Interphase. Einige weitere Zellen sind ebenfalls in der Teilung. Die Zuordnung folgt dem Dateititel. Foto: Josef Reischig, <a href="https://commons.wikimedia.org/wiki/File:Mitosis_(261_13)_Pressed;_root_meristem_of_onion_(cells_in_prophase,_metaphase,_anaphase,_telophase).jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0, verkleinert. Der Balken im Foto ist 50 µm lang.</figcaption>
+    </figure>
+    <div class="aufgabe">
+      <p><b>Aufgabe</b> <span class="niveau" title="Niveau: Erweiterung">●●●</span></p>
+      <p><b>Vergleiche</b> die Metaphase in der Zeichnung mit der Zelle B im Foto. Nenne eine Gemeinsamkeit und einen Unterschied.</p>
+      <details class="loesung"><summary>Lösung zeigen</summary>
+        <p>Gemeinsam: Die Chromosomen liegen in einer Reihe in der Mitte der Zelle. Unterschied: Im Foto sind es viel mehr Chromosomen, sie sind verschieden lang und liegen nicht so ordentlich. Die Zeichnung zeigt nur 4 Chromosomen und lässt Spindelfasern sichtbar, im Foto sieht man sie nicht.</p>
+      </details>
+    </div>
     <div class="aufgabe">
       <p><b>Aufgabe</b> <span class="niveau" title="Niveau: Regel">●●○</span></p>
       <p><b>Beschreibe</b> die Anaphase. Nutze die Wörter Chromatid, Spindelfaser und Zellpol.</p>
