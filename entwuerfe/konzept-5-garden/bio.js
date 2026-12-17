@@ -22,6 +22,14 @@
     var stufen = wurzel.querySelectorAll(".stufe"), punkte = wurzel.querySelectorAll(".punkt");
     var zu = $("lineal-zurueck"), weiter = $("lineal-weiter"), schritte = $("lineal-schritte");
     var n = stufen.length;
+    var achse = wurzel.querySelector(".achse-log");
+    var jetzt = 0;
+    function setzeMarke(i) {
+      var px = parseFloat(punkte[i].style.left) / 100 * achse.offsetWidth;
+      var t = "translateX(" + px.toFixed(1) + "px)";
+      marke.style.webkitTransform = t; marke.style.transform = t;
+    }
+    window.addEventListener("resize", function () { setzeMarke(jetzt); });
     function zeige(i) {
       i = Math.max(0, Math.min(n - 1, i));
       for (var k = 0; k < n; k++) {
@@ -29,14 +37,13 @@
         punkte[k].className = "punkt" + (k === i ? " aktiv" : "");
         punkte[k].setAttribute("aria-pressed", k === i ? "true" : "false");
       }
-      marke.style.left = punkte[i].style.left;
+      setzeMarke(i);
       jetzt = i;
       var name = stufen[i].querySelector("h3").textContent;
       wert.textContent = (i + 1) + " von " + n + ": " + name;
       zu.disabled = i === 0; weiter.disabled = i === n - 1;
     }
     wurzel.className += " js";
-    var jetzt = 0;
     schritte.hidden = false;
     for (var q = 0; q < n; q++) (function (k) { punkte[k].addEventListener("click", function () { zeige(k); }); })(q);
     zu.addEventListener("click", function () { zeige(jetzt - 1); });
@@ -48,7 +55,7 @@
   (function () {
     var svg = $("mitose-svg");
     if (!svg) return;
-    var zelle = $("m-zelle"), rand = $("m-rand"), kern = $("m-kern-g"), kA = $("m-kern-a"), kB = $("m-kern-b"), nuk = $("m-nukleolus");
+    var zelle = $("m-zelle"), kern = $("m-kern-g"), kA = $("m-kern-a"), kB = $("m-kern-b"), nuk = $("m-nukleolus");
     var gF = $("m-faser"), gC = $("m-chrom");
     var LR = [40, 130], RR = [360, 130];
     var FAKTOR = [1, 1, 0.7, 0.7];      /* 2 lange und 2 kurze Chromosomen */
@@ -100,7 +107,7 @@
     function zeichne(s) {
       var sep = s[12], len = s[13], dick = s[14], op = s[15], bend = s[21], wob = s[22];
       var d = umriss_pfad(s[20], 105, s[19]);
-      zelle.setAttribute("d", d); rand.setAttribute("d", d);
+      zelle.setAttribute("d", d);
       kern.setAttribute("opacity", s[16].toFixed(2));
       nuk.setAttribute("opacity", Math.max(0, (s[16] * 2 - 1)).toFixed(2));
       kA.setAttribute("opacity", s[17].toFixed(2)); kB.setAttribute("opacity", s[17].toFixed(2));
@@ -136,7 +143,7 @@
 
     var aktuell = PH[0].slice(), phase = 0, anim = null, spiel = null;
     var knoepfe = document.querySelectorAll("#phasenliste .phase");
-    var texte = document.querySelectorAll("#phasentexte li");
+    var texte = document.querySelectorAll("#phasentexte > li");
     var abspielen = $("m-abspielen"), zurueck = $("m-zurueck"), weiter = $("m-weiter");
 
     function setzeText(i) {
@@ -147,24 +154,27 @@
       }
       zurueck.disabled = i === 0; weiter.disabled = i === PH.length - 1;
     }
+    var marken = svg.querySelectorAll(".marken");
+    function versteckeMarken() { for (var m = 0; m < marken.length; m++) marken[m].setAttribute("class", "marken"); }
+    function zeigeMarken(i) { if (marken[i]) marken[i].setAttribute("class", "marken an"); }
     function gehe(i, dauer) {
       i = Math.max(0, Math.min(PH.length - 1, i));
-      phase = i; setzeText(i);
+      phase = i; setzeText(i); versteckeMarken();
       var von = aktuell.slice(), nach = PH[i];
       if (anim) { cancelAnimationFrame(anim); anim = null; }
-      if (ruhig() || dauer === 0 || !window.requestAnimationFrame) { aktuell = nach.slice(); zeichne(aktuell); return; }
+      if (ruhig() || dauer === 0 || !window.requestAnimationFrame) { aktuell = nach.slice(); zeichne(aktuell); zeigeMarken(i); return; }
       var t0 = null;
       function schritt(t) {
         if (t0 === null) t0 = t;
-        var q = Math.min(1, (t - t0) / (dauer || 1100));
+        var q = Math.min(1, (t - t0) / (dauer || 700));
         for (var k = 0; k < nach.length; k++) {
           var v = VER[k] || [0, 1];
           var qq = Math.max(0, Math.min(1, (q - v[0]) / v[1]));
-          var e = qq < 0.5 ? 4 * qq * qq * qq : 1 - Math.pow(-2 * qq + 2, 3) / 2;
+          var e = qq < 0.5 ? 8 * qq * qq * qq * qq : 1 - Math.pow(-2 * qq + 2, 4) / 2;
           aktuell[k] = von[k] + (nach[k] - von[k]) * e;
         }
         zeichne(aktuell);
-        if (q < 1) anim = requestAnimationFrame(schritt); else anim = null;
+        if (q < 1) anim = requestAnimationFrame(schritt); else { anim = null; zeigeMarken(i); }
       }
       anim = requestAnimationFrame(schritt);
     }
@@ -174,7 +184,7 @@
     }
     function lauf() {
       if (phase >= PH.length - 1) { stopp(); return; }
-      spiel = setTimeout(function () { gehe(phase + 1); lauf(); }, 3300);
+      spiel = setTimeout(function () { gehe(phase + 1, 1500); lauf(); }, 3600);
     }
 
     document.getElementById("phasenliste").hidden = false;
@@ -186,9 +196,9 @@
       if (spiel) { stopp(); return; }
       if (phase >= PH.length - 1) gehe(0, 0);
       abspielen.textContent = "Anhalten";
-      spiel = setTimeout(function () { gehe(phase + 1); lauf(); }, 300);
+      spiel = setTimeout(function () { gehe(phase + 1, 1500); lauf(); }, 300);
     });
     var wurzel = $("mitose"); wurzel.className += " js";
-    zeichne(aktuell); setzeText(0);
+    zeichne(aktuell); setzeText(0); zeigeMarken(0);
   })();
 })();

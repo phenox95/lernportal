@@ -47,3 +47,8 @@ Die Symbole der Themenfelder sind **Lucide** 1.2.100 (ISC-Lizenz, `bilder/LICENS
 - Mitose: 6 Phasen, 4 Chromosomen (vereinfacht). Übergänge per requestAnimationFrame und setAttribute (keine neuen CSS-Funktionen, läuft auf älteren Boards). Bei „Ohne Bewegung“ und prefers-reduced-motion springt die Zeichnung ohne Übergang.
 - Aufgaben mit Operator und Niveau-Markierung; Lösung nur per Knopf (details), kein Erwartungshorizont im Portal.
 - Geprüft: sloplint 0 FAIL, Impeccable ohne Befund (nach Entfernen der animierten Marker-Position), unslop ohne Befund; Playwright 1440 und 390 ohne Überlauf und ohne Konsolenfehler. Nicht auf echten Boards getestet.
+
+### Skills für Zeichnung und Bewegung (17.12.)
+
+- **Concept Diagrams** (nousresearch/hermes-agent, MIT) und **Anima** (Garinmckayl/anima, MIT) wurden gelesen und als Regeln übernommen, nicht eingebunden: flach statt Verlauf, nur Details mit Lernfunktion (Zellorganellen entfernt), Beschriftung mit Linien, die an etwas enden, nur 2 Farbbedeutungen, Quellen für Zahlen, ruhige Ersatzansicht.
+- **Emil Kowalski** und **genjutsu** (motion-principles): starke Ease-in-out-Kurve (Quart) für Bewegung auf der Fläche, Klick auf eine Phase 700 ms, Abspielen 1500 ms (erklärende Animation), Einblenden der Größenstufe 220 ms mit ease-out, Marker per transform statt left, Druckgefühl (scale 0,97) auf Knöpfen, Beschriftung erst nach der Bewegung.

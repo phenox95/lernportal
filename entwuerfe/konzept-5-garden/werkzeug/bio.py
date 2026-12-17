@@ -96,10 +96,35 @@ MITOSE = [
 ]
 
 
+MARKEN = [
+    [(1, 118, 54, 155, 85, "Zellkern"), (2, 270, 58, 210, 118, "Chromosom (dünner Faden)"), (3, 40, 190, 40, 136, "Zentriolen am Zellpol")],
+    [(1, 118, 54, 155, 85, "Kernhülle, löst sich auf"), (2, 270, 58, 222, 118, "Chromosom aus 2 Chromatiden"), (3, 90, 190, 111, 124, "Spindelfaser")],
+    [(1, 262, 40, 204, 66, "Chromosom"), (2, 92, 58, 118, 98, "Spindelfaser"), (3, 70, 205, 43, 136, "Zellpol")],
+    [(1, 300, 52, 244, 68, "Chromatid"), (2, 92, 200, 100, 140, "Spindelfaser"), (3, 340, 205, 357, 136, "Zellpol")],
+    [(1, 70, 58, 88, 98, "Neue Kernhülle"), (2, 150, 52, 118, 100, "Chromatid"), (3, 200, 40, 200, 80, "Einschnürung")],
+    [(1, 70, 58, 88, 98, "Tochterkern"), (2, 330, 215, 322, 160, "Tochterzelle")],
+]
+
+
+def marken_svg():
+    g = ""
+    for i, liste in enumerate(MARKEN):
+        g += '<g class="marken" data-phase="%d" aria-hidden="true">' % i
+        for nr, mx, my, tx, ty, t in liste:
+            g += ('<line x1="%d" y1="%d" x2="%d" y2="%d"/><circle class="m-ende" cx="%d" cy="%d" r="2.2"/>'
+                  '<circle class="m-nr" cx="%d" cy="%d" r="8.5"/><text x="%d" y="%d">%d</text>' % (mx, my, tx, ty, tx, ty, mx, my, mx, my, nr))
+        g += "</g>"
+    return g
+
+
 def mitose():
     liste = "".join('<li><button class="phase" type="button" data-phase="%d">%s</button></li>' % (i, n) for i, (n, t) in enumerate(MITOSE))
-    texte = "".join('<li data-phase="%d"><b>%s.</b> %s</li>' % (i, n, t) for i, (n, t) in enumerate(MITOSE))
+    texte = ""
+    for i, (n, t) in enumerate(MITOSE):
+        bes = "".join("<li><b>%d</b> %s</li>" % (nr, e(txt)) for nr, mx, my, tx, ty, txt in MARKEN[i])
+        texte += '<li data-phase="%d"><b>%s.</b> %s<ul class="beschr">%s</ul></li>' % (i, n, t, bes)
     return liste, texte
+
 
 
 THEMEN = ""
@@ -140,7 +165,7 @@ SEITE += """<main id="inhalt" class="fach-bio">
         %(punkte)s
         <span class="marke-log" id="lineal-marke"></span>
       </div>
-      <p class="klein neben achse-erkl">Jeder Schritt nach rechts macht 10-mal kleiner. Die Zeichnungen sind alle gleich groß gezeichnet, achte auf die Größenangabe.</p>
+      <p class="klein neben achse-erkl">Jeder Schritt nach rechts macht 10-mal kleiner. Die Zeichnungen sind alle gleich groß gezeichnet, achte auf die Größenangabe. Größen gerundet. Zahl der Körperzellen nach Bianconi u. a. 2013 (Annals of Human Biology).</p>
       <div class="lineal-schritte" hidden id="lineal-schritte"><button class="knopf" type="button" id="lineal-zurueck">Größer</button><button class="knopf" type="button" id="lineal-weiter">Kleiner</button></div>
     </div>
     <ol class="stufen" aria-live="polite">%(li)s</ol>
@@ -164,25 +189,16 @@ SEITE += """<main id="inhalt" class="fach-bio">
       <figure class="buehne">
         <svg id="mitose-svg" viewBox="0 0 400 260" width="400" height="260" role="img" aria-labelledby="mitose-titel">
           <title id="mitose-titel">Zeichnung einer sich teilenden Zelle mit 4 Chromosomen</title>
-          <defs>
-            <radialGradient id="m-grad-zelle" cx="50%%" cy="45%%" r="60%%"><stop offset="0" stop-color="#F7F9EC"/><stop offset="1" stop-color="#D7E0C6"/></radialGradient>
-            <radialGradient id="m-grad-kern" cx="45%%" cy="40%%" r="65%%"><stop offset="0" stop-color="#E6F0D6"/><stop offset="1" stop-color="#B7D49A"/></radialGradient>
-          </defs>
-          <path id="m-rand" class="m-rand" d=""/>
           <path id="m-zelle" class="m-zelle" d=""/>
-          <g class="m-organell" aria-hidden="true">
-            <ellipse cx="96" cy="76" rx="12" ry="6" transform="rotate(-25 96 76)"/><ellipse cx="304" cy="78" rx="12" ry="6" transform="rotate(25 304 78)"/>
-            <ellipse cx="98" cy="186" rx="12" ry="6" transform="rotate(20 98 186)"/><ellipse cx="302" cy="184" rx="12" ry="6" transform="rotate(-20 302 184)"/>
-            
-          </g>
           <g id="m-kern-g"><circle class="m-kern" cx="200" cy="130" r="64"/><circle class="m-kern-innen" cx="200" cy="130" r="59"/><circle id="m-nukleolus" class="m-nukleolus" cx="214" cy="118" r="9"/></g>
           <circle id="m-kern-a" class="m-kern" cx="120" cy="130" r="46"/>
           <circle id="m-kern-b" class="m-kern" cx="280" cy="130" r="46"/>
           <g id="m-faser" class="m-faser"></g>
           <g id="m-pole" class="m-pole"><circle cx="40" cy="130" r="6"/><circle class="m-pole-innen" cx="40" cy="130" r="2.2"/><circle cx="360" cy="130" r="6"/><circle class="m-pole-innen" cx="360" cy="130" r="2.2"/></g>
           <g id="m-chrom" class="m-chrom"></g>
+          %(marken_svg)s
         </svg>
-        <figcaption class="klein neben">Vereinfachte Zeichnung einer tierischen Zelle. Es gibt 2 Paare Chromosomen, ein langes und ein kurzes. Grün und Blau zeigen: ein Chromosom stammt von der Mutter, das andere vom Vater. Jedes Chromosom besteht aus 2 Chromatiden. Weißer Punkt: Zentromer, hier setzt die Spindelfaser an. Quelle: eigene Darstellung.</figcaption>
+        <figcaption class="klein neben">Vereinfachte Zeichnung einer tierischen Zelle. Es gibt 2 Paare Chromosomen, ein langes und ein kurzes. Grün und Blau zeigen: ein Chromosom stammt von der Mutter, das andere vom Vater. Jedes Chromosom besteht aus 2 Chromatiden. Weißer Punkt: Zentromer, hier setzt die Spindelfaser an. Die Zahlen in der Zeichnung stehen neben dem Text. Quelle: eigene Darstellung.</figcaption>
       </figure>
       <div class="phasen">
         <ol class="phasenliste" id="phasenliste" hidden>%(phl)s</ol>
@@ -213,7 +229,7 @@ SEITE += """<main id="inhalt" class="fach-bio">
 </section>
 </main>
 <script src="bio.js" defer></script>
-""" % {"anz": ANZ, "achse": ACHSE, "punkte": PUNKTE, "li": LI, "phl": PH_LISTE, "pht": PH_TEXTE, "themen": THEMEN}
+""" % {"anz": ANZ, "achse": ACHSE, "punkte": PUNKTE, "li": LI, "phl": PH_LISTE, "pht": PH_TEXTE, "themen": THEMEN, "marken_svg": marken_svg()}
 SEITE += FUSS
 open(os.path.join(ENTWURF, "biologie.html"), "w", encoding="utf-8").write(SEITE)
 print("biologie.html geschrieben.")
