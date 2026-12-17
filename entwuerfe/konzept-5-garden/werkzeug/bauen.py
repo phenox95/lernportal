@@ -49,6 +49,7 @@ def stunden_titel(p):
 # Kopf und Fuß
 # ---------------------------------------------------------------------------
 NAV = [("index.html", "Start", "start"), ("biologie.html", "Biologie", "bio"), ("geografie.html", "Geografie", "geo"),
+       ("materialien.html", "Material", "material"),
        (PORTAL + "alle/", "Themen entdecken", "alle"), (PORTAL + "begriffe/", "Begriffe", "begriffe")]
 
 

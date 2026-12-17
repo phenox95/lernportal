@@ -14,7 +14,6 @@ from bauen import e, projekte, titel, stunden_titel, PORTAL, FUSS, ENTWURF  # no
 
 bauen.NAV[1] = ("biologie.html", "Biologie", "bio")
 bauen.NAV[2] = ("geografie.html", "Geografie", "geo")
-bauen.NAV.insert(3, ("materialien.html", "Material", "material"))
 
 FACH = {"Biologie": "bio", "Geografie": "geo"}
 
