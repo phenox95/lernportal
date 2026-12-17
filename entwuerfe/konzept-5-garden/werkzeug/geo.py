@@ -220,17 +220,25 @@ SCHALEN = [
     ("4", "Innerer Kern", "fest", "bis 6.371 km Tiefe", "Etwa so heiß wie die Oberfläche der Sonne. Der hohe Druck hält ihn fest."),
 ]
 SPOS = {"1": (18.8, 57.5), "2": (32, 33), "3": (40, 45), "4": (49.5, 49.5)}
-ERDE = ('<section class="abschnitt rahmen" aria-labelledby="h-erde"><div class="abschnitt-kopf"><h2 id="h-erde">Der Schalenbau der Erde</h2>'
-        '<p class="mass">Wie ein Pfirsich: dünne Haut, dickes Fruchtfleisch, harter Kern. Die Zahlen im Bild gehören zur Liste.</p></div>'
-        '<div class="erd-raster"><figure class="mikro erd-bild"><div class="mikro-bild"><img src="bilder/erdschnitt.webp" width="1200" height="1200" loading="lazy" '
+ERDE = ('<section class="abschnitt rahmen" aria-labelledby="h-erde"><div class="abschnitt-kopf"><h2 id="h-erde">Reise zum Erdmittelpunkt</h2>'
+        '<p class="mass">Bohre mit dem Regler in die Tiefe. Die Schicht, in der du bist, leuchtet auf.</p></div>'
+        '<div class="erd-raster"><figure class="mikro erd-bild"><div class="mikro-bild erd-stapel" id="erd-stapel">'
+        '<img src="bilder/erde-0.webp" width="900" height="900" loading="lazy" '
         'alt="Die Erde als Kugel, aus der ein Achtel herausgeschnitten ist. Im Schnitt sieht man eine dünne graue Kruste, einen dicken dunkelroten Mantel, einen orangen äußeren Kern und einen hellgelben inneren Kern in der Mitte.">'
-        + "".join('<span class="mikro-nr" style="left:%s%%;top:%s%%">%s</span>' % (SPOS[n][0], SPOS[n][1], n) for n, *_ in SCHALEN)
-        + '</div><figcaption class="bildzeile">Eigenes Bild, mit Blender gerendert. Die Kruste ist dicker gezeichnet, als sie ist. Maßstabsgetreu wäre sie dünner als eine Linie. Die Umrisse der Kontinente sind ausgedacht.</figcaption></figure>'
-        '<div><ol class="f-fragen erd-liste">' + "".join('<li><span class="f-nr">%s</span><div><h3>%s</h3><p class="klein neben"><b>%s</b>, %s</p><p>%s</p></div></li>' % x for x in SCHALEN) + '</ol>'
+        + "".join('<img class="erd-hell" data-schicht="%d" src="bilder/erde-%d.webp" width="900" height="900" loading="lazy" alt="">' % (i, i) for i in range(1, 5))
+        + '<span class="erd-bohrung" id="erd-bohrung" aria-hidden="true"></span><span class="erd-kopf" id="erd-kopf" aria-hidden="true"></span>'
+        + "".join('<button type="button" class="mikro-nr" data-schicht="%s" style="left:%s%%;top:%s%%" aria-label="Zu Schicht %s: %s">%s</button>' % (n, SPOS[n][0], SPOS[n][1], n, t, n) for n, t, *_ in SCHALEN)
+        + '</div><figcaption class="bildzeile">Eigenes Bild, mit Blender gerendert. Die Kruste ist dicker gezeichnet, als sie ist. Die Umrisse der Kontinente sind ausgedacht.</figcaption></figure>'
+        '<div><div class="regler erd-regler"><label for="erd-tiefe"><b>Tiefe</b></label><input type="range" id="erd-tiefe" min="0" max="6371" step="1" value="0">'
+        '<p class="erd-anzeige" id="erd-anzeige" aria-live="polite"><span class="erd-km">0 km</span></p></div>'
+        '<ol class="f-fragen erd-liste">' + "".join('<li data-schicht="%s"><span class="f-nr">%s</span><div><h3>%s</h3><p class="klein neben"><b>%s</b>, %s</p><p>%s</p></div></li>' % ((x[0],) + x) for x in SCHALEN) + '</ol>'
+        '<div class="aufgabe"><p><b>Aufgabe</b> <span class="niveau" title="Niveau: Mindest">●○○</span></p>'
+        '<p><b>Ermittle</b> mit dem Regler, in welcher Tiefe das Erdinnere flüssig wird.</p>'
+        '<details class="loesung"><summary>Lösung zeigen</summary><p>Ab etwa 2.900 km Tiefe. Dort beginnt der äußere Kern aus flüssigem Eisen und Nickel.</p></details></div>'
         '<div class="aufgabe"><p><b>Aufgabe</b> <span class="niveau" title="Niveau: Erweiterung">●●●</span></p>'
         '<p><b>Erkläre</b>, warum der innere Kern fest ist, obwohl er heißer ist als der flüssige äußere Kern.</p>'
         '<details class="loesung"><summary>Lösung zeigen</summary><p>Im inneren Kern ist der Druck viel höher. Der hohe Druck presst das Eisen so stark zusammen, dass es trotz der Hitze nicht schmilzt. Im äußeren Kern ist der Druck kleiner, dort ist das Eisen flüssig.</p></details></div>'
-        '</div></div></section>')
+        '</div></div></section><script src="erde.js" defer></script>')
 for k, v in {"ANZ": str(ANZ), "ERSTES": str(ERSTES), "LETZTES": str(LETZTES), "JAHRE": str(len(werte)), "RECTS": rects,
              "BAENDER": baender, "SCHICHTEN": schichten, "ACHSE_P": achse_p, "FLUT": flut, "LINIEN": linien, "KUESTE": D["kueste"], "BESCHR": beschr,
              "YPROFIL": str(H - 88), "YPROFIL_T": str(H - 88 - 3), "ORTE": orte_svg, "ORTE_LI": orte_li, "LEGENDE": legende,

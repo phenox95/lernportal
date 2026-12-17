@@ -33,4 +33,4 @@ Alle Fotos von Wikimedia Commons, verkleinert und als WebP gespeichert. Keine er
 
 Lucide-Symbole der 17 BNE-Ziele (hand-coins, wheat, heart-pulse, graduation-cap, scale, droplet, zap, briefcase, factory, arrow-up-down, building-2, recycle, thermometer, fish, trees, landmark, handshake): Lucide, ISC-Lizenz, https://lucide.dev. Keine UN-Symbole.
 
-bilder/erdschnitt.webp, bilder/erdschnitt-600.webp: eigenes Bild, mit Blender 5.3 (GPL, Ausgabe frei nutzbar) aus werkzeug/blender/erdschnitt.py gerendert. Kruste vergrößert dargestellt.
+bilder/erde-0.webp bis erde-4.webp (Schicht hervorgehoben): eigenes Bild, mit Blender 5.3 (GPL, Ausgabe frei nutzbar) aus werkzeug/blender/erdschnitt.py gerendert. Kruste vergrößert dargestellt.

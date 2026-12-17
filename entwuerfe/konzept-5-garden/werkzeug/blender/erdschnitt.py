@@ -27,6 +27,7 @@ def mat_erde():
     l.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
     return m
 
+HELL = int(sys.argv[-3])
 def mat_schnitt():
     m = bpy.data.materials.new("Schnitt"); m.use_nodes = True
     nt = m.node_tree; n = nt.nodes; l = nt.links
@@ -44,6 +45,15 @@ def mat_schnitt():
            (0.19, (0.93, 0.46, 0.07)), (0.54, (0.86, 0.36, 0.05)),  # äußerer Kern
            (0.546, (0.55, 0.13, 0.04)), (0.75, (0.45, 0.12, 0.05)), (0.955, (0.33, 0.11, 0.05)),  # Mantel
            (0.96, (0.36, 0.31, 0.27)), (1.1, (0.30, 0.26, 0.22))]  # Kruste (vergrößert)
+    grenzen = {4: (0, 0.19), 3: (0.19, 0.546), 2: (0.546, 0.96), 1: (0.96, 2)}
+    if HELL:
+        a, b = grenzen[HELL]
+        def dim(p, c):
+            if a <= p < b or (HELL == 1 and p >= 0.96):
+                return c
+            g = 0.3 * c[0] + 0.5 * c[1] + 0.2 * c[2]
+            return tuple(0.35 * (0.6 * g + 0.4 * x) for x in c)
+        pts = [(p, dim(p, c)) for p, c in pts]
     cr.elements[0].position, cr.elements[0].color = pts[0][0], pts[0][1] + (1,)
     cr.elements[1].position, cr.elements[1].color = pts[-1][0], pts[-1][1] + (1,)
     for p, c in pts[1:-1]:
@@ -81,5 +91,13 @@ sc.render.film_transparent = True
 r = int(sys.argv[-1]); sc.render.resolution_x = r; sc.render.resolution_y = r
 sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"
 sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_mode = "RGBA"
-sc.render.filepath = "/tmp/b3d/erde.png"
+sc.render.filepath = "/tmp/b3d/erde-%d.png" % HELL
 bpy.ops.render.render(write_still=True)
+
+from bpy_extras.object_utils import world_to_camera_view
+import json
+pk = []
+for r in [1.0, 0.96, 0.546, 0.19, 0.0]:
+    v = world_to_camera_view(sc, co, Vector((0, 0, r)))
+    pk.append((round(v.x * 100, 2), round((1 - v.y) * 100, 2)))
+json.dump(pk, open("/tmp/b3d/achse.json", "w"))
