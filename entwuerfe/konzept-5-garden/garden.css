@@ -78,13 +78,13 @@
   --color-st13: #CB181D;
   --color-st14: #A50F15;
   --color-st15: #67000D;
-  --color-h0: #DDE7C7;
-  --color-h1: #C8DDA8;
-  --color-h2: #B0CF8A;
-  --color-h3: #C9C98A;
-  --color-h4: #C2AE7A;
-  --color-h5: #AD9468;
-  --color-h6: #957A55;
+  --color-h0: #AFCC8D;
+  --color-h1: #C0D692;
+  --color-h2: #CDDA92;
+  --color-h3: #DAD296;
+  --color-h4: #C8AF7E;
+  --color-h5: #B6A190;
+  --color-h6: #D9D6DA;
   --color-meer: #CFE2EE;
   --color-flut: #2F7FA5;
   --color-sonne: #E8A317;
@@ -453,7 +453,7 @@ body { caret-color: var(--color-ink); }
 .flutgruppe .flut.an { opacity: 1; }
 .flut-grund { fill: var(--color-flut); }
 .flut-strich { stroke: var(--color-flut-strich); stroke-width: 1.4; }
-.hz { font-family: var(--font-body); font-size: 8px; font-weight: 700; fill: var(--color-ink); text-anchor: end; stroke: var(--color-h0); stroke-width: 2.5px; paint-order: stroke; }
+.hz { font-family: var(--font-body); font-size: 8px; font-weight: 700; fill: var(--color-ink); text-anchor: end; stroke: var(--color-paper); stroke-width: 2.5px; paint-order: stroke; }
 .schnitt { stroke: var(--color-ink); stroke-width: 0.8; stroke-dasharray: 5 3; }
 .ab { font-family: var(--font-body); font-size: 11px; font-weight: 700; fill: var(--color-ink); stroke: var(--color-meer); stroke-width: 3px; paint-order: stroke; }
 .ort { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 1.2; }

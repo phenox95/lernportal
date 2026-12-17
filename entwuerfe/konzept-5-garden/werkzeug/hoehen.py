@@ -114,37 +114,52 @@ def farbe(hexstr):
     return np.array([int(hexstr[i:i + 2], 16) for i in (0, 2, 4)], dtype=float) / 255.0
 
 
-def relief(pfad, css):
-    """Schummerungsbild der Insel (900 x 600 px) mit Höhenfarben. Farben aus den Tokens in garden.css."""
-    import re
+RAMPE = [(0, "#A9C98A"), (10, "#B9D391"), (25, "#CBD98F"), (50, "#DCD596"), (80, "#D2BE86"),
+         (110, "#BFA074"), (140, "#B3A29A"), (170, "#DCD8DC")]
+
+
+def relief(pfad, css=None):
+    """Schummerungsbild der Insel (900 x 600 px). Stufenloser Höhenverlauf nach Imhof und Patterson:
+    grüne Tiefebene, gelb, Khaki, Braun, graues Violett. Sanfte Schummerung, Dunst über dem Tiefland,
+    Meer von hellem Türkis an der Küste zu tiefem Blau."""
     from matplotlib.colors import LightSource
     from PIL import Image
-    tok = dict(re.findall(r"--color-(h[0-6]|meer):\s*(#[0-9A-Fa-f]{6})", open(css, encoding="utf-8").read()))
     px = 3
     xs = np.arange(0, B * px) / px
     ys = np.arange(0, H * px) / px
     XX, YY = np.meshgrid(xs, ys)
     Zf = gelaende(XX, YY)
-    Zf = np.flipud(Zf) if False else Zf
-    rgb = np.zeros(Zf.shape + (3,))
-    grenzen = STUFEN
-    meer = farbe(tok["meer"])
-    for i in range(7):
-        rgb[(Zf > grenzen[i]) & (Zf <= grenzen[i + 1])] = farbe(tok["h%d" % i])
-    rgb[Zf > grenzen[-1]] = farbe(tok["h6"])
     land = Zf > 0
-    # Meer: heller an der Küste, tiefer nach außen (weichgezeichnete Landmaske)
+    hs = [p[0] for p in RAMPE]
+    cs = np.array([farbe(p[1]) for p in RAMPE])
+    rgb = np.stack([np.interp(np.clip(Zf, 0, 170), hs, cs[:, k]) for k in range(3)], axis=-1)
+    # Dunst: Tiefland leicht bläulich-hell
+    dunst = np.clip(1 - Zf / 40.0, 0, 1)[..., None] * 0.14
+    rgb = rgb * (1 - dunst) + farbe("#DCEBEF") * dunst
+    # Meer: Entfernung zur Küste über weichgezeichnete Landmaske
     m = land.astype(float)
-    k = np.ones(25) / 25.0
+    k = np.ones(31) / 31.0
     for _ in range(4):
         m = np.apply_along_axis(lambda r: np.convolve(r, k, mode="same"), 1, m)
         m = np.apply_along_axis(lambda r: np.convolve(r, k, mode="same"), 0, m)
-    tief = farbe("#B4CFE2")
-    t = np.clip(m * 1.6, 0, 1)[..., None]
-    rgb[~land] = (meer * t + tief * (1 - t))[~land]
-    # Schummerung nur an Land, Sonne von links oben
+    t = np.clip(m * 2.4, 0, 1)[..., None]
+    flach, mittel, tief = farbe("#C4E3E6"), farbe("#8DB7D2"), farbe("#6F9DC0")
+    meer = np.where(t > 0.5, mittel * ((t - 0.5) * 2) + flach * (1 - (t - 0.5) * 2), tief * (1 - t * 2) + mittel * (t * 2))
+    # t groß = nah an Land: dort hell, weit weg: tief
+    nah = np.clip(m * 3.0, 0, 1)[..., None]
+    meer = tief * (1 - nah) + flach * nah
+    rgb[~land] = meer[~land]
+    # leichter heller Saum an der Küste
+    saum = (~land) & (m > 0.40)
+    rgb[saum] = rgb[saum] * 0.8 + farbe("#F0F8F8") * 0.2
+    # Schummerung: Flächen bleiben rein, Schattenhänge kühl, Lichthänge warm
     ls = LightSource(azdeg=315, altdeg=38)
-    hang = ls.hillshade(np.where(land, Zf, 0.0) * 1.0, vert_exag=1.4, dx=1.0 / px, dy=1.0 / px)
-    licht = 0.62 + 0.55 * hang
-    rgb[land] = np.clip(rgb[land] * licht[land][:, None], 0, 1)
-    Image.fromarray(np.flipud((rgb * 255).astype("uint8"))).save(pfad, "WEBP", quality=82, method=6)
+    hang = ls.hillshade(np.where(land, Zf, 0.0), vert_exag=1.5, dx=1.0 / px, dy=1.0 / px)
+    d = (hang - np.sin(np.radians(38)))[..., None]
+    schatten = np.clip(-d, 0, 1)
+    licht = np.clip(d, 0, 1)
+    rgb2 = rgb * (1 - 0.9 * schatten) * (1 + 0.0 * schatten)
+    rgb2 = rgb2 + schatten * 0.10 * np.array([0.0, 0.05, 0.2])
+    rgb2 = rgb2 + licht * 0.35 * np.array([1.0, 0.92, 0.75])
+    rgb[land] = np.clip(rgb2, 0, 1)[land]
+    Image.fromarray(np.flipud((rgb * 255).astype("uint8"))).save(pfad, "WEBP", quality=84, method=6)
