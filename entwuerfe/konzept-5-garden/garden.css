@@ -61,6 +61,34 @@
   --color-organell: #D3DEBF;
   --color-chr-1: #2E8B2A;         /* Chromosom von der Mutter */
   --color-chr-2: #2A7FA8;         /* Chromosom vom Vater */
+  /* Karte und Klimastreifen (Geografie-Seite) */
+  --color-st0: #08306B;
+  --color-st1: #08519C;
+  --color-st2: #2171B5;
+  --color-st3: #4292C6;
+  --color-st4: #6BAED6;
+  --color-st5: #9ECAE1;
+  --color-st6: #C6DBEF;
+  --color-st7: #DEEBF7;
+  --color-st8: #FEE0D2;
+  --color-st9: #FCBBA1;
+  --color-st10: #FC9272;
+  --color-st11: #FB6A4A;
+  --color-st12: #EF3B2C;
+  --color-st13: #CB181D;
+  --color-st14: #A50F15;
+  --color-st15: #67000D;
+  --color-h0: #DDE7C7;
+  --color-h1: #C8DDA8;
+  --color-h2: #B0CF8A;
+  --color-h3: #C9C98A;
+  --color-h4: #C2AE7A;
+  --color-h5: #AD9468;
+  --color-h6: #957A55;
+  --color-meer: #CFE2EE;
+  --color-flut: #2F7FA5;
+  --color-flut-strich: #F3F5E9;
+  --color-linie: #4F4A3A;
 
   --font-display: "Vollkorn", Georgia, "Times New Roman", serif;
   --font-body: "Andika", "Atkinson Hyperlegible Next", Verdana, sans-serif;
@@ -391,3 +419,57 @@ body { caret-color: var(--color-ink); }
 .mikro-nr.aktiv { background: var(--color-ink); color: var(--color-paper); -webkit-transform: scale(1.25); transform: scale(1.25); }
 .mikro figcaption { margin-top: var(--space-xs); max-width: 44em; }
 @media (max-width: 40em) { .mikro-nr { width: 1.45rem; height: 1.45rem; margin: -0.72rem 0 0 -0.72rem; font-size: 0.8125rem; line-height: 1.2rem; border-width: 1.5px; } }
+
+/* 14  Geografie-Seite: Klimastreifen und Insel ------------------------------------------- */
+.fach-geo { --fach: var(--color-geo); }
+.fach-geo h2 { color: var(--color-ink); }
+.klima-bild { position: relative; }
+.klima-svg { width: 100%; height: 11rem; border-radius: var(--radius-card); background: var(--color-paper-2); }
+.klima-svg rect.s0 { fill: var(--color-st0); } .klima-svg rect.s1 { fill: var(--color-st1); } .klima-svg rect.s2 { fill: var(--color-st2); } .klima-svg rect.s3 { fill: var(--color-st3); }
+.klima-svg rect.s4 { fill: var(--color-st4); } .klima-svg rect.s5 { fill: var(--color-st5); } .klima-svg rect.s6 { fill: var(--color-st6); } .klima-svg rect.s7 { fill: var(--color-st7); }
+.klima-svg rect.s8 { fill: var(--color-st8); } .klima-svg rect.s9 { fill: var(--color-st9); } .klima-svg rect.s10 { fill: var(--color-st10); } .klima-svg rect.s11 { fill: var(--color-st11); }
+.klima-svg rect.s12 { fill: var(--color-st12); } .klima-svg rect.s13 { fill: var(--color-st13); } .klima-svg rect.s14 { fill: var(--color-st14); } .klima-svg rect.s15 { fill: var(--color-st15); }
+.klima-marke { position: absolute; top: -0.4rem; bottom: -0.4rem; left: 0; width: 0; border-left: 3px solid var(--color-ink); pointer-events: none; }
+.klima .achse { margin-top: var(--space-xs); }
+.klima-regler { margin-top: var(--space-md); max-width: 44rem; }
+.klima-regler label { display: block; margin-bottom: var(--space-xs); color: var(--color-ink); }
+.klima-regler input[type="range"], .pegel input[type="range"] { display: block; width: 100%; min-height: 2.75rem; margin: 0; accent-color: var(--color-geo); background: transparent; }
+.klima-quelle { margin-top: var(--space-md); max-width: 44em; }
+.klima .knopf.voll, .insel .knopf.voll { background: var(--color-geo); }
+
+.insel { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-lg) var(--space-xl); }
+@media (min-width: 52em) { .insel { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; } }
+.karte svg { width: 100%; height: auto; border: 1px solid var(--color-rule-2); border-radius: var(--radius-card); background: var(--color-meer); }
+.karte figcaption, .profil figcaption { margin-top: var(--space-xs); max-width: 40em; }
+.meer { fill: var(--color-meer); }
+.h0 { fill: var(--color-h0); } .h1 { fill: var(--color-h1); } .h2 { fill: var(--color-h2); } .h3 { fill: var(--color-h3); } .h4 { fill: var(--color-h4); } .h5 { fill: var(--color-h5); } .h6 { fill: var(--color-h6); }
+.hl { fill: none; stroke: var(--color-linie); stroke-width: 0.35; }
+.hl.z { stroke-width: 0.9; }
+.kueste { fill: none; stroke: var(--color-ink); stroke-width: 1; }
+.flutgruppe .flut { fill: var(--color-flut); fill: url(#flutmuster); opacity: 0; -webkit-transition: opacity 250ms ease-out; transition: opacity 250ms ease-out; }
+.flutgruppe .flut.an { opacity: 1; }
+.flut-grund { fill: var(--color-flut); }
+.flut-strich { stroke: var(--color-flut-strich); stroke-width: 1.4; }
+.hz { font-family: var(--font-body); font-size: 8px; font-weight: 700; fill: var(--color-ink); text-anchor: end; stroke: var(--color-h0); stroke-width: 2.5px; paint-order: stroke; }
+.schnitt { stroke: var(--color-ink); stroke-width: 0.8; stroke-dasharray: 5 3; }
+.ab { font-family: var(--font-body); font-size: 11px; font-weight: 700; fill: var(--color-ink); stroke: var(--color-meer); stroke-width: 3px; paint-order: stroke; }
+.ort { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 1.2; }
+.ort-t { font-family: var(--font-body); font-size: 11px; font-weight: 700; fill: var(--color-ink); dominant-baseline: central; stroke: var(--color-paper); stroke-width: 3px; paint-order: stroke; }
+.massstab line { stroke: var(--color-ink); stroke-width: 1.2; }
+.massstab text { font-family: var(--font-body); font-size: 8px; fill: var(--color-ink); text-anchor: middle; stroke: var(--color-meer); stroke-width: 2.5px; paint-order: stroke; }
+.pegel { margin-bottom: var(--space-md); }
+.pegel label { display: block; margin-bottom: var(--space-xs); color: var(--color-ink); }
+.orte { list-style: none; padding: 0; margin: 0 0 var(--space-md); border-top: var(--rule-hair) solid var(--color-rule-2); }
+.orte li { padding: var(--space-xs) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
+.orte b { display: inline-block; min-width: 1.5rem; }
+.orte li.unter .stand { font-weight: 700; color: var(--color-geo); }
+.legende-karte { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: 0.2rem var(--space-md); }
+.legende-karte .sw { display: inline-block; width: 1.1rem; height: 0.8rem; margin-right: 0.5em; vertical-align: -0.05em; border: 1px solid var(--color-rule-2); }
+.legende-karte .sw.h0 { background: var(--color-h0); } .legende-karte .sw.h1 { background: var(--color-h1); } .legende-karte .sw.h2 { background: var(--color-h2); } .legende-karte .sw.h3 { background: var(--color-h3); }
+.legende-karte .sw.h4 { background: var(--color-h4); } .legende-karte .sw.h5 { background: var(--color-h5); } .legende-karte .sw.h6 { background: var(--color-h6); }
+.legende-karte .sw.meerprobe { background: var(--color-meer); } .legende-karte .sw.flutprobe { background: var(--color-flut); }
+.profil { margin: var(--space-lg) 0 0; max-width: 60rem; }
+.profil svg { width: 100%; height: auto; border: 1px solid var(--color-rule-2); border-radius: var(--radius-card); }
+.profil-land { fill: var(--color-h2); stroke: var(--color-ink); stroke-width: 0.8; }
+.profil-wasser { fill: var(--color-flut); }
+.profil-linie { stroke: var(--color-flut); stroke-width: 1; }

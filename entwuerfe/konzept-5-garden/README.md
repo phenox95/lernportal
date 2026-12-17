@@ -52,3 +52,10 @@ Die Symbole der Themenfelder sind **Lucide** 1.2.100 (ISC-Lizenz, `bilder/LICENS
 
 - **Concept Diagrams** (nousresearch/hermes-agent, MIT) und **Anima** (Garinmckayl/anima, MIT) wurden gelesen und als Regeln übernommen, nicht eingebunden: flach statt Verlauf, nur Details mit Lernfunktion (Zellorganellen entfernt), Beschriftung mit Linien, die an etwas enden, nur 2 Farbbedeutungen, Quellen für Zahlen, ruhige Ersatzansicht.
 - **Emil Kowalski** und **genjutsu** (motion-principles): starke Ease-in-out-Kurve (Quart) für Bewegung auf der Fläche, Klick auf eine Phase 700 ms, Abspielen 1500 ms (erklärende Animation), Einblenden der Größenstufe 220 ms mit ease-out, Marker per transform statt left, Druckgefühl (scale 0,97) auf Knöpfen, Beschriftung erst nach der Bewegung.
+
+## Geografie-Seite (geografie.html)
+
+- Erzeugt von `werkzeug/geo.py` (nutzt `werkzeug/hoehen.py`, dafür beim Bauen `pip install matplotlib`; die fertige Seite enthält nur SVG), Skripte `geo.js` und `geo-daten.js`.
+- Klimastreifen: 146 Streifen aus GISTEMP, Regler „Bis Jahr“ blendet ein, „Abspielen“ läuft die Jahre ab (linear, in 7 Sekunden, anhaltbar), Anzeige der Abweichung je Jahr. Bei „Ohne Bewegung“ springt das Abspielen ans Ende.
+- Insel: erfundenes Gelände aus einer Formel (zwei Berge, Küstenebene), Höhenlinien alle 10 m, dicke alle 50 m, Schnitt von A nach B 4-fach überhöht. Meeresspiegel-Regler 0, 1, 2, 5, 10, 20 m. Überflutetes Land mit Muster und Farbe, Orte A bis D mit Text „Trocken“ oder „Überflutet“.
+- Hinweis: Die Insel ist erfunden und wird auch so beschriftet. Die Pegelstufen über 2 m sind Gedankenspiele, keine Prognose.
