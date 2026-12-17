@@ -446,7 +446,7 @@ body { caret-color: var(--color-ink); }
 .karte figcaption, .profil figcaption { margin-top: var(--space-xs); max-width: 40em; }
 .meer { fill: var(--color-meer); }
 .h0 { fill: var(--color-h0); } .h1 { fill: var(--color-h1); } .h2 { fill: var(--color-h2); } .h3 { fill: var(--color-h3); } .h4 { fill: var(--color-h4); } .h5 { fill: var(--color-h5); } .h6 { fill: var(--color-h6); }
-.hl { fill: none; stroke: var(--color-linie); stroke-width: 0.35; }
+.hl { fill: none; stroke: var(--color-linie); stroke-width: 0.3; opacity: 0.7; }
 .hl.z { stroke-width: 0.9; }
 .kueste { fill: none; stroke: var(--color-ink); stroke-width: 1; }
 .flutgruppe .flut { fill: var(--color-flut); fill: url(#flutmuster); opacity: 0; -webkit-transition: opacity 250ms ease-out; transition: opacity 250ms ease-out; }
@@ -473,8 +473,10 @@ body { caret-color: var(--color-ink); }
 .legende-karte .sw.meerprobe { background: var(--color-meer); } .legende-karte .sw.flutprobe { background: var(--color-flut); }
 .profil { margin: var(--space-lg) 0 0; max-width: 60rem; }
 .profil svg { width: 100%; height: auto; border: 1px solid var(--color-rule-2); border-radius: var(--radius-card); }
-.profil-land { fill: var(--color-h2); stroke: var(--color-ink); stroke-width: 0.8; }
-.profil-wasser { fill: var(--color-flut); }
+.profil-land { fill: none; stroke: var(--color-ink); stroke-width: 0.9; }
+.p-tick { stroke: var(--color-ink); stroke-width: 0.3; stroke-dasharray: 2 2; opacity: 0.45; }
+.p-tickt { font-family: var(--font-body); font-size: 5.5px; fill: var(--color-ink); }
+.profil-wasser { fill: var(--color-flut); opacity: 0.55; }
 .profil-linie { stroke: var(--color-flut); stroke-width: 1; }
 
 /* 15  Themenseite Klimawandel: Treibhausschema ------------------------------------------- */

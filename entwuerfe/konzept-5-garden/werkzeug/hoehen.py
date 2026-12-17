@@ -107,3 +107,44 @@ def bauen():
     d["profil"] = profil
     plt.close()
     return d
+
+
+def farbe(hexstr):
+    hexstr = hexstr.lstrip("#")
+    return np.array([int(hexstr[i:i + 2], 16) for i in (0, 2, 4)], dtype=float) / 255.0
+
+
+def relief(pfad, css):
+    """Schummerungsbild der Insel (900 x 600 px) mit Höhenfarben. Farben aus den Tokens in garden.css."""
+    import re
+    from matplotlib.colors import LightSource
+    from PIL import Image
+    tok = dict(re.findall(r"--color-(h[0-6]|meer):\s*(#[0-9A-Fa-f]{6})", open(css, encoding="utf-8").read()))
+    px = 3
+    xs = np.arange(0, B * px) / px
+    ys = np.arange(0, H * px) / px
+    XX, YY = np.meshgrid(xs, ys)
+    Zf = gelaende(XX, YY)
+    Zf = np.flipud(Zf) if False else Zf
+    rgb = np.zeros(Zf.shape + (3,))
+    grenzen = STUFEN
+    meer = farbe(tok["meer"])
+    for i in range(7):
+        rgb[(Zf > grenzen[i]) & (Zf <= grenzen[i + 1])] = farbe(tok["h%d" % i])
+    rgb[Zf > grenzen[-1]] = farbe(tok["h6"])
+    land = Zf > 0
+    # Meer: heller an der Küste, tiefer nach außen (weichgezeichnete Landmaske)
+    m = land.astype(float)
+    k = np.ones(25) / 25.0
+    for _ in range(4):
+        m = np.apply_along_axis(lambda r: np.convolve(r, k, mode="same"), 1, m)
+        m = np.apply_along_axis(lambda r: np.convolve(r, k, mode="same"), 0, m)
+    tief = farbe("#B4CFE2")
+    t = np.clip(m * 1.6, 0, 1)[..., None]
+    rgb[~land] = (meer * t + tief * (1 - t))[~land]
+    # Schummerung nur an Land, Sonne von links oben
+    ls = LightSource(azdeg=315, altdeg=38)
+    hang = ls.hillshade(np.where(land, Zf, 0.0) * 1.0, vert_exag=1.4, dx=1.0 / px, dy=1.0 / px)
+    licht = 0.62 + 0.55 * hang
+    rgb[land] = np.clip(rgb[land] * licht[land][:, None], 0, 1)
+    Image.fromarray(np.flipud((rgb * 255).astype("uint8"))).save(pfad, "WEBP", quality=82, method=6)

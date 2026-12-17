@@ -39,6 +39,7 @@ SKALA = ["#08306B", "#08519C", "#2171B5", "#4292C6", "#6BAED6", "#9ECAE1", "#C6D
 
 # ---------------------------------------------------------------- Insel
 D = hoehen.bauen()
+hoehen.relief(os.path.join(ENTWURF, "bilder", "insel-relief.webp"), os.path.join(ENTWURF, "garden.css"))
 H = hoehen.H
 ORTE = []
 for buchst, name, x0, y0, ziel in [("A", "Hafen", 252, 128, 0.8), ("B", "Fischerdorf", 78, 70, 3.5),
@@ -52,7 +53,7 @@ def zahl(h):
     return ("%.1f" % h).replace(".", ",")
 
 
-baender = "".join('<path class="h%d" d="%s"/>' % (i, d) for i, d in enumerate(D["baender"]) if d)
+baender = '<image href="bilder/insel-relief.webp" x="0" y="0" width="300" height="200" preserveAspectRatio="none"/>'
 linien = "".join('<path class="hl%s" d="%s"/>' % (" z" if h % 50 == 0 else "", d) for h, d in D["linien"])
 flut = "".join('<path class="flut" data-s="%d" d="%s"/>' % (s, d) for s, d, _ in D["flut"])
 anteile = {s: a for s, _, a in D["flut"]}
@@ -79,7 +80,14 @@ profil = hoehen.D if False else D["profil"]
 GRUND = 72.0
 pts = " ".join("%d,%.1f" % (x, GRUND - 0.4 * h) for x, h in profil)
 profil_d = "M0 %.0f L%s L%d %.0f Z" % (GRUND, pts.replace(" ", " L"), hoehen.B, GRUND)
-# Dorf B (Beispiel) im Profil? Nein: nur Gelände
+GRENZEN = hoehen.STUFEN
+schichten = ""
+for i in range(7):
+    unten = GRENZEN[i]
+    oben = GRENZEN[i + 1] if i < 6 else 200
+    y1 = GRUND - 0.4 * oben
+    schichten += '<rect class="h%d" x="0" y="%.1f" width="300" height="%.1f"/>' % (i, y1, 0.4 * (oben - unten))
+achse_p = "".join('<line class="p-tick" x1="0" y1="%.1f" x2="300" y2="%.1f"/><text class="p-tickt" x="24" y="%.1f">%d m</text>' % (GRUND - 0.4 * hh, GRUND - 0.4 * hh, GRUND - 0.4 * hh - 1.5, hh) for hh in (50, 100, 150))
 
 THEMEN = ""
 for t in felder["Geografie"]:
@@ -174,8 +182,12 @@ SEITE += """<main id="inhalt" class="fach-geo">
     <figure class="profil">
       <svg id="profil-svg" viewBox="0 0 300 76" width="300" height="76" role="img" aria-label="Geländeschnitt von A nach B. Links flaches Land, in der Mitte ein hoher Berg, rechts ein zweiter kleinerer Berg.">
         <rect class="meer" width="300" height="76"/>
-        <rect id="profil-wasser" class="profil-wasser" x="0" y="72" width="300" height="0"/>
+        <clipPath id="profil-clip"><path d="@@PROFIL@@"/></clipPath>
+        <g clip-path="url(#profil-clip)">@@SCHICHTEN@@</g>
+        @@ACHSE_P@@
         <path class="profil-land" d="@@PROFIL@@"/>
+        <rect id="profil-wasser" class="profil-wasser" x="0" y="72" width="300" height="0"/>
+        <text class="ab" x="4" y="9">A</text><text class="ab" x="289" y="9">B</text>
         <line id="profil-linie" class="profil-linie" x1="0" y1="72" x2="300" y2="72"/>
       </svg>
       <figcaption class="klein neben">Schnitt von A nach B, Höhe 4-fach überhöht gezeichnet. Die Linie zeigt den Meeresspiegel.</figcaption>
@@ -200,7 +212,7 @@ SEITE += """<main id="inhalt" class="fach-geo">
 <script src="geo.js" defer></script>
 """
 for k, v in {"ANZ": str(ANZ), "ERSTES": str(ERSTES), "LETZTES": str(LETZTES), "JAHRE": str(len(werte)), "RECTS": rects,
-             "BAENDER": baender, "FLUT": flut, "LINIEN": linien, "KUESTE": D["kueste"], "BESCHR": beschr,
+             "BAENDER": baender, "SCHICHTEN": schichten, "ACHSE_P": achse_p, "FLUT": flut, "LINIEN": linien, "KUESTE": D["kueste"], "BESCHR": beschr,
              "YPROFIL": str(H - 88), "YPROFIL_T": str(H - 88 - 3), "ORTE": orte_svg, "ORTE_LI": orte_li, "LEGENDE": legende,
              "PROFIL": profil_d, "LOESUNG": loesung_b, "THEMEN": THEMEN}.items():
     SEITE = SEITE.replace("@@%s@@" % k, v)
