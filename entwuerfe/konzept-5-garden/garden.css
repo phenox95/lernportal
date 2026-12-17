@@ -495,7 +495,7 @@ body { caret-color: var(--color-ink); }
 .mehr-modus .pfeil-warm.raus { stroke-width: 1.6; opacity: 0.6; }
 .mehr-modus .pfeil-rueck { stroke-width: 6; }
 .t-meer { fill: var(--color-flut); }
-.t-huegel { fill: var(--color-h2); stroke: var(--color-ink); stroke-width: 1; }
+.t-huegel { fill: var(--color-h2); stroke: none; }
 .t-baum { fill: var(--color-chr-1); stroke: var(--color-ink); stroke-width: 0.8; }
 .gas circle { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 1.5; }
 .gas circle.heiss { fill: var(--color-warmpfeil); }
@@ -519,3 +519,12 @@ body { caret-color: var(--color-ink); }
 .schritte { margin: var(--space-md) 0; padding-left: 1.4rem; }
 .schritte li { margin-bottom: var(--space-xs); padding-bottom: 0.1rem; border-bottom: 2px solid transparent; }
 .schritte li.aktiv { font-weight: 700; border-bottom-color: var(--color-ink); }
+
+.t-welle { fill: none; stroke: var(--color-paper); stroke-width: 1.2; stroke-linecap: round; }
+.t-gras { fill: none; stroke: var(--color-chr-1); stroke-width: 3; stroke-linecap: round; }
+.t-haus { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 1.2; stroke-linejoin: round; }
+.t-boden { fill: none; stroke: var(--color-paper); stroke-width: 1.2; opacity: 0.5; stroke-linecap: round; }
+.t-strahl path { fill: none; stroke: var(--color-sonne); stroke-width: 2.5; stroke-linecap: round; }
+.m-lbl { font-family: var(--font-body); font-size: 9.5px; font-weight: 700; fill: var(--color-ink); }
+.gas circle.o { fill: var(--color-ink); stroke: none; }
+.m-lbl.hell { fill: var(--color-paper); }

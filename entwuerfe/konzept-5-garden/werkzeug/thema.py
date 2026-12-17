@@ -33,11 +33,20 @@ PUNKTE = [(1, 70, 90, "Sonnenlicht"), (2, 330, 215, "Wärmestrahlung der Erde"),
 LEGENDE = "".join("<li><b>%d</b> %s</li>" % (n, e(t)) for n, x, y, t in PUNKTE)
 MARKEN = "".join('<circle class="m-nr" cx="%d" cy="%d" r="8.5"/><text class="m-nrt" x="%d" y="%d">%d</text>' % (x, y, x, y, n) for n, x, y, t in PUNKTE)
 MOL_POS = [(40, 124), (110, 130), (190, 120), (250, 130), (340, 122), (75, 112), (150, 134), (225, 112), (290, 118), (365, 136), (20, 134), (205, 138)]
-MOLEKUELE = "".join('<g class="gas %s" data-x="%d" data-y="%d"><circle cx="%d" cy="%d" r="5.5"/></g>' % ("wenig" if i < 5 else "mehr", x, y, x, y)
+MOLEKUELE = "".join('<g class="gas %s" data-x="%d" data-y="%d"><circle cx="%d" cy="%d" r="5"/><circle class="o" cx="%d" cy="%d" r="3.2"/><circle class="o" cx="%d" cy="%d" r="3.2"/></g>'
+                    % ("wenig" if i < 5 else "mehr", x, y, x, y, x - 8, y, x + 8, y)
                     for i, (x, y) in enumerate(MOL_POS))
 LANDSCHAFT = ('<path class="t-meer" d="M205 248 Q300 241 400 250 L400 262 L205 262 Z"/>'
+              '<path class="t-welle" d="M235 252 q6 -4 12 0 t12 0 M300 255 q6 -4 12 0 t12 0 M350 252 q6 -4 12 0 t12 0"/>'
               '<path class="t-huegel" d="M0 252 Q70 232 140 248 Q175 255 215 250 L215 262 L0 262 Z"/>'
-              '<path class="t-baum" d="M40 246 L48 230 L56 246 Z M62 248 L69 234 L76 248 Z M150 250 L157 237 L164 250 Z"/>')
+              '<path class="t-gras" d="M0 252 Q70 232 140 248 Q175 255 215 250"/>'
+              '<path class="t-haus" d="M96 241 L96 230 L108 221 L120 230 L120 243 Z M103 243 L103 234 L110 234 L110 243"/>'
+              '<path class="t-baum" d="M40 246 L48 230 L56 246 Z M62 248 L69 234 L76 248 Z M150 250 L157 237 L164 250 Z"/>'
+              '<path class="t-boden" d="M20 270 L70 270 M110 280 L180 280 M250 272 L310 272"/>'
+              '<text class="m-lbl" x="392" y="12" text-anchor="end">Weltall</text>'
+              '<text class="m-lbl" x="392" y="114" text-anchor="end">Luft mit Treibhausgasen</text>'
+              '<text class="m-lbl hell" x="392" y="294" text-anchor="end">Erdoberfläche</text>'
+              '<text class="m-lbl" x="8" y="12">Sonne</text>')
 SEITE = bauen.kopf("Klimawandel und Klimaschutz: Lernportal (Entwurf 5)", "Klimawandel und Klimaschutz, Geografie Klasse 9 und 10: Treibhauseffekt als Schema und die Materialien zum Thema.", "geo")
 SEITE += """<main id="inhalt" class="fach-geo">
 <section class="titel rahmen" aria-labelledby="h-thema">
@@ -65,6 +74,7 @@ SEITE += """<main id="inhalt" class="fach-geo">
         </defs>
         <rect class="t-himmel" width="400" height="300"/>
         <rect class="t-luft" x="0" y="100" width="400" height="48"/>
+        <g class="t-strahl"><path d="M48 8 L48 14 M48 66 L48 72 M16 40 L22 40 M74 40 L80 40 M25 17 L29 21 M67 59 L71 63 M71 17 L67 21 M29 59 L25 63"/></g>
         <circle class="t-sonne" cx="48" cy="40" r="22"/>
         <path class="t-erde" d="M0 250 Q200 232 400 250 L400 300 L0 300 Z"/>
         @@LANDSCHAFT@@
