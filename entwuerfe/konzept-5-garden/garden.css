@@ -706,3 +706,4 @@ a.kachel:active { background: var(--color-paper-3); }
 .f-sandwich, .f-sprech { list-style: none; padding: 0; margin: var(--space-sm) 0 0; border-top: var(--rule-hair) solid var(--color-rule-2); }
 .f-sandwich li, .f-sprech li { padding: var(--space-sm) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
 .f-sandwich b, .f-sprech b { display: block; }
+.bne-ikon { display: inline-block; vertical-align: -0.2em; margin-right: var(--space-xs); color: var(--color-ink); }

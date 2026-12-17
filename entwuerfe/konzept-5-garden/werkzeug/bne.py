@@ -11,11 +11,23 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bauen  # noqa: E402
+import re  # noqa: E402
 from bauen import e, projekte, titel, stunden_titel, PORTAL, FUSS, ENTWURF, REPO  # noqa: E402
 
 bauen.NAV[1] = ("biologie.html", "Biologie", "bio")
 bauen.NAV[2] = ("geografie.html", "Geografie", "geo")
 ziele = json.load(open(os.path.join(REPO, "bne.json"), encoding="utf-8"))["ziele"]
+
+IKON = {1: "hand-coins", 2: "wheat", 3: "heart-pulse", 4: "graduation-cap", 5: "scale", 6: "droplet", 7: "zap", 8: "briefcase", 9: "factory",
+        10: "arrow-up-down", 11: "building-2", 12: "recycle", 13: "thermometer", 14: "fish", 15: "trees", 16: "landmark", 17: "handshake"}
+
+
+def ikon(nr):
+    s = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lucide-art", IKON[nr] + ".svg"), encoding="utf-8").read()
+    inner = re.sub(r"\s+", " ", re.search(r"<svg[^>]*>(.*)</svg>", s, re.S).group(1)).strip()
+    return ('<svg class="bne-ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" '
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%s</svg>' % inner)
+
 
 zeilen = ""
 for z in ziele:
@@ -29,9 +41,9 @@ for z in ziele:
         inner = '<ul class="bne-mats">%s</ul>' % liste
     else:
         inner = '<p class="klein neben">Zu diesem Ziel gibt es noch kein Material.</p>'
-    zeilen += ('<li><details class="bne-ziel"><summary><span class="bne-nr">%d</span><span class="bne-frage"><span class="bne-kurz klein">%s</span>%s</span>'
+    zeilen += ('<li><details class="bne-ziel"><summary><span class="bne-nr">%d</span><span class="bne-frage"><span class="bne-kurz klein">%s%s</span>%s</span>'
                '<span class="bne-zahl klein">%s</span></summary><div class="bne-offen"><p>%s</p>%s</div></details></li>'
-               % (z["nr"], e(z["kurz"]), e(z["frage"]), zahl, e(z["bedeutung"]), inner))
+               % (z["nr"], ikon(z["nr"]), e(z["kurz"]), e(z["frage"]), zahl, e(z["bedeutung"]), inner))
 
 SEITE = bauen.kopf("Nachhaltigkeit (BNE): Lernportal (Entwurf 5)", "17 Ziele der Vereinten Nationen mit Fragen und dem Material zu jedem Ziel.", "bne")
 SEITE += """<main id="inhalt" class="fach-bne">
