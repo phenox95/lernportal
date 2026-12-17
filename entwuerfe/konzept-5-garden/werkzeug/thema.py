@@ -35,9 +35,7 @@ MARKEN = "".join('<circle class="m-nr" cx="%d" cy="%d" r="8.5"/><text class="m-n
 MOL_POS = [(40, 124), (110, 130), (190, 120), (250, 130), (340, 122), (75, 112), (150, 134), (225, 112), (290, 118), (365, 136), (20, 134), (205, 138)]
 MOLEKUELE = "".join('<g class="gas %s" data-x="%d" data-y="%d"><circle cx="%d" cy="%d" r="5.5"/></g>' % ("wenig" if i < 5 else "mehr", x, y, x, y)
                     for i, (x, y) in enumerate(MOL_POS))
-LANDSCHAFT = ('<path class="t-meer" d="M205 248 Q300 241 400 250 L400 262 L205 262 Z"/>'
-              '<path class="t-huegel" d="M0 252 Q70 232 140 248 Q175 255 215 250 L215 262 L0 262 Z"/>'
-              '<path class="t-baum" d="M40 246 L48 230 L56 246 Z M62 248 L69 234 L76 248 Z M150 250 L157 237 L164 250 Z"/>')
+LANDSCHAFT = ""
 SEITE = bauen.kopf("Klimawandel und Klimaschutz: Lernportal (Entwurf 5)", "Klimawandel und Klimaschutz, Geografie Klasse 9 und 10: Treibhauseffekt als Schema und die Materialien zum Thema.", "geo")
 SEITE += """<main id="inhalt" class="fach-geo">
 <section class="titel rahmen" aria-labelledby="h-thema">
@@ -78,13 +76,19 @@ SEITE += """<main id="inhalt" class="fach-geo">
         @@MARKEN@@
         </g>
       </svg>
+      <div class="thermo" id="treib-thermo" hidden aria-live="polite">
+        <span class="thermo-name klein">Temperatur der Erde</span>
+        <span class="thermo-rohr"><span class="thermo-fuell" id="thermo-fuell"></span></span>
+        <span class="thermo-text klein" id="thermo-text">gleich</span>
+      </div>
       <p class="zaehler klein" id="treib-zaehler" hidden><span>Ins Weltall: <b id="z-raus">0</b></span><span>Zurück zur Erde: <b id="z-rueck">0</b></span><span id="z-text"></span></p>
       <figcaption class="klein neben" id="treib-bildtext">Stark vereinfachtes Schema, nicht maßstäblich. Je dicker der Pfeil, desto mehr Wärme. Quelle: eigene Darstellung.</figcaption>
     </figure>
     <div class="treib-text">
-      <div class="wahl-modus" role="group" aria-label="Modus wählen">
-        <button class="phase aktiv" type="button" data-modus="wenig" aria-pressed="true">Früher</button>
-        <button class="phase" type="button" data-modus="mehr" aria-pressed="false">Mehr Treibhausgase</button>
+      <div class="regler">
+        <label for="treib-regler"><b>Menge CO₂ in der Luft</b></label>
+        <input type="range" id="treib-regler" min="3" max="12" step="1" value="5" aria-describedby="treib-hinweis">
+        <p class="klein neben" id="treib-hinweis"><span>Früher</span><span>Viel mehr</span></p>
       </div>
       <p class="modus-text" data-modus="wenig"><b>Früher.</b> Das Sonnenlicht erwärmt die Erde. Die Erde strahlt Wärme ab. Ein Teil geht ins Weltall, ein Teil wird von Gasen wie CO₂ aufgenommen und zur Erde zurückgeschickt. So bleibt es im Mittel etwa 15 °C warm. Ohne diesen natürlichen Treibhauseffekt wäre es auf der Erde viel kälter.</p>
       <p class="modus-text" data-modus="mehr" hidden><b>Mehr Treibhausgase.</b> Verbrennen wir Kohle, Öl und Gas, gelangt mehr CO₂ in die Luft. Die Luft nimmt mehr Wärme auf und schickt mehr zur Erde zurück. Weniger Wärme gelangt ins Weltall. Die Erde wird wärmer.</p>

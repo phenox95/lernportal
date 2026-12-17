@@ -10,7 +10,7 @@
   var wurzel = document.getElementById("treib");
   if (!wurzel) return;
   var svg = document.getElementById("treib-svg");
-  var knoepfe = wurzel.querySelectorAll("[data-modus].phase");
+  
   var texte = wurzel.querySelectorAll("p.modus-text");
   var gase = svg.querySelectorAll(".gas");
   var gT = document.getElementById("treib-teilchen"), statisch = document.getElementById("treib-statisch");
@@ -31,19 +31,25 @@
   }
   var modus = "wenig", sim = false, pausiert = false;
 
-  /* ---- Umschalter ------------------------------------------------------ */
-  function setze(m) {
-    modus = m;
-    svg.setAttribute("class", m === "mehr" ? "mehr-modus" : "wenig-modus");
-    for (var i = 0; i < knoepfe.length; i++) {
-      var an = knoepfe[i].getAttribute("data-modus") === m;
-      knoepfe[i].className = "phase" + (an ? " aktiv" : "");
-      knoepfe[i].setAttribute("aria-pressed", an ? "true" : "false");
-    }
-    for (var k = 0; k < texte.length; k++) texte[k].hidden = texte[k].getAttribute("data-modus") !== m;
+  /* ---- Regler ---------------------------------------------------------- */
+  var regler = document.getElementById("treib-regler");
+  var thermo = document.getElementById("treib-thermo"), fuell = document.getElementById("thermo-fuell"), thermoText = document.getElementById("thermo-text");
+  var anzahl = 5, temp = 0.15, tempZiel = 0.15;
+  function setze(n) {
+    anzahl = n;
+    modus = n >= 8 ? "mehr" : "wenig";
+    svg.setAttribute("class", modus === "mehr" ? "mehr-modus" : "wenig-modus");
+    for (var k = 0; k < texte.length; k++) texte[k].hidden = texte[k].getAttribute("data-modus") !== modus;
+    tempZiel = 0.15 + 0.7 * (n - 5) / 7; if (tempZiel < 0.1) tempZiel = 0.1;
+    for (var g = 0; g < gase.length; g++) gase[g].style.display = g < n ? "inline" : "none";
     zuruecksetzen();
+    zeigeTemp();
   }
-  for (var i = 0; i < knoepfe.length; i++) (function (b) { b.addEventListener("click", function () { setze(b.getAttribute("data-modus")); }); })(knoepfe[i]);
+  function zeigeTemp() {
+    fuell.style.transform = "scaleX(" + temp.toFixed(3) + ")";
+    thermoText.textContent = temp < 0.2 ? "wie früher" : (temp < 0.5 ? "etwas wärmer" : "deutlich wärmer");
+  }
+  regler.addEventListener("input", function () { setze(parseInt(regler.value, 10)); });
 
   /* ---- Modell ---------------------------------------------------------- */
   var teilchen = [], nSonne = 0, raus = 0, rueck = 0, verlauf = [], zeitSonne = 0, letzte = null, pulse = [];
@@ -62,7 +68,7 @@
   function aktiveGase() {
     var l = [];
     for (var g = 0; g < gase.length; g++) {
-      if (modus === "mehr" || gase[g].getAttribute("class").indexOf("wenig") >= 0) l.push(gase[g]);
+      if (g < anzahl) l.push(gase[g]);
     }
     return l;
   }
@@ -91,6 +97,7 @@
     var dt = Math.min(0.05, (t - letzte) / 1000); letzte = t;
     if (pausiert) { requestAnimationFrame(schritt); return; }
     zeitSonne += dt;
+    temp += (tempZiel - temp) * Math.min(1, dt * 0.35); zeigeTemp();
     if (zeitSonne > 0.7 && teilchen.length < 70) { zeitSonne = 0; startSonne(); }
     var gl = aktiveGase();
     for (var i = teilchen.length - 1; i >= 0; i--) {
@@ -136,12 +143,12 @@
   function starten() {
     sim = true; letzte = null;
     statisch.setAttribute("display", "none"); legStat.hidden = true; legSim.hidden = false;
-    zaehler.hidden = false; steuer.hidden = false;
+    zaehler.hidden = false; steuer.hidden = false; thermo.hidden = false;
     bildtext.textContent = "Modell mit einzelnen Teilchen, nicht maßstäblich. Die Zahlen entstehen im Modell und sind kein Messwert. Quelle: eigene Darstellung.";
     zuruecksetzen();
     requestAnimationFrame(schritt);
   }
   pause.addEventListener("click", function () { pausiert = !pausiert; pause.textContent = pausiert ? "Weiter" : "Pause"; });
-  setze("wenig");
+  setze(5);
   if (!ruhig() && window.requestAnimationFrame) starten();
 })();
