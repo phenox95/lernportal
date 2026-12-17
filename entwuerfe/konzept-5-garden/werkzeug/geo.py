@@ -84,9 +84,10 @@ profil_d = "M0 %.0f L%s L%d %.0f Z" % (GRUND, pts.replace(" ", " L"), hoehen.B, 
 THEMEN = ""
 for t in felder["Geografie"]:
     n = anzahl("Geografie", t["nr"])
-    THEMEN += ('<li><a class="zeile" href="%sgeografie/#tf-%s"><span class="zeile-kopf">%s<span><span class="zeile-titel">%s</span>'
+    ziel_href = "klimawandel.html" if t["nr"] == "3.6" else "%sgeografie/#tf-%s" % (PORTAL, t["nr"].replace(".", "-"))
+    THEMEN += ('<li><a class="zeile" href="%s"><span class="zeile-kopf">%s<span><span class="zeile-titel">%s</span>'
                '<span class="zeile-text">Klasse %s</span></span></span><span class="zeile-info">%s</span></a></li>'
-               % (PORTAL, t["nr"].replace(".", "-"), symbol(t["icon"]), e(t["titel"].replace(" – ", ": ")), e(t["klassen"]),
+               % (ziel_href, symbol(t["icon"]), e(t["titel"].replace(" – ", ": ")), e(t["klassen"]),
                   ("%d Material%s" % (n, "" if n == 1 else "ien")) if n else "Noch keine Materialien"))
 ANZ = sum(1 for p in bauen.projekte if p["subject"] == "Geografie")
 B_ORT = next(o for o in ORTE if o[0] == "B")
@@ -187,7 +188,7 @@ SEITE += """<main id="inhalt" class="fach-geo">
 <section class="abschnitt rahmen ohne-linie" aria-labelledby="h-themen">
   <div class="abschnitt-kopf">
     <h2 id="h-themen">Alle Themenfelder</h2>
-    <p class="mass">Nach dem Rahmenlehrplan Berlin-Brandenburg. Die Links führen ins echte Portal.</p>
+    <p class="mass">Nach dem Rahmenlehrplan Berlin-Brandenburg. Der Link zu Klimawandel führt auf die Beispiel-Themenseite, die anderen ins echte Portal.</p>
   </div>
   <ul class="zeilen themen">@@THEMEN@@</ul>
 </section>

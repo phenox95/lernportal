@@ -59,3 +59,8 @@ Die Symbole der Themenfelder sind **Lucide** 1.2.100 (ISC-Lizenz, `bilder/LICENS
 - Klimastreifen: 146 Streifen aus GISTEMP, Regler „Bis Jahr“ blendet ein, „Abspielen“ läuft die Jahre ab (linear, in 7 Sekunden, anhaltbar), Anzeige der Abweichung je Jahr. Bei „Ohne Bewegung“ springt das Abspielen ans Ende.
 - Insel: erfundenes Gelände aus einer Formel (zwei Berge, Küstenebene), Höhenlinien alle 10 m, dicke alle 50 m, Schnitt von A nach B 4-fach überhöht. Meeresspiegel-Regler 0, 1, 2, 5, 10, 20 m. Überflutetes Land mit Muster und Farbe, Orte A bis D mit Text „Trocken“ oder „Überflutet“.
 - Hinweis: Die Insel ist erfunden und wird auch so beschriftet. Die Pegelstufen über 2 m sind Gedankenspiele, keine Prognose.
+
+## Themenseite Klimawandel (klimawandel.html)
+
+- Erzeugt von `werkzeug/thema.py`, Skript `thema.js`. Beispiel für eine Themenseite: Treibhausschema mit Umschalter „Früher“ und „Mehr Treibhausgase“ (laufende Pfeile, bei „Ohne Bewegung“ ruhig), nummerierte Beschriftung, Aufgabe mit Operator, darunter die 4 echten Materialien aus projects.json mit neu geschriebenen Schülertexten.
+- Das Schema ist qualitativ, ohne erfundene Zahlen. Die „etwa 15 °C“ sind das übliche Mittel der Erdoberfläche und sollten vor dem Einsatz gegen eine Quelle geprüft werden.
