@@ -18,3 +18,7 @@ Alle Fotos von Wikimedia Commons, verkleinert und als WebP gespeichert. Keine er
 - Vollkorn 600: The Vollkorn Project Authors, SIL OFL 1.1, `schrift/OFL-vollkorn.txt` (Dateien von fonts.gstatic.com, Teilsätze latin und latin-ext)
 - Andika: SIL International, SIL OFL 1.1, `schrift/OFL-andika.txt`
 - Atkinson Hyperlegible Next: Braille Institute, SIL OFL 1.1, `schrift/OFL-atkinsonhyperlegiblenext.txt`
+
+## Symbole
+
+- Lucide 1.2.100 (Paket `@iconify-json/lucide`), Lizenz ISC, `bilder/LICENSE-lucide.txt`. Verwendet: microscope, leaf, refresh-ccw, heart, cross, zap, dna, trees, mountain, arrow-left-right, globe, scale, droplet, thermometer, network, flag.
