@@ -594,3 +594,24 @@ body { caret-color: var(--color-ink); }
 .mat-meta { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin-top: 0.15rem; color: var(--color-muted); }
 .mat-meta .sym-art { margin-right: 0.4rem; color: var(--fach); }
 .mat-klasse { margin-left: var(--space-md); }
+
+/* Themenfeld-Kacheln der Materialübersicht */
+.kach-fach { margin-top: var(--space-lg); }
+.kach-fach > h2 { margin: 0 0 var(--space-xs); color: var(--fach); }
+.kach-fach.bio { --fach: var(--color-accent); }
+.kach-fach.geo { --fach: var(--color-geo); }
+.kach-klasse { margin: var(--space-md) 0 var(--space-xs); font-family: var(--font-body); font-size: var(--text-md); color: var(--color-muted); }
+.kachel-reihe { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: var(--space-sm); }
+@media (min-width: 52em) { .kachel-reihe { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.kachel { display: block; height: 100%; padding: var(--space-md); color: var(--color-ink); text-decoration: none; background: var(--color-paper); border: 1px solid var(--color-rule-2); border-radius: var(--radius-card); }
+a.kachel:hover { border-color: var(--fach); border-width: 2px; padding: calc(var(--space-md) - 1px); }
+a.kachel:active { background: var(--color-paper-3); }
+.kachel.aktiv { border-color: var(--fach); border-width: 2px; padding: calc(var(--space-md) - 1px); background: var(--color-paper-2); }
+.kachel.leer { color: var(--color-muted); border-style: dashed; }
+.kachel-kopf { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; -webkit-align-items: center; align-items: center; margin-bottom: var(--space-sm); }
+.kachel-kopf .sym { color: var(--fach); }
+.kachel-kopf .nr { font-variant-numeric: lining-nums tabular-nums; color: var(--color-muted); }
+.kachel-name { display: block; font-family: var(--font-display); font-size: 1.375rem; font-weight: 600; line-height: 1.15; }
+.kachel-zahl { display: block; margin-top: var(--space-xs); color: var(--color-muted); }
+#f-feld { margin: 0 0 var(--space-sm); }
+.textlink { padding: 0; border: 0; background: none; font: inherit; color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.2em; cursor: pointer; min-height: 2.75rem; }

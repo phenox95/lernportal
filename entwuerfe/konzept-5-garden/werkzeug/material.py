@@ -12,7 +12,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bauen  # noqa: E402
-from bauen import e, projekte, felder, titel, stunden_titel, symbol, PORTAL, FUSS, ENTWURF, HIER  # noqa: E402
+from bauen import e, projekte, felder, anzahl, titel, stunden_titel, symbol, PORTAL, FUSS, ENTWURF, HIER  # noqa: E402
 
 bauen.NAV[1] = ("biologie.html", "Biologie", "bio")
 bauen.NAV[2] = ("geografie.html", "Geografie", "geo")
@@ -56,8 +56,8 @@ for fach in ("Biologie", "Geografie"):
         if not eintraege:
             continue
         eintraege.sort(key=lambda p: (klasse_num(p["grade"]), p.get("reihe", ""), p.get("folge", 0), p["title"]))
-        gruppen += ('<div class="mat-feld" data-feld="%s-%s"><h3 class="mat-feld-kopf">%s<span class="mat-feld-titel"><span class="nr">%s</span> %s</span>'
-                    '<span class="mat-zahl klein neben"></span></h3><ul class="mat-liste">' % (k, t["nr"], symbol(t["icon"]), t["nr"], e(t["kurz"])))
+        gruppen += ('<div class="mat-feld" id="feld-%s-%s" data-feld="%s-%s"><h3 class="mat-feld-kopf">%s<span class="mat-feld-titel"><span class="nr">%s</span> %s</span>'
+                    '<span class="mat-zahl klein neben"></span></h3><ul class="mat-liste">' % (k, t["nr"].replace(".", "-"), k, t["nr"], symbol(t["icon"]), t["nr"], e(t["kurz"])))
         for p in eintraege:
             kurz, sym = ART.get(p["type"], (p["type"], "book-open"))
             reihe = titel(p["reihe"]) if p.get("reihe") else ""
@@ -69,6 +69,27 @@ for fach in ("Biologie", "Geografie"):
                            e(name), art_symbol(sym), e(kurz), e(p["grade"].replace("Klasse ", "Kl. "))))
         gruppen += "</ul></div>"
     gruppen += "</section>"
+
+
+kacheln = ""
+for fach in ("Biologie", "Geografie"):
+    k = FACH[fach]
+    kacheln += '<div class="kach-fach %s"><h2>%s</h2>' % (k, fach)
+    for klassen_gruppe in ("7/8", "9/10"):
+        fs = [t for t in felder[fach] if t["klassen"] == klassen_gruppe]
+        if not fs:
+            continue
+        kacheln += '<h3 class="kach-klasse">Klasse %s</h3><ul class="kachel-reihe">' % klassen_gruppe
+        for t in fs:
+            n = anzahl(fach, t["nr"])
+            zahl = ("%d Material%s" % (n, "" if n == 1 else "ien")) if n else "Noch kein Material"
+            inner = '<span class="kachel-kopf">%s<span class="nr">%s</span></span><span class="kachel-name">%s</span><span class="kachel-zahl klein">%s</span>' % (symbol(t["icon"]), t["nr"], e(t["kurz"]), zahl)
+            if n:
+                kacheln += '<li><a class="kachel" href="#feld-%s-%s" data-feld="%s-%s">%s</a></li>' % (k, t["nr"].replace(".", "-"), k, t["nr"], inner)
+            else:
+                kacheln += '<li><span class="kachel leer">%s</span></li>' % inner
+        kacheln += "</ul>"
+    kacheln += "</div>"
 
 
 def auswahl(name, bezeichnung, werte):
@@ -87,13 +108,18 @@ SEITE += """<main id="inhalt">
     <p class="neben mass">Wähle Fach, Klasse und Art. Oder suche nach einem Wort.</p>
   </div>
 </section>
-<section class="abschnitt rahmen" aria-labelledby="h-liste">
+<section class="abschnitt rahmen" aria-labelledby="h-kacheln">
+  <div class="abschnitt-kopf"><h2 id="h-kacheln">Themenfelder nach Rahmenlehrplan</h2><p class="mass">Tippe auf ein Themenfeld. Darunter erscheinen seine Seiten.</p></div>
+""" + kacheln + """
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-liste" id="liste">
   <h2 class="mat-sr" id="h-liste">Filter und Liste</h2>
   <form class="filter" onsubmit="return false">
     <div class="filter-feld"><label for="f-text"><b>Suche</b></label><input type="search" id="f-text" autocomplete="off"></div>
 """ + auswahl("fach", "Fach", ["Biologie", "Geografie"]) + auswahl("klasse", "Klasse", klassen) + auswahl("art", "Art", arten) + """
   </form>
   <p class="klein neben" id="f-zahl" aria-live="polite"></p>
+  <p class="klein" id="f-feld" hidden><span id="f-feld-name"></span> <button class="textlink" type="button" id="f-feld-weg">Alle Themenfelder zeigen</button></p>
   <div id="material-liste">""" + gruppen + """</div>
   <p id="f-leer" class="lead" hidden>Nichts gefunden. Ändere die Filter oder das Suchwort.</p>
 </section>
