@@ -169,9 +169,10 @@ SEITE += """<main id="inhalt" class="fach-bio">
           <circle id="m-kern-a" class="m-kern" cx="120" cy="130" r="46"/>
           <circle id="m-kern-b" class="m-kern" cx="280" cy="130" r="46"/>
           <g id="m-faser" class="m-faser"></g>
+          <g id="m-pole" class="m-pole"><circle cx="40" cy="130" r="5"/><circle cx="360" cy="130" r="5"/></g>
           <g id="m-chrom" class="m-chrom"></g>
         </svg>
-        <figcaption class="klein neben">Vereinfachte Zeichnung einer tierischen Zelle. Quelle: eigene Darstellung.</figcaption>
+        <figcaption class="klein neben">Vereinfachte Zeichnung einer tierischen Zelle. Dicke Linie: Chromatid. Punkt: Zentromer, hier setzt die Spindelfaser an. Graue Linie: Spindelfaser. Quelle: eigene Darstellung.</figcaption>
       </figure>
       <div class="phasen">
         <ol class="phasenliste" id="phasenliste" hidden>%(phl)s</ol>

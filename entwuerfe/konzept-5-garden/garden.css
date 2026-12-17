@@ -334,7 +334,9 @@ body { caret-color: var(--color-ink); }
 .m-zelle { fill: var(--color-paper-2); stroke: var(--color-ink); stroke-width: 3; }
 .m-kern { fill: var(--color-accent-2); stroke: var(--color-accent); stroke-width: 2; }
 .m-faser line { stroke: var(--color-muted); stroke-width: 0.75; }
-.m-chrom line { stroke: var(--color-ink); }
+.m-chrom polyline { stroke: var(--color-ink); }
+.m-zentro { fill: var(--color-accent-ink); stroke: var(--color-ink); stroke-width: 1.5; }
+.m-pole circle { fill: var(--color-ink); }
 .phasenliste { list-style: none; padding: 0; margin: 0 0 var(--space-md); display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; }
 .phasenliste li { margin: 0 var(--space-md) 0 0; }
 .phase { min-height: 2.75rem; padding: var(--space-xs) 0; border: 0; border-bottom: 3px solid transparent; background: transparent; cursor: pointer; font-weight: 400; color: var(--color-ink-2); }

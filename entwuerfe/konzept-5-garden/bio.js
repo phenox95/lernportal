@@ -55,18 +55,26 @@
     /* Zustand je Phase: 4 Chromosomen (x, y, Drehung), dann
        sep (Abstand der Chromatiden), len, dicke, deckkraft, kern, kleineKerne, spindel, pinch, rx */
     var PH = [
-      [172, 108, 20, 222, 118, -30, 186, 156, 70, 226, 92, -60, 3, 36, 2, 0.55, 1, 0, 0, 0, 150],
-      [172, 108, 20, 222, 118, -30, 186, 156, 70, 226, 92, -60, 3, 28, 5, 1, 0.45, 0, 0.35, 0, 150],
-      [200, 78, 90, 200, 112, 90, 200, 146, 90, 200, 180, 90, 3, 28, 5, 1, 0, 0, 1, 0, 150],
-      [200, 78, 90, 200, 112, 90, 200, 146, 90, 200, 180, 90, 40, 28, 5, 1, 0, 0, 1, 0.12, 160],
-      [200, 100, 90, 200, 120, 90, 200, 140, 90, 200, 160, 90, 82, 14, 5, 1, 0, 0.9, 0.35, 0.55, 172],
-      [200, 100, 90, 200, 120, 90, 200, 140, 90, 200, 160, 90, 82, 14, 3, 0.6, 0, 1, 0, 1, 176]
+      [172, 108, 20, 222, 118, -30, 186, 156, 70, 226, 92, -60, 3, 36, 2, 0.55, 1, 0, 0, 0, 150, 0],
+      [172, 108, 20, 222, 118, -30, 186, 156, 70, 226, 92, -60, 3, 28, 5, 1, 0.45, 0, 0.35, 0, 150, 0],
+      [200, 78, 90, 200, 112, 90, 200, 146, 90, 200, 180, 90, 3, 28, 5, 1, 0, 0, 1, 0, 150, 0],
+      [200, 78, 90, 200, 112, 90, 200, 146, 90, 200, 180, 90, 40, 28, 5, 1, 0, 0, 1, 0.12, 160, 16],
+      [200, 100, 90, 200, 120, 90, 200, 140, 90, 200, 160, 90, 82, 14, 5, 1, 0, 0.9, 0.35, 0.55, 172, 6],
+      [200, 100, 90, 200, 120, 90, 200, 140, 90, 200, 160, 90, 82, 14, 3, 0.6, 0, 1, 0, 1, 176, 0]
     ];
     var NCH = 8;
-    var linien = [], fasern = [], i;
+    /* Verzögerung und Anteil der Übergangszeit je Zahl: Kern und Fasern zuerst, Chromosomen danach, Einschnürung zuletzt */
+    var VER = {}, k0;
+    for (k0 = 0; k0 < 12; k0++) VER[k0] = [0.12, 0.88];
+    VER[12] = [0.2, 0.8]; VER[13] = [0.1, 0.6]; VER[14] = [0.1, 0.6]; VER[15] = [0, 0.7];
+    VER[16] = [0, 0.55]; VER[17] = [0.45, 0.55]; VER[18] = [0.05, 0.6]; VER[19] = [0.3, 0.7]; VER[20] = [0.3, 0.7]; VER[21] = [0.3, 0.7];
+    var linien = [], fasern = [], zentro = [], i;
     for (i = 0; i < NCH; i++) {
-      var l = document.createElementNS(NS, "line"); l.setAttribute("stroke-linecap", "round"); gC.appendChild(l); linien.push(l);
       var f = document.createElementNS(NS, "line"); gF.appendChild(f); fasern.push(f);
+    }
+    for (i = 0; i < NCH; i++) {
+      var l = document.createElementNS(NS, "polyline"); l.setAttribute("fill", "none"); l.setAttribute("stroke-linecap", "round"); l.setAttribute("stroke-linejoin", "round"); gC.appendChild(l); linien.push(l);
+      var z = document.createElementNS(NS, "circle"); z.setAttribute("r", "3.2"); z.setAttribute("class", "m-zentro"); gC.appendChild(z); zentro.push(z);
     }
     function zeichne(s) {
       var sep = s[12], len = s[13], dick = s[14], op = s[15];
@@ -82,19 +90,25 @@
       kern.setAttribute("opacity", s[16].toFixed(2));
       kA.setAttribute("opacity", s[17].toFixed(2)); kB.setAttribute("opacity", s[17].toFixed(2));
       gF.setAttribute("opacity", s[18].toFixed(2));
+      var bend = s[21];
       for (var c = 0; c < 4; c++) {
         var cx = s[c * 3], cy = s[c * 3 + 1], w = s[c * 3 + 2] * Math.PI / 180;
         var ux = Math.cos(w), uy = Math.sin(w), nx = -uy, ny = ux;
         for (var h3 = 0; h3 < 2; h3++) {
-          var sg = h3 === 0 ? -1 : 1;
+          var sg = h3 === 0 ? 1 : -1;
           var mx = cx + nx * sep * sg, my = cy + ny * sep * sg;
+          var tx = -nx * sg * bend, ty = -ny * sg * bend;
+          var ax = mx - ux * len / 2 + tx, ay = my - uy * len / 2 + ty;
+          var bx = mx + ux * len / 2 + tx, by = my + uy * len / 2 + ty;
           var li = linien[c * 2 + h3];
-          li.setAttribute("x1", (mx - ux * len / 2).toFixed(1)); li.setAttribute("y1", (my - uy * len / 2).toFixed(1));
-          li.setAttribute("x2", (mx + ux * len / 2).toFixed(1)); li.setAttribute("y2", (my + uy * len / 2).toFixed(1));
+          li.setAttribute("points", ax.toFixed(1) + "," + ay.toFixed(1) + " " + mx.toFixed(1) + "," + my.toFixed(1) + " " + bx.toFixed(1) + "," + by.toFixed(1));
           li.setAttribute("stroke-width", dick.toFixed(1)); li.setAttribute("opacity", op.toFixed(2));
-          var pol = h3 === 0 ? LR : RR;
+          var zz = zentro[c * 2 + h3];
+          zz.setAttribute("cx", mx.toFixed(1)); zz.setAttribute("cy", my.toFixed(1));
+          zz.setAttribute("opacity", Math.max(0, (dick - 2) / 3 * op).toFixed(2));
+          var pl = h3 === 0 ? LR : RR;
           var fa = fasern[c * 2 + h3];
-          fa.setAttribute("x1", pol[0]); fa.setAttribute("y1", pol[1]); fa.setAttribute("x2", mx.toFixed(1)); fa.setAttribute("y2", my.toFixed(1));
+          fa.setAttribute("x1", pl[0]); fa.setAttribute("y1", pl[1]); fa.setAttribute("x2", mx.toFixed(1)); fa.setAttribute("y2", my.toFixed(1));
         }
       }
     }
@@ -121,9 +135,13 @@
       var t0 = null;
       function schritt(t) {
         if (t0 === null) t0 = t;
-        var q = Math.min(1, (t - t0) / (dauer || 900));
-        var e = q < 0.5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2;
-        for (var k = 0; k < nach.length; k++) aktuell[k] = von[k] + (nach[k] - von[k]) * e;
+        var q = Math.min(1, (t - t0) / (dauer || 1100));
+        for (var k = 0; k < nach.length; k++) {
+          var v = VER[k] || [0, 1];
+          var qq = Math.max(0, Math.min(1, (q - v[0]) / v[1]));
+          var e = qq < 0.5 ? 4 * qq * qq * qq : 1 - Math.pow(-2 * qq + 2, 3) / 2;
+          aktuell[k] = von[k] + (nach[k] - von[k]) * e;
+        }
         zeichne(aktuell);
         if (q < 1) anim = requestAnimationFrame(schritt); else anim = null;
       }
@@ -135,7 +153,7 @@
     }
     function lauf() {
       if (phase >= PH.length - 1) { stopp(); return; }
-      spiel = setTimeout(function () { gehe(phase + 1); lauf(); }, 2600);
+      spiel = setTimeout(function () { gehe(phase + 1); lauf(); }, 3300);
     }
 
     document.getElementById("phasenliste").hidden = false;
@@ -147,7 +165,7 @@
       if (spiel) { stopp(); return; }
       if (phase >= PH.length - 1) gehe(0, 0);
       abspielen.textContent = "Anhalten";
-      spiel = setTimeout(function () { gehe(phase + 1); lauf(); }, 400);
+      spiel = setTimeout(function () { gehe(phase + 1); lauf(); }, 300);
     });
     var wurzel = $("mitose"); wurzel.className += " js";
     zeichne(aktuell); setzeText(0);
