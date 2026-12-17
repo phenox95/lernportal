@@ -771,3 +771,14 @@ a.kachel:active { background: var(--color-paper-3); }
 .erd-liste + .aufgabe { margin-top: var(--space-lg); }
 .erd-raster { -webkit-align-items: start; align-items: start; }
 @media (min-width: 52em) { .erd-bild { position: -webkit-sticky; position: sticky; top: var(--space-lg); } }
+.erd-film { margin: 0 0 var(--space-2xl); }
+.erd-film-bild { position: relative; max-width: 60rem; }
+.erd-film-bild video { display: block; width: 100%; height: auto; background: var(--color-paper); }
+.erd-film-nr { position: absolute; -webkit-transform: translateX(-50%); transform: translateX(-50%); white-space: nowrap; font-size: var(--text-sm); font-weight: 700; color: var(--color-ink); opacity: 0; -webkit-transition: opacity 200ms ease-out; transition: opacity 200ms ease-out; }
+.erd-film-nr b { display: inline-block; width: 1.6rem; height: 1.6rem; margin-right: 0.3rem; border: 2px solid var(--color-ink); border-radius: 50%; text-align: center; line-height: 1.35rem; background: var(--color-paper); }
+.erd-film-bild.fertig .erd-film-nr { opacity: 1; }
+.erd-film-steuer { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-items: flex-end; align-items: flex-end; max-width: 60rem; margin-top: var(--space-sm); }
+.erd-film-steuer .knopf.voll { margin: 0 var(--space-lg) var(--space-md) 0; }
+.erd-film-steuer .regler { -webkit-flex: 1 1 14rem; flex: 1 1 14rem; }
+.erd-unter { margin: 0 0 var(--space-xs); font-size: 1.5rem; }
+@media (max-width: 40em) { .erd-film-nr { font-size: 0; } .erd-film-nr b { font-size: 0.875rem; } }

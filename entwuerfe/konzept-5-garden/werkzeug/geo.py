@@ -219,9 +219,18 @@ SCHALEN = [
     ("3", "Äußerer Kern", "flüssig", "bis 5.100 km Tiefe", "Flüssiges Eisen und Nickel. Es erzeugt das Magnetfeld der Erde."),
     ("4", "Innerer Kern", "fest", "bis 6.371 km Tiefe", "Etwa so heiß wie die Oberfläche der Sonne. Der hohe Druck hält ihn fest."),
 ]
+FILMPOS = [(20.6, 50.0), (53.4, 50.0), (78.2, 50.0), (91.5, 50.0)]
 SPOS = {"1": (18.8, 57.5), "2": (32, 33), "3": (40, 45), "4": (49.5, 49.5)}
 ERDE = ('<section class="abschnitt rahmen" aria-labelledby="h-erde"><div class="abschnitt-kopf"><h2 id="h-erde">Reise zum Erdmittelpunkt</h2>'
-        '<p class="mass">Bohre mit dem Regler in die Tiefe. Die Schicht, in der du bist, leuchtet auf.</p></div>'
+        '<p class="mass">Schau zu, wie sich die Erde öffnet und in ihre Schalen zerfällt. Danach bohrst du selbst in die Tiefe.</p></div>'
+        '<figure class="erd-film"><div class="erd-film-bild" id="erd-film-bild"><video id="erd-video" muted playsinline preload="metadata" controls poster="bilder/erde-film-start.webp" width="960" height="600" '
+        'aria-label="Film ohne Ton: Die Erde dreht sich herein. Ein Achtel ist herausgeschnitten. Dann gleiten Kruste, Mantel, äußerer Kern und innerer Kern auseinander und liegen nebeneinander, nach Größe geordnet.">'
+        '<source src="bilder/erde-film.webm" type="video/webm"><source src="bilder/erde-film.mp4" type="video/mp4"></video>'
+        + "".join('<span class="erd-film-nr" style="left:%s%%;top:%s%%" aria-hidden="true"><b>%s</b>%s</span>' % (x, y + dy, n, t) for (x, y), dy, (n, t, *_) in zip(FILMPOS, (27, 27, 27, -12), SCHALEN))
+        + '</div><div class="erd-film-steuer"><button type="button" class="knopf voll" id="erd-abspielen" hidden>Abspielen</button>'
+        '<div class="regler" id="erd-film-regler" hidden><label for="erd-film-zeit"><b>Selbst zerlegen</b></label><input type="range" id="erd-film-zeit" min="0" max="1000" step="1" value="0"></div></div>'
+        '<figcaption class="bildzeile">Eigener Film, mit Blender gerendert, 4 Sekunden, ohne Ton. Die Größen der Schalen stimmen zueinander, nur die Kruste ist dicker.</figcaption></figure>'
+        '<h3 class="erd-unter">Bohre selbst</h3><p class="mass">Bohre mit dem Regler in die Tiefe. Die Schicht, in der du bist, leuchtet auf.</p>'
         '<div class="erd-raster"><figure class="mikro erd-bild"><div class="mikro-bild erd-stapel" id="erd-stapel">'
         '<img src="bilder/erde-0.webp" width="900" height="900" loading="lazy" '
         'alt="Die Erde als Kugel, aus der ein Achtel herausgeschnitten ist. Im Schnitt sieht man eine dünne graue Kruste, einen dicken dunkelroten Mantel, einen orangen äußeren Kern und einen hellgelben inneren Kern in der Mitte.">'
