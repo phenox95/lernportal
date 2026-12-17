@@ -58,6 +58,9 @@
   --color-druck-tinte: #0A0F0A;
   --color-kalt: #2166AC;
   --color-warm: #B2182B;
+  --color-organell: #D3DEBF;
+  --color-chr-1: #2E8B2A;         /* Chromosom von der Mutter */
+  --color-chr-2: #2A7FA8;         /* Chromosom vom Vater */
 
   --font-display: "Vollkorn", Georgia, "Times New Roman", serif;
   --font-body: "Andika", "Atkinson Hyperlegible Next", Verdana, sans-serif;
@@ -331,12 +334,21 @@ body { caret-color: var(--color-ink); }
 @media (min-width: 52em) { .mitose { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; } }
 .buehne svg { width: 100%; height: auto; background: var(--color-paper); border: 1px solid var(--color-rule-2); border-radius: var(--radius-card); }
 .buehne figcaption { margin-top: var(--space-xs); }
-.m-zelle { fill: var(--color-paper-2); stroke: var(--color-ink); stroke-width: 3; }
-.m-kern { fill: var(--color-accent-2); stroke: var(--color-accent); stroke-width: 2; }
-.m-faser line { stroke: var(--color-muted); stroke-width: 0.75; }
-.m-chrom polyline { stroke: var(--color-ink); }
-.m-zentro { fill: var(--color-accent-ink); stroke: var(--color-ink); stroke-width: 1.5; }
+.m-rand { fill: none; stroke: var(--color-rule-2); stroke-width: 9; opacity: 0.45; }
+.m-zelle { fill: var(--color-paper-2); fill: url(#m-grad-zelle); stroke: var(--color-ink-2); stroke-width: 2.5; }
+.m-organell ellipse { fill: var(--color-organell); stroke: var(--color-rule-2); stroke-width: 1.5; }
+.m-kern { fill: var(--color-accent-2); fill: url(#m-grad-kern); stroke: var(--color-accent); stroke-width: 2.5; }
+.m-kern-innen { fill: none; stroke: var(--color-accent); stroke-width: 0.8; opacity: 0.6; }
+.m-nukleolus { fill: var(--color-accent); opacity: 0.8; }
+.m-faser line { stroke: var(--color-muted); stroke-width: 0.8; }
+.m-chrom polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.m-chrom .m-umriss { stroke: var(--color-ink); }
+.m-chrom .m-c0, .m-chrom .m-c2 { stroke: var(--color-chr-1); }
+.m-chrom .m-c1, .m-chrom .m-c3 { stroke: var(--color-chr-2); }
+.m-zentro { fill: var(--color-accent-ink); stroke: var(--color-ink); stroke-width: 1.2; }
 .m-pole circle { fill: var(--color-ink); }
+.m-pole .m-pole-innen { fill: var(--color-accent-ink); }
+.buehne svg { background: var(--color-paper); }
 .phasenliste { list-style: none; padding: 0; margin: 0 0 var(--space-md); display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; }
 .phasenliste li { margin: 0 var(--space-md) 0 0; }
 .phase { min-height: 2.75rem; padding: var(--space-xs) 0; border: 0; border-bottom: 3px solid transparent; background: transparent; cursor: pointer; font-weight: 400; color: var(--color-ink-2); }
@@ -355,3 +367,4 @@ body { caret-color: var(--color-ink); }
 .zeile-kopf .sym { -webkit-flex: none; flex: none; margin-right: var(--space-md); color: var(--fach); }
 
 .abschnitt + .band { margin-top: 0; }
+.buehne figcaption { max-width: 40em; }

@@ -48,66 +48,87 @@
   (function () {
     var svg = $("mitose-svg");
     if (!svg) return;
-    var zelle = $("m-zelle"), kern = $("m-kern"), kA = $("m-kern-a"), kB = $("m-kern-b");
+    var zelle = $("m-zelle"), rand = $("m-rand"), kern = $("m-kern-g"), kA = $("m-kern-a"), kB = $("m-kern-b"), nuk = $("m-nukleolus");
     var gF = $("m-faser"), gC = $("m-chrom");
     var LR = [40, 130], RR = [360, 130];
+    var FAKTOR = [1, 1, 0.7, 0.7];      /* 2 lange und 2 kurze Chromosomen */
+    var PTS = 11;                        /* Stützpunkte je Chromatid */
 
-    /* Zustand je Phase: 4 Chromosomen (x, y, Drehung), dann
-       sep (Abstand der Chromatiden), len, dicke, deckkraft, kern, kleineKerne, spindel, pinch, rx */
+    /* Zustand je Phase: 0-11 vier Chromosomen (x, y, Drehung), dann
+       12 sep, 13 len, 14 dicke, 15 deckkraft, 16 kern, 17 kleine Kerne, 18 spindel,
+       19 pinch, 20 rx, 21 bend, 22 wob (Wellen der dünnen Fäden) */
     var PH = [
-      [172, 108, 20, 222, 118, -30, 186, 156, 70, 226, 92, -60, 3, 36, 2, 0.55, 1, 0, 0, 0, 150, 0],
-      [172, 108, 20, 222, 118, -30, 186, 156, 70, 226, 92, -60, 3, 28, 5, 1, 0.45, 0, 0.35, 0, 150, 0],
-      [200, 78, 90, 200, 112, 90, 200, 146, 90, 200, 180, 90, 3, 28, 5, 1, 0, 0, 1, 0, 150, 0],
-      [200, 78, 90, 200, 112, 90, 200, 146, 90, 200, 180, 90, 40, 28, 5, 1, 0, 0, 1, 0.12, 160, 16],
-      [200, 100, 90, 200, 120, 90, 200, 140, 90, 200, 160, 90, 82, 14, 5, 1, 0, 0.9, 0.35, 0.55, 172, 6],
-      [200, 100, 90, 200, 120, 90, 200, 140, 90, 200, 160, 90, 82, 14, 3, 0.6, 0, 1, 0, 1, 176, 0]
+      [182, 116, 20, 214, 122, -30, 190, 146, 70, 214, 104, -60, 2.5, 56, 2.2, 0.85, 1, 0, 0, 0, 150, 0, 6],
+      [182, 116, 20, 214, 122, -30, 190, 146, 70, 214, 104, -60, 4, 36, 5.5, 1, 0.45, 0, 0.35, 0, 150, 0, 1.5],
+      [200, 66, 90, 200, 108, 90, 200, 150, 90, 200, 192, 90, 4, 34, 6, 1, 0, 0, 1, 0, 150, 0, 0],
+      [200, 66, 90, 200, 108, 90, 200, 150, 90, 200, 192, 90, 40, 30, 6, 1, 0, 0, 1, 0.12, 160, 16, 0],
+      [200, 102, 90, 200, 122, 90, 200, 142, 90, 200, 162, 90, 82, 14, 4.5, 1, 0, 0.9, 0.35, 0.55, 172, 5, 1.5],
+      [200, 102, 90, 200, 122, 90, 200, 142, 90, 200, 162, 90, 82, 22, 3, 0.85, 0, 1, 0, 1, 176, 0, 4]
     ];
     var NCH = 8;
     /* Verzögerung und Anteil der Übergangszeit je Zahl: Kern und Fasern zuerst, Chromosomen danach, Einschnürung zuletzt */
     var VER = {}, k0;
     for (k0 = 0; k0 < 12; k0++) VER[k0] = [0.12, 0.88];
     VER[12] = [0.2, 0.8]; VER[13] = [0.1, 0.6]; VER[14] = [0.1, 0.6]; VER[15] = [0, 0.7];
-    VER[16] = [0, 0.55]; VER[17] = [0.45, 0.55]; VER[18] = [0.05, 0.6]; VER[19] = [0.3, 0.7]; VER[20] = [0.3, 0.7]; VER[21] = [0.3, 0.7];
-    var linien = [], fasern = [], zentro = [], i;
-    for (i = 0; i < NCH; i++) {
-      var f = document.createElementNS(NS, "line"); gF.appendChild(f); fasern.push(f);
+    VER[16] = [0, 0.55]; VER[17] = [0.45, 0.55]; VER[18] = [0.05, 0.6]; VER[19] = [0.3, 0.7]; VER[20] = [0.3, 0.7]; VER[21] = [0.3, 0.7]; VER[22] = [0.1, 0.7];
+
+    function el(name, klasse, eltern) {
+      var x = document.createElementNS(NS, name);
+      if (klasse) x.setAttribute("class", klasse);
+      eltern.appendChild(x);
+      return x;
     }
-    for (i = 0; i < NCH; i++) {
-      var l = document.createElementNS(NS, "polyline"); l.setAttribute("fill", "none"); l.setAttribute("stroke-linecap", "round"); l.setAttribute("stroke-linejoin", "round"); gC.appendChild(l); linien.push(l);
-      var z = document.createElementNS(NS, "circle"); z.setAttribute("r", "3.2"); z.setAttribute("class", "m-zentro"); gC.appendChild(z); zentro.push(z);
-    }
-    function zeichne(s) {
-      var sep = s[12], len = s[13], dick = s[14], op = s[15];
-      var rx = s[20], ry = 105, p = s[19];
-      var d = "", t, steps = 60, th, x, h;
+    var fasern = [], umriss = [], linien = [], zentro = [], i;
+    for (i = 0; i < NCH; i++) fasern.push(el("line", "", gF));
+    for (i = 0; i < NCH; i++) umriss.push(el("polyline", "m-umriss", gC));
+    for (i = 0; i < NCH; i++) linien.push(el("polyline", "m-c" + Math.floor(i / 2), gC));
+    for (i = 0; i < NCH; i++) zentro.push(el("circle", "m-zentro", gC));
+    for (i = 0; i < NCH; i++) { zentro[i].setAttribute("r", "3"); }
+
+    function umriss_pfad(rx, ry, p) {
+      var d = "", t, steps = 72, th, x, h;
       for (t = 0; t <= steps * 2; t++) {
         th = Math.PI * t / steps;
-        x = -rx * Math.cos(th); h = ry * Math.sin(th);
+        var uneben = 1 + 0.014 * Math.sin(3 * th + 0.6) + 0.008 * Math.sin(5 * th);
+        x = -rx * Math.cos(th) * uneben; h = ry * Math.sin(th) * uneben;
         h = h * (1 - p * 0.94 * Math.exp(-(x / 46) * (x / 46)));
         d += (t === 0 ? "M" : "L") + (200 + x).toFixed(1) + " " + (130 + h).toFixed(1);
       }
-      zelle.setAttribute("d", d + "Z");
+      return d + "Z";
+    }
+
+    function zeichne(s) {
+      var sep = s[12], len = s[13], dick = s[14], op = s[15], bend = s[21], wob = s[22];
+      var d = umriss_pfad(s[20], 105, s[19]);
+      zelle.setAttribute("d", d); rand.setAttribute("d", d);
       kern.setAttribute("opacity", s[16].toFixed(2));
+      nuk.setAttribute("opacity", Math.max(0, (s[16] * 2 - 1)).toFixed(2));
       kA.setAttribute("opacity", s[17].toFixed(2)); kB.setAttribute("opacity", s[17].toFixed(2));
       gF.setAttribute("opacity", s[18].toFixed(2));
-      var bend = s[21];
       for (var c = 0; c < 4; c++) {
         var cx = s[c * 3], cy = s[c * 3 + 1], w = s[c * 3 + 2] * Math.PI / 180;
         var ux = Math.cos(w), uy = Math.sin(w), nx = -uy, ny = ux;
+        var L = len * FAKTOR[c];
         for (var h3 = 0; h3 < 2; h3++) {
           var sg = h3 === 0 ? 1 : -1;
           var mx = cx + nx * sep * sg, my = cy + ny * sep * sg;
-          var tx = -nx * sg * bend, ty = -ny * sg * bend;
-          var ax = mx - ux * len / 2 + tx, ay = my - uy * len / 2 + ty;
-          var bx = mx + ux * len / 2 + tx, by = my + uy * len / 2 + ty;
-          var li = linien[c * 2 + h3];
-          li.setAttribute("points", ax.toFixed(1) + "," + ay.toFixed(1) + " " + mx.toFixed(1) + "," + my.toFixed(1) + " " + bx.toFixed(1) + "," + by.toFixed(1));
-          li.setAttribute("stroke-width", dick.toFixed(1)); li.setAttribute("opacity", op.toFixed(2));
-          var zz = zentro[c * 2 + h3];
-          zz.setAttribute("cx", mx.toFixed(1)); zz.setAttribute("cy", my.toFixed(1));
-          zz.setAttribute("opacity", Math.max(0, (dick - 2) / 3 * op).toFixed(2));
+          var pts = "", q;
+          for (q = 0; q < PTS; q++) {
+            var u = -1 + (2 * q) / (PTS - 1);
+            var tr = Math.abs(u) * bend;
+            var wv = wob * Math.sin(u * 5 + c * 1.7 + h3 * 0.9) * (1 - Math.abs(u) * 0.3);
+            var px = mx + ux * u * L / 2 - nx * sg * tr + nx * wv;
+            var py = my + uy * u * L / 2 - ny * sg * tr + ny * wv;
+            pts += px.toFixed(1) + "," + py.toFixed(1) + " ";
+          }
+          var k = c * 2 + h3;
+          umriss[k].setAttribute("points", pts); linien[k].setAttribute("points", pts);
+          umriss[k].setAttribute("stroke-width", (dick + 2.6).toFixed(1)); linien[k].setAttribute("stroke-width", dick.toFixed(1));
+          umriss[k].setAttribute("opacity", (op * (dick > 3 ? 1 : 0)).toFixed(2)); linien[k].setAttribute("opacity", op.toFixed(2));
+          zentro[k].setAttribute("cx", mx.toFixed(1)); zentro[k].setAttribute("cy", my.toFixed(1));
+          zentro[k].setAttribute("opacity", Math.max(0, Math.min(1, (dick - 3.5) / 2) * op).toFixed(2));
           var pl = h3 === 0 ? LR : RR;
-          var fa = fasern[c * 2 + h3];
+          var fa = fasern[k];
           fa.setAttribute("x1", pl[0]); fa.setAttribute("y1", pl[1]); fa.setAttribute("x2", mx.toFixed(1)); fa.setAttribute("y2", my.toFixed(1));
         }
       }
