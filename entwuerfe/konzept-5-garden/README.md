@@ -39,3 +39,11 @@ Die Symbole der Themenfelder sind **Lucide** 1.2.100 (ISC-Lizenz, `bilder/LICENS
 - Nur die Startseite. Fachseiten, Lernmodul und Themenübersicht folgen nach Felix' Urteil.
 - Die Fotos aus Entwurf 1 sind kopiert, aber noch nicht eingebaut.
 - Nachrichten-Texte sind aus Entwurf 4 übernommen (Stand 16.12.2026).
+
+## Biologie-Seite (biologie.html)
+
+- Erzeugt von `werkzeug/bio.py` (nach `bauen.py` ausführen), Skript `bio.js`.
+- Größenlineal: 7 Stufen von 10⁰ m (Mensch) bis 10⁻⁹ m (DNA), Wahl über die Punkte der Zehnerskala, Größer/Kleiner als Textlinks. Ohne JavaScript stehen alle Stufen untereinander. Zeichnungen sind eigene SVG, gleich groß gezeichnet (nicht maßstäblich), die Größenangabe steht daneben.
+- Mitose: 6 Phasen, 4 Chromosomen (vereinfacht). Übergänge per requestAnimationFrame und setAttribute (keine neuen CSS-Funktionen, läuft auf älteren Boards). Bei „Ohne Bewegung“ und prefers-reduced-motion springt die Zeichnung ohne Übergang.
+- Aufgaben mit Operator und Niveau-Markierung; Lösung nur per Knopf (details), kein Erwartungshorizont im Portal.
+- Geprüft: sloplint 0 FAIL, Impeccable ohne Befund (nach Entfernen der animierten Marker-Position), unslop ohne Befund; Playwright 1440 und 390 ohne Überlauf und ohne Konsolenfehler. Nicht auf echten Boards getestet.

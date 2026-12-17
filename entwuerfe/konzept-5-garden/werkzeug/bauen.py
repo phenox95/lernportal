@@ -48,7 +48,7 @@ def stunden_titel(p):
 # ---------------------------------------------------------------------------
 # Kopf und Fuß
 # ---------------------------------------------------------------------------
-NAV = [("index.html", "Start", "start"), (PORTAL + "biologie/", "Biologie", "bio"), (PORTAL + "geografie/", "Geografie", "geo"),
+NAV = [("index.html", "Start", "start"), ("biologie.html", "Biologie", "bio"), (PORTAL + "geografie/", "Geografie", "geo"),
        (PORTAL + "alle/", "Themen entdecken", "alle"), (PORTAL + "begriffe/", "Begriffe", "begriffe")]
 
 
@@ -163,7 +163,7 @@ def tf_liste(fach, n=4):
 def einstieg(fach, klasse, text):
     mat = sum(1 for p in projekte if p["subject"] == fach)
     mit = sum(1 for t in felder[fach] if anzahl(fach, t["nr"]))
-    ziel = PORTAL + ("biologie/" if fach == "Biologie" else "geografie/")
+    ziel = "biologie.html" if fach == "Biologie" else PORTAL + "geografie/"
     return """<section class="einstieg %(k)s" aria-labelledby="h-%(k)s">
       <h2 id="h-%(k)s">%(fach)s</h2>
       <p class="satz"><b>%(mat)d Materialien</b> in %(mit)d von 8 Themenfeldern.</p>
