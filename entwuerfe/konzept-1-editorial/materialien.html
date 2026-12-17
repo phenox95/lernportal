@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alle Materialien – Lernportal (Entwurf 1)</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/system.css">
+<link rel="stylesheet" href="css/editorial.css">
+<link rel="stylesheet" href="css/seiten.css">
+<script src="js/lesemodus.js"></script>
+<script src="js/materialien.js" defer></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<div class="entwurf-hinweis"><div class="rahmen">Entwurf 1 „Scientific Editorial“: Prototyp zur Ansicht. Links zu einzelnen Materialien führen ins bestehende Portal. <a href="lernmodul.html">Lernmodul-Beispiel</a></div></div>
+<header class="kopf">
+ <div class="rahmen">
+  <div class="kopf-innen">
+   <a class="marke" href="index.html"><span class="marke-name">Lern<i>portal</i></span><span class="marke-zusatz">Biologie und Geografie, Klasse 7 bis 10</span></a>
+   <div class="kopf-knoepfe">
+    <button class="knopf-text" id="lesen-knopf" type="button" aria-expanded="false" aria-controls="lesen">Lesemodus</button>
+    <button class="knopf-text" id="menue-knopf" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
+   </div>
+  </div>
+  <nav class="nav" id="nav" aria-label="Hauptnavigation"><ul><li><a href="index.html">Startseite</a></li><li><a href="biologie.html">Biologie</a></li><li><a href="geografie.html">Geografie</a></li><li><a href="klimawandel.html">Themen entdecken</a></li><li><a href="materialien.html" aria-current="page">Materialien</a></li><li><a href="https://phenox95.github.io/lernportal/begriffe/">Begriffe</a></li><li class="nav-unter"><ul><li><a href="https://phenox95.github.io/lernportal/bne/">Nachhaltigkeit</a></li><li><a href="https://phenox95.github.io/lernportal/nachrichten/">Nachrichten</a></li><li><a href="https://phenox95.github.io/lernportal/hilfe/">Hilfe</a></li></ul></li></ul></nav>
+ </div>
+</header>
+<section class="lesen" id="lesen" hidden aria-labelledby="lesen-titel">
+ <div class="rahmen lesen-innen">
+  <h2 id="lesen-titel" tabindex="-1">Lesemodus</h2>
+  <p>Stell die Seite so ein, dass du gut lesen kannst. Die Einstellung bleibt nur auf diesem Gerät.</p>
+  <div class="lesen-gruppen">
+   <fieldset><legend>Schriftgröße</legend><div class="wahl"><button type="button" data-einstellung="groesse" data-wert="1" aria-pressed="false">A</button><button type="button" data-einstellung="groesse" data-wert="2" aria-pressed="false">A+</button><button type="button" data-einstellung="groesse" data-wert="3" aria-pressed="false">A++</button><button type="button" data-einstellung="groesse" data-wert="4" aria-pressed="false">A+++</button></div></fieldset>
+   <fieldset><legend>Zeilenabstand</legend><div class="wahl"><button type="button" data-einstellung="abstand" data-wert="normal" aria-pressed="false">Normal</button><button type="button" data-einstellung="abstand" data-wert="weit" aria-pressed="false">Weit</button></div></fieldset>
+   <fieldset><legend>Schriftart</legend><div class="wahl"><button type="button" data-einstellung="schrift" data-wert="andika" aria-pressed="false">Andika</button><button type="button" data-einstellung="schrift" data-wert="atkinson" aria-pressed="false">Atkinson</button><button type="button" data-einstellung="schrift" data-wert="einheitlich" aria-pressed="false">Nur eine Schrift</button></div></fieldset>
+   <fieldset><legend>Farben</legend><div class="wahl"><button type="button" data-einstellung="kontrast" data-wert="papier" aria-pressed="false">Papier</button><button type="button" data-einstellung="kontrast" data-wert="hoch" aria-pressed="false">Hoher Kontrast</button><button type="button" data-einstellung="kontrast" data-wert="dunkel" aria-pressed="false">Dunkel</button></div></fieldset>
+   <fieldset><legend>Ruhige Seite</legend><div class="wahl"><button type="button" data-einstellung="ruhig" data-wert="aus" aria-pressed="false">Aus</button><button type="button" data-einstellung="ruhig" data-wert="an" aria-pressed="false">An</button></div></fieldset>
+  </div>
+  <p style="margin-top:1rem"><button class="knopf-text" type="button" id="lesen-zuruecksetzen">Alles zurücksetzen</button></p>
+ </div>
+</section>
+<main id="inhalt">
+
+<section class="rahmen materialkopf" aria-labelledby="mat-h">
+ <div class="raster">
+  <div class="materialkopf-text">
+   <p class="kennung">Übersicht</p>
+   <h1 class="titel-l" id="mat-h">Alle Materialien</h1>
+   <p class="vorspann vorspann-lang">Jede Zeile ist ein Material. Links steht, was es ist und für welche Klasse. Rechts steht, zu welchem Thema es gehört.</p>
+  </div>
+ </div>
+ <form class="filter" role="search" aria-label="Materialien filtern" onsubmit="return false">
+  <div class="filter-suche"><label for="q">Suchen</label><input id="q" type="search" placeholder="Titel, Thema oder Stichwort"></div>
+  <fieldset class="filter-gruppe"><legend>Fach</legend><div class="wahl"><button type="button" data-filter="fach" data-wert="" aria-pressed="true">Alle</button><button type="button" data-filter="fach" data-wert="Biologie" aria-pressed="false">Biologie</button><button type="button" data-filter="fach" data-wert="Geografie" aria-pressed="false">Geografie</button></div></fieldset>
+  <fieldset class="filter-gruppe"><legend>Klasse</legend><div class="wahl"><button type="button" data-filter="klasse" data-wert="" aria-pressed="true">Alle</button><button type="button" data-filter="klasse" data-wert="7" aria-pressed="false">7</button><button type="button" data-filter="klasse" data-wert="8" aria-pressed="false">8</button><button type="button" data-filter="klasse" data-wert="9" aria-pressed="false">9</button><button type="button" data-filter="klasse" data-wert="10" aria-pressed="false">10</button></div></fieldset>
+  <fieldset class="filter-gruppe"><legend>Format</legend><div class="wahl"><button type="button" data-filter="format" data-wert="" aria-pressed="true">Alle</button><button type="button" data-filter="format" data-wert="Stunde" aria-pressed="false">Stunde</button><button type="button" data-filter="format" data-wert="Präsentation" aria-pressed="false">Präsentation</button><button type="button" data-filter="format" data-wert="Lernmodul" aria-pressed="false">Lernmodul</button><button type="button" data-filter="format" data-wert="Simulation" aria-pressed="false">Simulation</button><button type="button" data-filter="format" data-wert="Übung" aria-pressed="false">Übung</button><button type="button" data-filter="format" data-wert="Suchsel" aria-pressed="false">Suchsel</button></div></fieldset>
+ </form>
+ <p class="treffer" id="treffer" aria-live="polite"></p>
+ <div class="ergebnis" id="ergebnis"><p>Die Liste wird geladen. Ohne JavaScript findest du alle Materialien im <a href="https://phenox95.github.io/lernportal/alle/">bestehenden Portal</a>.</p></div>
+</section>
+
+</main>
+<footer class="fuss"><div class="rahmen fuss-innen">
+ <p style="margin:0">Lernportal für Biologie und Geografie an einer Berliner ISS. Ohne Anmeldung, ohne Werbung.</p>
+ <ul><li><a href="https://phenox95.github.io/lernportal/hilfe/">Hilfe</a></li><li><a href="https://phenox95.github.io/lernportal/impressum/">Impressum</a></li><li><a href="https://phenox95.github.io/lernportal/datenschutz/">Datenschutz</a></li><li><a href="LIZENZEN.md">Bildquellen</a></li></ul>
+</div></footer>
+</body>
+</html>

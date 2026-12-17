@@ -1,0 +1,156 @@
+/* ==========================================================================
+   Designsystem „Scientific Editorial“ (Entwurf 1)
+   --------------------------------------------------------------------------
+   Diese Datei enthält NUR die Grundwerte: Schriften, Farben, Abstände,
+   Linien und die Lesemodus-Stufen. Komponenten stehen in editorial.css.
+   Wer das Konzept später ins Portal überträgt, kopiert diese Datei zuerst.
+
+   Regeln für ältere Schul-Boards (älteres Chrome/Android):
+   - kein color-mix(), kein :has(), keine CSS-Verschachtelung, kein inset
+   - clamp() nur mit festem Ersatzwert in der Zeile davor
+   - Farben immer als feste Hex-Werte, Transparenz nur über rgba()
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Schriften (selbst gehostet, alle SIL Open Font License 1.1)
+   - Newsreader (Production Type): Überschriften, Zitate, Bildzeilen.
+     Variable Schrift mit optischer Größe (opsz 6–72): bei großen Titeln
+     wird sie automatisch feiner und charaktervoller.
+   - Andika (SIL International): Fließtext, Navigation, Aufgaben.
+     Für Leseanfänger gebaut (eindeutige Formen von a, l, I, 1).
+   - Atkinson Hyperlegible Next (Braille Institute): Alternative im
+     Lesemodus für Menschen mit Sehschwäche.
+   -------------------------------------------------------------------------- */
+@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 400 600; font-display: swap;
+  src: url("../fonts/newsreader-var.woff2") format("woff2"); }
+@font-face { font-family: "Newsreader"; font-style: italic; font-weight: 400 600; font-display: swap;
+  src: url("../fonts/newsreader-italic-var.woff2") format("woff2"); }
+@font-face { font-family: "Andika"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/andika-regular.woff2") format("woff2"); }
+@font-face { font-family: "Andika"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("../fonts/andika-bold.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("../fonts/atkinson-next-var.woff2") format("woff2"); }
+
+:root {
+  /* ------------------------------------------------------------------------
+     2. Farben
+     Grundton: Papier und Graphit. Farbe ist Orientierung, nicht Schmuck:
+     Jedes Fach und jedes Querschnittsthema hat genau EINE Farbe, die als
+     Linie, Kennbuchstabe und Fläche auftaucht. Text in Fachfarbe nur in
+     der dunklen Variante (Kontrast ≥ 4,5:1 auf Papier, geprüft).
+     ------------------------------------------------------------------------ */
+  --papier:        #F3F0E8;  /* Seitengrund */
+  --papier-hell:   #FBFAF6;  /* Arbeitsfläche, Aufgaben, Eingabefelder */
+  --papier-tief:   #E6E1D5;  /* abgesetzte Bänder, Bildplatzhalter */
+  --graphit:       #252923;  /* Text, starke Linien (13,0:1 auf Papier) */
+  --graphit-2:     #50554C;  /* Nebentext, Bildzeilen (6,7:1) */
+  --linie:         #CFC9BC;  /* feine Haarlinien (nur Schmuck, kein Text) */
+  --linie-stark:   #252923;
+
+  --bio:           #78836B;  /* Salbei: Flächen, Linien (3,5:1, nur Grafik) */
+  --bio-text:      #4C5641;  /* Salbei dunkel: Text, Kennbuchstabe (6,8:1) */
+  --bio-flaeche:   #E3E6DA;
+
+  --geo:           #B56F4C;  /* Terrakotta: Flächen, Linien (3,5:1, nur Grafik) */
+  --geo-text:      #8A4628;  /* Terrakotta dunkel: Text (6,2:1) */
+  --geo-flaeche:   #F0E0D4;
+
+  --thema:         #8498A0;  /* Blaugrau: fächerübergreifende Themen (Klima, BNE) */
+  --thema-text:    #43606B;  /* (5,9:1) */
+  --thema-flaeche: #DDE4E5;
+
+  --richtig:       #2F6B3A;  /* Rückmeldung: richtig (immer mit Wort, nie nur Farbe) */
+  --richtig-flaeche:#DCEBDD;
+  --falsch:        #9A2F1F;  /* Rückmeldung: noch nicht richtig */
+  --falsch-flaeche:#F4DCD6;
+  --fokus:         #1F4FD1;  /* Tastaturfokus, überall gleich */
+
+  /* Aktive Fachfarbe einer Seite: Seiten setzen data-fach="bio|geo|thema" */
+  --akzent: var(--graphit);
+  --akzent-text: var(--graphit);
+  --akzent-flaeche: var(--papier-tief);
+
+  /* ------------------------------------------------------------------------
+     3. Schrift und Größen
+     Grundgröße 18 px (1.125rem). Der Lesemodus skaliert die Wurzel, alle
+     Maße in rem wachsen mit. Zeilenlänge Fließtext höchstens 62 Zeichen.
+     ------------------------------------------------------------------------ */
+  --schrift-titel: "Newsreader", Georgia, "Times New Roman", serif;
+  --schrift-text:  "Andika", "Atkinson Hyperlegible Next", Verdana, Arial, sans-serif;
+
+  --groesse-text:  1.125rem;   /* 18 px Fließtext */
+  --groesse-klein: 0.9375rem;  /* 15 px Bildzeilen, Metadaten (nie kleiner) */
+  --groesse-h3:    1.5rem;
+  --groesse-h2:    2.25rem;
+  --groesse-h1:    3rem;       /* Ersatzwert, editorial.css hebt mit clamp() an */
+  --zeilenhoehe:   1.6;
+  --zeilenhoehe-titel: 1.08;
+  --mass:          62ch;       /* maximale Zeilenlänge im Fließtext */
+
+  /* ------------------------------------------------------------------------
+     4. Abstände (Stufen in rem, 1 Stufe = 0,25 rem)
+     ------------------------------------------------------------------------ */
+  --a-1: 0.25rem;  --a-2: 0.5rem;  --a-3: 0.75rem; --a-4: 1rem;
+  --a-5: 1.5rem;   --a-6: 2rem;    --a-7: 3rem;    --a-8: 4.5rem; --a-9: 7rem;
+  --rand: 1.25rem;               /* Seitenrand mobil, editorial.css hebt ihn an */
+  --spalte-max: 82rem;           /* maximale Seitenbreite */
+
+  /* ------------------------------------------------------------------------
+     5. Linien und Kanten
+     Keine Rundungen an Flächen, keine Schatten. Gliederung entsteht durch
+     Haarlinien (1 px) und starke Linien (2 px) wie im Magazinsatz.
+     Ausnahme: Bedienelemente bekommen 2 px Radius, damit sie als
+     antippbar erkennbar sind.
+     ------------------------------------------------------------------------ */
+  --haar: 1px solid var(--linie);
+  --stark: 2px solid var(--linie-stark);
+  --radius-bedien: 2px;
+  --tippflaeche: 44px;           /* Mindestgröße aller Bedienelemente */
+
+  /* Bewegung: nur funktional (Rückmeldung, Modell), nie dekorativ */
+  --dauer: 180ms;
+}
+
+/* Fachfarben je Seite --------------------------------------------------- */
+[data-fach="bio"]   { --akzent: var(--bio);   --akzent-text: var(--bio-text);   --akzent-flaeche: var(--bio-flaeche); }
+[data-fach="geo"]   { --akzent: var(--geo);   --akzent-text: var(--geo-text);   --akzent-flaeche: var(--geo-flaeche); }
+[data-fach="thema"] { --akzent: var(--thema); --akzent-text: var(--thema-text); --akzent-flaeche: var(--thema-flaeche); }
+
+/* --------------------------------------------------------------------------
+   6. Lesemodus (wird von js/lesemodus.js am <html> gesetzt)
+   -------------------------------------------------------------------------- */
+html                         { font-size: 100%; }
+html[data-groesse="2"]       { font-size: 112.5%; }
+html[data-groesse="3"]       { font-size: 125%; }
+html[data-groesse="4"]       { font-size: 143.75%; }
+
+html[data-abstand="weit"]    { --zeilenhoehe: 1.9; --mass: 56ch; }
+html[data-abstand="weit"] p,
+html[data-abstand="weit"] li { word-spacing: 0.12em; letter-spacing: 0.02em; }
+
+html[data-schrift="atkinson"] { --schrift-text: "Atkinson Hyperlegible Next", Verdana, Arial, sans-serif; }
+/* „Nur eine Schrift“: auch Überschriften in der Leseschrift */
+html[data-schrift="einheitlich"] { --schrift-titel: "Andika", Verdana, Arial, sans-serif; }
+
+/* Hoher Kontrast: reines Weiß und Schwarz, Linien kräftiger */
+html[data-kontrast="hoch"] {
+  --papier: #FFFFFF; --papier-hell: #FFFFFF; --papier-tief: #EDEDED;
+  --graphit: #000000; --graphit-2: #1E1E1E; --linie: #6B6B6B; --linie-stark: #000000;
+  --bio-text: #33402A; --geo-text: #6E3317; --thema-text: #2C4752;
+}
+/* Dunkel: für abgedunkelte Räume und Blendempfindliche */
+html[data-kontrast="dunkel"] {
+  --papier: #1B1D1A; --papier-hell: #232621; --papier-tief: #2C302A;
+  --graphit: #ECE8DE; --graphit-2: #C4BFB2; --linie: #4A4E46; --linie-stark: #ECE8DE;
+  --bio: #A7B395;  --bio-text: #B9C5A5;  --bio-flaeche: #2B3226;
+  --geo: #D99474;  --geo-text: #E7A98B;  --geo-flaeche: #3A2A22;
+  --thema: #A9BCC3;--thema-text: #B8CCD3;--thema-flaeche: #26302F;
+  --richtig: #8FD19A; --richtig-flaeche: #1F3323;
+  --falsch: #F0A090;  --falsch-flaeche: #3D2320;
+  --fokus: #8DB0FF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dauer: 0ms; }
+}

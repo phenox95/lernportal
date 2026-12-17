@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geografie – Lernportal (Entwurf 1)</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/system.css">
+<link rel="stylesheet" href="css/editorial.css">
+<link rel="stylesheet" href="css/seiten.css">
+<script src="js/lesemodus.js"></script>
+</head>
+<body data-fach="geo">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<div class="entwurf-hinweis"><div class="rahmen">Entwurf 1 „Scientific Editorial“: Prototyp zur Ansicht. Links zu einzelnen Materialien führen ins bestehende Portal. <a href="lernmodul.html">Lernmodul-Beispiel</a></div></div>
+<header class="kopf">
+ <div class="rahmen">
+  <div class="kopf-innen">
+   <a class="marke" href="index.html"><span class="marke-name">Lern<i>portal</i></span><span class="marke-zusatz">Biologie und Geografie, Klasse 7 bis 10</span></a>
+   <div class="kopf-knoepfe">
+    <button class="knopf-text" id="lesen-knopf" type="button" aria-expanded="false" aria-controls="lesen">Lesemodus</button>
+    <button class="knopf-text" id="menue-knopf" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
+   </div>
+  </div>
+  <nav class="nav" id="nav" aria-label="Hauptnavigation"><ul><li><a href="index.html">Startseite</a></li><li><a href="biologie.html">Biologie</a></li><li><a href="geografie.html" aria-current="page">Geografie</a></li><li><a href="klimawandel.html">Themen entdecken</a></li><li><a href="materialien.html">Materialien</a></li><li><a href="https://phenox95.github.io/lernportal/begriffe/">Begriffe</a></li><li class="nav-unter"><ul><li><a href="https://phenox95.github.io/lernportal/bne/">Nachhaltigkeit</a></li><li><a href="https://phenox95.github.io/lernportal/nachrichten/">Nachrichten</a></li><li><a href="https://phenox95.github.io/lernportal/hilfe/">Hilfe</a></li></ul></li></ul></nav>
+ </div>
+</header>
+<section class="lesen" id="lesen" hidden aria-labelledby="lesen-titel">
+ <div class="rahmen lesen-innen">
+  <h2 id="lesen-titel" tabindex="-1">Lesemodus</h2>
+  <p>Stell die Seite so ein, dass du gut lesen kannst. Die Einstellung bleibt nur auf diesem Gerät.</p>
+  <div class="lesen-gruppen">
+   <fieldset><legend>Schriftgröße</legend><div class="wahl"><button type="button" data-einstellung="groesse" data-wert="1" aria-pressed="false">A</button><button type="button" data-einstellung="groesse" data-wert="2" aria-pressed="false">A+</button><button type="button" data-einstellung="groesse" data-wert="3" aria-pressed="false">A++</button><button type="button" data-einstellung="groesse" data-wert="4" aria-pressed="false">A+++</button></div></fieldset>
+   <fieldset><legend>Zeilenabstand</legend><div class="wahl"><button type="button" data-einstellung="abstand" data-wert="normal" aria-pressed="false">Normal</button><button type="button" data-einstellung="abstand" data-wert="weit" aria-pressed="false">Weit</button></div></fieldset>
+   <fieldset><legend>Schriftart</legend><div class="wahl"><button type="button" data-einstellung="schrift" data-wert="andika" aria-pressed="false">Andika</button><button type="button" data-einstellung="schrift" data-wert="atkinson" aria-pressed="false">Atkinson</button><button type="button" data-einstellung="schrift" data-wert="einheitlich" aria-pressed="false">Nur eine Schrift</button></div></fieldset>
+   <fieldset><legend>Farben</legend><div class="wahl"><button type="button" data-einstellung="kontrast" data-wert="papier" aria-pressed="false">Papier</button><button type="button" data-einstellung="kontrast" data-wert="hoch" aria-pressed="false">Hoher Kontrast</button><button type="button" data-einstellung="kontrast" data-wert="dunkel" aria-pressed="false">Dunkel</button></div></fieldset>
+   <fieldset><legend>Ruhige Seite</legend><div class="wahl"><button type="button" data-einstellung="ruhig" data-wert="aus" aria-pressed="false">Aus</button><button type="button" data-einstellung="ruhig" data-wert="an" aria-pressed="false">An</button></div></fieldset>
+  </div>
+  <p style="margin-top:1rem"><button class="knopf-text" type="button" id="lesen-zuruecksetzen">Alles zurücksetzen</button></p>
+ </div>
+</section>
+<main id="inhalt">
+
+<section class="fachkopf fachkopf-geo" aria-labelledby="fach-h">
+ <figure class="abb geo-titelbild"><div class="abb-zuschnitt h-titel"><img src="bilder/geo-aetna.webp" alt="Ein dunkler, kegelförmiger Vulkan unter blauem Himmel. Aus dem Gipfel steigt eine graue Aschewolke." loading="eager"></div><figcaption>Ausbruch am Südost-Krater des Ätna, Sizilien, 17. Mai 2022. 37,7° N, 15,0° O.<span class="quelle">Foto: The Cosmonaut, <a href="https://creativecommons.org/licenses/by-sa/2.5/ca/deed.de" rel="license noopener">CC BY-SA 2.5 CA</a>, <a href="https://commons.wikimedia.org/wiki/File:Etna_Southeast_Crater_eruption_2022-05-17.jpg" rel="noopener">Wikimedia Commons</a>, verkleinert</span></figcaption></figure>
+ <div class="rahmen">
+  <div class="raster">
+   <div class="fachkopf-text geo-kopftext">
+    <p class="kennung">Fach</p>
+    <h1 class="titel-xl" id="fach-h">Geografie</h1>
+   </div>
+   <div class="geo-vorspann">
+    <p class="vorspann">Warum leben Menschen am Vulkan? Wohin ziehen sie, und warum? Woher kommt unsere Jacke? Geografie fragt, wie Natur und Mensch an einem Ort zusammenwirken.</p>
+    <nav class="fachnav" aria-label="In diesem Fach"><p class="meta">In diesem Fach</p><ul><li><a href="#k78">Klasse 7 und 8</a></li><li><a href="#k910">Klasse 9 und 10</a></li><li><a href="#ueben">Üben und Nachschlagen</a></li></ul></nav>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="rahmen abschnitt" id="k78" aria-labelledby="k78-h">
+ <div class="abschnitt-kopf"><p class="abschnitt-nr">Klasse 7 und 8</p><h2 id="k78-h">Leben in Risikoräumen</h2><p class="meta">Themenfeld 3.1. Fünf Orte, vier Gefahren. Jeder Ort ist ein Fall.</p></div>
+ <div class="orte"><article class="ort"><p class="ort-koord zahl">37,7° N <span>15,0° O</span></p><h4>Ätna, Italien</h4><p class="meta">Vulkanismus</p><ul><li><a href="https://phenox95.github.io/lernportal/geografie/klasse-7/risikoraeume/vulkanausbruch/">Feuerwerk aus der Tiefe – Vulkanausbrüche</a></li><li><a href="https://phenox95.github.io/lernportal/geografie/klasse-7/risikoraeume/aetna-landwirtschaft/">Leben am Ätna: Chancen und Risiken für die Landwirtschaft</a></li><li><a href="https://phenox95.github.io/lernportal/geografie/klasse-7/risikoraeume/aetna-tourismus/">Urlaub auf dem Vulkan – Tourismus am Ätna</a></li></ul></article><article class="ort"><p class="ort-koord zahl">35,7° N <span>139,7° O</span></p><h4>Tokio, Japan</h4><p class="meta">Erdbeben</p><ul><li><a href="https://phenox95.github.io/lernportal/geografie/klasse-7/risikoraeume/erdbeben-tokio-1/">Stunde 4: Alarm für Tokio</a></li><li><a href="https://phenox95.github.io/lernportal/geografie/klasse-7/risikoraeume/erdbeben-tokio-2/">Stunde 5: Die Erdbebenkonferenz</a></li></ul></article><article class="ort"><p class="ort-koord zahl">18,5° N, 72,3° W <span>und 36,8° S, 73,0° W</span></p><h4>Haiti und Chile</h4><p class="meta">Erdbeben</p><ul><li><a href="https://phenox95.github.io/lernportal/geografie/klasse-7/risikoraeume/erdbeben-haiti-chile/">Stunde 6: Haiti und Chile 2010</a></li></ul></article><article class="ort"><p class="ort-koord zahl">19,1° N <span>72,9° O</span></p><h4>Mumbai, Indien</h4><p class="meta">Monsun</p><ul><li><a href="https://phenox95.github.io/lernportal/geografie/klasse-7/risikoraeume/monsun-indien/">Monsun in Indien: Dasselbe Land, zwei Gesichter</a></li><li><a href="https://phenox95.github.io/lernportal/geografie/klasse-7/risikoraeume/monsun-sicherung-transfer/">Monsun in Indien: Doppelstunde (Einstieg, Sicherung, Transfer)</a></li></ul></article><article class="ort"><p class="ort-koord zahl">30,8° N <span>111,0° O</span></p><h4>Jangtse, China</h4><p class="meta">Hochwasser</p><ul><li><a href="https://phenox95.github.io/lernportal/geografie/klasse-7/risikoraeume/jangtse-hochwasser/">Hochwasser am Jangtse: Ursachen und Folgen</a></li></ul></article></div>
+ <p><a class="weiter" href="https://phenox95.github.io/lernportal/geografie/klasse-7/risikoraeume/lerncheck/">Lerncheck: Risikoräume</a></p>
+
+ <div class="raster tf-paar" style="margin-top:4rem">
+  <article class="tf" aria-labelledby="tf32">
+   <p class="tf-nr zahl">3.2</p>
+   <h3 id="tf32" class="tf-titel">Migration und Bevölkerung</h3>
+   <p>Bevölkerungspyramiden lesen und zwei Familien vergleichen: in Nigeria und in Berlin.</p>
+   <ol class="verzeichnis"><li><a href="https://phenox95.github.io/lernportal/geografie/klasse-8/migration/pyramiden/"><span class="v-nr">1</span><span><span class="v-titel">Bevölkerungspyramiden lesen</span><span class="v-art">Stunde, Klasse 8</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/geografie/klasse-8/migration/pyramiden-folgen/"><span class="v-nr">2</span><span><span class="v-titel">Pyramiden und ihre Folgen</span><span class="v-art">Stunde, Klasse 8</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/geografie/klasse-8/migration/bevoelkerungspolitik/"><span class="v-nr">3</span><span><span class="v-titel">Bevölkerungspolitik in China und Indien</span><span class="v-art">Stunde, Klasse 8</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/geografie/klasse-8/migration/mystery-familien/"><span class="v-nr">4</span><span><span class="v-titel">Mystery: Zwei Familien</span><span class="v-art">Übung, Klasse 8</span></span></a></li></ol>
+  </article>
+  <div class="tf tf-rest">
+   <p class="meta">Weitere Themenfelder</p>
+   <ol class="verzeichnis">
+    <li><div class="v-zeile"><span class="v-nr">3.3</span><span><span class="v-titel">Vielfalt der Erde</span><span class="v-text">Noch kein Material.</span></span></div></li>
+    <li><div class="v-zeile"><span class="v-nr">3.4</span><span><span class="v-titel">Armut und Reichtum</span><span class="v-text">Noch kein Material.</span></span></div></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section class="rahmen abschnitt" id="k910" aria-labelledby="k910-h">
+ <div class="abschnitt-kopf"><p class="abschnitt-nr">Klasse 9 und 10</p><h2 id="k910-h">Energie, Klima, Welthandel</h2><p class="meta">Vom eigenen Heizkörper bis zur Weltklimakonferenz.</p></div>
+ <div class="raster massstab">
+  <article class="tf massstab-spalte" aria-labelledby="tf35">
+   <p class="massstab-ebene">lokal und national</p>
+   <p class="tf-nr zahl">3.5</p>
+   <h3 id="tf35" class="tf-titel">Umgang mit Ressourcen</h3>
+   <ol class="verzeichnis"><li><a href="https://phenox95.github.io/lernportal/geografie/klasse-9/ressourcen/erneuerbare-energien/"><span class="v-nr">1</span><span><span class="v-titel">Erneuerbare Energien – Strom, Wärme, Verkehr</span><span class="v-art">Stunde, Klasse 9</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/geografie/klasse-9/ressourcen/dunkelflaute/"><span class="v-nr">2</span><span><span class="v-titel">Dunkelflaute: Strom ohne Wind und Sonne</span><span class="v-art">Stunde, Klasse 9</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/geografie/klasse-9/ressourcen/e-fuels/"><span class="v-nr">3</span><span><span class="v-titel">E-Fuels und Verbrenner-Aus</span><span class="v-art">Stunde, Klasse 9</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/geografie/klasse-9/ressourcen/lerncheck-lek/"><span class="v-nr">4</span><span><span class="v-titel">Lerncheck: Umgang mit Ressourcen (zur LEK)</span><span class="v-art">Stunde, Klasse 9</span></span></a></li></ol>
+  </article>
+  <article class="tf massstab-spalte massstab-mitte" data-fach="thema" aria-labelledby="tf36">
+   <p class="massstab-ebene">global</p>
+   <p class="tf-nr zahl">3.6</p>
+   <h3 id="tf36" class="tf-titel">Klimawandel und Klimaschutz</h3>
+   <figure class="abb "><div class="abb-zuschnitt h-klein"><img src="bilder/klima-trockenrisse.webp" alt="Brauner, trockener Boden, zerbrochen in viele unregelmäßige Platten." loading="lazy"></div></figure>
+   <p>Was sagt die Forschung? Wem kann man glauben? Und warum ist Verhandeln so schwer?</p>
+   <a class="weiter" href="klimawandel.html">Zur Themenseite Klimawandel</a>
+  </article>
+  <article class="tf massstab-spalte" aria-labelledby="tf37">
+   <p class="massstab-ebene">weltweit verflochten</p>
+   <p class="tf-nr zahl">3.7</p>
+   <h3 id="tf37" class="tf-titel">Globalisierung</h3>
+   <ol class="verzeichnis"><li><a href="https://phenox95.github.io/lernportal/geografie/klasse-10/globalisierung/globalisierung-als-netz/"><span class="v-nr">1</span><span><span class="v-titel">Globalisierung als Netz</span><span class="v-art">Präsentation, Klasse 10</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/geografie/klasse-10/globalisierung/die-globale-jacke/"><span class="v-nr">2</span><span><span class="v-titel">Die globale Jacke: Rückblick und Produktionskette</span><span class="v-art">Stunde, Klasse 10</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/geografie/klasse-10/globalisierung/rohstoff-baumwolle/"><span class="v-nr">3</span><span><span class="v-titel">Rohstoff Baumwolle: Wasser, Anbau und Folgen</span><span class="v-art">Stunde, Klasse 10</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/geografie/klasse-10/globalisierung/weltklimakonferenz-cop31/"><span class="v-nr">4</span><span><span class="v-titel">Weltklimakonferenz COP31: Entwurf und Interessen</span><span class="v-art">Stunde, Klasse 10</span></span></a></li></ol>
+  </article>
+ </div>
+ <figure class="abb hafen-band"><div class="abb-zuschnitt h-gross"><img src="bilder/geo-containerhafen.webp" alt="Blick von oben auf einen Hafen: lange Reihen bunter Container, blaue Kräne und ein Schiff am Kai." loading="lazy"></div><figcaption>Containerterminal Altenwerder, Hamburg, im Winter. 53,5° N, 9,9° O.<span class="quelle">Foto: Frank Grunwald, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.de" rel="license noopener">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:HHLA_Container_Terminal_Altenwerder_(CTA)_in_Hamburg_-_Winter_2010_-_05.jpg" rel="noopener">Wikimedia Commons</a>, verkleinert</span></figcaption></figure>
+ <ol class="verzeichnis tf-leer"><li><div class="v-zeile"><span class="v-nr">3.8</span><span><span class="v-titel">Europa in der Welt</span><span class="v-text">Noch kein Material.</span></span></div></li></ol>
+</section>
+
+<section class="rahmen abschnitt" id="ueben" aria-labelledby="ueben-h">
+ <div class="abschnitt-kopf"><p class="abschnitt-nr">Ergänzung</p><h2 id="ueben-h">Üben und Nachschlagen</h2><p class="meta">Für zu Hause und zum Wiederholen.</p></div>
+ <dl class="register">
+  <div><dt><a href="https://phenox95.github.io/lernportal/begriffe/?fach=Geografie&amp;nr=3.1">Begriffe üben</a></dt><dd>Fachbegriffe zu Risikoräumen nachlesen und üben.</dd></div>
+  <div><dt><a href="https://phenox95.github.io/lernportal/suchsel/">Suchsel</a></dt><dd>10 Rätsel zu Vulkanen, Erdbeben, Monsun und Jangtse.</dd></div>
+  <div><dt><a href="https://phenox95.github.io/lernportal/nachrichten/">Nachrichten</a></dt><dd>Erdbeben, Strompreis, Klimakonferenz: kurz eingeordnet.</dd></div>
+  <div><dt><a href="https://phenox95.github.io/lernportal/fakten/">Fakten-Check</a></dt><dd>Klimamythen prüfen.</dd></div>
+ </dl>
+</section>
+
+</main>
+<footer class="fuss"><div class="rahmen fuss-innen">
+ <p style="margin:0">Lernportal für Biologie und Geografie an einer Berliner ISS. Ohne Anmeldung, ohne Werbung.</p>
+ <ul><li><a href="https://phenox95.github.io/lernportal/hilfe/">Hilfe</a></li><li><a href="https://phenox95.github.io/lernportal/impressum/">Impressum</a></li><li><a href="https://phenox95.github.io/lernportal/datenschutz/">Datenschutz</a></li><li><a href="LIZENZEN.md">Bildquellen</a></li></ul>
+</div></footer>
+</body>
+</html>

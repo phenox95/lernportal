@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klimawandel – Lernportal (Entwurf 1)</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/system.css">
+<link rel="stylesheet" href="css/editorial.css">
+<link rel="stylesheet" href="css/seiten.css">
+<script src="js/lesemodus.js"></script>
+</head>
+<body data-fach="thema">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<div class="entwurf-hinweis"><div class="rahmen">Entwurf 1 „Scientific Editorial“: Prototyp zur Ansicht. Links zu einzelnen Materialien führen ins bestehende Portal. <a href="lernmodul.html">Lernmodul-Beispiel</a></div></div>
+<header class="kopf">
+ <div class="rahmen">
+  <div class="kopf-innen">
+   <a class="marke" href="index.html"><span class="marke-name">Lern<i>portal</i></span><span class="marke-zusatz">Biologie und Geografie, Klasse 7 bis 10</span></a>
+   <div class="kopf-knoepfe">
+    <button class="knopf-text" id="lesen-knopf" type="button" aria-expanded="false" aria-controls="lesen">Lesemodus</button>
+    <button class="knopf-text" id="menue-knopf" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
+   </div>
+  </div>
+  <nav class="nav" id="nav" aria-label="Hauptnavigation"><ul><li><a href="index.html">Startseite</a></li><li><a href="biologie.html">Biologie</a></li><li><a href="geografie.html">Geografie</a></li><li><a href="klimawandel.html" aria-current="page">Themen entdecken</a></li><li><a href="materialien.html">Materialien</a></li><li><a href="https://phenox95.github.io/lernportal/begriffe/">Begriffe</a></li><li class="nav-unter"><ul><li><a href="https://phenox95.github.io/lernportal/bne/">Nachhaltigkeit</a></li><li><a href="https://phenox95.github.io/lernportal/nachrichten/">Nachrichten</a></li><li><a href="https://phenox95.github.io/lernportal/hilfe/">Hilfe</a></li></ul></li></ul></nav>
+ </div>
+</header>
+<section class="lesen" id="lesen" hidden aria-labelledby="lesen-titel">
+ <div class="rahmen lesen-innen">
+  <h2 id="lesen-titel" tabindex="-1">Lesemodus</h2>
+  <p>Stell die Seite so ein, dass du gut lesen kannst. Die Einstellung bleibt nur auf diesem Gerät.</p>
+  <div class="lesen-gruppen">
+   <fieldset><legend>Schriftgröße</legend><div class="wahl"><button type="button" data-einstellung="groesse" data-wert="1" aria-pressed="false">A</button><button type="button" data-einstellung="groesse" data-wert="2" aria-pressed="false">A+</button><button type="button" data-einstellung="groesse" data-wert="3" aria-pressed="false">A++</button><button type="button" data-einstellung="groesse" data-wert="4" aria-pressed="false">A+++</button></div></fieldset>
+   <fieldset><legend>Zeilenabstand</legend><div class="wahl"><button type="button" data-einstellung="abstand" data-wert="normal" aria-pressed="false">Normal</button><button type="button" data-einstellung="abstand" data-wert="weit" aria-pressed="false">Weit</button></div></fieldset>
+   <fieldset><legend>Schriftart</legend><div class="wahl"><button type="button" data-einstellung="schrift" data-wert="andika" aria-pressed="false">Andika</button><button type="button" data-einstellung="schrift" data-wert="atkinson" aria-pressed="false">Atkinson</button><button type="button" data-einstellung="schrift" data-wert="einheitlich" aria-pressed="false">Nur eine Schrift</button></div></fieldset>
+   <fieldset><legend>Farben</legend><div class="wahl"><button type="button" data-einstellung="kontrast" data-wert="papier" aria-pressed="false">Papier</button><button type="button" data-einstellung="kontrast" data-wert="hoch" aria-pressed="false">Hoher Kontrast</button><button type="button" data-einstellung="kontrast" data-wert="dunkel" aria-pressed="false">Dunkel</button></div></fieldset>
+   <fieldset><legend>Ruhige Seite</legend><div class="wahl"><button type="button" data-einstellung="ruhig" data-wert="aus" aria-pressed="false">Aus</button><button type="button" data-einstellung="ruhig" data-wert="an" aria-pressed="false">An</button></div></fieldset>
+  </div>
+  <p style="margin-top:1rem"><button class="knopf-text" type="button" id="lesen-zuruecksetzen">Alles zurücksetzen</button></p>
+ </div>
+</section>
+<main id="inhalt">
+
+<section class="rahmen themenkopf" aria-labelledby="thema-h">
+ <div class="raster">
+  <div class="themenkopf-text">
+   <p class="kennung">Thema, fächerübergreifend</p>
+   <h1 class="titel-xl" id="thema-h">Klimawandel</h1>
+   <p class="vorspann vorspann-lang">Die Erde wird wärmer, weil Menschen Kohle, Öl und Gas verbrennen. Was bedeutet das für Gletscher, Wälder und Städte? Wer muss handeln, und warum ist das so schwer?</p>
+   <p class="meta">Geografie: Themenfelder 3.5, 3.6 und 3.7, Klasse 9 und 10. Biologie: Themenfelder 3.1 und 3.2, Klasse 7 und 8.</p>
+  </div>
+  <nav class="themen-inhalt" aria-labelledby="inhalt-h"><p class="meta" id="inhalt-h">Das Thema in fünf Teilen</p><ol class="verzeichnis"><li><a href="#teil1"><span class="v-nr">1</span><span class="v-titel">Was die Forschung zeigt</span></a></li><li><a href="#teil2"><span class="v-nr">2</span><span class="v-titel">Quellen prüfen</span></a></li><li><a href="#teil3"><span class="v-nr">3</span><span class="v-titel">Energie: Strom, Wärme, Verkehr</span></a></li><li><a href="#teil4"><span class="v-nr">4</span><span class="v-titel">Verhandeln</span></a></li><li><a href="#teil5"><span class="v-nr">5</span><span class="v-titel">Pflanzen und Kohlenstoff (Biologie)</span></a></li></ol></nav>
+ </div>
+ <figure class="abb themen-bild"><div class="abb-zuschnitt h-titel"><img src="bilder/klima-rhonegletscher.webp" alt="Ein Gletscher endet weit oben in einem Tal. Davor liegt ein hellgrüner See, darunter Fels ohne Eis." loading="eager"></div><figcaption>Rhonegletscher im Juni 2023. Vor der Gletscherzunge liegt ein See aus Schmelzwasser. 46,6° N, 8,4° O.<span class="quelle">Foto: Daniel Reust, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Rhonegletscher_im_Juni_2023.jpg" rel="noopener">Wikimedia Commons</a>, verkleinert</span></figcaption></figure>
+</section>
+
+<section class="rahmen abschnitt" aria-labelledby="daten-h">
+ <div class="abschnitt-kopf"><p class="abschnitt-nr">Zwei Abbildungen</p><h2 id="daten-h">Was die Messungen zeigen</h2><p class="meta">Lies zuerst die Bildunterschrift. Dann das Bild.</p></div>
+ <figure class="abb streifen"><img src="bilder/warming-stripes.webp" width="1600" height="600" alt="Viele senkrechte Streifen nebeneinander. Von links nach rechts wechselt die Farbe von dunkelblau über weiß zu dunkelrot." loading="lazy">
+  <figcaption><b>Abb. 1</b> Jeder Streifen ist ein Jahr von 1850 bis 2018. Blau heißt kühler, rot heißt wärmer als im Durchschnitt. <span class="quelle">Bild: Ed Hawkins (SVG: CarlinMack), <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:20181204_Warming_stripes_(global,_WMO,_1850-2018)_-_Climate_Lab_Book_(Ed_Hawkins).svg" rel="noopener">Wikimedia Commons</a>, verkleinert</span></figcaption></figure>
+ <div class="raster keeling">
+  <figure class="abb keeling-bild"><img src="bilder/keeling-kurve.webp" width="1000" height="1000" alt="Liniendiagramm der CO₂-Konzentration am Mauna Loa von 1958 bis 2025. Die Linie steigt von etwa 315 auf über 425 ppm, mit kleinen jährlichen Zacken." loading="lazy">
+   <figcaption><b>Abb. 2</b> Die Keeling-Kurve: CO₂ in der Luft, gemessen am Mauna Loa (Hawaii). <span class="quelle">Bild: Oeneis, Daten von NOAA/ESRL und Scripps Institution of Oceanography, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="license noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Mauna_Loa_CO2_monthly_mean_concentration_DE.svg" rel="noopener">Wikimedia Commons</a>, verkleinert</span></figcaption></figure>
+  <div class="lesehilfe">
+   <h3>So liest du die Kurve</h3>
+   <ol>
+    <li><b>Achsen:</b> Unten stehen die Jahre. Links steht, wie viel CO₂ in der Luft ist (in ppm).</li>
+    <li><b>Linie:</b> Sie steigt von etwa 315 ppm (1958) auf über 425 ppm.</li>
+    <li><b>Zacken:</b> Jedes Jahr sinkt der Wert im Sommer etwas. Dann nehmen die Pflanzen im Norden viel CO₂ auf.</li>
+   </ol>
+   <p class="meta">Mehr dazu im Lernmodul <a href="https://phenox95.github.io/lernportal/geografie/klasse-9/klimawandel/klima-info/">Klimawandel: Fakten, Mythen, Gespräche</a>.</p>
+  </div>
+ </div>
+</section>
+
+<section class="rahmen abschnitt" aria-labelledby="teile-h">
+ <div class="abschnitt-kopf"><p class="abschnitt-nr">Unterthemen und Materialien</p><h2 id="teile-h">Das Thema in fünf Teilen</h2><p class="meta">Du kannst bei jedem Teil anfangen.</p></div>
+ <div class="kapitel-liste"><article class="kapitel" id="teil1" aria-labelledby="teil1-h"><p class="kapitel-nr zahl">1</p><div class="kapitel-text"><h3 id="teil1-h">Was die Forschung zeigt</h3><p>Die Erde ist seit 1850 um mehr als 1 °C wärmer geworden. Ursache ist vor allem das CO₂ aus Kohle, Öl und Gas.</p></div><div class="kapitel-material"><ol class="verzeichnis"><li><a href="https://phenox95.github.io/lernportal/geografie/klasse-9/klimawandel/klima-info/"><span class="v-nr"></span><span><span class="v-titel">Klimawandel: Fakten, Mythen, Gespräche</span><span class="v-art">Lernmodul, Klasse 9/10</span></span></a></li></ol></div></article><article class="kapitel" id="teil2" aria-labelledby="teil2-h"><p class="kapitel-nr zahl">2</p><div class="kapitel-text"><h3 id="teil2-h">Quellen prüfen</h3><p>Im Netz stehen viele falsche Aussagen zum Klima. Mit fünf Fragen findest du heraus, wem du glauben kannst.</p></div><div class="kapitel-material"><ol class="verzeichnis"><li><a href="https://phenox95.github.io/lernportal/geografie/klasse-9/klimawandel/quellen-pruefen/"><span class="v-nr"></span><span><span class="v-titel">Klimawandel: Quellen prüfen</span><span class="v-art">Arbeitsblatt, Klasse 9/10</span></span></a></li></ol></div></article><article class="kapitel" id="teil3" aria-labelledby="teil3-h"><p class="kapitel-nr zahl">3</p><div class="kapitel-text"><h3 id="teil3-h">Energie: Strom, Wärme, Verkehr</h3><p>Wie kommen wir ohne Kohle, Öl und Gas aus? Und was passiert, wenn kein Wind weht und die Sonne nicht scheint?</p></div><div class="kapitel-material"><ol class="verzeichnis"><li><a href="https://phenox95.github.io/lernportal/geografie/klasse-9/ressourcen/erneuerbare-energien/"><span class="v-nr"></span><span><span class="v-titel">Erneuerbare Energien – Strom, Wärme, Verkehr</span><span class="v-art">Stunde, Klasse 9</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/geografie/klasse-9/ressourcen/dunkelflaute/"><span class="v-nr"></span><span><span class="v-titel">Dunkelflaute: Strom ohne Wind und Sonne</span><span class="v-art">Stunde, Klasse 9</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/geografie/klasse-9/ressourcen/e-fuels/"><span class="v-nr"></span><span><span class="v-titel">E-Fuels und Verbrenner-Aus</span><span class="v-art">Stunde, Klasse 9</span></span></a></li></ol></div></article><article class="kapitel" id="teil4" aria-labelledby="teil4-h"><p class="kapitel-nr zahl">4</p><div class="kapitel-text"><h3 id="teil4-h">Verhandeln</h3><p>Fast 200 Staaten müssen sich einigen. Im Planspiel verhandelt ihr selbst.</p></div><div class="kapitel-material"><ol class="verzeichnis"><li><a href="https://phenox95.github.io/lernportal/geografie/klasse-9/klimawandel/mini-cop31/"><span class="v-nr"></span><span><span class="v-titel">Mini-COP31: Wir verhandeln</span><span class="v-art">Stunde, Klasse 9</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/geografie/klasse-10/globalisierung/weltklimakonferenz-cop31/"><span class="v-nr"></span><span><span class="v-titel">Weltklimakonferenz COP31: Entwurf und Interessen</span><span class="v-art">Stunde, Klasse 10</span></span></a></li></ol></div></article><article class="kapitel" id="teil5" aria-labelledby="teil5-h"><p class="kapitel-nr zahl">5</p><div class="kapitel-text"><h3 id="teil5-h">Pflanzen und Kohlenstoff (Biologie)</h3><p>Pflanzen nehmen CO₂ auf und bauen daraus ihre Masse. Ein Wald speichert so Kohlenstoff.</p></div><div class="kapitel-material"><ol class="verzeichnis"><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-7/zelle/fotosynthese-1/"><span class="v-nr"></span><span><span class="v-titel">Stunde 10: Woher nimmt die Pflanze ihre Masse?</span><span class="v-art">Stunde, Klasse 7</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-7/zelle/fotosynthese-zellatmung/"><span class="v-nr"></span><span><span class="v-titel">Stunde 15: Fotosynthese und Zellatmung</span><span class="v-art">Stunde, Klasse 7</span></span></a></li><li><a href="https://phenox95.github.io/lernportal/biologie/klasse-8/lebensraeume/wald-als-zeitzeuge/"><span class="v-nr"></span><span><span class="v-titel">Der Wald als Zeitzeuge: Exkursion Königswald</span><span class="v-art">Präsentation, Klasse 8</span></span></a></li></ol></div></article></div>
+</section>
+
+<section class="rahmen abschnitt" aria-labelledby="interaktiv-h">
+ <div class="raster thema-unten">
+  <div class="thema-interaktiv">
+   <div class="abschnitt-kopf abschnitt-kopf-schmal"><p class="abschnitt-nr">Selbst ausprobieren</p><h2 id="interaktiv-h">Interaktiv</h2></div>
+   <ol class="verzeichnis">
+    <li><a href="https://phenox95.github.io/lernportal/geografie/klasse-9/klimawandel/klima-info/"><span class="v-nr">→</span><span><span class="v-titel">Klimawandel: Fakten, Mythen, Gespräche</span><span class="v-text">Fünf Mythen antippen und prüfen, was stimmt.</span><span class="v-art">Lernmodul, Klasse 9/10</span></span></a></li>
+    <li><a href="https://phenox95.github.io/lernportal/geografie/klasse-9/klimawandel/mini-cop31/"><span class="v-nr">→</span><span><span class="v-titel">Mini-COP31: Wir verhandeln</span><span class="v-text">Rollenkarten, Abstimmung per QR-Code, Vergleich mit dem echten Entwurf.</span><span class="v-art">Stunde, Klasse 9</span></span></a></li>
+    <li><a href="https://phenox95.github.io/lernportal/geografie/klasse-9/klimawandel/escape-climate-change/"><span class="v-nr">→</span><span><span class="v-titel">Escape Climate Change: Klima-Escape-Spiel zum Selberbauen</span><span class="v-text">Ein Escape-Spiel zum Klimaschutz für die Umwelt-AG.</span><span class="v-art">Präsentation, Klasse 9/10</span></span></a></li>
+   </ol>
+  </div>
+  <div class="thema-begriffe">
+   <div class="abschnitt-kopf abschnitt-kopf-schmal"><p class="abschnitt-nr">Nachschlagen</p><h2>Wichtige Begriffe</h2></div>
+   <dl class="glossar"><div><dt>Treibhauseffekt</dt><dd>Gase in der Luft halten Wärme an der Erde fest. Ohne sie wäre es auf der Erde sehr kalt. Mehr dieser Gase heißt: mehr Wärme bleibt da.</dd></div><div><dt>Kohlenstoffdioxid (CO₂)</dt><dd>Ein Gas. Es entsteht, wenn Kohle, Öl, Gas oder Holz verbrennen. Pflanzen nehmen es bei der Fotosynthese auf.</dd></div><div><dt>Keeling-Kurve</dt><dd>Eine Messreihe vom Berg Mauna Loa auf Hawaii. Sie zeigt den CO₂-Gehalt der Luft seit 1958.</dd></div><div><dt>Dunkelflaute</dt><dd>Eine Zeit, in der kaum Wind weht und kaum Sonne scheint. Windräder und Solaranlagen liefern dann wenig Strom.</dd></div><div><dt>Konsens</dt><dd>Alle stimmen zu. Auf einer Weltklimakonferenz muss jeder Beschluss im Konsens fallen.</dd></div><div><dt>Desinformation</dt><dd>Falsche Informationen, die absichtlich verbreitet werden.</dd></div></dl>
+   <a class="weiter" href="https://phenox95.github.io/lernportal/begriffe/?fach=Geografie&amp;nr=3.6">Alle Begriffe zum Klimawandel</a>
+  </div>
+ </div>
+</section>
+
+<section class="rahmen abschnitt" aria-labelledby="news-h">
+ <div class="abschnitt-kopf"><p class="abschnitt-nr">Aktuell</p><h2 id="news-h">Meldungen zum Thema</h2><p class="meta">Achte darauf, wer spricht: eine Zeitung, eine Behörde oder die Regierung.</p></div>
+ <div class="meldungen meldungen-drei"><article class="meldung"><p class="meta"><time datetime="2026-12-08">8.12.2026</time>, Umweltbundesamt (UBA)</p><h3><a href="https://www.umweltbundesamt.de/presse/pressemitteilungen/emissionen-bei-gebaeuden-verkehr-stagnieren" rel="noopener">Emissionen bei Gebäuden und Verkehr stagnieren – Ziellücke wächst</a></h3><p>Das Umweltbundesamt, eine Bundesbehörde, meldet für 2025 höhere Emissionen aus Heizen und Verkehr als erlaubt. Das ist die Sicht einer Behörde: Vergleiche sie mit den Meldungen der Woche zu Strompreis und Energiewende.</p></article><article class="meldung"><p class="meta"><time datetime="2026-12-06">6.12.2026</time>, tagesschau.de</p><h3><a href="https://www.tagesschau.de/wirtschaft/energie/energiewende-strom-speicher-100.html" rel="noopener">Wo die Energiewende gerade in Fahrt kommt</a></h3><p>Der Bericht zeigt, wie in Norddeutschland Batteriespeicher und Wasserstoff entstehen. Sie sollen Strom speichern, wenn viel Wind weht, und ihn später abgeben. Das ist eine Antwort auf Zeiten ohne Wind und Sonne.</p></article><article class="meldung"><p class="meta"><time datetime="2026-12-03">3.12.2026</time>, tagesschau.de</p><h3><a href="https://www.tagesschau.de/wirtschaft/energie/strompreis-sportmarkt-deutschland-rekord-2026-100.html" rel="noopener">Strompreis steigt auf Rekordhoch</a></h3><p>Am 3. Dezember war Strom an der Börse so teuer wie nie seit 2018. Es war dunkel und kalt, und Wind und Sonne lieferten wenig. Dann springen Gaskraftwerke ein, und die sind teuer.</p></article></div>
+</section>
+
+</main>
+<footer class="fuss"><div class="rahmen fuss-innen">
+ <p style="margin:0">Lernportal für Biologie und Geografie an einer Berliner ISS. Ohne Anmeldung, ohne Werbung.</p>
+ <ul><li><a href="https://phenox95.github.io/lernportal/hilfe/">Hilfe</a></li><li><a href="https://phenox95.github.io/lernportal/impressum/">Impressum</a></li><li><a href="https://phenox95.github.io/lernportal/datenschutz/">Datenschutz</a></li><li><a href="LIZENZEN.md">Bildquellen</a></li></ul>
+</div></footer>
+</body>
+</html>
