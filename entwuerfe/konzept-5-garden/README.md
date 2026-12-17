@@ -32,7 +32,7 @@ Nicht gemessen: Handy und alte Boards auf echten Geräten.
 
 ## Symbole
 
-Die Symbole der Themenfelder stammen aus dem Portal selbst (`assets/js/app.js`, Inline-SVG), hier als einfarbige Linien ohne Kachel, 22 px, in der Fachfarbe. Die Herkunft der Formen ist im Portal nicht dokumentiert (sie ähneln der Lucide-Sammlung, ISC-Lizenz). Vor einer Übernahme klären.
+Die Symbole der Themenfelder stammen aus dem Portal selbst (`assets/js/app.js`, Inline-SVG), hier als einfarbige Linien ohne Kachel, 22 px, in der Fachfarbe. Geprüft gegen Lucide 1.2.100 (ISC): Die Formen sind nicht identisch, also keine Kopie. Sie wirken wie eigene Zeichnungen im Stil von Lucide. Wer sie gezeichnet hat, ist im Portal nicht vermerkt. Vor einer Übernahme klären; Alternative: Lucide direkt (ISC, frei nutzbar, Namensnennung im Lizenztext).
 
 ## Offen
 
