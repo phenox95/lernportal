@@ -32,11 +32,12 @@ for pfad, text in MATERIAL:
 PUNKTE = [(1, 70, 90, "Sonnenlicht"), (2, 330, 215, "Wärmestrahlung der Erde"), (3, 372, 160, "Gase in der Luft nehmen Wärme auf"), (4, 175, 195, "Wärme geht zur Erde zurück")]
 LEGENDE = "".join("<li><b>%d</b> %s</li>" % (n, e(t)) for n, x, y, t in PUNKTE)
 MARKEN = "".join('<circle class="m-nr" cx="%d" cy="%d" r="8.5"/><text class="m-nrt" x="%d" y="%d">%d</text>' % (x, y, x, y, n) for n, x, y, t in PUNKTE)
-MOLEKUELE = "".join('<g class="gas %s" style="-webkit-transition-delay:%dms;transition-delay:%dms"><circle cx="%d" cy="%d" r="4.5"/></g>'
-                    % ("wenig" if i < 5 else "mehr", (i - 5) * 60 if i >= 5 else 0, (i - 5) * 60 if i >= 5 else 0, x, y)
-                    for i, (x, y) in enumerate([(40, 118), (110, 126), (190, 116), (250, 128), (360, 120),
-                                               (75, 130), (150, 114), (225, 124), (290, 114), (330, 130), (20, 128), (205, 132)]))
-
+MOL_POS = [(40, 124), (110, 130), (190, 120), (250, 130), (340, 122), (75, 112), (150, 134), (225, 112), (290, 118), (365, 136), (20, 134), (205, 138)]
+MOLEKUELE = "".join('<g class="gas %s" data-x="%d" data-y="%d"><circle cx="%d" cy="%d" r="5.5"/></g>' % ("wenig" if i < 5 else "mehr", x, y, x, y)
+                    for i, (x, y) in enumerate(MOL_POS))
+LANDSCHAFT = ('<path class="t-meer" d="M205 248 Q300 241 400 250 L400 262 L205 262 Z"/>'
+              '<path class="t-huegel" d="M0 252 Q70 232 140 248 Q175 255 215 250 L215 262 L0 262 Z"/>'
+              '<path class="t-baum" d="M40 246 L48 230 L56 246 Z M62 248 L69 234 L76 248 Z M150 250 L157 237 L164 250 Z"/>')
 SEITE = bauen.kopf("Klimawandel und Klimaschutz: Lernportal (Entwurf 5)", "Klimawandel und Klimaschutz, Geografie Klasse 9 und 10: Treibhauseffekt als Schema und die Materialien zum Thema.", "geo")
 SEITE += """<main id="inhalt" class="fach-geo">
 <section class="titel rahmen" aria-labelledby="h-thema">
@@ -66,14 +67,19 @@ SEITE += """<main id="inhalt" class="fach-geo">
         <rect class="t-luft" x="0" y="100" width="400" height="48"/>
         <circle class="t-sonne" cx="48" cy="40" r="22"/>
         <path class="t-erde" d="M0 250 Q200 232 400 250 L400 300 L0 300 Z"/>
+        @@LANDSCHAFT@@
         @@MOLEKUELE@@
+        <g id="treib-teilchen"></g>
+        <g id="treib-statisch">
         <line class="pfeil-sonne fliess" x1="80" y1="52" x2="168" y2="236" marker-end="url(#spitze)"/>
         <line class="pfeil-warm fliess aus" x1="290" y1="238" x2="290" y2="156" marker-end="url(#spitze)"/>
         <line class="pfeil-warm raus fliess" x1="290" y1="96" x2="290" y2="22" marker-end="url(#spitze)"/>
         <line class="pfeil-rueck fliess" x1="210" y1="152" x2="210" y2="232" marker-end="url(#spitze)"/>
         @@MARKEN@@
+        </g>
       </svg>
-      <figcaption class="klein neben">Stark vereinfachtes Schema, nicht maßstäblich. Je dicker der Pfeil, desto mehr Wärme. Quelle: eigene Darstellung.</figcaption>
+      <p class="zaehler klein" id="treib-zaehler" hidden><span>Ins Weltall: <b id="z-raus">0</b></span><span>Zurück zur Erde: <b id="z-rueck">0</b></span><span id="z-text"></span></p>
+      <figcaption class="klein neben" id="treib-bildtext">Stark vereinfachtes Schema, nicht maßstäblich. Je dicker der Pfeil, desto mehr Wärme. Quelle: eigene Darstellung.</figcaption>
     </figure>
     <div class="treib-text">
       <div class="wahl-modus" role="group" aria-label="Modus wählen">
@@ -82,7 +88,13 @@ SEITE += """<main id="inhalt" class="fach-geo">
       </div>
       <p class="modus-text" data-modus="wenig"><b>Früher.</b> Das Sonnenlicht erwärmt die Erde. Die Erde strahlt Wärme ab. Ein Teil geht ins Weltall, ein Teil wird von Gasen wie CO₂ aufgenommen und zur Erde zurückgeschickt. So bleibt es im Mittel etwa 15 °C warm. Ohne diesen natürlichen Treibhauseffekt wäre es auf der Erde viel kälter.</p>
       <p class="modus-text" data-modus="mehr" hidden><b>Mehr Treibhausgase.</b> Verbrennen wir Kohle, Öl und Gas, gelangt mehr CO₂ in die Luft. Die Luft nimmt mehr Wärme auf und schickt mehr zur Erde zurück. Weniger Wärme gelangt ins Weltall. Die Erde wird wärmer.</p>
-      <ul class="beschr treib-liste">@@LEGENDE@@</ul>
+      <ul class="beschr treib-liste" id="leg-stat">@@LEGENDE@@</ul>
+      <ul class="beschr treib-liste" id="leg-sim" hidden>
+        <li><span class="p-sonne" aria-hidden="true"></span>Sonnenlicht</li>
+        <li><span class="p-warm" aria-hidden="true"></span>Wärmestrahlung</li>
+        <li><span class="p-gas" aria-hidden="true"></span>Treibhausgas-Molekül, zum Beispiel CO₂</li>
+      </ul>
+      <div class="steuerung" id="treib-steuer" hidden><button class="knopf" type="button" id="treib-pause">Pause</button></div>
     </div>
   </div>
   <div class="aufgabe">
@@ -107,7 +119,7 @@ SEITE += """<main id="inhalt" class="fach-geo">
 </main>
 <script src="thema.js" defer></script>
 """
-for k, v in {"MOLEKUELE": MOLEKUELE, "MARKEN": MARKEN, "LEGENDE": LEGENDE, "ZEILEN": zeilen}.items():
+for k, v in {"LANDSCHAFT": LANDSCHAFT, "MOLEKUELE": MOLEKUELE, "MARKEN": MARKEN, "LEGENDE": LEGENDE, "ZEILEN": zeilen}.items():
     SEITE = SEITE.replace("@@%s@@" % k, v)
 SEITE += FUSS
 open(os.path.join(ENTWURF, "klimawandel.html"), "w", encoding="utf-8").write(SEITE)

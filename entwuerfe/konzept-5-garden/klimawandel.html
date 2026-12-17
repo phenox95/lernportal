@@ -53,14 +53,19 @@
         <rect class="t-luft" x="0" y="100" width="400" height="48"/>
         <circle class="t-sonne" cx="48" cy="40" r="22"/>
         <path class="t-erde" d="M0 250 Q200 232 400 250 L400 300 L0 300 Z"/>
-        <g class="gas wenig" style="-webkit-transition-delay:0ms;transition-delay:0ms"><circle cx="40" cy="118" r="4.5"/></g><g class="gas wenig" style="-webkit-transition-delay:0ms;transition-delay:0ms"><circle cx="110" cy="126" r="4.5"/></g><g class="gas wenig" style="-webkit-transition-delay:0ms;transition-delay:0ms"><circle cx="190" cy="116" r="4.5"/></g><g class="gas wenig" style="-webkit-transition-delay:0ms;transition-delay:0ms"><circle cx="250" cy="128" r="4.5"/></g><g class="gas wenig" style="-webkit-transition-delay:0ms;transition-delay:0ms"><circle cx="360" cy="120" r="4.5"/></g><g class="gas mehr" style="-webkit-transition-delay:0ms;transition-delay:0ms"><circle cx="75" cy="130" r="4.5"/></g><g class="gas mehr" style="-webkit-transition-delay:60ms;transition-delay:60ms"><circle cx="150" cy="114" r="4.5"/></g><g class="gas mehr" style="-webkit-transition-delay:120ms;transition-delay:120ms"><circle cx="225" cy="124" r="4.5"/></g><g class="gas mehr" style="-webkit-transition-delay:180ms;transition-delay:180ms"><circle cx="290" cy="114" r="4.5"/></g><g class="gas mehr" style="-webkit-transition-delay:240ms;transition-delay:240ms"><circle cx="330" cy="130" r="4.5"/></g><g class="gas mehr" style="-webkit-transition-delay:300ms;transition-delay:300ms"><circle cx="20" cy="128" r="4.5"/></g><g class="gas mehr" style="-webkit-transition-delay:360ms;transition-delay:360ms"><circle cx="205" cy="132" r="4.5"/></g>
+        <path class="t-meer" d="M205 248 Q300 241 400 250 L400 262 L205 262 Z"/><path class="t-huegel" d="M0 252 Q70 232 140 248 Q175 255 215 250 L215 262 L0 262 Z"/><path class="t-baum" d="M40 246 L48 230 L56 246 Z M62 248 L69 234 L76 248 Z M150 250 L157 237 L164 250 Z"/>
+        <g class="gas wenig" data-x="40" data-y="124"><circle cx="40" cy="124" r="5.5"/></g><g class="gas wenig" data-x="110" data-y="130"><circle cx="110" cy="130" r="5.5"/></g><g class="gas wenig" data-x="190" data-y="120"><circle cx="190" cy="120" r="5.5"/></g><g class="gas wenig" data-x="250" data-y="130"><circle cx="250" cy="130" r="5.5"/></g><g class="gas wenig" data-x="340" data-y="122"><circle cx="340" cy="122" r="5.5"/></g><g class="gas mehr" data-x="75" data-y="112"><circle cx="75" cy="112" r="5.5"/></g><g class="gas mehr" data-x="150" data-y="134"><circle cx="150" cy="134" r="5.5"/></g><g class="gas mehr" data-x="225" data-y="112"><circle cx="225" cy="112" r="5.5"/></g><g class="gas mehr" data-x="290" data-y="118"><circle cx="290" cy="118" r="5.5"/></g><g class="gas mehr" data-x="365" data-y="136"><circle cx="365" cy="136" r="5.5"/></g><g class="gas mehr" data-x="20" data-y="134"><circle cx="20" cy="134" r="5.5"/></g><g class="gas mehr" data-x="205" data-y="138"><circle cx="205" cy="138" r="5.5"/></g>
+        <g id="treib-teilchen"></g>
+        <g id="treib-statisch">
         <line class="pfeil-sonne fliess" x1="80" y1="52" x2="168" y2="236" marker-end="url(#spitze)"/>
         <line class="pfeil-warm fliess aus" x1="290" y1="238" x2="290" y2="156" marker-end="url(#spitze)"/>
         <line class="pfeil-warm raus fliess" x1="290" y1="96" x2="290" y2="22" marker-end="url(#spitze)"/>
         <line class="pfeil-rueck fliess" x1="210" y1="152" x2="210" y2="232" marker-end="url(#spitze)"/>
         <circle class="m-nr" cx="70" cy="90" r="8.5"/><text class="m-nrt" x="70" y="90">1</text><circle class="m-nr" cx="330" cy="215" r="8.5"/><text class="m-nrt" x="330" y="215">2</text><circle class="m-nr" cx="372" cy="160" r="8.5"/><text class="m-nrt" x="372" y="160">3</text><circle class="m-nr" cx="175" cy="195" r="8.5"/><text class="m-nrt" x="175" y="195">4</text>
+        </g>
       </svg>
-      <figcaption class="klein neben">Stark vereinfachtes Schema, nicht maßstäblich. Je dicker der Pfeil, desto mehr Wärme. Quelle: eigene Darstellung.</figcaption>
+      <p class="zaehler klein" id="treib-zaehler" hidden><span>Ins Weltall: <b id="z-raus">0</b></span><span>Zurück zur Erde: <b id="z-rueck">0</b></span><span id="z-text"></span></p>
+      <figcaption class="klein neben" id="treib-bildtext">Stark vereinfachtes Schema, nicht maßstäblich. Je dicker der Pfeil, desto mehr Wärme. Quelle: eigene Darstellung.</figcaption>
     </figure>
     <div class="treib-text">
       <div class="wahl-modus" role="group" aria-label="Modus wählen">
@@ -69,7 +74,13 @@
       </div>
       <p class="modus-text" data-modus="wenig"><b>Früher.</b> Das Sonnenlicht erwärmt die Erde. Die Erde strahlt Wärme ab. Ein Teil geht ins Weltall, ein Teil wird von Gasen wie CO₂ aufgenommen und zur Erde zurückgeschickt. So bleibt es im Mittel etwa 15 °C warm. Ohne diesen natürlichen Treibhauseffekt wäre es auf der Erde viel kälter.</p>
       <p class="modus-text" data-modus="mehr" hidden><b>Mehr Treibhausgase.</b> Verbrennen wir Kohle, Öl und Gas, gelangt mehr CO₂ in die Luft. Die Luft nimmt mehr Wärme auf und schickt mehr zur Erde zurück. Weniger Wärme gelangt ins Weltall. Die Erde wird wärmer.</p>
-      <ul class="beschr treib-liste"><li><b>1</b> Sonnenlicht</li><li><b>2</b> Wärmestrahlung der Erde</li><li><b>3</b> Gase in der Luft nehmen Wärme auf</li><li><b>4</b> Wärme geht zur Erde zurück</li></ul>
+      <ul class="beschr treib-liste" id="leg-stat"><li><b>1</b> Sonnenlicht</li><li><b>2</b> Wärmestrahlung der Erde</li><li><b>3</b> Gase in der Luft nehmen Wärme auf</li><li><b>4</b> Wärme geht zur Erde zurück</li></ul>
+      <ul class="beschr treib-liste" id="leg-sim" hidden>
+        <li><span class="p-sonne" aria-hidden="true"></span>Sonnenlicht</li>
+        <li><span class="p-warm" aria-hidden="true"></span>Wärmestrahlung</li>
+        <li><span class="p-gas" aria-hidden="true"></span>Treibhausgas-Molekül, zum Beispiel CO₂</li>
+      </ul>
+      <div class="steuerung" id="treib-steuer" hidden><button class="knopf" type="button" id="treib-pause">Pause</button></div>
     </div>
   </div>
   <div class="aufgabe">
