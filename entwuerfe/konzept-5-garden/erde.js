@@ -39,8 +39,8 @@
   if (!v) return;
   var knopf = document.getElementById("erd-abspielen"), feld = document.getElementById("erd-film-regler"), r = document.getElementById("erd-film-zeit");
   var bild = document.getElementById("erd-film-bild");
-  v.removeAttribute("controls"); knopf.hidden = false; feld.hidden = false;
-  function ende() { bild.className = "erd-film-bild" + (v.duration && v.currentTime > v.duration - 0.35 ? " fertig" : ""); }
+  v.removeAttribute("controls"); bild.className += " js"; knopf.hidden = false; feld.hidden = false;
+  function ende() { bild.className = "erd-film-bild js" + (v.duration && v.currentTime > v.duration - 0.35 ? " fertig" : ""); }
   function stand() { if (v.duration) r.value = Math.round(v.currentTime / v.duration * 1000); ende(); }
   v.addEventListener("timeupdate", stand);
   v.addEventListener("ended", function () { r.value = 1000; ende(); knopf.textContent = "Noch einmal"; });
