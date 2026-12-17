@@ -34,16 +34,26 @@ kacheln = ""
 for z in ziele:
     mats = [p for p in projekte if z["nr"] in (p.get("bne") or []) and p["subject"] in ("Biologie", "Geografie")]
     mats.sort(key=lambda p: (p["subject"], p["grade"], p["title"]))
-    n = len(mats)
-    zahl = ("%d Material%s" % (n, "" if n == 1 else "ien")) if n else "Noch kein Material"
-    if mats:
-        liste = "".join('<li><a href="%s%s"><span class="bne-m-titel">%s</span><span class="klein neben"><span class="fach">%s</span>, %s</span></a></li>'
-                        % (PORTAL, e(p["path"]), e(stunden_titel(p)), e(p["subject"]), e(p["grade"])) for p in mats)
-        inner = '<ul class="bne-mats">%s</ul>' % liste
+    nb = len([p for p in mats if p["subject"] == "Biologie"])
+    ng = len(mats) - nb
+
+    def spalte(fach, kurz):
+        ms = [p for p in mats if p["subject"] == fach]
+        if not ms:
+            return '<div class="bne-fach" data-fach="%s"><h4>%s</h4><p class="klein neben">Noch kein Material.</p></div>' % (kurz, fach)
+        li = "".join('<li><a href="%s%s"><span class="bne-m-titel">%s</span><span class="klein neben">%s</span></a></li>'
+                     % (PORTAL, e(p["path"]), e(stunden_titel(p)), e(p["grade"])) for p in ms)
+        return '<div class="bne-fach" data-fach="%s"><h4>%s</h4><ul class="bne-mats">%s</ul></div>' % (kurz, fach, li)
+    inner = '<div class="bne-faecher">%s%s</div>' % (spalte("Biologie", "bio"), spalte("Geografie", "geo"))
+    if nb and ng:
+        zahl = '<span class="bne-z-bio">%d Bio</span><span class="bne-z-geo">%d Geo</span>' % (nb, ng)
+    elif nb or ng:
+        zahl = '<span class="bne-z-bio">%d %s</span>' % (nb or ng, "Bio" if nb else "Geo")
     else:
-        inner = '<p class="klein neben">Zu diesem Ziel gibt es noch kein Material.</p>'
-    kacheln += ('<li><a class="bne-kachel" href="#ziel-%d"><span class="bne-k-kopf">%s<span class="bne-nr">%d</span></span>'
-                '<span class="bne-k-name">%s</span><span class="bne-k-zahl klein">%s</span></a></li>' % (z["nr"], ikon(z["nr"]), z["nr"], e(z["kurz"]).replace("Geschlechtergleichheit", "Geschlechter&shy;gleichheit"), zahl))
+        zahl = "Noch nichts"
+    kacheln += ('<li><a class="bne-kachel%s" href="#ziel-%d" data-bio="%d" data-geo="%d"><span class="bne-k-kopf">%s<span class="bne-nr">%d</span></span>'
+                '<span class="bne-k-name">%s</span><span class="bne-k-zahl klein">%s</span></a></li>'
+                % ("" if mats else " leer", z["nr"], nb, ng, ikon(z["nr"]), z["nr"], e(z["kurz"]).replace("Geschlechtergleichheit", "Geschlechter&shy;gleichheit"), zahl))
     zeilen += ('<section class="bne-panel" id="ziel-%d" aria-labelledby="hz-%d"><p class="bne-kurz klein">Ziel %d: %s</p><h3 id="hz-%d">%s</h3>'
                '<p>%s</p>%s</section>' % (z["nr"], z["nr"], z["nr"], e(z["kurz"]), z["nr"], e(z["frage"]), e(z["bedeutung"]), inner))
 
@@ -69,7 +79,8 @@ SEITE += """<main id="inhalt" class="fach-bne">
   <p class="bne-satt"><b>Keine Moralpredigt:</b> Hier gibt es Fälle, Zahlen und zwei Seiten. Du darfst widersprechen.</p>
 </section>
 <section class="abschnitt rahmen" aria-labelledby="h-ziele">
-  <div class="abschnitt-kopf"><h2 id="h-ziele">Die 17 Ziele und das Material dazu</h2><p class="mass">Tippe auf ein Ziel. Dann siehst du die Frage dazu und die passenden Seiten.</p></div>
+  <div class="abschnitt-kopf"><h2 id="h-ziele">Die 17 Ziele und das Material dazu</h2><p class="mass">Tippe auf ein Ziel. Du siehst die Frage und das Material aus Biologie und Geografie. Blasse Kacheln haben noch nichts.</p></div>
+  <div class="f-themen bne-wahl" role="group" aria-label="Fach wählen"><button type="button" class="f-thema" data-f="alle" aria-pressed="true">Beide Fächer</button><button type="button" class="f-thema" data-f="bio" aria-pressed="false">Biologie</button><button type="button" class="f-thema" data-f="geo" aria-pressed="false">Geografie</button></div>
   <ul class="bne-kacheln">""" + kacheln + """</ul>
   <div class="bne-panels" id="bne-panels">""" + zeilen + """</div>
   <p class="klein neben bne-quelle">Ziele für nachhaltige Entwicklung (SDG) der Vereinten Nationen, Agenda 2030. Fragen und Kurztexte: eigene schülergerechte Fassung. Im RLP gehört das Thema zum übergreifenden Thema „Nachhaltige Entwicklung/Lernen in globalen Zusammenhängen“.</p>

@@ -25,6 +25,18 @@
       if (history.replaceState) history.replaceState(null, "", "#" + id);
     });
   }
+  var knoepfe = document.querySelectorAll(".bne-wahl .f-thema"), fachwahl = "alle";
+  function filtern() {
+    var k, i;
+    for (i = 0; i < knoepfe.length; i++) knoepfe[i].setAttribute("aria-pressed", knoepfe[i].getAttribute("data-f") === fachwahl ? "true" : "false");
+    for (i = 0; i < kacheln.length; i++) {
+      var n = fachwahl === "alle" ? Number(kacheln[i].getAttribute("data-bio")) + Number(kacheln[i].getAttribute("data-geo")) : Number(kacheln[i].getAttribute("data-" + fachwahl));
+      kacheln[i].className = "bne-kachel" + (Number(kacheln[i].getAttribute("data-bio")) + Number(kacheln[i].getAttribute("data-geo")) === 0 ? " leer" : (n === 0 ? " ausgeblendet" : ""));
+    }
+    var fs = document.querySelectorAll(".bne-fach");
+    for (i = 0; i < fs.length; i++) fs[i].hidden = !(fachwahl === "alle" || fs[i].getAttribute("data-fach") === fachwahl);
+  }
+  for (var q = 0; q < knoepfe.length; q++) knoepfe[q].addEventListener("click", function () { fachwahl = this.getAttribute("data-f"); filtern(); });
   var start = location.hash.slice(1);
   zeige(document.getElementById(start) && /^ziel-/.test(start) ? start : "ziel-1", false);
 })();
