@@ -139,15 +139,29 @@ ANZ = sum(1 for p in bauen.projekte if p["subject"] == "Biologie")
 LI, ACHSE, PUNKTE = lineal()
 PH_LISTE, PH_TEXTE = mitose()
 
+
+REISE = '<section class="reise" id="reise" aria-labelledby="h-reise">'
+REISE += '<div class="rahmen reise-kopf"><h2 id="h-reise">Zoome vom Menschen bis zur DNA</h2><p class="mass">Scrolle nach unten. Jeder Schritt macht 10-mal kleiner.</p></div>'
+REISE += '<div class="reise-spur" id="reise-spur"><div class="reise-buehne"><div class="rahmen reise-innen">'
+REISE += '<p class="reise-zahl" id="reise-zahl" aria-hidden="true">10⁰ m</p><div class="reise-bilder">'
+for i, (k, name, groesse, zehn, text, vergleich) in enumerate(STUFEN):
+    REISE += ('<div class="reise-szene" data-szene="%d"><div class="reise-zeich">%s</div><div class="reise-text"><h3>%s</h3>'
+              '<p class="groesse"><b>%s</b> (%s)</p><p>%s</p><p class="klein">%s</p></div></div>'
+              % (i, ZEICHNUNG[k], e(name), e(groesse), zehn, e(text), e(vergleich)))
+REISE += '</div><p class="reise-schritt klein" id="reise-schritt" aria-hidden="true">1 von 7</p></div></div></div></section>\n\n'
+
 SEITE = bauen.kopf("Biologie: Lernportal (Entwurf 5)", "Biologie, Klasse 7 bis 10: ein Größenlineal von der Zelle zur DNA, die Mitose als Animation und alle Themenfelder.", "bio")
 SEITE += """<main id="inhalt" class="fach-bio">
-<section class="titel rahmen" aria-labelledby="h-bio">
-  <div class="titel-text">
-    <div>
+<section class="fach-hero" aria-labelledby="h-bio">
+  <div class="rahmen fach-hero-innen">
+    <div class="fach-hero-text">
       <h1 id="h-bio">Biologie</h1>
-      <p class="lead" style="margin-top:1.25rem">Vom Menschen bis zur DNA, von der Zelle bis zu den Genen. %(anz)d Materialien für Klasse&nbsp;7 bis&nbsp;10.</p>
+      <p class="lead">Vom Menschen bis zur DNA, von der Zelle bis zu den Genen. %(anz)d Materialien für Klasse&nbsp;7 bis&nbsp;10.</p>
     </div>
-    <p class="neben mass">Zwei Lernmodule zum Ausprobieren, danach alle Themenfelder.</p>
+    <figure class="fach-hero-bild">
+      <img src="bilder/mitose-zwiebelwurzel.webp" alt="Zellen einer Zwiebelwurzel unter dem Mikroskop. Einige Zellen teilen sich gerade, ihre Chromosomen sind als dunkle Fäden zu sehen." width="1280" height="819">
+      <figcaption>Zwiebelwurzel unter dem Mikroskop. Foto: Josef Reischig, <a href="https://commons.wikimedia.org/wiki/File:Mitosis_(261_13)_Pressed;_root_meristem_of_onion_(cells_in_prophase,_metaphase,_anaphase,_telophase).jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 3.0, verkleinert.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -247,6 +261,8 @@ SEITE += """<main id="inhalt" class="fach-bio">
 </main>
 <script src="bio.js" defer></script>
 """ % {"anz": ANZ, "achse": ACHSE, "punkte": PUNKTE, "li": LI, "phl": PH_LISTE, "pht": PH_TEXTE, "themen": THEMEN, "marken_svg": marken_svg()}
+SEITE = SEITE.replace('<section class="abschnitt rahmen" aria-labelledby="h-lineal">', REISE + '<section class="abschnitt rahmen" aria-labelledby="h-lineal">', 1)
+SEITE = SEITE.replace('<script src="bio.js" defer></script>', '<script src="reise.js" defer></script>\n<script src="bio.js" defer></script>', 1)
 SEITE += FUSS
 open(os.path.join(ENTWURF, "biologie.html"), "w", encoding="utf-8").write(SEITE)
 print("biologie.html geschrieben.")

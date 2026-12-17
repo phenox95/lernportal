@@ -95,13 +95,16 @@ loesung_b = "Dorf B liegt bei %s m über dem Meer. Es wird überflutet, sobald d
 
 SEITE = bauen.kopf("Geografie: Lernportal (Entwurf 5)", "Geografie, Klasse 7 bis 10: Klimastreifen zum Aufbauen, eine Höhenlinien-Karte mit steigendem Meeresspiegel und alle Themenfelder.", "geo")
 SEITE += """<main id="inhalt" class="fach-geo">
-<section class="titel rahmen" aria-labelledby="h-geo">
-  <div class="titel-text">
-    <div>
+<section class="fach-hero" aria-labelledby="h-geo">
+  <div class="rahmen fach-hero-innen">
+    <div class="fach-hero-text">
       <h1 id="h-geo">Geografie</h1>
-      <p class="lead" style="margin-top:1.25rem">Von Karten und Klima bis zu Migration und Ressourcen. @@ANZ@@ Materialien für Klasse&nbsp;7 bis&nbsp;10.</p>
+      <p class="lead">Von Karten und Klima bis zu Migration und Ressourcen. @@ANZ@@ Materialien für Klasse&nbsp;7 bis&nbsp;10.</p>
     </div>
-    <p class="neben mass">Zwei Lernmodule zum Ausprobieren, danach alle Themenfelder.</p>
+    <figure class="fach-hero-bild">
+      <img src="bilder/start-aletsch.webp" alt="Blick aus einem Lärchenwald auf den Aletschgletscher in den Schweizer Alpen." width="1280" height="819">
+      <figcaption>Aletschgletscher, Schweiz. Foto: JoachimKohler-HB, <a href="https://commons.wikimedia.org/wiki/File:Aletschgletscher,_Aletschwald_und_Wannenh%C3%B6rner_(2017).jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0, verkleinert.</figcaption>
+    </figure>
   </div>
 </section>
 

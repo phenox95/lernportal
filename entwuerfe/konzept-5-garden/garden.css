@@ -535,3 +535,38 @@ body { caret-color: var(--color-ink); }
 .filter-feld label { display: block; margin-bottom: var(--space-xs); }
 .filter-feld select, .filter-feld input { width: 100%; min-height: 2.75rem; font: inherit; color: var(--color-ink); background: var(--color-paper); border: 2px solid var(--color-ink); border-radius: 0; padding: 0 var(--space-sm); }
 #material-liste li[hidden] { display: none; }
+
+/* 17 Größere Köpfe und Scroll-Reise */
+.start-hero-bild { display: block; width: 100%; height: 30rem; height: 54svh; min-height: 22rem; max-height: 44rem; object-fit: cover; }
+.start-hero-panel { position: relative; max-width: 46rem; margin-top: -7rem; padding: var(--space-xl) var(--space-xl) var(--space-lg); background: var(--color-paper); color: var(--color-ink); border-top: 4px solid var(--color-accent); }
+@media (max-width: 40em) { .start-hero-panel { margin-top: calc(var(--space-2xl) * -1); padding: var(--space-lg) var(--space-md); } }
+.start-hero-panel h1 { font-size: clamp(2.5rem, 6.5vw, 4.75rem); line-height: 1.02; margin-bottom: var(--space-md); }
+.start-hero .bildzeile { margin-top: var(--space-sm); }
+.fach-hero { background: var(--fach); color: var(--color-accent-ink); }
+.fach-hero-innen { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-lg) var(--space-xl); padding-top: var(--space-xl); padding-bottom: var(--space-xl); }
+@media (min-width: 62em) { .fach-hero-innen { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: end; } }
+.fach-hero h1 { font-size: clamp(3.5rem, 12vw, 8.5rem); line-height: 0.95; margin: 0 0 var(--space-md); color: var(--color-accent-ink); }
+.fach-hero .lead { color: var(--color-accent-ink); max-width: 28em; }
+.fach-hero-bild img { display: block; width: 100%; height: 18rem; object-fit: cover; }
+@media (min-width: 62em) { .fach-hero-bild img { height: 26rem; } }
+.fach-hero-bild figcaption { margin-top: var(--space-xs); font-size: var(--text-sm); line-height: 1.45; color: var(--color-accent-ink); }
+.fach-hero-bild a { color: var(--color-accent-ink); }
+.reise { background: var(--color-tinte); color: var(--color-tinte-ink); padding-top: var(--space-xl); }
+.reise h2, .reise h3 { color: var(--color-tinte-kopf); }
+.reise-kopf { padding-bottom: var(--space-lg); }
+.reise-szene { padding: var(--space-xl) 0; }
+.reise .zeich { stroke: var(--color-tinte-kopf); color: var(--color-tinte-kopf); max-width: 38rem; }
+.reise .zeich .fl { fill: var(--color-ink-2); }
+.reise .zeich .tx { fill: var(--color-accent-2); }
+.reise-zahl { display: none; }
+.reise-schritt { display: none; }
+.reise.js .reise-spur { height: 640vh; }
+.reise.js .reise-buehne { position: -webkit-sticky; position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.reise.js .reise-innen { position: relative; height: 100%; }
+.reise.js .reise-bilder { position: relative; height: 100%; }
+.reise.js .reise-szene { position: absolute; left: var(--gutter); right: var(--gutter); top: 0; bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-md); align-content: center; padding: var(--space-xl) 0 5rem; will-change: opacity; }
+.reise-zeich { -webkit-transform-origin: 50% 50%; transform-origin: 50% 50%; will-change: transform; }
+@media (min-width: 52em) { .reise.js .reise-szene { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-gap: var(--space-xl); -webkit-align-items: center; align-items: center; } }
+.reise.js .reise-zahl { display: block; position: absolute; z-index: 1; right: var(--gutter); top: var(--space-md); margin: 0; font-family: var(--font-display); font-size: clamp(2.5rem, 9vw, 6rem); line-height: 1; color: var(--color-tinte-kopf); }
+.reise.js .reise-schritt { display: block; position: absolute; left: var(--gutter); bottom: var(--space-lg); margin: 0; color: var(--color-tinte-ink); }
+.reise-text .groesse { color: var(--color-tinte-kopf); }

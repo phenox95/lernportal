@@ -192,21 +192,19 @@ def start(daten):
     seite = kopf("Lernportal Biologie und Geografie (Entwurf 5)",
                  "Material für Biologie und Geografie, Klasse 7 bis 10: Stunden, Lernmodule und Übungen.", "start")
     seite += """<main id="inhalt">
-<section class="titel rahmen" aria-labelledby="h-start">
-  <div class="titel-text">
-    <div>
+<section class="start-hero" aria-labelledby="h-start">
+  <img class="start-hero-bild" src="bilder/start-aletsch.webp" width="1280" height="853" alt="Blick aus einem Lärchenwald im Herbst auf den Aletschgletscher in den Schweizer Alpen. Im Hintergrund liegen schneebedeckte Berge.">
+  <div class="rahmen">
+    <div class="start-hero-panel">
       <h1 id="h-start">Biologie und Geografie zum Selbermachen.</h1>
-      <p class="lead" style="margin-top:1.25rem">Stunden, Übungen und Lernmodule für Klasse&nbsp;7 bis&nbsp;10.</p>
-    </div>
-    <form class="suche" action="%(p)salle/" role="search">
+      <p class="lead">Stunden, Übungen und Lernmodule für Klasse&nbsp;7 bis&nbsp;10.</p>
+      <form class="suche" action="%(p)salle/" role="search">
       <label for="q">Suche ein Thema</label>
       <div class="suche-zeile"><input id="q" name="q" type="search" placeholder="zum Beispiel Vulkan" autocomplete="off"><button class="knopf voll" type="submit">Suchen</button></div>
     </form>
+    </div>
+    <p class="bildzeile"><b>Der Aletschgletscher in der Schweiz.</b> Im Vordergrund wächst Lärchenwald, dahinter liegt das Eis. Wie hängen beides und das Klima zusammen? Foto: JoachimKohler-HB, <a href="https://commons.wikimedia.org/wiki/File:Aletschgletscher,_Aletschwald_und_Wannenh%%C3%%B6rner_(2017).jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0, verkleinert.</p>
   </div>
-  <figure class="foto">
-    <img src="bilder/start-aletsch.webp" width="1280" height="853" alt="Blick aus einem Lärchenwald im Herbst auf den Aletschgletscher in den Schweizer Alpen. Im Hintergrund liegen schneebedeckte Berge.">
-    <figcaption><b>Der Aletschgletscher in der Schweiz.</b> Im Vordergrund wächst Lärchenwald, dahinter liegt das Eis. Wie hängen beides und das Klima zusammen? Foto: JoachimKohler-HB, <a href="https://commons.wikimedia.org/wiki/File:Aletschgletscher,_Aletschwald_und_Wannenh%%C3%%B6rner_(2017).jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0, verkleinert.</figcaption>
-  </figure>
 </section>
 
 <div class="einstiege rahmen">
