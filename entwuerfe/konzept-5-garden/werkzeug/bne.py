@@ -30,6 +30,7 @@ def ikon(nr):
 
 
 zeilen = ""
+kacheln = ""
 for z in ziele:
     mats = [p for p in projekte if z["nr"] in (p.get("bne") or []) and p["subject"] in ("Biologie", "Geografie")]
     mats.sort(key=lambda p: (p["subject"], p["grade"], p["title"]))
@@ -41,9 +42,10 @@ for z in ziele:
         inner = '<ul class="bne-mats">%s</ul>' % liste
     else:
         inner = '<p class="klein neben">Zu diesem Ziel gibt es noch kein Material.</p>'
-    zeilen += ('<li><details class="bne-ziel"><summary><span class="bne-nr">%d</span><span class="bne-frage"><span class="bne-kurz klein">%s%s</span>%s</span>'
-               '<span class="bne-zahl klein">%s</span></summary><div class="bne-offen"><p>%s</p>%s</div></details></li>'
-               % (z["nr"], ikon(z["nr"]), e(z["kurz"]), e(z["frage"]), zahl, e(z["bedeutung"]), inner))
+    kacheln += ('<li><a class="bne-kachel" href="#ziel-%d"><span class="bne-k-kopf">%s<span class="bne-nr">%d</span></span>'
+                '<span class="bne-k-name">%s</span><span class="bne-k-zahl klein">%s</span></a></li>' % (z["nr"], ikon(z["nr"]), z["nr"], e(z["kurz"]).replace("Geschlechtergleichheit", "Geschlechter&shy;gleichheit"), zahl))
+    zeilen += ('<section class="bne-panel" id="ziel-%d" aria-labelledby="hz-%d"><p class="bne-kurz klein">Ziel %d: %s</p><h3 id="hz-%d">%s</h3>'
+               '<p>%s</p>%s</section>' % (z["nr"], z["nr"], z["nr"], e(z["kurz"]), z["nr"], e(z["frage"]), e(z["bedeutung"]), inner))
 
 SEITE = bauen.kopf("Nachhaltigkeit (BNE): Lernportal (Entwurf 5)", "17 Ziele der Vereinten Nationen mit Fragen und dem Material zu jedem Ziel.", "bne")
 SEITE += """<main id="inhalt" class="fach-bne">
@@ -68,10 +70,12 @@ SEITE += """<main id="inhalt" class="fach-bne">
 </section>
 <section class="abschnitt rahmen" aria-labelledby="h-ziele">
   <div class="abschnitt-kopf"><h2 id="h-ziele">Die 17 Ziele und das Material dazu</h2><p class="mass">Tippe auf ein Ziel. Dann siehst du die Frage dazu und die passenden Seiten.</p></div>
-  <ol class="bne-liste">""" + zeilen + """</ol>
+  <ul class="bne-kacheln">""" + kacheln + """</ul>
+  <div class="bne-panels" id="bne-panels">""" + zeilen + """</div>
   <p class="klein neben bne-quelle">Ziele für nachhaltige Entwicklung (SDG) der Vereinten Nationen, Agenda 2030. Fragen und Kurztexte: eigene schülergerechte Fassung. Im RLP gehört das Thema zum übergreifenden Thema „Nachhaltige Entwicklung/Lernen in globalen Zusammenhängen“.</p>
 </section>
 </main>
+<script src="bne.js" defer></script>
 """
 SEITE += FUSS
 open(os.path.join(ENTWURF, "bne.html"), "w", encoding="utf-8").write(SEITE)

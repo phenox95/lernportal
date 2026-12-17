@@ -707,3 +707,24 @@ a.kachel:active { background: var(--color-paper-3); }
 .f-sandwich li, .f-sprech li { padding: var(--space-sm) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
 .f-sandwich b, .f-sprech b { display: block; }
 .bne-ikon { display: inline-block; vertical-align: -0.5rem; margin-right: var(--space-sm); width: 2rem; height: 2rem; color: var(--color-ink); }
+
+/* 20 BNE-Kacheln */
+.bne-kacheln { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: var(--rule-hair) solid var(--color-rule-2); border-left: var(--rule-hair) solid var(--color-rule-2); }
+@media (min-width: 40em) { .bne-kacheln { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 64em) { .bne-kacheln { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.bne-kacheln li { border-right: var(--rule-hair) solid var(--color-rule-2); border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+.bne-kachel { display: block; min-height: 9.5rem; padding: var(--space-md); color: var(--color-ink); text-decoration: none; }
+.bne-kachel:hover { background: var(--color-paper-3); }
+.bne-kachel[aria-current="true"] { background: var(--color-ink); color: var(--color-paper); }
+.bne-kachel[aria-current="true"] .bne-ikon, .bne-kachel[aria-current="true"] .bne-k-zahl { color: var(--color-paper); }
+.bne-k-kopf { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; -webkit-align-items: flex-start; align-items: flex-start; margin-bottom: var(--space-md); }
+.bne-k-kopf .bne-ikon { width: 2.5rem; height: 2.5rem; margin: 0; vertical-align: top; }
+.bne-kachel .bne-nr { grid-row: auto; font-size: 1.25rem; line-height: 1.2; color: inherit; }
+.bne-k-name { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; hyphens: manual; -webkit-hyphens: manual; line-height: 1.15; overflow-wrap: break-word; }
+.bne-k-zahl { display: block; margin-top: var(--space-xs); color: var(--color-muted); }
+.bne-panels { margin-top: var(--space-xl); max-width: 52rem; }
+.bne-panel { padding: var(--space-lg) 0; border-top: 2px solid var(--color-ink); scroll-margin-top: var(--space-lg); }
+.bne-panel h3 { margin: 0 0 var(--space-sm); font-size: clamp(1.5rem, 3.5vw, 2.25rem); line-height: 1.15; }
+.bne-panel .bne-kurz { margin: 0 0 var(--space-xs); }
+.js-bne .bne-panel { display: none; }
+.js-bne .bne-panel.offen { display: block; }
