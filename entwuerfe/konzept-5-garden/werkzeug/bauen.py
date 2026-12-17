@@ -50,7 +50,8 @@ def stunden_titel(p):
 # ---------------------------------------------------------------------------
 NAV = [("index.html", "Start", "start"), ("biologie.html", "Biologie", "bio"), ("geografie.html", "Geografie", "geo"),
        ("materialien.html", "Material", "material"),
-       (PORTAL + "alle/", "Themen entdecken", "alle"), (PORTAL + "begriffe/", "Begriffe", "begriffe")]
+       ("bne.html", "Nachhaltigkeit", "bne"), ("nachrichten.html", "Nachrichten", "nachrichten"),
+       (PORTAL + "begriffe/", "Begriffe", "begriffe")]
 
 
 def kopf(seite_titel, beschreibung, seite):
