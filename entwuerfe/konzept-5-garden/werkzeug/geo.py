@@ -207,6 +207,7 @@ SEITE += """<main id="inhalt" class="fach-geo">
   </div>
   <ul class="zeilen themen">@@THEMEN@@</ul>
 </section>
+<section class="abschnitt kurz rahmen" aria-labelledby="h-test3d"><div class="abschnitt-kopf"><h2 id="h-test3d">Test: Bild in 3D</h2><p class="mass">Ein Erdschnitt, mit Blender gerendert. <a href="erdschnitt.html">Zum Schalenbau der Erde</a></p></div></section>
 </main>
 <script src="geo-daten.js" defer></script>
 <script src="geo.js" defer></script>

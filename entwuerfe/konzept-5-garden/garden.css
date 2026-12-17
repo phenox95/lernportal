@@ -746,3 +746,11 @@ a.kachel:active { background: var(--color-paper-3); }
 .bne-kachel.ausgeblendet .bne-ikon { opacity: 0.35; }
 .bne-wahl { display: none; }
 .js-bne .bne-wahl { display: -webkit-flex; display: flex; }
+
+/* 21 Test 3D Erdschnitt */
+.erd-raster { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-xl); -webkit-align-items: center; align-items: center; }
+@media (min-width: 52em) { .erd-raster { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
+.erd-bild { margin-top: 0; }
+.erd-bild .mikro-bild img { outline: 0; border-radius: 0; }
+.erd-liste { margin-top: var(--space-md); }
+.erd-liste .f-nr { font-size: 2rem; }
