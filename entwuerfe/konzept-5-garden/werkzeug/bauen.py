@@ -142,13 +142,21 @@ MODULE = [  # Texte für Schülerinnen und Schüler neu geschrieben (projects.js
 ]
 
 
+ICONS = {'cell': '<circle cx="12" cy="12" r="9.5"/><circle cx="10" cy="11" r="3"/><circle cx="16" cy="16" r="1"/><circle cx="16" cy="8" r="1"/>', 'leaf': '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/>', 'cycle': '<path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/>', 'heart': '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/>', 'cross': '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>', 'bolt': '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>', 'dna': '<path d="M7 3c0 6 10 6 10 9s-10 3-10 9"/><path d="M17 3c0 6-10 6-10 9s10 3 10 9"/><path d="M8.5 7h7"/><path d="M8.5 17h7"/>', 'tree': '<path d="M12 21V11"/><path d="m12 11-6-5"/><path d="m12 14 6-6"/><circle cx="6" cy="5" r="1.6"/><circle cx="18" cy="7" r="1.6"/><circle cx="12" cy="3.5" r="1.6"/>', 'mountain': '<path d="m8 3 4 8 5-5 5 15H2z"/>', 'exchange': '<path d="m17 3 4 4-4 4"/><path d="M3 7h18"/><path d="m7 21-4-4 4-4"/><path d="M21 17H3"/>', 'globe': '<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.8 2.7 4 5.9 4 9.5s-1.2 6.8-4 9.5c-2.8-2.7-4-5.9-4-9.5s1.2-6.8 4-9.5z"/>', 'scale': '<path d="M12 3v18"/><path d="M5 21h14"/><path d="M5 7h14"/><path d="m5 7-3 7a3.5 3.5 0 0 0 6 0z"/><path d="m19 7-3 7a3.5 3.5 0 0 0 6 0z"/>', 'drop': '<path d="M12 2.5S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.5 12 2.5z"/>', 'thermo': '<path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/>', 'network': '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="m12 7.5-6.2 9.2"/><path d="m12 7.5 6.2 9.2"/><path d="M7.5 19h9"/>', 'flag': '<path d="M5 22V3"/><path d="M5 4h13l-2 4 2 4H5"/>'}
+
+
+def symbol(name):
+    return ('<svg class="sym" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" '
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%s</svg>' % ICONS[name])
+
+
 def tf_liste(fach, n=4):
     """Die n Themenfelder mit den meisten Materialien, als Haarlinien-Liste."""
     k = sorted(felder[fach], key=lambda t: -anzahl(fach, t["nr"]))[:n]
     k.sort(key=lambda t: t["nr"])
     ziel = PORTAL + ("biologie/" if fach == "Biologie" else "geografie/")
-    return "".join('<li><a href="%s#tf-%s"><span class="nr">%s</span><span>%s</span></a></li>'
-                   % (ziel, t["nr"].replace(".", "-"), t["nr"], e(t["kurz"])) for t in k)
+    return "".join('<li><a href="%s#tf-%s"><span class="nr">%s</span>%s<span>%s</span></a></li>'
+                   % (ziel, t["nr"].replace(".", "-"), t["nr"], symbol(t["icon"]), e(t["kurz"])) for t in k)
 
 
 def einstieg(fach, klasse, text):

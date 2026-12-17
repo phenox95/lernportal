@@ -227,6 +227,8 @@ body { caret-color: var(--color-ink); }
 .einstieg .tfliste a { display: -webkit-flex; display: flex; padding: 0.55rem 0; text-decoration: none; color: var(--color-ink); }
 .einstieg .tfliste a:hover { text-decoration: underline; text-decoration-color: var(--color-accent); }
 .einstieg .tfliste .nr { min-width: 2.6rem; font-variant-numeric: lining-nums tabular-nums; color: var(--color-muted); }
+.einstieg .tfliste a { -webkit-align-items: center; align-items: center; }
+.einstieg .sym { -webkit-flex: none; flex: none; margin-right: var(--space-sm); color: var(--fach); }
 
 /* 9  Reihen: Fragen und Module ------------------------------------------------------- */
 .zeilen { list-style: none; padding: 0; border-top: var(--rule-hair) solid var(--color-rule-2); }
