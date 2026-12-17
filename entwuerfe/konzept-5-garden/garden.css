@@ -747,39 +747,41 @@ a.kachel:active { background: var(--color-paper-3); }
 .bne-wahl { display: none; }
 .js-bne .bne-wahl { display: -webkit-flex; display: flex; }
 
-/* 21 Test 3D Erdschnitt */
-.erd-raster { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-xl); -webkit-align-items: center; align-items: center; }
-@media (min-width: 52em) { .erd-raster { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
-.erd-bild { margin-top: 0; }
-.erd-bild .mikro-bild img { outline: 0; border-radius: 0; }
-.erd-liste { margin-top: var(--space-md); }
-.erd-liste .f-nr { font-size: 2rem; }
-.erd-stapel { overflow: hidden; }
-.erd-stapel .erd-hell { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; -webkit-transition: opacity 200ms ease-out; transition: opacity 200ms ease-out; }
-.erd-stapel .erd-hell.an { opacity: 1; }
+/* 21 Reise zum Erdmittelpunkt (Blender-Film und Bohrbilder) */
+.erd-raster { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-xl); max-width: 60rem; }
+@media (min-width: 52em) { .erd-raster { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.erd-film { margin: 0 0 var(--space-xl); max-width: 60rem; }
+.erd-film-bild { position: relative; overflow: hidden; }
+.erd-film-bild video { display: block; width: 100%; height: auto; background: var(--color-paper); }
+.erd-film-nr { position: absolute; -webkit-transform: translateX(-50%); transform: translateX(-50%); white-space: nowrap; font-size: var(--text-sm); font-weight: 700; color: var(--color-ink); -webkit-transition: opacity 200ms ease-out; transition: opacity 200ms ease-out; }
+.erd-film-nr b { display: inline-block; width: 1.6rem; height: 1.6rem; margin-right: 0.3rem; border: 2px solid var(--color-ink); border-radius: 50%; text-align: center; line-height: 1.35rem; background: var(--color-paper); }
+.erd-film-bild.js .erd-film-nr { opacity: 0; }
+.erd-film-bild.js.namen .erd-film-nr { opacity: 1; }
+.erd-stapel { display: none; position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.erd-film-bild.js .erd-stapel { display: block; opacity: 0; visibility: hidden; -webkit-transition: opacity 250ms ease-out, visibility 0s 250ms; transition: opacity 250ms ease-out, visibility 0s 250ms; }
+.erd-film-bild.js.bohren .erd-stapel { opacity: 1; visibility: visible; -webkit-transition: opacity 250ms ease-out; transition: opacity 250ms ease-out; }
+.erd-hell { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; -webkit-transition: opacity 200ms ease-out; transition: opacity 200ms ease-out; }
+.erd-hell[data-schicht="0"], .erd-hell.an { opacity: 1; }
 .erd-stapel button.mikro-nr { padding: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 0.9375rem; line-height: 1.65rem; }
-.erd-bohrung, .erd-kopf { display: none; position: absolute; left: 50%; }
-.erd-stapel.js .erd-bohrung, .erd-stapel.js .erd-kopf { display: block; }
-.erd-bohrung { top: 6.46%; width: 3px; margin-left: -1.5px; background: var(--color-paper); }
-.erd-kopf { width: 1.1rem; height: 1.1rem; margin: -0.55rem 0 0 -0.55rem; border-radius: 50%; background: var(--color-paper); border: 3px solid var(--color-ink); }
-.erd-regler { margin-bottom: var(--space-md); }
+.erd-bohrung, .erd-kopf { position: absolute; left: 50%; }
+.erd-bohrung { top: 9.6%; width: 3px; margin-left: -1.5px; background: var(--color-paper); }
+.erd-kopf { top: 9.6%; width: 1.1rem; height: 1.1rem; margin: -0.55rem 0 0 -0.55rem; border-radius: 50%; background: var(--color-paper); border: 3px solid var(--color-ink); }
+.erd-film-steuer { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-items: flex-end; align-items: flex-end; margin-top: var(--space-sm); }
+.erd-film-steuer[hidden] { display: none; }
+.erd-film-steuer .knopf.voll { margin: 0 var(--space-lg) var(--space-md) 0; }
+.erd-film-steuer .regler { -webkit-flex: 1 1 14rem; flex: 1 1 14rem; }
+.erd-unter { margin: 0 0 var(--space-sm); font-size: 1.5rem; }
 .erd-anzeige { margin: var(--space-xs) 0 0; min-height: 4.5rem; }
 .erd-km { display: block; font-family: var(--font-display); font-weight: 600; font-size: 2rem; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; }
 .erd-fakt { display: block; margin-top: var(--space-xs); color: var(--color-muted); }
+.erd-thermo { margin-top: var(--space-sm); }
+.erd-thermo[hidden] { display: none; }
+.erd-t-rohr { position: relative; display: block; height: 0.9rem; border: 2px solid var(--color-ink); border-radius: 0.5rem; overflow: hidden; }
+.erd-t-fuell { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: var(--color-warmpfeil); -webkit-transform-origin: left center; transform-origin: left center; -webkit-transform: scaleX(0.02); transform: scaleX(0.02); -webkit-transition: -webkit-transform 150ms ease-out; transition: transform 150ms ease-out; }
+.erd-t-skala { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; margin-top: 0.2rem; }
+.erd-liste { margin-top: 0; }
+.erd-liste .f-nr { font-size: 2rem; }
 .erd-liste li.an h3 { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 3px; text-underline-offset: 0.2em; }
 .erd-liste li.an .f-nr { color: var(--color-accent); }
-.erd-liste + .aufgabe { margin-top: var(--space-lg); }
-.erd-raster { -webkit-align-items: start; align-items: start; }
-@media (min-width: 52em) { .erd-bild { position: -webkit-sticky; position: sticky; top: var(--space-lg); } }
-.erd-film { margin: 0 0 var(--space-2xl); }
-.erd-film-bild { position: relative; max-width: 60rem; }
-.erd-film-bild video { display: block; width: 100%; height: auto; background: var(--color-paper); }
-.erd-film-nr { position: absolute; -webkit-transform: translateX(-50%); transform: translateX(-50%); white-space: nowrap; font-size: var(--text-sm); font-weight: 700; color: var(--color-ink); -webkit-transition: opacity 200ms ease-out; transition: opacity 200ms ease-out; }
-.erd-film-bild.js .erd-film-nr { opacity: 0; }
-.erd-film-nr b { display: inline-block; width: 1.6rem; height: 1.6rem; margin-right: 0.3rem; border: 2px solid var(--color-ink); border-radius: 50%; text-align: center; line-height: 1.35rem; background: var(--color-paper); }
-.erd-film-bild.js.fertig .erd-film-nr { opacity: 1; }
-.erd-film-steuer { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-items: flex-end; align-items: flex-end; max-width: 60rem; margin-top: var(--space-sm); }
-.erd-film-steuer .knopf.voll { margin: 0 var(--space-lg) var(--space-md) 0; }
-.erd-film-steuer .regler { -webkit-flex: 1 1 14rem; flex: 1 1 14rem; }
-.erd-unter { margin: 0 0 var(--space-xs); font-size: 1.5rem; }
+.erd-regler + .aufgabe, .aufgabe + .aufgabe { margin-top: var(--space-lg); }
 @media (max-width: 40em) { .erd-film-nr { font-size: 0; } .erd-film-nr b { font-size: 0.875rem; } }

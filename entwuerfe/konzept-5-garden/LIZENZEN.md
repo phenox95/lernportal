@@ -35,3 +35,5 @@ Lucide-Symbole der 17 BNE-Ziele (hand-coins, wheat, heart-pulse, graduation-cap,
 
 bilder/erde-0.webp bis erde-4.webp (Schicht hervorgehoben): eigenes Bild, mit Blender 5.3 (GPL, Ausgabe frei nutzbar) aus werkzeug/blender/erdschnitt.py gerendert. Kruste vergrößert dargestellt.
 bilder/erde-film.webm, erde-film.mp4, erde-film-start.webp: eigener Film, mit Blender aus werkzeug/blender/erde-film.py gerendert (100 Bilder, 24 fps), mit ffmpeg kodiert.
+
+Erdtextur der neuen Fassung: Küstenlinien aus Natural Earth ne_50m_land (gemeinfrei, https://www.naturalearthdata.com), eingefärbt mit werkzeug/blender/erdtextur.py. Film und Bohrbilder aus werkzeug/blender/erde-film.py (Modus film bzw. still).

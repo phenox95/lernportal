@@ -219,35 +219,36 @@ SCHALEN = [
     ("3", "Äußerer Kern", "flüssig", "bis 5.100 km Tiefe", "Flüssiges Eisen und Nickel. Es erzeugt das Magnetfeld der Erde."),
     ("4", "Innerer Kern", "fest", "bis 6.371 km Tiefe", "Etwa so heiß wie die Oberfläche der Sonne. Der hohe Druck hält ihn fest."),
 ]
-FILMPOS = [(20.6, 50.0), (53.4, 50.0), (78.2, 50.0), (91.5, 50.0)]
-SPOS = {"1": (18.8, 57.5), "2": (32, 33), "3": (40, 45), "4": (49.5, 49.5)}
+FILMPOS = [(19.4, 50.0), (53.6, 50.0), (79.4, 50.0), (93.2, 50.0)]
+NRPOS = [(54, 10.4), (54, 20), (54, 35.5), (54, 46.5)]
 ERDE = ('<section class="abschnitt rahmen" aria-labelledby="h-erde"><div class="abschnitt-kopf"><h2 id="h-erde">Reise zum Erdmittelpunkt</h2>'
-        '<p class="mass">Schau zu, wie sich die Erde öffnet und in ihre Schalen zerfällt. Danach bohrst du selbst in die Tiefe.</p></div>'
-        '<figure class="erd-film"><div class="erd-film-bild" id="erd-film-bild"><video id="erd-video" muted playsinline preload="metadata" controls poster="bilder/erde-film-start.webp" width="960" height="600" '
-        'aria-label="Film ohne Ton: Die Erde dreht sich herein. Ein Achtel ist herausgeschnitten. Dann gleiten Kruste, Mantel, äußerer Kern und innerer Kern auseinander und liegen nebeneinander, nach Größe geordnet.">'
+        '<p class="mass">Schau zu, wie die Erde sich öffnet und in ihre Schalen zerfällt. Am Ende bohrst du selbst in die Tiefe.</p></div>'
+        '<figure class="erd-film"><div class="erd-film-bild" id="erd-film-bild">'
+        '<video id="erd-video" muted playsinline preload="metadata" controls poster="bilder/erde-film-start.webp" width="960" height="540" '
+        'aria-label="Film ohne Ton: Die Erde dreht sich herein. Ein Achtel ist herausgeschnitten. Kruste, Mantel, äußerer Kern und innerer Kern gleiten auseinander, liegen kurz nebeneinander und setzen sich wieder zusammen.">'
         '<source src="bilder/erde-film.webm" type="video/webm"><source src="bilder/erde-film.mp4" type="video/mp4"></video>'
-        + "".join('<span class="erd-film-nr" style="left:%s%%;top:%s%%" aria-hidden="true"><b>%s</b>%s</span>' % (x, y + dy, n, t) for (x, y), dy, (n, t, *_) in zip(FILMPOS, (27, 27, 27, -12), SCHALEN))
-        + '</div><div class="erd-film-steuer"><button type="button" class="knopf voll" id="erd-abspielen" hidden>Abspielen</button>'
-        '<div class="regler" id="erd-film-regler" hidden><label for="erd-film-zeit"><b>Selbst zerlegen</b></label><input type="range" id="erd-film-zeit" min="0" max="1000" step="1" value="0"></div></div>'
-        '<figcaption class="bildzeile">Eigener Film, mit Blender gerendert, 4 Sekunden, ohne Ton. Die Größen der Schalen stimmen zueinander, nur die Kruste ist dicker.</figcaption></figure>'
-        '<h3 class="erd-unter">Bohre selbst</h3><p class="mass">Bohre mit dem Regler in die Tiefe. Die Schicht, in der du bist, leuchtet auf.</p>'
-        '<div class="erd-raster"><figure class="mikro erd-bild"><div class="mikro-bild erd-stapel" id="erd-stapel">'
-        '<img src="bilder/erde-0.webp" width="900" height="900" loading="lazy" '
-        'alt="Die Erde als Kugel, aus der ein Achtel herausgeschnitten ist. Im Schnitt sieht man eine dünne graue Kruste, einen dicken dunkelroten Mantel, einen orangen äußeren Kern und einen hellgelben inneren Kern in der Mitte.">'
-        + "".join('<img class="erd-hell" data-schicht="%d" src="bilder/erde-%d.webp" width="900" height="900" loading="lazy" alt="">' % (i, i) for i in range(1, 5))
+        + "".join('<span class="erd-film-nr" style="left:%s%%;top:%s%%" aria-hidden="true"><b>%s</b>%s</span>' % (x, y + dy, n, t) for (x, y), dy, (n, t, *_) in zip(FILMPOS, (30, 30, 30, -16), SCHALEN))
+        + '<div class="erd-stapel" id="erd-stapel">'
+        + "".join('<img class="erd-hell" data-schicht="%d" src="bilder/erde-%d.webp" width="960" height="540" loading="lazy" alt="">' % (i, i) for i in range(5))
         + '<span class="erd-bohrung" id="erd-bohrung" aria-hidden="true"></span><span class="erd-kopf" id="erd-kopf" aria-hidden="true"></span>'
-        + "".join('<button type="button" class="mikro-nr" data-schicht="%s" style="left:%s%%;top:%s%%" aria-label="Zu Schicht %s: %s">%s</button>' % (n, SPOS[n][0], SPOS[n][1], n, t, n) for n, t, *_ in SCHALEN)
-        + '</div><figcaption class="bildzeile">Eigenes Bild, mit Blender gerendert. Die Kruste ist dicker gezeichnet, als sie ist. Die Umrisse der Kontinente sind ausgedacht.</figcaption></figure>'
-        '<div><div class="regler erd-regler"><label for="erd-tiefe"><b>Tiefe</b></label><input type="range" id="erd-tiefe" min="0" max="6371" step="1" value="0">'
-        '<p class="erd-anzeige" id="erd-anzeige" aria-live="polite"><span class="erd-km">0 km</span></p></div>'
-        '<ol class="f-fragen erd-liste">' + "".join('<li data-schicht="%s"><span class="f-nr">%s</span><div><h3>%s</h3><p class="klein neben"><b>%s</b>, %s</p><p>%s</p></div></li>' % ((x[0],) + x) for x in SCHALEN) + '</ol>'
+        + "".join('<button type="button" class="mikro-nr" data-schicht="%s" style="left:%s%%;top:%s%%" aria-label="Zu Schicht %s: %s">%s</button>' % (n, NRPOS[i][0], NRPOS[i][1], n, t, n) for i, (n, t, *_) in enumerate(SCHALEN))
+        + '</div></div>'
+        '<div class="erd-film-steuer" id="erd-film-steuer" hidden><button type="button" class="knopf voll" id="erd-abspielen">Abspielen</button>'
+        '<div class="regler"><label for="erd-film-zeit"><b>Selbst zerlegen</b></label><input type="range" id="erd-film-zeit" min="0" max="1000" step="1" value="0"></div></div>'
+        '<figcaption class="bildzeile">Eigener Film, mit Blender gerendert, ohne Ton. Kontinente: Natural Earth (gemeinfrei). Die Größen der Schalen stimmen zueinander, nur die Kruste ist dicker.</figcaption></figure>'
+        '<div class="erd-raster"><div><h3 class="erd-unter">Bohre selbst</h3>'
+        '<div class="regler erd-regler"><label for="erd-tiefe"><b>Tiefe</b></label><input type="range" id="erd-tiefe" min="0" max="6371" step="1" value="0">'
+        '<p class="erd-anzeige" id="erd-anzeige" aria-live="polite"><span class="erd-km">0 km</span></p>'
+        '<div class="erd-thermo" id="erd-thermo-feld" hidden><span class="erd-t-rohr"><span class="erd-t-fuell" id="erd-thermo"></span></span>'
+        '<span class="erd-t-skala klein neben"><span>15 °C</span><span>6.000 °C</span></span><span class="klein neben">Schätzwerte, keine Messwerte.</span></div></div>'
         '<div class="aufgabe"><p><b>Aufgabe</b> <span class="niveau" title="Niveau: Mindest">●○○</span></p>'
         '<p><b>Ermittle</b> mit dem Regler, in welcher Tiefe das Erdinnere flüssig wird.</p>'
         '<details class="loesung"><summary>Lösung zeigen</summary><p>Ab etwa 2.900 km Tiefe. Dort beginnt der äußere Kern aus flüssigem Eisen und Nickel.</p></details></div>'
         '<div class="aufgabe"><p><b>Aufgabe</b> <span class="niveau" title="Niveau: Erweiterung">●●●</span></p>'
         '<p><b>Erkläre</b>, warum der innere Kern fest ist, obwohl er heißer ist als der flüssige äußere Kern.</p>'
-        '<details class="loesung"><summary>Lösung zeigen</summary><p>Im inneren Kern ist der Druck viel höher. Der hohe Druck presst das Eisen so stark zusammen, dass es trotz der Hitze nicht schmilzt. Im äußeren Kern ist der Druck kleiner, dort ist das Eisen flüssig.</p></details></div>'
-        '</div></div></section><script src="erde.js" defer></script>')
+        '<details class="loesung"><summary>Lösung zeigen</summary><p>Im inneren Kern ist der Druck viel höher. Der hohe Druck presst das Eisen so stark zusammen, dass es trotz der Hitze nicht schmilzt. Im äußeren Kern ist der Druck kleiner, dort ist das Eisen flüssig.</p></details></div></div>'
+        '<ol class="f-fragen erd-liste">' + "".join('<li data-schicht="%s"><span class="f-nr">%s</span><div><h3>%s</h3><p class="klein neben"><b>%s</b>, %s</p><p>%s</p></div></li>' % ((x[0],) + x) for x in SCHALEN) + '</ol>'
+        '</div></section><script src="erde.js" defer></script>')
 for k, v in {"ANZ": str(ANZ), "ERSTES": str(ERSTES), "LETZTES": str(LETZTES), "JAHRE": str(len(werte)), "RECTS": rects,
              "BAENDER": baender, "SCHICHTEN": schichten, "ACHSE_P": achse_p, "FLUT": flut, "LINIEN": linien, "KUESTE": D["kueste"], "BESCHR": beschr,
              "YPROFIL": str(H - 88), "YPROFIL_T": str(H - 88 - 3), "ORTE": orte_svg, "ORTE_LI": orte_li, "LEGENDE": legende,
