@@ -236,7 +236,7 @@ ERDE = ('<section class="abschnitt rahmen" aria-labelledby="h-erde"><div class="
         + '</div></div>'
         '<div class="erd-film-steuer" id="erd-film-steuer" hidden><button type="button" class="knopf voll" id="erd-abspielen">Abspielen</button>'
         '<div class="regler"><label for="erd-film-zeit"><b>Selbst zerlegen</b></label><input type="range" id="erd-film-zeit" min="0" max="1000" step="1" value="0"></div></div>'
-        '<figcaption class="bildzeile">Eigener Film, mit Blender gerendert, ohne Ton. Kontinente: Natural Earth (gemeinfrei). Die Größen der Schalen stimmen zueinander, nur die Kruste ist dicker.</figcaption></figure>'
+        '<figcaption class="bildzeile">Eigener Film, mit Blender gerendert, ohne Ton. Erdoberfläche: NASA Blue Marble (gemeinfrei). Gestein und Glut sind nachgebildet. Die Größen der Schalen stimmen zueinander, nur die Kruste ist dicker.</figcaption></figure>'
         '<div class="erd-raster"><div><h3 class="erd-unter">Bohre selbst</h3>'
         '<div class="regler erd-regler"><label for="erd-tiefe"><b>Tiefe</b></label><input type="range" id="erd-tiefe" min="0" max="6371" step="1" value="0">'
         '<p class="erd-anzeige" id="erd-anzeige" aria-live="polite"><span class="erd-km">0 km</span></p>'

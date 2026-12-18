@@ -33,7 +33,7 @@ Alle Fotos von Wikimedia Commons, verkleinert und als WebP gespeichert. Keine er
 
 Lucide-Symbole der 17 BNE-Ziele (hand-coins, wheat, heart-pulse, graduation-cap, scale, droplet, zap, briefcase, factory, arrow-up-down, building-2, recycle, thermometer, fish, trees, landmark, handshake): Lucide, ISC-Lizenz, https://lucide.dev. Keine UN-Symbole.
 
-bilder/erde-0.webp bis erde-4.webp (Schicht hervorgehoben): eigenes Bild, mit Blender 5.3 (GPL, Ausgabe frei nutzbar) aus werkzeug/blender/erdschnitt.py gerendert. Kruste vergrößert dargestellt.
-bilder/erde-film.webm, erde-film.mp4, erde-film-start.webp: eigener Film, mit Blender aus werkzeug/blender/erde-film.py gerendert (100 Bilder, 24 fps), mit ffmpeg kodiert.
+bilder/erde-0.webp bis erde-5.webp (Schicht hervorgehoben): eigenes Bild, mit Blender 5.3 (GPL, Ausgabe frei nutzbar) aus werkzeug/blender/erde-film.py (Modus still) gerendert. Kruste vergrößert dargestellt.
+bilder/erde-film.webm, erde-film.mp4, erde-film-start.webp: eigener Film, mit Blender aus werkzeug/blender/erde-film.py gerendert (204 Bilder, 24 fps), mit ffmpeg kodiert.
 
-Erdtextur der neuen Fassung: Küstenlinien aus Natural Earth ne_50m_land (gemeinfrei, https://www.naturalearthdata.com), eingefärbt mit werkzeug/blender/erdtextur.py. Film und Bohrbilder aus werkzeug/blender/erde-film.py (Modus film bzw. still).
+Erdoberfläche: NASA Visible Earth, Blue Marble „Whole world - land and oceans 12000.jpg“ (gemeinfrei, NASA Goddard Space Flight Center, https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans_12000.jpg), auf 3840 × 1920 Pixel verkleinert, nicht im Repo. Glanz und Relief der Kontinente: Maske aus Natural Earth ne_50m_land (gemeinfrei, https://www.naturalearthdata.com), eingefärbt mit werkzeug/blender/erdtextur.py. Film und Bohrbilder aus werkzeug/blender/erde-film.py (Modus film bzw. still).

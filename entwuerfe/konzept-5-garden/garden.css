@@ -49,6 +49,8 @@
   --color-accent-2: #C3DBA6;      /* helles Blatt, nur auf dunkler Tinte */
   --color-accent-ink: #F8F5EA;
   --color-geo: #1F5F7A;           /* Gewässerblau, Geografie */
+  --color-weltraum: #0A0D10;      /* dunkle Bühne des Erdfilms */
+  --color-weltraum-ink: #EEF2E4;
   --color-focus: #1F6A19;
   --color-moos: #E4EBD2;          /* Moostönung der Bänder */
   --color-tinte: #072311;         /* Band in grüner Tinte */
@@ -751,10 +753,10 @@ a.kachel:active { background: var(--color-paper-3); }
 .erd-raster { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-xl); max-width: 60rem; }
 @media (min-width: 52em) { .erd-raster { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .erd-film { margin: 0 0 var(--space-xl); max-width: 60rem; }
-.erd-film-bild { position: relative; overflow: hidden; }
-.erd-film-bild video { display: block; width: 100%; height: auto; background: var(--color-paper); }
-.erd-film-nr { position: absolute; -webkit-transform: translateX(-50%); transform: translateX(-50%); white-space: nowrap; font-size: var(--text-sm); font-weight: 700; color: var(--color-ink); -webkit-transition: opacity 200ms ease-out; transition: opacity 200ms ease-out; }
-.erd-film-nr b { display: inline-block; width: 1.6rem; height: 1.6rem; margin-right: 0.3rem; border: 2px solid var(--color-ink); border-radius: 50%; text-align: center; line-height: 1.35rem; background: var(--color-paper); }
+.erd-film-bild { position: relative; overflow: hidden; background: var(--color-weltraum); }
+.erd-film-bild video { display: block; width: 100%; height: auto; background: var(--color-weltraum); }
+.erd-film-nr { position: absolute; -webkit-transform: translateX(-50%); transform: translateX(-50%); white-space: nowrap; font-size: var(--text-sm); font-weight: 700; color: var(--color-weltraum-ink); -webkit-transition: opacity 200ms ease-out; transition: opacity 200ms ease-out; }
+.erd-film-nr b { display: inline-block; width: 1.6rem; height: 1.6rem; margin-right: 0.3rem; border: 2px solid var(--color-weltraum-ink); border-radius: 50%; text-align: center; line-height: 1.35rem; background: var(--color-weltraum); }
 .erd-film-nr.rechts { -webkit-transform: translateX(-90%); transform: translateX(-90%); }
 .erd-film-bild.js .erd-film-nr { opacity: 0; }
 .erd-film-bild.js.namen .erd-film-nr { opacity: 1; }
