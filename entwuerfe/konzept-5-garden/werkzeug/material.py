@@ -30,6 +30,10 @@ ART = {  # Art -> (Kurzname, Symbol)
 }
 
 
+# Stunden, die es im Entwurf schon im neuen Stil gibt
+NEU = {"biologie/klasse-9/gesundheit/allergie": "stunde-allergie.html"}
+
+
 def art_symbol(name):
     s = open(os.path.join(HIER, "lucide-art", name + ".svg"), encoding="utf-8").read()
     inner = re.search(r"<svg[^>]*>(.*)</svg>", s, re.S).group(1)
@@ -62,10 +66,10 @@ for fach in ("Biologie", "Geografie"):
             kurz, sym = ART.get(p["type"], (p["type"], "book-open"))
             reihe = titel(p["reihe"]) if p.get("reihe") else ""
             name = stunden_titel(p)
-            gruppen += ('<li data-fach="%s" data-klasse="%s" data-art="%s" data-text="%s"><a class="mat-zeile" href="%s%s">'
+            gruppen += ('<li data-fach="%s" data-klasse="%s" data-art="%s" data-text="%s"><a class="mat-zeile" href="%s">'
                         '<span class="mat-titel">%s</span>'
                         '<span class="mat-meta klein">%s<span>%s</span><span class="mat-klasse">%s</span></span></a></li>'
-                        % (e(fach), e(p["grade"]), e(kurz), e((name + " " + reihe).lower()), PORTAL, e(p["path"]),
+                        % (e(fach), e(p["grade"]), e(kurz), e((name + " " + reihe).lower()), NEU.get(p["path"].strip("/"), PORTAL + e(p["path"])),
                            e(name), art_symbol(sym), e(kurz), e(p["grade"].replace("Klasse ", "Kl. "))))
         gruppen += "</ul></div>"
     gruppen += "</section>"
