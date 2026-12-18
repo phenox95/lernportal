@@ -221,7 +221,8 @@ SCHALEN = [
     ("5", "Innerer Kern", "fest", "bis 6.371 km Tiefe", "Etwa so heiß wie die Oberfläche der Sonne. Der hohe Druck hält ihn fest."),
 ]
 FILMPOS = [(13.2, 50.0), (40.0, 50.0), (65.5, 50.0), (85.7, 50.0), (96.8, 50.0)]
-NRPOS = [(54.5, 9.8), (45.5, 12.8), (54.5, 21), (54.5, 35.5), (54.5, 46.5)]
+NRPOS = [(80, 10), (80, 23), (80, 36), (80, 49), (80, 62)]   # Zahlen in einer Spalte rechts neben der Erde
+ZIEL = [(52, 10.3), (52, 12.6), (52, 21), (52, 35.5), (52, 46.5)]   # Punkt in der Schicht, auf den die Linie zeigt
 ERDE = ('<section class="abschnitt rahmen" aria-labelledby="h-erde"><div class="abschnitt-kopf"><h2 id="h-erde">Reise zum Erdmittelpunkt</h2>'
         '<p class="mass">Schau zu, wie die Erde sich öffnet und in ihre Schalen zerfällt. Am Ende bohrst du selbst in die Tiefe.</p></div>'
         '<figure class="erd-film"><div class="erd-film-bild" id="erd-film-bild">'
@@ -232,7 +233,10 @@ ERDE = ('<section class="abschnitt rahmen" aria-labelledby="h-erde"><div class="
         + '<div class="erd-stapel" id="erd-stapel">'
         + "".join('<img class="erd-hell" data-schicht="%d" src="bilder/erde-%d.webp" width="960" height="540" loading="lazy" alt="">' % (i, i) for i in range(6))
         + '<span class="erd-bohrung" id="erd-bohrung" aria-hidden="true"></span><span class="erd-kopf" id="erd-kopf" aria-hidden="true"></span>'
-        + "".join('<button type="button" class="mikro-nr" data-schicht="%s" style="left:%s%%;top:%s%%" aria-label="Zu Schicht %s: %s">%s</button>' % (n, NRPOS[i][0], NRPOS[i][1], n, t, n) for i, (n, t, *_) in enumerate(SCHALEN))
+        + '<svg class="erd-linien" viewBox="0 0 960 540" aria-hidden="true">'
+        + "".join('<line x1="%s" y1="%s" x2="%s" y2="%s"/><circle cx="%s" cy="%s" r="4"/>' % (zx * 9.6, zy * 5.4, nx * 9.6 - 16, ny * 5.4, zx * 9.6, zy * 5.4) for (zx, zy), (nx, ny) in zip(ZIEL, NRPOS))
+        + '</svg>'
+        + "".join('<button type="button" class="mikro-nr" data-schicht="%s" style="left:%s%%;top:%s%%" aria-label="Zu Schicht %s: %s">%s</button><span class="erd-name" style="left:%s%%;top:%s%%" aria-hidden="true">%s</span>' % (n, NRPOS[i][0], NRPOS[i][1], n, t, n, NRPOS[i][0], NRPOS[i][1], t) for i, (n, t, *_) in enumerate(SCHALEN))
         + '</div></div>'
         '<div class="erd-film-steuer" id="erd-film-steuer" hidden><button type="button" class="knopf voll" id="erd-abspielen">Abspielen</button>'
         '<div class="regler"><label for="erd-film-zeit"><b>Selbst zerlegen</b></label><input type="range" id="erd-film-zeit" min="0" max="1000" step="1" value="0"></div></div>'

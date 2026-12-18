@@ -20,7 +20,7 @@ def gestein(name, nr, c1, c2, c3, scale, distort, emis, bump, detail=8):
     fein = n.new("ShaderNodeTexNoise"); fein.inputs["Scale"].default_value = scale * 9; fein.inputs["Detail"].default_value = 4
     l.new(tc.outputs["Object"], fein.inputs["Vector"])
     r = n.new("ShaderNodeValToRGB"); cr = r.color_ramp
-    g = lambda c: tuple(0.13 * x if DIM(nr) else x for x in c)
+    g = lambda c: tuple(0.34 * x if DIM(nr) else x for x in c)
     cr.elements[0].position, cr.elements[0].color = 0.3, g(c1) + (1,)
     cr.elements[1].position, cr.elements[1].color = 0.72, g(c3) + (1,)
     cr.elements.new(0.5).color = g(c2) + (1,)
@@ -29,7 +29,7 @@ def gestein(name, nr, c1, c2, c3, scale, distort, emis, bump, detail=8):
     ad = n.new("ShaderNodeMath"); ad.operation = "ADD"; l.new(nz.outputs["Fac"], ad.inputs[0]); l.new(mx.outputs[0], ad.inputs[1])
     l.new(ad.outputs[0], r.inputs["Fac"]); l.new(r.outputs["Color"], bsdf.inputs["Base Color"])
     if emis:
-        ef = 0.03 if DIM(nr) else (1.6 if HELL == nr else 1.0)
+        ef = 0.12 if DIM(nr) else (1.6 if HELL == nr else 1.0)
         er = n.new("ShaderNodeMapRange"); er.inputs[1].default_value = 0.42; er.inputs[2].default_value = 0.75; er.inputs[3].default_value = emis[0] * ef; er.inputs[4].default_value = emis[1] * ef
         l.new(ad.outputs[0], er.inputs[0])
         l.new(r.outputs["Color"], bsdf.inputs["Emission Color"]); l.new(er.outputs[0], bsdf.inputs["Emission Strength"])
@@ -54,7 +54,7 @@ def mat_erde():
     img = n.new("ShaderNodeTexImage"); img.image = bpy.data.images.load(TEX); img.extension = "REPEAT"; img.interpolation = "Cubic"
     l.new(cmb.outputs[0], img.inputs[0])
     if DIM(1):
-        hs = n.new("ShaderNodeHueSaturation"); hs.inputs["Value"].default_value = 0.45; hs.inputs["Saturation"].default_value = 0.5
+        hs = n.new("ShaderNodeHueSaturation"); hs.inputs["Value"].default_value = 0.75; hs.inputs["Saturation"].default_value = 0.5
         l.new(img.outputs["Color"], hs.inputs["Color"]); l.new(hs.outputs["Color"], bsdf.inputs["Base Color"])
     else:
         l.new(img.outputs["Color"], bsdf.inputs["Base Color"])
@@ -91,7 +91,7 @@ def mat_luft():
     geo = n.new("ShaderNodeNewGeometry"); inv = n.new("ShaderNodeMath"); inv.operation = "SUBTRACT"; inv.inputs[0].default_value = 1
     l.new(geo.outputs["Backfacing"], inv.inputs[1]); fm = n.new("ShaderNodeMath"); fm.operation = "MULTIPLY"
     l.new(pw.outputs[0], fm.inputs[0]); l.new(inv.outputs[0], fm.inputs[1])
-    em = n.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (0.35, 0.6, 1.0, 1); em.inputs["Strength"].default_value = 0 if DIM(1) else 1.2
+    em = n.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (0.35, 0.6, 1.0, 1); em.inputs["Strength"].default_value = 0.9 if DIM(1) else 1.2
     tr = n.new("ShaderNodeBsdfTransparent"); ad = n.new("ShaderNodeAddShader"); mix = n.new("ShaderNodeMixShader")
     l.new(fm.outputs[0], mix.inputs[0]); l.new(tr.outputs[0], mix.inputs[1]); l.new(em.outputs[0], mix.inputs[2]); l.new(mix.outputs[0], out.inputs[0])
     return m
