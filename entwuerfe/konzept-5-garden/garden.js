@@ -156,7 +156,16 @@
     document.head.appendChild(sc);
   }
 
-  function bauen() { felder(); lesemodus(); leiste(); nachladen(); }
+  /* Seitenkopf: Fach aus dem Pfad oben ablesen (Biologie oder Geografie), für Farbmarke und Linie */
+  function seitenfach() {
+    var a = document.querySelector(".titel > p a[href]");
+    if (!a) return;
+    var h = a.getAttribute("href");
+    if (/biologie/.test(h)) document.documentElement.setAttribute("data-seitenfach", "bio");
+    else if (/geografie/.test(h)) document.documentElement.setAttribute("data-seitenfach", "geo");
+  }
+
+  function bauen() { seitenfach(); felder(); lesemodus(); leiste(); nachladen(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bauen);
   else bauen();
 })();

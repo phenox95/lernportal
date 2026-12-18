@@ -1514,3 +1514,37 @@ html[data-lineal="an"] .gl-lineal { display: block; }
 .hp-stimme .knopf { margin-left: 0; margin-right: var(--space-md); min-width: 16em; text-align: left; }
 .hp-knopf[aria-pressed="true"] { background: var(--color-marker); text-decoration: none; padding-left: var(--space-xs); }
 .hp-text { max-width: 38em; padding: var(--space-lg); background: var(--color-paper-2); font-size: var(--text-lead); line-height: 1.7; margin-bottom: var(--space-md); }
+
+/* 34  Schärfung (18.12.): ein Seitenkopf für alle Unterseiten, kräftigere Linien,
+   weniger Leerraum, dunklerer Fließtext. Zum Zurücknehmen nur diesen Abschnitt löschen. */
+body { color: var(--color-ink); }
+.neben { color: var(--color-ink-2); }
+.klein.neben, .bildzeile, .foto figcaption { color: var(--color-muted); }
+
+/* Seitenkopf der Unterseiten */
+.titel { position: relative; padding-top: var(--space-lg); padding-bottom: var(--space-xl); }
+.titel::after { content: ""; position: absolute; left: var(--gutter); right: var(--gutter); bottom: 0; border-top: 2px solid var(--color-ink); }
+.titel > p:first-child { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin-bottom: var(--space-sm);
+  font-weight: 700; color: var(--color-ink-2); }
+.titel > p:first-child::before { content: ""; -webkit-flex: 0 0 auto; flex: 0 0 auto; width: 0.75rem; height: 0.75rem; margin-right: var(--space-xs); background: var(--color-ink); }
+html[data-seitenfach="bio"] .titel > p:first-child::before { background: var(--color-accent); }
+html[data-seitenfach="geo"] .titel > p:first-child::before { background: var(--color-geo); }
+html[data-seitenfach="bio"] .titel::after { border-top-color: var(--color-accent); }
+html[data-seitenfach="geo"] .titel::after { border-top-color: var(--color-geo); }
+.titel > p:first-child a { color: inherit; }
+.titel h1 { font-size: clamp(2.5rem, 5.5vw, 3.75rem); letter-spacing: -0.02em; }
+.titel .lead { margin-top: var(--space-md) !important; color: var(--color-ink); }
+.titel-text > div + *, .titel-text > div + aside { padding-top: var(--space-sm); border-top: 2px solid var(--color-ink); }
+.lm-g-legende > p:first-child b { display: block; margin-bottom: 0.25rem; }
+
+/* Abschnitte: klare Linie oben, weniger Luft */
+.abschnitt { padding-top: var(--space-2xl); padding-bottom: var(--space-2xl); }
+@media (min-width: 52em) { .abschnitt { padding-top: 5rem; padding-bottom: 5rem; } }
+.abschnitt::before { border-top: 2px solid var(--color-ink); }
+.titel + .abschnitt::before, .titel + section::before { display: none; }
+.titel + .abschnitt, .titel + section.abschnitt { padding-top: var(--space-xl); }
+.abschnitt-kopf { margin-bottom: var(--space-lg); }
+.abschnitt-kopf > p, .abschnitt-kopf > div > p { color: var(--color-ink-2); }
+
+/* Kopfzeile: aktiver Menüpunkt deutlicher */
+.hauptnav a[aria-current="page"] { text-decoration-thickness: 3px; text-decoration-color: var(--color-accent); }
