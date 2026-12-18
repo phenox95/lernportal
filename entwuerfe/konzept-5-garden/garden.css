@@ -60,7 +60,7 @@
   --color-mast: #F2E3A0;
   --color-nase: #FCE9E2;
   --color-reiz: #A8452E;
-  --color-medi: #1F5F7A; --color-wiese-halm: #6E8F2E; --color-himmel-oben: #B9D4E3; --color-sonne-hell: #F6E3A1; --color-ferne: #B7CDB0; --color-wiese-dunkel: #5E8A4E; --color-weiss-bluete: #FBFAF4;
+  --color-medi: #1F5F7A; --color-wiese-halm: #6E8F2E; --color-haar: #6B4A2F; --color-figur-rand: #7A8A78; --color-himmel-oben: #B9D4E3; --color-sonne-hell: #F6E3A1; --color-ferne: #B7CDB0; --color-wiese-dunkel: #5E8A4E; --color-weiss-bluete: #FBFAF4;
   --color-focus: #1F6A19;
   --color-moos: #E4EBD2;          /* Moostönung der Bänder */
   --color-tinte: #072311;         /* Band in grüner Tinte */
@@ -1112,3 +1112,8 @@ a.kachel:hover { border: 0; padding: var(--space-md) var(--space-md) var(--space
 @media (prefers-reduced-motion: reduce) { .pr-film-an .pr-halm, .pr-film-an .pr-schub { -webkit-animation: none; animation: none; } .pr-schub { opacity: 1; } }
 .pr-wiese .t-name-bg { fill: var(--color-paper); }
 .pr-wiese .t-name { font-weight: 700; }
+/* Figuren ohne schwarze Ränder (Felix 18.12.) */
+.pr-wiese .f-haut, .pr-wiese .f-shirt, .pr-wiese .f-hose { stroke: var(--color-figur-rand); stroke-width: 1.5; }
+.pr-wiese .f-arm-rand { fill: none; stroke: var(--color-figur-rand); stroke-width: 10; stroke-linecap: round; }
+.pr-wiese .f-arm { stroke: var(--color-haut); stroke-width: 7; }
+.pr-wiese .f-haar { fill: var(--color-haar); }

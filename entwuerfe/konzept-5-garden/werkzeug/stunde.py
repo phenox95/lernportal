@@ -44,7 +44,7 @@ def liegend(x, name):
     return ('<g transform="translate(%d 0)">'
             '<path class="f-hose" d="M96 296 L142 280 L178 300 L172 308 L140 292 L100 308Z"/>'
             '<path class="f-shirt" d="M18 286 Q24 278 40 278 L100 280 Q106 296 100 308 L36 308 Q20 306 18 296Z"/>'
-            '<path class="f-arm" d="M30 282 Q6 262 -6 280 Q-8 290 2 292"/>'
+            '<path class="f-arm-rand" d="M30 282 Q6 262 -6 280 Q-8 290 2 292"/><path class="f-arm" d="M30 282 Q6 262 -6 280 Q-8 290 2 292"/>'
             '<circle class="f-haut" cx="4" cy="290" r="17"/>'
             '<path class="f-haar" d="M-12 284 Q-6 268 12 272 Q4 276 0 286Z"/>'
             '<text x="80" y="345" text-anchor="middle">%s</text></g>' % (x, name))
