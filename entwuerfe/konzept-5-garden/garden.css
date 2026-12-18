@@ -60,7 +60,7 @@
   --color-mast: #F2E3A0;
   --color-nase: #FCE9E2;
   --color-reiz: #A8452E;
-  --color-medi: #1F5F7A; --color-wiese-halm: #6E8F2E; --color-haar: #6B4A2F; --color-figur-rand: #7A8A78; --color-himmel-oben: #B9D4E3; --color-sonne-hell: #F6E3A1; --color-ferne: #B7CDB0; --color-wiese-dunkel: #5E8A4E; --color-weiss-bluete: #FBFAF4;
+  --color-medi: #1F5F7A; --color-wiese-halm: #6E8F2E; --color-lm-zelle: #F3DFA6; --color-lm-zelle-rand: #5B4A1E; --color-lm-kern: #C98B5A; --color-lm-myelin: #FBFAF4; --color-lm-myelin-rand: #7A8A78; --color-lm-haut: #F3D6B8; --color-lm-haut-rand: #9A6B4C; --color-lm-muskel: #E7B0A2; --color-lm-muskel-rand: #8E3B2C; --color-lm-zns: #DCE6D2; --color-lm-zns-rand: #5E8A4E; --color-haar: #6B4A2F; --color-figur-rand: #7A8A78; --color-himmel-oben: #B9D4E3; --color-sonne-hell: #F6E3A1; --color-ferne: #B7CDB0; --color-wiese-dunkel: #5E8A4E; --color-weiss-bluete: #FBFAF4;
   --color-focus: #1F6A19;
   --color-moos: #E4EBD2;          /* Moostönung der Bänder */
   --color-tinte: #072311;         /* Band in grüner Tinte */
@@ -1118,3 +1118,124 @@ a.kachel:hover { border: 0; padding: var(--space-md) var(--space-md) var(--space
 .pr-wiese .f-arm-rand { fill: none; stroke: var(--color-figur-rand); stroke-width: 10; stroke-linecap: round; }
 .pr-wiese .f-arm { stroke: var(--color-haut); stroke-width: 7; }
 .pr-wiese .f-haar { fill: var(--color-haar); }
+
+/* 26 Lernmodul (18.12.): Vorlage Bio 9 Nervenzelle. Material als Fläche, Aufgaben mit Niveau, Tippen statt Ziehen */
+.lm-g-legende { -webkit-align-self: end; align-self: end; max-width: 26rem; }
+.lm-g-legende p { margin: 0 0 var(--space-xs); }
+.lm-g-zwei { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-xl); }
+@media (min-width: 52em) { .lm-g-zwei { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); -webkit-align-items: start; align-items: start; } }
+.lm-g-phase { margin: 0 0 var(--space-xs); font-weight: 700; color: var(--color-muted); }
+.lm-g-impuls { margin: 0; padding: var(--space-md); background: var(--color-paper-2); }
+.lm-g-impuls svg { display: block; width: 100%; max-height: 26rem; }
+.lm-g-impuls text, .lm-g-bild text { font-family: var(--font-body); fill: var(--color-ink); }
+.lm-g-impuls figcaption, .lm-g-material figcaption { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
+.lm-g-frage { margin-top: var(--space-lg); }
+.lm-g-frage label { display: block; }
+.lm-g-schreib { display: block; width: 100%; margin: var(--space-xs) 0 0; padding: var(--space-sm); border: 0; border-bottom: 2px solid var(--color-ink); background: var(--color-druck-papier); font: inherit; line-height: 2; color: var(--color-ink); resize: vertical; }
+.lm-g-material { margin: 0 0 var(--space-xl); padding: var(--space-md) var(--space-lg) var(--space-lg); background: var(--color-paper-2); }
+.lm-g-mkopf { margin: 0 0 var(--space-sm); }
+.lm-g-mkopf b { display: inline-block; min-width: 2.5rem; margin-right: var(--space-xs); padding: 2px var(--space-xs); background: var(--color-ink); color: var(--color-paper); text-align: center; }
+.lm-g-bild svg { display: block; width: 100%; height: auto; }
+.lm-g-foto { display: block; width: 100%; height: auto; }
+.lm-g-mtext { max-width: 40em; }
+.lm-g-mliste { margin: var(--space-sm) 0 0; padding-left: var(--space-lg); }
+.lm-g-teil, .lm-g-tap { cursor: pointer; }
+.lm-g-tap { fill: none; stroke: transparent; }
+.lm-g-teil.an > *:not(.lm-g-tap) { stroke: var(--color-accent); }
+.lm-g-teil.an circle, .lm-g-teil.an rect, .lm-g-teil.an path:not(.lm-g-tap) { stroke-width: 6; }
+.lm-g-unter { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-md); margin-top: var(--space-md); }
+@media (min-width: 52em) { .lm-g-unter { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.lm-g-info { min-height: 7rem; padding: var(--space-sm) var(--space-md); background: var(--color-paper); }
+.lm-g-info h3 { margin: 0; font-size: 1.5rem; }
+.lm-g-info .silben { margin: 0 0 var(--space-xs); color: var(--color-muted); }
+.lm-g-info p { margin: 0; }
+.lm-g-teilknoepfe { list-style: none; margin: 0; padding: 0; display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; }
+.lm-g-teilknopf, .lm-g-karte, .lm-g-ziel, .lm-g-jn { min-height: 3rem; margin: 0 var(--space-xs) var(--space-xs) 0; padding: var(--space-xs) var(--space-md); border: 2px solid var(--color-ink); border-radius: 0; background: var(--color-paper); font: inherit; color: var(--color-ink); text-align: left; cursor: pointer; }
+.lm-g-teilknopf[aria-pressed="true"], .lm-g-karte[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
+.lm-g-teilknopf.gesehen::after { content: " ✓"; }
+.lm-g-karte[disabled] { border-style: dashed; border-color: var(--color-paper-3); color: var(--color-muted); text-decoration: line-through; cursor: default; }
+.lm-g-aufgaben { max-width: 52rem; }
+.lm-g-aufgabe { margin: 0 0 var(--space-xl); }
+.lm-g-kopf { display: -webkit-flex; display: flex; -webkit-align-items: baseline; align-items: baseline; margin: 0 0 var(--space-xs); padding-top: var(--space-sm); border-top: 2px solid var(--color-ink); }
+.lm-g-kopf b { margin-right: var(--space-md); font-family: var(--font-display); font-size: 1.35rem; color: var(--color-ink); }
+.lm-g-niveau { letter-spacing: 0.15em; color: var(--color-ink); }
+.lm-g-auftrag { margin: 0 0 var(--space-xs); font-size: 1.125rem; }
+.lm-g-teile { list-style: none; margin: 0 0 var(--space-sm); padding: 0; font-size: 1.125rem; }
+.lm-g-teile li { margin: 0 0 var(--space-xs); }
+.lm-g-hilfe { margin: var(--space-sm) 0; padding: var(--space-sm) var(--space-md); background: var(--color-paper-2); }
+.lm-g-hilfe-titel { margin: 0 0 4px; font-weight: 700; }
+.lm-g-hilfe ul { margin: 0; padding-left: var(--space-lg); }
+.lm-g-hilfe p { margin: 0; }
+.lm-g-vorrat { margin: var(--space-sm) 0; }
+.lm-g-felder { list-style: none; margin: 0; padding: 0; }
+.lm-g-feld { display: grid; grid-template-columns: 11rem minmax(0, 1fr) 7rem; grid-gap: var(--space-sm); -webkit-align-items: center; align-items: center; margin: 0 0 var(--space-xs); }
+@media (max-width: 40em) { .lm-g-feld { grid-template-columns: minmax(0, 1fr) 6rem; } .lm-g-inhalt { grid-column: 1 / -1; } }
+.lm-g-ziel { margin: 0; font-weight: 700; }
+.lm-g-inhalt { min-height: 3rem; padding: var(--space-xs) var(--space-sm); border-bottom: 2px solid var(--color-ink); background: var(--color-druck-papier); }
+.lm-g-check { font-weight: 700; white-space: nowrap; }
+.lm-g-check.richtig, .lm-g-rm.richtig { color: var(--color-accent); }
+.lm-g-check.falsch, .lm-g-rm.falsch { color: var(--color-reiz); }
+.lm-g-kette { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; min-height: 3.5rem; margin: 0; padding: var(--space-xs); list-style: none; background: var(--color-druck-papier); border-bottom: 2px solid var(--color-ink); counter-reset: k; }
+.lm-g-kette li { counter-increment: k; }
+.lm-g-kette button { min-height: 3rem; margin: 0 var(--space-xs) var(--space-xs) 0; padding: var(--space-xs) var(--space-md); border: 0; background: var(--color-ink); color: var(--color-paper); font: inherit; cursor: pointer; }
+.lm-g-kette button::before { content: counter(k) ". "; }
+.lm-g-leiste { margin: var(--space-sm) 0 0; }
+.lm-g-leiste .knopf.voll { margin-right: var(--space-sm); }
+.lm-g-rm { min-height: 1.5rem; margin: var(--space-xs) 0 0; font-weight: 700; }
+.lm-g-scroll { overflow-x: auto; }
+.lm-g-tabelle { border-collapse: collapse; min-width: 36rem; }
+.lm-g-tabelle th, .lm-g-tabelle td { padding: var(--space-xs) var(--space-sm); text-align: left; vertical-align: middle; }
+.lm-g-tabelle thead th { border-bottom: 2px solid var(--color-ink); }
+.lm-g-tabelle tbody tr:nth-child(odd) { background: var(--color-paper-2); }
+.lm-g-tabelle tbody th { font-weight: 400; }
+.lm-g-jn { min-width: 5.5rem; margin: 0; text-align: center; }
+.lm-g-jn.richtig { border-color: var(--color-accent); border-width: 3px; }
+.lm-g-jn.falsch { border-color: var(--color-reiz); border-style: dashed; border-width: 3px; }
+.lm-g-wort { list-style: none; margin: 0 0 var(--space-md); padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); grid-gap: var(--space-xs); }
+.lm-g-wort li { padding: var(--space-xs) var(--space-sm); background: var(--color-paper-2); }
+.lm-g-wort b { display: block; font-family: var(--font-display); font-size: 1.15rem; }
+.lm-g-wort span { color: var(--color-muted); }
+
+/* 27 Kalender (18.12.): Vorlage kalender/ im Portal. Bedeutung immer auch als Text oder Zeichen */
+.kal-g { --fach: var(--color-ink); }
+.kal-g[data-fach="bio"] { --fach: var(--color-accent); }
+.kal-g[data-fach="geo"] { --fach: var(--color-geo); }
+.kal-g-wahl { min-width: 18rem; }
+.kal-g-wahl label { display: block; margin-bottom: var(--space-xs); font-weight: 700; }
+.kal-g-select { width: 100%; min-height: 3rem; padding: 0 var(--space-sm); border: 2px solid var(--color-ink); border-radius: 0; background: var(--color-paper); font: inherit; font-size: 1.125rem; color: var(--color-ink); }
+.kal-g-naechste { margin: var(--space-sm) 0 var(--space-xs); padding-left: var(--space-sm); border-left: 4px solid var(--fach); font-weight: 700; }
+.kal-g-raster-teil { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-xl); }
+@media (min-width: 60em) { .kal-g-raster-teil { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); -webkit-align-items: start; align-items: start; } }
+.kal-g-kopf { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between; margin-bottom: var(--space-sm); }
+.kal-g-kopf h2 { margin: 0 var(--space-md) var(--space-xs) 0; }
+.kal-g-blaettern { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
+.kal-g-pfeil { width: 3rem; height: 3rem; margin: 0 var(--space-xs); border: 2px solid var(--color-ink); border-radius: 0; background: var(--color-paper); color: var(--color-ink); cursor: pointer; }
+.kal-g-raster { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-gap: var(--space-xs); }
+.kal-g-wt { padding: var(--space-xs) 0; font-weight: 700; text-align: center; }
+.kal-g-zelle { position: relative; min-height: 4.25rem; padding: var(--space-xs); border: 2px solid transparent; border-radius: 0; background: var(--color-paper); font: inherit; color: var(--color-ink); text-align: left; cursor: pointer; }
+.kal-g-zelle.unterricht { background: var(--color-paper-2); box-shadow: inset 0 -4px 0 var(--fach); }
+.kal-g-zelle.ferien { background: var(--color-paper-3); color: var(--color-muted); }
+.kal-g-zelle.frei { color: var(--color-muted); border: 2px dashed var(--color-paper-3); }
+.kal-g-zelle.anders .kal-g-zahl { color: var(--color-muted); font-size: 1rem; }
+.kal-g-zelle.gewaehlt { border: 2px solid var(--color-ink); }
+.kal-g-zahl { display: block; font-family: var(--font-display); font-size: 1.35rem; line-height: 1; }
+.kal-g-zelle.heute .kal-g-zahl { text-decoration: underline; -webkit-text-decoration-thickness: 3px; text-decoration-thickness: 3px; text-underline-offset: 0.2em; }
+.kal-g-punkt { position: absolute; right: var(--space-xs); top: var(--space-xs); color: var(--fach); }
+.kal-g-heute { display: block; margin-top: var(--space-xs); font-size: var(--text-sm); font-weight: 700; }
+.kal-g-legende { list-style: none; display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: var(--space-sm) 0 0; padding: 0; }
+.kal-g-legende li { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin: 0 var(--space-md) var(--space-xs) 0; }
+.kal-g-l { display: inline-block; width: 1.25rem; height: 1.25rem; margin-right: var(--space-xs); text-align: center; line-height: 1.25rem; }
+.kal-g-l.unterricht { background: var(--color-paper-2); box-shadow: inset 0 -4px 0 var(--fach); }
+.kal-g-l.eintrag { color: var(--fach); }
+.kal-g-l.ferien { background: var(--color-paper-3); }
+.kal-g-l.frei { border: 2px dashed var(--color-paper-3); }
+.kal-g-tag h2 { margin-bottom: var(--space-sm); }
+.kal-g-karte { margin: 0 0 var(--space-sm); padding: var(--space-sm) var(--space-md); background: var(--color-paper-2); border-left: 4px solid var(--fach); }
+.kal-g-karte h3 { margin: var(--space-xs) 0 0; font-size: 1.2rem; }
+.kal-g-karte p { margin: 0; }
+.kal-g-datum { font-size: var(--text-sm); color: var(--color-muted); }
+.kal-g-notiz { margin-top: var(--space-xs); }
+.kal-g-liste { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: 0 var(--space-lg); max-width: 64rem; }
+@media (min-width: 52em) { .kal-g-liste { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.kal-g-frei-text { font-weight: 400; color: var(--color-muted); }
+@media (max-width: 30em) { .kal-g-frei-text { font-size: 0.7rem; } }

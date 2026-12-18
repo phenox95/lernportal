@@ -31,7 +31,7 @@ ART = {  # Art -> (Kurzname, Symbol)
 
 
 # Stunden, die es im Entwurf schon im neuen Stil gibt
-NEU = {"biologie/klasse-9/gesundheit/allergie": "stunde-allergie.html"}
+NEU = {"biologie/klasse-9/gesundheit/allergie": "stunde-allergie.html", "biologie/klasse-9/nervensystem/nervenzelle": "lernmodul-nervenzelle.html"}
 
 
 def art_symbol(name):
