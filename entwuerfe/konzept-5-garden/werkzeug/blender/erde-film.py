@@ -20,7 +20,7 @@ def gestein(name, nr, c1, c2, c3, scale, distort, emis, bump, detail=8):
     fein = n.new("ShaderNodeTexNoise"); fein.inputs["Scale"].default_value = scale * 9; fein.inputs["Detail"].default_value = 4
     l.new(tc.outputs["Object"], fein.inputs["Vector"])
     r = n.new("ShaderNodeValToRGB"); cr = r.color_ramp
-    g = lambda c: tuple(0.34 * x if DIM(nr) else x for x in c)
+    g = lambda c: tuple(0.45 * x if DIM(nr) else x for x in c)
     cr.elements[0].position, cr.elements[0].color = 0.3, g(c1) + (1,)
     cr.elements[1].position, cr.elements[1].color = 0.72, g(c3) + (1,)
     cr.elements.new(0.5).color = g(c2) + (1,)
@@ -99,9 +99,9 @@ def mat_luft():
 MASKE = "/tmp/ne/erde-farbe-maske.png"
 M_KRUSTE = gestein("Kruste", 1, (0.20, 0.18, 0.16), (0.38, 0.34, 0.29), (0.55, 0.50, 0.43), 14, 0.3, None, 0.5)
 M_OMANTEL = gestein("OMantel", 2, (0.10, 0.06, 0.035), (0.22, 0.10, 0.04), (0.45, 0.17, 0.03), 6, 0.6, (0.0, 0.9), 0.45)
-M_UMANTEL = gestein("UMantel", 3, (0.09, 0.02, 0.01), (0.26, 0.05, 0.015), (0.60, 0.14, 0.02), 3.5, 3.0, (0.0, 1.6), 0.3)
-M_AKERN = gestein("AKern", 4, (0.85, 0.30, 0.03), (1.0, 0.55, 0.08), (1.0, 0.80, 0.30), 5, 4.0, (1.2, 4.0), 0.1)
-M_IKERN = gestein("IKern", 5, (1.0, 0.78, 0.40), (1.0, 0.90, 0.65), (1.0, 0.97, 0.85), 18, 0.5, (5.0, 8.0), 0.2, 4)
+M_UMANTEL = gestein("UMantel", 3, (0.12, 0.015, 0.01), (0.35, 0.04, 0.02), (0.65, 0.10, 0.03), 3.5, 3.0, (0.0, 1.2), 0.3)
+M_AKERN = gestein("AKern", 4, (0.60, 0.16, 0.01), (0.90, 0.35, 0.03), (1.0, 0.55, 0.08), 5, 4.0, (0.15, 0.7), 0.1)
+M_IKERN = gestein("IKern", 5, (1.0, 0.85, 0.50), (1.0, 0.93, 0.70), (1.0, 0.98, 0.88), 18, 0.5, (1.2, 2.2), 0.2, 4)
 ERDE = mat_erde()
 
 root = bpy.data.objects.new("Erde", None); sc.collection.objects.link(root)
@@ -125,9 +125,9 @@ def schale(name, r_out, r_in, aussen, innen):
 
 kr = schale("Kruste", 1.0, 0.96, ERDE, M_KRUSTE)
 om = schale("OMantel", 0.96, 0.896, M_OMANTEL, M_OMANTEL)
-um = schale("UMantel", 0.896, 0.546, M_UMANTEL, M_UMANTEL)
-ak = schale("AKern", 0.546, 0.19, M_AKERN, M_AKERN)
-ik = schale("IKern", 0.19, 0, M_IKERN, M_IKERN)
+um = schale("UMantel", 0.892, 0.546, M_UMANTEL, M_UMANTEL)
+ak = schale("AKern", 0.541, 0.19, M_AKERN, M_AKERN)
+ik = schale("IKern", 0.186, 0, M_IKERN, M_IKERN)
 def huelle(name, r, mat):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=160, ring_count=80, radius=r)
     o = bpy.context.object; o.name = name; bpy.ops.object.shade_smooth(); o.data.materials.append(mat)
