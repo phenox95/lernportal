@@ -52,6 +52,28 @@ sprech = [("Woher weißt du das?", "Du fragst nach der Quelle. Das ist kein Vorw
           ("Ich weiß es nicht. Wir können nachschauen.", "Nicht alles wissen ist in Ordnung."), ("Wir müssen uns nicht einig werden.", "Du darfst das Gespräch freundlich beenden.")]
 spr = "".join('<li><b>%s</b><span>%s</span></li>' % (e(a), e(b)) for a, b in sprech)
 
+# Druckblatt (Felix 18.12.: Druckknopf fehlte). Nur im Druck sichtbar, Schwarz-Weiß, Andika 9 pt, Rand 10 mm.
+blatt_fragen = "".join('<div class="f-blatt-frage"><p><b>%d. Prüfe:</b> %s <span>Gut: %s Vorsicht: %s</span></p><div class="f-blatt-linie"></div><div class="f-blatt-linie"></div></div>'
+                       % (i + 1, e(f[0]), e(titel(f[1])), e(titel(f[2]))) for i, f in enumerate(fragen))
+blatt_karten = "".join('<li><b>%s</b>%s</li>' % (e(a), e(b)) for a, b in sprech)
+BLATT = """<section class="f-blatt" aria-hidden="true">
+  <div class="f-blatt-bogen">
+    <div class="f-blatt-kopf"><span>Fakten-Check: Meldung prüfen</span><span>Name: ______________________ Klasse: ______</span><span>●●○</span></div>
+    <div class="f-blatt-box"><b>Stimmt diese Meldung?</b> Prüfe sie mit fünf Fragen.</div>
+    <p><b>Meldung (Titel und Quelle):</b></p><div class="f-blatt-linie"></div>
+    """ + blatt_fragen + """
+    <div class="f-blatt-frage"><p><b>6. Beurteile</b> die Meldung: glaubwürdig, eher glaubwürdig oder nicht glaubwürdig? Begründe mit zwei Fragen von oben.</p><div class="f-blatt-linie"></div><div class="f-blatt-linie"></div><div class="f-blatt-linie"></div></div>
+    <div class="f-blatt-box"><b>Satzbausteine:</b> Die Meldung ist glaubwürdig, weil … · Ich bin vorsichtig, weil … · Eine zweite Quelle sagt …</div>
+    <p class="f-blatt-quelle">Lernportal, Fakten-Check. Du darfst dir das Blatt vorlesen lassen.</p>
+  </div>
+  <div class="f-blatt-karten">
+    <div class="f-blatt-kopf"><span>Fakten-Check: Gesprächskarten zum Ausschneiden</span><span>Klasse: ______</span></div>
+    <ul>""" + blatt_karten + """</ul>
+    <p class="f-blatt-quelle">Lernportal, Fakten-Check. Ausschneiden, mischen, ziehen: Probiere den Satz im Gespräch aus.</p>
+  </div>
+</section>
+"""
+
 SEITE = bauen.kopf("Fakten-Check: Lernportal (Entwurf 5)", "Mythen prüfen, Quellen bewerten, Meldungen vergleichen und ruhig über Fakten sprechen.", "fakten")
 SEITE += """<main id="inhalt" class="fach-bne fakten">
 <section class="bne-kopf" aria-labelledby="h-f">
@@ -74,6 +96,7 @@ SEITE += """<main id="inhalt" class="fach-bne fakten">
 <section class="abschnitt rahmen" aria-labelledby="h-q">
   <div class="abschnitt-kopf"><h2 id="h-q">Quellencheck in fünf Fragen</h2><p class="mass">Diese fünf Fragen helfen bei jedem Text, Video oder Beitrag.</p></div>
   <ol class="f-fragen">""" + frageliste + """</ol>
+  <p class="f-druck-leiste" hidden><button type="button" class="knopf voll" data-drucken="bogen">Prüfbogen drucken</button><span class="klein neben">Ein A4-Blatt in Schwarz-Weiß mit den fünf Fragen und Schreiblinien.</span></p>
 </section>
 <section class="abschnitt rahmen" aria-labelledby="h-m">
   <div class="abschnitt-kopf"><h2 id="h-m">Prüfe selbst eine Meldung</h2><p class="mass">Wähle eine Meldung, öffne sie und beantworte die fünf Fragen. Auch bei diesen Meldungen gilt: Vergleiche mehrere Quellen.</p></div>
@@ -86,9 +109,10 @@ SEITE += """<main id="inhalt" class="fach-bne fakten">
     <div><h3>Das Faktensandwich in vier Schritten</h3><p class="klein neben">Diese Methode nutzt das Robert Koch-Institut, um Mythen zu erklären. Der Fakt steht am Anfang und am Ende.</p><ol class="f-sandwich">""" + sand + """</ol></div>
     <div><h3>Gesprächskarten</h3><p class="klein neben">Wenn jemand etwas sagt, das du nicht glaubst: Probiere einen dieser Sätze.</p><ul class="f-sprech">""" + spr + """</ul></div>
   </div>
+  <p class="f-druck-leiste" hidden><button type="button" class="knopf" data-drucken="karten">Gesprächskarten drucken</button><span class="klein neben">Sechs Karten zum Ausschneiden.</span></p>
   <p class="klein neben bne-quelle">Alle Antworten stammen aus Quellen der festen Liste (Bundesbehörden, Fachinstitute, öffentlich-rechtliche Medien). Es wird nur verlinkt, nichts kopiert.</p>
 </section>
-</main>
+""" + BLATT + """</main>
 <script src="fakten.js" defer></script>
 """
 SEITE += FUSS

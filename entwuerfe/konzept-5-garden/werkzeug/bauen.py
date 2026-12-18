@@ -73,7 +73,7 @@ def kopf(seite_titel, beschreibung, seite):
 </head>
 <body>
 <a class="sprung" href="#inhalt">Zum Inhalt</a>
-<p class="hinweis">Entwurf 5 „Garden“. Ein Prototyp, nicht das echte Portal. Links zu Fächern und Stunden führen ins echte Portal.</p>
+<p class="hinweis">Entwurf 5 „Garden“. Ein Prototyp, nicht das echte Portal. Was noch nicht nachgebaut ist, öffnet das echte Portal.</p>
 <header class="kopf">
   <div class="rahmen">
     <a class="marke" href="index.html">Lernportal <span>Bio und Geo</span></a>
@@ -90,8 +90,8 @@ def kopf(seite_titel, beschreibung, seite):
 FUSS = """<footer class="fuss">
   <div class="rahmen">
     <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
-    <ul class="klein"><li><a href="%(p)sbiologie/">Biologie</a></li><li><a href="%(p)sgeografie/">Geografie</a></li><li><a href="%(p)salle/">Alle Materialien</a></li><li><a href="%(p)sbegriffe/">Begriffe</a></li><li><a href="suchsel.html">Suchsel</a></li><li><a href="labor.html">Labor</a></li></ul>
-    <ul class="klein"><li><a href="%(p)shilfe/">Hilfe</a></li><li><a href="%(p)simpressum/">Impressum</a></li><li><a href="%(p)sdatenschutz/">Datenschutz</a></li><li><a href="LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+    <ul class="klein"><li><a href="stunde.html">Alle Stunden</a></li><li><a href="materialien.html">Alle Materialien</a></li><li><a href="karteikasten.html">Karteikasten</a></li><li><a href="sprachen.html">Begriffe in Familiensprachen</a></li><li><a href="suchsel.html">Suchsel</a></li><li><a href="labor.html">Labor</a></li></ul>
+    <ul class="klein"><li><a href="hilfe.html">Hilfe</a></li><li><a href="lehrkraft.html">Für Lehrkräfte</a></li><li><a href="quellenblatt.html">Quellenblatt</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
   </div>
 </footer>
 </body>

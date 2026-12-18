@@ -32,6 +32,11 @@ ART = {  # Art -> (Kurzname, Symbol)
 
 # Stunden, die es im Entwurf schon im neuen Stil gibt
 NEU = {"biologie/klasse-9/gesundheit/allergie": "stunde-allergie.html", "biologie/klasse-9/nervensystem/nervenzelle": "lernmodul-nervenzelle.html"}
+# Alle Stunden haben jetzt eine Stundenseite im Entwurf (werkzeug/stunden.py, gleiche Kennung)
+for _p in projekte:
+    if _p.get("type") in ("Materialseite", "Interaktive Präsentation", "Präsentation") and _p["subject"] in ("Biologie", "Geografie"):
+        _t = _p["path"].strip("/").split("/")
+        NEU.setdefault(_p["path"].strip("/"), "stunde.html#" + _p["subject"][0].lower() + re.sub(r"\D", "", _t[1]) + "-" + "-".join(_t[2:]))
 NEU.update({p["path"].strip("/"): "suchsel.html#s-" + p["path"].rstrip("/").split("/")[-1].replace("suchsel-", "") for p in projekte if p.get("type") == "Interaktives Suchsel"})
 
 

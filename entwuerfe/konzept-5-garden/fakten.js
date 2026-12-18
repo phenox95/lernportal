@@ -57,3 +57,18 @@
     for (j = 0; j < ins.length; j++) ins[j].addEventListener("change", auswerten);
   });
 })();
+/* Druckknöpfe (18./19.12.): zeigen beim Drucken nur das gewählte Blatt */
+(function () {
+  "use strict";
+  var leisten = document.querySelectorAll(".f-druck-leiste");
+  if (!leisten.length || !window.print) return;
+  var html = document.documentElement;
+  [].forEach.call(leisten, function (l) { l.hidden = false; });
+  [].forEach.call(document.querySelectorAll("[data-drucken]"), function (b) {
+    b.addEventListener("click", function () {
+      html.setAttribute("data-druck", b.getAttribute("data-drucken"));
+      window.print();
+    });
+  });
+  window.addEventListener("afterprint", function () { html.removeAttribute("data-druck"); });
+})();

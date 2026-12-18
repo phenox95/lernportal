@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe: Lernportal (Entwurf 5)</title>
+<meta name="claude:search" content="Entwurf 5 für ein Lernportal Biologie und Geografie, Klasse 7 bis 10, im Hallmark-Theme Garden: Vollkorn-Überschriften, Andika-Fließtext, ein Foto mit Wald und Gletscher, zwei Einstiege, Fragen aus dem Unterricht, Lernmodule, Klimastreifen, Lesemodus.">
+<meta name="description" content="So nutzt du das Lernportal: finden, lesen, vorlesen, Aufgaben, ohne Internet.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="schrift/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="garden.css">
+<script src="garden.js"></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<p class="hinweis">Entwurf 5 „Garden“. Ein Prototyp, nicht das echte Portal. Was noch nicht nachgebaut ist, öffnet das echte Portal.</p>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="index.html">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="index.html">Start</a><a href="biologie.html">Biologie</a><a href="geografie.html">Geografie</a><a href="materialien.html">Material</a><a href="bne.html">Nachhaltigkeit</a><a href="nachrichten.html">Nachrichten</a><a href="begriffe.html">Begriffe</a><a href="kalender.html">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="index.html">Start</a></li><li><a href="biologie.html">Biologie</a></li><li><a href="geografie.html">Geografie</a></li><li><a href="materialien.html">Material</a></li><li><a href="bne.html">Nachhaltigkeit</a></li><li><a href="nachrichten.html">Nachrichten</a></li><li><a href="begriffe.html">Begriffe</a></li><li><a href="kalender.html">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+<main id="inhalt" class="hl-seite"><section class="titel rahmen" aria-labelledby="h-seite">
+  <p class="klein neben">Hilfe</p>
+  <div class="titel-text">
+    <div><h1 id="h-seite">So nutzt du das Lernportal</h1><p class="lead" style="margin-top:1.25rem">Kurze Antworten für Schülerinnen und Schüler. Weiter unten stehen Hinweise für Lehrkräfte.</p></div>
+    <aside class="lm-g-legende"><p><b>Kurz gesagt</b></p><ul class="hl-kurz klein"><li>Du brauchst kein Konto und kein Passwort.</li><li>Mit <b>Lesen</b> oben rechts machst du die Schrift größer.</li><li>Neben jeder Aufgabe kannst du dir den Text vorlesen lassen.</li><li>Was du eintippst, bleibt auf deinem Gerät.</li></ul></aside>
+  </div>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-sus">
+  <div class="abschnitt-kopf"><h2 id="h-sus">Für Schülerinnen und Schüler</h2><ul class="hl-sprung klein"><li><a href="#h-finden">Material finden</a></li><li><a href="#h-lesen">Besser lesen</a></li><li><a href="#h-vorlesen">Vorlesen lassen</a></li><li><a href="#h-aufgaben">Aufgaben und Hilfen</a></li><li><a href="#h-offline">Ohne Internet und als App</a></li></ul></div>
+  <div class="hl-raster"><section class="hl-block" aria-labelledby="h-finden"><h3 id="h-finden">Material finden</h3><ul class="hl-liste"><li><b>Fach:</b> Wähle oben Biologie oder Geografie. Dort siehst du die Themen.</li><li><b>Material:</b> Hier stehen alle Stunden, Lernmodule und Übungen. Du kannst nach Fach und Klasse filtern.</li><li><b>Stunden:</b> Jede Stunde hat eine eigene Seite. Deine Lehrkraft gibt dir den Link oder einen QR-Code.</li><li><b>Begriffe:</b> Alle Fachwörter von A bis Z, mit Silben und Übungen.</li></ul></section><section class="hl-block" aria-labelledby="h-lesen"><h3 id="h-lesen">Besser lesen</h3><ul class="hl-liste"><li>Tippe oben rechts auf <b>Lesen</b>. Dort stellst du Schriftgröße, Zeilenabstand, Abstand zwischen Buchstaben und Schrift ein.</li><li>Bei <b>Darstellung</b> wählst du Hell, Hoher Kontrast oder Dunkel.</li><li>Das <b>Leselineal</b> zeigt dir die Zeile, die du gerade liest.</li><li>Die Einstellung gilt für alle Seiten. Sie bleibt nur auf deinem Gerät.</li></ul></section><section class="hl-block" aria-labelledby="h-vorlesen"><h3 id="h-vorlesen">Vorlesen lassen</h3><ul class="hl-liste"><li>Neben jeder Aufgabe steht der Knopf <b>Vorlesen</b>. Tippe darauf. Das Wort, das gerade gesprochen wird, ist markiert.</li><li>Unter <b>Lesen</b> kannst du <b>Text antippen</b> wählen. Dann liest das Gerät jeden Absatz vor, den du antippst.</li><li>Mit <b>Pause</b> und <b>Stopp</b> in der Leiste unten hältst du das Vorlesen an.</li><li>Fehlt der Knopf? Dann hat dein Gerät keine deutsche Stimme. Frage eine Mitschülerin oder einen Mitschüler, ob sie dir vorlesen.</li></ul></section><section class="hl-block" aria-labelledby="h-aufgaben"><h3 id="h-aufgaben">Aufgaben und Hilfen</h3><ul class="hl-liste"><li>Jede Aufgabe beginnt mit einem fetten Wort, zum Beispiel <b>Beschreibe</b> oder <b>Erkläre</b>. Es sagt dir, was du tun sollst.</li><li>Die Punkte zeigen das Niveau: ●○○ Mindest, ●●○ Regel, ●●● Erweiterung.</li><li>Hilfen deckst du nacheinander auf. Erst kommt ein Hinweis, dann ein Zwischenschritt.</li><li>Was du schreibst, bleibt nur auf diesem Gerät. Niemand sonst sieht es.</li></ul></section><section class="hl-block" aria-labelledby="h-offline"><h3 id="h-offline">Ohne Internet und als App</h3><ul class="hl-liste"><li>Seiten, die du einmal geöffnet hast, gehen auch ohne Internet. Öffne zu Hause im WLAN alle Seiten, die du später brauchst.</li><li><b>iPhone und iPad:</b> Tippe auf Teilen. Wähle „Zum Home-Bildschirm“.</li><li><b>Android:</b> Tippe auf das Menü mit den 3 Punkten. Wähle „Zum Startbildschirm hinzufügen“.</li></ul></section></div>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-lk">
+  <div class="abschnitt-kopf"><h2 id="h-lk">Für Lehrkräfte</h2><p class="mass">Das Portal läuft in jedem aktuellen Browser, auch an der digitalen Tafel. Eine Anmeldung gibt es nicht.</p></div>
+  <div class="hl-raster">
+    <section class="hl-block" aria-labelledby="h-zeigen"><h3 id="h-zeigen">Eine Stunde zeigen und teilen</h3><ul class="hl-liste"><li>Jede Stunde hat eine Seite mit Präsentation, Arbeitsblättern und Begriffen. Alle Stunden stehen unter <a href="stunde.html">Alle Stunden</a>.</li><li>Unten auf der Stundenseite steht ein <b>QR-Code</b>. Die Klasse scannt ihn mit der Handykamera.</li><li>Arbeitsblätter öffnen als PDF. Sie haben echten Text, darum funktioniert Vorlesen auch dort.</li><li>Werkzeuge für den Ablauf (Do Now, Rückkanal, Planspiel) stehen im <a href="lehrkraft.html">Bereich für Lehrkräfte</a>.</li></ul></section>
+    <section class="hl-block" aria-labelledby="h-praes"><h3 id="h-praes">Präsentation bedienen</h3>
+      <ul class="hl-tasten"><li><kbd>→</kbd><span>Nächster Schritt oder nächste Folie</span></li><li><kbd>←</kbd><span>Zurück</span></li><li><kbd>Leertaste</kbd><span>Nächster Schritt</span></li><li><kbd>Bild ↓</kbd><span>Nächster Schritt (Präsentations-Fernbedienung)</span></li><li><kbd>Bild ↑</kbd><span>Zurück</span></li></ul><ul class="hl-liste"><li>Auf dem Board: Pfeile am Rand antippen oder über die Folie wischen.</li><li><b>Uhr:</b> Ein Tipp auf die Minutenangabe einer Folie startet die Uhr mit dieser Zeit.</li><li>Die Leitfrage steht nie vorab auf einer Folie. Die Klasse sammelt ihre Fragen im Fragenfeld.</li></ul></section>
+    <section class="hl-block" aria-labelledby="h-vor"><h3 id="h-vor">Vor dem Unterricht</h3><ul class="hl-liste"><li>Öffnen Sie die Präsentation einmal an dem Gerät, das Sie im Unterricht nutzen. Blättern Sie alle Folien durch. Danach läuft sie auch ohne WLAN.</li><li>Prüfen Sie, ob das Gerät eine deutsche Stimme hat (Hilfe beim Lesen, Probe). Sonst erscheint kein Vorlesen-Knopf.</li></ul></section>
+    <section class="hl-block" aria-labelledby="h-daten"><h3 id="h-daten">Daten</h3><ul class="hl-liste"><li>Das Portal speichert keine Namen und keine Antworten auf einem Server.</li><li>Einstellungen und Eingaben bleiben nur im Browser des Geräts. An geteilten Geräten sehen andere sie auch.</li><li>Mehr steht unter <a href="datenschutz.html">Datenschutz</a>.</li></ul></section>
+  </div>
+</section>
+</main>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="stunde.html">Alle Stunden</a></li><li><a href="materialien.html">Alle Materialien</a></li><li><a href="karteikasten.html">Karteikasten</a></li><li><a href="sprachen.html">Begriffe in Familiensprachen</a></li><li><a href="suchsel.html">Suchsel</a></li><li><a href="labor.html">Labor</a></li></ul>
+    <ul class="klein"><li><a href="hilfe.html">Hilfe</a></li><li><a href="lehrkraft.html">Für Lehrkräfte</a></li><li><a href="quellenblatt.html">Quellenblatt</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>

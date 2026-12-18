@@ -64,3 +64,19 @@ Die Symbole der Themenfelder sind **Lucide** 1.2.100 (ISC-Lizenz, `bilder/LICENS
 
 - Erzeugt von `werkzeug/thema.py`, Skript `thema.js`. Beispiel für eine Themenseite: Treibhausschema mit Umschalter „Früher“ und „Mehr Treibhausgase“ (laufende Pfeile, bei „Ohne Bewegung“ ruhig), nummerierte Beschriftung, Aufgabe mit Operator, darunter die 4 echten Materialien aus projects.json mit neu geschriebenen Schülertexten.
 - Das Schema ist qualitativ, ohne erfundene Zahlen. Die „etwa 15 °C“ sind das übliche Mittel der Erdoberfläche und sollten vor dem Einsatz gegen eine Quelle geprüft werden.
+
+## Nacht 18./19.12.: der Rest
+
+Neu gebaut, alle Seiten mit dem gleichen Menü und der neuen Fußzeile (Alle Stunden, Karteikasten, Familiensprachen, Suchsel, Labor · Hilfe, Für Lehrkräfte, Quellenblatt, Impressum, Datenschutz):
+
+| Seite | Generator | Inhalt |
+|---|---|---|
+| `stunde.html` | `werkzeug/stunden.py`, `stunde.js` | Übersicht „Alle Stunden“ (73, Filter Fach, Klasse, nur mit Präsentation) und eine Stundenseite je Stunde (`stunde.html#b7-zelle-fotosynthese-1`): Material mit Niveau, Weg durch das Thema mit voriger/nächster Stunde, Begriffe der Stunde, „Passt dazu“, QR-Code. Allergie behält ihre eigene Seite. |
+| `hilfe.html`, `impressum.html`, `datenschutz.html`, `404.html` | `werkzeug/seiten.py` | Hilfe neu für den Entwurf (Lesen, Vorlesen, Hilfen, Präsentation). Rechtstexte wörtlich aus dem Portal, Platzhalter bleiben. |
+| `lehrkraft.html` | `werkzeug/seiten.py`, `lehrkraft.js` | Öffentlicher Bereich ohne Lösungen: Stunden und Präsentationen, Stundenaufbau, Do Now aus der Vorstunde (3 Aufgaben aus geprüften Begriffen, Groß-Ansicht fürs Board), QR-Code für eine Adresse, Ablauf-Werkzeuge (Link ins Portal), Regeln. Lösungen nur im geschützten Bereich des Portals. |
+| `sprachen.html`, `karteikasten.html`, `quellenblatt.html` | `werkzeug/werkzeuge_mehr.py`, `werkzeuge-mehr.js` | Bausteine: Familiensprachen (9 Begriffe, ungeprüft, eigenes Wort ergänzen), Karteikasten nach Leitner mit allen Stunden, Quellenblatt nach TULLU mit 6 Fällen. |
+| `werkzeug-kreuzung.html`, `-mikroskop.html`, `-massstab.html`, `-weltzeit.html` | ebenso | Zweite Runde Fachwerkzeuge, auch unter „Ausprobieren“ auf den Fachseiten. |
+| `fakten.html` | `werkzeug/fakten.py` | Druckknöpfe: Prüfbogen (A4, s/w, Andika 9 pt) und Gesprächskarten. |
+
+Reihenfolge beim Neubauen: bauen.py, Fachseiten-Generatoren, stunden.py, seiten.py, werkzeuge_mehr.py, labor.py, material.py, fakten.py, zuletzt `verlinken.py` (biegt Links auf Stunden im Portal auf die Stundenseiten um).
+Gemeinsame Aufgaben-Bausteine (Niveau, Aufgabe, Hilfen, Schreibraum, Seitenkopf) stehen in `werkzeug/teile.py`.

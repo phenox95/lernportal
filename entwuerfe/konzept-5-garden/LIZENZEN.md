@@ -50,3 +50,10 @@ Erdoberfläche: NASA Visible Earth, Blue Marble „Whole world - land and oceans
 ## Vorlese-Stimmen (Hörprobe)
 
 - Piper (github.com/rhasspy/piper, MIT), Stimmen „Thorsten“ high und medium (Thorsten-Voice, CC0) und „Kerstin“ low (dataset-voice-kerstin, CC0), von huggingface.co/rhasspy/piper-voices bzw. Piper-Release v0.0.2. Die MP3-Dateien in bilder/vorlesen/ wurden mit werkzeug/vorlesen_audio.py erzeugt.
+
+## Nacht 18./19.12.
+- `qrcode.js`: QR Code Generator for JavaScript, Kazuhiko Arase, MIT-Lizenz (Kopie aus assets/js/qrcode.js im Portal). „QR Code“ ist eine Marke der DENSO WAVE INCORPORATED.
+- Weltzeit-Karte (`werkzeug-weltzeit.html`): Küsten aus daten/weltkarte.json im Portal (Natural Earth, gemeinfrei).
+- Übungsbild Zwiebelhaut (`werkzeug-mikroskop.html`): eigene Zeichnung im Browser, Zellmaße als typische Schätzwerte (220 bis 360 µm lang), kein Foto.
+- `daten/begriffe-sprachen.js`: aus daten/begriffe-sprachen.json im Portal, ungeprüfte eigene Zusammenstellung, auf der Seite als ungeprüft gekennzeichnet.
+- Impressum und Datenschutz: Text unverändert aus dem Portal übernommen.

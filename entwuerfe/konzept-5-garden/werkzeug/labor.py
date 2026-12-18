@@ -269,13 +269,19 @@ for href, titel, text, tags in re.findall(r'<li><a href="([^"]+)">(.*?)</a><p>(.
     k = href.strip("/").split("/")[-1] if not href.startswith("..") else "referentenansicht"
     EINTRAEGE[k] = (html.unescape(titel), PORTAL + "labor/" + href if not href.startswith("..") else PORTAL + href[3:])
 NACHGEBAUT = [("reaktion", "werkzeug-reaktion.html", "Biologie"), ("raeuber-beute", "werkzeug-raeuber-beute.html", "Biologie"),
-              ("klimadiagramm", "werkzeug-klimadiagramm.html", "Geografie"), ("erdbeben", "werkzeug-erdbebenkarte.html", "Geografie")]
+              ("klimadiagramm", "werkzeug-klimadiagramm.html", "Geografie"), ("erdbeben", "werkzeug-erdbebenkarte.html", "Geografie"),
+              # zweite Runde (Nacht 18./19.12., werkzeug/werkzeuge_mehr.py)
+              ("kreuzung", "werkzeug-kreuzung.html", "Biologie"), ("mikroskop", "werkzeug-mikroskop.html", "Biologie"),
+              ("massstab", "werkzeug-massstab.html", "Geografie"), ("weltzeit", "werkzeug-weltzeit.html", "Geografie"),
+              ("vorlesen", "hoerprobe-vorlesen.html", "Baustein für alle Seiten"), ("lesedarstellung", "index.html", "Baustein für alle Seiten (Knopf Lesen)"),
+              ("hilfen", "werkzeug-reaktion.html", "Baustein für alle Seiten (Hilfen auf Abruf)"),
+              ("begriffe-sprachen", "sprachen.html", "Baustein für alle Seiten"), ("karteikasten", "karteikasten.html", "Baustein für alle Seiten"),
+              ("quellenblatt", "quellenblatt.html", "Baustein für alle Seiten"), ("donow", "lehrkraft.html#h-dn", "Lehrkraft-Bereich")]
 ZIELE = [
-    ("Kommt auf die Fachseiten", ["hoerbereich", "seismograph", "farbmesser", "mikroskop", "kompass", "massstab", "schatten", "kreuzung", "energiebilanz",
-                                  "klimaszenarien", "meeresspiegel", "wirkungsgefuege", "mystery", "phet-selektion", "laenderquiz", "weltzeit",
+    ("Kommt auf die Fachseiten", ["hoerbereich", "seismograph", "farbmesser", "kompass", "schatten", "energiebilanz",
+                                  "klimaszenarien", "meeresspiegel", "wirkungsgefuege", "mystery", "phet-selektion", "laenderquiz",
                                   "meeresspiegel-karte", "strom", "warming", "streuplot", "zaehlbogen", "vergleich"]),
-    ("Kommt auf alle Seiten", ["vorlesen", "lesedarstellung", "hilfen", "begriffe-sprachen", "karteikasten", "quellenblatt"]),
-    ("Kommt in den Lehrkraft-Bereich", ["donow", "rueckkanal", "papierkarten", "planspiel", "referentenansicht"]),
+    ("Kommt in den Lehrkraft-Bereich", ["rueckkanal", "papierkarten", "planspiel", "referentenansicht"]),
 ]
 alle = [k for k, _, _ in NACHGEBAUT] + [k for _, ks in ZIELE for k in ks]
 fehlt = sorted(set(EINTRAEGE) - set(alle))
@@ -294,7 +300,7 @@ LAB = bauen.kopf("Labor", "Neue Werkzeuge im Test. Was fertig ist, zieht auf die
   </div>
 </section>
 <section class="abschnitt rahmen" aria-labelledby="h-neu">
-  <div class="abschnitt-kopf"><h2 id="h-neu">Schon im neuen Stil</h2><p class="mass">Diese vier Werkzeuge stehen auch auf den Fachseiten.</p></div>
+  <div class="abschnitt-kopf"><h2 id="h-neu">Schon im neuen Stil</h2><p class="mass">Fachwerkzeuge stehen auch auf den Fachseiten. Bausteine wie Vorlesen und Lesen gibt es auf jeder Seite.</p></div>
   <ul class="lab-g-liste">""" + neu + """</ul>
 </section>
 <section class="abschnitt rahmen" aria-labelledby="h-rest">
@@ -309,7 +315,11 @@ open(os.path.join(ENTWURF, "labor.html"), "w", encoding="utf-8").write(LAB)
 WZ = (("werkzeug-reaktion.html", "Wie schnell reagierst du?", "Reaktionszeit zehnmal messen, Mittelwert und Median vergleichen.", "Biologie"),
       ("werkzeug-raeuber-beute.html", "Hasen und Füchse", "Erst vermuten, dann im Modell nachsehen, wie Räuber und Beute sich verändern.", "Biologie"),
       ("werkzeug-klimadiagramm.html", "Klimadiagramm zeichnen", "Monatswerte eintragen, das Diagramm entsteht, dann beschreiben und vergleichen.", "Geografie"),
-      ("werkzeug-erdbebenkarte.html", "Wo bebt die Erde?", "Erdbeben der letzten 30 Tage als Punkte. Erst nur Punkte, dann Küsten und Platten.", "Geografie"))
+      ("werkzeug-erdbebenkarte.html", "Wo bebt die Erde?", "Erdbeben der letzten 30 Tage als Punkte. Erst nur Punkte, dann Küsten und Platten.", "Geografie"),
+      ("werkzeug-mikroskop.html", "Wie groß ist eine Zelle?", "Maßstab setzen, Zellen im Mikroskopbild messen, Mittelwert bilden.", "Biologie"),
+      ("werkzeug-kreuzung.html", "Schwarz oder braun?", "Kreuzungsquadrat aufdecken und Welpen würfeln. Wann stimmt 3 : 1?", "Biologie"),
+      ("werkzeug-massstab.html", "Wie weit ist das in echt?", "Maßstab mit Regler und Leiste ausrechnen, auf dem Schulhof nachmessen.", "Geografie"),
+      ("werkzeug-weltzeit.html", "Wie spät ist es in Tokio?", "Uhrzeiten, Zeitzonen und die Nachtseite der Erde auf einer Karte.", "Geografie"))
 for datei, fach in (("biologie.html", "Biologie"), ("geografie.html", "Geografie")):
     karten = "".join('<li><a class="lab-g-karte" href="%s"><span class="lab-g-titel">%s</span><span class="lab-g-text">%s</span></a></li>'
                      % (d, e(t), e(x)) for d, t, x, f in WZ if f == fach)

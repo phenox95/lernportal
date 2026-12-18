@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karteikasten</title>
+<meta name="claude:search" content="Entwurf 5 für ein Lernportal Biologie und Geografie, Klasse 7 bis 10, im Hallmark-Theme Garden: Vollkorn-Überschriften, Andika-Fließtext, ein Foto mit Wald und Gletscher, zwei Einstiege, Fragen aus dem Unterricht, Lernmodule, Klimastreifen, Lesemodus.">
+<meta name="description" content="Begriffe aus den Stunden mit Abstand wiederholen: nach 1, 3, 7 und 14 Tagen.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="schrift/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="garden.css">
+<script src="garden.js"></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<p class="hinweis">Entwurf 5 „Garden“. Ein Prototyp, nicht das echte Portal. Was noch nicht nachgebaut ist, öffnet das echte Portal.</p>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="index.html">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="index.html">Start</a><a href="biologie.html">Biologie</a><a href="geografie.html">Geografie</a><a href="materialien.html">Material</a><a href="bne.html">Nachhaltigkeit</a><a href="nachrichten.html">Nachrichten</a><a href="begriffe.html" aria-current="page">Begriffe</a><a href="kalender.html">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="index.html">Start</a></li><li><a href="biologie.html">Biologie</a></li><li><a href="geografie.html">Geografie</a></li><li><a href="materialien.html">Material</a></li><li><a href="bne.html">Nachhaltigkeit</a></li><li><a href="nachrichten.html">Nachrichten</a></li><li><a href="begriffe.html">Begriffe</a></li><li><a href="kalender.html">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" class="wz-g" data-werkzeug="karteikasten">
+<section class="titel rahmen" aria-labelledby="h-wz">
+  <p class="klein neben">Baustein für alle Seiten, Wiederholen</p>
+  <div class="titel-text">
+    <div><h1 id="h-wz">Karteikasten</h1><p class="lead" style="margin-top:1.25rem">Begriffe, die du kannst, kommen später wieder. Begriffe, die du noch nicht kannst, übst du morgen.</p></div>
+    <aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so">So arbeitest du</b></p>
+      <p class="klein">Jede Aufgabe hat ein Niveau: ●○○ Mindest, ●●○ Regel, ●●● Erweiterung. Du darfst dir alle Texte vorlesen lassen, auch mit dem Knopf Vorlesen. Hilfen deckst du nacheinander auf. Deine Eingaben bleiben auf diesem Gerät.</p></aside>
+  </div>
+</section>
+
+<section class="abschnitt rahmen" aria-labelledby="h-kk">
+  <h2 class="vh" id="h-kk">Karteikasten</h2>
+  <div class="filter" id="kk-leiste" hidden>
+    <div class="filter-feld f-breit"><label for="kk-stunde"><b>Stunde</b></label><select id="kk-stunde"></select></div>
+  </div>
+  <ol class="kk-faecher" id="kk-faecher" aria-label="Fächer des Karteikastens"></ol>
+  <div class="kk-karte" id="kk-karte" aria-live="polite"><p>Der Karteikasten braucht JavaScript.</p></div>
+  <div class="lm-g-leiste kk-knoepfe">
+    <button type="button" class="knopf voll" id="kk-auf" disabled>Karte umdrehen</button>
+    <button type="button" class="knopf" id="kk-ja" disabled>✓ Gewusst</button>
+    <button type="button" class="knopf" id="kk-nein" disabled>✗ Noch nicht</button>
+  </div>
+  <p class="lm-g-rm" id="kk-stand" aria-live="polite"></p>
+  <div class="lm-g-leiste"><button type="button" class="knopf" id="kk-ics">Erinnerung als Kalenderdatei</button><button type="button" class="knopf" id="kk-leeren">Diesen Kasten leeren</button></div>
+  <div class="wz-g-aufgaben">
+  <section class="lm-g-aufgabe" aria-labelledby="a1"><p class="lm-g-kopf"><b id="a1">Aufgabe 1</b><span class="lm-g-niveau" title="Niveau Mindest">●○○</span></p><p class="lm-g-auftrag"><b>Erkläre</b> den Begriff auf der Karte laut oder leise in deinen Worten. Drehe die Karte erst danach um.</p><div class="lm-g-hilfe"><p class="lm-g-hilfe-titel">Satzbausteine</p><ul><li>… ist …</li><li>… bedeutet, dass …</li></ul></div></section>
+  <section class="lm-g-aufgabe" aria-labelledby="a2"><p class="lm-g-kopf"><b id="a2">Aufgabe 2</b><span class="lm-g-niveau" title="Niveau Regel">●●○</span></p><p class="lm-g-auftrag"><b>Vergleiche</b> deine Erklärung mit der Rückseite. Entscheide ehrlich: gewusst oder noch nicht?</p><div data-hilfen><p data-name="Hinweis">Gewusst heißt: Du hattest das Wichtigste. Es muss nicht Wort für Wort gleich sein.</p></div></section>
+  </div>
+  <details class="kk-so"><summary>So funktioniert der Karteikasten</summary>
+    <p>Jede Karte beginnt im Fach <b>Neu</b>. Weißt du sie, rutscht sie ein Fach weiter. Dann kommt sie erst nach 1, 3, 7 oder 14 Tagen wieder. Weißt du sie nicht, kommt sie morgen wieder in Fach 1. So übst du nur, was du noch nicht sicher kannst.</p></details>
+  <p class="klein neben">Nachgebaut aus dem Labor im Portal: <a href="https://phenox95.github.io/lernportal/labor/karteikasten/">Karteikasten (Leitner) (Original)</a>.</p>
+</section>
+
+</main>
+<script src="daten/stunden-begriffe.js" defer></script>
+<script src="werkzeuge.js" defer></script>
+<script src="werkzeuge-mehr.js" defer></script>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="stunde.html">Alle Stunden</a></li><li><a href="materialien.html">Alle Materialien</a></li><li><a href="karteikasten.html">Karteikasten</a></li><li><a href="sprachen.html">Begriffe in Familiensprachen</a></li><li><a href="suchsel.html">Suchsel</a></li><li><a href="labor.html">Labor</a></li></ul>
+    <ul class="klein"><li><a href="hilfe.html">Hilfe</a></li><li><a href="lehrkraft.html">Für Lehrkräfte</a></li><li><a href="quellenblatt.html">Quellenblatt</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>
