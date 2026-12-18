@@ -48,7 +48,7 @@
   --color-accent: #1F6A19;        /* Blattgrün, Biologie und Hauptknopf */
   --color-accent-2: #C3DBA6;      /* helles Blatt, nur auf dunkler Tinte */
   --color-accent-ink: #F8F5EA;
-  --color-geo: #1F5F7A;           /* Gewässerblau, Geografie */
+  --color-geo: #9A3B1E;           /* Rostrot, Geografie (Felix 18.12.), 6,3:1 auf Papier */
   --color-weltraum: #0A0D10;      /* dunkle Bühne des Erdfilms */
   --color-weltraum-ink: #EEF2E4;
   --color-himmel: #E3EEEA;        /* Zeichnungen der Präsentation */
@@ -131,12 +131,12 @@
 :root[data-theme="kontrast"] {
   --color-paper: #FEFEFE; --color-paper-2: #FEFEFE; --color-paper-3: #FEFEFE;
   --color-ink: #050505; --color-ink-2: #050505; --color-muted: #050505; --color-rule: #050505; --color-rule-2: #050505;
-  --color-accent: #0F4A12; --color-geo: #0B3A55; --color-moos: #FEFEFE; --color-tinte: #050505; --color-accent-2: #FEFEFE;
+  --color-accent: #0F4A12; --color-geo: #5E200C; --color-moos: #FEFEFE; --color-tinte: #050505; --color-accent-2: #FEFEFE;
 }
 :root[data-theme="dunkel"] {
   --color-paper: #11170F; --color-paper-2: #192216; --color-paper-3: #223020;
   --color-ink: #E9EFDD; --color-ink-2: #B9C4AE; --color-muted: #93A08A; --color-rule: #34432F; --color-rule-2: #566A50;
-  --color-accent: #A5D486; --color-accent-ink: #11170F; --color-geo: #8EC3E0; --color-focus: #A5D486;
+  --color-accent: #A5D486; --color-accent-ink: #11170F; --color-geo: #F0A784; --color-focus: #A5D486;
   --color-moos: #192216; --color-tinte: #0A0F09; --color-accent-2: #A5D486;
 }
 
@@ -560,6 +560,7 @@ body { caret-color: var(--color-ink); }
 .fach-hero-innen { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-lg) var(--space-xl); padding-top: var(--space-xl); padding-bottom: var(--space-xl); }
 @media (min-width: 62em) { .fach-hero-innen { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: end; } }
 .fach-hero h1 { font-size: clamp(3.5rem, 12vw, 8.5rem); line-height: 0.95; margin: 0 0 var(--space-md); color: var(--color-accent-ink); }
+@media (min-width: 62em) { .fach-hero h1 { font-size: clamp(3.5rem, 7.5vw, 6.5rem); } }
 .fach-hero .lead { color: var(--color-accent-ink); max-width: 28em; }
 .fach-hero-bild img { display: block; width: 100%; height: 18rem; object-fit: cover; }
 @media (min-width: 62em) { .fach-hero-bild img { height: 26rem; } }
