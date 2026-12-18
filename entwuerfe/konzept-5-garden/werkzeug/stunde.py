@@ -27,6 +27,7 @@ ABLAUF = [  # Phase, Minuten, was du tust (für die Stundenseite)
     ("Fragen", 3, "Ihr sammelt Fragen und wählt eure Frage für heute."),
     ("Erarbeitung I", 12, "Du liest M1 und beschreibst den Ablauf einer Allergie."),
     ("Sicherung", 4, "Ihr baut den Ablauf am Board Schritt für Schritt auf."),
+    ("Üben", 3, "Du beschriftest die Zeichnung zur Allergie."),
     ("Erarbeitung II", 10, "Du beurteilst, ob Familie Tran eine Katze nehmen sollte."),
     ("Sicherung", 5, "Die Klasse stimmt ab und begründet mit Kriterien."),
     ("Reflexion", 3, "Ihr beantwortet eure Frage und schätzt euch selbst ein."),
@@ -34,34 +35,89 @@ ABLAUF = [  # Phase, Minuten, was du tust (für die Stundenseite)
 
 random.seed(7)
 pollen = "".join('<circle class="pr-pollen" cx="%d" cy="%d" r="%.1f" style="-webkit-animation-delay:%.2fs;animation-delay:%.2fs;--dx:%dpx;--dy:%dpx"/>'
-                 % (random.randint(60, 940), random.randint(40, 150), random.uniform(2.6, 4.6), d, d, random.randint(-50, 50), random.randint(-28, 28))
-                 for d in [random.uniform(0, 2.5) for _ in range(46)])
+                 % (random.randint(20, 680), random.randint(30, 250), random.uniform(2.6, 4.8), d, d, random.randint(-40, 40), random.randint(-24, 24))
+                 for d in [random.uniform(0, 2.5) for _ in range(54)])
 
-WIESE = ('<svg class="pr-wiese" viewBox="0 0 1000 250" role="img" aria-label="Eigene Zeichnung: Blühende Wiese. Viele Pollen fliegen durch die Luft. Tarek und Linh liegen auf derselben Wiese.">'
-         '<rect class="f-himmel" width="1000" height="250"/><path class="f-wiese" d="M0 170 Q250 140 500 165 T1000 155 V250 H0Z"/>'
-         '<g class="s-stiel"><path d="M80 250V165M190 250V155M430 250V160M560 250V168M810 250V166M920 250V160"/></g>'
-         '<g class="f-bluete"><circle cx="80" cy="162" r="10"/><circle cx="560" cy="165" r="10"/><circle cx="810" cy="163" r="10"/></g>'
-         '<g class="f-bluete2"><circle cx="190" cy="152" r="10"/><circle cx="430" cy="157" r="10"/><circle cx="920" cy="157" r="10"/></g>'
-         '<g transform="translate(300 0)"><circle class="f-haut" cx="0" cy="150" r="17"/><path class="f-shirt" d="M-26 206 q26 -34 52 0"/><text x="0" y="238" text-anchor="middle">Tarek</text></g>'
-         '<g transform="translate(690 0)"><circle class="f-haut" cx="0" cy="150" r="17"/><path class="f-shirt" d="M-26 206 q26 -34 52 0"/><text x="0" y="238" text-anchor="middle">Linh</text></g>'
+
+def liegend(x, name):
+    """Liegende Person von der Seite: Kopf links, Arm unter dem Kopf, Beine angewinkelt."""
+    return ('<g transform="translate(%d 0)">'
+            '<path class="f-hose" d="M96 296 L142 280 L178 300 L172 308 L140 292 L100 308Z"/>'
+            '<path class="f-shirt" d="M18 286 Q24 278 40 278 L100 280 Q106 296 100 308 L36 308 Q20 306 18 296Z"/>'
+            '<path class="f-arm" d="M30 282 Q6 262 -6 280 Q-8 290 2 292"/>'
+            '<circle class="f-haut" cx="4" cy="290" r="17"/>'
+            '<path class="f-haar" d="M-12 284 Q-6 268 12 272 Q4 276 0 286Z"/>'
+            '<text x="80" y="345" text-anchor="middle">%s</text></g>' % (x, name))
+
+
+WIESE = ('<svg class="pr-wiese" viewBox="0 0 700 360" role="img" aria-label="Eigene Zeichnung: Blühende Wiese. Viele Pollen fliegen durch die Luft. Tarek und Linh liegen nebeneinander im Gras.">'
+         '<rect class="f-himmel" width="700" height="360"/>'
+         '<path class="f-huegel" d="M0 230 Q160 170 330 205 T700 190 V360 H0Z"/>'
+         '<path class="f-wiese" d="M0 262 Q200 240 380 258 T700 250 V360 H0Z"/>'
+         '<g class="s-halm">' + "".join('<path d="M%d 300 q%d -22 %d -34"/>' % (x, k, k * 2) for x, k in
+                                         [(28, 3), (60, -4), (250, 4), (282, -3), (420, 3), (455, -4), (640, 3), (672, -3), (330, 2), (560, -2)]) + '</g>'
+         '<g class="s-stiel"><path d="M44 300V238M120 300V226M372 300V232M520 300V236M600 300V228M680 300V240"/></g>'
+         '<g class="f-bluete"><circle cx="44" cy="234" r="9"/><circle cx="372" cy="228" r="9"/><circle cx="600" cy="224" r="9"/></g>'
+         '<g class="f-bluete2"><circle cx="120" cy="222" r="9"/><circle cx="520" cy="232" r="9"/><circle cx="680" cy="236" r="9"/></g>'
+         + liegend(150, "Tarek") + liegend(410, "Linh") +
          '<g class="f-pollen">' + pollen + '</g></svg>')
 
 ANTI = '<path d="M0 0 V-26 M0 -26 L-13 -42 M0 -26 L13 -42"/>'
 hist = "".join('<circle class="pr-hist" cx="300" cy="230" r="7" style="--tx:%dpx;--ty:%dpx;-webkit-animation-delay:%.2fs;animation-delay:%.2fs"/>' % (tx, ty, d, d)
                for tx, ty, d in [(239, 35, .03), (241, -41, .2), (230, 68, .29), (247, -55, .21), (228, -39, .32), (248, -40, .1), (247, 0, .55), (247, -38, .49), (222, 54, .38)])
-MAST = ('<svg class="pr-mast" viewBox="0 0 760 430" role="img" aria-label="Eigene Zeichnung: links eine Mastzelle mit Histamin-Körnchen, rechts eine Zelle in der Nase mit Andockstellen. Schritt für Schritt kommen Allergene, Antikörper, gebundene Allergene, Histamin und ein Medikament dazu.">'
-        '<rect class="f-nase" x="560" y="120" width="190" height="240" rx="6"/><text x="655" y="395" text-anchor="middle">Zelle in der Nase</text>'
-        + "".join('<path class="s-dock" d="M560 %d h-14 v-10 M560 %d h-14 v10"/>' % (y, y + 20) for y in (160, 210, 260, 310)) +
-        '<circle class="f-mast" cx="250" cy="220" r="120"/><circle class="f-kern" cx="250" cy="220" r="30"/>'
-        '<g class="f-koern">' + "".join('<circle cx="%d" cy="%d" r="7"/>' % p for p in [(291, 206), (188, 266), (312, 223), (319, 237), (238, 167), (253, 180), (192, 153), (303, 180), (223, 278), (230, 260), (188, 281)]) + '</g>'
+KOERNER = [(291, 206), (188, 266), (312, 223), (319, 237), (238, 167), (253, 180), (192, 153), (303, 180), (223, 278), (230, 260), (188, 281), (290, 290), (205, 205), (320, 270), (270, 140)]
+
+
+def nase():
+    """Drei Zellen der Nasenschleimhaut mit Kern, Flimmerhärchen rechts und Andockstellen links."""
+    z = ""
+    for i, y in enumerate((120, 200, 280)):
+        z += '<rect class="f-nase" x="560" y="%d" width="190" height="80"/><ellipse class="f-nkern" cx="660" cy="%d" rx="22" ry="15"/>' % (y, y + 40)
+        z += '<path class="s-flimmer" d="' + "".join("M750 %d q14 -4 22 4 " % (y + 10 + k * 14) for k in range(5)) + '"/>'
+    z += "".join('<path class="s-dock" d="M560 %d h-14 v-10 M560 %d h-14 v10"/>' % (y, y + 20) for y in (160, 210, 260, 310))
+    return z
+
+
+def mastzelle():
+    return ('<circle class="f-mast" cx="250" cy="220" r="120"/><circle class="s-membran" cx="250" cy="220" r="112"/>'
+            '<circle class="f-kern" cx="250" cy="220" r="30"/><circle class="f-kernk" cx="258" cy="214" r="8"/>'
+            '<g class="f-koern">' + "".join('<circle cx="%d" cy="%d" r="%d"/>' % (x, y, 6 + (x + y) % 3) for x, y in KOERNER) + '</g>')
+
+
+MAST = ('<svg class="pr-mast" viewBox="0 0 780 430" role="img" aria-label="Eigene Zeichnung: links eine Mastzelle mit Histamin-Körnchen, rechts drei Zellen der Nasenschleimhaut mit Andockstellen. Schritt für Schritt kommen Allergene, Antikörper, gebundene Allergene, Histamin und ein Medikament dazu.">'
+        + nase() + '<text x="655" y="395" text-anchor="middle">Zellen in der Nase</text>' + mastzelle() +
         '<text x="250" y="395" text-anchor="middle">Mastzelle</text>'
         '<g class="pr-s pr-s1" data-s="1"><g class="f-allergen"><circle cx="60" cy="60" r="10"/><circle cx="110" cy="40" r="10"/><circle cx="40" cy="120" r="10"/></g><text x="30" y="24" class="t-reiz">Allergen</text></g>'
         '<g class="pr-s pr-s2" data-s="2"><g class="s-anti">' + "".join('<g transform="translate(%d %d) rotate(%d)">%s</g>' % (x, y, r, ANTI) for x, y, r in [(250, 100, 0), (370, 220, 90), (335, 305, 135), (165, 135, -45)]) + '</g><text x="290" y="58">Antikörper</text></g>'
         '<g class="pr-s pr-s3 f-allergen" data-s="3"><circle cx="250" cy="58" r="10"/><circle cx="412" cy="220" r="10"/><circle cx="365" cy="335" r="10"/><circle cx="135" cy="105" r="10"/></g>'
         '<g class="pr-s pr-s4" data-s="4"><g class="f-hist">' + hist + '</g><text x="420" y="110">Histamin</text>'
-        '<g class="pr-sym" transform="translate(655 240)"><path class="s-reiz" d="M-30 -40 q10 12 0 24 M0 -48 q10 12 0 24 M30 -40 q10 12 0 24"/><text x="0" y="40" text-anchor="middle" class="t-reiz">Schwellung, Tränen</text></g></g>'
-        '<g class="pr-s pr-s5" data-s="5"><g class="f-medi">' + "".join('<rect x="546" y="%d" width="14" height="14"/>' % y for y in (163, 213, 263, 313)) + '</g><text x="600" y="100" class="t-medi">Medikament</text></g>'
+        '<g class="pr-sym" transform="translate(655 60)"><path class="s-reiz" d="M-30 -30 q10 12 0 24 M0 -38 q10 12 0 24 M30 -30 q10 12 0 24"/><text x="0" y="22" text-anchor="middle" class="t-reiz">Schwellung, Tränen</text></g></g>'
+        '<g class="pr-s pr-s5" data-s="5"><g class="f-medi">' + "".join('<rect x="546" y="%d" width="14" height="14"/>' % y for y in (163, 213, 263, 313)) + '</g><text x="470" y="420" class="t-medi">Medikament</text></g>'
         '</svg>')
+
+# Beschriften: dieselbe Zeichnung, alle Teile sichtbar, Nummern statt Namen
+FELDER = [  # Nummer, Wort, Silben, Kreis der Nummer, Ziel der Linie
+    (1, "Mastzelle", "Mast-zel-le", (90, 395), (168, 300)),
+    (2, "Antikörper", "An-ti-kör-per", (340, 20), (264, 84)),
+    (3, "Allergen", "Al-ler-gen", (150, 10), (240, 54)),
+    (4, "Histamin", "His-ta-min", (470, 345), (480, 258)),
+    (5, "Andockstelle", "An-dock-stel-le", (520, 70), (548, 150)),
+]
+BESCHRIFT = ('<svg class="pr-mast" viewBox="-20 -30 800 460" role="img" aria-label="Eigene Zeichnung zum Beschriften: Mastzelle mit Antikörpern und Allergenen, Histamin, Zellen der Nase mit Andockstellen. Fünf Nummern zeigen mit Linien auf die Teile.">'
+             + nase() + mastzelle() +
+             '<g class="s-anti">' + "".join('<g transform="translate(%d %d) rotate(%d)">%s</g>' % (x, y, r, ANTI) for x, y, r in [(250, 100, 0), (370, 220, 90), (335, 305, 135), (165, 135, -45)]) + '</g>'
+             '<g class="f-allergen"><circle cx="250" cy="58" r="10"/><circle cx="412" cy="220" r="10"/><circle cx="365" cy="335" r="10"/><circle cx="135" cy="105" r="10"/></g>'
+             '<g class="f-hist"><circle cx="450" cy="190" r="7"/><circle cx="480" cy="250" r="7"/><circle cx="430" cy="290" r="7"/><circle cx="520" cy="210" r="7"/></g>'
+             + "".join('<path class="s-zeiger" d="M%d %d L%d %d"/><circle class="f-marke" cx="%d" cy="%d" r="20"/><text class="t-marke" x="%d" y="%d" text-anchor="middle">%d</text>'
+                       % (k[0], k[1], z[0], z[1], k[0], k[1], k[0], k[1] + 8, n) for n, w, si, k, z in FELDER) +
+             '</svg>')
+rng = random.Random(3)
+chips = list(FELDER)
+rng.shuffle(chips)
+BESCHRIFT_FELDER = ('<ol class="pr-bs-felder">' + "".join('<li><span class="pr-bs-nr">%d</span><button type="button" class="pr-bs-feld" data-wort="%s" aria-label="Feld %d, noch leer">&nbsp;</button><span class="pr-bs-check" aria-live="polite"></span></li>' % (n, e(w), n) for n, w, si, k, z in FELDER) + '</ol>'
+                    '<p class="pr-bs-knoepfe"><button type="button" class="knopf" data-bs-pruefen>Prüfen</button><button type="button" class="knopf" data-bs-speicher>Wortspeicher ausblenden</button></p>')
+BESCHRIFT_SPEICHER = ('<div class="pr-bs-speicher"><p class="pr-bs-titel">Wortspeicher</p><p class="pr-bs-woerter">' + "".join('<button type="button" class="pr-bs-wort" data-wort="%s" aria-pressed="false">%s</button>' % (e(w), e(si)) for n, w, si, k, z in chips) + '</p></div>')
+
 
 SCHRITTE = [("Wie kommt das Allergen in den Körper?", "① Erstkontakt", "Das Allergen gelangt in den Körper. Der Körper bildet Antikörper."),
             ("Wo setzen sich die Antikörper fest?", "② Sensibilisierung", "Die Antikörper setzen sich an die Mastzelle. Noch keine Beschwerden."),
@@ -91,10 +147,10 @@ FOLIEN = [
     '<details class="pr-loesung"><summary>Beispiel zeigen</summary><p>Bei der Impfung lernt das Immunsystem das Antigen eines Erregers kennen. Es bildet Antikörper und Gedächtniszellen. Bei einer echten Infektion erkennen die Gedächtniszellen das Antigen sofort. Deshalb entstehen schnell viele Antikörper.</p></details></section>',
 
     '<section class="pr-folie pr-impuls" aria-label="Impuls" data-film>' + kopfzeile("Impuls", 2, "alle, erst still schauen") +
-    '<h2>Zwei Menschen auf einer Wiese</h2>' + WIESE +
+    '<h2>Zwei Menschen auf einer Wiese</h2><div class="pr-impuls-raster"><div>' + WIESE +
     '<p class="pr-zaehler">Pollen in 1 m³ Luft: <b data-zaehler data-bis="180">180</b><button type="button" class="knopf" data-film-neu>Noch einmal</button></p>'
-    '<div class="pr-zwei"><div class="pr-aussage"><p class="pr-wer">Tarek, 13</p><p class="pr-balken"><span>Beschwerden</span><i><b style="width:4%"></b></i></p><p class="pr-zitat">„Ich liege auf der Wiese. Mir geht es gut.“</p></div>'
-    '<div class="pr-aussage"><p class="pr-wer">Linh, 14</p><p class="pr-balken"><span>Beschwerden</span><i><b style="width:92%"></b></i></p><p class="pr-zitat">„Ich liege auf derselben Wiese. Meine Augen brennen, meine Nase läuft. Dabei ist hier kein einziger Krankheitserreger!“</p></div></div></section>',
+    '</div><div class="pr-zwei"><div class="pr-aussage"><p class="pr-wer">Tarek, 13</p><p class="pr-balken"><span>Beschwerden</span><i><b style="width:4%"></b></i></p><p class="pr-zitat">„Ich liege auf der Wiese. Mir geht es gut.“</p></div>'
+    '<div class="pr-aussage"><p class="pr-wer">Linh, 14</p><p class="pr-balken"><span>Beschwerden</span><i><b style="width:92%"></b></i></p><p class="pr-zitat">„Ich liege auf derselben Wiese. Meine Augen brennen, meine Nase läuft. Dabei ist hier kein einziger Krankheitserreger!“</p></div></div></div></section>',
 
     '<section class="pr-folie" aria-label="Fragen entwickeln">' + kopfzeile("Fragen", 3, "alle") +
     '<h2>Welche Fragen stellen sich euch?</h2>'
@@ -104,22 +160,29 @@ FOLIEN = [
     '<ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>',
 
     '<section class="pr-folie" aria-label="Erarbeitung 1">' + kopfzeile("Erarbeitung I", 12, "allein, dann zu zweit") +
-    '<h2>M1: Wie eine Allergie entsteht</h2>'
+    '<h2>M1: Wie eine Allergie entsteht</h2><div class="pr-bild-raster"><div>'
     '<p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Lies</b> M1 auf dem Arbeitsblatt. <b>Markiere</b> die fett gedruckten Fachbegriffe.</span></p>'
     '<p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Beschreibe</b> den Ablauf einer Allergie (A1). <b>Vergleiche</b> dann Impfung und Allergie (A2).</span></p>'
     '<p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Vergleiche</b> deine Lösung mit deinem Partner oder deiner Partnerin (3 Min.).</span></p>'
-    '<p class="pr-hilfe">Du darfst dir M1 vorlesen lassen. Wortspeicher und Satzbausteine stehen auf dem Blatt.</p></section>',
+    '<p class="pr-hilfe">Du darfst dir M1 vorlesen lassen. Wortspeicher und Satzbausteine stehen auf dem Blatt.</p></div>'
+    '<figure class="pr-foto"><img src="bilder/pollen-rem.webp" width="900" height="685" alt="Viele verschiedene Pollenkörner, rund, oval und stachelig, stark vergrößert."><figcaption>Pollen im Elektronenmikroskop, etwa 500-fach vergrößert. Ein Pollenkorn ist so klein, dass du es nicht siehst. Foto: Dartmouth College Electron Microscope Facility, gemeinfrei.</figcaption></figure></div></section>',
+
+    '<section class="pr-folie" aria-label="Üben: Beschriften">' + kopfzeile("Üben", 3, "allein") +
+    '<h2>Beschrifte die Allergie</h2><div class="pr-bs-raster" data-beschriften><div>' + BESCHRIFT + BESCHRIFT_SPEICHER + '</div><div>'
+    '<p class="pr-auftrag pr-klein"><span class="pr-nr">1</span><span><b>Beschrifte</b> die Zeichnung: Tippe ein Wort an, dann ein Feld. <span class="pr-niveau">●○○ Nummer 1 bis 3, ●●○ alle fünf, ●●● alle fünf erst ohne Wortspeicher ins Heft, dann hier</span></span></p>'
+    + BESCHRIFT_FELDER + '</div></div></section>',
 
     '<section class="pr-folie pr-aufbau" aria-label="Sicherung: Ablauf einer Allergie" data-aufbau data-stand="0">' + kopfzeile("Sicherung", 4, "alle, am Board") +
     '<h2>Wie entsteht eine Allergie?</h2><div class="pr-aufbau-raster">' + MAST + '<ol class="pr-schritte">' + schritte + '</ol></div>'
-    '<p class="pr-tipp">Weiter: erst die Frage, dann die Antwort.</p></section>',
+    '</section>',
 
     '<section class="pr-folie" aria-label="Erarbeitung 2">' + kopfzeile("Erarbeitung II", 10, "allein, dann zu zweit") +
-    '<h2>Familie Tran und die Katze</h2><p class="pr-lead">Die Familie möchte eine Katze. Linh hat Heuschnupfen.</p>'
+    '<h2>Familie Tran und die Katze</h2><div class="pr-bild-raster"><div><p class="pr-lead">Die Familie möchte eine Katze. Linh hat Heuschnupfen.</p>'
     '<p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Lies</b> M2 und M3 auf dem Arbeitsblatt.</span></p>'
     '<p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Beurteile</b> die drei Möglichkeiten (A3). Wende mindestens zwei Kriterien an. Schließe mit einer begründeten Empfehlung ab.</span></p>'
     '<p class="pr-wort">' + wort(["Katze und Medikamente", "keine Katze", "erst Allergietest"]) + '</p>'
-    '<p class="pr-tipp">Danach vergleicht ihr 4 Minuten zu zweit.</p></section>',
+    '<p class="pr-tipp">Danach vergleicht ihr 4 Minuten zu zweit.</p></div>'
+    '<figure class="pr-foto pr-foto-hoch"><img src="bilder/katze.webp" width="720" height="961" alt="Eine getigerte Katze sitzt auf einer Mauer."><figcaption>Foto: Alvesgaspar, CC BY-SA 3.0, Wikimedia Commons</figcaption></figure></div></section>',
 
     '<section class="pr-folie" aria-label="Sicherung: Abstimmung">' + kopfzeile("Sicherung", 5, "alle") +
     '<h2>Was empfehlt ihr?</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Nenne</b> deine Empfehlung. Die Klasse zählt mit.</span></p>'
@@ -134,6 +197,8 @@ FOLIEN = [
                                 for t in ("Ich kann den Ablauf einer Allergie in vier Schritten <b>beschreiben</b>.", "Ich kann <b>erklären</b>, warum beim ersten Kontakt noch nichts passiert.")) + '</div>'
     '<p class="pr-tipp">Hausaufgabe, freiwillig: A3 fertig schreiben.</p></section>',
 ]
+
+FOLIEN[5], FOLIEN[6] = FOLIEN[6], FOLIEN[5]  # erst den Ablauf aufbauen, dann beschriften
 
 PRAES = """<!DOCTYPE html>
 <html lang="de">
@@ -169,11 +234,12 @@ PRAES = """<!DOCTYPE html>
 open(os.path.join(ENTWURF, "praesentation-allergie.html"), "w", encoding="utf-8").write(PRAES)
 
 # ---------------------------------------------------------------- Stundenseite
+zeitleiste = "".join('<span style="-webkit-flex:%d;flex:%d" title="%s"><b>%d</b></span>' % (m, m, e(p), m) for p, m, w in ABLAUF)
 ablauf = "".join('<li><span class="st-min">%d Min.</span><span class="st-phase">%s</span><span class="st-was">%s</span></li>' % (m, e(p), e(w)) for p, m, w in ABLAUF)
 begriffe = "".join('<li><b>%s</b><span class="bg-silben">%s</span><span>%s</span></li>' % (e(w), e(s), e(x[:1].upper() + x[1:])) for w, x, s in PAARE)
 summe = sum(m for _, m, _ in ABLAUF)
 SEITE = bauen.kopf("Allergie: Biologie Klasse 9", "Stunde 5 im Themenfeld Gesundheit und Krankheit: Warum reagiert der Körper auf harmlose Pollen?", "bio") + """
-<main id="inhalt">
+<main id="inhalt" class="st-seite">
 <section class="titel rahmen" aria-labelledby="h-st">
   <p class="klein neben"><a href="biologie.html">Biologie</a>, Klasse 9, Stunde 5 im Thema Gesundheit und Krankheit</p>
   <div class="titel-text">
@@ -185,13 +251,14 @@ SEITE = bauen.kopf("Allergie: Biologie Klasse 9", "Stunde 5 im Themenfeld Gesund
 </section>
 <section class="abschnitt rahmen" aria-labelledby="h-ab">
   <div class="abschnitt-kopf"><h2 id="h-ab">So läuft die Stunde</h2><p class="mass">""" + str(summe) + """ Minuten. Am Anfang findet ihr eure eigene Frage.</p></div>
+  <p class="st-zeitleiste" aria-hidden="true">""" + zeitleiste + """</p>
   <ol class="st-ablauf">""" + ablauf + """</ol>
 </section>
 <section class="abschnitt rahmen st-zwei" aria-labelledby="h-mat">
   <div><h2 id="h-mat">Material</h2>
     <ul class="st-material">
       <li><a href=\"""" + PORTAL + PFAD + """arbeitsblatt.pdf">Arbeitsblatt mit M1 bis M3 (PDF)</a><span class="klein neben">Mit Wortspeicher und Satzbausteinen. Du darfst dir die Texte vorlesen lassen.</span></li>
-      <li><a href="praesentation-allergie.html">Präsentation (Entwurf im neuen Stil)</a><span class="klein neben">Do Now, Impuls, eure Fragen, Ablauf zum Aufbauen, Abstimmung.</span></li>
+      <li><a href="praesentation-allergie.html">Präsentation (Entwurf im neuen Stil)</a><span class="klein neben">Do Now, Impuls, eure Fragen, Ablauf zum Aufbauen, Beschriften, Abstimmung.</span></li>
       <li><a href=\"""" + PORTAL + PFAD + """praesentation/">Präsentation im jetzigen Portal</a><span class="klein neben">Zum Vergleich.</span></li>
     </ul></div>
   <div><h2 id="h-ziel">Das kannst du danach</h2>

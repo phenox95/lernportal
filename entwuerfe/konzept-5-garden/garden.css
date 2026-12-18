@@ -1033,3 +1033,63 @@ a.kachel:hover { border: 0; padding: var(--space-md) var(--space-md) var(--space
 @media (min-width: 52em) { .st-begriffe { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .st-begriffe li { padding: var(--space-sm) var(--space-md); background: var(--color-paper-2); }
 .st-begriffe b { display: block; font-family: var(--font-display); font-size: 1.25rem; color: var(--color-ink); }
+
+/* 25 Allergie-Stunde überarbeitet (18.12.): Zeichnungen größer, Fotos auf den Erarbeitungsfolien, Beschriften, ruhigere Stundenseite */
+.pr-impuls-raster { display: grid; grid-template-columns: 680px minmax(0, 1fr); grid-gap: 32px; -webkit-align-items: start; align-items: start; }
+.pr-impuls .pr-wiese { height: auto; }
+.pr-impuls .pr-zwei { grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-md); }
+.pr-impuls .pr-zitat { font-size: 26px; }
+.f-huegel { fill: var(--color-wiese); opacity: 0.55; }
+.s-halm path { fill: none; stroke: var(--color-ink-2); stroke-width: 2; stroke-linecap: round; }
+.f-hose { fill: var(--color-medi); stroke: var(--color-ink-2); stroke-width: 3; stroke-linejoin: round; }
+.f-arm { fill: none; stroke: var(--color-ink-2); stroke-width: 9; stroke-linecap: round; }
+.f-haar { fill: var(--color-ink-2); }
+.pr-aufbau-raster { grid-template-columns: 720px minmax(0, 1fr); }
+.f-nase { stroke-width: 2.5; }
+.f-nkern { fill: var(--color-reiz); opacity: 0.6; }
+.s-flimmer { fill: none; stroke: var(--color-reiz); stroke-width: 2.5; stroke-linecap: round; }
+.s-membran { fill: none; stroke: var(--color-ink-2); stroke-width: 1.5; stroke-dasharray: 3 6; opacity: 0.6; }
+.f-kernk { fill: var(--color-ink-2); opacity: 0.5; }
+.pr-bild-raster { display: grid; grid-template-columns: minmax(0, 1fr) 420px; grid-gap: var(--space-xl); -webkit-align-items: start; align-items: start; }
+.pr-foto { margin: 0; }
+.pr-foto img { display: block; width: 100%; height: auto; }
+.pr-foto-hoch img { max-height: 400px; width: auto; max-width: 100%; }
+.pr-foto figcaption { margin-top: var(--space-xs); font-size: 17px; line-height: 1.35; color: var(--color-muted); }
+.pr-bild-raster .pr-auftrag { max-width: none; }
+.pr-bs-raster { display: grid; grid-template-columns: 600px minmax(0, 1fr); grid-gap: 32px; -webkit-align-items: start; align-items: start; }
+.pr-bs-raster .pr-mast text { font-size: 22px; }
+.s-zeiger { fill: none; stroke: var(--color-ink); stroke-width: 2.5; }
+.f-marke { fill: var(--color-ink); }
+.pr-mast .t-marke { fill: var(--color-paper); font-family: var(--font-display); font-weight: 600; font-size: 24px; }
+.pr-klein { font-size: 24px; }
+.pr-niveau { display: block; margin-top: 4px; font-size: 19px; color: var(--color-muted); }
+.pr-bs-felder { list-style: none; margin: var(--space-xs) 0 var(--space-md); padding: 0; }
+.pr-bs-felder li { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin: 0 0 var(--space-xs); }
+.pr-bs-nr { -webkit-flex: none; flex: none; width: 40px; height: 40px; margin-right: var(--space-sm); background: var(--color-ink); color: var(--color-paper); font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 40px; text-align: center; }
+.pr-bs-feld { -webkit-flex: 1; flex: 1; min-height: 48px; padding: 0 var(--space-sm); border: 0; border-bottom: 2px solid var(--color-ink); background: var(--color-druck-papier); font: inherit; font-size: 24px; text-align: left; color: var(--color-ink); cursor: pointer; }
+.pr-bs-check { -webkit-flex: none; flex: none; width: 120px; margin-left: var(--space-sm); font-size: 20px; font-weight: 700; }
+.pr-bs-check.richtig { color: var(--color-accent); }
+.pr-bs-check.falsch { color: var(--color-reiz); }
+.pr-bs-titel { margin: 0 0 var(--space-xs); font-size: 19px; font-weight: 700; color: var(--color-muted); }
+.pr-bs-woerter { margin: 0; }
+.pr-bs-wort { min-height: 48px; margin: 0 var(--space-xs) var(--space-xs) 0; padding: 0 var(--space-md); border: 2px solid var(--color-paper-2); background: var(--color-paper-2); font: inherit; font-size: 22px; color: var(--color-ink); cursor: pointer; }
+.pr-bs-wort[aria-pressed="true"] { border-color: var(--color-ink); background: var(--color-ink); color: var(--color-paper); }
+.pr-bs-wort[disabled] { border: 2px dashed var(--color-paper-3); background: var(--color-paper); color: var(--color-muted); text-decoration: line-through; cursor: default; }
+.pr-bs-speicher.weg { display: none; }
+.pr-bs-knoepfe { margin: var(--space-sm) 0 0; font-size: 22px; }
+.pr-bs-knoepfe .knopf:first-child { margin-left: 0; }
+
+.st-seite .abschnitt { padding-top: var(--space-2xl); padding-bottom: var(--space-2xl); }
+.st-zeitleiste { display: -webkit-flex; display: flex; margin: 0 0 var(--space-lg); max-width: 60rem; }
+.st-zeitleiste span { min-width: 0; padding: var(--space-xs) 0 var(--space-xs) var(--space-xs); background: var(--color-paper-2); font-size: var(--text-sm); color: var(--color-ink); border-right: 2px solid var(--color-paper); }
+.st-zeitleiste span:nth-child(even) { background: var(--color-paper-3); }
+.st-ablauf { max-width: 60rem; }
+.st-seite .st-ablauf li { padding: var(--space-xs) 0; }
+.st-begriffe { max-width: none; }
+@media (min-width: 64em) { .st-begriffe { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pr-aufbau .pr-schritt { margin-bottom: var(--space-xs); font-size: 19px; line-height: 1.28; }
+.pr-aufbau .pr-schritt .pr-antwort { padding: 5px var(--space-sm); }
+.pr-aufbau .pr-frage { font-size: 24px; }
+.pr-bs-raster { grid-template-columns: 560px minmax(0, 1fr); }
+.pr-bs-raster .pr-mast { margin-bottom: var(--space-xs); }
+.pr-bs-check { width: 150px; white-space: nowrap; }

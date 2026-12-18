@@ -60,6 +60,7 @@
     var z = ev.target;
     if (z && (z.tagName === "INPUT" || z.isContentEditable)) return;
     var k = ev.key;
+    if ((k === " " || k === "Spacebar") && z && (z.tagName === "BUTTON" || z.tagName === "SUMMARY" || z.tagName === "A")) return;
     if (k === "ArrowRight" || k === "PageDown" || k === " " || k === "Spacebar") { ev.preventDefault(); weiter(); }
     else if (k === "ArrowLeft" || k === "PageUp") { ev.preventDefault(); zurueck(); }
   });
@@ -140,6 +141,43 @@
     var k = g.querySelectorAll("button");
     for (var j = 0; j < k.length; j++) k[j].addEventListener("click", function () { for (var m = 0; m < k.length; m++) k[m].setAttribute("aria-pressed", k[m] === this ? "true" : "false"); });
   })(gruppen[i]);
+
+  // Beschriften: Wort antippen, dann das Feld. Ein volles Feld antippen leert es.
+  var bs = document.querySelector("[data-beschriften]");
+  if (bs) {
+    var woerter = bs.querySelectorAll(".pr-bs-wort"), bsFelder = bs.querySelectorAll(".pr-bs-feld"), gewaehlt = null;
+    function wortKnopf(w) { for (var q = 0; q < woerter.length; q++) if (woerter[q].getAttribute("data-wort") === w) return woerter[q]; return null; }
+    function wahl(b) {
+      gewaehlt = (gewaehlt === b) ? null : b;
+      for (var q = 0; q < woerter.length; q++) woerter[q].setAttribute("aria-pressed", woerter[q] === gewaehlt ? "true" : "false");
+    }
+    for (i = 0; i < woerter.length; i++) woerter[i].addEventListener("click", function () { wahl(this); });
+    for (i = 0; i < bsFelder.length; i++) bsFelder[i].addEventListener("click", function () {
+      var nr = this.parentNode.querySelector(".pr-bs-nr").textContent, alt = this.getAttribute("data-ist");
+      this.parentNode.querySelector(".pr-bs-check").textContent = ""; this.parentNode.querySelector(".pr-bs-check").className = "pr-bs-check";
+      if (alt) { var ab = wortKnopf(alt); if (ab) ab.disabled = false; this.removeAttribute("data-ist"); this.innerHTML = "&nbsp;"; this.setAttribute("aria-label", "Feld " + nr + ", noch leer"); }
+      if (gewaehlt) {
+        var w = gewaehlt.getAttribute("data-wort");
+        this.setAttribute("data-ist", w); this.textContent = w; this.setAttribute("aria-label", "Feld " + nr + ": " + w);
+        gewaehlt.disabled = true; wahl(gewaehlt);
+      }
+    });
+    bs.querySelector("[data-bs-pruefen]").addEventListener("click", function () {
+      for (var q = 0; q < bsFelder.length; q++) {
+        var ist = bsFelder[q].getAttribute("data-ist"), c = bsFelder[q].parentNode.querySelector(".pr-bs-check");
+        if (!ist) { c.textContent = ""; c.className = "pr-bs-check"; continue; }
+        var ok = ist === bsFelder[q].getAttribute("data-wort");
+        c.textContent = ok ? "✓ richtig" : "✗ noch nicht"; c.className = "pr-bs-check " + (ok ? "richtig" : "falsch");
+      }
+    });
+    var sp = bs.querySelector("[data-bs-speicher]");
+    sp.addEventListener("click", function () {
+      var box = bs.querySelector(".pr-bs-speicher"), weg = box.className.indexOf("weg") < 0;
+      box.className = "pr-bs-speicher" + (weg ? " weg" : "");
+      this.textContent = weg ? "Wortspeicher zeigen" : "Wortspeicher ausblenden";
+      if (weg) gewaehlt = null;
+    });
+  }
 
   var start = Number((location.hash || "").slice(1)) - 1;
   folien[0].className += " an"; nr = 0;
