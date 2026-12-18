@@ -82,26 +82,62 @@
     }
     return out;
   }
-  function ende(text, neu) {
+  /* Fortschritt als Kästchenreihe: Zeichen ✓ und ✗, nicht nur Farbe */
+  function leiste(n, stand, aktuell) {
+    var ol = el("ol", "bg-u-leiste"); ol.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < n; i++) {
+      var z = stand[i], li = el("li", z === true ? "ok" : z === false ? "nein" : i === aktuell ? "jetzt" : "", z === true ? "✓" : z === false ? "✗" : "");
+      ol.appendChild(li);
+    }
+    return ol;
+  }
+  function ende(titel, text, fehler, nochmal, ueben) {
     uFeld.innerHTML = "";
-    uFeld.appendChild(el("p", "bg-u-frage", text));
-    var b = kn("knopf voll", "Noch einmal"); b.addEventListener("click", neu); uFeld.appendChild(b); b.focus();
+    var k = el("div", "bg-u-ergebnis");
+    k.appendChild(el("p", "bg-u-gross", titel));
+    k.appendChild(el("p", "bg-u-erkl", text));
+    if (fehler && fehler.length) {
+      k.appendChild(el("p", "bg-u-liste-titel", "Diese Begriffe übst du noch:"));
+      var ul = el("ul", "bg-u-fehler");
+      fehler.forEach(function (p) { var li = el("li"); li.appendChild(el("b", null, p.w)); li.appendChild(document.createTextNode(": " + p.e)); ul.appendChild(li); });
+      k.appendChild(ul);
+    }
+    uFeld.appendChild(k);
+    var leiste2 = el("p", "bg-u-knoepfe");
+    if (ueben) { var u = kn("knopf voll", "Diese Begriffe mit Karteikarten üben"); u.addEventListener("click", ueben); leiste2.appendChild(u); }
+    var b = kn(ueben ? "knopf" : "knopf voll", "Noch einmal"); b.addEventListener("click", nochmal); leiste2.appendChild(b);
+    uFeld.appendChild(leiste2); (ueben ? leiste2.firstChild : b).focus();
   }
   function quiz(paare) {
-    var fragen = mischen(paare.slice()).slice(0, Math.min(10, paare.length)), nr = 0, punkte = 0;
+    var fragen = mischen(paare.slice()).slice(0, Math.min(10, paare.length)), nr = 0, punkte = 0, stand = [], fehler = [];
     function zeige() {
-      if (nr >= fragen.length) { ende(punkte + " von " + fragen.length + " richtig. " + (punkte === fragen.length ? "Stark!" : "Übe die Begriffe, die du nicht wusstest, mit den Karteikarten."), function () { quiz(paare); }); return; }
+      if (nr >= fragen.length) {
+        ende(punkte + " von " + fragen.length + " richtig",
+          punkte === fragen.length ? "Alles richtig. Stark!" : punkte >= fragen.length * 0.7 ? "Gut gemacht. Ein paar Begriffe fehlen noch." : "Übe die Begriffe unten und versuche es dann noch einmal.",
+          fehler, function () { quiz(paare); }, fehler.length >= 1 ? function () { uTitel.textContent = "Karteikarten"; karten(fehler.length >= 4 ? fehler : fehler.concat(mischen(paare.filter(function (p) { return fehler.indexOf(p) < 0; })).slice(0, 4 - fehler.length))); } : null);
+        return;
+      }
       var f = fragen[nr], andere = mischen(paare.filter(function (p) { return p.w !== f.w; })).slice(0, 3), wahl = mischen(andere.concat([f]));
       uFeld.innerHTML = "";
-      uFeld.appendChild(el("p", "bg-u-stand klein", "Frage " + (nr + 1) + " von " + fragen.length));
-      uFeld.appendChild(el("p", "bg-u-stand klein", "Wähle den Begriff, der zur Erklärung passt.")); uFeld.appendChild(el("p", "bg-u-frage", f.e));
+      var kopf = el("div", "bg-u-kopf"); kopf.appendChild(el("p", "bg-u-stand klein", "Frage " + (nr + 1) + " von " + fragen.length)); kopf.appendChild(leiste(fragen.length, stand, nr));
+      uFeld.appendChild(kopf);
+      var karte = el("div", "bg-u-karte bg-u-frage-karte");
+      karte.appendChild(el("p", "bg-u-label klein", "Welcher Begriff passt zur Erklärung?"));
+      karte.appendChild(el("p", "bg-u-frage", f.e));
+      uFeld.appendChild(karte);
       var ul = el("ul", "bg-u-wahl"), rueck = el("p", "bg-u-rueck"), knoepfe = [];
-      wahl.forEach(function (p) {
-        var li = el("li"), b = kn("", p.w); knoepfe.push(b);
+      rueck.setAttribute("aria-live", "polite");
+      wahl.forEach(function (p, i) {
+        var li = el("li"), b = kn("", ""); knoepfe.push(b);
+        b.appendChild(el("span", "bg-u-buchst", "ABCD".charAt(i))); b.appendChild(el("span", "bg-u-text", p.w));
+        b.setAttribute("data-w", p.w);
         b.addEventListener("click", function () {
-          var ok = p.w === f.w; if (ok) punkte++;
-          knoepfe.forEach(function (x) { x.disabled = true; if (x.textContent === f.w) x.className = "richtig"; else if (x === b) x.className = "falsch"; });
-          rueck.textContent = ok ? "Richtig." : "Nicht ganz. Richtig ist: " + f.w + ".";
+          var ok = p.w === f.w; if (ok) punkte++; else fehler.push(f);
+          stand[nr] = ok;
+          knoepfe.forEach(function (x) { x.disabled = true; if (x.getAttribute("data-w") === f.w) x.className = "richtig"; else if (x === b) x.className = "falsch"; });
+          rueck.className = "bg-u-rueck " + (ok ? "ok" : "nein");
+          rueck.textContent = ok ? "✓ Richtig." : "✗ Nicht ganz. Richtig ist: " + f.w + ".";
+          kopf.replaceChild(leiste(fragen.length, stand, -1), kopf.lastChild);
           var w = kn("knopf voll", nr + 1 < fragen.length ? "Nächste Frage" : "Ergebnis zeigen");
           w.addEventListener("click", function () { nr++; zeige(); }); uFeld.appendChild(w); w.focus();
         });
@@ -113,23 +149,32 @@
     zeige();
   }
   function karten(paare) {
-    var stapel = mischen(paare.slice()).slice(0, 12), gewusst = 0, gesamt = stapel.length;
+    var stapel = mischen(paare.slice()).slice(0, 12), gewusst = 0, gesamt = stapel.length, runden = 0, schwer = [];
     function zeige() {
-      if (!stapel.length) { ende("Alle " + gesamt + " Karten geschafft. Mit „Noch einmal“ kommen neue Begriffe aus dem Thema.", function () { karten(paare); }); return; }
+      if (!stapel.length) {
+        ende("Alle " + gesamt + " Karten geschafft", runden ? "Du hast " + runden + "-mal „Noch üben“ gewählt. Diese Karten kamen wieder, bis du sie wusstest." : "Du wusstest alle Begriffe beim ersten Mal.",
+          schwer, function () { karten(paare); }, null);
+        return;
+      }
       var p = stapel[0];
       uFeld.innerHTML = "";
-      uFeld.appendChild(el("p", "bg-u-stand klein", "Erkläre den Begriff in eigenen Worten. Decke dann auf. " + gewusst + " von " + gesamt + " gewusst."));
-      var k = el("div", "bg-u-karte"); k.appendChild(el("p", "bg-u-wort", p.w)); if (p.s) k.appendChild(el("span", "bg-silben", p.s));
+      var kopf = el("div", "bg-u-kopf");
+      kopf.appendChild(el("p", "bg-u-stand klein", gewusst + " von " + gesamt + " gewusst. Noch " + stapel.length + " im Stapel."));
+      var bal = el("div", "bg-u-balken"), fuell = el("span"); var q = "scaleX(" + (gewusst / gesamt).toFixed(3) + ")"; fuell.style.webkitTransform = q; fuell.style.transform = q; bal.appendChild(fuell); bal.setAttribute("aria-hidden", "true");
+      kopf.appendChild(bal); uFeld.appendChild(kopf);
+      var k = el("div", "bg-u-karte bg-u-stapel" + (stapel.length > 1 ? " mehr" : ""));
+      k.appendChild(el("p", "bg-u-label klein", "Erkläre den Begriff in eigenen Worten. Decke dann auf."));
+      k.appendChild(el("p", "bg-u-wort", p.w)); if (p.s) k.appendChild(el("span", "bg-silben", p.s));
       uFeld.appendChild(k);
-      var leiste = el("p", "bg-u-knoepfe"), auf = kn("knopf voll", "Aufdecken");
+      var leiste2 = el("p", "bg-u-knoepfe"), auf = kn("knopf voll", "Aufdecken");
       auf.addEventListener("click", function () {
-        k.appendChild(el("p", "bg-u-erkl", p.e)); leiste.innerHTML = "";
-        var ja = kn("knopf voll", "Wusste ich"), nein = kn("knopf", "Noch üben");
+        k.appendChild(el("p", "bg-u-erkl bg-u-neu", p.e)); leiste2.innerHTML = "";
+        var ja = kn("knopf voll", "✓ Wusste ich"), nein = kn("knopf", "Noch üben");
         ja.addEventListener("click", function () { stapel.shift(); gewusst++; zeige(); });
-        nein.addEventListener("click", function () { stapel.push(stapel.shift()); zeige(); });
-        leiste.appendChild(ja); leiste.appendChild(nein); ja.focus();
+        nein.addEventListener("click", function () { runden++; if (schwer.indexOf(p) < 0) schwer.push(p); stapel.push(stapel.shift()); zeige(); });
+        leiste2.appendChild(ja); leiste2.appendChild(nein); ja.focus();
       });
-      leiste.appendChild(auf); uFeld.appendChild(leiste); auf.focus();
+      leiste2.appendChild(auf); uFeld.appendChild(leiste2); auf.focus();
     }
     zeige();
   }

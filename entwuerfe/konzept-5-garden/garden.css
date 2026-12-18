@@ -1368,3 +1368,39 @@ a.kachel:hover { border: 0; padding: var(--space-md) var(--space-md) var(--space
 .lab-g-kurz { margin: 0; padding-left: 1.1em; }
 .lab-g-kurz li { margin-bottom: var(--space-xs); }
 @media (min-width: 62em) { .lab-g-ziel:first-child .lab-g-kurz { -webkit-columns: 2; columns: 2; -webkit-column-gap: var(--space-xl); column-gap: var(--space-xl); } }
+
+/* 30 Üben auf der Begriffe-Seite (18.12., überarbeitet): Fortschritt, ✓/✗ als Zeichen, Ergebnis mit Übeliste */
+.bg-u-kopf { max-width: 40rem; margin-bottom: var(--space-sm); }
+.bg-u-kopf .bg-u-stand { margin-bottom: var(--space-xs); }
+.bg-u-leiste { display: -webkit-flex; display: flex; margin: 0; padding: 0; list-style: none; }
+.bg-u-leiste li { -webkit-flex: 1 1 0; flex: 1 1 0; height: 1.75rem; margin-right: 4px; background: var(--color-paper-2); border: 2px solid var(--color-paper-3); text-align: center; font-weight: 700; line-height: 1.5rem; font-size: 0.95rem; }
+.bg-u-leiste li:last-child { margin-right: 0; }
+.bg-u-leiste li.jetzt { border-color: var(--color-ink); }
+.bg-u-leiste li.ok { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.bg-u-leiste li.nein { background: var(--color-paper); border: 2px dashed var(--color-reiz); color: var(--color-reiz); }
+.bg-u-label { margin: 0 0 var(--space-xs); color: var(--color-muted); }
+.bg-u-frage-karte .bg-u-frage { margin: 0; font-family: var(--font-display); font-size: 1.6rem; line-height: 1.3; }
+.bg-u-wahl button { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; min-height: 3.5rem; padding: var(--space-xs) var(--space-md) var(--space-xs) var(--space-xs); font-size: 1.15rem; -webkit-transition: -webkit-transform 120ms ease-out; transition: transform 120ms ease-out; }
+.bg-u-wahl button:active:not([disabled]) { -webkit-transform: scale(0.97); transform: scale(0.97); }
+.bg-u-buchst { display: inline-block; -webkit-flex-shrink: 0; flex-shrink: 0; width: 2rem; height: 2rem; margin-right: var(--space-sm); background: var(--color-paper-2); text-align: center; line-height: 2rem; font-size: 1rem; }
+.bg-u-wahl button.richtig .bg-u-buchst { background: var(--color-accent-ink); color: var(--color-accent); }
+.bg-u-wahl button.richtig .bg-u-text::after { content: "  ✓"; }
+.bg-u-wahl button.falsch { text-decoration: none; color: var(--color-ink); border: 2px dashed var(--color-reiz); }
+.bg-u-wahl button.falsch .bg-u-text::after { content: "  ✗"; color: var(--color-reiz); }
+.bg-u-wahl button[disabled]:not(.richtig):not(.falsch) { color: var(--color-muted); border-color: var(--color-paper-3); }
+.bg-u-rueck.ok { color: var(--color-accent); }
+.bg-u-rueck.nein { color: var(--color-reiz); }
+.bg-u-balken { height: 0.75rem; background: var(--color-paper-2); border: 2px solid var(--color-paper-3); }
+.bg-u-balken span { display: block; width: 100%; height: 100%; background: var(--color-accent); -webkit-transform-origin: left center; transform-origin: left center; }
+.bg-u-stapel.mehr { box-shadow: 6px 6px 0 -2px var(--color-paper), 6px 6px 0 0 var(--color-ink), 12px 12px 0 -2px var(--color-paper), 12px 12px 0 0 var(--color-ink); margin-bottom: var(--space-lg); }
+.bg-u-neu { -webkit-animation: bg-u-auf 220ms ease-out both; animation: bg-u-auf 220ms ease-out both; }
+@-webkit-keyframes bg-u-auf { from { opacity: 0; -webkit-transform: translateY(8px); } to { opacity: 1; -webkit-transform: translateY(0); } }
+@keyframes bg-u-auf { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .bg-u-neu { -webkit-animation: none; animation: none; } .bg-u-balken span, .bg-u-wahl button { -webkit-transition: none; transition: none; } }
+.bg-u-ergebnis { max-width: 40rem; margin: 0 0 var(--space-md); padding: var(--space-lg); background: var(--color-paper-2); border-top: 4px solid var(--color-ink); }
+.bg-u-gross { margin: 0; font-family: var(--font-display); font-size: 2.4rem; line-height: 1.1; }
+.bg-u-ergebnis .bg-u-erkl { margin: var(--space-sm) 0 0; font-size: 1.2rem; }
+.bg-u-liste-titel { margin: var(--space-md) 0 var(--space-xs); font-weight: 700; }
+.bg-u-fehler { margin: 0; padding-left: 1.1em; }
+.bg-u-fehler li { margin-bottom: var(--space-xs); }
+.bg-u-knoepfe .knopf.voll + .knopf { margin-left: var(--space-lg); }
