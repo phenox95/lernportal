@@ -83,13 +83,22 @@ for k, b in liste:
 ALPHA = [chr(c) for c in range(ord("A"), ord("Z") + 1)]
 leiste = "".join(('<a href="#b-%s" data-bu="%s">%s</a>' % (b, b, b)) if b in buchstaben else '<span class="leer" aria-hidden="true">%s</span>' % b for b in ALPHA)
 
+def silben_passen(wort, silben):
+    """Silben nur zeigen, wenn sie zum Wort passen (Daten aus den Spielen enthalten Tippfehler, z. B. Ge-burts-ra-te)."""
+    if "-" not in silben:
+        return False
+    w = re.sub(r"\s*\(.*?\)", "", wort).lower().replace(" ", "").replace("-", "")
+    t = silben.lower().replace("-", "").replace(" ", "")
+    return w == t or (w.startswith(t) and len(t) >= 6)
+
+
 def eintrag(b, nur_tf=None):
     faecher = sorted({q["fach"] for q in b["quellen"]})
     klassen = sorted({q["klasse"] for q in b["quellen"]})
     fund = "".join('<li><a href="%s">%s %s: %s</a></li>' % (e(q["link"]), KURZ[q["fach"]], e(q["klasse"]), e(q["titel"])) for q in b["quellen"])
-    silben = ('<span class="bg-silben">%s</span>' % e(b["silben"])) if "-" in b["silben"] else ""
+    silben = ('<span class="bg-silben">%s</span>' % e(b["silben"])) if silben_passen(b["wort"], b["silben"]) else ""
     return ('<li class="bg-eintrag" data-f="%s" data-k="%s">'
-            '<h3 class="bg-wort"><button type="button" class="bg-wort-knopf" aria-expanded="true">%s</button>%s</h3>'
+            '<h3 class="bg-wort"><button type="button" class="bg-wort-knopf" tabindex="-1">%s</button>%s</h3>'
             '<p class="bg-erkl">%s</p><ul class="bg-fund klein">%s</ul></li>'
             % (" ".join(KURZ[f].lower() for f in faecher), " ".join(klassen), e(b["wort"]), silben, e(b["erkl"][:1].upper() + b["erkl"][1:]), fund))
 

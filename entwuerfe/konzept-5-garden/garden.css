@@ -803,7 +803,7 @@ a.kachel:active { background: var(--color-paper-3); }
 .bg-leiste { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; border-top: 1px solid var(--color-rule); border-bottom: 1px solid var(--color-rule); padding: var(--space-xs) 0; }
 .bg-leiste a, .bg-leiste span { display: inline-block; min-width: 2.25rem; min-height: 2.75rem; line-height: 2.75rem; text-align: center; font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; text-decoration: none; color: var(--color-ink); }
 .bg-leiste a:hover { text-decoration: underline; }
-.bg-leiste .leer, .bg-leiste a.leer { color: var(--color-rule-2); pointer-events: none; }
+.bg-leiste .leer, .bg-leiste a.leer { color: var(--color-muted); font-weight: 400; pointer-events: none; }
 .bg-register { padding-bottom: var(--space-2xl); }
 .bg-gruppe { display: grid; grid-template-columns: minmax(0, 1fr); border-bottom: 1px solid var(--color-rule); padding: var(--space-lg) 0; }
 @media (min-width: 52em) { .bg-gruppe { grid-template-columns: 6rem minmax(0, 1fr); } }

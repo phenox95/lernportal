@@ -54,7 +54,8 @@
     tipp.hidden = !an;
     for (var i = 0; i < eintraege.length; i++) {
       eintraege[i].className = "bg-eintrag" + (an ? " zu" : "");
-      eintraege[i].querySelector(".bg-wort-knopf").setAttribute("aria-expanded", an ? "false" : "true");
+      var wk = eintraege[i].querySelector(".bg-wort-knopf");
+      if (an) { wk.setAttribute("aria-expanded", "false"); wk.removeAttribute("tabindex"); } else { wk.removeAttribute("aria-expanded"); wk.setAttribute("tabindex", "-1"); }
     }
   }
   ueben.addEventListener("click", function () { setzeUeben(ueben.getAttribute("aria-pressed") !== "true"); });
