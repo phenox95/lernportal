@@ -37,6 +37,11 @@ def bausteine(*s):
     return '<div class="lm-g-hilfe"><p class="lm-g-hilfe-titel">Satzbausteine</p><ul>' + "".join("<li>%s</li>" % e(x) for x in s) + "</ul></div>"
 
 
+def hilfen(*stufen):
+    """Hilfen auf Abruf (bausteine.js): Stufen werden nacheinander aufgedeckt. Ohne JavaScript sind alle sichtbar."""
+    return '<div data-hilfen>' + "".join('<p data-name="%s">%s</p>' % (e(n), e(t)) for n, t in stufen) + '</div>'
+
+
 def schreib(id_, nr, zeilen=4):
     return ('<label class="vh" for="%s">Schreibraum für Aufgabe %d</label><textarea class="lm-g-schreib" id="%s" rows="%d" data-merken></textarea>'
             % (id_, nr, id_, zeilen))
@@ -50,7 +55,7 @@ def seite(datei, titel, beschreibung, ort, lead, inhalt, fach, schluessel):
   <div class="titel-text">
     <div><h1 id="h-wz">%s</h1><p class="lead" style="margin-top:1.25rem">%s</p></div>
     <aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so">So arbeitest du</b></p>
-      <p class="klein">Jede Aufgabe hat ein Niveau: ●○○ Mindest, ●●○ Regel, ●●● Erweiterung. Du darfst dir alle Texte vorlesen lassen. Deine Eingaben bleiben auf diesem Gerät.</p></aside>
+      <p class="klein">Jede Aufgabe hat ein Niveau: ●○○ Mindest, ●●○ Regel, ●●● Erweiterung. Du darfst dir alle Texte vorlesen lassen, auch mit dem Knopf Vorlesen. Hilfen deckst du nacheinander auf. Deine Eingaben bleiben auf diesem Gerät.</p></aside>
   </div>
 </section>
 %s
@@ -95,9 +100,9 @@ REAKTION = """
   </div>
   <div class="wz-g-aufgaben">
   """ + aufgabe(3, 2, '<b>Vergleiche</b> deinen Mittelwert mit deiner Vermutung und mit deinem ersten Versuch.',
-                bausteine("Mein Mittelwert ist … ms. Ich hatte … ms vermutet.", "Der erste Versuch war schneller / langsamer, weil …") + schreib("rt-s3", 3)) + """
+                bausteine("Mein Mittelwert ist … ms. Ich hatte … ms vermutet.", "Der erste Versuch war schneller / langsamer, weil …") + hilfen(*[('Hinweis', 'Schau unter dem Diagramm auf den Mittelwert. Deine Vermutung steht in Aufgabe 1.'), ('Zwischenschritt', 'Rechne aus, wie viele Millisekunden zwischen Mittelwert und Vermutung liegen.')]) + schreib("rt-s3", 3)) + """
   """ + aufgabe(4, 3, '<b>Beurteile</b>, ob das Gerät nur deine Reaktion misst. Denke an den Bildschirm und an das Tippen.',
-                bausteine("Das Gerät misst auch …, denn …", "Deshalb ist meine echte Reaktionszeit eher …") + schreib("rt-s4", 4)) + """
+                bausteine("Das Gerät misst auch …, denn …", "Deshalb ist meine echte Reaktionszeit eher …") + hilfen(*[('Hinweis', 'Der Bildschirm zeigt JETZT nicht sofort an. Und das Gerät merkt die Berührung erst etwas später.'), ('Zwischenschritt', 'Liste auf, was zwischen Bildschirm und Auge passiert und was zwischen Finger und Gerät.')]) + schreib("rt-s4", 4)) + """
   </div>
   <p class="klein neben">Nachgebaut aus dem Labor im Portal: <a href=\"""" + PORTAL + """labor/reaktion/">Reaktionstest (Original)</a>.</p>
 </section>
@@ -143,11 +148,11 @@ RB = """
   </div>
   <div class="wz-g-aufgaben">
   """ + aufgabe(2, 2, '<b>Vergleiche</b> die Kurven mit deiner Vermutung. <b>Erkläre</b> danach, warum die Kurve der Füchse immer etwas später steigt als die Kurve der Hasen.',
-                bausteine("Ich hatte vermutet, dass … Im Modell …", "Die Füchse werden erst später mehr, weil …") + schreib("rb-s2", 2)) + """
+                bausteine("Ich hatte vermutet, dass … Im Modell …", "Die Füchse werden erst später mehr, weil …") + hilfen(*[('Hinweis', 'Füchse fressen Hasen. Welche Gruppe hat zuerst mehr Futter?'), ('Zwischenschritt', 'Lies im Diagramm ab: Wann ist die Kurve der Hasen oben? Wann ist die Kurve der Füchse oben?')]) + schreib("rb-s2", 2)) + """
   """ + aufgabe(3, 2, '<b>Beschreibe</b>, was passiert, wenn du einen Regler veränderst. Wähle einen Regler und probiere zwei Werte aus.',
-                bausteine("Wenn die Füchse mehr Hasen fangen, dann …", "Die Kurven werden höher / flacher / schneller.") + schreib("rb-s3", 3)) + """
+                bausteine("Wenn die Füchse mehr Hasen fangen, dann …", "Die Kurven werden höher / flacher / schneller.") + hilfen(*[('Hinweis', 'Ändere nur einen Regler. Drücke danach Zurücksetzen und Start.')]) + schreib("rb-s3", 3)) + """
   """ + aufgabe(4, 3, '<b>Beurteile</b>, wo das Modell anders ist als die Natur. Denke an Futter für die Hasen, an Krankheiten und an andere Tiere.',
-                bausteine("Im Modell gibt es kein/keine …", "In der Natur kommt noch dazu, dass …") + schreib("rb-s4", 4)) + """
+                bausteine("Im Modell gibt es kein/keine …", "In der Natur kommt noch dazu, dass …") + hilfen(*[('Hinweis', 'Im Modell gibt es nur Hasen und Füchse. Überlege, was Hasen fressen und was sonst noch Tiere tötet.'), ('Zwischenschritt', 'Nenne zwei Dinge aus der Natur, die im Modell fehlen. Beurteile dann, ob das Modell trotzdem hilft.')]) + schreib("rb-s4", 4)) + """
   </div>
   <p class="klein neben">Modell: vereinfachtes Räuber-Beute-Modell nach Lotka und Volterra. Die Zahlen sind Modellwerte, keine Zählung echter Tiere. Nachgebaut aus dem Labor im Portal: <a href=\"""" + PORTAL + """labor/raeuber-beute/">Räuber und Beute (Original)</a>.</p>
 </section>
@@ -180,9 +185,9 @@ KD = """
                 bausteine("Der wärmste Monat ist …, der kälteste Monat ist …", "Es fällt am meisten Niederschlag im …") + schreib("kd-s1", 1) +
                 '<div class="lm-g-leiste"><button type="button" class="knopf" id="kd-kennwerte" aria-expanded="false" aria-controls="kd-ausw">Kennwerte prüfen</button></div><p class="lm-g-rm" id="kd-ausw" aria-live="polite" hidden></p>') + """
   """ + aufgabe(2, 2, '<b>Vergleiche</b> Berlin mit einem zweiten Ort. Trage dazu mit „Leeres Raster“ die Werte aus deinem Atlas ein.',
-                bausteine("Im Vergleich zu Berlin ist es in … wärmer / kälter, weil …", "In … fällt mehr / weniger Niederschlag.") + schreib("kd-s2", 2)) + """
+                bausteine("Im Vergleich zu Berlin ist es in … wärmer / kälter, weil …", "In … fällt mehr / weniger Niederschlag.") + hilfen(*[('Hinweis', 'Klimadiagramme findest du im Atlas meist bei den Karten zu Klimazonen.')]) + schreib("kd-s2", 2)) + """
   """ + aufgabe(3, 3, '<b>Ordne</b> den zweiten Ort einer Klimazone zu. <b>Begründe</b> deine Zuordnung mit zwei Werten aus dem Diagramm.',
-                schreib("kd-s3", 3)) + """
+                hilfen(*[('Hinweis', 'Schau auf die Temperatur im kältesten und im wärmsten Monat. Schau dann auf das Band humid und arid.'), ('Satzanfang', 'Der Ort liegt in der … Zone, weil der kälteste Monat … °C hat und …')]) + schreib("kd-s3", 3)) + """
   </div>
   <p class="klein neben">Nachgebaut aus dem Labor im Portal: <a href=\"""" + PORTAL + """labor/klimadiagramm/">Klimadiagramm (Original)</a>.</p>
 </section>
@@ -244,9 +249,9 @@ EB = """
                 bausteine("Die Punkte liegen vor allem …", "Fast keine Punkte gibt es …", "Ich frage mich, warum …") + schreib("eb-s1", 1, 3) +
                 '<p class="wz-g-eingabe"><label for="eb-frage"><b>Unsere Frage für heute</b></label></p><textarea class="lm-g-schreib" id="eb-frage" rows="2" data-merken></textarea>') + """
   """ + aufgabe(2, 2, '<b>Vergleiche</b> die Lage der Punkte mit den Plattengrenzen (Stufe 3). Was fällt dir auf?',
-                bausteine("Die meisten Erdbeben liegen …", "Wo keine Plattengrenze ist, …") + schreib("eb-s2", 2)) + """
+                bausteine("Die meisten Erdbeben liegen …", "Wo keine Plattengrenze ist, …") + hilfen(*[('Hinweis', 'Schalte zwischen Stufe 1 und Stufe 3 hin und her. Achte auf die gestrichelten Linien.')]) + schreib("eb-s2", 2)) + """
   """ + aufgabe(3, 3, '<b>Erkläre</b> mit „Tiefe zeigen“, warum es an manchen Küsten auch sehr tiefe Erdbeben gibt. Nutze die Wörter Platte und abtauchen.',
-                schreib("eb-s3", 3)) + """
+                hilfen(*[('Hinweis', 'Schalte „Tiefe zeigen“ ein. Suche eine Küste, an der flache und tiefe Beben nebeneinander liegen.'), ('Satzanfang', 'An dieser Küste taucht eine Platte unter die andere ab. Je weiter die Platte abgetaucht ist, desto …')]) + schreib("eb-s3", 3)) + """
   </div>
   <p class="klein neben">Erdbeben: U.S. Geological Survey, gemeinfrei, Abruf """ + abruf + """. Küsten: Natural Earth, gemeinfrei. Plattengrenzen: Peter Bird (2003), aufbereitet von fraxen/tectonicplates, Open Data Commons Attribution License 1.0.
     Nachgebaut aus dem Labor im Portal: <a href=\"""" + PORTAL + """labor/erdbeben/">Karte ohne Karte (Original)</a>.</p>

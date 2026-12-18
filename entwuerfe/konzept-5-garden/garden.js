@@ -2,24 +2,32 @@
    1. Lesemodus vor dem ersten Zeichnen setzen (Skript im <head>, ohne defer).
    2. Menü und Lesemodus-Feld auf- und zuklappen (Esc schließt).
    3. Fachseite: In der Maßstabsleiste die Stufe markieren, die gerade zu sehen ist.
+   4. bausteine.js nachladen: Vorlesen, Leselineal, Hilfen auf Abruf.
    Speichert nur im Browser (localStorage), sendet nichts. Ohne JavaScript bleibt
    jede Seite vollständig lesbar; es fehlen nur Lesemodus und Markierung. */
 (function () {
   "use strict";
   var KEY = "garden.lesen";
   var OPTIONEN = {
-    groesse: { titel: "Schriftgröße", werte: [["normal", "Normal"], ["gross", "Groß"], ["sehr-gross", "Sehr groß"]] },
-    abstand: { titel: "Zeilenabstand", werte: [["normal", "Normal"], ["weit", "Weit"]] },
-    schrift: { titel: "Schrift", werte: [["standard", "Standard"], ["andika", "Nur Andika"], ["atkinson", "Atkinson"]] },
-    theme: { titel: "Darstellung", werte: [["papier", "Hell"], ["kontrast", "Hoher Kontrast"], ["dunkel", "Dunkel"]] },
-    ruhe: { titel: "Bewegung", werte: [["aus", "Normal"], ["an", "Ohne Bewegung"]] }
+    groesse: { titel: "Schriftgröße", teil: 0, werte: [["normal", "Normal"], ["gross", "Groß"], ["sehr-gross", "Sehr groß"]] },
+    abstand: { titel: "Zeilenabstand", teil: 0, werte: [["normal", "Normal"], ["weit", "Weit"]] },
+    textabstand: { titel: "Abstand zwischen Buchstaben", teil: 0, werte: [["normal", "Normal"], ["weit", "Weit"]] },
+    schrift: { titel: "Schrift", teil: 0, werte: [["standard", "Standard"], ["andika", "Nur Andika"], ["atkinson", "Atkinson"]] },
+    theme: { titel: "Darstellung", teil: 0, werte: [["papier", "Hell"], ["kontrast", "Hoher Kontrast"], ["dunkel", "Dunkel"]] },
+    vorlesen: { titel: "Vorlesen", teil: 1, werte: [["aus", "Nur mit Knopf"], ["an", "Text antippen"]] },
+    tempo: { titel: "Tempo beim Vorlesen", teil: 1, werte: [["langsam", "Langsam"], ["normal", "Normal"], ["schnell", "Schnell"]], start: "normal" },
+    lineal: { titel: "Leselineal", teil: 1, werte: [["aus", "Aus"], ["an", "An"]] },
+    ruhe: { titel: "Bewegung", teil: 1, werte: [["aus", "Normal"], ["an", "Ohne Bewegung"]] }
   };
+  var TEILE = ["So sieht der Text aus", "Hilfen beim Lesen"];
+  var BEOBACHTER = [];
+  function start(k) { return OPTIONEN[k].start || OPTIONEN[k].werte[0][0]; }
   function laden() {
     var p = {};
     try { p = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { p = {}; }
     Object.keys(OPTIONEN).forEach(function (k) {
       var ok = OPTIONEN[k].werte.some(function (w) { return w[0] === p[k]; });
-      if (!ok) p[k] = OPTIONEN[k].werte[0][0];
+      if (!ok) p[k] = start(k);
     });
     return p;
   }
@@ -28,6 +36,15 @@
   }
   var prefs = laden();
   anwenden(prefs);
+  window.gardenLesen = {
+    wert: function (k) { return prefs[k]; },
+    beiAenderung: function (fn) { BEOBACHTER.push(fn); }
+  };
+  function setzen(k, v) {
+    prefs[k] = v; anwenden(prefs);
+    try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (e) { /* ohne Speicher */ }
+    BEOBACHTER.forEach(function (fn) { fn(k, v); });
+  }
   window.gardenRuhig = function () {
     return prefs.ruhe === "an" || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   };
@@ -64,9 +81,20 @@
   function lesemodus() {
     var ziel = document.getElementById("lesen-gruppen");
     if (!ziel) return;
+    var spalten = TEILE.map(function (t, i) {
+      var d = document.createElement("div");
+      d.className = "lesen-teil";
+      var h = document.createElement("p");
+      h.className = "lesen-teil-titel";
+      h.textContent = t;
+      d.appendChild(h);
+      ziel.appendChild(d);
+      return d;
+    });
     Object.keys(OPTIONEN).forEach(function (k) {
       var fs = document.createElement("fieldset");
       fs.className = "lesen-gruppe";
+      fs.setAttribute("data-gruppe", k);
       var lg = document.createElement("legend");
       lg.textContent = OPTIONEN[k].titel;
       fs.appendChild(lg);
@@ -76,17 +104,30 @@
         var l = document.createElement("label");
         var i = document.createElement("input");
         i.type = "radio"; i.name = "lesen-" + k; i.value = w[0]; i.checked = prefs[k] === w[0];
-        i.addEventListener("change", function () {
-          prefs[k] = w[0]; anwenden(prefs);
-          try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (e) { /* ohne Speicher */ }
-        });
+        i.addEventListener("change", function () { setzen(k, w[0]); });
         var s = document.createElement("span");
         s.textContent = w[1];
         l.appendChild(i); l.appendChild(s); wahl.appendChild(l);
       });
       fs.appendChild(wahl);
-      ziel.appendChild(fs);
+      spalten[OPTIONEN[k].teil].appendChild(fs);
     });
+    /* Probe: zeigt sofort, wie die Einstellung wirkt */
+    var probe = document.createElement("div");
+    probe.className = "lesen-probe";
+    probe.innerHTML = '<p class="lesen-teil-titel">Probe</p><p class="lesen-probe-text" data-vorlesen-probe>Eine Zelle ist der kleinste Baustein des Lebens. Sie nimmt Stoffe auf und gibt Stoffe ab.</p>';
+    var weg = document.createElement("button");
+    weg.type = "button"; weg.className = "knopf lesen-zurueck"; weg.textContent = "Alles zurücksetzen";
+    weg.addEventListener("click", function () {
+      Object.keys(OPTIONEN).forEach(function (k) {
+        var erst = start(k);
+        setzen(k, erst);
+        var r = ziel.querySelector('input[name="lesen-' + k + '"][value="' + erst + '"]');
+        if (r) r.checked = true;
+      });
+    });
+    probe.appendChild(weg);
+    ziel.appendChild(probe);
   }
 
   /* Fachseite: aktive Stufe in der Leiste. Ältere Browser ohne
@@ -109,7 +150,13 @@
     Object.keys(zuLink).forEach(function (id) { var el = document.getElementById(id); if (el) beob.observe(el); });
   }
 
-  function bauen() { felder(); lesemodus(); leiste(); }
+  function nachladen() {
+    var sc = document.createElement("script");
+    sc.src = "bausteine.js";
+    document.head.appendChild(sc);
+  }
+
+  function bauen() { felder(); lesemodus(); leiste(); nachladen(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bauen);
   else bauen();
 })();
