@@ -792,3 +792,35 @@ a.kachel:active { background: var(--color-paper-3); }
 .erd-liste li.an .f-nr { color: var(--color-accent); }
 .erd-regler + .aufgabe, .aufgabe + .aufgabe { margin-top: var(--space-lg); }
 @media (max-width: 40em) { .erd-film-nr { font-size: 0; } .erd-film-nr b { font-size: 0.875rem; margin-right: 0; } .erd-film-nr.rechts { margin-top: -4.5%; -webkit-transform: translateX(-75%); transform: translateX(-75%); } .erd-name { display: none; } }
+
+/* 22 Begriffe (Register von A bis Z) */
+.bg-zahlen span { display: inline-block; margin-right: var(--space-md); }
+.bg-werkzeug { padding-top: var(--space-xl); }
+.bg-suche { -webkit-flex: 1 1 18rem; flex: 1 1 18rem; max-width: 28rem; }
+.bg-wahl { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; }
+.bg-wahl .bg-ueben { margin-left: auto; }
+.bg-treffer { min-height: 1.5rem; margin: var(--space-sm) 0; }
+.bg-leiste { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; border-top: 1px solid var(--color-rule); border-bottom: 1px solid var(--color-rule); padding: var(--space-xs) 0; }
+.bg-leiste a, .bg-leiste span { display: inline-block; min-width: 2.25rem; min-height: 2.75rem; line-height: 2.75rem; text-align: center; font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; text-decoration: none; color: var(--color-ink); }
+.bg-leiste a:hover { text-decoration: underline; }
+.bg-leiste .leer, .bg-leiste a.leer { color: var(--color-rule-2); pointer-events: none; }
+.bg-register { padding-bottom: var(--space-2xl); }
+.bg-gruppe { display: grid; grid-template-columns: minmax(0, 1fr); border-bottom: 1px solid var(--color-rule); padding: var(--space-lg) 0; }
+@media (min-width: 52em) { .bg-gruppe { grid-template-columns: 6rem minmax(0, 1fr); } }
+.bg-bu { margin: 0; font-size: 3rem; line-height: 1; color: var(--color-ink); }
+.bg-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-column-gap: var(--space-xl); }
+@media (min-width: 60em) { .bg-liste { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.bg-eintrag { padding: var(--space-md) 0; border-bottom: 1px solid var(--color-rule); }
+.bg-wort { margin: 0; font-size: 1.375rem; }
+.bg-wort-knopf { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: default; }
+.bg-silben { display: block; margin-top: 0.1rem; font-family: var(--font-body); font-size: var(--text-sm); font-weight: 400; color: var(--color-muted); letter-spacing: 0.02em; }
+.bg-erkl { margin: var(--space-xs) 0 var(--space-xs); max-width: 36rem; }
+.bg-fund { list-style: none; margin: 0; padding: 0; }
+.bg-fund li { display: inline; }
+.bg-fund li + li::before { content: " · "; color: var(--color-muted); }
+.bg-fund a { color: var(--color-muted); }
+.bg-nichts { padding: var(--space-xl) 0; }
+.bg-ueben-an .bg-wort-knopf { cursor: pointer; text-decoration: underline; text-decoration-color: var(--color-rule-2); text-underline-offset: 0.2em; }
+.bg-ueben-an .bg-eintrag.zu .bg-erkl { color: transparent; background: var(--color-paper-2); }
+@media (max-width: 40em) { .bg-wahl .bg-ueben { margin-left: 0; } }
+.bg-hinweis-abschnitt { padding-top: 0; }
