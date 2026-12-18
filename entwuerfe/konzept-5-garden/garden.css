@@ -608,7 +608,6 @@ body { caret-color: var(--color-ink); }
 .kachel { display: block; height: 100%; padding: var(--space-md); color: var(--color-ink); text-decoration: none; background: var(--color-paper); border: 1px solid var(--color-rule-2); border-radius: var(--radius-card); }
 a.kachel:hover { border-color: var(--fach); border-width: 2px; padding: calc(var(--space-md) - 1px); }
 a.kachel:active { background: var(--color-paper-3); }
-.kachel.aktiv { border-color: var(--fach); border-width: 2px; padding: calc(var(--space-md) - 1px); background: var(--color-paper-2); }
 .kachel.leer { color: var(--color-muted); border-style: dashed; }
 .kachel-kopf { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; -webkit-align-items: center; align-items: center; margin-bottom: var(--space-sm); }
 .kachel-kopf .sym { color: var(--fach); }
@@ -859,3 +858,32 @@ a.kachel:active { background: var(--color-paper-3); }
 .bg-u-knoepfe .knopf:first-child { margin-left: 0; }
 @media (min-width: 52em) { .bg-tgruppe { grid-template-columns: 14rem minmax(0, 1fr); grid-column-gap: var(--space-xl); } }
 #bg-u-schliessen { margin-left: 0; }
+
+/* 23 Flächen statt Haarlinien (18.12.): Linien nur noch zwischen Abschnitten und als Kopf einer Liste.
+   Kacheln sind getönte Flächen ohne Rand, Listenzeilen trennt Weißraum. */
+.kachel { background: var(--color-paper-2); border: 0; padding: var(--space-md) var(--space-md) var(--space-lg); }
+a.kachel:hover { border: 0; padding: var(--space-md) var(--space-md) var(--space-lg); background: var(--color-paper-3); }
+.kachel.aktiv { border: 0; padding: var(--space-md) var(--space-md) var(--space-lg); background: var(--color-ink); color: var(--color-paper); }
+.kachel.aktiv .kachel-kopf .sym, .kachel.aktiv .kachel-kopf .nr, .kachel.aktiv .kachel-zahl { color: var(--color-paper); }
+.kachel.leer { border: 2px dashed var(--color-paper-3); padding: calc(var(--space-md) - 2px) calc(var(--space-md) - 2px) calc(var(--space-lg) - 2px); background: transparent; }
+.kachel-kopf .sym { width: 2rem; height: 2rem; }
+
+.bne-kacheln { grid-gap: var(--space-sm); border: 0; }
+.bne-kacheln li { border: 0; }
+.bne-kachel { height: 100%; background: var(--color-paper-2); }
+.bne-kachel.leer { background: transparent; border: 2px dashed var(--color-paper-3); padding: calc(var(--space-md) - 2px); }
+.bne-kachel[aria-current="true"], .bne-kachel.leer[aria-current="true"] { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
+.bne-kachel.leer[aria-current="true"] .bne-ikon { opacity: 1; }
+
+.einstieg .tfliste, .zeilen, .stufen, .orte, .bne-liste, .f-fragen, .f-sandwich, .f-sprech { border-top: 0; }
+.einstieg .tfliste li, .zeilen li, .orte li, .mat-liste li, .bne-liste > li, .bne-mats li, .f-sandwich li, .f-sprech li { border-bottom: 0; border-top: 0; }
+.zeilen li + li, .einstieg .tfliste li + li, .mat-liste li + li, .bne-liste > li + li { margin-top: var(--space-xs); }
+.stufe, .f-fragen li { border-bottom: 0; }
+.meldung { border-bottom: 0; border-top: 0; padding: var(--space-md) 0 var(--space-lg); }
+.bg-eintrag { border-bottom: 0; padding: var(--space-sm) 0 var(--space-md); }
+.bg-gruppe { border-bottom: 0; border-top: 2px solid var(--color-ink); }
+.bg-leiste { border-top: 0; border-bottom: 0; background: var(--color-paper-2); padding: var(--space-xs) var(--space-sm); }
+.foto img, .mikro-bild img { outline: 0; }
+.buehne svg, .profil svg, .treib-bild svg { border: 0; background: var(--color-paper-2); }
+.karte svg { border: 0; }
+.titel { padding-bottom: var(--space-lg); }

@@ -79,7 +79,7 @@ SEITE += """<main id="inhalt" class="fach-bne">
   <p class="bne-satt"><b>Keine Moralpredigt:</b> Hier gibt es Fälle, Zahlen und zwei Seiten. Du darfst widersprechen.</p>
 </section>
 <section class="abschnitt rahmen" aria-labelledby="h-ziele">
-  <div class="abschnitt-kopf"><h2 id="h-ziele">Die 17 Ziele und das Material dazu</h2><p class="mass">Tippe auf ein Ziel. Du siehst die Frage und das Material aus Biologie und Geografie. Blasse Kacheln haben noch nichts.</p></div>
+  <div class="abschnitt-kopf"><h2 id="h-ziele">Die 17 Ziele und das Material dazu</h2><p class="mass">Tippe auf ein Ziel. Du siehst die Frage und das Material aus Biologie und Geografie. Kacheln ohne Fläche haben noch nichts.</p></div>
   <div class="f-themen bne-wahl" role="group" aria-label="Fach wählen"><button type="button" class="f-thema" data-f="alle" aria-pressed="true">Beide Fächer</button><button type="button" class="f-thema" data-f="bio" aria-pressed="false">Biologie</button><button type="button" class="f-thema" data-f="geo" aria-pressed="false">Geografie</button></div>
   <ul class="bne-kacheln">""" + kacheln + """</ul>
   <div class="bne-panels" id="bne-panels">""" + zeilen + """</div>
