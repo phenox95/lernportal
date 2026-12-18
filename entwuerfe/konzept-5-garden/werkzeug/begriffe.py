@@ -14,7 +14,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bauen  # noqa: E402
-from bauen import e, FUSS, ENTWURF, REPO, PORTAL, projekte, stunden_titel  # noqa: E402
+from bauen import e, FUSS, ENTWURF, REPO, PORTAL, projekte, stunden_titel, felder, symbol, titel  # noqa: E402
 
 KURZ = {"Biologie": "Bio", "Geografie": "Geo"}
 
@@ -58,7 +58,7 @@ for wurzel, _, dateien in os.walk(REPO):
         if not p:
             continue
         klasse = re.sub(r"\D", "", p.get("grade", ""))
-        quelle = {"fach": p["subject"], "klasse": klasse, "titel": stunden_titel(p), "link": PORTAL + rel}
+        quelle = {"fach": p["subject"], "klasse": klasse, "titel": stunden_titel(p), "link": PORTAL + rel, "tf": p.get("themenfeld") or ""}
         for paar in daten.get("paare", []):
             if not isinstance(paar, list) or len(paar) < 2:
                 continue
@@ -83,20 +83,35 @@ for k, b in liste:
 ALPHA = [chr(c) for c in range(ord("A"), ord("Z") + 1)]
 leiste = "".join(('<a href="#b-%s" data-bu="%s">%s</a>' % (b, b, b)) if b in buchstaben else '<span class="leer" aria-hidden="true">%s</span>' % b for b in ALPHA)
 
+def eintrag(b, nur_tf=None):
+    faecher = sorted({q["fach"] for q in b["quellen"]})
+    klassen = sorted({q["klasse"] for q in b["quellen"]})
+    fund = "".join('<li><a href="%s">%s %s: %s</a></li>' % (e(q["link"]), KURZ[q["fach"]], e(q["klasse"]), e(q["titel"])) for q in b["quellen"])
+    silben = ('<span class="bg-silben">%s</span>' % e(b["silben"])) if "-" in b["silben"] else ""
+    return ('<li class="bg-eintrag" data-f="%s" data-k="%s">'
+            '<h3 class="bg-wort"><button type="button" class="bg-wort-knopf" aria-expanded="true">%s</button>%s</h3>'
+            '<p class="bg-erkl">%s</p><ul class="bg-fund klein">%s</ul></li>'
+            % (" ".join(KURZ[f].lower() for f in faecher), " ".join(klassen), e(b["wort"]), silben, e(b["erkl"][:1].upper() + b["erkl"][1:]), fund))
+
+
 register = ""
 for bu in sorted(buchstaben):
-    eintraege = ""
-    for b in buchstaben[bu]:
-        faecher = sorted({q["fach"] for q in b["quellen"]})
-        klassen = sorted({q["klasse"] for q in b["quellen"]})
-        fund = "".join('<li><a href="%s">%s %s: %s</a></li>' % (e(q["link"]), KURZ[q["fach"]], e(q["klasse"]), e(q["titel"])) for q in b["quellen"])
-        silben = ('<span class="bg-silben">%s</span>' % e(b["silben"])) if "-" in b["silben"] else ""
-        eintraege += ('<li class="bg-eintrag" data-f="%s" data-k="%s">'
-                      '<h3 class="bg-wort"><button type="button" class="bg-wort-knopf" aria-expanded="true">%s</button>%s</h3>'
-                      '<p class="bg-erkl">%s</p><ul class="bg-fund klein">%s</ul></li>'
-                      % (" ".join(KURZ[f].lower() for f in faecher), " ".join(klassen), e(b["wort"]), silben, e(b["erkl"][:1].upper() + b["erkl"][1:]), fund))
     register += ('<section class="bg-gruppe" id="b-%s" aria-labelledby="h-b-%s"><h2 class="bg-bu" id="h-b-%s">%s</h2><ul class="bg-liste">%s</ul></section>'
-                 % (bu, bu, bu, bu, eintraege))
+                 % (bu, bu, bu, bu, "".join(eintrag(b) for b in buchstaben[bu])))
+
+# Nach Thema: je Fach die Themenfelder in RLP-Reihenfolge, darin die Begriffe von A bis Z
+themen = ""
+sprung = ""
+for fach in ("Biologie", "Geografie"):
+    for t in felder[fach]:
+        drin = [b for _, b in liste if any(q["fach"] == fach and q["tf"] == t["nr"] for q in b["quellen"])]
+        if not drin:
+            continue
+        gid = "t-%s-%s" % (KURZ[fach].lower(), t["nr"].replace(".", "-"))
+        sprung += '<a href="#%s" data-bu="%s">%s %s %s</a>' % (gid, gid[2:], symbol(t["icon"]), KURZ[fach], e(t["kurz"]))
+        themen += ('<section class="bg-gruppe bg-tgruppe" id="%s" aria-labelledby="h-%s"><div class="bg-tf-kopf">%s<p class="bg-tf-nr klein neben">%s %s</p><h2 class="bg-tf" id="h-%s">%s</h2>'
+                   '<p class="bg-tf-zahl klein">%d Begriffe</p><div class="bg-ueben-wahl"><button type="button" class="knopf voll" data-ueben="quiz" data-gruppe="%s">Quiz</button><button type="button" class="knopf" data-ueben="karten" data-gruppe="%s">Karteikarten</button></div></div><ul class="bg-liste">%s</ul></section>'
+                   % (gid, gid, symbol(t["icon"]), fach, t["nr"], gid, e(titel(t["titel"])), len(drin), gid, gid, "".join(eintrag(b) for b in drin)))
 
 zahl_bio = sum(1 for _, b in liste if any(q["fach"] == "Biologie" for q in b["quellen"]))
 zahl_geo = sum(1 for _, b in liste if any(q["fach"] == "Geografie" for q in b["quellen"]))
@@ -122,9 +137,13 @@ SEITE = bauen.kopf("Begriffe", "Fachbegriffe aus Biologie und Geografie, Klasse 
   <button type="button" class="f-thema bg-ueben" id="bg-ueben" aria-pressed="false">Erklärungen verdecken</button></div>
   <p class="klein neben bg-ueben-tipp" id="bg-ueben-tipp" hidden>Lies den Begriff und erkläre ihn dir selbst. Tippe dann auf den Begriff und prüfe.</p>
   <p class="klein bg-treffer" id="bg-treffer" aria-live="polite"></p>
-  <nav class="bg-leiste" aria-label="Buchstaben">""" + leiste + """</nav>
+  <div class="bg-ansicht" role="group" aria-label="Sortierung"><span class="klein"><b>Sortieren</b></span><button type="button" class="f-thema" data-ansicht="az" aria-pressed="true">A bis Z</button><button type="button" class="f-thema" data-ansicht="thema" aria-pressed="false">Nach Thema</button></div>
+  <nav class="bg-leiste" id="bg-leiste-az" aria-label="Buchstaben">""" + leiste + """</nav>
+  <nav class="bg-leiste bg-leiste-thema" id="bg-leiste-thema" aria-label="Themen">""" + sprung + """</nav>
 </section>
-<section class="rahmen bg-register" id="bg-register">""" + register + """
+<section class="rahmen bg-register" id="bg-register"><div class="bg-ansicht-az" id="bg-az">""" + register + """</div>
+<div class="bg-ansicht-thema" id="bg-thema"><h2 class="vh">Begriffe nach Thema</h2>
+<section class="bg-uebung" id="bg-uebung" aria-labelledby="bg-u-titel" hidden><p class="klein neben" id="bg-u-thema"></p><h2 id="bg-u-titel" class="bg-u-titel"></h2><div id="bg-u-feld" aria-live="polite"></div><p><button type="button" class="knopf" id="bg-u-schliessen">Übung beenden</button></p></section>""" + themen + """</div>
 <p class="bg-nichts" id="bg-nichts" hidden>Kein Begriff gefunden. Prüfe die Schreibweise oder wähle „Alle“.</p>
 </section>
 <section class="rahmen abschnitt bg-hinweis-abschnitt"><p class="klein neben mass">Die Erklärungen stammen aus den geprüften Spielen der Präsentationen. Neue Stunden bringen ihre Begriffe automatisch mit.</p></section>

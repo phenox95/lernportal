@@ -824,3 +824,38 @@ a.kachel:active { background: var(--color-paper-3); }
 .bg-ueben-an .bg-eintrag.zu .bg-erkl { color: transparent; background: var(--color-paper-2); }
 @media (max-width: 40em) { .bg-wahl .bg-ueben { margin-left: 0; } }
 .bg-hinweis-abschnitt { padding-top: 0; }
+.bg-ansicht { display: none; -webkit-align-items: center; align-items: center; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: var(--space-sm) 0; }
+.bg-ansicht > span { margin-right: var(--space-md); }
+.js-bg .bg-ansicht { display: -webkit-flex; display: flex; }
+.bg-leiste-thema { display: none; }
+.js-bg.bg-thema-an .bg-leiste-thema { display: -webkit-flex; display: flex; }
+.js-bg.bg-thema-an #bg-leiste-az, .js-bg.bg-thema-an .bg-ansicht-az { display: none; }
+.js-bg .bg-ansicht-thema { display: none; }
+.js-bg.bg-thema-an .bg-ansicht-thema { display: block; }
+.bg-leiste-thema a { min-width: 0; padding: 0 var(--space-md) 0 0; font-family: var(--font-body); font-size: var(--text-sm); font-weight: 700; text-align: left; white-space: nowrap; }
+.bg-leiste-thema .sym { vertical-align: -0.3rem; margin-right: 0.2rem; }
+.bg-tf { margin: 0 0 var(--space-xs); font-size: 1.5rem; line-height: 1.2; }
+.bg-tf-kopf .sym { display: block; width: 2rem; height: 2rem; margin-bottom: var(--space-xs); }
+.bg-tf-nr { margin: 0 0 0.2rem; }
+.bg-tf-zahl { margin: 0 0 var(--space-sm); }
+.bg-ueben-wahl { display: none; }
+.js-bg .bg-ueben-wahl { display: block; }
+.bg-ueben-wahl .knopf { margin: 0 var(--space-md) var(--space-sm) 0; }
+.bg-uebung { padding: var(--space-xl) 0; border-bottom: 2px solid var(--color-ink); }
+.bg-u-titel { margin: 0 0 var(--space-md); font-size: 1.75rem; }
+.bg-u-stand { margin: 0 0 var(--space-sm); color: var(--color-muted); }
+.bg-u-frage { max-width: 40rem; margin: 0 0 var(--space-md); font-size: 1.375rem; line-height: 1.45; }
+.bg-u-wahl { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-sm); max-width: 40rem; margin: 0 0 var(--space-md); padding: 0; list-style: none; }
+@media (min-width: 40em) { .bg-u-wahl { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.bg-u-wahl button { width: 100%; min-height: 3rem; padding: var(--space-xs) var(--space-md); border: 2px solid var(--color-ink); border-radius: 0; background: var(--color-paper); color: var(--color-ink); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.bg-u-wahl button.richtig { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.bg-u-wahl button.falsch { text-decoration: line-through; color: var(--color-muted); border-color: var(--color-rule-2); }
+.bg-u-wahl button[disabled] { cursor: default; }
+.bg-u-rueck { min-height: 1.5rem; margin: 0 0 var(--space-md); font-weight: 700; }
+.bg-u-karte { max-width: 40rem; min-height: 10rem; margin: 0 0 var(--space-md); padding: var(--space-lg); border: 2px solid var(--color-ink); background: var(--color-druck-papier); }
+.bg-u-karte .bg-u-wort { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 2rem; line-height: 1.15; }
+.bg-u-karte .bg-silben { margin-top: var(--space-xs); }
+.bg-u-karte .bg-u-erkl { margin: var(--space-md) 0 0; padding-top: var(--space-md); border-top: 1px solid var(--color-rule); font-size: 1.25rem; }
+.bg-u-knoepfe .knopf:first-child { margin-left: 0; }
+@media (min-width: 52em) { .bg-tgruppe { grid-template-columns: 14rem minmax(0, 1fr); grid-column-gap: var(--space-xl); } }
+#bg-u-schliessen { margin-left: 0; }
