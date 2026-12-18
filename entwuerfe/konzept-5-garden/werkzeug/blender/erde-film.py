@@ -3,7 +3,7 @@ from mathutils import Vector
 argv = sys.argv[sys.argv.index("--") + 1:]
 MODUS, SAMPLES, RES, F0, F1, HELL = argv[0], int(argv[1]), int(argv[2]), int(argv[3]), int(argv[4]), int(argv[5])
 TEX = "/tmp/ne/erde-farbe.png"
-ENDE = 179
+ENDE = 203
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 
@@ -50,9 +50,10 @@ def mat_erde():
     return m
 
 M_KRUSTE = ramp_mat("Kruste", [(0.0, (0.52, 0.46, 0.40)), (1.1, (0.44, 0.39, 0.33))], 0.3, 1)
-M_MANTEL = ramp_mat("Mantel", [(0.5, (0.55, 0.13, 0.04)), (0.75, (0.45, 0.12, 0.05)), (0.97, (0.33, 0.11, 0.05))], 0.05, 2)
-M_AKERN = ramp_mat("AKern", [(0.18, (0.93, 0.46, 0.07)), (0.56, (0.86, 0.36, 0.05))], 0.2, 3)
-M_IKERN = ramp_mat("IKern", [(0.0, (1.0, 0.88, 0.45)), (0.2, (0.98, 0.76, 0.22))], 0.45, 4)
+M_OMANTEL = ramp_mat("OMantel", [(0.88, (0.66, 0.38, 0.24)), (0.97, (0.58, 0.32, 0.20))], 0.08, 2)
+M_UMANTEL = ramp_mat("UMantel", [(0.5, (0.50, 0.12, 0.04)), (0.75, (0.42, 0.11, 0.05)), (0.9, (0.34, 0.10, 0.05))], 0.05, 3)
+M_AKERN = ramp_mat("AKern", [(0.18, (0.93, 0.46, 0.07)), (0.56, (0.86, 0.36, 0.05))], 0.2, 4)
+M_IKERN = ramp_mat("IKern", [(0.0, (1.0, 0.88, 0.45)), (0.2, (0.98, 0.76, 0.22))], 0.45, 5)
 ERDE = mat_erde()
 
 root = bpy.data.objects.new("Erde", None); sc.collection.objects.link(root)
@@ -75,7 +76,8 @@ def schale(name, r_out, r_in, aussen, innen):
     return o
 
 kr = schale("Kruste", 1.0, 0.96, ERDE, M_KRUSTE)
-ma = schale("Mantel", 0.96, 0.546, M_MANTEL, M_MANTEL)
+om = schale("OMantel", 0.96, 0.896, M_OMANTEL, M_OMANTEL)
+um = schale("UMantel", 0.896, 0.546, M_UMANTEL, M_UMANTEL)
 ak = schale("AKern", 0.546, 0.19, M_AKERN, M_AKERN)
 ik = schale("IKern", 0.19, 0, M_IKERN, M_IKERN)
 
@@ -95,7 +97,7 @@ def ease(t):
 # Ablauf (24 B/s): 0-47 hereindrehen, 48-59 halten, 60-107 Schalen gleiten nebeneinander, 108-131 halten (Namen),
 # 132-167 zurück zusammen, 168-179 halten: Ende = geöffnete Erde wie im Bohrbild
 rechts = d.cross(Vector((0, 0, 1))).normalized() * -1
-WEG = [(kr, -1.97, 60, 156), (ma, 0.23, 66, 150), (ak, 1.89, 72, 144), (ik, 2.78, 78, 138)]
+WEG = [(kr, -2.9, 60, 168), (om, -0.79, 66, 162), (um, 1.22, 72, 156), (ak, 2.81, 78, 150), (ik, 3.69, 84, 144)]
 sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = SAMPLES; sc.cycles.use_denoising = True
 sc.render.film_transparent = True
 sc.render.resolution_x = RES; sc.render.resolution_y = int(RES * 9 / 16)
@@ -110,8 +112,8 @@ def setze(f):
     root.scale = (sk, sk, sk)
     for o, x, s1, s2 in WEG:
         o.location = rechts * (x * (ease((f - s1) / 30.0) - ease((f - (s2 - 6)) / 30.0)))
-    z = ease((f - 60) / 42.0) - ease((f - 132) / 36.0)
-    co.location = d * (10 + 5.2 * z)
+    z = ease((f - 60) / 48.0) - ease((f - 140) / 50.0)
+    co.location = d * (10 + 8.6 * z)
 
 if MODUS == "still":
     F0 = F1 = ENDE
@@ -122,10 +124,10 @@ for f in range(F0, F1 + 1):
     if MODUS == "still" and HELL == 0:
         bpy.context.view_layer.update()
         ach = []
-        for r in [1.0, 0.96, 0.546, 0.19, 0.0]:
+        for r in [1.0, 0.96, 0.896, 0.546, 0.19, 0.0]:
             v = world_to_camera_view(sc, co, Vector((0, 0, r)))
             ach.append((round(v.x * 100, 2), round((1 - v.y) * 100, 2)))
-        setze(115); bpy.context.view_layer.update()
+        setze(125); bpy.context.view_layer.update()
         pos = []
         for o, *_ in WEG:
             v = world_to_camera_view(sc, co, o.matrix_world.translation)

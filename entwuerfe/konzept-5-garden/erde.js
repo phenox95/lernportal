@@ -1,7 +1,7 @@
 /* Entwurf 5 „Garden“: Reise zum Erdmittelpunkt.
-   Film (Blender, 180 Bilder, 24 B/s): hereindrehen, Schalen nebeneinander (Namen 4,4 bis 5,6 s), wieder zusammen. Das letzte Bild
+   Film (Blender, 204 Bilder, 24 B/s): hereindrehen, 5 Schalen nebeneinander (Namen 4,85 bis 5,7 s), wieder zusammen. Das letzte Bild
    ist die geöffnete Erde. Darauf liegen die Bohrbilder (gleiche Kamera): Tiefenregler, Schicht leuchtet, Bohrkopf auf der Schnittkante.
-   Kante (world_to_camera_view): Oberfläche 9,6 %, Kruste/Mantel 11,27 %, Mantel/Kern 28,33 %, Kern innen 42,56 %, Mitte 50 %. */
+   Kante (world_to_camera_view): Oberfläche 9,6 %, Kruste/oberer Mantel 11,27 %, 660 km 13,95 %, Mantel/Kern 28,33 %, Kern innen 42,56 %, Mitte 50 %. */
 (function () {
   "use strict";
   var v = document.getElementById("erd-video");
@@ -19,7 +19,7 @@
   function filmStand() {
     var t = v.currentTime;
     if (v.duration) zeit.value = Math.round(t / v.duration * 1000);
-    if (t >= 4.4 && t <= 5.6) setze("namen");
+    if (t >= 4.85 && t <= 5.7) setze("namen");
     else if (v.duration && t >= v.duration - 0.45) setze("bohren");
     else setze("");
   }
@@ -34,14 +34,14 @@
   zeit.addEventListener("input", function () { v.pause(); if (v.duration) v.currentTime = zeit.value / 1000 * v.duration; filmStand(); });
 
   // Bohren
-  var P = [[0, 9.6, 15], [70, 11.27, 900], [2900, 28.33, 3700], [5100, 42.56, 5000], [6371, 50, 6000]];
-  var NAME = ["Erdkruste", "Erdmantel", "Äußerer Kern", "Innerer Kern"], ZUST = ["fest", "fest, aber zäh", "flüssig", "fest"];
-  var MITTE = [20, 1500, 4000, 5800], letzte = -1;
+  var P = [[0, 9.6, 15], [70, 11.27, 900], [660, 13.95, 1600], [2900, 28.33, 3700], [5100, 42.56, 5000], [6371, 50, 6000]];
+  var NAME = ["Erdkruste", "Oberer Mantel", "Unterer Mantel", "Äußerer Kern", "Innerer Kern"], ZUST = ["fest", "fest, in Teilen zähflüssig", "fest", "flüssig", "fest"];
+  var MITTE = [20, 350, 1800, 4000, 5800], letzte = -1;
   function zahl(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
   function bohre() {
     if (modus !== "bohren") { v.pause(); if (v.duration) v.currentTime = v.duration; setze("bohren"); }
     var t = Number(r.value), i = 0;
-    while (i < 3 && t > P[i + 1][0]) i++;
+    while (i < P.length - 2 && t > P[i + 1][0]) i++;
     var a = P[i], b = P[i + 1], f = (t - a[0]) / (b[0] - a[0]);
     var y = a[1] + f * (b[1] - a[1]), temp = Math.max(15, Math.round((a[2] + f * (b[2] - a[2])) / 100) * 100);
     kopf.style.top = y + "%"; bohr.style.height = (y - P[0][1]) + "%";

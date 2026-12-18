@@ -215,21 +215,22 @@ SEITE += """<main id="inhalt" class="fach-geo">
 
 SCHALEN = [
     ("1", "Erdkruste", "fest", "5 bis 70 km dick", "Unter Ozeanen dünn, unter Gebirgen dick. Auf ihr leben wir."),
-    ("2", "Erdmantel", "fest, aber zäh wie Knete", "bis 2.900 km Tiefe", "Das Gestein fließt sehr langsam, wenige Zentimeter im Jahr."),
-    ("3", "Äußerer Kern", "flüssig", "bis 5.100 km Tiefe", "Flüssiges Eisen und Nickel. Es erzeugt das Magnetfeld der Erde."),
-    ("4", "Innerer Kern", "fest", "bis 6.371 km Tiefe", "Etwa so heiß wie die Oberfläche der Sonne. Der hohe Druck hält ihn fest."),
+    ("2", "Oberer Mantel", "fest, in Teilen zähflüssig", "bis 660 km Tiefe", "Auf einer zähen Schicht gleiten die Erdplatten. Hier entsteht Magma."),
+    ("3", "Unterer Mantel", "fest", "bis 2.900 km Tiefe", "Heißes Gestein steigt sehr langsam auf und sinkt wieder ab, wenige Zentimeter im Jahr."),
+    ("4", "Äußerer Kern", "flüssig", "bis 5.100 km Tiefe", "Flüssiges Eisen und Nickel. Es erzeugt das Magnetfeld der Erde."),
+    ("5", "Innerer Kern", "fest", "bis 6.371 km Tiefe", "Etwa so heiß wie die Oberfläche der Sonne. Der hohe Druck hält ihn fest."),
 ]
-FILMPOS = [(19.4, 50.0), (53.6, 50.0), (79.4, 50.0), (93.2, 50.0)]
-NRPOS = [(54, 10.4), (54, 20), (54, 35.5), (54, 46.5)]
+FILMPOS = [(13.2, 50.0), (40.0, 50.0), (65.5, 50.0), (85.7, 50.0), (96.8, 50.0)]
+NRPOS = [(54.5, 9.8), (45.5, 12.8), (54.5, 21), (54.5, 35.5), (54.5, 46.5)]
 ERDE = ('<section class="abschnitt rahmen" aria-labelledby="h-erde"><div class="abschnitt-kopf"><h2 id="h-erde">Reise zum Erdmittelpunkt</h2>'
         '<p class="mass">Schau zu, wie die Erde sich öffnet und in ihre Schalen zerfällt. Am Ende bohrst du selbst in die Tiefe.</p></div>'
         '<figure class="erd-film"><div class="erd-film-bild" id="erd-film-bild">'
         '<video id="erd-video" muted playsinline preload="metadata" controls poster="bilder/erde-film-start.webp" width="960" height="540" '
-        'aria-label="Film ohne Ton: Die Erde dreht sich herein. Ein Achtel ist herausgeschnitten. Kruste, Mantel, äußerer Kern und innerer Kern gleiten auseinander, liegen kurz nebeneinander und setzen sich wieder zusammen.">'
+        'aria-label="Film ohne Ton: Die Erde dreht sich herein. Ein Achtel ist herausgeschnitten. Kruste, oberer Mantel, unterer Mantel, äußerer Kern und innerer Kern gleiten auseinander, liegen kurz nebeneinander und setzen sich wieder zusammen.">'
         '<source src="bilder/erde-film.webm" type="video/webm"><source src="bilder/erde-film.mp4" type="video/mp4"></video>'
-        + "".join('<span class="erd-film-nr" style="left:%s%%;top:%s%%" aria-hidden="true"><b>%s</b>%s</span>' % (x, y + dy, n, t) for (x, y), dy, (n, t, *_) in zip(FILMPOS, (30, 30, 30, -16), SCHALEN))
+        + "".join('<span class="erd-film-nr%s" style="left:%s%%;top:%s%%" aria-hidden="true"><b>%s</b>%s</span>' % (" rechts" if x > 90 else "", x, y + dy, n, t) for (x, y), dy, (n, t, *_) in zip(FILMPOS, (30, 30, 30, 30, 38), SCHALEN))
         + '<div class="erd-stapel" id="erd-stapel">'
-        + "".join('<img class="erd-hell" data-schicht="%d" src="bilder/erde-%d.webp" width="960" height="540" loading="lazy" alt="">' % (i, i) for i in range(5))
+        + "".join('<img class="erd-hell" data-schicht="%d" src="bilder/erde-%d.webp" width="960" height="540" loading="lazy" alt="">' % (i, i) for i in range(6))
         + '<span class="erd-bohrung" id="erd-bohrung" aria-hidden="true"></span><span class="erd-kopf" id="erd-kopf" aria-hidden="true"></span>'
         + "".join('<button type="button" class="mikro-nr" data-schicht="%s" style="left:%s%%;top:%s%%" aria-label="Zu Schicht %s: %s">%s</button>' % (n, NRPOS[i][0], NRPOS[i][1], n, t, n) for i, (n, t, *_) in enumerate(SCHALEN))
         + '</div></div>'
