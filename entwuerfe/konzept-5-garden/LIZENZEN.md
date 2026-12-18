@@ -46,3 +46,7 @@ Erdoberfläche: NASA Visible Earth, Blue Marble „Whole world - land and oceans
 - Küsten der Erdbebenkarte: Natural Earth, ne_110m_land, gemeinfrei.
 - Plattengrenzen: Peter Bird (2003), An updated digital model of plate boundaries; Aufbereitung fraxen/tectonicplates, Open Data Commons Attribution License 1.0.
 - Klimadiagramm Berlin: gerundete Beispielwerte, keine amtlichen Messwerte.
+
+## Vorlese-Stimmen (Hörprobe)
+
+- Piper (github.com/rhasspy/piper, MIT), Stimmen „Thorsten“ high und medium (Thorsten-Voice, CC0) und „Kerstin“ low (dataset-voice-kerstin, CC0), von huggingface.co/rhasspy/piper-voices bzw. Piper-Release v0.0.2. Die MP3-Dateien in bilder/vorlesen/ wurden mit werkzeug/vorlesen_audio.py erzeugt.

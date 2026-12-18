@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hörprobe Vorlesen, Entwurf 5 Garden</title>
+<meta name="claude:search" content="Entwurf 5 für ein Lernportal Biologie und Geografie, Klasse 7 bis 10, im Hallmark-Theme Garden: Vollkorn-Überschriften, Andika-Fließtext, ein Foto mit Wald und Gletscher, zwei Einstiege, Fragen aus dem Unterricht, Lernmodule, Klimastreifen, Lesemodus.">
+<meta name="description" content="Vier Stimmen zum Vorlesen im Vergleich.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="schrift/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="garden.css">
+<script src="garden.js"></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<p class="hinweis">Entwurf 5 „Garden“. Ein Prototyp, nicht das echte Portal. Links zu Fächern und Stunden führen ins echte Portal.</p>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="index.html">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="index.html">Start</a><a href="biologie.html">Biologie</a><a href="geografie.html">Geografie</a><a href="materialien.html">Material</a><a href="bne.html">Nachhaltigkeit</a><a href="nachrichten.html">Nachrichten</a><a href="begriffe.html">Begriffe</a><a href="kalender.html">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="index.html">Start</a></li><li><a href="biologie.html">Biologie</a></li><li><a href="geografie.html">Geografie</a></li><li><a href="materialien.html">Material</a></li><li><a href="bne.html">Nachhaltigkeit</a></li><li><a href="nachrichten.html">Nachrichten</a></li><li><a href="begriffe.html">Begriffe</a></li><li><a href="kalender.html">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+<main id="inhalt">
+<div class="rahmen">
+  <p class="klein neben"><a href="labor.html">Labor</a>, Hörprobe</p>
+  <h1 class="titel-seite">Welche Stimme liest vor?</h1>
+  <p class="lead mass">Derselbe Text, vier Stimmen. Höre sie an und achte darauf, ob die Markierung mit der Stimme mitläuft.</p>
+  <ol class="hp-liste"><li class="hp-stimme"><button type="button" class="knopf hp-knopf" data-stimme="geraet" aria-pressed="false">Stimme des Geräts</button><span class="klein neben">Klingt auf jedem Gerät anders. Braucht keine Datei.</span></li><li class="hp-stimme"><button type="button" class="knopf hp-knopf" data-stimme="de-thorsten-high" aria-pressed="false">Thorsten, hohe Qualität</button><span class="klein neben">Piper, frei (CC0). Etwa 6 KB pro Sekunde.</span></li><li class="hp-stimme"><button type="button" class="knopf hp-knopf" data-stimme="de-thorsten-medium" aria-pressed="false">Thorsten, mittlere Qualität</button><span class="klein neben">Piper, frei (CC0). Gleiche Dateigröße, kleineres Modell beim Bauen.</span></li><li class="hp-stimme"><button type="button" class="knopf hp-knopf" data-stimme="de-kerstin-low" aria-pressed="false">Kerstin, einfache Qualität</button><span class="klein neben">Piper, frei (CC0). Frauenstimme, aber nur in einfacher Qualität.</span></li></ol>
+  <div class="hp-text" id="hp-text" aria-live="off"><span class="gv-w">Forschende</span> <span class="gv-w">haben</span> <span class="gv-w">ein</span> <span class="gv-w">dünnes</span> <span class="gv-w">Stück</span> <span class="gv-w">Gehirn</span> <span class="gv-w">mit</span> <span class="gv-w">einem</span> <span class="gv-w">Farbstoff</span> <span class="gv-w">gefärbt.</span> <span class="gv-w">Nur</span> <span class="gv-w">wenige</span> <span class="gv-w">Nervenzellen</span> <span class="gv-w">nehmen</span> <span class="gv-w">die</span> <span class="gv-w">Farbe</span> <span class="gv-w">an.</span> <span class="gv-w">Sie</span> <span class="gv-w">werden</span> <span class="gv-w">schwarz.</span> <span class="gv-w">So</span> <span class="gv-w">sieht</span> <span class="gv-w">man</span> <span class="gv-w">eine</span> <span class="gv-w">einzelne</span> <span class="gv-w">Nervenzelle</span> <span class="gv-w">mit</span> <span class="gv-w">ihren</span> <span class="gv-w">Fortsätzen.</span> <span class="gv-w">Beschreibe</span> <span class="gv-w">den</span> <span class="gv-w">Bau</span> <span class="gv-w">der</span> <span class="gv-w">Nervenzelle.</span> <span class="gv-w">Tippe</span> <span class="gv-w">dazu</span> <span class="gv-w">in</span> <span class="gv-w">M1</span> <span class="gv-w">alle</span> <span class="gv-w">Teile</span> <span class="gv-w">an.</span></div>
+  <p class="klein neben mass">Die Piper-Dateien wurden vorab erzeugt, auf dem Rechner, der die Seite baut. Beim Abspielen wird nichts gesendet. Die Wortmarken sind geschätzt: Die Länge jedes Satzes ist genau, die Wörter darin werden nach ihrer Lautzahl verteilt.</p>
+</div>
+</main>
+<script src="hoerprobe.js"></script>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="https://phenox95.github.io/lernportal/biologie/">Biologie</a></li><li><a href="https://phenox95.github.io/lernportal/geografie/">Geografie</a></li><li><a href="https://phenox95.github.io/lernportal/alle/">Alle Materialien</a></li><li><a href="https://phenox95.github.io/lernportal/begriffe/">Begriffe</a></li><li><a href="suchsel.html">Suchsel</a></li><li><a href="labor.html">Labor</a></li></ul>
+    <ul class="klein"><li><a href="https://phenox95.github.io/lernportal/hilfe/">Hilfe</a></li><li><a href="https://phenox95.github.io/lernportal/impressum/">Impressum</a></li><li><a href="https://phenox95.github.io/lernportal/datenschutz/">Datenschutz</a></li><li><a href="LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>

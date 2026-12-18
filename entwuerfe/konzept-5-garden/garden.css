@@ -1507,3 +1507,10 @@ html[data-lineal="an"] .gl-lineal { display: block; }
 .gh-fertig { color: var(--color-muted); }
 @media (prefers-reduced-motion: reduce) { .gh-neu { -webkit-animation: none; animation: none; } .gv-leiste { -webkit-transition: none; transition: none; } }
 @media print { .gv-knopf, .gv-leiste, .gl-lineal, .gh-leiste { display: none !important; } .gh-stufe[hidden] { display: block; } }
+
+/* 33  Hörprobe Vorlesen ---------------------------------------------------------- */
+.hp-liste { list-style: none; padding: 0; margin: var(--space-lg) 0; border-top: var(--rule-hair) solid var(--color-rule-2); }
+.hp-stimme { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-items: baseline; align-items: baseline; padding: var(--space-xs) 0; border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+.hp-stimme .knopf { margin-left: 0; margin-right: var(--space-md); min-width: 16em; text-align: left; }
+.hp-knopf[aria-pressed="true"] { background: var(--color-marker); text-decoration: none; padding-left: var(--space-xs); }
+.hp-text { max-width: 38em; padding: var(--space-lg); background: var(--color-paper-2); font-size: var(--text-lead); line-height: 1.7; margin-bottom: var(--space-md); }
