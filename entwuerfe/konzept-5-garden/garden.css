@@ -1239,3 +1239,44 @@ a.kachel:hover { border: 0; padding: var(--space-md) var(--space-md) var(--space
 @media (min-width: 52em) { .kal-g-liste { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .kal-g-frei-text { font-weight: 400; color: var(--color-muted); }
 @media (max-width: 30em) { .kal-g-frei-text { font-size: 0.7rem; } }
+
+/* 28 Suchsel (18.12.): Vorlage suchsel/ und assets/js/suchsel.js im Portal. Gefunden = Fläche + ✓ in der Liste */
+.su-g-filter { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; }
+.su-g-fknopf { min-height: 3rem; margin: 0 var(--space-xs) var(--space-xs) 0; padding: 0 var(--space-md); border: 2px solid var(--color-ink); border-radius: 0; background: var(--color-paper); font: inherit; color: var(--color-ink); cursor: pointer; }
+.su-g-fknopf[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
+.su-g-fach { margin-top: var(--space-xl); }
+.su-g-fach h2 { font-size: 1.6rem; }
+.su-g-reihen { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-lg); }
+@media (min-width: 52em) { .su-g-reihen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 80em) { .su-g-reihen { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.su-g-reihe h3 { margin: 0 0 var(--space-xs); font-size: 1.15rem; }
+.su-g-liste { list-style: none; margin: 0; padding: 0; }
+.su-g-wahl { display: block; margin-bottom: var(--space-xs); padding: var(--space-sm) var(--space-md); background: var(--color-paper-2); color: var(--color-ink); text-decoration: none; border-left: 4px solid transparent; }
+.su-g-fach[data-fach="Biologie"] .su-g-wahl:hover, .su-g-fach[data-fach="Biologie"] .su-g-wahl[aria-current="true"] { border-left-color: var(--color-accent); }
+.su-g-fach[data-fach="Geografie"] .su-g-wahl:hover, .su-g-fach[data-fach="Geografie"] .su-g-wahl[aria-current="true"] { border-left-color: var(--color-geo); }
+.su-g-wahl[aria-current="true"] { background: var(--color-paper-3); }
+.su-g-wahl[aria-current="true"] .su-g-titel::after { content: " (gewählt)"; font-weight: 400; color: var(--color-muted); }
+.su-g-titel { display: block; font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
+.su-g-meta { display: block; font-size: var(--text-sm); color: var(--color-muted); }
+.su-g-spiel { border-top: 2px solid var(--color-ink); }
+.su-g-spiel h2 { margin-bottom: var(--space-md); }
+.su-g-feld { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-xl); margin: var(--space-lg) 0; }
+@media (min-width: 62em) { .su-g-feld { grid-template-columns: minmax(0, 40rem) minmax(0, 1fr); } }
+.su-g-zaehler { margin: 0 0 var(--space-xs); font-weight: 700; }
+.su-g-gitter { -ms-touch-action: none; touch-action: none; -webkit-user-select: none; user-select: none; max-width: 40rem; }
+.su-g-zeile { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); }
+.su-g-zelle { height: 2.6rem; padding: 0; border: 1px solid var(--color-paper-3); border-radius: 0; background: var(--color-druck-papier); font-family: var(--font-body); font-size: 1.2rem; font-weight: 700; color: var(--color-ink); cursor: pointer; }
+@media (max-width: 40em) { .su-g-zelle { height: 1.6rem; font-size: 0.9rem; } }
+.su-g-zelle.ok { background: var(--color-lm-zelle); }
+.su-g-zelle.wahl { background: var(--color-paper-3); }
+.su-g-zelle.anker { outline: 3px solid var(--color-ink); outline-offset: -3px; }
+.su-g-zelle.tipp { outline: 3px dashed var(--color-reiz); outline-offset: -3px; }
+.su-g-zelle:focus { outline: 3px solid var(--color-accent); outline-offset: -3px; }
+.su-g-wl-titel { margin: 0 0 var(--space-xs); }
+.su-g-woerter { list-style: none; margin: 0 0 var(--space-sm); padding: 0; -webkit-columns: 2; columns: 2; -webkit-column-gap: var(--space-lg); column-gap: var(--space-lg); }
+.su-g-woerter li { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin-bottom: var(--space-xs); font-size: 1.1rem; -webkit-column-break-inside: avoid; break-inside: avoid; }
+.su-g-box { display: inline-block; width: 1.5rem; height: 1.5rem; margin-right: var(--space-sm); border: 2px solid var(--color-ink); text-align: center; line-height: 1.25rem; font-weight: 700; color: var(--color-accent); -webkit-flex-shrink: 0; flex-shrink: 0; }
+.su-g-woerter li.gefunden { color: var(--color-muted); }
+.su-g-druck { margin: var(--space-lg) 0 var(--space-sm); }
+.su-g-spiel .lm-g-leiste .knopf { margin: 0 var(--space-lg) 0 0; }
+.su-g-spiel h2[tabindex="-1"]:focus { outline: none; }

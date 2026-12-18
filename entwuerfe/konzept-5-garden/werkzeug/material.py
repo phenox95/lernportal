@@ -32,6 +32,7 @@ ART = {  # Art -> (Kurzname, Symbol)
 
 # Stunden, die es im Entwurf schon im neuen Stil gibt
 NEU = {"biologie/klasse-9/gesundheit/allergie": "stunde-allergie.html", "biologie/klasse-9/nervensystem/nervenzelle": "lernmodul-nervenzelle.html"}
+NEU.update({p["path"].strip("/"): "suchsel.html#s-" + p["path"].rstrip("/").split("/")[-1].replace("suchsel-", "") for p in projekte if p.get("type") == "Interaktives Suchsel"})
 
 
 def art_symbol(name):
