@@ -50,18 +50,47 @@ def liegend(x, name):
             '<text x="80" y="345" text-anchor="middle">%s</text></g>' % (x, name))
 
 
-WIESE = ('<svg class="pr-wiese" viewBox="0 0 700 360" role="img" aria-label="Eigene Zeichnung: Blühende Wiese. Viele Pollen fliegen durch die Luft. Tarek und Linh liegen nebeneinander im Gras.">'
-         '<rect class="f-himmel" width="700" height="360"/>'
-         '<path class="f-huegel" d="M0 230 Q160 170 330 205 T700 190 V360 H0Z"/>'
-         '<path class="f-wiese" d="M0 262 Q200 240 380 258 T700 250 V360 H0Z"/>'
-         '<g class="s-halm">' + "".join('<path d="M%d 300 q%d -22 %d -34"/>' % (x, k, k * 2) for x, k in
-                                         [(28, 3), (60, -4), (250, 4), (282, -3), (420, 3), (455, -4), (640, 3), (672, -3), (330, 2), (560, -2)]) + '</g>'
-         '<g class="s-stiel"><path d="M44 300V238M120 300V226M372 300V232M520 300V236M600 300V228M680 300V240"/></g>'
-         '<g class="f-bluete"><circle cx="44" cy="234" r="9"/><circle cx="372" cy="228" r="9"/><circle cx="600" cy="224" r="9"/></g>'
-         '<g class="f-bluete2"><circle cx="120" cy="222" r="9"/><circle cx="520" cy="232" r="9"/><circle cx="680" cy="236" r="9"/></g>'
-         + liegend(150, "Tarek") + liegend(410, "Linh") +
-         '<g class="f-pollen">' + pollen + '</g></svg>')
+rw = random.Random(9)
 
+
+def bueschel(x, y, h, n=5):
+    """Grasbüschel, schwingt im Wind (Ursprung unten)."""
+    return ('<g class="pr-halm" style="-webkit-animation-delay:-%.1fs;animation-delay:-%.1fs">' % ((x % 7) / 2, (x % 7) / 2) +
+            "".join('<path d="M%.0f %.0f q%.0f -%.0f %.0f -%.0f"/>' % (x + i * 3 - n, y, (i - n / 2) * 2.5, h * 0.6, (i - n / 2) * 5, h * (0.7 + rw.random() * 0.4)) for i in range(n)) + '</g>')
+
+
+def blume(x, y, h, art):
+    kopf = ('<circle class="f-bluete" cx="%d" cy="%d" r="8"/><circle class="f-mitte" cx="%d" cy="%d" r="3"/>' % (x, y - h, x, y - h) if art == 0 else
+            '<circle class="f-bluete2" cx="%d" cy="%d" r="7"/>' % (x, y - h) if art == 1 else
+            ''.join('<ellipse class="f-weiss" cx="%d" cy="%d" rx="7" ry="3" transform="rotate(%d %d %d)"/>' % (x, y - h, w, x, y - h) for w in (0, 45, 90, 135)) + '<circle class="f-bluete2" cx="%d" cy="%d" r="3"/>' % (x, y - h))
+    return '<path class="s-stiel1" d="M%d %d q2 -%d 0 -%d"/>' % (x, y, h // 2, h) + kopf
+
+
+def aehre(x, y, h):
+    return '<path class="s-stiel1" d="M%d %d q3 -%d 2 -%d"/><ellipse class="f-aehre" cx="%d" cy="%d" rx="3.5" ry="11"/>' % (x, y, h // 2, h, x + 2, y - h - 8)
+
+
+hinten = "".join(bueschel(rw.uniform(0, 700), rw.uniform(222, 238), rw.uniform(10, 16), 4) for _ in range(30))
+mitte = "".join(blume(rw.uniform(10, 690), rw.uniform(250, 268), rw.randint(18, 30), rw.randint(0, 2)) for _ in range(16))
+aehren = "".join(aehre(x, rw.uniform(262, 276), rw.randint(40, 56)) for x in (30, 92, 268, 336, 470, 548, 650))
+vorne = "".join(bueschel(rw.uniform(0, 700), rw.uniform(348, 362), rw.uniform(18, 32), 6) for _ in range(26))
+schub = "".join('<circle class="pr-pollen pr-schub" cx="%d" cy="%d" r="%.1f" style="-webkit-animation-delay:%.2fs;animation-delay:%.2fs;--dx:%dpx;--dy:%dpx"/>'
+                % (ax + 2, rw.uniform(200, 225), rw.uniform(2.2, 3.6), d, d, rw.randint(30, 110), rw.randint(-120, -40))
+                for ax in (30, 92, 268, 336, 470, 548, 650) for d in [rw.uniform(0, 3) for _ in range(4)])
+WIESE = ('<svg class="pr-wiese" viewBox="0 0 700 360" role="img" aria-label="Eigene Zeichnung: Blühende Wiese mit Gräsern und Blumen. Aus den Gräsern steigen Pollen auf und fliegen durch die Luft. Tarek und Linh liegen nebeneinander im Gras.">'
+         '<defs><linearGradient id="g-himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="st-himmel-oben"/><stop offset="1" class="st-himmel-unten"/></linearGradient></defs>'
+         '<rect fill="url(#g-himmel)" width="700" height="360"/>'
+         '<circle class="f-sonne" cx="610" cy="62" r="30"/>'
+         '<path class="f-ferne" d="M0 214 Q120 186 260 204 T520 196 T700 206 V360 H0Z"/>'
+         '<path class="f-huegel" d="M0 236 Q160 214 330 230 T700 222 V360 H0Z"/>'
+         '<g class="s-halm">' + hinten + '</g>'
+         '<path class="f-wiese" d="M0 268 Q200 252 380 264 T700 258 V360 H0Z"/>'
+         + mitte + aehren + liegend(150, "") + liegend(410, "") +
+         '<g class="s-halm s-halm-vorne">' + vorne + '</g>'
+         + "".join('<rect class="t-name-bg" x="%d" y="318" width="76" height="32"/><text class="t-name" x="%d" y="342" text-anchor="middle">%s</text>' % (x - 38, x, n) for x, n in ((230, "Tarek"), (490, "Linh"))) +
+         '<g class="f-pollen">' + pollen + schub + '</g></svg>')
+
+# Impuls als Blender-Film (werkzeug/blender/wiese.py); die gezeichnete WIESE bleibt als Ersatz im Quelltext
 ANTI = '<path d="M0 0 V-26 M0 -26 L-13 -42 M0 -26 L13 -42"/>'
 hist = "".join('<circle class="pr-hist" cx="300" cy="230" r="7" style="--tx:%dpx;--ty:%dpx;-webkit-animation-delay:%.2fs;animation-delay:%.2fs"/>' % (tx, ty, d, d)
                for tx, ty, d in [(239, 35, .03), (241, -41, .2), (230, 68, .29), (247, -55, .21), (228, -39, .32), (248, -40, .1), (247, 0, .55), (247, -38, .49), (222, 54, .38)])

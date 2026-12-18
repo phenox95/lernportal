@@ -60,7 +60,7 @@
   --color-mast: #F2E3A0;
   --color-nase: #FCE9E2;
   --color-reiz: #A8452E;
-  --color-medi: #1F5F7A;
+  --color-medi: #1F5F7A; --color-wiese-halm: #6E8F2E; --color-himmel-oben: #B9D4E3; --color-sonne-hell: #F6E3A1; --color-ferne: #B7CDB0; --color-wiese-dunkel: #5E8A4E; --color-weiss-bluete: #FBFAF4;
   --color-focus: #1F6A19;
   --color-moos: #E4EBD2;          /* Moostönung der Bänder */
   --color-tinte: #072311;         /* Band in grüner Tinte */
@@ -1093,3 +1093,22 @@ a.kachel:hover { border: 0; padding: var(--space-md) var(--space-md) var(--space
 .pr-bs-raster { grid-template-columns: 560px minmax(0, 1fr); }
 .pr-bs-raster .pr-mast { margin-bottom: var(--space-xs); }
 .pr-bs-check { width: 150px; white-space: nowrap; }
+.st-himmel-oben { stop-color: var(--color-himmel-oben); } .st-himmel-unten { stop-color: var(--color-himmel); }
+.f-sonne { fill: var(--color-sonne-hell); }
+.f-ferne { fill: var(--color-ferne); }
+.f-mitte { fill: var(--color-pollen); } .f-weiss { fill: var(--color-weiss-bluete); stroke: var(--color-ink-2); stroke-width: 0.8; }
+.f-aehre { fill: var(--color-pollen); }
+.s-stiel1 { fill: none; stroke: var(--color-wiese-dunkel); stroke-width: 2.2; stroke-linecap: round; }
+.pr-halm path { fill: none; stroke: var(--color-wiese-dunkel); stroke-width: 2; stroke-linecap: round; }
+.s-halm-vorne .pr-halm path { stroke: var(--color-wiese-halm); stroke-width: 3; }
+.pr-halm { -webkit-transform-box: fill-box; transform-box: fill-box; -webkit-transform-origin: 50% 100%; transform-origin: 50% 100%; }
+.pr-film-an .pr-halm { -webkit-animation: pr-wind 2.6s ease-in-out infinite alternate; animation: pr-wind 2.6s ease-in-out infinite alternate; }
+@-webkit-keyframes pr-wind { from { -webkit-transform: rotate(-4deg); } to { -webkit-transform: rotate(5deg); } }
+@keyframes pr-wind { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+.pr-film-an .pr-schub { -webkit-animation: pr-steig 3s ease-out infinite; animation: pr-steig 3s ease-out infinite; }
+@-webkit-keyframes pr-steig { from { -webkit-transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } to { -webkit-transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+@keyframes pr-steig { from { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } to { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+.pr-schub { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .pr-film-an .pr-halm, .pr-film-an .pr-schub { -webkit-animation: none; animation: none; } .pr-schub { opacity: 1; } }
+.pr-wiese .t-name-bg { fill: var(--color-paper); }
+.pr-wiese .t-name { font-weight: 700; }
