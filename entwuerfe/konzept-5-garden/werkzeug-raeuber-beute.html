@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hasen und Füchse</title>
+<meta name="claude:search" content="Entwurf 5 für ein Lernportal Biologie und Geografie, Klasse 7 bis 10, im Hallmark-Theme Garden: Vollkorn-Überschriften, Andika-Fließtext, ein Foto mit Wald und Gletscher, zwei Einstiege, Fragen aus dem Unterricht, Lernmodule, Klimastreifen, Lesemodus.">
+<meta name="description" content="Räuber und Beute: erst vermuten, dann im Modell simulieren und das Modell beurteilen.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="schrift/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="garden.css">
+<script src="garden.js"></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<p class="hinweis">Entwurf 5 „Garden“. Ein Prototyp, nicht das echte Portal. Links zu Fächern und Stunden führen ins echte Portal.</p>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="index.html">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="index.html">Start</a><a href="biologie.html">Biologie</a><a href="geografie.html">Geografie</a><a href="materialien.html">Material</a><a href="bne.html">Nachhaltigkeit</a><a href="nachrichten.html">Nachrichten</a><a href="begriffe.html">Begriffe</a><a href="kalender.html">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="index.html">Start</a></li><li><a href="biologie.html">Biologie</a></li><li><a href="geografie.html">Geografie</a></li><li><a href="materialien.html">Material</a></li><li><a href="bne.html">Nachhaltigkeit</a></li><li><a href="nachrichten.html">Nachrichten</a></li><li><a href="begriffe.html">Begriffe</a></li><li><a href="kalender.html">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" class="wz-g" data-werkzeug="raeuber-beute">
+<section class="titel rahmen" aria-labelledby="h-wz">
+  <p class="klein neben"><a href="biologie.html">Biologie</a>, Klasse 7 und 8, Werkzeug zum Thema Ökosysteme</p>
+  <div class="titel-text">
+    <div><h1 id="h-wz">Hasen und Füchse</h1><p class="lead" style="margin-top:1.25rem">Gibt es viele Hasen, finden Füchse viel Futter. Was passiert dann mit beiden? Erst vermuten, dann im Modell nachsehen.</p></div>
+    <aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so">So arbeitest du</b></p>
+      <p class="klein">Jede Aufgabe hat ein Niveau: ●○○ Mindest, ●●○ Regel, ●●● Erweiterung. Du darfst dir alle Texte vorlesen lassen. Deine Eingaben bleiben auf diesem Gerät.</p></aside>
+  </div>
+</section>
+
+<section class="abschnitt rahmen" aria-labelledby="h-rb">
+  <h2 class="vh" id="h-rb">Räuber und Beute</h2>
+  <div class="wz-g-raster breit-links">
+  <div>
+  <section class="lm-g-aufgabe" aria-labelledby="a1"><p class="lm-g-kopf"><b id="a1">Aufgabe 1</b><span class="lm-g-niveau" title="Niveau Mindest">●○○</span></p><p class="lm-g-auftrag"><b>Vermute</b>, was mit der Zahl der Füchse passiert, wenn es plötzlich sehr viele Hasen gibt. Schreibe deine Vermutung auf, bevor du startest.</p><label class="vh" for="rb-s1">Schreibraum für Aufgabe 1</label><textarea class="lm-g-schreib" id="rb-s1" rows="3" data-merken></textarea></section>
+    <figure class="wz-g-bild" aria-labelledby="rb-cap">
+      <svg id="rb-diagramm" viewBox="0 0 640 300" role="img" aria-labelledby="rb-cap"></svg>
+      <figcaption id="rb-cap" class="klein">Anzahl der Tiere über die Zeit, im Modell. <span class="wz-g-leg"><span class="wz-g-l gruen"></span>Hasen (Beute)</span> <span class="wz-g-leg"><span class="wz-g-l rot-strich"></span>Füchse (Räuber)</span></figcaption>
+    </figure>
+    <div class="lm-g-leiste wz-g-leiste"><button type="button" class="knopf voll" id="rb-start">Start</button><button type="button" class="knopf" id="rb-zurueck">Zurücksetzen</button></div>
+  </div>
+  <div class="wz-g-regler">
+    <p class="wz-g-regler-titel"><b>Regler</b></p>
+    <label for="rb-a">Hasen vermehren sich <output id="rb-a-w"></output></label><input id="rb-a" type="range" min="0.3" max="1.2" step="0.05" value="0.7">
+    <label for="rb-f">Füchse fangen Hasen <output id="rb-f-w"></output></label><input id="rb-f" type="range" min="0.2" max="1.5" step="0.05" value="0.8">
+    <label for="rb-s">Füchse sterben <output id="rb-s-w"></output></label><input id="rb-s" type="range" min="0.2" max="1.2" step="0.05" value="0.6">
+    <p class="klein neben">Die Regler zeigen, wie stark etwas ist: wenig, mittel oder viel.</p>
+  </div>
+  </div>
+  <div class="wz-g-aufgaben">
+  <section class="lm-g-aufgabe" aria-labelledby="a2"><p class="lm-g-kopf"><b id="a2">Aufgabe 2</b><span class="lm-g-niveau" title="Niveau Regel">●●○</span></p><p class="lm-g-auftrag"><b>Vergleiche</b> die Kurven mit deiner Vermutung. <b>Erkläre</b> danach, warum die Kurve der Füchse immer etwas später steigt als die Kurve der Hasen.</p><div class="lm-g-hilfe"><p class="lm-g-hilfe-titel">Satzbausteine</p><ul><li>Ich hatte vermutet, dass … Im Modell …</li><li>Die Füchse werden erst später mehr, weil …</li></ul></div><label class="vh" for="rb-s2">Schreibraum für Aufgabe 2</label><textarea class="lm-g-schreib" id="rb-s2" rows="4" data-merken></textarea></section>
+  <section class="lm-g-aufgabe" aria-labelledby="a3"><p class="lm-g-kopf"><b id="a3">Aufgabe 3</b><span class="lm-g-niveau" title="Niveau Regel">●●○</span></p><p class="lm-g-auftrag"><b>Beschreibe</b>, was passiert, wenn du einen Regler veränderst. Wähle einen Regler und probiere zwei Werte aus.</p><div class="lm-g-hilfe"><p class="lm-g-hilfe-titel">Satzbausteine</p><ul><li>Wenn die Füchse mehr Hasen fangen, dann …</li><li>Die Kurven werden höher / flacher / schneller.</li></ul></div><label class="vh" for="rb-s3">Schreibraum für Aufgabe 3</label><textarea class="lm-g-schreib" id="rb-s3" rows="4" data-merken></textarea></section>
+  <section class="lm-g-aufgabe" aria-labelledby="a4"><p class="lm-g-kopf"><b id="a4">Aufgabe 4</b><span class="lm-g-niveau" title="Niveau Erweiterung">●●●</span></p><p class="lm-g-auftrag"><b>Beurteile</b>, wo das Modell anders ist als die Natur. Denke an Futter für die Hasen, an Krankheiten und an andere Tiere.</p><div class="lm-g-hilfe"><p class="lm-g-hilfe-titel">Satzbausteine</p><ul><li>Im Modell gibt es kein/keine …</li><li>In der Natur kommt noch dazu, dass …</li></ul></div><label class="vh" for="rb-s4">Schreibraum für Aufgabe 4</label><textarea class="lm-g-schreib" id="rb-s4" rows="4" data-merken></textarea></section>
+  </div>
+  <p class="klein neben">Modell: vereinfachtes Räuber-Beute-Modell nach Lotka und Volterra. Die Zahlen sind Modellwerte, keine Zählung echter Tiere. Nachgebaut aus dem Labor im Portal: <a href="https://phenox95.github.io/lernportal/labor/raeuber-beute/">Räuber und Beute (Original)</a>.</p>
+</section>
+
+</main>
+<script src="werkzeuge.js" defer></script>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="https://phenox95.github.io/lernportal/biologie/">Biologie</a></li><li><a href="https://phenox95.github.io/lernportal/geografie/">Geografie</a></li><li><a href="https://phenox95.github.io/lernportal/alle/">Alle Materialien</a></li><li><a href="https://phenox95.github.io/lernportal/begriffe/">Begriffe</a></li><li><a href="suchsel.html">Suchsel</a></li><li><a href="labor.html">Labor</a></li></ul>
+    <ul class="klein"><li><a href="https://phenox95.github.io/lernportal/hilfe/">Hilfe</a></li><li><a href="https://phenox95.github.io/lernportal/impressum/">Impressum</a></li><li><a href="https://phenox95.github.io/lernportal/datenschutz/">Datenschutz</a></li><li><a href="LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>

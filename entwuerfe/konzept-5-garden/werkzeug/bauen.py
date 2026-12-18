@@ -90,7 +90,7 @@ def kopf(seite_titel, beschreibung, seite):
 FUSS = """<footer class="fuss">
   <div class="rahmen">
     <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
-    <ul class="klein"><li><a href="%(p)sbiologie/">Biologie</a></li><li><a href="%(p)sgeografie/">Geografie</a></li><li><a href="%(p)salle/">Alle Materialien</a></li><li><a href="%(p)sbegriffe/">Begriffe</a></li></ul>
+    <ul class="klein"><li><a href="%(p)sbiologie/">Biologie</a></li><li><a href="%(p)sgeografie/">Geografie</a></li><li><a href="%(p)salle/">Alle Materialien</a></li><li><a href="%(p)sbegriffe/">Begriffe</a></li><li><a href="suchsel.html">Suchsel</a></li><li><a href="labor.html">Labor</a></li></ul>
     <ul class="klein"><li><a href="%(p)shilfe/">Hilfe</a></li><li><a href="%(p)simpressum/">Impressum</a></li><li><a href="%(p)sdatenschutz/">Datenschutz</a></li><li><a href="LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
   </div>
 </footer>

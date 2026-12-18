@@ -40,3 +40,9 @@ Erdoberfläche: NASA Visible Earth, Blue Marble „Whole world - land and oceans
 - `bilder/pollen-rem.webp`: „Misc pollen.jpg“, Dartmouth College Electron Microscope Facility, gemeinfrei (Public domain). https://commons.wikimedia.org/wiki/File:Misc_pollen.jpg (verkleinert)
 - `bilder/katze.webp`: „Cat November 2010-1a.jpg“, Alvesgaspar, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Cat_November_2010-1a.jpg (verkleinert)
 - `bilder/nervenzelle-mikroskop.webp`: „Pyramidal hippocampal neuron 40x.jpg“, MethoxyRoxy, CC BY-SA 2.5. https://commons.wikimedia.org/wiki/File:Pyramidal_hippocampal_neuron_40x.jpg (übernommen aus dem Portal)
+
+## Daten der Werkzeuge (18.12.)
+- `daten/erdbeben.json` und Erdbebenkarte: U.S. Geological Survey, Earthquake Hazards Program, Feed 4.5_month, US-Public-Domain (Credit: U.S. Geological Survey). Übernommen aus daten/ im Portal.
+- Küsten der Erdbebenkarte: Natural Earth, ne_110m_land, gemeinfrei.
+- Plattengrenzen: Peter Bird (2003), An updated digital model of plate boundaries; Aufbereitung fraxen/tectonicplates, Open Data Commons Attribution License 1.0.
+- Klimadiagramm Berlin: gerundete Beispielwerte, keine amtlichen Messwerte.

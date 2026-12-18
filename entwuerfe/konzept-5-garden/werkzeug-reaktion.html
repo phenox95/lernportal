@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie schnell reagierst du?</title>
+<meta name="claude:search" content="Entwurf 5 für ein Lernportal Biologie und Geografie, Klasse 7 bis 10, im Hallmark-Theme Garden: Vollkorn-Überschriften, Andika-Fließtext, ein Foto mit Wald und Gletscher, zwei Einstiege, Fragen aus dem Unterricht, Lernmodule, Klimastreifen, Lesemodus.">
+<meta name="description" content="Reaktionstest: vermuten, zehnmal messen, Mittelwert und Median vergleichen.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="schrift/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="garden.css">
+<script src="garden.js"></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<p class="hinweis">Entwurf 5 „Garden“. Ein Prototyp, nicht das echte Portal. Links zu Fächern und Stunden führen ins echte Portal.</p>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="index.html">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="index.html">Start</a><a href="biologie.html">Biologie</a><a href="geografie.html">Geografie</a><a href="materialien.html">Material</a><a href="bne.html">Nachhaltigkeit</a><a href="nachrichten.html">Nachrichten</a><a href="begriffe.html">Begriffe</a><a href="kalender.html">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="index.html">Start</a></li><li><a href="biologie.html">Biologie</a></li><li><a href="geografie.html">Geografie</a></li><li><a href="materialien.html">Material</a></li><li><a href="bne.html">Nachhaltigkeit</a></li><li><a href="nachrichten.html">Nachrichten</a></li><li><a href="begriffe.html">Begriffe</a></li><li><a href="kalender.html">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" class="wz-g" data-werkzeug="reaktion">
+<section class="titel rahmen" aria-labelledby="h-wz">
+  <p class="klein neben"><a href="biologie.html">Biologie</a>, Klasse 9, Werkzeug zum Thema Nervensystem</p>
+  <div class="titel-text">
+    <div><h1 id="h-wz">Wie schnell reagierst du?</h1><p class="lead" style="margin-top:1.25rem">Ein Signal läuft vom Auge über das Gehirn bis in den Finger. Wie lange dauert das? Miss es selbst.</p></div>
+    <aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so">So arbeitest du</b></p>
+      <p class="klein">Jede Aufgabe hat ein Niveau: ●○○ Mindest, ●●○ Regel, ●●● Erweiterung. Du darfst dir alle Texte vorlesen lassen. Deine Eingaben bleiben auf diesem Gerät.</p></aside>
+  </div>
+</section>
+
+<section class="abschnitt rahmen" aria-labelledby="h-test">
+  <h2 class="vh" id="h-test">Reaktionstest</h2>
+  <div class="wz-g-raster">
+  <div>
+  <section class="lm-g-aufgabe" aria-labelledby="a1"><p class="lm-g-kopf"><b id="a1">Aufgabe 1</b><span class="lm-g-niveau" title="Niveau Mindest">●○○</span></p><p class="lm-g-auftrag"><b>Vermute</b>, wie viele Millisekunden du brauchst, bis du tippst. 1 Sekunde sind 1000 Millisekunden (ms).</p><p class="wz-g-eingabe"><label for="rt-vermutung">Meine Vermutung:</label> <input id="rt-vermutung" class="wz-g-zahl" type="number" inputmode="numeric" min="50" max="3000" step="10" data-merken> ms</p></section>
+  <section class="lm-g-aufgabe" aria-labelledby="a2"><p class="lm-g-kopf"><b id="a2">Aufgabe 2</b><span class="lm-g-niveau" title="Niveau Mindest">●○○</span></p><p class="lm-g-auftrag"><b>Miss</b> zehn Versuche. Warte, bis im Feld JETZT steht. Dann tippe so schnell du kannst.</p><button type="button" class="wz-g-feld" id="rt-feld">Tippe hier, um zu starten</button><p class="lm-g-rm" id="rt-status" aria-live="polite">Zu früh getippt? Dann zählt der Versuch nicht.</p></section>
+  </div>
+  <div>
+    <figure class="wz-g-bild" aria-labelledby="rt-cap">
+      <svg id="rt-diagramm" viewBox="0 0 420 240" role="img" aria-labelledby="rt-cap"></svg>
+      <figcaption id="rt-cap" class="klein">Deine Versuche in Millisekunden. Je kürzer der Balken, desto schneller warst du.
+        <span class="wz-g-leg"><span class="wz-g-l gruen"></span>Mittelwert</span> <span class="wz-g-leg"><span class="wz-g-l rot-strich"></span>Vermutung</span></figcaption>
+    </figure>
+    <dl class="wz-g-werte"><div><dt>Mittelwert</dt><dd id="rt-mw">noch offen</dd></div><div><dt>Median</dt><dd id="rt-md">noch offen</dd></div><div><dt>Schnellster</dt><dd id="rt-mn">noch offen</dd></div></dl>
+    <div class="lm-g-leiste wz-g-leiste"><button type="button" class="knopf" id="rt-neu">Neu beginnen</button><button type="button" class="knopf" id="rt-kopieren">Werte kopieren</button></div>
+  </div>
+  </div>
+  <div class="wz-g-aufgaben">
+  <section class="lm-g-aufgabe" aria-labelledby="a3"><p class="lm-g-kopf"><b id="a3">Aufgabe 3</b><span class="lm-g-niveau" title="Niveau Regel">●●○</span></p><p class="lm-g-auftrag"><b>Vergleiche</b> deinen Mittelwert mit deiner Vermutung und mit deinem ersten Versuch.</p><div class="lm-g-hilfe"><p class="lm-g-hilfe-titel">Satzbausteine</p><ul><li>Mein Mittelwert ist … ms. Ich hatte … ms vermutet.</li><li>Der erste Versuch war schneller / langsamer, weil …</li></ul></div><label class="vh" for="rt-s3">Schreibraum für Aufgabe 3</label><textarea class="lm-g-schreib" id="rt-s3" rows="4" data-merken></textarea></section>
+  <section class="lm-g-aufgabe" aria-labelledby="a4"><p class="lm-g-kopf"><b id="a4">Aufgabe 4</b><span class="lm-g-niveau" title="Niveau Erweiterung">●●●</span></p><p class="lm-g-auftrag"><b>Beurteile</b>, ob das Gerät nur deine Reaktion misst. Denke an den Bildschirm und an das Tippen.</p><div class="lm-g-hilfe"><p class="lm-g-hilfe-titel">Satzbausteine</p><ul><li>Das Gerät misst auch …, denn …</li><li>Deshalb ist meine echte Reaktionszeit eher …</li></ul></div><label class="vh" for="rt-s4">Schreibraum für Aufgabe 4</label><textarea class="lm-g-schreib" id="rt-s4" rows="4" data-merken></textarea></section>
+  </div>
+  <p class="klein neben">Nachgebaut aus dem Labor im Portal: <a href="https://phenox95.github.io/lernportal/labor/reaktion/">Reaktionstest (Original)</a>.</p>
+</section>
+
+</main>
+<script src="werkzeuge.js" defer></script>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="https://phenox95.github.io/lernportal/biologie/">Biologie</a></li><li><a href="https://phenox95.github.io/lernportal/geografie/">Geografie</a></li><li><a href="https://phenox95.github.io/lernportal/alle/">Alle Materialien</a></li><li><a href="https://phenox95.github.io/lernportal/begriffe/">Begriffe</a></li><li><a href="suchsel.html">Suchsel</a></li><li><a href="labor.html">Labor</a></li></ul>
+    <ul class="klein"><li><a href="https://phenox95.github.io/lernportal/hilfe/">Hilfe</a></li><li><a href="https://phenox95.github.io/lernportal/impressum/">Impressum</a></li><li><a href="https://phenox95.github.io/lernportal/datenschutz/">Datenschutz</a></li><li><a href="LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>
