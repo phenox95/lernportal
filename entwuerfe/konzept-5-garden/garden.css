@@ -1404,3 +1404,44 @@ a.kachel:hover { border: 0; padding: var(--space-md) var(--space-md) var(--space
 .bg-u-fehler { margin: 0; padding-left: 1.1em; }
 .bg-u-fehler li { margin-bottom: var(--space-xs); }
 .bg-u-knoepfe .knopf.voll + .knopf { margin-left: var(--space-lg); }
+
+/* 31 Labor-Werkzeuge grafisch (18.12.): Signalweg, Wiese mit Tieren, humid/arid, Gradnetz. Flach gezeichnet, ohne schwarze Umrisse */
+.rt-weg-bild { margin-top: 0; }
+.rt-nerv { fill: none; stroke: var(--color-paper-3); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 260; stroke-dashoffset: 0; }
+.rt-haut { fill: var(--color-haut); stroke: var(--color-figur-rand); stroke-width: 1.5; }
+.rt-iris { fill: var(--color-wiese); }
+.rt-pupille { fill: var(--color-ink); }
+.rt-hirn-f { fill: var(--color-lm-muskel); stroke: var(--color-figur-rand); stroke-width: 1.5; }
+.rt-gyri { fill: none; stroke: var(--color-lm-muskel-rand); stroke-width: 1.5; stroke-linecap: round; opacity: 0.6; }
+.rt-knopf { fill: var(--color-paper-3); }
+.rt-marke circle { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 1.5; }
+.rt-marke text { font-family: var(--font-body); font-size: 13px; font-weight: 700; text-anchor: middle; fill: var(--color-ink); }
+#rt-weg.sieht .rt-iris { fill: var(--color-accent); }
+#rt-weg.sieht .rt-auge .rt-haut { stroke: var(--color-accent); stroke-width: 3; }
+#rt-weg.lauf .rt-nerv { stroke: var(--color-accent); -webkit-animation: rt-lauf 420ms ease-out both; animation: rt-lauf 420ms ease-out both; }
+#rt-weg.lauf .rt-hirn-f { stroke: var(--color-accent); stroke-width: 3; }
+#rt-weg.lauf .rt-knopf { fill: var(--color-accent); }
+@-webkit-keyframes rt-lauf { from { stroke-dashoffset: 260; } to { stroke-dashoffset: 0; } }
+@keyframes rt-lauf { from { stroke-dashoffset: 260; } to { stroke-dashoffset: 0; } }
+.rb-wiese-bild { margin-top: var(--space-md); }
+.rb-himmel { fill: var(--color-himmel-oben); }
+.rb-boden { fill: var(--color-wiese); }
+.rb-hase-f { fill: var(--color-lm-kern); }
+.rb-schwanz, .rb-weiss { fill: var(--color-weiss-bluete); }
+.rb-fuchs-f { fill: var(--color-reiz); }
+.rb-auge { fill: var(--color-ink); }
+.wz-g-l.humid { height: 0.9rem; width: 1.4rem; border: 0; background: repeating-linear-gradient(90deg, var(--color-kalt) 0 2px, var(--color-paper) 2px 6px); }
+.wz-g-l.arid { height: 0.9rem; width: 1.4rem; border: 0; background-color: var(--color-paper); background-image: radial-gradient(var(--color-warm) 1.3px, transparent 1.6px); background-size: 6px 6px; }
+.kd-muster-grund { fill: var(--color-paper); }
+.kd-strich-kalt { stroke: var(--color-kalt); stroke-width: 2; }
+.kd-punkt-warm { fill: var(--color-warm); }
+.kd-band { stroke: var(--color-paper-3); stroke-width: 1; }
+.eb-meer { fill: var(--color-himmel-oben); }
+#eb-karte[data-stufe="0"] .eb-meer { fill: var(--color-paper-2); }
+.eb-netz { fill: none; stroke: var(--color-druck-papier); stroke-width: 0.6; opacity: 0.7; }
+.eb-aequator { fill: none; stroke: var(--color-ink); stroke-width: 1; opacity: 0.45; }
+.eb-land { fill: var(--color-paper); stroke: var(--color-wiese-dunkel); stroke-width: 0.5; }
+.eb-ring { fill: none; stroke: var(--color-ink); stroke-width: 2; }
+.eb-gross { vertical-align: middle; margin: 0 var(--space-xs); }
+@media (prefers-reduced-motion: reduce) { #rt-weg.lauf .rt-nerv { -webkit-animation: none; animation: none; } }
+.wz-g-karte figcaption .wz-g-leg { display: -webkit-inline-flex; display: inline-flex; -webkit-align-items: center; align-items: center; }

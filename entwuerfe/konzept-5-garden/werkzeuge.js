@@ -56,6 +56,8 @@
       $("rt-mn").textContent = n ? Math.round(Math.min.apply(null, werte)) + " ms" : "noch offen";
       zeichnen();
     }
+    var wegSvg = $("rt-weg");
+    function weg(kl) { if (wegSvg) wegSvg.setAttribute("class", kl); }
     function feldText(kl, txt) { feld.className = "wz-g-feld" + (kl ? " " + kl : ""); feld.textContent = txt; }
     function merkeWerte() { speichern(function (s) { s.werte = werte; }); }
     function druecken() {
@@ -63,12 +65,13 @@
       if (zustand === "ruhe") {
         if (werte.length >= MAX) { status.textContent = "Du hast schon 10 Versuche. Tippe auf Neu beginnen für eine neue Messreihe."; return; }
         zustand = "warte"; feldText("warte", "Warte …"); status.textContent = "Noch nicht tippen.";
-        timer = setTimeout(function () { zustand = "los"; feldText("los", "JETZT"); t0 = jetzt(); }, 1500 + Math.random() * 3500);
+        weg("");
+        timer = setTimeout(function () { zustand = "los"; feldText("los", "JETZT"); weg("sieht"); t0 = jetzt(); }, 1500 + Math.random() * 3500);
       } else if (zustand === "warte") {
         clearTimeout(timer); zustand = "ruhe"; feldText("", "Zu früh. Tippe für einen neuen Versuch.");
         status.textContent = "Zu früh getippt. Der Versuch zählt nicht.";
       } else if (zustand === "los") {
-        var d = t - t0; werte.push(d); zustand = "ruhe";
+        var d = t - t0; werte.push(d); zustand = "ruhe"; weg("sieht lauf");
         feldText("", Math.round(d) + " ms" + (werte.length >= MAX ? ". Fertig: 10 Versuche." : ". Tippe für den nächsten Versuch."));
         status.textContent = werte.length + " von 10 Versuchen."; zahlen(); merkeWerte();
       }
@@ -123,13 +126,35 @@
         svg.appendChild(el("text", { x: Math.min(xe + 6, Rr - 50), y: U - Math.min(letzt[1], mx) / mx * (U - T) + 18, "class": "wz-g-name" }, "Füchse"));
       }
     }
+    var tierG = $("rb-tiere"), slotsH = [], slotsF = [], zufall = 7;
+    function rnd() { zufall = (zufall * 9301 + 49297) % 233280; return zufall / 233280; }
+    for (var h = 0; h < 24; h++) slotsH.push([8 + (h % 12) * 52 + rnd() * 14, 58 + Math.floor(h / 12) * 40 + rnd() * 10]);
+    for (var g = 0; g < 12; g++) slotsF.push([4 + g * 52 + rnd() * 10, 74 + (g % 2) * 22 + rnd() * 8]);
+    function streuen(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+    streuen(slotsH); streuen(slotsF);
+    function wort(x) { return x < 0.4 ? "sehr wenige" : x < 1 ? "wenige" : x < 1.8 ? "mittel viele" : "viele"; }
+    function tiere() {
+      if (!tierG) return;
+      leeren(tierG);
+      var letzt = hist[hist.length - 1], nh = Math.round(Math.min(letzt[0], 3) / 3 * 24), nf = Math.round(Math.min(letzt[1], 3) / 3 * 12);
+      function setze(id, p, w, hgt) {
+        var u = document.createElementNS(NS, "use");
+        u.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", "#" + id); u.setAttribute("href", "#" + id);
+        u.setAttribute("x", p[0].toFixed(1)); u.setAttribute("y", p[1].toFixed(1)); u.setAttribute("width", w); u.setAttribute("height", hgt);
+        tierG.appendChild(u);
+      }
+      for (var i = 0; i < nh; i++) setze("rb-hase", slotsH[i], 42, 42);
+      for (var j = 0; j < nf; j++) setze("rb-fuchs", slotsF[j], 64, 46);
+      $("rb-zahlen").textContent = "Hasen: " + wort(letzt[0]) + ". Füchse: " + wort(letzt[1]) + ".";
+    }
     function stopp() { laeuft = false; clearInterval(timer); knopf.textContent = "Start"; }
-    function zurueck() { stopp(); B = 1.2; R = 0.5; hist = [[B, R]]; zeichnen(); }
+    function zurueck() { stopp(); B = 1.2; R = 0.5; hist = [[B, R]]; zeichnen(); tiere(); }
     knopf.addEventListener("click", function () {
       if (laeuft) { stopp(); return; }
       if (hist.length >= LAENGE) { B = 1.2; R = 0.5; hist = [[B, R]]; }
       laeuft = true; knopf.textContent = "Pause";
-      timer = setInterval(function () { schritt(); zeichnen(); if (hist.length >= LAENGE) stopp(); }, 30);
+      var takt = 0;
+      timer = setInterval(function () { schritt(); zeichnen(); if (++takt % 4 === 0) tiere(); if (hist.length >= LAENGE) { tiere(); stopp(); } }, 30);
     });
     $("rb-zurueck").addEventListener("click", zurueck);
     ["a", "f", "s"].forEach(function (k) { $("rb-" + k).addEventListener("input", ausgeben); });
@@ -181,8 +206,18 @@
       if (pkt.length > 1) svg.appendChild(el("polyline", { points: pkt.join(" "), "class": "wz-g-temp" }));
       T.forEach(function (v, i) { if (v != null) svg.appendChild(el("circle", { cx: Xm(i), cy: Y(v), r: 4.5, "class": "wz-g-temp-punkt" })); });
       M.forEach(function (m, i) { svg.appendChild(el("text", { x: Xm(i), y: Y1 + 22, "text-anchor": "middle", "class": "wz-g-achse" }, m)); });
+      var defs = el("defs", {});
+      var ph = el("pattern", { id: "kd-humid", width: 6, height: 6, patternUnits: "userSpaceOnUse" }); ph.appendChild(el("rect", { width: 6, height: 6, "class": "kd-muster-grund" })); ph.appendChild(el("line", { x1: 0, y1: 0, x2: 0, y2: 6, "class": "kd-strich-kalt" })); defs.appendChild(ph);
+      var pa = el("pattern", { id: "kd-arid", width: 6, height: 6, patternUnits: "userSpaceOnUse" }); pa.appendChild(el("rect", { width: 6, height: 6, "class": "kd-muster-grund" })); pa.appendChild(el("circle", { cx: 3, cy: 3, r: 1.3, "class": "kd-punkt-warm" })); defs.appendChild(pa);
+      svg.insertBefore(defs, svg.firstChild);
+      N.forEach(function (n, i) {
+        var tt = T[i]; if (n == null || tt == null) return;
+        var feucht = n / 2 >= tt, w = (X1 - X0) / 12;
+        svg.appendChild(el("rect", { x: X0 + i * w + 1, y: Y1 + 32, width: w - 2, height: 14, fill: "url(#kd-" + (feucht ? "humid" : "arid") + ")", "class": "kd-band" }));
+      });
+
       svg.appendChild(el("line", { x1: X0, x2: X1, y1: Y(0), y2: Y(0), "class": "wz-g-achslinie" }));
-      svg.appendChild(el("text", { x: 380, y: 410, "text-anchor": "middle", "class": "wz-g-titel-svg" }, ort.value || "Ort"));
+      svg.appendChild(el("text", { x: 380, y: 440, "text-anchor": "middle", "class": "wz-g-titel-svg" }, ort.value || "Ort"));
       if (!ausw.hidden) ausw.textContent = alle ? kennwerte(T, N) : "Trage zuerst alle 24 Werte ein.";
     }
     [].forEach.call(felder, function (f) { f.addEventListener("input", function () { merken(); zeichnen(); }); });
@@ -208,10 +243,13 @@
       leeren(gruppe); var n = 0;
       beben.forEach(function (b, i) {
         if (b[2] < mag) return; n++;
-        var c = el("circle", { cx: X(b[0]).toFixed(1), cy: Y(b[1]).toFixed(1), r: (1.6 + (b[2] - 4.5) * 1.8).toFixed(1), "class": "eb-punkt" + (tiefe ? " " + klasse(b[3]) : "") + (i === gewaehlt ? " gewaehlt" : "") });
+        var c = el("circle", { cx: X(b[0]).toFixed(1), cy: Y(b[1]).toFixed(1), r: (2 + (b[2] - 4.5) * 2.2).toFixed(1), "class": "eb-punkt" + (tiefe ? " " + klasse(b[3]) : "") + (i === gewaehlt ? " gewaehlt" : "") });
         gruppe.appendChild(c);
       });
       $("eb-zahl").textContent = n + " Erdbeben zu sehen.";
+      var ring = $("eb-ring"), gb = gewaehlt !== null && beben[gewaehlt] && beben[gewaehlt][2] >= mag ? beben[gewaehlt] : null;
+      ring.setAttribute("cx", gb ? X(gb[0]).toFixed(1) : -20); ring.setAttribute("cy", gb ? Y(gb[1]).toFixed(1) : -20);
+      ring.setAttribute("r", gb ? (2 + (gb[2] - 4.5) * 2.2 + 5).toFixed(1) : 0);
     }
     function richtung(x, plus, minus) { return komma(Math.abs(x), 1) + " °" + (x < 0 ? minus : plus); }
     svg.addEventListener("click", function (e) {

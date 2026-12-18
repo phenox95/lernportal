@@ -73,6 +73,17 @@ REAKTION = """
                 '<p class="lm-g-rm" id="rt-status" aria-live="polite">Zu früh getippt? Dann zählt der Versuch nicht.</p>') + """
   </div>
   <div>
+    <figure class="wz-g-bild rt-weg-bild" aria-labelledby="rt-weg-cap">
+      <svg id="rt-weg" viewBox="0 0 420 170" role="img" aria-labelledby="rt-weg-cap">
+        <path class="rt-nerv" id="rt-nerv" d="M78 98 C110 60 140 50 172 58 M236 70 C300 70 318 96 330 118"/>
+        <g class="rt-auge" id="rt-auge"><path class="rt-haut" d="M30 98 Q62 70 94 98 Q62 126 30 98Z"/><circle class="rt-iris" cx="62" cy="98" r="11"/><circle class="rt-pupille" cx="62" cy="98" r="5"/></g>
+        <g class="rt-hirn" id="rt-hirn"><path class="rt-hirn-f" d="M170 64 C160 36 186 20 204 28 C216 12 246 16 250 34 C272 34 280 58 266 72 C270 92 246 100 234 90 C222 104 194 102 188 88 C168 92 158 78 170 64Z"/>
+          <path class="rt-gyri" d="M190 44 C200 52 194 62 206 66 M224 30 C220 44 234 50 228 62 M250 50 C240 58 252 70 244 80 M200 82 C212 76 222 86 232 78"/></g>
+        <g class="rt-hand" id="rt-hand"><rect class="rt-knopf" x="306" y="140" width="80" height="14" rx="3"/><path class="rt-haut" d="M318 98 h40 a10 10 0 0 1 10 10 v22 h-60 v-22 a10 10 0 0 1 10 -10Z"/><rect class="rt-haut" x="328" y="110" width="12" height="32" rx="6"/></g>
+        <g class="rt-marke"><circle cx="62" cy="140" r="11"/><text x="62" y="145">1</text><circle cx="214" cy="122" r="11"/><text x="214" y="127">2</text><circle cx="290" cy="146" r="11"/><text x="290" y="151">3</text></g>
+      </svg>
+      <figcaption id="rt-weg-cap" class="klein">So läuft das Signal: <b>1</b> Das Auge sieht JETZT. <b>2</b> Das Gehirn schickt einen Befehl. <b>3</b> Der Finger tippt.</figcaption>
+    </figure>
     <figure class="wz-g-bild" aria-labelledby="rt-cap">
       <svg id="rt-diagramm" viewBox="0 0 420 240" role="img" aria-labelledby="rt-cap"></svg>
       <figcaption id="rt-cap" class="klein">Deine Versuche in Millisekunden. Je kürzer der Balken, desto schneller warst du.
@@ -104,6 +115,18 @@ RB = """
   <div>
   """ + aufgabe(1, 1, '<b>Vermute</b>, was mit der Zahl der Füchse passiert, wenn es plötzlich sehr viele Hasen gibt. Schreibe deine Vermutung auf, bevor du startest.',
                 schreib("rb-s1", 1, 3)) + """
+    <figure class="wz-g-bild rb-wiese-bild" aria-labelledby="rb-wiese-cap">
+      <svg id="rb-wiese" viewBox="0 0 640 150" role="img" aria-labelledby="rb-wiese-cap">
+        <defs>
+          <symbol id="rb-hase" viewBox="0 0 40 40"><ellipse class="rb-hase-f" cx="20" cy="28" rx="13" ry="9"/><circle class="rb-hase-f" cx="31" cy="20" r="7"/><ellipse class="rb-hase-f" cx="29" cy="7" rx="2.6" ry="8"/><ellipse class="rb-hase-f" cx="34" cy="8" rx="2.6" ry="8"/><circle class="rb-schwanz" cx="7" cy="25" r="3.5"/><circle class="rb-auge" cx="33" cy="19" r="1.4"/></symbol>
+          <symbol id="rb-fuchs" viewBox="0 0 56 40"><path class="rb-fuchs-f" d="M4 22 C2 30 10 36 20 32 C14 30 12 26 14 22Z"/><ellipse class="rb-fuchs-f" cx="27" cy="27" rx="14" ry="8"/><path class="rb-fuchs-f" d="M38 22 L52 22 L44 30 L37 28Z"/><path class="rb-fuchs-f" d="M38 22 L40 12 L44 20Z M44 21 L48 11 L50 21Z"/><path class="rb-weiss" d="M52 22 L46 28 L44 24Z"/><path class="rb-weiss" d="M3 24 C4 30 8 32 11 32 C7 30 5 27 3 24Z"/><circle class="rb-auge" cx="45" cy="23" r="1.4"/><rect class="rb-fuchs-f" x="20" y="31" width="3" height="8"/><rect class="rb-fuchs-f" x="33" y="31" width="3" height="8"/></symbol>
+        </defs>
+        <rect class="rb-himmel" width="640" height="150"/>
+        <path class="rb-boden" d="M0 48 C120 38 220 52 330 44 C450 36 540 50 640 42 V150 H0Z"/>
+        <g id="rb-tiere"></g>
+      </svg>
+      <figcaption id="rb-wiese-cap" class="klein" aria-live="polite"><span id="rb-zahlen">Hasen: viele. Füchse: wenige.</span> Jedes Tier steht für eine Gruppe im Modell.</figcaption>
+    </figure>
     <figure class="wz-g-bild" aria-labelledby="rb-cap">
       <svg id="rb-diagramm" viewBox="0 0 640 300" role="img" aria-labelledby="rb-cap"></svg>
       <figcaption id="rb-cap" class="klein">Anzahl der Tiere über die Zeit, im Modell. <span class="wz-g-leg"><span class="wz-g-l gruen"></span>Hasen (Beute)</span> <span class="wz-g-leg"><span class="wz-g-l rot-strich"></span>Füchse (Räuber)</span></figcaption>
@@ -148,8 +171,8 @@ KD = """
   </div>
   <div class="lm-g-scroll"><table class="wz-g-tabelle"><thead><tr><th scope="col"><span class="vh">Wert</span></th>""" + "".join('<th scope="col">%s</th>' % m for m in MONATE) + """</tr></thead><tbody>""" + zeilen + """</tbody></table></div>
   <figure class="wz-g-bild wz-g-kd-bild" aria-labelledby="kd-cap">
-    <svg id="kd-diagramm" viewBox="0 0 760 420" role="img" aria-labelledby="kd-cap"></svg>
-    <figcaption id="kd-cap" class="klein"><span class="wz-g-leg"><span class="wz-g-l warm"></span>Temperatur in °C (Linie, linke Achse)</span> <span class="wz-g-leg"><span class="wz-g-l kalt"></span>Niederschlag in mm (Säulen, rechte Achse)</span> Regel: 10 °C entsprechen 20 mm.</figcaption>
+    <svg id="kd-diagramm" viewBox="0 0 760 450" role="img" aria-labelledby="kd-cap"></svg>
+    <figcaption id="kd-cap" class="klein"><span class="wz-g-leg"><span class="wz-g-l warm"></span>Temperatur in °C (Linie, linke Achse)</span> <span class="wz-g-leg"><span class="wz-g-l kalt"></span>Niederschlag in mm (Säulen, rechte Achse)</span> <span class="wz-g-leg"><span class="wz-g-l humid"></span>humid (feucht): Säule höher als Linie</span> <span class="wz-g-leg"><span class="wz-g-l arid"></span>arid (trocken): Linie höher als Säule</span> Regel: 10 °C entsprechen 20 mm.</figcaption>
   </figure>
   <p class="klein neben" id="kd-hinweis">Die Werte für Berlin sind gerundete Beispielwerte, keine amtlichen Messwerte. Echte Werte findest du im Atlas oder beim Deutschen Wetterdienst.</p>
   <div class="wz-g-aufgaben">
@@ -205,11 +228,14 @@ EB = """
   <figure class="wz-g-karte" aria-labelledby="eb-cap">
     <svg id="eb-karte" viewBox="0 0 720 360" role="img" aria-labelledby="eb-cap">
       <rect class="eb-meer" width="720" height="360"/>
+      <path class="eb-netz" d=\"""" + "".join("M0 %d H720" % y for y in range(0, 361, 60)) + "".join("M%d 0 V360" % x for x in range(0, 721, 60)) + """\"/>
       <path class="eb-land" d=\"""" + land + """\"/>
       <path class="eb-platten" d=\"""" + "".join(pl) + """\"/>
+      <path class="eb-aequator" d="M0 180 H720"/>
       <g id="eb-punkte"></g>
+      <circle class="eb-ring" id="eb-ring" r="9" cx="-20" cy="-20"/>
     </svg>
-    <figcaption id="eb-cap" class="klein"><span id="eb-zahl"></span> Jeder Punkt ist ein Erdbeben der Stärke 4,5 oder mehr, in 30 Tagen bis zum """ + abruf + """. Größere Punkte bedeuten stärkere Beben.
+    <figcaption id="eb-cap" class="klein"><span id="eb-zahl"></span> Jeder Punkt ist ein Erdbeben der Stärke 4,5 oder mehr, in 30 Tagen bis zum """ + abruf + """. Größere Punkte bedeuten stärkere Beben: <span class="wz-g-leg"><svg class="eb-gross" viewBox="0 0 84 26" width="84" height="26" aria-hidden="true"><circle class="eb-punkt" cx="8" cy="13" r="5"/><circle class="eb-punkt" cx="30" cy="13" r="8.6"/><circle class="eb-punkt" cx="66" cy="13" r="12"/></svg> Stärke 5, 6 und 7</span> Die dicke Linie ist der Äquator.
       <span class="wz-g-tiefe-leg" id="eb-leg" hidden><span class="wz-g-leg"><span class="wz-g-p flach"></span>flach, bis 70 km</span> <span class="wz-g-leg"><span class="wz-g-p mittel"></span>mittel, 70 bis 300 km</span> <span class="wz-g-leg"><span class="wz-g-p tief"></span>tief, über 300 km</span></span></figcaption>
   </figure>
   <p class="lm-g-rm" id="eb-info" aria-live="polite">Tippe einen Punkt an. Dann siehst du Stärke, Tiefe und Datum.</p>
