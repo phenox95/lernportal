@@ -192,7 +192,26 @@
     });
     pruefen();
   }
-  function bauen() { seitenfach(); kopfzeile(); felder(); lesemodus(); leiste(); nachladen(); window.gardenMerken(); }
+  /* Bildquellen kleiner setzen: in Bildunterschriften beginnt die Quelle bei „Foto:“, „Daten:“ … und kommt in span.bildquelle (CSS Abschnitt 38). */
+  function bildquellen() {
+    var re = /(Fotos?|Bild|Bilder|Daten|Quelle|Karte|Zeichnung|Mikrofoto|Aufnahme): |Eigener Film/;
+    var caps = document.querySelectorAll("figcaption, .bildzeile");
+    for (var i = 0; i < caps.length; i++) {
+      var c = caps[i];
+      if (c.querySelector(".bildquelle, .quelle")) continue;
+      for (var n = c.firstChild; n; n = n.nextSibling) {
+        if (n.nodeType !== 3) continue;
+        var m = re.exec(n.nodeValue);
+        if (!m) continue;
+        var rest = n.splitText(m.index), span = document.createElement("span");
+        span.className = "bildquelle";
+        while (rest) { var weiter = rest.nextSibling; span.appendChild(rest); rest = weiter; }
+        c.appendChild(span);
+        break;
+      }
+    }
+  }
+  function bauen() { seitenfach(); kopfzeile(); bildquellen(); felder(); lesemodus(); leiste(); nachladen(); window.gardenMerken(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bauen);
   else bauen();
 })();

@@ -1833,3 +1833,8 @@ html { scroll-padding-top: 4rem; }
 @media print { .kopf { position: static; } }
 @media (min-width: 52em) { .sx-hero { padding-top: var(--space-2xl); } }
 @media (max-width: 51.99em) { .sx-bild-text { display: none; } .sx-hero-bild figcaption { font-size: 0.8rem; } }
+
+/* 38  19.12.: Bildquellen kleiner (Felix). garden.js bildquellen() trennt die Quelle in Bildunterschriften ab. */
+.bildquelle, figcaption .quelle, .bildzeile .quelle { font-size: 0.75rem; line-height: 1.4; }
+.bildquelle a, figcaption .quelle a { color: inherit; }
+.sx-hero-bild figcaption, .sx-impuls-bild figcaption { font-size: var(--text-sm); }
