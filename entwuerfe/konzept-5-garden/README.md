@@ -84,3 +84,7 @@ Gemeinsame Aufgaben-Bausteine (Niveau, Aufgabe, Hilfen, Schreibraum, Seitenkopf)
 ## Startseite 19.12. (nach der echten Startseite)
 
 `werkzeug/start.py` baut index.html (von bauen.py aufgerufen; die alte Funktion `start()` bleibt als Rückweg). Übernommen aus der echten Startseite: Suche mit Treffern beim Tippen, „Zuletzt geöffnet“ (garden.js `gardenMerken`, localStorage `garden.zuletzt`), Klassenstufen, Impuls der Woche (impuls.json, Vorschau `?impuls=JJJJ-MM-TT`), Aktuell (3 neueste Meldungen), Fächerübergreifend. Neu: Einstiege Bio/Geo bleiben oben, „Selbst ausprobieren“ mit 6 Werkzeugen, kompakte Klimastreifen, Zeile für Lehrkräfte. materialien.html versteht `?klasse=`, `?fach=`, `?q=`. CSS Abschnitt 36. JavaScript: start.js (ES5).
+
+## Präsentationen Stück für Stück (ab 19.12.)
+
+Gemeinsame Bausteine: `werkzeug/praes_teile.py` (Kopfzeile, Aufgabe, Wortspeicher, Fotos mit Nachweis, Seitenrahmen). Je Präsentation ein Skript, erstes: `werkzeug/praes_erneuerbare.py` (Geo 9, Erneuerbare Energien, 15 Folien, Fotos in bilder/energie/, Nachweise in werkzeug/energie-bilder.json). praes.js kann jetzt zusätzlich: Schätzen mit Stimmen und Auflösen, Aufdecken (Tabelle, Lücken), Zuordnen mit Prüfen, Netz-Modell, QR-Code. Neue Präsentationen in `werkzeug/stunden.py` (NEU) eintragen, damit die Stundenseite sie verlinkt. CSS Abschnitt 39.

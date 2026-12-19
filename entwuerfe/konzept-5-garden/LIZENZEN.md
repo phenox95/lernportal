@@ -70,3 +70,18 @@ Aus dem echten Portal (assets/img/impuls/) übernommen, auf 1000 px Breite verkl
 - 2027-01-18-berlin.webp: Foto: C.Suthorn, CC BY-SA 4.0, Wikimedia Commons (3661 Radweg Berlin.jpg), Ausschnitt, verkleinert.
 
 Nachrichten auf der Startseite: nur Titel, Quelle und eigene Einordnung aus nachrichten.json, keine fremden Vorschaubilder.
+
+## Präsentation Erneuerbare Energien (bilder/energie/, 19.12.)
+
+Von Wikimedia Commons, auf 1280 px verkleinert, als WebP gespeichert.
+
+- sonne-dach.webp: 4028mdk09, CC BY-SA 3.0, Photovoltaikanlage auf einem Dach in Neuenheim.JPG (https://commons.wikimedia.org/wiki/File:Photovoltaikanlage_auf_einem_Dach_in_Neuenheim.JPG)
+- wind-land.webp: Adl252, CC0, Windpark Arnoldsweiler 2025-06-16 01.jpg (https://commons.wikimedia.org/wiki/File:Windpark_Arnoldsweiler_2025-06-16_01.jpg)
+- wind-see.webp: Drahnier, CC0, Offshore-Windpark Amrumbank West.JPG (https://commons.wikimedia.org/wiki/File:Offshore-Windpark_Amrumbank_West.JPG)
+- wasser-lauf.webp: Michael Burgholzer, CC BY-SA 4.0, Laufwasserkraftwerk Egglfing-Obernberg am 3.11.2024.jpg (https://commons.wikimedia.org/wiki/File:Laufwasserkraftwerk_Egglfing-Obernberg_am_3.11.2024.jpg)
+- biogas.webp: DALIBRI, CC BY-SA 3.0, Biogasanlage Lauterhofen 001.JPG (https://commons.wikimedia.org/wiki/File:Biogasanlage_Lauterhofen_001.JPG)
+- erdwaerme.webp: Niteshift, gemeinfrei, Geothermiekraftwerk Neustadt-Glewe.jpg (https://commons.wikimedia.org/wiki/File:Geothermiekraftwerk_Neustadt-Glewe.jpg)
+- pumpspeicher-unten.webp: Carsten Pietzsch, CC0, Pumpspeicherkraftwerk Niederwartha.JPG (https://commons.wikimedia.org/wiki/File:Pumpspeicherkraftwerk_Niederwartha.JPG)
+- pumpspeicher-oben.webp: Xidrep, CC BY-SA 3.0, Pumpspeicherkraftwerk Wehr - Hornbergbecken.JPG (https://commons.wikimedia.org/wiki/File:Pumpspeicherkraftwerk_Wehr_-_Hornbergbecken.JPG)
+- belo-monte.webp: Fernanda Brandt, CC BY-SA 4.0, UHE Belo Monte rio Xingu.jpg (https://commons.wikimedia.org/wiki/File:UHE_Belo_Monte_rio_Xingu.jpg)
+- Pumpspeicher-Schnitt und Netz-Diagramm: eigene Zeichnungen. Modellwerte wie in der Präsentation des Portals (gerundete Beispielwerte).

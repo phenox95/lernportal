@@ -6,7 +6,7 @@
   var stage = document.getElementById("pr-stage"), folien = stage.querySelectorAll(".pr-folie");
   var nummer = document.getElementById("pr-nummer"), balken = document.getElementById("pr-fortschritt"), uhr = document.getElementById("pr-uhr");
   var ruhig = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var SPEICHER = "garden-praes-allergie", nr = 0, daten = {};
+  var SPEICHER = document.body.getAttribute("data-speicher") || "garden-praes-allergie", nr = 0, daten = {};
   try { daten = JSON.parse(localStorage.getItem(SPEICHER) || "{}") || {}; } catch (x) { daten = {}; }
   function sichern() { try { localStorage.setItem(SPEICHER, JSON.stringify(daten)); } catch (x) {} }
   function tf(el, w) { el.style.webkitTransform = w; el.style.transform = w; }
@@ -88,19 +88,20 @@
 
   /* ---------- Impulsfilm: Pollen fliegen, Zähler läuft, Balken wachsen ---------- */
   function film(f) {
-    var z = f.querySelector("[data-zaehler]"), bis = Number(z.getAttribute("data-bis"));
+    var zs = f.querySelectorAll("[data-zaehler]");
     f.className = f.className.replace(/ pr-film-an\b/g, "");
-    if (ruhig) { z.textContent = bis; return; }
+    if (ruhig) { for (var q = 0; q < zs.length; q++) zs[q].textContent = zs[q].getAttribute("data-bis"); return; }
     void f.offsetWidth;
     f.className += " pr-film-an";
+    if (!zs.length) return;
     var t0 = null;
     function schritt(t) {
       if (t0 === null) t0 = t;
-      var p = Math.min(1, Math.max(0, (t - t0 - 300) / 4500));
-      z.textContent = Math.round(bis * (1 - Math.pow(1 - p, 3)));
+      var p = Math.min(1, Math.max(0, (t - t0 - 300) / 2500));
+      for (var q = 0; q < zs.length; q++) zs[q].textContent = Math.round(Number(zs[q].getAttribute("data-bis")) * (1 - Math.pow(1 - p, 3)));
       if (p < 1 && f.className.indexOf(" an") >= 0) requestAnimationFrame(schritt);
     }
-    if (window.requestAnimationFrame) requestAnimationFrame(schritt); else z.textContent = bis;
+    if (window.requestAnimationFrame) requestAnimationFrame(schritt); else for (var r = 0; r < zs.length; r++) zs[r].textContent = zs[r].getAttribute("data-bis");
   }
   var neu = document.querySelector("[data-film-neu]");
   if (neu) neu.addEventListener("click", function () { film(document.querySelector("[data-film]")); });
@@ -177,6 +178,106 @@
       this.textContent = weg ? "Wortspeicher zeigen" : "Wortspeicher ausblenden";
       if (weg) gewaehlt = null;
     });
+  }
+
+  /* ---------- Aufdecken: Feld antippen zeigt die Lösung (Tabelle, Lücken, Quellen) ---------- */
+  var decks = document.querySelectorAll("[data-aufdecken]");
+  for (i = 0; i < decks.length; i++) decks[i].addEventListener("click", function () {
+    var auf = this.getAttribute("aria-expanded") !== "true";
+    this.setAttribute("aria-expanded", auf ? "true" : "false");
+  });
+
+  /* ---------- Schätzen: Stimmen zählen, dann auflösen ---------- */
+  var schaetz = document.querySelectorAll("[data-schaetzen]");
+  for (i = 0; i < schaetz.length; i++) (function (box) {
+    var st = box.querySelectorAll(".pr-stimme");
+    for (var j = 0; j < st.length; j++) st[j].addEventListener("click", function () { var b = this.querySelector("b"); b.textContent = Number(b.textContent) + 1; });
+    var auf = box.querySelector("[data-aufloesen]");
+    auf.addEventListener("click", function () {
+      var offen = box.className.indexOf(" offen") < 0;
+      box.className = box.className.replace(/ offen\b/g, "") + (offen ? " offen" : "");
+      this.textContent = offen ? "Wieder verdecken" : "Auflösen";
+      if (offen) film(box.parentNode);
+    });
+  })(schaetz[i]);
+
+  /* ---------- Zuordnen: Aussage antippen, dann die Quelle. Prüfen zeigt ✓ und ✗ ---------- */
+  var zo = document.querySelector("[data-zuordnen]");
+  if (zo) {
+    var zoGew = null, zoKarten = zo.querySelectorAll(".pr-zo-karte"), zoZiele = zo.querySelectorAll(".pr-zo-ziel"), zoStand = zo.querySelector(".pr-zo-stand");
+    function zoWahl(k) {
+      zoGew = (zoGew === k) ? null : k;
+      for (var q = 0; q < zoKarten.length; q++) zoKarten[q].setAttribute("aria-pressed", zoKarten[q] === zoGew ? "true" : "false");
+    }
+    for (i = 0; i < zoKarten.length; i++) zoKarten[i].addEventListener("click", function () { zoWahl(this); });
+    for (i = 0; i < zoZiele.length; i++) zoZiele[i].querySelector(".pr-zo-kopf").addEventListener("click", function () {
+      if (!zoGew) { zoStand.textContent = "Tippe zuerst eine Aussage an."; return; }
+      var li = document.createElement("li"); li.appendChild(zoGew);
+      zoGew.className = "pr-zo-karte"; this.parentNode.querySelector(".pr-zo-liste").appendChild(li);
+      zoWahl(zoGew); zoStand.textContent = "";
+    });
+    zo.querySelector("[data-zo-pruefen]").addEventListener("click", function () {
+      var ok = 0, platz = 0;
+      for (var q = 0; q < zoKarten.length; q++) {
+        var z = zoKarten[q].parentNode.parentNode.parentNode;
+        if (!z.getAttribute || !z.getAttribute("data-name")) { zoKarten[q].className = "pr-zo-karte"; continue; }
+        platz++;
+        var r = z.getAttribute("data-name") === zoKarten[q].getAttribute("data-ziel");
+        if (r) ok++;
+        zoKarten[q].className = "pr-zo-karte " + (r ? "richtig" : "falsch");
+      }
+      zoStand.textContent = ok + " von " + zoKarten.length + " richtig" + (platz < zoKarten.length ? ", " + (zoKarten.length - platz) + " noch offen." : ".");
+    });
+  }
+
+  /* ---------- Modell „Ein Tag im Stromnetz“ (Zahlen wie im Portal, gerundete Beispielwerte) ---------- */
+  var netz = document.querySelector("[data-netz]");
+  if (netz) {
+    var V = [45, 43, 42, 42, 43, 46, 52, 58, 62, 64, 65, 66, 66, 65, 64, 63, 64, 67, 70, 69, 65, 58, 52, 48, 45];
+    var nzSonne = function (h) { return h > 6 && h < 20 ? 55 * Math.sin(Math.PI * (h - 6) / 14) : 0; };
+    var nzWind = function (h) { return 22 + 4 * Math.sin(2 * Math.PI * h / 24); };
+    var nzVerb = function (h) { var k = Math.floor(h), f = h - k; return k >= 24 ? V[24] : V[k] + (V[k + 1] - V[k]) * f; };
+    var stand = [], L = 35;
+    for (var k = 0; k <= 96; k++) { var hh = k / 4, d0 = nzSonne(hh) + nzWind(hh) - nzVerb(hh); if (d0 > 0) L += Math.min(d0, 8) * 0.45; else if (hh >= 17) L -= Math.min(-d0, 8) * 0.38; L = Math.max(5, Math.min(95, L)); stand.push(L); }
+    var nzWahl = netz.querySelectorAll(".nz-wahl button"), nzSt = netz.querySelector(".nz-status");
+    for (i = 0; i < nzWahl.length; i++) nzWahl[i].addEventListener("click", function () {
+      for (var q = 0; q < nzWahl.length; q++) nzWahl[q].setAttribute("aria-pressed", nzWahl[q] === this ? "true" : "false");
+      netz.className = netz.className.replace(/ nz-offen\b/g, "") + " nz-offen";
+      nzSt.textContent = "Vermutung: " + this.textContent + ". Jetzt prüfen.";
+    });
+    var nzR = document.getElementById("nz-h"), nzO = document.getElementById("nz-ho"), nzCur = document.getElementById("nz-cur"),
+        nzWert = document.getElementById("nz-wert"), nzPumpe = document.getElementById("nz-pumpe"), nzWasser = document.getElementById("nz-wasser");
+    var nzZeig = function (h) {
+      var e = nzSonne(h) + nzWind(h), v = nzVerb(h), d = e - v, x = 50 + h * 22.5;
+      nzCur.setAttribute("x1", x); nzCur.setAttribute("x2", x);
+      nzO.textContent = (Math.floor(h) < 10 ? "0" : "") + Math.floor(h) + ":" + (h % 1 ? "30" : "00") + " Uhr";
+      nzWert.innerHTML = "Wind und Sonne: <b>" + Math.round(e) + " GW</b><br>Verbrauch: <b>" + Math.round(v) + " GW</b><br>" + (d >= 0 ? "Überschuss: <b>" + Math.round(d) + " GW</b>" : "Lücke: <b>" + Math.round(-d) + " GW</b>");
+      var hoehe = stand[Math.round(h * 4)] * 0.96; nzWasser.setAttribute("y", 108 - hoehe); nzWasser.setAttribute("height", hoehe);
+      nzPumpe.textContent = d > 0 ? "▲ Pumpe läuft: Wasser wird hochgepumpt." : (h >= 17 ? "▼ Turbine läuft: Wasser fließt runter. Den Rest liefern andere Kraftwerke." : "Lücke: Andere Kraftwerke und Stromimporte liefern.");
+      nzPumpe.className = "nz-pumpe " + (d > 0 ? "hoch" : (h >= 17 ? "runter" : ""));
+    };
+    nzR.addEventListener("input", function () { nzZeig(Number(nzR.value)); });
+    nzZeig(Number(nzR.value));
+    var nzPlay = document.getElementById("nz-play"), nzRaf = null;
+    nzPlay.addEventListener("click", function () {
+      if (nzRaf) { cancelAnimationFrame(nzRaf); nzRaf = null; nzPlay.textContent = "Tag abspielen"; return; }
+      if (ruhig || !window.requestAnimationFrame) { nzR.value = 18; nzZeig(18); return; }
+      var t0 = null; nzPlay.textContent = "Anhalten";
+      var lauf = function (t) {
+        if (t0 === null) t0 = t;
+        var h = Math.round(Math.min(24, (t - t0) / 8000 * 24) * 2) / 2;
+        nzR.value = h; nzZeig(h);
+        if (h < 24) nzRaf = requestAnimationFrame(lauf); else { nzRaf = null; nzPlay.textContent = "Tag abspielen"; }
+      };
+      nzRaf = requestAnimationFrame(lauf);
+    });
+  }
+
+  /* ---------- QR-Code (qrcode.js, MIT) ---------- */
+  var qrs = document.querySelectorAll("[data-qr]");
+  for (i = 0; i < qrs.length; i++) {
+    if (!window.qrcode) break;
+    try { var qq = window.qrcode(0, "M"); qq.addData(qrs[i].getAttribute("data-qr")); qq.make(); qrs[i].innerHTML = qq.createSvgTag({ cellSize: 8, margin: 2, scalable: true }); } catch (x) {}
   }
 
   var start = Number((location.hash || "").slice(1)) - 1;

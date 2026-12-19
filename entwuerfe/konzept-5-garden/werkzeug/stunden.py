@@ -20,6 +20,7 @@ STUNDE = ("Materialseite", "Interaktive Präsentation", "Präsentation")
 FACH = {"Biologie": ("b", "biologie.html", "bio"), "Geografie": ("g", "geografie.html", "geo")}
 # Schon im neuen Stil nachgebaut: Pfad im Portal -> Seite im Entwurf
 NEU = {"biologie/klasse-9/gesundheit/allergie/praesentation/": "praesentation-allergie.html",
+       "geografie/klasse-9/ressourcen/erneuerbare-energien/praesentation/": "praesentation-erneuerbare-energien.html",
        "biologie/klasse-9/nervensystem/nervenzelle/": "lernmodul-nervenzelle.html"}
 for p in projekte:
     if p.get("type") == "Interaktives Suchsel":
