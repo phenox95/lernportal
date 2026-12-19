@@ -1313,7 +1313,7 @@
     const von = neu("span", "lp-pr-hinweis");
     zeile.appendChild(neu("span", "lp-pr-hinweis", "Nummern 1 bis"));
     zeile.appendChild(minus); zeile.appendChild(von); zeile.appendChild(plus);
-    von.style.cssText = "font:700 20px Verdana,Arial,sans-serif;min-width:2ch;text-align:center;color:#1a1a1a";
+    von.style.cssText = "font:700 20px var(--font-body);min-width:2ch;text-align:center;color:var(--color-ink)";
     const los = knopf("lp-pr-gross", "Losen", "Nummer losen");
     const opt = neu("label", "lp-pr-opt");
     const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = einmal;
