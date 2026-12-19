@@ -731,12 +731,12 @@
     { k: "a5", name: "Fahnenbarsch", svg: '<path class="k fl" d="M-14 0L-30-11L-25 0L-30 11z"/><path class="k fl" d="M-6-6L1-15L9-6z"/><ellipse class="k lb" rx="16" ry="6.5"/><path class="gelb" d="M-8 0H8"/>' + AUGE(11, -1.5, 2) }
   ];
   const ARTFOLGE = [0, 1, 2, 3, 4, 5, 1, 0, 2, 5, 3, 4, 1, 2, 0, 4, 5, 3, 2, 1];
-  /* Märchenriff mit Bildern (assets/img/aquarium/): Hintergrund und 7 Tiere als WebP. Fehlen die Dateien, greift die Vektorzeichnung. */
+  /* Märchenriff mit Bildern (bilder/aquarium/, eigene Blender-Renders aus werkzeug/blender/riff.py): Hintergrund und 7 Tiere als WebP. Fehlen die Dateien, greift die Vektorzeichnung. */
   const WURZEL = /^(\.\.\/|\.\/)+$/.test(document.body.dataset.root || "") ? document.body.dataset.root : "./";
-  const BILDPFAD = WURZEL + "assets/img/aquarium/";
+  const BILDPFAD = WURZEL + "bilder/aquarium/";
   const SPRITES = [   // Datei, Name, Breite und Höhe in Bildeinheiten (Seitenverhältnis der Datei)
-    ["clownfisch", "Clownfisch", 46.8, 24.4], ["riffbarsch", "Violetter Riffbarsch", 49.4, 25.1], ["falterfisch", "Falterfisch", 39.0, 27.0],
-    ["kugelfisch", "Kugelfisch", 42.9, 21.3], ["kaiserfisch", "Kaiserfisch", 41.6, 23.7], ["fahnenbarsch", "Fahnenbarsch", 49.4, 24.8], ["qualle", "Qualle", 52.0, 22.8]
+    ["clownfisch", "Clownfisch", 46.8, 27.9], ["riffbarsch", "Violetter Riffbarsch", 49.4, 26.1], ["falterfisch", "Falterfisch", 39.0, 33.6],
+    ["kugelfisch", "Kugelfisch", 42.9, 34.3], ["kaiserfisch", "Kaiserfisch", 41.6, 29.5], ["fahnenbarsch", "Fahnenbarsch", 49.4, 29.8], ["qualle", "Qualle", 40.0, 36.6]
   ];
   const SPRFOLGE = [0, 1, 2, 3, 4, 5, 6, 2, 0, 4, 1, 5, 3, 6, 0, 2, 5, 1, 4, 3];
   let bildFehler = false, aquaN = -1;
@@ -786,7 +786,7 @@
   aBtn.addEventListener("click", () => ansichtSetzen("ampel", true));
   qBtn.addEventListener("click", () => ansichtSetzen("aqua", true));
   const riffZeile = neu("div", "lp-pr-reihe lp-pr-riff");
-  const RIFFNAMEN = [["gezeichnet", "Gezeichnet", "Riff gezeichnet"], ["gemalt", "Aquarell", "Riff Aquarell"]];
+  const RIFFNAMEN = [["maerchen", "Märchen", "Märchenriff"], ["gezeichnet", "Gezeichnet", "Riff gezeichnet"], ["gemalt", "Aquarell", "Riff Aquarell"]];
   const riffKnoepfe = {};
   RIFFNAMEN.forEach(([id, text, label]) => {
     const k = knopf("lp-pr-klein", text, label);
@@ -794,7 +794,7 @@
     riffKnoepfe[id] = k; riffZeile.appendChild(k);
   });
   function riffSetzen(r, merken) {
-    if (!riffKnoepfe[r]) r = "gezeichnet";
+    if (!riffKnoepfe[r]) r = "maerchen";
     tankRahmen.dataset.riff = r;
     if (r === "maerchen") {
       bildFehler = false; hg.innerHTML = "";
