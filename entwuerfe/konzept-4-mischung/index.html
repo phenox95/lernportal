@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernportal Biologie und Geografie (Entwurf 4)</title>
+<meta name="claude:search" content="Entwurf für ein Lernportal Biologie und Geografie, Klasse 7 bis 10. Ein Lineal ordnet alle Themenfelder nach Größe, von der Erde bis zur DNA. Kühles Weiß, Textmarker-Gelb, Fotos mit Bildzeile, Lesemodus.">
+<meta name="description" content="Material für Biologie und Geografie, Klasse 7 bis 10, nach Größe geordnet: von der Erde bis zur DNA.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="schrift/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schrift/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="mischung.css">
+<script src="mischung.js"></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<p class="hinweis">Entwurf 4 „Mischung“. Ein Prototyp, nicht das echte Portal. Links zu einzelnen Stunden führen ins echte Portal.</p>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="index.html">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="index.html" aria-current="page">Start</a><a href="biologie.html" class="bio">Biologie</a><a href="https://phenox95.github.io/lernportal/geografie/" class="geo">Geografie</a><a href="https://phenox95.github.io/lernportal/alle/">Materialien</a><a href="https://phenox95.github.io/lernportal/begriffe/">Begriffe</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="index.html">Start</a></li><li><a href="biologie.html">Biologie</a></li><li><a href="https://phenox95.github.io/lernportal/geografie/">Geografie</a></li><li><a href="https://phenox95.github.io/lernportal/alle/">Materialien</a></li><li><a href="https://phenox95.github.io/lernportal/begriffe/">Begriffe</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+<main id="inhalt">
+<div class="rahmen">
+  <section class="start-kopf" aria-labelledby="h-start">
+    <div>
+      <h1 id="h-start">Von der Erde bis zur DNA.</h1>
+      <p class="lead">Alles aus dem Unterricht in Biologie und Geografie, Klasse&nbsp;7 bis&nbsp;10.</p>
+    </div>
+    <form class="suche" action="https://phenox95.github.io/lernportal/alle/" role="search">
+      <label for="q">Suche ein Thema</label>
+      <div class="suche-zeile"><input id="q" name="q" type="search" placeholder="zum Beispiel Vulkan" autocomplete="off"><button class="knopf voll" type="submit">Suchen</button></div>
+    </form>
+  </section>
+
+  <section class="lineal" aria-labelledby="h-lineal">
+    <h2 id="h-lineal" class="vh">Alle Themenfelder nach Größe</h2>
+    <p class="lineal-legende"><span><b>Oben Geografie</b>, die großen Räume.</span><span><b>Unten Biologie</b>, vom Wald bis ins Erbgut.</span><span>Nach rechts wird alles kleiner. Eine Stufe mehr heißt: 10-mal kleiner.</span></p>
+    <ol><li class="station"><div class="oben"><ul class="tf geo"><li><a href="https://phenox95.github.io/lernportal/geografie/#tf-3-6"><span class="nr">3.6</span> Klimawandel<span class="fach">Geografie, 4 Materialien</span></a></li><li><a href="https://phenox95.github.io/lernportal/geografie/#tf-3-7"><span class="nr">3.7</span> Globalisierung<span class="fach">Geografie, 4 Materialien</span></a></li></ul></div><div class="linie"><span class="exp num">10<sup>7</sup>&nbsp;m</span></div><div class="unten"><span class="ding">die ganze Erde</span><span class="meter">12 742 km Durchmesser</span></div></li><li class="station"><div class="oben"><ul class="tf geo"><li><a href="https://phenox95.github.io/lernportal/geografie/#tf-3-2"><span class="nr">3.2</span> Migration<span class="fach">Geografie, 5 Materialien</span></a></li><li><a href="https://phenox95.github.io/lernportal/geografie/#tf-3-5"><span class="nr">3.5</span> Ressourcen<span class="fach">Geografie, 5 Materialien</span></a></li></ul></div><div class="linie"><span class="exp num">10<sup>6</sup>&nbsp;m</span></div><div class="unten"><span class="ding">Länder und Kontinente</span><span class="meter">Berlin bis Lagos: etwa 5000 km</span></div></li><li class="station"><div class="oben"><ul class="tf geo"><li><a href="https://phenox95.github.io/lernportal/geografie/#tf-3-1"><span class="nr">3.1</span> Risikoräume<span class="fach">Geografie, 21 Materialien</span></a></li></ul></div><div class="linie"><span class="exp num">10<sup>5</sup>&nbsp;m</span></div><div class="unten"><span class="ding">eine Region</span><span class="meter">um einen Vulkan: etwa 100 km</span></div></li><li class="luecke"><div class="oben"></div><div class="linie"><span class="vh-gross">übersprungen: 10<sup>4</sup>&nbsp;m</span></div><div class="unten"></div></li><li class="station"><div class="oben"></div><div class="linie"><span class="exp num">10<sup>3</sup>&nbsp;m</span></div><div class="unten"><span class="ding">ein Wald</span><span class="meter">etwa 1 km</span><ul class="tf bio"><li><a href="biologie.html#tf-3-2"><span class="nr">3.2</span> Lebensräume<span class="fach">Biologie, 2 Materialien</span></a></li></ul></div></li><li class="luecke"><div class="oben"></div><div class="linie"><span class="vh-gross">übersprungen: 10<sup>2</sup>&nbsp;m, 10<sup>1</sup>&nbsp;m</span></div><div class="unten"></div></li><li class="station du"><div class="oben"></div><div class="linie"><span class="exp num">10<sup>0</sup>&nbsp;m</span></div><div class="unten"><span class="ding">du</span><span class="meter">etwa 1,6 m groß</span><ul class="tf bio"><li><a href="biologie.html#tf-3-6"><span class="nr">3.6</span> Nervensystem<span class="fach">Biologie, 21 Materialien</span></a></li></ul></div></li><li class="luecke"><div class="oben"></div><div class="linie"><span class="vh-gross">übersprungen: 10<sup>&minus;1</sup>&nbsp;m, 10<sup>&minus;2</sup>&nbsp;m, 10<sup>&minus;3</sup>&nbsp;m</span></div><div class="unten"></div></li><li class="station"><div class="oben"></div><div class="linie"><span class="exp num">10<sup>&minus;4</sup>&nbsp;m</span></div><div class="unten"><span class="ding">eine Zelle</span><span class="meter">Zwiebelhaut: etwa 0,1 mm</span><ul class="tf bio"><li><a href="biologie.html#tf-3-1"><span class="nr">3.1</span> Zelle<span class="fach">Biologie, 25 Materialien</span></a></li></ul></div></li><li class="station"><div class="oben"></div><div class="linie"><span class="exp num">10<sup>&minus;5</sup>&nbsp;m</span></div><div class="unten"><span class="ding">ein Pollenkorn</span><span class="meter">etwa 0,03 mm</span><ul class="tf bio"><li><a href="biologie.html#tf-3-5"><span class="nr">3.5</span> Gesundheit<span class="fach">Biologie, 8 Materialien</span></a></li></ul></div></li><li class="luecke"><div class="oben"></div><div class="linie"><span class="vh-gross">übersprungen: 10<sup>&minus;6</sup>&nbsp;m, 10<sup>&minus;7</sup>&nbsp;m, 10<sup>&minus;8</sup>&nbsp;m</span></div><div class="unten"></div></li><li class="station"><div class="oben"></div><div class="linie"><span class="exp num">10<sup>&minus;9</sup>&nbsp;m</span></div><div class="unten"><span class="ding">die DNA</span><span class="meter">2 Millionstel Millimeter breit</span><ul class="tf bio"><li><a href="biologie.html#tf-3-7"><span class="nr">3.7</span> Genetik<span class="fach">Biologie, 10 Materialien</span></a></li></ul></div></li></ol>
+  </section>
+</div>
+
+<section class="abschnitt rahmen" aria-labelledby="h-fragen">
+  <div class="abschnitt-kopf">
+    <h2 id="h-fragen">Gerade im Unterricht</h2>
+    <p class="neben mass">Mit diesen Fragen arbeiten Klassen gerade. Hinter jeder Frage liegt die ganze Stunde zum Nachlesen.</p>
+  </div>
+  <ul class="zeilen"><li><a class="zeile mit-info bio" href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/signalweg-stunde/"><span><span class="zeile-frage">Warum zuckt die Hand zuerst?</span><br><span class="zeile-text">Stunde: Vom Reiz zur Reaktion: Warum zuckt die Hand zuerst?</span></span><span class="zeile-info"><span class="fach">Biologie</span> Klasse 9, Themenfeld 3.6</span></a></li><li><a class="zeile mit-info bio" href="https://phenox95.github.io/lernportal/biologie/klasse-7/zelle/fotosynthese-1/"><span><span class="zeile-frage">Woher nimmt die Pflanze ihre Masse?</span><br><span class="zeile-text">Stunde: Stunde 10: Woher nimmt die Pflanze ihre Masse?</span></span><span class="zeile-info"><span class="fach">Biologie</span> Klasse 7, Themenfeld 3.1</span></a></li><li><a class="zeile mit-info geo" href="https://phenox95.github.io/lernportal/geografie/klasse-9/ressourcen/dunkelflaute/"><span><span class="zeile-frage">Woher kommt Strom ohne Wind und Sonne?</span><br><span class="zeile-text">Stunde: Dunkelflaute: Strom ohne Wind und Sonne</span></span><span class="zeile-info"><span class="fach">Geografie</span> Klasse 9, Themenfeld 3.5</span></a></li><li><a class="zeile mit-info bio" href="https://phenox95.github.io/lernportal/biologie/klasse-10/genetik/hundezuchtverein/laktose/"><span><span class="zeile-frage">Milch für alle?</span><br><span class="zeile-text">Stunde: Stunde 7: Milch für alle?</span></span><span class="zeile-info"><span class="fach">Biologie</span> Klasse 10, Themenfeld 3.7</span></a></li></ul>
+</section>
+
+<section class="band" aria-labelledby="h-module">
+  <div class="rahmen">
+    <div class="abschnitt-kopf">
+      <h2 id="h-module">Selbst ausprobieren</h2>
+      <p class="mass">Lernmodule und Übungen. Du arbeitest Schritt für Schritt und prüfst selbst, am Handy, am Tablet oder am Rechner.</p>
+    </div>
+    <ul class="zeilen"><li><a class="zeile mit-info" href="lernmodul.html"><span><span class="zeile-titel">Wettlauf der Signale: Wozu die Myelinscheide?</span><br><span class="zeile-text">Zwei Signale laufen um die Wette. Du vermutest, misst und erklärst, wozu die Hülle um die Nervenfaser da ist.</span></span><span class="zeile-info">Lernmodul, Biologie, Klasse 9</span></a></li><li><a class="zeile mit-info" href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/synapse/"><span><span class="zeile-titel">Synapsen-Baukasten: Wie springt das Signal über die Lücke?</span><br><span class="zeile-text">Du löst ein Signal aus und verfolgst, wie es von einer Nervenzelle zur nächsten kommt.</span></span><span class="zeile-info">Lernmodul, Biologie, Klasse 9</span></a></li><li><a class="zeile mit-info" href="https://phenox95.github.io/lernportal/geografie/klasse-8/migration/mystery-familien/"><span><span class="zeile-titel">Mystery: Zwei Familien</span><br><span class="zeile-text">Zwei Familien, eine in Nigeria, eine in Berlin. Du ordnest 14 Hinweise und erklärst, warum sie verschieden viele Kinder haben.</span></span><span class="zeile-info">Interaktive Übung, Geografie, Klasse 8</span></a></li><li><a class="zeile mit-info" href="https://phenox95.github.io/lernportal/biologie/klasse-10/genetik/hundezuchtverein/muenzwurf/"><span><span class="zeile-titel">Der Hundezuchtverein: Münzwurf auf dem Handy</span><br><span class="zeile-text">Du wirfst zwei Münzen für 20 Welpen und vergleichst dein Ergebnis mit dem Modell.</span></span><span class="zeile-info">Interaktive Übung, Biologie, Klasse 10</span></a></li></ul>
+  </div>
+</section>
+
+<section class="abschnitt rahmen" aria-labelledby="h-daten">
+  <div class="abschnitt-kopf">
+    <h2 id="h-daten">146 Jahre, 146 Streifen</h2>
+    <p class="neben mass">Jeder Streifen ist ein Jahr, von 1880 bis 2025. Die Farbe zeigt, wie warm es auf der ganzen Erde war.</p>
+  </div>
+  <figure class="abb streifen-abb">
+    <img class="daten" src="bilder/streifen.svg" width="1000" height="100" alt="146 senkrechte Streifen. Links überwiegt Blau, ab etwa 1980 wird es immer roter. Die letzten Streifen sind dunkelrot.">
+    <div class="achse" aria-hidden="true"><span>1880</span><span>1950</span><span>2025</span></div>
+    <figcaption><span class="legende-farbe kalt" aria-hidden="true"></span>kühler als im Mittel 1951 bis 1980, <span class="legende-farbe warm" aria-hidden="true"></span>wärmer. Die wärmsten Jahre: 2024 (+1,28 °C), 2025 (+1,19 °C), 2023 (+1,17 °C).
+      <span class="quelle">Daten: NASA GISS, GISTEMP v4, gemeinfrei, über github.com/datasets/global-temp (CC BY 4.0). Farbskala nach Ed Hawkins, eigene Darstellung.</span></figcaption>
+  </figure>
+  <p class="lies-so"><b>Lies so:</b> Suche den ersten roten Streifen. Zähle dann, wie viele blaue Streifen danach noch kommen. Mehr dazu im Themenfeld <a href="https://phenox95.github.io/lernportal/geografie/klasse-9/klimawandel/klima-info/">Klimawandel</a>.</p>
+</section>
+
+<section class="abschnitt rahmen" aria-labelledby="h-meldungen">
+  <div class="abschnitt-kopf">
+    <h2 id="h-meldungen">Aus den Nachrichten</h2>
+    <p class="neben mass">Unter jeder Meldung steht in einfachen Worten, worum es geht.</p>
+  </div>
+  <div class="meldungen">
+    <article class="meldung"><p class="klein neben">6.12.2026, tagesschau.de, Geografie</p><h3><a href="https://www.tagesschau.de/wirtschaft/energie/energiewende-strom-speicher-100.html" rel="noopener">Wo die Energiewende gerade in Fahrt kommt</a></h3><p class="neben">In Norddeutschland entstehen Batteriespeicher. Sie speichern Strom, wenn viel Wind weht, und geben ihn später ab.</p></article>
+    <article class="meldung"><p class="klein neben">22.11.2026, ZDFheute, Geografie</p><h3><a href="https://www.zdfheute.de/politik/ausland/cop-31-klimakonferenz-antalya-100.html" rel="noopener">COP31 endet ohne gemeinsame Erklärung</a></h3><p class="neben">Die Staaten haben sich nicht geeinigt. Der Streit ging um den Ausstieg aus Kohle, Öl und Gas.</p></article>
+    <article class="meldung"><p class="klein neben">18.11.2026, tagesschau.de, Biologie</p><h3><a href="https://www.tagesschau.de/ausland/amerika/masern-usa-118.html" rel="noopener">Warum die USA nicht mehr masernfrei sind</a></h3><p class="neben">In den USA gibt es so viele Masernfälle wie seit über 35 Jahren nicht. Passt zur Stunde über das Impfen.</p></article>
+  </div>
+</section>
+</main>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="biologie.html">Biologie</a></li><li><a href="https://phenox95.github.io/lernportal/geografie/">Geografie</a></li><li><a href="https://phenox95.github.io/lernportal/alle/">Alle Materialien</a></li><li><a href="https://phenox95.github.io/lernportal/begriffe/">Begriffe</a></li></ul>
+    <ul class="klein"><li><a href="https://phenox95.github.io/lernportal/hilfe/">Hilfe</a></li><li><a href="https://phenox95.github.io/lernportal/impressum/">Impressum</a></li><li><a href="https://phenox95.github.io/lernportal/datenschutz/">Datenschutz</a></li><li><a href="LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>
