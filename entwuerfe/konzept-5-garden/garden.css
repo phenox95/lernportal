@@ -1838,3 +1838,7 @@ html { scroll-padding-top: 4rem; }
 .bildquelle, figcaption .quelle, .bildzeile .quelle { font-size: 0.75rem; line-height: 1.4; }
 .bildquelle a, figcaption .quelle a { color: inherit; }
 .sx-hero-bild figcaption, .sx-impuls-bild figcaption { font-size: var(--text-sm); }
+/* 19.12.: weniger Leerraum um den Kopf (Felix, Bildschirmfoto iPad) */
+.sx-hero, .sx-start .sx-hero { padding-top: var(--space-xl); padding-bottom: 0; }
+@media (max-width: 51.99em) { .sx-hero, .sx-start .sx-hero { padding-top: 0; } }
+.sx-start .einstiege { margin-top: var(--space-xl); }
