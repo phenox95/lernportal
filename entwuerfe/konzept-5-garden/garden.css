@@ -1804,3 +1804,32 @@ kbd { display: inline-block; min-width: 2.2rem; padding: 0.1rem 0.5rem; border: 
   .sx-stufe-nr { display: block; margin-bottom: 0.25rem; font-size: 2.5rem; }
   .sx-start .einstieg { padding-bottom: var(--space-lg); }
 }
+
+/* 37  19.12.: Kopf der Startseite (Text links, Foto rechts) und Menü als feste schmale Zeile beim Scrollen */
+.sx-hero { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-lg) var(--space-2xl); -webkit-align-items: center; align-items: center; padding-top: var(--space-2xl); padding-bottom: var(--space-xl); }
+@media (min-width: 52em) { .sx-hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); padding-top: var(--space-3xl); padding-bottom: var(--space-2xl); } }
+.sx-hero h1 { font-size: clamp(2.1rem, 4.2vw, 3.5rem); line-height: 1.05; margin: 0 0 var(--space-md); max-width: 14em; }
+.sx-hero .lead { margin: 0 0 var(--space-lg); max-width: 34em; }
+.sx-hero .sx-suche { margin-top: 0; max-width: 36rem; }
+.sx-hero .sx-treffer { max-width: 36rem; }
+.sx-hero-bild { margin: 0; }
+.sx-hero-bild img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.sx-hero-bild figcaption { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-ink-2); }
+@media (max-width: 51.99em) {
+  .sx-hero-bild { -webkit-order: -1; order: -1; }
+  .sx-hero { padding-top: 0; }
+  .sx-hero-bild { margin: 0 calc(var(--gutter) * -1); }
+  .sx-hero-bild img { aspect-ratio: auto; height: 11rem; }
+  .sx-hero-bild figcaption { padding: 0 var(--gutter); }
+}
+.kopf { position: -webkit-sticky; position: sticky; top: 0; z-index: 60; background: var(--color-paper); }
+.kopf .rahmen { -webkit-transition: min-height 200ms ease-out; transition: min-height 200ms ease-out; }
+.kopf-klein .kopf { border-bottom: 2px solid var(--color-ink); }
+.kopf-klein .kopf .rahmen { min-height: 3rem; }
+.kopf-klein .kopf .marke span { display: none; }
+.kopf-klein .feld.offen { position: fixed; top: calc(3rem + 2px); left: 0; right: 0; z-index: 59; max-height: calc(100vh - 3rem); overflow-y: auto; }
+html { scroll-padding-top: 4rem; }
+@media (prefers-reduced-motion: reduce) { .kopf .rahmen { -webkit-transition: none; transition: none; } }
+@media print { .kopf { position: static; } }
+@media (min-width: 52em) { .sx-hero { padding-top: var(--space-2xl); } }
+@media (max-width: 51.99em) { .sx-bild-text { display: none; } .sx-hero-bild figcaption { font-size: 0.8rem; } }

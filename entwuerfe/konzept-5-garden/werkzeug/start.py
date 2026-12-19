@@ -140,10 +140,8 @@ def bauen_start(daten):
     seite = kopf("Lernportal Biologie und Geografie (Entwurf 5)",
                  "Material für Biologie und Geografie, Klasse 7 bis 10: Stunden, Lernmodule und Übungen. Ohne Anmeldung.", "start")
     seite += """<main id="inhalt" class="sx-start">
-<section class="start-hero sx-hero" aria-labelledby="h-start">
-  <img class="start-hero-bild" src="bilder/start-aletsch.webp" width="1280" height="853" alt="Blick aus einem Lärchenwald im Herbst auf den Aletschgletscher in den Schweizer Alpen. Im Hintergrund liegen schneebedeckte Berge.">
-  <div class="rahmen">
-    <div class="start-hero-panel">
+<section class="rahmen sx-hero" aria-labelledby="h-start">
+  <div class="sx-hero-text">
       <h1 id="h-start">Materialien für Biologie und Geografie</h1>
       <p class="lead">Stunden, Präsentationen, Übungen und Lernmodule für Klasse&nbsp;7 bis&nbsp;10. Ohne Anmeldung.</p>
       <form class="suche sx-suche" action="materialien.html" role="search">
@@ -151,9 +149,11 @@ def bauen_start(daten):
         <div class="suche-zeile"><input id="q" name="q" type="search" placeholder="z. B. Vulkan" autocomplete="off" enterkeyhint="search" aria-controls="sx-treffer"><button class="knopf voll" type="submit">Suchen</button></div>
       </form>
       <div class="sx-treffer" id="sx-treffer" aria-live="polite" hidden></div>
-    </div>
-    <p class="bildzeile"><b>Der Aletschgletscher in der Schweiz.</b> Im Vordergrund wächst Lärchenwald, dahinter liegt das Eis. Foto: JoachimKohler-HB, <a href="https://commons.wikimedia.org/wiki/File:Aletschgletscher,_Aletschwald_und_Wannenh%%C3%%B6rner_(2017).jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0, verkleinert.</p>
   </div>
+  <figure class="sx-hero-bild">
+    <img  src="bilder/start-aletsch.webp" width="1280" height="853" alt="Blick aus einem Lärchenwald im Herbst auf den Aletschgletscher in den Schweizer Alpen. Im Hintergrund liegen schneebedeckte Berge.">
+    <figcaption><span class="sx-bild-text"><b>Der Aletschgletscher in der Schweiz.</b> Im Vordergrund wächst Lärchenwald, dahinter liegt das Eis. </span>Foto: JoachimKohler-HB, <a href="https://commons.wikimedia.org/wiki/File:Aletschgletscher,_Aletschwald_und_Wannenh%%C3%%B6rner_(2017).jpg" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0, verkleinert.</figcaption>
+  </figure>
 </section>
 
 <section class="rahmen sx-zuletzt" id="sx-zuletzt" aria-labelledby="h-zuletzt" hidden>

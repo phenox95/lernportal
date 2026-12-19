@@ -177,7 +177,22 @@
     try { localStorage.setItem("garden.zuletzt", JSON.stringify(l)); } catch (x) { /* ohne Speicher */ }
   };
 
-  function bauen() { seitenfach(); felder(); lesemodus(); leiste(); nachladen(); window.gardenMerken(); }
+  /* Menü bleibt beim Scrollen als schmale Zeile stehen (CSS Abschnitt 37). Ein- und Ausschalten mit Abstand, damit nichts flackert. */
+  function kopfzeile() {
+    var h = document.documentElement, klein = false, wartet = false;
+    function pruefen() {
+      wartet = false;
+      var y = window.pageYOffset || h.scrollTop;
+      if (!klein && y > 140) { klein = true; h.classList.add("kopf-klein"); }
+      else if (klein && y < 40) { klein = false; h.classList.remove("kopf-klein"); }
+    }
+    window.addEventListener("scroll", function () {
+      if (wartet) return; wartet = true;
+      (window.requestAnimationFrame || setTimeout)(pruefen);
+    });
+    pruefen();
+  }
+  function bauen() { seitenfach(); kopfzeile(); felder(); lesemodus(); leiste(); nachladen(); window.gardenMerken(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bauen);
   else bauen();
 })();
