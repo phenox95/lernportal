@@ -158,14 +158,26 @@
 
   /* Seitenkopf: Fach aus dem Pfad oben ablesen (Biologie oder Geografie), für Farbmarke und Linie */
   function seitenfach() {
-    var a = document.querySelector(".titel > p a[href]");
+    var alle = document.querySelectorAll(".titel > p a[href]"), a = null;
+    for (var i = 0; i < alle.length && !a; i++) if (alle[i].offsetParent !== null) a = alle[i]; /* versteckte Stunden überspringen */
     if (!a) return;
     var h = a.getAttribute("href");
     if (/biologie/.test(h)) document.documentElement.setAttribute("data-seitenfach", "bio");
     else if (/geografie/.test(h)) document.documentElement.setAttribute("data-seitenfach", "geo");
   }
 
-  function bauen() { seitenfach(); felder(); lesemodus(); leiste(); nachladen(); }
+  /* Zuletzt geöffnet: die letzten 8 Seiten (Adresse und Titel) bleiben nur auf diesem Gerät. Die Startseite zeigt 3. */
+  window.gardenMerken = function () {
+    var datei = location.pathname.split("/").pop() || "index.html";
+    if (/^(index|404|impressum|datenschutz|hilfe)\.html$/.test(datei) || (datei === "stunde.html" && !location.hash)) return;
+    var t = document.title.replace(/:\s*Lernportal.*$/, "").replace(/\s*\(Entwurf 5\)$/, "");
+    var u = datei + location.hash, l = [];
+    try { l = JSON.parse(localStorage.getItem("garden.zuletzt") || "[]") || []; } catch (x) { l = []; }
+    l = [{ u: u, t: t }].concat(l.filter(function (x) { return x && x.u !== u; })).slice(0, 8);
+    try { localStorage.setItem("garden.zuletzt", JSON.stringify(l)); } catch (x) { /* ohne Speicher */ }
+  };
+
+  function bauen() { seitenfach(); felder(); lesemodus(); leiste(); nachladen(); window.gardenMerken(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bauen);
   else bauen();
 })();

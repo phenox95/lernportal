@@ -157,9 +157,9 @@ def tf_liste(fach, n=4):
     """Die n Themenfelder mit den meisten Materialien, als Haarlinien-Liste."""
     k = sorted(felder[fach], key=lambda t: -anzahl(fach, t["nr"]))[:n]
     k.sort(key=lambda t: t["nr"])
-    ziel = PORTAL + ("biologie/" if fach == "Biologie" else "geografie/")
-    return "".join('<li><a href="%s#tf-%s"><span class="nr">%s</span>%s<span>%s</span></a></li>'
-                   % (ziel, t["nr"].replace(".", "-"), t["nr"], symbol(t["icon"]), e(t["kurz"])) for t in k)
+    kurz = "bio" if fach == "Biologie" else "geo"
+    return "".join('<li><a href="materialien.html#feld-%s-%s"><span class="nr">%s</span>%s<span>%s</span></a></li>'
+                   % (kurz, t["nr"].replace(".", "-"), t["nr"], symbol(t["icon"]), e(t["kurz"])) for t in k)
 
 
 def einstieg(fach, klasse, text):
@@ -270,5 +270,6 @@ def start(daten):
 
 
 if __name__ == "__main__":
-    start(streifen())
-    print("index.html und bilder/streifen.svg geschrieben.")
+    import start as startseite  # Fassung 19.12. nach der echten Startseite (werkzeug/start.py); start() oben ist die alte Fassung
+    n, frage = startseite.bauen_start(streifen())
+    print("index.html und bilder/streifen.svg geschrieben (%d Einträge im Suchindex, Impuls: %s)." % (n, frage))

@@ -79,7 +79,7 @@ def begriffe_zu(p):
 
 
 stunden = [p for p in projekte if p["type"] in STUNDE and p["subject"] in FACH]
-stunden.sort(key=lambda p: (p["subject"], int(re.sub(r"\D", "", p["grade"])[:2] or 0), reihe(p), p.get("folge") or 99, p["title"]))
+stunden.sort(key=lambda p: (p["subject"], int(re.sub(r"\D", "", p["grade"])[:2] or 0), reihe(p), 99 if p.get("folge") is None else p["folge"], p["title"]))
 alle_sichtbar = [p for p in projekte if p["subject"] in FACH]
 
 

@@ -39,6 +39,7 @@
       document.documentElement.setAttribute("data-seitenfach", fachWort[treffer.getAttribute("data-fach")] || "");
       qr(treffer.querySelector("[data-teilen]"), location.href.split("?")[0]);
       window.scrollTo(0, 0);
+      if (window.gardenMerken && document.readyState !== "loading") window.gardenMerken();
     } else {
       document.title = titel0;
       document.documentElement.removeAttribute("data-seitenfach");

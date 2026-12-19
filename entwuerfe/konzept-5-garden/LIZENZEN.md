@@ -57,3 +57,16 @@ Erdoberfläche: NASA Visible Earth, Blue Marble „Whole world - land and oceans
 - Übungsbild Zwiebelhaut (`werkzeug-mikroskop.html`): eigene Zeichnung im Browser, Zellmaße als typische Schätzwerte (220 bis 360 µm lang), kein Foto.
 - `daten/begriffe-sprachen.js`: aus daten/begriffe-sprachen.json im Portal, ungeprüfte eigene Zusammenstellung, auf der Seite als ungeprüft gekennzeichnet.
 - Impressum und Datenschutz: Text unverändert aus dem Portal übernommen.
+
+## Startseite 19.12.: Impuls-Fotos (bilder/impuls/)
+
+Aus dem echten Portal (assets/img/impuls/) übernommen, auf 1000 px Breite verkleinert. Angaben wie in impuls.json:
+
+- 2026-11-09-handy.webp: Foto: Raimond Spekking, CC BY-SA 4.0, Wikimedia Commons (IPhone 3G teardown - main board-3298.jpg), Ausschnitt, verkleinert.
+- 2026-11-16-impfen.webp: Foto: Tim Reckmann, CC BY 2.0, Wikimedia Commons (Spritze mit Impfstoff (50744954516).jpg), Ausschnitt, verkleinert.
+- 2026-11-30-aetna-tourismus.webp: Foto: Walter Isack, CC BY-SA 3.0 AT, Wikimedia Commons (Etna Crateri Silvestri 2012.JPG), Ausschnitt, verkleinert.
+- 2026-12-14-heizen.webp: Foto: Uki_71, CC0, Wikimedia Commons (Heimeier-Thermostat-1283675.jpg), Ausschnitt, verkleinert.
+- 2027-01-11-natur.webp: Foto: 4028mdk09, CC BY-SA 3.0, Wikimedia Commons (Blühende Blumenwiese.JPG), Ausschnitt, verkleinert.
+- 2027-01-18-berlin.webp: Foto: C.Suthorn, CC BY-SA 4.0, Wikimedia Commons (3661 Radweg Berlin.jpg), Ausschnitt, verkleinert.
+
+Nachrichten auf der Startseite: nur Titel, Quelle und eigene Einordnung aus nachrichten.json, keine fremden Vorschaubilder.

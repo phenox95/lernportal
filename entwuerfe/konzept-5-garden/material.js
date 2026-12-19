@@ -60,5 +60,11 @@
     for (var q = 0; q < kacheln.length; q++) kacheln[q].className = "kachel";
     filtern();
   });
+  /* Adresse aus der Startseite: materialien.html?klasse=7, ?fach=Biologie, ?q=Vulkan */
+  var such = location.search;
+  function param(n) { var m = new RegExp("[?&]" + n + "=([^&]*)").exec(such); return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : ""; }
+  if (param("klasse")) f.klasse.value = "Klasse " + param("klasse");
+  if (param("fach")) f.fach.value = param("fach");
+  if (param("q")) text.value = param("q");
   filtern();
 })();

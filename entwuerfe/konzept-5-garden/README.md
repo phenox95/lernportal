@@ -80,3 +80,7 @@ Neu gebaut, alle Seiten mit dem gleichen Menü und der neuen Fußzeile (Alle Stu
 
 Reihenfolge beim Neubauen: bauen.py, Fachseiten-Generatoren, stunden.py, seiten.py, werkzeuge_mehr.py, labor.py, material.py, fakten.py, zuletzt `verlinken.py` (biegt Links auf Stunden im Portal auf die Stundenseiten um).
 Gemeinsame Aufgaben-Bausteine (Niveau, Aufgabe, Hilfen, Schreibraum, Seitenkopf) stehen in `werkzeug/teile.py`.
+
+## Startseite 19.12. (nach der echten Startseite)
+
+`werkzeug/start.py` baut index.html (von bauen.py aufgerufen; die alte Funktion `start()` bleibt als Rückweg). Übernommen aus der echten Startseite: Suche mit Treffern beim Tippen, „Zuletzt geöffnet“ (garden.js `gardenMerken`, localStorage `garden.zuletzt`), Klassenstufen, Impuls der Woche (impuls.json, Vorschau `?impuls=JJJJ-MM-TT`), Aktuell (3 neueste Meldungen), Fächerübergreifend. Neu: Einstiege Bio/Geo bleiben oben, „Selbst ausprobieren“ mit 6 Werkzeugen, kompakte Klimastreifen, Zeile für Lehrkräfte. materialien.html versteht `?klasse=`, `?fach=`, `?q=`. CSS Abschnitt 36. JavaScript: start.js (ES5).
