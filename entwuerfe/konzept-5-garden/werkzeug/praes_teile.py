@@ -68,7 +68,7 @@ def werkzeug_fuss(spiel_pfad=None):
         m = re.search(r'<script type="application/json" id="lp-spiel-daten">.*?</script>', q, re.S)
         if m:
             teile.append(m.group(0) + "\n")
-    teile.append('<script src="praes-werkzeuge.js" defer></script>\n')
+    teile.append('<script src="praes-werkzeuge.js" defer></script>\n<script src="praes-extra.js" defer></script>\n')
     return "".join(teile)
 
 

@@ -1429,7 +1429,19 @@
     eintrag("Notizzettel", "", () => schalte("notiz"), "Notizzettel");
     eintrag("Link und QR-Code", "Q", () => { schalte("weitere", false); if (window.teilenOeffnenInt) window.teilenOeffnenInt(); }, "Link und QR-Code zeigen");
     eintrag("Leseansicht", "", () => { schalte("weitere", false); lesenSetzen(true); }, "Leseansicht: alle Folien untereinander");
+    /* aus praes-extra.js (Portal: referent.js, fotofolie.js) */
+    eintrag("Referentenansicht", "R", () => { schalte("weitere", false); if (window.LPReferent) window.LPReferent.oeffnen(); }, "Referentenansicht im zweiten Fenster öffnen");
+    eintrag("Foto in die Folie", "F", () => { schalte("weitere", false); if (window.LPFotoFolie) window.LPFotoFolie.oeffnen(); }, "Eigenes Foto groß auf die Folie legen");
     z.appendChild(raster);
+    /* Ablauf-Werkzeuge des Portals: öffnen in einem neuen Tab */
+    const ab = neu("div", "lp-pr-ablauf");
+    ab.appendChild(neu("p", "lp-pr-ablauf-kopf", "Für den Ablauf (im Portal)"));
+    [["Rückkanal", "rueckkanal"], ["Papierkarten", "papierkarten"], ["Planspiel", "planspiel"], ["Zählbogen", "zaehlbogen"], ["Mystery", "mystery"]].forEach(([t, pfad]) => {
+      const a = neu("a", "lp-pr-klein lp-pr-wahl", t);
+      a.href = "https://phenox95.github.io/lernportal/labor/" + pfad + "/"; a.target = "_blank"; a.rel = "noopener";
+      ab.appendChild(a);
+    });
+    z.appendChild(ab);
   })();
 
   /* Eigenständige Präsentation einer Reihe (selbst Eintrag in projects.json mit "reihe" und "folge"):
@@ -1624,7 +1636,7 @@
     if (wahl === "lesen" || (wahl !== "folien" && handy)) lesenSetzen(true);
   })();
 
-  /* ---------- Tasten: P Stift, T Timer, L Lärmampel, Punkt Folie ausblenden, W Weitere, B Blende, Z Zufall, G Gruppen, S Stoppuhr, Esc schließt Stift ---------- */
+  /* ---------- Tasten: P Stift, T Timer, L Lärmampel, Punkt Folie ausblenden, W Weitere, B Blende, Z Zufall, G Gruppen, S Stoppuhr, Esc schließt Stift (R Referent und F Foto: praes-extra.js) ---------- */
   addEventListener("keydown", (e) => {
     if (tippt(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key.toLowerCase();

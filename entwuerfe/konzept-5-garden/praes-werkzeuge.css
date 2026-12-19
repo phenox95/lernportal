@@ -530,3 +530,8 @@ html.lp-lesen-schmal .pr-folie, html.lp-lesen-schmal .pr-folie *:not([data-lese-
 html.lp-lesen-schmal .pr-folie img { max-width: 100%; height: auto !important; }
 html.lp-lesen-schmal .pr-folie figure { width: auto !important; margin-left: 0; margin-right: 0; }
 html.lp-lesen-schmal .pr-folie table { display: block; max-width: 100%; overflow-x: auto; }
+
+/* Ablauf-Werkzeuge des Portals unter „Weitere Werkzeuge“ */
+.lp-pr-ablauf { margin-top: 12px; padding-top: 8px; border-top: 2px solid var(--paper-3); display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.lp-pr-ablauf-kopf { grid-column: 1 / -1; margin: 0 0 4px; font-weight: 700; color: var(--muted); font-size: .9em; }
+.lp-pr-ablauf a { text-decoration: none; display: flex; align-items: center; min-height: 40px; padding: 6px 10px; font-size: .9em; }

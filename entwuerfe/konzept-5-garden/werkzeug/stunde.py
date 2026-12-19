@@ -259,6 +259,7 @@ PRAES = """<!DOCTYPE html>
 <script src="praes.js" defer></script>
 """ + re.search(r'<script type="application/json" id="lp-spiel-daten">.*?</script>', quelle, re.S).group(0) + """
 <script src="praes-werkzeuge.js" defer></script>
+<script src="praes-extra.js" defer></script>
 </body>
 </html>
 """
