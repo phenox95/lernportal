@@ -78,7 +78,7 @@ Neu gebaut, alle Seiten mit dem gleichen Menü und der neuen Fußzeile (Alle Stu
 | `werkzeug-kreuzung.html`, `-mikroskop.html`, `-massstab.html`, `-weltzeit.html` | ebenso | Zweite Runde Fachwerkzeuge, auch unter „Ausprobieren“ auf den Fachseiten. |
 | `fakten.html` | `werkzeug/fakten.py` | Druckknöpfe: Prüfbogen (A4, s/w, Andika 9 pt) und Gesprächskarten. |
 
-Reihenfolge beim Neubauen: bauen.py, Fachseiten-Generatoren, stunden.py, seiten.py, werkzeuge_mehr.py, labor.py, material.py, fakten.py, zuletzt `verlinken.py` (biegt Links auf Stunden im Portal auf die Stundenseiten um).
+Reihenfolge beim Neubauen: bauen.py, Fachseiten-Generatoren, stunden.py, seiten.py, werkzeuge_mehr.py, labor.py, material.py, fakten.py, uebungen.py, zuletzt `verlinken.py` (biegt Links auf Stunden im Portal auf die Stundenseiten um).
 Gemeinsame Aufgaben-Bausteine (Niveau, Aufgabe, Hilfen, Schreibraum, Seitenkopf) stehen in `werkzeug/teile.py`.
 
 ## Startseite 19.12. (nach der echten Startseite)
@@ -94,3 +94,12 @@ Gemeinsame Bausteine: `werkzeug/praes_teile.py` (Kopfzeile, Aufgabe, Wortspeiche
 `praes-werkzeuge.js` ist die Werkzeugleiste des Portals (Stift, Timer, Lärmampel mit Aquarium, Folie ausblenden, Blende, Wer ist dran, Gruppen losen, Stoppuhr, Notizzettel, Link und QR-Code, Leseansicht, Belohnungsspiele). Angepasst: `#pr-stage` und `.pr-folie` statt `#stage` und `.slide`, die Minutenangaben `.pr-zeit` starten den Timer, das Garden-Fragenfeld bleibt bei `praes.js`. Gestaltung in `praes-werkzeuge.css` (Portal-CSS plus Garden-Haut am Ende). Eingebunden über `praes_teile.seite(..., spiel_pfad=...)`; der Spielinhalt kommt aus `lp-spiel-daten` der echten Präsentation.
 
 Märchenriff: `python3 werkzeug/blender/riff.py hintergrund 128` und `python3 werkzeug/blender/fische.py 24` (Tiere im gezeichneten Stil: Umrisse mit Freestyle, flache Schatten; Blender als `pip install bpy`, Cycles auf der CPU, etwa 2 Min.), danach `python3 werkzeug/blender/riff_webp.py`; die ausgegebenen Maße gehören in `SPRITES` in praes-werkzeuge.js. `praes-extra.js` bringt Referentenansicht (Taste R, zweites Fenster, zeigt nächste Folie, Phase, Minuten, Sozialform, Uhr; keine Lehrkrafthinweise, weil das Portal öffentlich ist) und Foto in die Folie (Taste F, auch Einfügen und Ziehen). Unter „Weitere Werkzeuge“ stehen außerdem Links auf die Ablauf-Werkzeuge des Portals (Rückkanal, Papierkarten, Planspiel, Zählbogen, Mystery).
+
+## Digitale Übungen der Stunden (19.12.)
+
+`werkzeug/uebungen.py` holt alle Lernmodule, interaktiven Übungen und Simulationen (Bio und Geo) aus dem echten Portal (origin/main) und stellt sie als `uebung-<kennung>.html` in den Garden-Rahmen: Garden-Kopf und -Fuß, Pfadzeile mit Fach, Klasse, Typ und Link zur Stunde. Der Inhalt bleibt wie im Portal, damit Aufgaben und Lösungsprüfung (lernmodul.js, schrittfilm.js, beschriften.js) unverändert laufen.
+- Bausteine des Portals liegen in `portal/` (CSS ohne Schriften und Themenfarben), Dateien der einzelnen Seiten in `uebungen/<kennung>/`.
+- `uebung-haut.css` legt die Garden-Haut darüber: Garden-Farben, eckig, ohne Schatten, Vollkorn-Überschriften, Linie in Fachfarbe über Material und Aufgabe.
+- Inline-CSS der Seiten wird auf `.ub-portal` begrenzt, damit es den Garden-Rahmen nicht verändert.
+- Fotos mit Personen (Mystery „Familien“) werden nicht übernommen.
+- `daten/uebungen.json` listet alle Übungen; `verlinken.py` biegt damit Portal-Links auf Übungen (in Stunden, Materialien, Begriffen) auf die Garden-Seiten um.

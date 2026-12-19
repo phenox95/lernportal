@@ -89,3 +89,7 @@ Von Wikimedia Commons, auf 1280 px verkleinert, als WebP gespeichert.
 ## Werkzeugleiste der Präsentationen (praes-werkzeuge.js/.css, spiele/, werkzeug-gruppen.html)
 
 Übernommen aus dem Lernportal (assets/js/praesentation.js, assets/css/praesentation.css, assets/games/, interaktiv/gruppen/), eigener Code. Angepasst an die Garden-Folien und die Garden-Farben. Das Märchenriff der Lärmampel ist neu: Hintergrund und 7 Tiere in `bilder/aquarium/` sind eigene Blender-Renders (werkzeug/blender/riff.py für den Hintergrund, fische.py für die Tiere: arttreue Formen nach Lehrbuch-Seitenansichten, Muster selbst gezeichnet, keine fremden Texturen), sie ersetzen die KI-Bilder des Portals. `praes-extra.js` (Referentenansicht, Foto in die Folie) ist aus assets/js/referent.js und fotofolie.js übernommen, eigener Code.
+
+## Digitale Übungen (uebung-*.html, portal/, uebungen/)
+
+Inhalte, Zeichnungen und Skripte stammen aus dem Lernportal selbst (phenox95/lernportal, Quellenangaben wie dort auf jeder Seite). Übernommen ohne Änderung des Inhalts; Fotos mit Personen wurden weggelassen.
