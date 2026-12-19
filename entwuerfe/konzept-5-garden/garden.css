@@ -1846,3 +1846,13 @@ html { scroll-padding-top: 4rem; }
 .marke { white-space: nowrap; }
 @media (min-width: 62em) and (max-width: 69.99em) { .hauptnav { display: none; } .knopf-menue { display: inline-block; } }
 @media (min-width: 70em) and (max-width: 87.99em) { .marke span { display: none; } .hauptnav a { margin-left: 1.1rem; } }
+/* 19.12.: Vorschaubilder der Meldungen (Hotlink wie im echten Portal; fällt das Bild aus, bleibt das Kürzel) */
+.sx-meldung { grid-template-columns: 6.5rem minmax(0, 1fr); }
+.sx-quelle { position: relative; height: 4.5rem; overflow: hidden; background: var(--color-paper-2); }
+.sx-quelle img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 40em) { .sx-meldung { grid-template-columns: 4.5rem minmax(0, 1fr); } .sx-quelle { height: 3.25rem; } }
+.meldung.mit-bild { display: grid; grid-template-columns: minmax(0, 1fr) 9rem; grid-column-gap: var(--space-lg); }
+.meldung.mit-bild > * { grid-column: 1; }
+.meldung.mit-bild > .n-bild { grid-column: 2; grid-row: 1 / span 4; width: 100%; aspect-ratio: 3 / 2; height: auto; object-fit: cover; background: var(--color-paper-2); }
+.meldung.gross.mit-bild { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); }
+@media (max-width: 40em) { .meldung.mit-bild, .meldung.gross.mit-bild { grid-template-columns: minmax(0, 1fr) 5.5rem; grid-column-gap: var(--space-md); } .meldung.mit-bild > .n-bild { grid-row: 1 / span 2; } }

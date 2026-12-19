@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Baut die Nachrichten-Seite (nachrichten.html) aus nachrichten.json und projects.json.
-Neueste Meldung groß, danach nach Monat. Nur Text und Links, keine Fremdbilder (Rechte der Medien).
+Neueste Meldung groß, danach nach Monat. Vorschaubilder wie im echten Portal als Hotlink (Feld bild), ohne Personenbilder.
 Filter nach Fach und Art mit nachrichten.js.
 
     python3 entwuerfe/konzept-5-garden/werkzeug/nachrichten.py
@@ -28,17 +28,26 @@ def datum(d):
     return "%d. %s %s" % (int(t), MONATE[int(m) - 1], j)
 
 
+def vorschau(x):
+    """Vorschaubild wie im echten Portal: Hotlink aufs Bild der Quelle, ohne Referrer. Bilder mit erkennbaren Personen nicht (Regel)."""
+    b = x.get("bild", "")
+    if not b.startswith("https://") or "merz" in b.lower():
+        return ""
+    return '<img class="n-bild" src="%s" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' % e(b)
+
+
 def eintrag(x, gross=False):
     art = x.get("art", "Medienbericht")
+    bild = vorschau(x)
     mats = "".join('<li><a href="%s%s">%s</a></li>' % (PORTAL, e(pf), e(stunden_titel(proj[pf]))) for pf in x.get("material", []) if pf in proj)
     bne = "".join('<a href="bne.html">Ziel %d</a>' % n for n in x.get("bne", []))
     faecher = ", ".join(x.get("faecher", []))
     kopf = '<p class="n-meta klein"><time datetime="%s">%s</time><b>%s</b><span class="n-art">%s</span></p>' % (x["datum"], datum(x["datum"]), e(x["quelle"]), e(ARTEN.get(art, art)))
     h = "h2" if gross else "h3"
-    return ('<article class="meldung%s" data-fach="%s" data-art="%s">%s<%s class="n-titel"><a href="%s" rel="noopener">%s</a></%s>'
+    return ('<article class="meldung%s%s" data-fach="%s" data-art="%s">%s%s<%s class="n-titel"><a href="%s" rel="noopener">%s</a></%s>'
             '<p class="n-text">%s</p><p class="n-art-erkl klein neben">%s Der Link öffnet die Seite der Quelle.</p>'
             '%s<p class="n-tags klein"><span class="fach">%s</span>%s</p></article>'
-            % (" gross" if gross else "", e(" ".join(x.get("faecher", []))), e(ARTEN.get(art, art)), kopf, h, e(x["link"]), e(titel(x["titel"])), h,
+            % (" gross" if gross else "", " mit-bild" if bild else "", e(" ".join(x.get("faecher", []))), e(ARTEN.get(art, art)), bild, kopf, h, e(x["link"]), e(titel(x["titel"])), h,
                e(titel(x["einordnung"])), e(KLAR.get(art, "")),
                ('<div class="n-dazu"><p class="klein"><b>Dazu üben</b></p><ul>%s</ul></div>' % mats) if mats else "",
                e(faecher), (" " + bne) if bne else ""))

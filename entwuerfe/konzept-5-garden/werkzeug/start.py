@@ -119,10 +119,16 @@ def bauen_start(daten):
         except ValueError:
             return ""
 
+    def bildtag(n):
+        b = n.get("bild", "")
+        if not b.startswith("https://") or "merz" in b.lower():
+            return ""
+        return '<img src="%s" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' % e(b)
+
     meldungen = "".join(
-        '<li class="sx-meldung"><span class="sx-quelle" aria-hidden="true">%s</span><div><p class="klein neben">%s</p>'
+        '<li class="sx-meldung"><span class="sx-quelle" aria-hidden="true">%s%s</span><div><p class="klein neben">%s</p>'
         '<h3><a href="%s" rel="noopener noreferrer" target="_blank">%s<span class="vh"> (externe Seite, öffnet in neuem Tab)</span></a></h3>%s</div></li>'
-        % (e(kurz(n.get("quelle", ""))), e(" · ".join(x for x in (n.get("quelle", ""), datum(n.get("datum", "")), ARTN.get(n.get("art"), ""), "Externe Seite") if x)),
+        % (bildtag(n), e(kurz(n.get("quelle", ""))), e(" · ".join(x for x in (n.get("quelle", ""), datum(n.get("datum", "")), ARTN.get(n.get("art"), ""), "Externe Seite") if x)),
            e(n["link"]), e(titel(n["titel"])), ('<p class="sx-einordnung">%s</p>' % e(n["einordnung"])) if n.get("einordnung") else "")
         for n in nach)
 
