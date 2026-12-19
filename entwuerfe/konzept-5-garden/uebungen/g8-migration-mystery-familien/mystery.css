@@ -1,0 +1,90 @@
+/* Mystery „Zwei Familien“: Stile nur für diese Seite. Farbe ist nie der einzige Bedeutungsträger. */
+.my-bilder{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.my-bild{border:2px solid var(--lp-text);border-radius:.9rem;overflow:hidden;background:var(--lp-flaeche);color:var(--lp-text)}
+.my-land{display:block;background:var(--lp-text);color:var(--lp-flaeche);padding:.35rem .9rem;font-size:1.05rem}
+.my-bild svg{display:block;width:100%;height:auto}
+.my-input{width:100%;font:inherit;font-size:1.05rem;padding:.6rem .8rem;border:2px solid var(--lp-rahmen);border-radius:.6rem;background:var(--lp-flaeche);color:var(--lp-text);min-height:2.75rem}
+.my-frage{font-weight:700;margin-top:.4rem}
+.my-legende{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center;margin:0 0 .6rem}
+.my-anleitung{margin:0 0 .8rem}
+.my-marke{display:inline-flex;align-items:center;justify-content:center;width:1.7rem;height:1.7rem;border-radius:50%;font-weight:700;border:2px solid var(--lp-text);flex:none}
+.my-marke[data-f="A"]{background:var(--lp-text);color:var(--lp-flaeche)}
+.my-marke[data-f="B"]{background:var(--lp-flaeche);color:var(--lp-text)}
+.my-marke[data-f="x"]{background:var(--lp-feld);color:var(--lp-text);border-style:dashed}
+.my-vorrat{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));min-height:3rem}
+.my-karte{display:flex;flex-direction:column;gap:.4rem;text-align:left;font:inherit;color:var(--lp-text);background:var(--lp-flaeche);border:2px solid var(--lp-text);border-radius:.8rem;padding:.6rem .75rem;cursor:pointer;min-height:5.5rem}
+.my-karte:focus-visible,.my-neu:focus-visible{outline:3px solid var(--lp-fokus);outline-offset:2px}
+.my-kopf{display:flex;justify-content:space-between;align-items:center;font-size:.85rem}
+.my-text{font-size:1rem;line-height:1.4}
+.my-karte[aria-pressed="true"]{outline:4px solid var(--lp-fokus);outline-offset:2px;box-shadow:0 0 0 2px var(--lp-flaeche);background:var(--lp-gruppe)}
+.my-karte[aria-pressed="true"] .my-nr::after{content:" ✓ gewählt"}
+.my-status{margin:.6rem 0;min-height:1.4rem;font-weight:700}
+.my-felder{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin-top:.4rem}
+.my-feld{border:2px solid var(--lp-text);border-radius:.8rem;padding:.6rem;display:flex;flex-direction:column;gap:.4rem;background:var(--lp-gruppe)}
+.my-feld-aus{border-style:dashed}
+.my-ue{font-weight:700;font-size:.95rem}
+.my-ziel{display:flex;flex-direction:column;gap:.5rem;min-height:6rem;background:var(--lp-flaeche);border:2px dashed var(--lp-rahmen);border-radius:.6rem;padding:.5rem}
+.my-ablegen{font:inherit;color:var(--lp-text2);background:none;border:0;text-align:left;cursor:pointer;padding:.4rem;min-height:2.75rem;border-radius:.4rem}
+.my-ablegen:focus-visible{outline:3px solid var(--lp-fokus);outline-offset:2px}
+.my-ziel.my-hat .my-ablegen{min-height:0;padding:.1rem .4rem;font-size:.85rem}.my-ziel.my-hat .my-hinweis::before{content:"+ "}.my-ziel.my-hat .my-hinweis{font-size:.85rem}
+.my-ziel .my-karte{min-height:0;cursor:pointer}
+.my-ziel .my-inhalt{display:flex;flex-direction:column;gap:.5rem}
+.my-neu{margin-top:1rem;font:inherit;padding:.55rem 1rem;border:2px solid var(--lp-text);border-radius:.6rem;background:var(--lp-flaeche);color:var(--lp-text);cursor:pointer;min-height:2.75rem}
+@media (prefers-reduced-motion:no-preference){.my-karte{transition:outline-color .15s}}
+
+/* Spannender Einstieg: Akte, Stempel, Fortschritt. Farbe ergänzt nur, Zeichen und Text tragen die Bedeutung. */
+.my-hero{background:#2a1a14;color:#fbf3ea;border-radius:1rem;padding:1.2rem 1.1rem 1rem;margin:0 0 1.2rem;box-shadow:var(--lp-schatten-stark)}
+.my-etikett{margin:0 0 .5rem;display:flex;gap:.7rem;align-items:center;font-size:.9rem;letter-spacing:.04em;text-transform:none}
+.my-stempel{display:inline-block;border:2px solid #f0a58a;color:#f0a58a;border-radius:.3rem;padding:.1rem .55rem;font-weight:700;transform:rotate(-3deg)}
+.my-titel{margin:.2rem 0 .5rem;font-size:clamp(1.6rem,5.5vw,2.4rem);line-height:1.15;letter-spacing:-.02em}
+.my-teaser{margin:0 0 1rem;font-size:1.1rem;color:#f0dccd}
+.my-hero .my-bild{border-color:#fbf3ea}
+.my-hero .my-land{background:#fbf3ea;color:#2a1a14}
+.my-hero .my-bild img{display:block;width:100%;height:auto}
+.my-hero .lp-quelle{color:#d9c3b3;margin:.7rem 0 0}
+.my-auftrag-text{margin:0 0 .6rem;font-weight:700}
+.my-fortschritt{display:flex;align-items:center;gap:.8rem;margin:0 0 .8rem;flex-wrap:wrap}
+.my-balken{flex:1 1 10rem;height:.9rem;border:2px solid var(--lp-text);border-radius:1rem;overflow:hidden;background:var(--lp-flaeche)}
+.my-fuell{height:100%;width:0;background:var(--lp-geo)}
+.my-zaehler{font-weight:700;font-size:.95rem}
+.my-h2{font-size:1.4rem;margin:1.6rem 0 .6rem;letter-spacing:-.01em}
+.my-karte{box-shadow:0 2px 0 var(--lp-text)}
+.my-karte:hover{background:var(--lp-gruppe)}
+.my-ziel .my-karte{box-shadow:none}
+.my-fertig{border-left:6px solid var(--lp-geo);padding-left:.7rem}
+@media (prefers-reduced-motion:no-preference){.my-fuell{transition:width .35s}}
+
+/* Abschluss: Urteil, Wendung, Fall geschlossen */
+.my-optionen{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));margin:.4rem 0}
+.my-wahl{border:0;padding:0;margin:0}
+.my-opt{display:flex;gap:.6rem;align-items:center;border:2px solid var(--lp-text);border-radius:.7rem;padding:.6rem .8rem;background:var(--lp-flaeche);cursor:pointer;min-height:2.75rem}
+.my-opt input{width:1.3rem;height:1.3rem;flex:none}
+.my-opt:has(input:checked){background:var(--lp-gruppe);outline:3px solid var(--lp-fokus);outline-offset:2px}
+.my-opt:has(input:checked) span::after{content:" ✓ gewählt"}
+.my-schliessen{margin-top:.8rem;font:inherit;font-weight:700;font-size:1.05rem;padding:.7rem 1.2rem;border:2px solid var(--lp-text);border-radius:.7rem;background:var(--lp-geo);color:#fff;cursor:pointer;min-height:3rem}
+.my-schliessen:disabled{background:var(--lp-feld);color:var(--lp-text2);cursor:not-allowed}
+.my-schliessen:focus-visible{outline:3px solid var(--lp-fokus);outline-offset:2px}
+.my-schliessen-hinweis{margin:.4rem 0 0;font-size:.9rem;color:var(--lp-text2)}
+.my-wendung{background:#2a1a14;color:#fbf3ea;border-radius:1rem;padding:1.2rem 1.1rem;margin:1.2rem 0;box-shadow:var(--lp-schatten-stark)}
+.my-wendung[hidden]{display:none}
+.my-titel-klein{font-size:clamp(1.3rem,4.5vw,1.8rem);margin:.3rem 0 .6rem;line-height:1.2}
+.my-wendung-text{font-size:1.1rem;margin:.4rem 0}
+.my-wendung-schreib{width:100%;background:#fbf3ea;color:#2a1a14}
+.my-quelle-hell{color:#d9c3b3}
+.my-zu{margin-top:1rem;border-top:2px dashed #f0a58a;padding-top:1rem}
+.my-gross{font-size:1.4rem;padding:.3rem 1rem;transform:rotate(-4deg);margin-bottom:.8rem}
+.my-neu-akte{font-size:1.1rem;margin:.6rem 0}
+.my-zu .lp-label{color:#f0dccd}
+@media (prefers-reduced-motion:no-preference){.my-wendung:not([hidden]){animation:myein .5s ease-out}@keyframes myein{from{opacity:0;transform:translateY(.6rem)}to{opacity:1;transform:none}}}
+.my-wendung{scroll-margin-top:4.5rem}
+
+/* Hilfe bei der Fragenentwicklung */
+.my-hilfe-frage{margin-top:.7rem;display:flex;flex-direction:column;gap:.6rem}
+.my-anstoss,.my-anfang{font:inherit;font-weight:700;padding:.55rem 1rem;border:2px solid var(--lp-text);border-radius:.7rem;background:var(--lp-flaeche);color:var(--lp-text);cursor:pointer;min-height:2.75rem;align-self:flex-start}
+.my-anstoss:focus-visible,.my-anfang:focus-visible{outline:3px solid var(--lp-fokus);outline-offset:2px}
+.my-stufe{border:2px dashed var(--lp-rahmen);border-radius:.8rem;padding:.7rem .9rem;background:var(--lp-flaeche);display:flex;flex-direction:column;gap:.5rem}
+.my-stufe[hidden]{display:none}
+.my-stufe ul{margin:0}
+.my-anfaenge{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+
+.my-beispiel{margin:.2rem 0 .9rem}.my-beispiel p{margin:.3rem 0}

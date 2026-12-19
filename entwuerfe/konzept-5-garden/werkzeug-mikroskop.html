@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wie groß ist eine Zelle?</title>
+<meta name="claude:search" content="Entwurf 5 für ein Lernportal Biologie und Geografie, Klasse 7 bis 10, im Hallmark-Theme Garden: Vollkorn-Überschriften, Andika-Fließtext, ein Foto mit Wald und Gletscher, zwei Einstiege, Fragen aus dem Unterricht, Lernmodule, Klimastreifen, Lesemodus.">
+<meta name="description" content="Mikroskopbild vermessen: Maßstab setzen, Zellen messen, Mittelwert bilden.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="schrift/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="garden.css">
+<script src="garden.js"></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<p class="hinweis">Entwurf 5 „Garden“. Ein Prototyp, nicht das echte Portal. Was noch nicht nachgebaut ist, öffnet das echte Portal.</p>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="index.html">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="index.html">Start</a><a href="biologie.html">Biologie</a><a href="geografie.html">Geografie</a><a href="materialien.html">Material</a><a href="bne.html">Nachhaltigkeit</a><a href="nachrichten.html">Nachrichten</a><a href="begriffe.html">Begriffe</a><a href="kalender.html">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="index.html">Start</a></li><li><a href="biologie.html">Biologie</a></li><li><a href="geografie.html">Geografie</a></li><li><a href="materialien.html">Material</a></li><li><a href="bne.html">Nachhaltigkeit</a></li><li><a href="nachrichten.html">Nachrichten</a></li><li><a href="begriffe.html">Begriffe</a></li><li><a href="kalender.html">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" class="wz-g" data-werkzeug="mikroskop">
+<section class="titel rahmen" aria-labelledby="h-wz">
+  <p class="klein neben"><a href="biologie.html">Biologie</a>, Klasse 7, Werkzeug zum Thema Zelle</p>
+  <div class="titel-text">
+    <div><h1 id="h-wz">Wie groß ist eine Zelle?</h1><p class="lead" style="margin-top:1.25rem">Unter dem Mikroskop sehen Zellen groß aus. Wie lang sind sie wirklich? Setze den Maßstab und miss nach.</p></div>
+    <aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so">So arbeitest du</b></p>
+      <p class="klein">Jede Aufgabe hat ein Niveau: ●○○ Mindest, ●●○ Regel, ●●● Erweiterung. Du darfst dir alle Texte vorlesen lassen, auch mit dem Knopf Vorlesen. Hilfen deckst du nacheinander auf. Deine Eingaben bleiben auf diesem Gerät.</p></aside>
+  </div>
+</section>
+
+<section class="abschnitt rahmen" aria-labelledby="h-mi">
+  <h2 class="vh" id="h-mi">Mikroskop-Foto vermessen</h2>
+  <div class="wz-g-raster breit-links">
+  <div>
+    <div class="wz-g-eb-steuer mi-steuer">
+      <button type="button" class="su-g-fknopf" id="mi-kal" aria-pressed="false">1 Maßstab setzen</button>
+      <button type="button" class="su-g-fknopf" id="mi-mess" aria-pressed="false">2 Zelle messen</button>
+      <button type="button" class="knopf" id="mi-loeschen">Punkte löschen</button>
+      <button type="button" class="knopf" id="mi-foto">Eigenes Foto</button><input type="file" id="mi-datei" accept="image/*" hidden>
+    </div>
+    <figure class="wz-g-karte mi-bild" aria-labelledby="mi-cap"><canvas id="mi-cv" width="960" height="600" role="img" aria-label="Bild zum Vermessen. Punkte setzt du durch Antippen."></canvas>
+      <figcaption id="mi-cap" class="klein"><span id="mi-bildtext">Übungsbild: Zwiebelhaut, gezeichnet. Der Balken unten rechts ist 100 µm lang (1 µm ist ein Tausendstel Millimeter).</span></figcaption></figure>
+    <p class="lm-g-rm" id="mi-status" aria-live="polite">Tippe auf „1 Maßstab setzen“. Setze dann einen Punkt an jedes Ende des Balkens.</p>
+  </div>
+  <div>
+    <p class="wz-g-eingabe"><label for="mi-laenge">Länge des Balkens</label> <input id="mi-laenge" class="wz-g-zahl" type="number" min="1" step="any" value="100" inputmode="decimal"> µm</p>
+    <table class="mi-tabelle"><caption class="vh">Messungen</caption><thead><tr><th scope="col">Zelle</th><th scope="col">Länge</th></tr></thead><tbody id="mi-tabelle"><tr><td colspan="2">noch keine Messung</td></tr></tbody></table>
+    <dl class="wz-g-werte mi-werte"><div><dt>Mittelwert</dt><dd id="mi-mw">noch offen</dd></div><div><dt>Kürzeste</dt><dd id="mi-min">noch offen</dd></div><div><dt>Längste</dt><dd id="mi-max">noch offen</dd></div></dl>
+  </div>
+  </div>
+  <div class="wz-g-aufgaben">
+  <section class="lm-g-aufgabe" aria-labelledby="a1"><p class="lm-g-kopf"><b id="a1">Aufgabe 1</b><span class="lm-g-niveau" title="Niveau Mindest">●○○</span></p><p class="lm-g-auftrag"><b>Miss</b> die Länge von fünf Zellen. Setze die Punkte an die Zellwand links und rechts.</p><div data-hilfen><p data-name="Hinweis">Erst den Maßstab setzen. Sonst weiß das Werkzeug nicht, wie lang 1 Pixel ist.</p></div></section>
+  <section class="lm-g-aufgabe" aria-labelledby="a2"><p class="lm-g-kopf"><b id="a2">Aufgabe 2</b><span class="lm-g-niveau" title="Niveau Regel">●●○</span></p><p class="lm-g-auftrag"><b>Vergleiche</b> deine fünf Werte. Sind alle Zellen gleich lang? <b>Berechne</b> mit dem Mittelwert, wie viele Zellen hintereinander 1 mm lang wären.</p><div class="lm-g-hilfe"><p class="lm-g-hilfe-titel">Satzbausteine</p><ul><li>Die kürzeste Zelle ist … µm, die längste … µm.</li><li>1 mm sind 1000 µm. Also passen etwa … Zellen auf 1 mm.</li></ul></div><label class="vh" for="mi-s2">Schreibraum für Aufgabe 2</label><textarea class="lm-g-schreib" id="mi-s2" rows="3" data-merken></textarea></section>
+  <section class="lm-g-aufgabe" aria-labelledby="a3"><p class="lm-g-kopf"><b id="a3">Aufgabe 3</b><span class="lm-g-niveau" title="Niveau Erweiterung">●●●</span></p><p class="lm-g-auftrag"><b>Beurteile</b>, wie genau deine Messung ist. Nenne zwei Fehlerquellen.</p><div data-hilfen><p data-name="Hinweis">Wie genau triffst du die Zellwand mit dem Finger? Ist das Foto schräg aufgenommen?</p></div><label class="vh" for="mi-s3">Schreibraum für Aufgabe 3</label><textarea class="lm-g-schreib" id="mi-s3" rows="3" data-merken></textarea></section>
+  </div>
+  <p class="klein neben">Ein eigenes Foto bleibt im Browser. Es wird nicht hochgeladen. Am besten fotografierst du ein Objektmikrometer mit, dann hast du einen echten Maßstab.</p>
+  <p class="klein neben">Nachgebaut aus dem Labor im Portal: <a href="https://phenox95.github.io/lernportal/labor/mikroskop/">Mikroskop-Foto vermessen (Original)</a>.</p>
+</section>
+
+</main>
+<script src="werkzeuge.js" defer></script>
+<script src="werkzeuge-mehr.js" defer></script>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="stunde.html">Alle Stunden</a></li><li><a href="materialien.html">Alle Materialien</a></li><li><a href="karteikasten.html">Karteikasten</a></li><li><a href="sprachen.html">Begriffe in Familiensprachen</a></li><li><a href="suchsel.html">Suchsel</a></li><li><a href="labor.html">Labor</a></li></ul>
+    <ul class="klein"><li><a href="hilfe.html">Hilfe</a></li><li><a href="lehrkraft.html">Für Lehrkräfte</a></li><li><a href="quellenblatt.html">Quellenblatt</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>

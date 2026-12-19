@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Für Lehrkräfte: Lernportal (Entwurf 5)</title>
+<meta name="claude:search" content="Entwurf 5 für ein Lernportal Biologie und Geografie, Klasse 7 bis 10, im Hallmark-Theme Garden: Vollkorn-Überschriften, Andika-Fließtext, ein Foto mit Wald und Gletscher, zwei Einstiege, Fragen aus dem Unterricht, Lernmodule, Klimastreifen, Lesemodus.">
+<meta name="description" content="Stunden vorbereiten, zeigen und teilen. Werkzeuge für den Ablauf.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="schrift/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="garden.css">
+<script src="garden.js"></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<p class="hinweis">Entwurf 5 „Garden“. Ein Prototyp, nicht das echte Portal. Was noch nicht nachgebaut ist, öffnet das echte Portal.</p>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="index.html">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="index.html">Start</a><a href="biologie.html">Biologie</a><a href="geografie.html">Geografie</a><a href="materialien.html">Material</a><a href="bne.html">Nachhaltigkeit</a><a href="nachrichten.html">Nachrichten</a><a href="begriffe.html">Begriffe</a><a href="kalender.html">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="index.html">Start</a></li><li><a href="biologie.html">Biologie</a></li><li><a href="geografie.html">Geografie</a></li><li><a href="materialien.html">Material</a></li><li><a href="bne.html">Nachhaltigkeit</a></li><li><a href="nachrichten.html">Nachrichten</a></li><li><a href="begriffe.html">Begriffe</a></li><li><a href="kalender.html">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+<main id="inhalt" class="lk-seite" data-werkzeug="lehrkraft"><section class="titel rahmen" aria-labelledby="h-seite">
+  <p class="klein neben">Für Lehrkräfte</p>
+  <div class="titel-text">
+    <div><h1 id="h-seite">Unterricht vorbereiten</h1><p class="lead" style="margin-top:1.25rem">Stunden finden, am Board zeigen und mit der Klasse teilen. Dazu eine Do Now aus der Vorstunde.</p></div>
+    <aside class="lm-g-legende lk-schutz"><p><b>Lösungen und Klassenarbeiten</b></p><p class="klein">Dieser Bereich ist öffentlich, Schülerinnen und Schüler sehen ihn auch. Erwartungshorizonte, Begleitansichten und Klassenarbeiten stehen deshalb nur im <a href="https://phenox95.github.io/lernportal/lehrkraft/">geschützten Bereich mit Passwort</a>.</p></aside>
+  </div>
+</section>
+<section class="abschnitt rahmen st-zwei" aria-labelledby="h-st">
+  <div><h2 id="h-st">Stunden und Präsentationen</h2>
+    <p class="mass">Jede Stunde hat eine Seite mit Präsentation, Arbeitsblättern, Begriffen und QR-Code zum Teilen.</p>
+    <ul class="st-material">
+      <li><a href="stunde.html">Alle Stunden</a><span class="klein neben">Nach Fach, Klasse und Thema. Filter „Nur mit Präsentation“.</span></li>
+      <li><a href="stunde.html?fach=b">Biologie</a> · <a href="stunde.html?fach=g">Geografie</a><span class="klein neben">Direkt gefiltert.</span></li>
+      <li><a href="stunde-allergie.html">Beispiel im neuen Stil: Allergie, Biologie 9</a><span class="klein neben">Stundenseite mit Zeitleiste und Präsentation mit Fragenfeld, Aufbau-Folie und Beschriften.</span></li>
+    </ul></div>
+  <div><h2 id="h-ab">So sind die Stunden aufgebaut</h2>
+    <ol class="st-ablauf lk-ablauf"><li><span class="st-min">3 Min.</span><span class="st-phase">Do Now</span><span class="st-was">Stille Wiederholung der Vorstunde, schriftlich, ohne Erklärung.</span></li><li><span class="st-min">bis 2 Min.</span><span class="st-phase">Impuls</span><span class="st-was">Bild, Zahl oder Widerspruch, ohne Vorerklärung erschließbar.</span></li><li><span class="st-min">bis 3 Min.</span><span class="st-phase">Fragen</span><span class="st-was">Die Klasse formuliert ihre Frage. Sie steht im Fragenfeld, nicht vorab auf einer Folie.</span></li><li><span class="st-min"></span><span class="st-phase">Erarbeitung</span><span class="st-was">Aufgaben mit Operator und Niveau ●○○ / ●●○ / ●●●, klares Schülerprodukt.</span></li><li><span class="st-min"></span><span class="st-phase">Sicherung</span><span class="st-was">Ergebnis am Board aufbauen, Tafelbild oder Hefteintrag.</span></li><li><span class="st-min"></span><span class="st-phase">Reflexion</span><span class="st-was">Die Klasse beantwortet ihre Frage und schätzt sich ein.</span></li></ol></div>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-dn">
+  <div class="abschnitt-kopf"><h2 id="h-dn">Do Now aus der Vorstunde</h2>
+    <p class="mass">Wähle die Stunde, die zuletzt dran war. Das Portal stellt drei kurze Aufgaben aus ihren geprüften Begriffen zusammen. Zeige sie am Board, wenn die Klasse hereinkommt.</p></div>
+  <div class="filter lk-dn-wahl" id="lk-dn-wahl" hidden>
+    <div class="filter-feld f-breit"><label for="lk-dn-stunde"><b>Vorstunde</b></label><select id="lk-dn-stunde"></select></div>
+    <div class="filter-feld sd-knopf-feld"><button type="button" class="f-thema" id="lk-dn-neu">Neu mischen</button></div>
+    <div class="filter-feld sd-knopf-feld"><button type="button" class="f-thema" id="lk-dn-gross" aria-pressed="false">Groß zeigen</button></div>
+  </div>
+  <div class="lk-dn" id="lk-dn" aria-live="polite"><p class="klein neben">Die Do Now braucht JavaScript.</p></div>
+</section>
+<section class="abschnitt rahmen st-zwei" aria-labelledby="h-qr">
+  <div><h2 id="h-qr">Link als QR-Code</h2>
+    <p class="mass">Füge eine Adresse ein, zum Beispiel ein Arbeitsblatt oder eine Übung. Die Klasse scannt den Code mit der Handykamera.</p>
+    <p class="wz-g-eingabe"><label for="lk-qr-adresse">Adresse</label></p>
+    <input class="wz-g-text lk-qr-feld" id="lk-qr-adresse" type="url" inputmode="url" placeholder="https://…">
+    <div class="sd-teilen" id="lk-qr"></div></div>
+  <div><h2 id="h-wz">Werkzeuge für den Ablauf</h2>
+    <p class="mass">Diese Werkzeuge gibt es bisher nur im jetzigen Portal. Sie ziehen später hierher um.</p>
+    <ul class="lab-g-liste lk-liste"><li><a class="lab-g-karte" href="https://phenox95.github.io/lernportal/labor/rueckkanal/"><span class="lab-g-titel">Rückkanal per QR</span><span class="lab-g-text">Gruppenergebnisse ohne Server zur Lehrkraft.</span><span class="lab-g-tags">im jetzigen Portal</span></a></li><li><a class="lab-g-karte" href="https://phenox95.github.io/lernportal/labor/papierkarten/"><span class="lab-g-titel">Papierkarten-Abstimmung</span><span class="lab-g-text">Karten drucken, Kamera liest die Lage, Verteilung am Board.</span><span class="lab-g-tags">im jetzigen Portal</span></a></li><li><a class="lab-g-karte" href="https://phenox95.github.io/lernportal/labor/planspiel/"><span class="lab-g-titel">Planspiel Klimaverhandlung</span><span class="lab-g-text">Phasenuhr, verdeckte Rollenkarten, Abstimmung.</span><span class="lab-g-tags">im jetzigen Portal</span></a></li></ul></div>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-reg">
+  <div class="abschnitt-kopf"><h2 id="h-reg">Regeln für Material im Portal</h2><p class="mass">Das Portal ist öffentlich. Darum gilt für alles, was hier steht:</p></div>
+  <ul class="hl-liste lk-regeln mass">
+    <li>Keine Lösungen und Erwartungshorizonte. Lösungen nur, wenn die Klasse sie selbst per Knopf prüft.</li>
+    <li>Keine Namen von Schülerinnen und Schülern, keine erkennbaren Personen auf Bildern.</li>
+    <li>Nur eigene oder klar lizenzierte Bilder und Texte, mit Urheber und Lizenz. Das <a href="quellenblatt.html">Quellenblatt</a> hilft beim Vermerk.</li>
+    <li>PDFs mit echtem Text, damit Vorlesen funktioniert.</li>
+  </ul>
+</section>
+</main>
+<script src="daten/stunden-begriffe.js"></script>
+<script src="qrcode.js" defer></script>
+<script src="lehrkraft.js" defer></script>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="stunde.html">Alle Stunden</a></li><li><a href="materialien.html">Alle Materialien</a></li><li><a href="karteikasten.html">Karteikasten</a></li><li><a href="sprachen.html">Begriffe in Familiensprachen</a></li><li><a href="suchsel.html">Suchsel</a></li><li><a href="labor.html">Labor</a></li></ul>
+    <ul class="klein"><li><a href="hilfe.html">Hilfe</a></li><li><a href="lehrkraft.html">Für Lehrkräfte</a></li><li><a href="quellenblatt.html">Quellenblatt</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>
