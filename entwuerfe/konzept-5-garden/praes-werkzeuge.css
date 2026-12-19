@@ -1,0 +1,532 @@
+/* Garden-Entwurf: übernommen aus assets/css/praesentation.css des Portals (Schrift Andika, eckig, Garden-Farben), Haut unten.
+   Lernportal – Werkzeuge für Präsentationen (Stift, Timer, Lärmampel).
+   Gehört zu assets/js/praesentation.js. Alle Klassen tragen das Präfix lp-pr-.
+   Nur Schwarz, Weiß, Grau und Signalfarben der Ampel. Status steht immer auch als Text da. */
+
+:root { --lp-pr-ink: #1a1a1a; --lp-pr-papier: #ffffff; --lp-pr-rand: #1a1a1a; --lp-pr-grau: #e9e9e6; --lp-pr-akzent: #1a1a1a; }
+
+/* ---------- Dock am rechten Rand ---------- */
+.lp-pr-dock { position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 3000; display: flex; flex-direction: column; gap: 6px; font-family: var(--font-body); }
+.lp-pr-btn { text-decoration: none; position: relative; width: 48px; min-height: 48px; border: 2px solid #fff; border-radius: 0; background: rgba(26,26,26,.72); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; cursor: pointer; padding: 0; opacity: .55; transition: opacity .15s; touch-action: manipulation; }
+html:not(.lp-touch) .lp-pr-btn:hover, .lp-pr-btn:focus-visible, .lp-pr-btn.on, .lp-pr-btn.lp-pr-lauf { opacity: 1; }
+.lp-pr-portal { width: 56px; min-height: 56px; gap: 0; font-family: var(--font-body); font-size: 11px; font-weight: 700; line-height: 1.1; }
+.lp-pr-portal svg { width: 21px; height: 21px; }
+.lp-pr-portal span { display: block; }
+.lp-pr-btn.on { background: #fff; color: #1a1a1a; border-color: #1a1a1a; }
+.lp-pr-btn:focus-visible { outline: 4px solid var(--color-focus); outline-offset: 2px; }
+.lp-pr-btn.lp-pr-lauf::after { content: ""; position: absolute; right: 4px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: #2e9e4f; border: 2px solid #fff; }
+.lp-pr-dockzeit { font: 700 11px/1.1 var(--font-body); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lp-pr-dockzeit:empty { display: none; }
+
+/* ---------- Panels: frei verschiebbar ---------- */
+.lp-pr-panel { position: fixed; z-index: 3100; max-width: calc(100vw - 16px); background: var(--lp-pr-papier); color: var(--lp-pr-ink); border: 3px solid var(--lp-pr-rand); border-radius: 0; box-shadow: 0 8px 28px rgba(0,0,0,.4); font-family: var(--font-body); font-size: 16px; line-height: 1.35; text-align: left; overflow: auto; max-height: calc(100vh - 16px); }
+.lp-pr-panel[hidden] { display: none; }
+.lp-pr-kopf { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 12px; background: var(--lp-pr-ink); color: #fff; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.lp-pr-kopf:active { cursor: grabbing; }
+.lp-pr-kopf strong { flex: 1; font-size: 17px; }
+.lp-pr-grip { font-size: 20px; opacity: .8; }
+.lp-pr-zu { width: 40px; height: 40px; border: 0; border-radius: 0; background: transparent; color: #fff; font-size: 28px; line-height: 1; cursor: pointer; }
+html:not(.lp-touch) .lp-pr-zu:hover{ background: rgba(255,255,255,.2); }
+.lp-pr-zu:focus-visible, .lp-pr-gross:focus-visible, .lp-pr-klein:focus-visible, .lp-pr-farbe:focus-visible, .lp-pr-dicke:focus-visible { outline: 4px solid var(--color-focus); outline-offset: 2px; }
+.lp-pr-inhalt { padding: 12px; display: grid; gap: 10px; }
+.lp-pr-reihe { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.lp-pr-hinweis { margin: 0; font-size: 13px; color: #555; }
+
+.lp-pr-gross, .lp-pr-klein { font-family: inherit; font-weight: 700; border: 2px solid var(--lp-pr-ink); border-radius: 0; cursor: pointer; touch-action: manipulation; min-height: 44px; }
+.lp-pr-gross { flex: 1; font-size: 18px; padding: 8px 14px; background: var(--lp-pr-ink); color: #fff; }
+html:not(.lp-touch) .lp-pr-gross:not(.on):hover{ background: #333; }
+.lp-pr-gross.on { background: var(--color-focus); color: var(--lp-pr-ink); }
+.lp-pr-klein { font-size: 14px; padding: 6px 10px; background: var(--lp-pr-grau); color: var(--lp-pr-ink); }
+html:not(.lp-touch) .lp-pr-klein:not(.on):hover:not(:disabled){ background: #d8d8d3; }
+.lp-pr-klein.on { background: var(--lp-pr-ink); color: #fff; }
+.lp-pr-klein:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Stift */
+.lp-pr-farbe { width: 44px; height: 44px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px #888; cursor: pointer; padding: 0; }
+.lp-pr-farbe.act { box-shadow: 0 0 0 4px var(--lp-pr-ink); }
+.lp-pr-dicke { width: 44px; height: 44px; border-radius: 0; border: 2px solid var(--lp-pr-ink); background: var(--lp-pr-grau); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.lp-pr-dicke.act { background: var(--lp-pr-ink); }
+.lp-pr-dicke i { display: block; border-radius: 50%; background: var(--lp-pr-ink); }
+.lp-pr-dicke.act i { background: #fff; }
+
+.lp-pr-canvas { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; z-index: 40; pointer-events: none; touch-action: none; }
+.lp-stift-an .lp-pr-canvas { pointer-events: auto; cursor: crosshair; }
+
+/* Timer */
+.lp-pr-zeit { font: 700 64px/1.1 var(--font-body); text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 1px; }
+.lp-pr-zeit.lp-pr-abgelaufen { color: #c0392b; animation: lp-pr-blink 1s steps(2) infinite; }
+@keyframes lp-pr-blink { 50% { opacity: .35; } }
+
+/* Lärmampel */
+.lp-pr-lampen { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 8px; width: fit-content; margin: 0 auto; padding: 10px 14px; background: #2a2a2a; border-radius: 0; border: 3px solid var(--lp-pr-ink); }
+.lp-pr-lampen i { display: block; width: 46px; height: 46px; border-radius: 50%; background: #4a4a4a; border: 3px solid #777; }
+.lp-pr-lampen i.g.an { background: #2e9e4f; border-color: #fff; }
+.lp-pr-lampen i.y.an { background: var(--color-focus); border-color: #fff; }
+.lp-pr-lampen i.r.an { background: #d62828; border-color: #fff; }
+.lp-pr-lampen i.an::after { content: ""; display: block; }
+.lp-pr-panel.gross .lp-pr-lampen { padding: 16px 20px; gap: 14px; }
+.lp-pr-panel.gross .lp-pr-lampen i { width: 80px; height: 80px; border-width: 4px; }
+.lp-pr-laermtext { margin: 0; text-align: center; font-weight: 700; font-size: 22px; }
+.lp-pr-panel[data-stufe="2"] { border-color: #d62828; }
+.lp-pr-panel[data-stufe="2"] .lp-pr-laermtext { color: #c0392b; }
+.lp-pr-balken { position: relative; height: 16px; border: 2px solid var(--lp-pr-ink); border-radius: 0; background: var(--lp-pr-grau); overflow: hidden; }
+.lp-pr-balken i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #555; transition: width .08s linear; }
+.lp-pr-balken b { margin: 0; padding: 0; border: 0; border-radius: 0; height: auto; position: absolute; top: 0; bottom: 0; width: 3px; background: var(--lp-pr-ink); transform: translateX(-1px); }
+.lp-pr-regelzeile { display: grid; gap: 4px; font-size: 13px; }
+.lp-pr-regler { width: 100%; height: 32px; margin: 0; accent-color: var(--lp-pr-ink); }
+
+@media (prefers-reduced-motion: reduce) { .lp-pr-zeit.lp-pr-abgelaufen { animation: none; } .lp-pr-balken i { transition: none; } }
+@media (max-width: 600px) { .lp-pr-btn { width: 44px; height: 44px; } }
+@media print { .lp-pr-dock, .lp-pr-panel, .lp-pr-canvas { display: none !important; } }
+
+/* ---------- Ruhe-Sterne in der Lärmampel ---------- */
+.lp-pr-sterne { margin: 0; text-align: center; font-size: 20px; line-height: 1.2; letter-spacing: 1px; color: var(--g, #1a1a1a); word-break: break-all; }
+.lp-pr-ruhebalken i { background: var(--g, #555); }
+.lp-pr-details { border: 2px solid var(--lp-pr-ink); border-radius: 0; padding: 6px 10px; }
+.lp-pr-details summary { cursor: pointer; font-weight: 700; font-size: 14px; min-height: 36px; display: flex; align-items: center; }
+.lp-pr-details[open] { display: grid; gap: 8px; }
+.lp-pr-step { display: grid; grid-template-columns: 1fr auto auto auto; gap: 6px; align-items: center; font-size: 13px; }
+.lp-pr-step b { min-width: 32px; text-align: center; font-size: 16px; }
+
+/* ---------- Spiele (Belohnung in Präsentationen, Üben auf der Begriffe-Seite) ----------
+   Gestaltung nach docs/praesentationen.md („Gestaltung, verbindlich“): Andika, Gewicht 400/500, Rahmen 2 px,
+   Abstände im 4-px-Raster, keine Schatten, Fokus in Fachfarbe. Richtig/Falsch nie nur über Farbe:
+   Haken- bzw. Kreuz-Linie per CSS, dazu immer ein Text. Fachfarbe kommt aus --g/--dk/--mint (Themenfeld). */
+.lp-pr-spiel { --sp-ok: var(--ok, #1F7A4D); --sp-okbg: var(--okbg, #E6F2EA); --sp-bad: var(--bad, #B3382C); --sp-badbg: var(--badbg, #F8E8E5);
+  --sp-haken: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  --sp-kreuz: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
+  --sp-pfeil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+  --sp-ton: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13'/%3E%3C/svg%3E");
+  position: fixed; top:0;right:0;bottom:0;left:0; z-index: 2147480000; background: var(--paper, #F7F6F2); color: var(--ink, #1A2B24); display: flex; flex-direction: column;
+  font-family: var(--font-body); font-weight: 400; line-height: 1.4; }
+.lp-pr-spiel b, .lp-pr-spiel strong { font-weight: 500; }
+.lp-pr-spielkopf { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 32px; background: var(--dk, #1A2B24); color: #fff; font-size: clamp(20px, 2.6vw, 32px); }
+.lp-pr-spielkopf strong { font-weight: 400; }
+.lp-pr-spiel .lp-pr-klein { font-weight: 500; font-size: 16px; padding: 8px 16px; border: 2px solid currentColor; border-radius: 0; background: transparent; color: var(--ink, #1A2B24); }
+html:not(.lp-touch) .lp-pr-spiel .lp-pr-klein:not(.on):hover:not(:disabled){ background: var(--mint, #E8F3EC); }
+.lp-pr-spielkopf .lp-pr-klein { color: #fff; border-color: rgba(255,255,255,.6); }
+html:not(.lp-touch) .lp-pr-spielkopf .lp-pr-klein:not(.on):hover:not(:disabled){ background: rgba(255,255,255,.14); }
+.lp-pr-spiel :focus-visible { outline: 3px solid var(--g, #1A2B24); outline-offset: 2px; }
+.lp-pr-spielkopf :focus-visible { outline-color: #fff; }
+.lp-pr-spielfeld { flex: 1; min-height: 0; padding: 24px 32px; display: flex; flex-direction: column; gap: 20px; overflow: auto; }
+.lp-pr-spieltext { margin: 0; max-width: 60ch; font-size: clamp(20px, 2.4vw, 32px); line-height: 1.4; }
+.lp-pr-spieltext:empty { display: none; }
+.lp-pr-sinfo { display: flex; justify-content: space-between; gap: 16px; font-size: clamp(18px, 2vw, 28px); color: var(--grey, #5B6A63); font-variant-numeric: tabular-nums; }
+.lp-pr-frage { margin: 0; max-width: 60ch; font-size: clamp(24px, 3.2vw, 44px); line-height: 1.32; color: var(--ink, #1A2B24); font-weight: 400; }
+.lp-pr-auftrag { display: block; margin-bottom: 4px; font-size: clamp(16px, 1.9vw, 24px); color: var(--grey, #5B6A63); }
+.lp-pr-spieltext .lp-pr-auftrag { font-size: inherit; color: inherit; }
+.lp-pr-auftrag b { color: var(--ink, #1A2B24); }
+.lp-pr-karten { display: grid; gap: 16px; align-content: start; }
+.lp-pr-karte { font-family: inherit; font-weight: 500; font-size: clamp(18px, 2.4vw, 32px); line-height: 1.3; min-height: 64px; padding: 12px 16px; border: 2px solid var(--g, #1A2B24); border-radius: 0; background: #fff; color: var(--ink, #1A2B24); cursor: pointer; text-align: center; touch-action: manipulation; transition: background-color .15s ease-out, transform .15s ease-out; }
+html:not(.lp-touch) .lp-pr-karte:hover:not(:disabled):not(.ok):not(.zu){ background: var(--mint, #E8F3EC); }
+.lp-pr-karte:active:not(:disabled) { transform: scale(.98); }
+.lp-pr-karte.auf { background: var(--mint, #E8F3EC); }
+.lp-pr-karte.sel, html:not(.lp-touch) .lp-pr-karte.sel:hover:not(:disabled):not(.ok){ background: var(--g, #1A2B24); color: #fff; }
+.lp-pr-karte.ok, .lp-pr-karte.ok:disabled { background: var(--sp-okbg); border-color: var(--sp-ok); color: var(--ink, #1A2B24); cursor: default; opacity: 1; }
+.lp-pr-karte.bad, .lp-pr-karte.bad:disabled { background: var(--sp-badbg); border-color: var(--sp-bad); border-style: dashed; color: var(--ink, #1A2B24); opacity: 1; }
+.lp-pr-karte.ok::before, .lp-pr-karte.bad::before, .lp-pr-gut::before, .lp-pr-falsch::before { content: ""; display: inline-block; flex: none; width: .9em; height: .9em; margin-right: 8px; vertical-align: -.1em; background: currentColor; -webkit-mask: var(--sp-haken) center/contain no-repeat; mask: var(--sp-haken) center/contain no-repeat; }
+.lp-pr-karte.ok::before { background: var(--sp-ok); }
+.lp-pr-karte.bad::before, .lp-pr-falsch::before { -webkit-mask-image: var(--sp-kreuz); mask-image: var(--sp-kreuz); }
+.lp-pr-karte.bad::before { background: var(--sp-bad); }
+.lp-pr-gut { color: var(--sp-ok); }
+.lp-pr-falsch { color: var(--sp-bad); }
+.lp-pr-karte.zu { background: var(--g, #1A2B24); color: transparent; }
+html:not(.lp-touch) .lp-pr-karte.zu:hover:not(:disabled){ background: var(--dk, #1A2B24); }
+.lp-pr-karte.weg { visibility: hidden; }
+.lp-pr-karte:disabled { opacity: .5; cursor: default; }
+.lp-pr-geschafft { margin: 0; font-size: clamp(28px, 4vw, 56px); font-weight: 400; line-height: 1.25; color: var(--dk, #1A2B24); text-align: center; }
+.lp-pr-geschafft::before { content: ""; display: block; width: 48px; height: 4px; margin: 0 auto 16px; border-radius: 0; background: var(--g, #1A2B24); }
+.lp-pr-buchstaben { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.lp-pr-buchstaben .lp-pr-karte { min-width: 64px; min-height: 72px; font-size: clamp(24px, 3.2vw, 44px); padding: 8px 16px; }
+.lp-pr-antwort { min-height: 80px; border: 2px dashed var(--grey, #5B6A63); border-radius: 0; background: #fff; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; font-size: clamp(28px, 4vw, 52px); font-weight: 500; letter-spacing: 4px; padding: 8px 16px; font-variant-numeric: tabular-nums; }
+.lp-pr-antwort.ok { border: 2px solid var(--sp-ok); background: var(--sp-okbg); letter-spacing: 1px; }
+.lp-pr-antwort.ok::before { content: ""; width: .8em; height: .8em; background: var(--sp-ok); -webkit-mask: var(--sp-haken) center/contain no-repeat; mask: var(--sp-haken) center/contain no-repeat; }
+.lp-pr-antwort.bad { border-color: var(--sp-bad); background: var(--sp-badbg); }
+.lp-pr-zuordnen { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; }
+.lp-pr-zuordnen .lp-pr-karten .lp-pr-karte { text-align: left; }
+@media (max-width: 800px) { .lp-pr-zuordnen { grid-template-columns: 1fr; } }
+/* Weiter (Begriffe-Seite: eigenes Tempo statt Zeitablauf) und Vorlesen */
+.lp-pr-spiel .lp-pr-weiter { align-self: center; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 24px; font-size: clamp(18px, 2vw, 24px); background: var(--g, #1A2B24); border-color: var(--g, #1A2B24); color: #fff; }
+html:not(.lp-touch) .lp-pr-spiel .lp-pr-weiter:hover:not(:disabled){ background: var(--dk, #1A2B24); }
+.lp-pr-weiter::after { content: ""; width: 1em; height: 1em; background: currentColor; -webkit-mask: var(--sp-pfeil) center/contain no-repeat; mask: var(--sp-pfeil) center/contain no-repeat; }
+.lp-pr-spiel .lp-pr-vorl { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; }
+.lp-pr-vorl::before { content: ""; flex: none; width: 1.1em; height: 1.1em; background: currentColor; -webkit-mask: var(--sp-ton) center/contain no-repeat; mask: var(--sp-ton) center/contain no-repeat; }
+.lp-pr-spiel .lp-pr-vorl[aria-pressed="true"] { background: var(--mint, #E8F3EC); }
+/* ---------- Mehrspieler-Spiele: Teams, Punktetafel, Duell, Domino, Dreierreihe ---------- */
+.lp-pr-spielwahl { display: flex; flex-direction: column; gap: 20px; }
+.lp-pr-tafel { display: flex; flex-wrap: wrap; gap: 8px; }
+.lp-pr-team { display: inline-flex; align-items: center; gap: 8px; font-size: clamp(16px, 1.8vw, 24px); font-weight: 500; padding: 4px 16px; min-height: 44px; border: 2px solid var(--g, #1A2B24); border-radius: 0; background: #fff; color: var(--ink, #1A2B24); font-variant-numeric: tabular-nums; }
+.lp-pr-team.dran { background: var(--g, #1A2B24); color: #fff; }
+.lp-pr-team.dran::before { content: ""; width: .9em; height: .9em; background: currentColor; -webkit-mask: var(--sp-pfeil) center/contain no-repeat; mask: var(--sp-pfeil) center/contain no-repeat; }
+.lp-pr-buchstaben.tasten { gap: 8px; }
+.lp-pr-buchstaben.tasten .lp-pr-karte { min-width: 48px; min-height: 52px; font-size: clamp(18px, 2.4vw, 32px); padding: 4px 8px; }
+.lp-pr-buchstaben.tasten .lp-pr-karte.ok::before, .lp-pr-buchstaben.tasten .lp-pr-karte.bad::before { width: .6em; height: .6em; margin-right: 4px; }
+.lp-pr-fehler { display: inline-flex; gap: 4px; vertical-align: middle; margin-left: 8px; }
+.lp-pr-fehler i { width: 14px; height: 14px; border: 2px solid var(--sp-bad); border-radius: 50%; }
+.lp-pr-fehler i.voll { background: var(--sp-bad); }
+.lp-pr-duell { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+.lp-pr-duellseite { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 2px solid var(--g, #1A2B24); border-radius: 0; background: var(--mint, #E8F3EC); }
+.lp-pr-duellseite.oben { transform: rotate(180deg); }
+.lp-pr-duellseite .lp-pr-karte { min-height: 44px; padding: 8px 12px; font-size: clamp(15px, 2vw, 24px); }
+.lp-pr-duellfrage { margin: 0; font-weight: 400; font-size: clamp(16px, 2.2vw, 28px); line-height: 1.3; }
+.lp-pr-duellstand { margin: 0; font-size: clamp(14px, 1.5vw, 20px); color: var(--grey, #5B6A63); min-height: 1.3em; }
+.lp-pr-duellseite .lp-pr-gut, .lp-pr-duellseite .lp-pr-falsch { color: var(--ink, #1A2B24); }
+.lp-pr-kette { display: flex; flex-wrap: wrap; gap: 8px; }
+.lp-pr-domino { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; gap: 0; padding: 0; overflow: hidden; text-align: left; border: 2px solid var(--g, #1A2B24); border-radius: 0; background: #fff; font-size: clamp(14px, 1.8vw, 24px); font-weight: 500; color: var(--ink, #1A2B24); }
+.lp-pr-domino.lp-pr-karte.ok::before, .lp-pr-domino.lp-pr-karte.bad::before { position: absolute; margin: 8px; }
+.lp-pr-domino.lp-pr-karte { position: relative; }
+.lp-pr-kette .lp-pr-domino { max-width: 100%; flex: 0 1 28rem; }
+.lp-pr-domino > span { padding: 8px 12px; }
+.lp-pr-domino.ok > span:first-of-type, .lp-pr-domino.bad > span:first-of-type { padding-left: 36px; }
+.lp-pr-drechts { font-weight: 400; font-size: .85em; border-left: 2px solid var(--g, #1A2B24); background: var(--mint, #E8F3EC); }
+.lp-pr-feldteam { display: block; margin-top: 4px; font-size: .6em; font-weight: 400; }
+.lp-pr-karte.t1, .lp-pr-karte.t1:disabled { background: var(--g, #1A2B24); border-color: var(--g, #1A2B24); color: #fff; opacity: 1; cursor: default; }
+.lp-pr-karte.t2, .lp-pr-karte.t2:disabled { background: #fff; border: 2px dashed var(--dk, #1A2B24); outline: 2px dashed var(--dk, #1A2B24); outline-offset: -8px; color: var(--ink, #1A2B24); opacity: 1; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .lp-pr-karte { transition: none; } .lp-pr-karte:active:not(:disabled) { transform: none; } }
+@media print { .lp-pr-spiel { display: none !important; } }
+
+
+/* ---------- Fenster: frei in der Größe verstellbar, Inhalt wächst mit ---------- */
+.lp-pr-panel { display: flex; flex-direction: column; overflow: hidden; container-type: inline-size; min-width: 220px; min-height: 140px; max-height: calc(100vh - 16px); }
+.lp-pr-inhalt { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; }
+.lp-pr-inhalt > * { min-width: 0; }
+.lp-pr-reihe > button { flex: 1 1 auto; }
+.lp-pr-groesse { position: absolute; right: 0; bottom: 0; width: 40px; height: 40px; padding: 0; border: 0; background: transparent; cursor: nwse-resize; touch-action: none; z-index: 2; }
+.lp-pr-groesse::after { content: ""; position: absolute; right: 6px; bottom: 6px; width: 14px; height: 14px; border-right: 3px solid #1a1a1a; border-bottom: 3px solid #1a1a1a; border-radius: 0 0 3px 0; }
+.lp-pr-groesse:focus-visible { outline: 4px solid var(--color-focus); }
+.lp-pr-inhalt { padding-bottom: 36px; }
+.lp-pr-step { display: grid; grid-template-columns: 1fr; gap: 4px; font-size: 14px; }
+.lp-pr-stepreihe { display: flex; gap: 6px; align-items: center; }
+.lp-pr-stepreihe .lp-pr-klein { flex: 0 0 auto; min-width: 44px; }
+.lp-pr-stepreihe b { flex: 1; text-align: center; font-size: 18px; }
+.lp-pr-hinweis { overflow-wrap: anywhere; }
+/* Ampel, Text, Sterne und Timer-Ziffern wachsen mit der Fensterbreite (cqw = Prozent der Fensterbreite).
+   Der erste Wert ist der Ersatz für ältere Browser (Boards) ohne cqw, sonst hätten z. B. die Lampen keine Größe. */
+.lp-pr-lampen i { width: 60px; height: 60px; width: clamp(34px, 17cqw, 140px); height: clamp(34px, 17cqw, 140px); }
+.lp-pr-lampen { gap: 12px; padding: 14px 18px; gap: clamp(6px, 3cqw, 24px); padding: clamp(8px, 3cqw, 26px) clamp(10px, 4cqw, 34px); }
+.lp-pr-laermtext { font-size: 28px; font-size: clamp(18px, 8cqw, 56px); }
+.lp-pr-sterne { font-size: 26px; font-size: clamp(18px, 7cqw, 52px); }
+.lp-pr-zeit { font-size: 72px; font-size: clamp(40px, 22cqw, 180px); }
+.lp-pr-balken { height: 18px; height: clamp(14px, 3cqw, 28px); }
+
+/* ---------- Minutenangaben auf den Folien: antippen startet den Timer ---------- */
+.lp-pr-minuten { cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.lp-pr-minuten::before { content: ""; display: inline-block; width: .6em; height: .7em; margin-right: .4em; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.lp-pr-minuten[data-lauf="an"]::before { clip-path: none; background: linear-gradient(90deg, currentColor 0 36%, transparent 36% 64%, currentColor 64%); }
+.lp-pr-minuten[data-lauf="ende"] { background: #d62828 !important; color: #fff !important; animation: lp-pr-blink 1s steps(2) infinite; }
+.lp-pr-minuten[data-lauf="ende"]::before { display: none; }
+.lp-pr-minuten:focus-visible { outline: 4px solid var(--color-focus); outline-offset: 2px; }
+.lp-pr-minuten[data-lauf="an"], .lp-pr-minuten[data-lauf="pause"] { font-variant-numeric: tabular-nums; }
+@media print { .lp-pr-minuten::before { content: none; } }
+
+/* ---------- Leseansicht: alle Folien untereinander (praesentation.js, lesenSetzen) ----------
+   html.lp-lesen        = Leseansicht an
+   html.lp-lesen-breit  = breites Fenster: Folien in Originalform (1280 × 720), nur gestapelt
+   html.lp-lesen-schmal = Handy: eine Spalte, Breite und Zoom setzt das Skript (--lese-breite, --lese-zoom)
+   Die Folien behalten ihre Farben (unabhängig vom Dunkelmodus), der Seitengrund folgt dem Portal. */
+.lp-pr-zurfolie { display: inline-flex; align-items: center; gap: 0.4em; min-height: 2.75em; padding: 0 0.75em; border: 2px solid var(--lp-rahmen, #7d837e); border-radius: 0; background: var(--lp-flaeche, #fff); color: var(--lp-text, #252a27); font: inherit; font-size: 0.9375em; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+.lp-pr-zurfolie[hidden] { display: none; }
+.lp-pr-zurfolie svg { flex: none; width: 1.25em; height: 1.25em; }
+.lp-pr-zurfolie:focus-visible { outline: 3px solid var(--lp-fokus, #0a6fe0); outline-offset: 2px; }
+.lp-pr-zurfolie.lp-pr-frei { position: fixed; right: 8px; top: 8px; z-index: 3000; font: 700 16px var(--font-body); }
+/* Minutenangaben starten in der Leseansicht keinen Timer */
+html.lp-lesen .lp-pr-minuten { pointer-events: none; cursor: default; }
+html.lp-lesen .lp-pr-minuten::before { content: none; }
+@media (max-width: 30em) { .lp-kopf .lp-pr-zurfolie span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .lp-kopf .lp-pr-zurfolie { min-width: 2.75em; justify-content: center; padding: 0 0.5em; } }
+/* Auf dem Handy scrollt die Kopfleiste mit, damit der Platz dem Inhalt gehört */
+@media (max-width: 30em) { html.lp-lesen .lp-kopf { position: static; } }
+@media print { .lp-pr-zurfolie { display: none !important; } }
+
+/* ---------- Lärmampel: Aquarium-Ansicht (Inline-SVG aus praesentation.js, jeder Ruhe-Stern ist ein Fisch) ---------- */
+.lp-pr-ansicht > button { flex: 1 1 0; }
+.lp-pr-panel[data-ansicht="aqua"] .lp-pr-lampen,
+.lp-pr-panel[data-ansicht="aqua"] .lp-pr-sterne { display: none; }
+.lp-pr-panel:not([data-ansicht="aqua"]) .lp-pr-aquarahmen,
+.lp-pr-panel:not([data-ansicht="aqua"]) .lp-pr-fischzahl { display: none; }
+.lp-pr-aqua { position: absolute; left: 0; top: 0; display: block; width: 100%; height: 100%; }
+.lp-pr-panel:not([data-ansicht="aqua"]) .lp-pr-riff { display: none; }
+.lp-pr-riff > button { flex: 1 1 0; }
+.lp-pr-aquarahmen { position: relative; width: 100%; border: 2px solid var(--lp-pr-ink); border-radius: 0; clip-path: inset(0 round 12px); }
+/* Höhe 9:5 über einen Platzhalter statt aspect-ratio: Ältere Browser (Boards) kennen aspect-ratio nicht,
+   dort hätte das Aquarium sonst die Höhe 0 und wäre unsichtbar. */
+.lp-pr-aquarahmen::before { content: ""; display: block; padding-top: 55.5556%; }
+/* Zeichnung des Riffs: Wasser und Sand mit sanftem Verlauf (nur hier, rein dekorativ), alles andere flach */
+.lp-pr-aqua .strahl { fill: #fff; opacity: .16; }
+.lp-pr-aqua .berg1 { fill: #2a86b0; opacity: .55; }
+.lp-pr-aqua .berg2 { fill: #1b6f9c; opacity: .7; }
+.lp-pr-aqua .rippel { fill: none; stroke: #fff; stroke-width: 1.4; opacity: .5; stroke-linecap: round; }
+.lp-pr-aqua .kiesel { fill: #8b7a55; }
+.lp-pr-aqua .fels { fill: #6a7d8e; }
+.lp-pr-aqua .fels2 { fill: #556677; }
+.lp-pr-aqua .hoehle { fill: #2b3a48; }
+.lp-pr-aqua .alge, .lp-pr-aqua .koralle { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.lp-pr-aqua .alge { stroke: #2f9e5a; stroke-width: 4; }
+.lp-pr-aqua .alge.hinten { stroke: #247a4a; stroke-width: 5; opacity: .75; }
+.lp-pr-aqua .koralle { stroke-width: 3.4; }
+.lp-pr-aqua .koralle.rot { stroke: #e0553f; }
+.lp-pr-aqua .koralle.rosa { stroke: #f0a0c0; stroke-width: 2.6; }
+.lp-pr-aqua .rohr rect { fill: #9fd1e6; stroke: #5b9fc0; stroke-width: 1; }
+.lp-pr-aqua .truhe .holz { fill: #8a5a2b; stroke: #5a3a1a; stroke-width: 1.2; }
+.lp-pr-aqua .truhe .band { stroke: #e6b422; stroke-width: 3; fill: none; }
+.lp-pr-aqua .truhe .gold { fill: #f4c430; }
+.lp-pr-aqua .stern { fill: #e8683a; }
+.lp-pr-aqua .muschel { fill: #f2e6c9; stroke: #cdb98f; stroke-width: 1; }
+.lp-pr-aqua .blase { fill: none; stroke: #fff; stroke-width: 1.5; opacity: .8; }
+.lp-pr-aqua .blase circle { animation: lp-pr-blase 7s ease-in infinite; }
+.lp-pr-aqua .blase circle:nth-child(2) { animation-delay: -3s; }
+.lp-pr-aqua .blase circle:nth-child(3) { animation-delay: -5s; }
+@keyframes lp-pr-blase { from { transform: translateY(20px); opacity: 0; } 20% { opacity: .8; } to { transform: translateY(-90px); opacity: 0; } }
+/* Fische: flache Farben aus dem Folien-Satz (Orange, Blau, Gelb, Rosa, Grau), Leib und Flosse je Farbe */
+.lp-pr-aqua .fisch { opacity: 0; transition: opacity .8s ease; }
+.lp-pr-aqua .fisch.da { opacity: 1; }
+.lp-pr-aqua .fisch .k { stroke: #1a1a1a; stroke-width: 1.1; stroke-linejoin: round; }
+.lp-pr-aqua .fisch .lb, .lp-pr-aqua .fisch .fl { fill: var(--fc, #e67e22); }
+.lp-pr-aqua .fisch.a0 { --fc: #e67e22; }
+.lp-pr-aqua .fisch.a1 { --fc: #1f6ba5; }
+.lp-pr-aqua .fisch.a2 { --fc: #f4b400; }
+.lp-pr-aqua .fisch.a3 { --fc: #a9b86a; }
+.lp-pr-aqua .fisch.a4 { --fc: #2a5aa8; }
+.lp-pr-aqua .fisch.a5 { --fc: #d8588a; }
+.lp-pr-aqua .fisch .streifen { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+.lp-pr-aqua .fisch .band { fill: none; stroke: #1a1a1a; stroke-width: 2.6; stroke-linecap: round; }
+.lp-pr-aqua .fisch .gelb { fill: none; stroke: #f4c430; stroke-width: 2.4; stroke-linecap: round; }
+.lp-pr-aqua .fisch .punkte { fill: none; stroke: #4a5a2a; stroke-width: 1.8; stroke-linecap: round; }
+.lp-pr-aqua .fisch .auge { fill: #fff; }
+.lp-pr-aqua .fisch .pupille { fill: #1a1a1a; }
+.lp-pr-aqua .schwimm { transform: translateX(var(--x0, 0px)); animation-timing-function: linear; animation-iteration-count: infinite; }
+.lp-pr-aqua .schwimm.r { animation-name: lp-pr-nach-rechts; }
+.lp-pr-aqua .schwimm.l { animation-name: lp-pr-nach-links; }
+@keyframes lp-pr-nach-rechts { from { transform: translateX(-40px); } to { transform: translateX(400px); } }
+@keyframes lp-pr-nach-links { from { transform: translateX(400px); } to { transform: translateX(-40px); } }
+/* Gelb: die Fische ruhen. Rot: sie verstecken sich. Die Zahl bleibt, sie wird als Text genannt. */
+.lp-pr-panel[data-stufe="1"] .lp-pr-aqua .fisch.da { opacity: .55; }
+.lp-pr-panel[data-stufe="1"] .lp-pr-aqua .schwimm,
+.lp-pr-panel[data-stufe="1"] .lp-pr-aqua .blase circle { animation-play-state: paused; }
+.lp-pr-panel[data-stufe="2"] .lp-pr-aqua .fisch.da { opacity: 0; }
+.lp-pr-fischzahl { margin: 0; text-align: center; font-weight: 700; font-size: 16px; font-size: clamp(14px, 5cqw, 32px); }
+@media (prefers-reduced-motion: reduce) { .lp-pr-aqua .schwimm, .lp-pr-aqua .blase circle { animation: none; } .lp-pr-aqua .fisch { transition: none; } }
+
+/* Vollbild: das Fenster füllt die ganze Bühne, das Aquarium nimmt den freien Platz */
+.lp-pr-panel.vollfenster { left: 8px !important; top: 8px !important; right: 8px !important; bottom: 8px !important; width: auto !important; height: auto !important; max-width: none; max-height: none !important; z-index: 3200; }
+.lp-pr-panel.vollfenster .lp-pr-inhalt { display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: 20px; row-gap: 10px; align-content: start; padding: 16px 24px; }
+.lp-pr-panel.vollfenster .lp-pr-inhalt > * { grid-column: 2; }
+.lp-pr-panel.vollfenster .lp-pr-inhalt > .lp-pr-aquarahmen { grid-column: 1; grid-row: 1 / span 14; align-self: center; width: 100%; }
+.lp-pr-panel.vollfenster .lp-pr-inhalt > .lp-pr-lampen { grid-column: 1; grid-row: 1 / span 14; align-self: center; }
+.lp-pr-panel.vollfenster .lp-pr-details, .lp-pr-panel.vollfenster .lp-pr-groesse { display: none; }
+@media (max-width: 900px) { .lp-pr-panel.vollfenster .lp-pr-inhalt { grid-template-columns: minmax(0, 1fr); } .lp-pr-panel.vollfenster .lp-pr-inhalt > *, .lp-pr-panel.vollfenster .lp-pr-inhalt > .lp-pr-aquarahmen, .lp-pr-panel.vollfenster .lp-pr-inhalt > .lp-pr-lampen { grid-column: 1; grid-row: auto; } }
+
+/* Gemaltes Riff: Fische ohne schwarzen Umriss, weicher Rand */
+.lp-pr-aquarahmen[data-riff="gemalt"] .fisch .k { stroke: rgba(50, 25, 10, .5); stroke-width: .7; }
+.lp-pr-aquarahmen[data-riff="gemalt"] .fisch .streifen { stroke: #fffaf0; stroke-width: 2.6; opacity: .92; }
+
+/* Märchenriff: handgemalt, warm. Fische mit weichem Rand und kleinem Glanzlicht */
+.lp-pr-aqua .fisch .glanz { display: none; fill: #fff; opacity: .28; }
+.lp-pr-aquarahmen[data-riff="maerchen"] .fisch .glanz { display: block; }
+.lp-pr-aquarahmen[data-riff="maerchen"] .fisch .k { stroke: rgba(20, 50, 60, .55); stroke-width: .8; }
+.lp-pr-aquarahmen[data-riff="maerchen"] .fisch .streifen { stroke: #fffdf4; stroke-width: 2.8; opacity: .95; }
+.lp-pr-aquarahmen[data-riff="maerchen"] .fisch .band { stroke: #26334a; }
+.lp-pr-aquarahmen[data-riff="maerchen"] .fisch .auge { stroke: rgba(20, 50, 60, .5); stroke-width: .5; }
+
+/* Märchenriff mit Bildern: sanftes Auf und Ab der Tiere */
+.lp-pr-aqua .lp-pr-bob { animation: lp-pr-bob 3s ease-in-out infinite alternate; }
+@keyframes lp-pr-bob { from { transform: translateY(-2px); } to { transform: translateY(2px); } }
+.lp-pr-panel[data-stufe="1"] .lp-pr-aqua .lp-pr-bob { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .lp-pr-aqua .lp-pr-bob { animation: none; } }
+.lp-pr-aquarahmen[data-riff="maerchen"] .blase { display: none; }
+
+/* ---------- Mini-Timer (schwebt über der Folie, solange der Timer läuft und das Fenster zu ist) ---------- */
+.lp-pr-mini { position: fixed; left: 14px; bottom: 14px; z-index: 3050; display: flex; align-items: stretch; background: var(--lp-pr-ink); color: #fff; border: 3px solid #fff; border-radius: 0; box-shadow: 0 4px 16px rgba(0,0,0,.4); touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; font-family: var(--font-body); }
+.lp-pr-mini[hidden] { display: none; }
+.lp-pr-mini-zeit { font: 700 26px/1 var(--font-body); font-variant-numeric: tabular-nums; min-height: 52px; padding: 0 8px 0 18px; border: 0; background: transparent; color: inherit; cursor: inherit; }
+.lp-pr-mini-zu { width: 44px; border: 0; border-radius: 0 999px 999px 0; background: transparent; color: inherit; font-size: 24px; cursor: pointer; }
+html:not(.lp-touch) .lp-pr-mini-zu:hover{ background: rgba(255,255,255,.2); }
+.lp-pr-mini-zeit:focus-visible, .lp-pr-mini-zu:focus-visible { outline: 4px solid var(--color-focus); outline-offset: 2px; }
+.lp-pr-mini[data-zustand="pause"] .lp-pr-mini-zeit { opacity: .75; }
+.lp-pr-mini[data-zustand="pause"] .lp-pr-mini-zeit::before { content: "❚❚ "; font-size: 16px; }
+.lp-pr-mini[data-zustand="ende"] { background: #d62828; animation: lp-pr-blink 1s steps(2) infinite; }
+
+/* ---------- Blende (in der Bühne, wird mit der Folie skaliert) ---------- */
+.lp-pr-blende { position: absolute; z-index: 45; background: rgba(215,220,217,.28); -webkit-backdrop-filter: blur(11px); backdrop-filter: blur(11px); color: #1a1a1a; text-shadow: 0 0 6px #fff, 0 0 2px #fff; border: 4px solid var(--color-focus); box-sizing: border-box; display: grid; place-items: center; touch-action: none; cursor: move; font-family: var(--font-body); }
+.lp-pr-blende[hidden] { display: none; }
+.lp-pr-blende-text { margin: 0; padding: 0 60px; text-align: center; font-size: 26px; opacity: .85; }
+.lp-pr-blende-zu { position: absolute; left: 44px; top: 44px; min-height: 48px; padding: 0 16px; border: 2px solid #fff; border-radius: 0; background: #1a1a1a; color: #fff; font: 700 20px var(--font-body); cursor: pointer; }
+.lp-pr-blende-zu:focus-visible { outline: 4px solid var(--color-focus); outline-offset: 2px; }
+.lp-pr-bh { position: absolute; display: block; }
+.lp-pr-bh[data-k="n"], .lp-pr-bh[data-k="s"] { left: 30px; right: 30px; height: 32px; cursor: ns-resize; }
+.lp-pr-bh[data-k="w"], .lp-pr-bh[data-k="o"] { top: 30px; bottom: 30px; width: 32px; cursor: ew-resize; }
+.lp-pr-bh[data-k="n"] { top: 0; } .lp-pr-bh[data-k="s"] { bottom: 0; }
+.lp-pr-bh[data-k="w"] { left: 0; } .lp-pr-bh[data-k="o"] { right: 0; }
+.lp-pr-bh[data-k="nw"], .lp-pr-bh[data-k="no"], .lp-pr-bh[data-k="sw"], .lp-pr-bh[data-k="so"] { width: 44px; height: 44px; }
+.lp-pr-bh[data-k="nw"] { left: 0; top: 0; cursor: nwse-resize; } .lp-pr-bh[data-k="so"] { right: 0; bottom: 0; cursor: nwse-resize; }
+.lp-pr-bh[data-k="no"] { right: 0; top: 0; cursor: nesw-resize; } .lp-pr-bh[data-k="sw"] { left: 0; bottom: 0; cursor: nesw-resize; }
+.lp-pr-bh[data-k="n"]::after, .lp-pr-bh[data-k="s"]::after { content: ""; position: absolute; left: 50%; top: 10px; width: 90px; height: 8px; margin-left: -45px; border-radius: 0; background: var(--color-focus); }
+.lp-pr-bh[data-k="w"]::after, .lp-pr-bh[data-k="o"]::after { content: ""; position: absolute; top: 50%; left: 10px; width: 8px; height: 90px; margin-top: -45px; border-radius: 0; background: var(--color-focus); }
+.lp-pr-bh[data-k="nw"]::after, .lp-pr-bh[data-k="no"]::after, .lp-pr-bh[data-k="sw"]::after, .lp-pr-bh[data-k="so"]::after { content: ""; position: absolute; left: 10px; top: 10px; width: 22px; height: 22px; border-radius: 0; background: var(--color-focus); }
+
+/* ---------- Weitere Werkzeuge ---------- */
+.lp-pr-raster { display: grid; gap: 8px; }
+.lp-pr-wahl { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 52px; font-size: 18px; text-align: left; }
+/* Vorige und nächste Stunde einer Reihe (eigenständige Präsentation): in „Weitere Werkzeuge“ und am Ende der Leseansicht */
+.lp-pr-stunden { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 14px; }
+.lp-pr-stunden a { display: flex; flex-direction: column; gap: 2px; min-height: 52px; padding: 8px 12px; text-decoration: none; color: inherit; }
+.lp-pr-stunden-lesen .lp-pr-stunden-nach { text-align: right; }
+.lp-pr-stunden-nr { font-weight: 700; }
+.lp-pr-stunden-titel { font-size: 15px; line-height: 1.25; }
+.lp-pr-stunden-lesen { display: none; }
+html.lp-lesen .lp-pr-stunden-lesen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); max-width: var(--lese-breite, 1280px); margin: 0 auto 32px; padding: 0 8px; }
+html.lp-lesen .lp-pr-stunden-lesen a { border: 2px solid var(--lp-linie, #e1e2dc); border-radius: 0; background: #fff; font-size: 18px; }
+.lp-pr-wahl kbd { font: 700 14px var(--font-body); min-width: 28px; padding: 2px 8px; text-align: center; border: 2px solid var(--lp-pr-ink); border-radius: 0; background: #fff; }
+.lp-pr-klein.on kbd { color: var(--lp-pr-ink); }
+.lp-pr-zufallzahl { font: 700 110px/1.1 var(--font-body); text-align: center; font-variant-numeric: tabular-nums; min-height: 1.1em; }
+.lp-pr-zufallzahl.rollt { opacity: .55; }
+.lp-pr-opt { display: flex; align-items: center; gap: 8px; font-size: 16px; min-height: 44px; }
+.lp-pr-opt input { width: 24px; height: 24px; accent-color: var(--lp-pr-ink); }
+.lp-pr-runden { margin: 0; padding-left: 1.6em; font: 700 16px var(--font-body); font-variant-numeric: tabular-nums; }
+.lp-pr-notizfeld { width: 100%; min-height: 9em; font: 17px/1.4 var(--font-body); border: 2px solid var(--lp-pr-ink); border-radius: 0; padding: 8px 10px; resize: vertical; box-sizing: border-box; }
+.lp-pr-rahmen { display: flex; flex-direction: column; height: 640px; }
+.lp-pr-rahmen .lp-pr-inhalt { flex: 1; min-height: 0; padding: 0; display: flex; }
+.lp-pr-iframe { flex: 1; width: 100%; height: 100%; border: 0; background: #fff; border-radius: 0 0 11px 11px; }
+@media print { .lp-pr-mini, .lp-pr-blende { display: none !important; } }
+html.lp-lesen .lp-pr-mini, html.lp-lesen .lp-pr-blende { display: none !important; }
+
+/* Hinweis, wenn der Browser kein Vollbild kann (z. B. Brave auf dem iPad) */
+.lp-pr-toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); z-index: 3200; width: min(560px, calc(100vw - 32px)); padding: 14px 16px; background: #1a1a1a; color: #fff; border: 3px solid #fff; border-radius: 0; box-shadow: 0 8px 28px rgba(0,0,0,.5); font: 16px/1.4 var(--font-body); display: grid; gap: 10px; }
+.lp-pr-toast[hidden] { display: none; }
+.lp-pr-toast .lp-pr-klein { justify-self: start; }
+@media print { .lp-pr-toast { display: none !important; } }
+html.lp-lesen .lp-pr-toast { display: none !important; }
+
+/* ---------- Dock kompakter: einklappbar, Folie ausblenden ---------- */
+.lp-pr-dock .lp-pr-btn { width: 46px; min-height: 46px; }
+.lp-pr-dock .lp-pr-portal { width: 54px; min-height: 54px; }
+.lp-pr-klappe { min-height: 30px !important; opacity: .8; }
+.lp-pr-klappe svg { width: 20px; height: 20px; transition: transform .15s; }
+.lp-pr-dock.eingeklappt .lp-pr-klappe svg { transform: rotate(180deg); }
+.lp-pr-dock.eingeklappt > .lp-pr-btn:not(.lp-pr-klappe):not(.lp-pr-ausbtn) { display: none; }
+.lp-pr-aus { position: fixed; top:0;right:0;bottom:0;left:0; z-index: 2900; background: #000; display: grid; place-items: end center; padding-bottom: 28px; cursor: pointer; outline: none; }
+.lp-pr-aus[hidden] { display: none; }
+.lp-pr-aus span { color: #555; font: 15px var(--font-body); }
+@media print { .lp-pr-aus { display: none !important; } }
+html.lp-lesen .lp-pr-aus { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .lp-pr-klappe svg { transition: none; } }
+
+/* Tagesdatum unten links neben dem Zurück-Pfeil (oben stören lange Minuten-Angaben) */
+.lp-pr-datum { position: absolute; z-index: 12; bottom: 12px; left: 104px; padding: 2px 14px; font: 600 19px/1.3 var(--font-body); color: #4a4f4c; background: rgba(255,255,255,.8); border-radius: 0; white-space: nowrap; pointer-events: none; }
+.lp-pr-datum[hidden] { display: none; }
+@media print { .lp-pr-datum { display: none !important; } }
+html.lp-lesen .lp-pr-datum { display: none !important; }
+
+/* ---------- Spiele: Spaltenraster (Handy bis Beamer) ---------- */
+.lp-pr-spalten2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lp-pr-spalten3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lp-pr-memory { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(96px, 1fr); flex: 1; }
+.lp-pr-memory .lp-pr-karte { font-size: clamp(15px, 1.7vw, 24px); overflow-wrap: anywhere; padding: 8px; }
+.lp-pr-vorrat { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lp-pr-karte { overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .lp-pr-memory { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lp-pr-vorrat { grid-template-columns: minmax(0, 1fr); }
+  .lp-pr-domino { font-size: 16px; }
+  .lp-pr-spalten3 .lp-pr-karte { padding: 8px 4px; font-size: clamp(15px, 4.2vw, 20px); }
+  .lp-pr-spielfeld { gap: 16px; }
+}
+@media (max-width: 480px) {
+  .lp-pr-memory { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(88px, auto); }
+  .lp-pr-spalten2 { grid-template-columns: minmax(0, 1fr); }
+  .lp-pr-duell .lp-pr-spalten2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Duell: jede Seite behält genug Höhe, die Fläche scrollt bei Bedarf */
+.lp-pr-duellseite { min-height: 220px; }
+.lp-pr-spiel .lp-pr-links { align-self: flex-start; }
+
+
+/* =====================================================================
+   GARDEN-HAUT: Farben und Formen wie die Präsentationen im Entwurf
+   ===================================================================== */
+:root { --lp-pr-ink: var(--color-ink); --lp-pr-papier: var(--color-paper); --lp-pr-rand: var(--color-ink); --lp-pr-grau: var(--color-paper-2); --lp-pr-akzent: var(--color-accent); }
+
+/* Dock: ruhige Flächen am rechten Rand, aktive Werkzeuge in Fachfarbe */
+.lp-pr-dock { right: 0; gap: 2px; padding: 2px; background: var(--color-paper); }
+.lp-pr-btn { border: 0; background: var(--color-paper-2); color: var(--color-ink); opacity: .8; }
+html:not(.lp-touch) .lp-pr-btn:hover { background: var(--color-paper-3); }
+.lp-pr-btn.on { background: var(--color-accent); color: #fff; border: 0; }
+.lp-pr-btn:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -3px; }
+.lp-pr-btn.lp-pr-lauf::after { border-radius: 0; background: var(--color-accent); border-color: var(--color-paper); }
+.lp-pr-portal { font-family: var(--font-body); }
+
+/* Fenster: Papier, Kopf in grüner Tinte, Titel in Vollkorn */
+.lp-pr-panel { border: 0; border-top: 4px solid var(--color-accent); background: var(--color-paper); color: var(--color-ink); box-shadow: 0 10px 32px rgba(7, 35, 17, .28); font-family: var(--font-body); }
+.lp-pr-kopf { background: var(--color-tinte); color: var(--color-tinte-kopf); }
+.lp-pr-kopf strong { font-family: var(--font-display); font-weight: 600; font-size: 19px; }
+.lp-pr-hinweis { color: var(--color-muted); }
+.lp-pr-gross { border: 0; background: var(--color-accent); color: #fff; font-weight: 700; }
+html:not(.lp-touch) .lp-pr-gross:not(.on):hover { background: var(--color-ink); }
+.lp-pr-gross.on { background: var(--color-ink); color: #fff; }
+.lp-pr-klein { border: 0; background: var(--color-paper-2); color: var(--color-ink); }
+html:not(.lp-touch) .lp-pr-klein:not(.on):hover:not(:disabled) { background: var(--color-paper-3); }
+.lp-pr-klein.on { background: var(--color-ink); color: var(--color-paper); }
+.lp-pr-dicke { border: 0; }
+.lp-pr-details { border: 0; border-top: 2px solid var(--color-rule); padding: 6px 0; }
+.lp-pr-balken { border: 0; background: var(--color-paper-3); }
+.lp-pr-balken i { background: var(--color-ink-2); }
+.lp-pr-regler { accent-color: var(--color-accent); }
+.lp-pr-zeit, .lp-pr-zufallzahl { font-family: var(--font-display); font-weight: 600; }
+.lp-pr-wahl kbd { border: 1px solid var(--color-rule-2); background: var(--color-paper); }
+.lp-pr-notizfeld { border: 0; border-bottom: 2px solid var(--color-ink); background: #fff; }
+.lp-pr-groesse::after { border-color: var(--color-ink); }
+.lp-pr-qr { width: 100%; max-width: 340px; margin: 0 auto; background: #fff; padding: 8px; }
+.lp-pr-qr svg { display: block; width: 100%; height: auto; }
+.lp-pr-adresse { margin: 0; font-size: 13px; overflow-wrap: anywhere; color: var(--color-muted); }
+
+/* Lärmampel: Gehäuse in Tinte, Signalfarben bleiben */
+.lp-pr-lampen { background: var(--color-tinte); border: 0; }
+
+/* Mini-Timer, Datum, Hinweis */
+.lp-pr-mini { left: auto; right: 64px; top: 14px; bottom: auto; background: var(--color-tinte); border: 0; box-shadow: 0 4px 16px rgba(7, 35, 17, .35); }
+.lp-pr-mini-zeit { font-family: var(--font-display); font-weight: 600; }
+.lp-pr-datum { background: transparent; color: var(--color-muted); left: 72px; bottom: 20px; }
+.lp-pr-toast { background: var(--color-tinte); border: 0; }
+
+/* Minutenangabe auf der Folie (Garden: .pr-zeit) läuft als Timer */
+.pr-zeit.lp-pr-minuten[data-lauf="an"], .pr-zeit.lp-pr-minuten[data-lauf="pause"] { color: var(--color-accent); text-decoration-color: currentColor; }
+.pr-zeit.lp-pr-minuten[data-lauf="ende"] { padding: 0 6px; text-decoration: none; }
+
+/* Blende: Papier mit Fachfarbe am Rand */
+.lp-pr-blende { border-color: var(--color-accent); background: rgba(232, 236, 220, .35); }
+.lp-pr-blende-zu { border: 0; background: var(--color-tinte); }
+.lp-pr-bh[data-k]::after { background: var(--color-accent) !important; }
+
+/* Spiele: Garden-Farben statt Themenfeldfarben */
+.lp-pr-spiel { --paper: var(--color-paper); --ink: var(--color-ink); --grey: var(--color-muted); --g: var(--color-accent); --dk: var(--color-tinte); --mint: var(--color-paper-2); font-family: var(--font-body); }
+.lp-pr-spielkopf strong { font-family: var(--font-display); font-weight: 600; }
+.lp-pr-karte, .lp-pr-team, .lp-pr-domino, .lp-pr-duellseite { border-radius: 0; }
+
+/* Folie ausblenden */
+.lp-pr-aus span { font-family: var(--font-body); }
+
+/* ---------- Leseansicht (Garden): alle Folien untereinander ---------- */
+.lp-pr-zurfolie { border: 0; border-radius: 0; background: var(--color-accent); color: #fff; font-family: var(--font-body); font-weight: 700; }
+.lp-pr-zurfolie.lp-pr-frei { font-family: var(--font-body); }
+html.lp-lese-mess .pr-folie { visibility: hidden !important; }
+html.lp-lesen, html.lp-lesen body.pr-body { height: auto; overflow: visible auto; }
+html.lp-lesen .pr-buehne { position: static; overflow: visible; padding: 56px 8px 48px; }
+html.lp-lesen #pr-stage { position: static; transform: none !important; width: var(--lese-breite, 1280px); height: auto; margin: 0 auto; zoom: var(--lese-zoom, 1); }
+html.lp-lesen .pr-folie { position: relative; visibility: visible; opacity: 1; margin: 0 0 24px; box-shadow: 0 0 0 1px var(--color-rule); }
+html.lp-lesen .pr-folie:not(.pr-titelfolie):not(.pr-dunkel) { background: var(--color-paper); }
+html.lp-lesen .pr-folie .pr-s, html.lp-lesen .pr-schritt { opacity: 1 !important; visibility: visible !important; }
+html.lp-lesen-breit .pr-folie { height: 720px; }
+html.lp-lesen-schmal .pr-folie { width: auto; height: auto; min-height: 0; padding: 28px 22px 32px; overflow-wrap: break-word; }
+html.lp-lesen-schmal .pr-folie h1, html.lp-lesen-schmal .pr-folie h2 { -webkit-hyphens: auto; hyphens: auto; }
+html.lp-lesen-schmal .pr-folie *:not([data-lese-fest]) { max-width: 100%; }
+html.lp-lesen-schmal .pr-folie [data-lese-fluss] { position: relative !important; top: auto !important; right: auto !important; bottom: auto !important; left: auto !important; transform: none !important; margin: 0 0 14px; }
+html.lp-lesen-schmal .pr-folie [data-lese-fluss]:not([data-lese-fest]) { width: auto !important; height: auto !important; }
+html.lp-lesen-schmal .pr-folie [data-lese-weit] { min-width: 0 !important; }
+html.lp-lesen-schmal .pr-folie [data-lese-spalten] { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: none !important; grid-template-areas: none !important; -webkit-flex-direction: column !important; flex-direction: column !important; align-items: stretch !important; height: auto !important; max-height: none !important; }
+html.lp-lesen-schmal .pr-folie [data-lese-spalten] > * { grid-column: auto !important; grid-row: auto !important; min-width: 0; max-width: 100%; }
+html.lp-lesen .pr-leiste, html.lp-lesen .lp-pr-dock, html.lp-lesen .lp-pr-panel, html.lp-lesen .lp-pr-canvas,
+html.lp-lesen .pr-frage-neu, html.lp-lesen [data-impuls-weiter] { display: none !important; }
+/* Handy: alle Raster der Folien laufen untereinander (Garden-Folien nutzen viele feste Spalten) */
+html.lp-lesen-schmal .pr-folie, html.lp-lesen-schmal .pr-folie *:not([data-lese-fest]) { grid-template-columns: minmax(0, 1fr) !important; }
+html.lp-lesen-schmal .pr-folie img { max-width: 100%; height: auto !important; }
+html.lp-lesen-schmal .pr-folie figure { width: auto !important; margin-left: 0; margin-right: 0; }
+html.lp-lesen-schmal .pr-folie table { display: block; max-width: 100%; overflow-x: auto; }

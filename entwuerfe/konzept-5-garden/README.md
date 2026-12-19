@@ -88,3 +88,7 @@ Gemeinsame Aufgaben-Bausteine (Niveau, Aufgabe, Hilfen, Schreibraum, Seitenkopf)
 ## Präsentationen Stück für Stück (ab 19.12.)
 
 Gemeinsame Bausteine: `werkzeug/praes_teile.py` (Kopfzeile, Aufgabe, Wortspeicher, Fotos mit Nachweis, Seitenrahmen). Je Präsentation ein Skript, erstes: `werkzeug/praes_erneuerbare.py` (Geo 9, Erneuerbare Energien, 15 Folien, Fotos in bilder/energie/, Nachweise in werkzeug/energie-bilder.json). praes.js kann jetzt zusätzlich: Schätzen mit Stimmen und Auflösen, Aufdecken (Tabelle, Lücken), Zuordnen mit Prüfen, Netz-Modell, QR-Code. Neue Präsentationen in `werkzeug/stunden.py` (NEU) eintragen, damit die Stundenseite sie verlinkt. CSS Abschnitt 39.
+
+## Werkzeugleiste in den Präsentationen
+
+`praes-werkzeuge.js` ist die Werkzeugleiste des Portals (Stift, Timer, Lärmampel mit Aquarium, Folie ausblenden, Blende, Wer ist dran, Gruppen losen, Stoppuhr, Notizzettel, Link und QR-Code, Leseansicht, Belohnungsspiele). Angepasst: `#pr-stage` und `.pr-folie` statt `#stage` und `.slide`, die Minutenangaben `.pr-zeit` starten den Timer, das Garden-Fragenfeld bleibt bei `praes.js`. Gestaltung in `praes-werkzeuge.css` (Portal-CSS plus Garden-Haut am Ende). Eingebunden über `praes_teile.seite(..., spiel_pfad=...)`; der Spielinhalt kommt aus `lp-spiel-daten` der echten Präsentation.

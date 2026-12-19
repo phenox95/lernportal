@@ -92,8 +92,8 @@ def bauen_start(daten):
                 if w["b"] else '<div class="sx-impuls-ohne"><span>?</span></div>')
         ziele = "".join('<a class="sx-ziel" href="bne.html#ziel-%d">Ziel %d %s</a>' % (z["n"], z["n"], e(z["t"])) for z in w["z"])
         mats = "".join('<li><a href="%s">%s</a></li>' % (e(m["h"]), e(m["t"])) for m in w["m"])
-        return ('<div class="sx-impuls-bild">%s</div><div class="sx-impuls-text"><p class="sx-label">Impuls der Woche%s</p><h2 id="h-impuls" class="sx-frage">%s</h2>'
-                '<p class="sx-ziele">%s</p>%s%s</div>') % (
+        return ('<div class="sx-impuls-kopf"><div class="sx-impuls-bild">%s</div><div class="sx-impuls-text"><p class="sx-label">Impuls der Woche%s</p><h2 id="h-impuls" class="sx-frage">%s</h2>'
+                '<p class="sx-ziele">%s</p></div></div><div class="sx-impuls-unten">%s%s</div>') % (
             bild, (" · " + e(w["k"])) if w["k"] else "", e(w["q"]), ziele,
             ('<div class="sx-kurz"><p class="sx-label">Kurz erklärt</p><p>%s</p></div>' % e(w["e"])) if w["e"] else "",
             ('<div class="sx-mat"><p class="sx-label">Dazu im Unterricht</p><ul>%s</ul></div>' % mats) if mats else "")

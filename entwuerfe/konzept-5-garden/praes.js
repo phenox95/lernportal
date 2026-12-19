@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   var stage = document.getElementById("pr-stage"), folien = stage.querySelectorAll(".pr-folie");
-  var nummer = document.getElementById("pr-nummer"), balken = document.getElementById("pr-fortschritt"), uhr = document.getElementById("pr-uhr");
+  var nummer = document.getElementById("pr-nummer"), balken = document.getElementById("pr-fortschritt");
   var ruhig = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var SPEICHER = document.body.getAttribute("data-speicher") || "garden-praes-allergie", nr = 0, daten = {};
   try { daten = JSON.parse(localStorage.getItem(SPEICHER) || "{}") || {}; } catch (x) { daten = {}; }
@@ -14,6 +14,8 @@
   function skalieren() {
     var leiste = 72, s = Math.min(window.innerWidth / 1280, (window.innerHeight - leiste) / 720);
     var x = (window.innerWidth - 1280 * s) / 2, y = Math.max(0, (window.innerHeight - leiste - 720 * s) / 2);
+    /* Rechts liegt die Werkzeugleiste (56 px): die Folie rückt nach links, wenn der Rand nicht reicht */
+    if (window.innerWidth >= 900 && x < 56) x = Math.max(0, window.innerWidth - 1280 * s - 56);
     tf(stage, "translate(" + x + "px," + y + "px) scale(" + s + ")");
   }
   window.addEventListener("resize", skalieren);
@@ -71,20 +73,8 @@
     if (Math.abs(dx) > 80) { if (dx < 0) weiter(); else zurueck(); }
   });
 
-  /* ---------- Uhr: Minutenangabe antippen ---------- */
-  var tick = null;
-  function uhrStart(min) {
-    clearInterval(tick); var ende = Date.now() + min * 60000;
-    function z() {
-      var r = Math.max(0, Math.round((ende - Date.now()) / 1000));
-      uhr.textContent = Math.floor(r / 60) + ":" + ("0" + (r % 60)).slice(-2);
-      uhr.className = "pr-uhr" + (r === 0 ? " um" : "");
-      if (r === 0) clearInterval(tick);
-    }
-    z(); tick = setInterval(z, 1000);
-  }
-  var zeiten = document.querySelectorAll(".pr-zeit");
-  for (var i = 0; i < zeiten.length; i++) zeiten[i].addEventListener("click", function () { uhrStart(Number(this.getAttribute("data-min"))); });
+  /* Uhr: Die Minutenangaben startet der Timer der Werkzeugleiste (praes-werkzeuge.js). */
+  var i;
 
   /* ---------- Impulsfilm: Pollen fliegen, Zähler läuft, Balken wachsen ---------- */
   function film(f) {

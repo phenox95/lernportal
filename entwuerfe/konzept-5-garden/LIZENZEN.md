@@ -85,3 +85,7 @@ Von Wikimedia Commons, auf 1280 px verkleinert, als WebP gespeichert.
 - pumpspeicher-oben.webp: Xidrep, CC BY-SA 3.0, Pumpspeicherkraftwerk Wehr - Hornbergbecken.JPG (https://commons.wikimedia.org/wiki/File:Pumpspeicherkraftwerk_Wehr_-_Hornbergbecken.JPG)
 - belo-monte.webp: Fernanda Brandt, CC BY-SA 4.0, UHE Belo Monte rio Xingu.jpg (https://commons.wikimedia.org/wiki/File:UHE_Belo_Monte_rio_Xingu.jpg)
 - Pumpspeicher-Schnitt und Netz-Diagramm: eigene Zeichnungen. Modellwerte wie in der Präsentation des Portals (gerundete Beispielwerte).
+
+## Werkzeugleiste der Präsentationen (praes-werkzeuge.js/.css, spiele/, werkzeug-gruppen.html)
+
+Übernommen aus dem Lernportal (assets/js/praesentation.js, assets/css/praesentation.css, assets/games/, interaktiv/gruppen/), eigener Code. Angepasst an die Garden-Folien und die Garden-Farben. Das Märchenriff der Lärmampel (KI-Bilder ohne geklärte Herkunft) ist nicht übernommen, das Aquarium nutzt die gezeichneten Riffe.

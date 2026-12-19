@@ -1753,10 +1753,14 @@ kbd { display: inline-block; min-width: 2.2rem; padding: 0.1rem 0.5rem; border: 
 .sx-stufe-text b { text-decoration: underline; text-underline-offset: 0.18em; }
 .sx-stufe-text .klein { display: block; margin-top: 0.25rem; color: var(--color-ink-2); }
 .sx-impuls-band { padding: var(--space-2xl) 0; background: var(--color-paper-2); }
-.sx-impuls { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-lg) var(--space-xl); -webkit-align-items: start; align-items: start; }
-@media (min-width: 52em) { .sx-impuls { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); } }
-.sx-impuls-bild { max-width: 26rem; }  /* Felix 19.12.: Bild kleiner */
-@media (max-width: 51.99em) { .sx-impuls-bild { max-width: 18rem; } }
+.sx-impuls { display: block; }
+/* Felix 19.12.: Bild kleiner, Bild und Frage nebeneinander, Erklärung und Unterricht darunter in zwei Spalten */
+.sx-impuls-kopf { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-md) var(--space-xl); -webkit-align-items: center; align-items: center; }
+.sx-impuls-bild { max-width: 22rem; }
+.sx-impuls-text .sx-ziele { margin-bottom: 0; }
+.sx-impuls-unten { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: 0 var(--space-xl); margin-top: var(--space-lg); }
+@media (min-width: 40em) { .sx-impuls-kopf { grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); } }
+@media (min-width: 52em) { .sx-impuls-kopf { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); } .sx-impuls-unten { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
 .sx-impuls-bild img { display: block; width: 100%; height: auto; }
 .sx-impuls-ohne { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; aspect-ratio: 16 / 9; min-height: 10rem; background: var(--color-paper-3); font-family: var(--font-display); font-size: 6rem; color: var(--color-ink-2); }
 .sx-label { margin: 0 0 var(--space-xs); font-size: var(--text-sm); font-weight: 700; color: var(--color-ink-2); }

@@ -240,5 +240,5 @@ FOLIEN = [
 
 seite("praesentation-erneuerbare-energien.html", "Präsentation: Erneuerbare Energien (Geo 9)",
       "Präsentation Geografie Klasse 9: Erneuerbare Energien, Speicher und Stromnetz. Entwurf im Garden-Stil.",
-      FOLIEN, "stunde.html#g9-ressourcen-erneuerbare-energien", "garden-praes-erneuerbare", fach="geo", skripte=("qrcode.js",))
+      FOLIEN, "stunde.html#g9-ressourcen-erneuerbare-energien", "garden-praes-erneuerbare", fach="geo", spiel_pfad="geografie/klasse-9/ressourcen/erneuerbare-energien/praesentation")
 print("praesentation-erneuerbare-energien.html geschrieben, %d Folien, %d Minuten." % (len(FOLIEN), 3 + 4 + 4 + 6 + 18 + 8 + 4 + 6 + 14 + 4 + 6 + 6 + 3))

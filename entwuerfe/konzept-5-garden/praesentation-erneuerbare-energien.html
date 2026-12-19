@@ -9,6 +9,7 @@
 <link rel="preload" href="schrift/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="garden.css">
+<link rel="stylesheet" href="praes-werkzeuge.css">
 <script src="garden.js"></script>
 </head>
 <body class="pr-body pr-geo" data-speicher="garden-praes-erneuerbare">
@@ -32,7 +33,6 @@
 </div>
 <nav class="pr-leiste" aria-label="Folien">
   <a class="pr-zurueck-link" href="stunde.html#g9-ressourcen-erneuerbare-energien">Zur Stundenseite</a>
-  <p class="pr-uhr" id="pr-uhr" aria-live="polite"></p>
   <p class="pr-nummer" id="pr-nummer"></p>
   <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
   <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
@@ -41,5 +41,23 @@
 </main>
 <script src="qrcode.js" defer></script>
 <script src="praes.js" defer></script>
+<script type="application/json" id="lp-spiel-daten">
+{
+ "geprueft": true,
+ "titel": "Erneuerbare Energien",
+ "paare": [
+ ["Erneuerbar", "Die Quelle wird beim Nutzen nicht aufgebraucht", "er-neu-er-bar"],
+ ["Pumpspeicher", "Speichert Strom, indem Wasser nach oben gepumpt wird", "Pump-spei-cher"],
+ ["Offshore", "Windpark im Meer, vor der Küste", "Off-shore"],
+ ["Grundlast", "Strom, der rund um die Uhr gebraucht wird", "Grund-last"],
+ ["Flaute", "Es weht kaum Wind", "Flau-te"],
+ ["Stausee", "Aufgestautes Wasser vor einer Staumauer", "Stau-see"],
+ ["Biomasse", "Brennstoff aus Holz, Pflanzen oder Biogas", "Bio-mas-se"],
+ ["Erdwärme", "Wärme aus dem Erdinneren", "Erd-wär-me"]
+ ],
+ "spiele": ["memory", "quiz", "zuordnen"]
+}
+</script>
+<script src="praes-werkzeuge.js" defer></script>
 </body>
 </html>

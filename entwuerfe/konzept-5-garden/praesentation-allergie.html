@@ -9,6 +9,7 @@
 <link rel="preload" href="schrift/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="garden.css">
+<link rel="stylesheet" href="praes-werkzeuge.css">
 <script src="garden.js"></script>
 </head>
 <body class="pr-body">
@@ -27,7 +28,6 @@
 </div>
 <nav class="pr-leiste" aria-label="Folien">
   <a class="pr-zurueck-link" href="stunde-allergie.html">Zur Stundenseite</a>
-  <p class="pr-uhr" id="pr-uhr" aria-live="polite"></p>
   <p class="pr-nummer" id="pr-nummer"></p>
   <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
   <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
@@ -35,5 +35,23 @@
 </nav>
 </main>
 <script src="praes.js" defer></script>
+<script type="application/json" id="lp-spiel-daten">
+{
+ "geprueft": true,
+ "titel": "Allergie",
+ "paare": [
+  ["Allergie", "Überreaktion des Immunsystems auf einen eigentlich harmlosen Stoff", "Al-ler-gie"],
+  ["Allergen", "harmloser Stoff, der eine Allergie auslöst, zum Beispiel Pollen", "Al-ler-gen"],
+  ["Sensibilisierung", "Antikörper gegen das Allergen setzen sich an Mastzellen, noch ohne Beschwerden", "Sen-si-bi-li-sie-rung"],
+  ["Mastzelle", "Abwehrzelle, die Histamin speichert und ausschüttet", "Mast-zel-le"],
+  ["Histamin", "Botenstoff, der Tränen, Niesen und Schwellung auslöst", "His-ta-min"],
+  ["Allergietest", "Untersuchung, die zeigt, gegen welche Stoffe jemand allergisch ist", "Al-ler-gie-test"],
+  ["Erstkontakt", "Das Allergen gelangt in den Körper, der Körper bildet Antikörper", "Erst-kon-takt"],
+  ["Zweitkontakt", "Das Allergen bindet an die Antikörper auf der Mastzelle", "Zweit-kon-takt"]
+ ],
+ "spiele": ["memory", "quiz"]
+}
+</script>
+<script src="praes-werkzeuge.js" defer></script>
 </body>
 </html>

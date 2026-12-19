@@ -240,6 +240,7 @@ PRAES = """<!DOCTYPE html>
 <link rel="preload" href="schrift/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="garden.css">
+<link rel="stylesheet" href="praes-werkzeuge.css">
 <script src="garden.js"></script>
 </head>
 <body class="pr-body">
@@ -249,7 +250,6 @@ PRAES = """<!DOCTYPE html>
 </div>
 <nav class="pr-leiste" aria-label="Folien">
   <a class="pr-zurueck-link" href="stunde-allergie.html">Zur Stundenseite</a>
-  <p class="pr-uhr" id="pr-uhr" aria-live="polite"></p>
   <p class="pr-nummer" id="pr-nummer"></p>
   <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
   <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
@@ -257,6 +257,8 @@ PRAES = """<!DOCTYPE html>
 </nav>
 </main>
 <script src="praes.js" defer></script>
+""" + re.search(r'<script type="application/json" id="lp-spiel-daten">.*?</script>', quelle, re.S).group(0) + """
+<script src="praes-werkzeuge.js" defer></script>
 </body>
 </html>
 """
