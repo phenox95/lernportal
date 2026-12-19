@@ -1754,7 +1754,9 @@ kbd { display: inline-block; min-width: 2.2rem; padding: 0.1rem 0.5rem; border: 
 .sx-stufe-text .klein { display: block; margin-top: 0.25rem; color: var(--color-ink-2); }
 .sx-impuls-band { padding: var(--space-2xl) 0; background: var(--color-paper-2); }
 .sx-impuls { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-lg) var(--space-xl); -webkit-align-items: start; align-items: start; }
-@media (min-width: 52em) { .sx-impuls { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
+@media (min-width: 52em) { .sx-impuls { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); } }
+.sx-impuls-bild { max-width: 26rem; }  /* Felix 19.12.: Bild kleiner */
+@media (max-width: 51.99em) { .sx-impuls-bild { max-width: 18rem; } }
 .sx-impuls-bild img { display: block; width: 100%; height: auto; }
 .sx-impuls-ohne { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; aspect-ratio: 16 / 9; min-height: 10rem; background: var(--color-paper-3); font-family: var(--font-display); font-size: 6rem; color: var(--color-ink-2); }
 .sx-label { margin: 0 0 var(--space-xs); font-size: var(--text-sm); font-weight: 700; color: var(--color-ink-2); }
