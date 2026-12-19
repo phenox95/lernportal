@@ -1,4 +1,4 @@
-"""Renders aus /tmp/riff zuschneiden und als WebP nach bilder/aquarium/ legen.
+"""Renders (Hintergrund aus riff.py, Tiere aus fische.py) aus /tmp/riff zuschneiden und als WebP nach bilder/aquarium/ legen.
 Gibt die Bildmaße für SPRITES in praes-werkzeuge.js aus (Breite in Bildeinheiten wie bisher, Höhe nach Seitenverhältnis)."""
 import os
 from PIL import Image
@@ -7,7 +7,7 @@ QUELLE = "/tmp/riff"
 ZIEL = os.path.join(os.path.dirname(__file__), "..", "..", "bilder", "aquarium")
 os.makedirs(os.path.join(ZIEL, "fische"), exist_ok=True)
 BREITE = {"clownfisch": 46.8, "riffbarsch": 49.4, "falterfisch": 39.0, "kugelfisch": 42.9,
-          "kaiserfisch": 41.6, "fahnenbarsch": 49.4, "qualle": 52.0}
+          "kaiserfisch": 41.6, "fahnenbarsch": 49.4, "qualle": 30.0}
 
 Image.open(os.path.join(QUELLE, "riff-maerchen.png")).convert("RGB").save(
     os.path.join(ZIEL, "riff-maerchen.webp"), "WEBP", quality=80, method=6)

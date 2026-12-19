@@ -735,8 +735,8 @@
   const WURZEL = /^(\.\.\/|\.\/)+$/.test(document.body.dataset.root || "") ? document.body.dataset.root : "./";
   const BILDPFAD = WURZEL + "bilder/aquarium/";
   const SPRITES = [   // Datei, Name, Breite und Höhe in Bildeinheiten (Seitenverhältnis der Datei)
-    ["clownfisch", "Clownfisch", 46.8, 27.9], ["riffbarsch", "Violetter Riffbarsch", 49.4, 26.1], ["falterfisch", "Falterfisch", 39.0, 33.6],
-    ["kugelfisch", "Kugelfisch", 42.9, 34.3], ["kaiserfisch", "Kaiserfisch", 41.6, 29.5], ["fahnenbarsch", "Fahnenbarsch", 49.4, 29.8], ["qualle", "Qualle", 40.0, 36.6]
+    ["clownfisch", "Clownfisch", 46.8, 25.6], ["riffbarsch", "Zweifarben-Zwergbarsch", 49.4, 18.2], ["falterfisch", "Fähnchen-Falterfisch", 39.0, 26.4],
+    ["kugelfisch", "Spitzkopfkugelfisch", 42.9, 19.7], ["kaiserfisch", "Imperator-Kaiserfisch", 41.6, 24.2], ["fahnenbarsch", "Fahnenbarsch", 49.4, 27.0], ["qualle", "Ohrenqualle", 30.0, 34.8]
   ];
   const SPRFOLGE = [0, 1, 2, 3, 4, 5, 6, 2, 0, 4, 1, 5, 3, 6, 0, 2, 5, 1, 4, 3];
   let bildFehler = false, aquaN = -1;

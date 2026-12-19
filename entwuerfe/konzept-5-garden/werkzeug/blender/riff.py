@@ -237,6 +237,22 @@ def render_einstellen(b, h, samples):
     sc.render.image_settings.color_mode = "RGBA"
     sc.view_settings.view_transform = "Standard"
     sc.view_settings.look = "None"
+    if os.environ.get("RIFF_LINIEN", "1") == "1":
+        # Umrisslinien wie bei den Tieren (fische.py), damit beide Teile im selben gezeichneten Stil sind
+        sc.render.use_freestyle = True
+        sc.render.line_thickness_mode = "ABSOLUTE"
+        fs = bpy.context.view_layer.freestyle_settings
+        ls = fs.linesets[0] if len(fs.linesets) else fs.linesets.new("Umriss")
+        if ls.linestyle is None:
+            ls.linestyle = bpy.data.linestyles.new("Linie")
+        ls.select_by_visibility = True
+        ls.visibility = "VISIBLE"
+        ls.select_silhouette = True
+        ls.select_border = False
+        ls.select_crease = False
+        ls.linestyle.color = (0.1, 0.16, 0.24)
+        ls.linestyle.thickness = 2.0
+        ls.linestyle.alpha = 0.75
     sc.render.threads_mode = "FIXED"
     sc.render.threads = os.cpu_count() or 4
 
