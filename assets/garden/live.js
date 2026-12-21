@@ -7,7 +7,8 @@
   "use strict";
   var skript = document.currentScript;
   var BASIS = (skript && skript.src || "").replace(/[^\/]*$/, "");
-  var ROOT = document.body.getAttribute("data-root") || "../";
+  var ROOT = document.body.getAttribute("data-root");
+  if (ROOT === null) ROOT = "../";
   var SEITE = document.body.getAttribute("data-live") || "";
   var MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 
@@ -677,7 +678,89 @@
     }, meldeFehler);
   }
 
-  var BAUSTEINE = { fach: fach, nachrichten: nachrichten, fakten: fakten, bne: bne, suchsel: suchsel, begriffe: begriffe, stunden: stunden, stundenbegriffe: stundenbegriffe };
+  /* ---------- Startseite (projects.json, themenfelder.json, impuls.json, bne.json, nachrichten.json) ----------
+     Suchindex, Einstiege Biologie und Geografie, Klassenstufen, Impuls der Woche und Aktuell entstehen live.
+     Danach startet start.js (Suche beim Tippen, Zuletzt geöffnet, Impuls nach Datum, Vorschau ?impuls=JJJJ-MM-TT). */
+  var KURZQ = { "zdfheute": "ZDF", "tagesschau.de": "TS", "deutschlandfunk": "DLF", "umweltbundesamt (uba)": "UBA", "deutscher wetterdienst (dwd)": "DWD",
+    "robert koch-institut": "RKI", "germanwatch": "GW", "deutsche umwelthilfe": "DUH" };
+  var ARTN = { "Medienbericht": "Medienbericht", "Regierung": "Sicht der Regierung", "Position": "Position eines Verbands" };
+  var ARTS = { "Materialseite": "Stunde", "Interaktive Präsentation": "Stunde", "Präsentation": "Präsentation", "Lernmodul": "Lernmodul",
+    "Interaktives Suchsel": "Suchsel", "Interaktive Übung": "Übung", "Simulation": "Simulation", "Arbeitsblatt": "Arbeitsblatt" };
+  function quelleKurz(q) {
+    var k = KURZQ[String(q || "").replace(/^\s+|\s+$/g, "").toLowerCase()];
+    if (k) return k;
+    var w = String(q || "").replace(/\(.*?\)/g, "").split(/[\s\-–.]+/).filter(Boolean);
+    return (w.length > 1 ? w.map(function (x) { return x.charAt(0); }).join("") : (w[0] || "?").slice(0, 3)).toUpperCase().slice(0, 4);
+  }
+  function start() {
+    alle(["projects.json", "themenfelder.json", "impuls.json", "bne.json", "nachrichten.json"], function (d) {
+      var alleP = projekteAus(d[0]), felder = d[1] || {}, o = stundenOrdnen(alleP, felder), sids = {}, proj = {};
+      o.st.forEach(function (p) { sids[p.path] = o.sid(p); });
+      alleP.forEach(function (p) { proj[p.path] = p; });
+      var sicht = alleP.filter(function (p) { return FACHK[p.subject]; });
+      var ziel = function (p) {
+        if (sids[p.path]) return ROOT + "stunden/#" + sids[p.path];
+        if (p.type === "Interaktives Suchsel") return ROOT + "suchsel/#s-" + p.path.replace(/\/$/, "").split("/").pop().replace("suchsel-", "");
+        return ROOT + p.path;
+      };
+      /* Suchindex für start.js */
+      window.START_INDEX = sicht.map(function (p) {
+        return { t: stundenTitel(p), f: p.subject, k: String(p.grade || "").replace("Klasse ", "Kl. "), a: ARTS[p.type] || p.type, h: ziel(p),
+          x: [p.title, p.description || "", p.reihe || "", p.subject, p.grade || ""].join(" ").toLowerCase() };
+      });
+      /* Einstiege Biologie und Geografie */
+      var anzahl = function (f, nr) { return sicht.filter(function (p) { return p.subject === f && p.themenfeld === nr; }).length; };
+      $("sx-einstiege").innerHTML = ["Biologie", "Geografie"].map(function (f) {
+        var k = FACHK[f][1], tf = felder[f] || [], mat = sicht.filter(function (p) { return p.subject === f; }).length;
+        var mit = tf.filter(function (t) { return anzahl(f, t.nr); }).length;
+        var top = tf.slice().sort(function (a, b) { return anzahl(f, b.nr) - anzahl(f, a.nr); }).slice(0, 4).sort(function (a, b) { return a.nr < b.nr ? -1 : 1; });
+        var seite = ROOT + (f === "Biologie" ? "biologie/" : "geografie/");
+        return '<section class="einstieg ' + k + '" aria-labelledby="h-' + k + '">\n      <h2 id="h-' + k + '">' + f + '</h2>\n      <p class="satz"><b>' + mat + " Materialien</b> in " + mit + " von " + tf.length + " Themenfeldern.</p>\n" +
+          '      <ul class="tfliste" aria-label="Themenfelder mit den meisten Materialien">' + top.map(function (t) {
+            return '<li><a href="' + e(seite) + "#feld-" + k + "-" + String(t.nr).replace(".", "-") + '"><span class="nr">' + e(t.nr) + "</span>" + symbol(t.icon) + "<span>" + e(t.kurz) + "</span></a></li>";
+          }).join("") + "</ul>\n" +
+          '      <a class="pfeil" href="' + e(seite) + '">Alle Themenfelder in ' + f + ' <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M0 6h16M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>\n    </section>';
+      }).join("\n");
+      /* Klassenstufen */
+      $("sx-stufen").innerHTML = ["7", "8", "9", "10"].map(function (k) {
+        var ps = sicht.filter(function (p) { return (String(p.grade || "").match(/\d+/g) || []).indexOf(k) >= 0; });
+        var st = ps.filter(function (p) { return STUNDE.indexOf(p.type) >= 0; }), themen = [];
+        st.forEach(function (p) {
+          var r = String(p.reihe || "").split(" – ").join(" und ").replace(/^Der Hundezuchtverein$/, "Genetik");
+          if (r && themen.indexOf(r) < 0) themen.push(r);
+        });
+        return '<li><a class="sx-stufe" href="' + e(ROOT) + "alle/?klasse=" + k + '"><span class="sx-stufe-nr">' + k + '</span><span class="sx-stufe-text"><b>' + st.length + " Stunden</b>, " +
+          ps.length + ' Seiten<span class="klein">' + e(themen.slice(0, 4).join(", ") + (themen.length > 4 ? " …" : "")) + "</span></span></a></li>";
+      }).join("");
+      /* Impuls der Woche (start.js wählt die Woche nach Datum) */
+      var imp = d[2] || {}, bneZ = {};
+      ((d[3] && d[3].ziele) || []).forEach(function (z) { bneZ[z.nr] = z; });
+      if (imp.aktiv === true) {
+        window.START_IMPULSE = (imp.wochen || []).filter(function (w) { return w && w.frage; }).sort(function (a, b) { return String(a.ab) < String(b.ab) ? -1 : 1; }).map(function (w) {
+          return { ab: w.ab || "", k: w.klasse || "", q: w.frage, e: w.erklaerung || "", b: w.bild && sicher(String(w.bild).replace(/[^\/]*$/, "")) ? ROOT + w.bild : "",
+            alt: w.bildAlt || "", src: w.bildQuelle || "",
+            m: (w.material || []).map(function (pf) { var p = proj[pf]; return p ? { t: titel(p.title), h: ziel(p) } : null; }).filter(Boolean),
+            z: (w.bne || []).filter(function (n) { return bneZ[n]; }).map(function (n) { return { n: n, t: bneZ[n].kurz }; }) };
+        });
+      } else {
+        var band = document.querySelector(".sx-impuls-band");
+        if (band) band.hidden = true;
+      }
+      /* Aktuell: 3 neueste Meldungen */
+      var nach = ((d[4] && d[4].eintraege) || []).filter(function (n) { return n.sichtbar !== false && n.titel && /^https:\/\//.test(n.link || ""); })
+        .sort(function (a, b) { return a.datum < b.datum ? 1 : a.datum > b.datum ? -1 : 0; }).slice(0, 3);
+      $("sx-meldungen").innerHTML = nach.map(function (n) {
+        var dd = String(n.datum || ""), dat = dd.length >= 10 ? parseInt(dd.slice(8, 10), 10) + "." + parseInt(dd.slice(5, 7), 10) + "." + dd.slice(0, 4) : "";
+        return '<li class="sx-meldung"><span class="sx-quelle" aria-hidden="true">' + vorschau(n).replace(' class="n-bild"', "") + e(quelleKurz(n.quelle)) + '</span><div><p class="klein neben">' +
+          e([n.quelle || "", dat, ARTN[n.art] || "", "Externe Seite"].filter(Boolean).join(" · ")) + "</p>" +
+          '<h3><a href="' + e(n.link) + '" rel="noopener noreferrer" target="_blank">' + e(titel(n.titel)) + '<span class="vh"> (externe Seite, öffnet in neuem Tab)</span></a></h3>' +
+          (n.einordnung ? '<p class="sx-einordnung">' + e(n.einordnung) + "</p>" : "") + "</div></li>";
+      }).join("");
+      danach();
+    }, function () { meldeFehler(); danach(); });
+  }
+
+  var BAUSTEINE = { start: start, fach: fach, nachrichten: nachrichten, fakten: fakten, bne: bne, suchsel: suchsel, begriffe: begriffe, stunden: stunden, stundenbegriffe: stundenbegriffe };
   /* Für andere Garden-Skripte (z. B. Kalender): dieselben Helfer */
   window.gardenLive = { holen: holen, alle: alle, e: e, titel: titel, stundenTitel: stundenTitel, datum: datum, projekte: projekteAus, root: ROOT };
   if (BAUSTEINE[SEITE]) BAUSTEINE[SEITE]();

@@ -1,143 +1,61 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
-  <meta name="robots" content="noindex">
-  <link rel="icon" href="../assets/favicon/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="../assets/favicon/favicon.ico" sizes="48x48">
-  <link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
-  <link rel="manifest" href="../manifest.json">
-  <title>Hilfe – Lernportal</title>
-  <link rel="stylesheet" href="../assets/css/styles.css">
-  <script src="../assets/js/prefs.js"></script>
-  <script src="../assets/js/nav.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe: Lernportal</title>
+<link rel="icon" href="../assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.json">
+<script src="../assets/garden/offline.js" defer></script>
+<meta name="description" content="So nutzt du das Lernportal: finden, lesen, vorlesen, Aufgaben, ohne Internet.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/garden/garden.css">
+<script src="../assets/garden/garden.js"></script>
 </head>
-<body data-page="hilfe" data-root="../">
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="../" aria-label="Lernportal Startseite"><span class="brand-dot" aria-hidden="true"></span>Lernportal</a>
-      <nav class="top-nav" aria-label="Hauptnavigation">
-        <a href="../biologie/">Biologie</a>
-        <a href="../geografie/">Geografie</a>
-        <a href="../alle/">Alle Materialien</a>
-        <a href="../fakten/">Fakten-Check</a>
-        <a href="../begriffe/">Begriffe</a>
-        <a href="../bne/">Nachhaltigkeit</a>
-        <a href="../nachrichten/">Nachrichten</a>
-        <a href="../hilfe/" aria-current="page">Hilfe</a>
-      </nav>
-      <div class="header-tools" id="prefs-slot"></div>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="wrap">
-        <a class="back-link" href="../"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Lernportal</a>
-        <p class="eyebrow">Hilfe</p>
-        <h1 class="title">So nutzt du das Lernportal</h1>
-        <p class="lead">Kurze Antworten für Schülerinnen und Schüler. Weiter unten für Lehrkräfte.</p>
-      </div>
-    </section>
-    <div class="wrap">
-      <article class="section prose">
-        <section class="kurz" aria-labelledby="kurz">
-          <h2 id="kurz">Kurz gesagt</h2>
-          <ul>
-            <li>Du brauchst kein Konto und kein Passwort.</li>
-            <li>Tippe auf der Startseite dein Thema in die Suche. Oder wähle dein Fach oder deine Klasse.</li>
-            <li>Mit <strong>Aa</strong> oben rechts machst du die Schrift größer.</li>
-            <li>Seiten, die du einmal geöffnet hast, gehen auch ohne Internet.</li>
-          </ul>
-        </section>
-
-        <h2 id="finden">Material finden</h2>
-        <ul>
-          <li><strong>Suche:</strong> Tippe ein Wort ein, zum Beispiel „Zelle“ oder „Vulkan“. Es reicht ein Teil des Wortes.</li>
-          <li><strong>Fach:</strong> Wähle Biologie oder Geografie. Dort siehst du alle Themenfelder.</li>
-          <li><strong>Klasse:</strong> Wähle auf der Startseite deine Klassenstufe. Du siehst dann nur dein Material.</li>
-          <li><strong>Zuletzt geöffnet:</strong> Die Startseite zeigt die 3 Materialien, die du zuletzt geöffnet hast. Mit „Liste leeren“ verschwinden sie.</li>
-        </ul>
-
-        <h2 id="lesen">Besser lesen</h2>
-        <ul>
-          <li>Tippe oben rechts auf <strong>Aa</strong>. Wähle Schriftgröße, Zeilenabstand und Hell oder Dunkel.</li>
-          <li>Dein Gerät kann Texte vorlesen. Markiere den Text und wähle „Vorlesen“ oder „Sprechen“.</li>
-          <li>Eine Präsentation öffnet auf dem Handy als Leseansicht. Alle Folien stehen untereinander.</li>
-        </ul>
-
-        <h2 id="app">Als App auf dem Handy oder Tablet</h2>
-        <p>Du kannst das Lernportal auf den Startbildschirm legen. Es öffnet dann wie eine App.</p>
-        <ul>
-          <li><strong>iPhone und iPad (Safari):</strong> Tippe auf „Teilen“. Wähle „Zum Home-Bildschirm“.</li>
-          <li><strong>Android (Chrome):</strong> Tippe auf das Menü mit den 3 Punkten. Wähle „Zum Startbildschirm hinzufügen“ oder „App installieren“.</li>
-        </ul>
-        <p>Die Namen der Menüpunkte können je nach Gerät etwas anders lauten.</p>
-
-        <h2 id="offline">Ohne Internet</h2>
-        <ul>
-          <li>Das Portal speichert jede Seite, die du öffnest, auf deinem Gerät.</li>
-          <li>Ohne Internet siehst du die gespeicherte Seite.</li>
-          <li>Öffne zu Hause oder im WLAN einmal alle Seiten, die du später brauchst. Blättere eine Präsentation einmal ganz durch.</li>
-          <li>Mit Internet siehst du immer die neueste Fassung.</li>
-        </ul>
-
-        <h2 id="lehrkraefte">Für Lehrkräfte</h2>
-        <p>Das Portal läuft in jedem aktuellen Browser, auch an der digitalen Tafel. Eine Anmeldung gibt es nicht.</p>
-
-        <h2 id="stunde">Eine Stunde zeigen und teilen</h2>
-        <ul>
-          <li>Jede Stunde hat eine eigene Seite mit Präsentation, Arbeitsblättern und Übungen.</li>
-          <li>Die Adresse steht unten auf der Stundenseite. Geben Sie diese Adresse als Link an die Klasse weiter.</li>
-          <li>Schneller geht es mit dem Knopf <strong>Link und QR-Code</strong> (Quadrate-Symbol oben in der Kopfleiste, auch auf der Startseite, in der Präsentation am rechten Rand). Er zeigt einen QR-Code, den die Klasse mit der Handykamera scannt, dazu die Adresse zum Kopieren. In der Präsentation führt der Code zur Leseansicht, über „Stundenseite“ zur Seite mit allen Materialien.</li>
-          <li>Arbeitsblätter öffnen als PDF. Sie lassen sich ansehen, herunterladen und drucken.</li>
-          <li>Die Adresse <strong>alle/?klasse=8</strong> zeigt alle Materialien einer Klassenstufe. Die Zahl lässt sich ändern.</li>
-        </ul>
-
-        <h2 id="praesentation">Präsentation bedienen</h2>
-        <p>Die Werkzeuge stehen am rechten Rand der Folie. Mit einer Tastatur geht es schneller:</p>
-        <div class="tasten" role="list">
-          <p role="listitem"><kbd>→</kbd> <kbd>←</kbd> <span>Folie vor und zurück</span></p>
-          <p role="listitem"><kbd>F</kbd> <span>Vollbild</span></p>
-          <p role="listitem"><kbd>Q</kbd> <span>Link und QR-Code</span></p>
-          <p role="listitem"><kbd>P</kbd> <span>Stift an und aus</span></p>
-          <p role="listitem"><kbd>T</kbd> <span>Timer</span></p>
-          <p role="listitem"><kbd>L</kbd> <span>Lärmampel</span></p>
-          <p role="listitem"><kbd>.</kbd> <span>Folie ausblenden (schwarz)</span></p>
-          <p role="listitem"><kbd>W</kbd> <span>Weitere Werkzeuge</span></p>
-          <p role="listitem"><kbd>B</kbd> <span>Blende</span></p>
-          <p role="listitem"><kbd>Z</kbd> <span>Wer ist dran?</span></p>
-          <p role="listitem"><kbd>G</kbd> <span>Gruppen losen</span></p>
-          <p role="listitem"><kbd>S</kbd> <span>Stoppuhr</span></p>
-          <p role="listitem"><kbd>Esc</kbd> <span>Stift ausschalten</span></p>
-        </div>
-        <ul>
-          <li><strong>Timer:</strong> Ein Tipp auf die Minutenangabe einer Folie startet den Timer mit dieser Zeit.</li>
-          <li><strong>Stift:</strong> Solange der Stift an ist, lässt sich die Folie nicht bedienen.</li>
-          <li><strong>Lärmampel:</strong> Sie braucht das Mikrofon. Der Browser fragt erst nach dem Klick auf „Start“. Es wird nichts aufgenommen.</li>
-          <li><strong>Buch-Knopf:</strong> Er wechselt zur Leseansicht. So sehen die Schülerinnen und Schüler die Präsentation auf dem Handy.</li>
-          <li><strong>Knopf „Portal“:</strong> Er führt zurück zur Startseite des Portals.</li>
-        </ul>
-
-        <h2 id="unterricht">Vor dem Unterricht</h2>
-        <ul>
-          <li>Öffnen Sie die Präsentation einmal an dem Gerät, das Sie im Unterricht nutzen. Blättern Sie alle Folien durch. Danach läuft sie auch, wenn das WLAN ausfällt.</li>
-          <li>Prüfen Sie Ton und Mikrofon, wenn Sie Timer oder Lärmampel nutzen.</li>
-        </ul>
-
-        <h2 id="daten">Daten</h2>
-        <p>Das Portal speichert keine Namen und keine Antworten. Einstellungen, zuletzt geöffnete Materialien und gespeicherte Seiten bleiben nur auf dem Gerät. Mehr steht unter <a href="../datenschutz/">Datenschutz</a>.</p>
-      </article>
-    </div>
-  </main>
-
-  <div class="wrap">
-    <footer class="site-footer">
-      <span>Lernportal · Biologie &amp; Geografie</span>
-      <span class="footer-links"><a href="../hilfe/">Hilfe</a><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></span>
-    </footer>
+<body data-root="../">
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="../">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="../">Start</a><a href="../biologie/">Biologie</a><a href="../geografie/">Geografie</a><a href="../alle/">Material</a><a href="../bne/">Nachhaltigkeit</a><a href="../nachrichten/">Nachrichten</a><a href="../begriffe/">Begriffe</a><a href="../kalender/">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
   </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="../">Start</a></li><li><a href="../biologie/">Biologie</a></li><li><a href="../geografie/">Geografie</a></li><li><a href="../alle/">Material</a></li><li><a href="../bne/">Nachhaltigkeit</a></li><li><a href="../nachrichten/">Nachrichten</a></li><li><a href="../begriffe/">Begriffe</a></li><li><a href="../kalender/">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+<main id="inhalt" class="hl-seite"><section class="titel rahmen" aria-labelledby="h-seite">
+  <p class="klein neben">Hilfe</p>
+  <div class="titel-text">
+    <div><h1 id="h-seite">So nutzt du das Lernportal</h1><p class="lead" style="margin-top:1.25rem">Kurze Antworten für Schülerinnen und Schüler. Weiter unten stehen Hinweise für Lehrkräfte.</p></div>
+    <aside class="lm-g-legende"><p><b>Kurz gesagt</b></p><ul class="hl-kurz klein"><li>Du brauchst kein Konto und kein Passwort.</li><li>Mit <b>Lesen</b> oben rechts machst du die Schrift größer. Auf Stunden- und Präsentationsseiten heißt der Knopf <b>Aa</b>.</li><li>Neben jeder Aufgabe kannst du dir den Text vorlesen lassen.</li><li>Was du eintippst, bleibt auf deinem Gerät.</li></ul></aside>
+  </div>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-sus">
+  <div class="abschnitt-kopf"><h2 id="h-sus">Für Schülerinnen und Schüler</h2><ul class="hl-sprung klein"><li><a href="#h-finden">Material finden</a></li><li><a href="#h-lesen">Besser lesen</a></li><li><a href="#h-vorlesen">Vorlesen lassen</a></li><li><a href="#h-aufgaben">Aufgaben und Hilfen</a></li><li><a href="#h-offline">Ohne Internet und als App</a></li></ul></div>
+  <div class="hl-raster"><section class="hl-block" aria-labelledby="h-finden"><h3 id="h-finden">Material finden</h3><ul class="hl-liste"><li><b>Fach:</b> Wähle oben Biologie oder Geografie. Dort siehst du die Themen.</li><li><b>Material:</b> Hier stehen alle Stunden, Lernmodule und Übungen. Du kannst nach Fach und Klasse filtern.</li><li><b>Stunden:</b> Jede Stunde hat eine eigene Seite. Deine Lehrkraft gibt dir den Link oder einen QR-Code.</li><li><b>Begriffe:</b> Alle Fachwörter von A bis Z, mit Silben und Übungen.</li></ul></section><section class="hl-block" aria-labelledby="h-lesen"><h3 id="h-lesen">Besser lesen</h3><ul class="hl-liste"><li>Tippe oben rechts auf <b>Lesen</b>. Dort stellst du Schriftgröße, Zeilenabstand, Abstand zwischen Buchstaben und Schrift ein.</li><li>Bei <b>Darstellung</b> wählst du Hell, Hoher Kontrast oder Dunkel.</li><li>Das <b>Leselineal</b> zeigt dir die Zeile, die du gerade liest.</li><li>Die Einstellung gilt für alle Seiten. Sie bleibt nur auf deinem Gerät.</li></ul></section><section class="hl-block" aria-labelledby="h-vorlesen"><h3 id="h-vorlesen">Vorlesen lassen</h3><ul class="hl-liste"><li>Neben jeder Aufgabe steht der Knopf <b>Vorlesen</b>. Tippe darauf. Das Wort, das gerade gesprochen wird, ist markiert.</li><li>Unter <b>Lesen</b> kannst du <b>Text antippen</b> wählen. Dann liest das Gerät jeden Absatz vor, den du antippst.</li><li>Mit <b>Pause</b> und <b>Stopp</b> in der Leiste unten hältst du das Vorlesen an.</li><li>Fehlt der Knopf? Dann hat dein Gerät keine deutsche Stimme. Frage eine Mitschülerin oder einen Mitschüler, ob sie dir vorlesen.</li></ul></section><section class="hl-block" aria-labelledby="h-aufgaben"><h3 id="h-aufgaben">Aufgaben und Hilfen</h3><ul class="hl-liste"><li>Jede Aufgabe beginnt mit einem fetten Wort, zum Beispiel <b>Beschreibe</b> oder <b>Erkläre</b>. Es sagt dir, was du tun sollst.</li><li>Die Punkte zeigen das Niveau: ●○○ Mindest, ●●○ Regel, ●●● Erweiterung.</li><li>Hilfen deckst du nacheinander auf. Erst kommt ein Hinweis, dann ein Zwischenschritt.</li><li>Was du schreibst, bleibt nur auf diesem Gerät. Niemand sonst sieht es.</li></ul></section><section class="hl-block" aria-labelledby="h-offline"><h3 id="h-offline">Ohne Internet und als App</h3><ul class="hl-liste"><li>Seiten, die du einmal geöffnet hast, gehen auch ohne Internet. Öffne zu Hause im WLAN alle Seiten, die du später brauchst.</li><li><b>iPhone und iPad:</b> Tippe auf Teilen. Wähle „Zum Home-Bildschirm“.</li><li><b>Android:</b> Tippe auf das Menü mit den 3 Punkten. Wähle „Zum Startbildschirm hinzufügen“.</li></ul></section></div>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-lk">
+  <div class="abschnitt-kopf"><h2 id="h-lk">Für Lehrkräfte</h2><p class="mass">Das Portal läuft in jedem aktuellen Browser, auch an der digitalen Tafel. Eine Anmeldung gibt es nicht.</p></div>
+  <div class="hl-raster">
+    <section class="hl-block" aria-labelledby="h-zeigen"><h3 id="h-zeigen">Eine Stunde zeigen und teilen</h3><ul class="hl-liste"><li>Jede Stunde hat eine Seite mit Präsentation, Arbeitsblättern und Begriffen. Alle Stunden stehen unter <a href="../stunden/">Alle Stunden</a>.</li><li>Unten auf der Stundenseite steht ein <b>QR-Code</b>. Die Klasse scannt ihn mit der Handykamera.</li><li>Arbeitsblätter öffnen als PDF. Sie haben echten Text, darum funktioniert Vorlesen auch dort.</li><li>Werkzeuge für den Ablauf (Do Now, Rückkanal, Papierkarten, Planspiel) stehen im <a href="../fuer-lehrkraefte/">Bereich für Lehrkräfte</a>.</li></ul></section>
+    <section class="hl-block" aria-labelledby="h-praes"><h3 id="h-praes">Präsentation bedienen</h3>
+      <p>Die Werkzeuge stehen am rechten Rand der Folie. Mit einer Tastatur geht es schneller:</p><ul class="hl-tasten"><li><kbd>→</kbd> <kbd>←</kbd><span>Folie vor und zurück</span></li><li><kbd>F</kbd><span>Vollbild</span></li><li><kbd>Q</kbd><span>Link und QR-Code</span></li><li><kbd>P</kbd><span>Stift an und aus</span></li><li><kbd>T</kbd><span>Timer</span></li><li><kbd>L</kbd><span>Lärmampel</span></li><li><kbd>.</kbd><span>Folie ausblenden (schwarz)</span></li><li><kbd>W</kbd><span>Weitere Werkzeuge</span></li><li><kbd>B</kbd><span>Blende</span></li><li><kbd>Z</kbd><span>Wer ist dran?</span></li><li><kbd>G</kbd><span>Gruppen losen</span></li><li><kbd>S</kbd><span>Stoppuhr</span></li><li><kbd>Esc</kbd><span>Stift ausschalten</span></li></ul><ul class="hl-liste"><li><b>Timer:</b> Ein Tipp auf die Minutenangabe einer Folie startet den Timer mit dieser Zeit.</li><li><b>Stift:</b> Solange der Stift an ist, lässt sich die Folie nicht bedienen.</li><li><b>Lärmampel:</b> Sie braucht das Mikrofon. Der Browser fragt erst nach dem Klick auf „Start“. Es wird nichts aufgenommen.</li><li><b>Buch-Knopf:</b> Er wechselt zur Leseansicht. So sehen die Schülerinnen und Schüler die Präsentation auf dem Handy.</li><li><b>Knopf „Portal“:</b> Er führt zurück zur Startseite des Portals.</li></ul></section>
+    <section class="hl-block" aria-labelledby="h-vor"><h3 id="h-vor">Vor dem Unterricht</h3><ul class="hl-liste"><li>Öffnen Sie die Präsentation einmal an dem Gerät, das Sie im Unterricht nutzen. Blättern Sie alle Folien durch. Danach läuft sie auch ohne WLAN.</li><li>Prüfen Sie, ob das Gerät eine deutsche Stimme hat (Hilfe beim Lesen, Probe). Sonst erscheint kein Vorlesen-Knopf.</li></ul></section>
+    <section class="hl-block" aria-labelledby="h-daten"><h3 id="h-daten">Daten</h3><ul class="hl-liste"><li>Das Portal speichert keine Namen und keine Antworten auf einem Server.</li><li>Einstellungen und Eingaben bleiben nur im Browser des Geräts. An geteilten Geräten sehen andere sie auch.</li><li>Mehr steht unter <a href="../datenschutz/">Datenschutz</a>.</li></ul></section>
+  </div>
+</section>
+</main>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="../stunden/">Alle Stunden</a></li><li><a href="../alle/">Alle Materialien</a></li><li><a href="../werkzeuge/karteikasten/">Karteikasten</a></li><li><a href="../labor/begriffe-sprachen/">Begriffe in Familiensprachen</a></li><li><a href="../suchsel/">Suchsel</a></li><li><a href="../labor/">Labor</a></li></ul>
+    <ul class="klein"><li><a href="../hilfe/">Hilfe</a></li><li><a href="../fuer-lehrkraefte/">Für Lehrkräfte</a></li><li><a href="../werkzeuge/quellenblatt/">Quellenblatt</a></li><li><a href="../impressum/">Impressum</a></li><li><a href="../datenschutz/">Datenschutz</a></li><li><a href="../assets/garden/LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
 </body>
 </html>

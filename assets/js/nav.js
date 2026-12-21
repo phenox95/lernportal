@@ -26,7 +26,9 @@
     { id: "begriffe", titel: "Begriffe", pfad: "begriffe/", ort: "mehr" },
     { id: "bne", titel: "Nachhaltigkeit", pfad: "bne/", ort: "mehr" },
     { id: "nachrichten", titel: "Nachrichten", pfad: "nachrichten/", ort: "mehr" },
-    { id: "lehrkraft", titel: "Lehrkraft", pfad: "lehrkraft/", ort: "mehr" },
+    { id: "stunden", titel: "Alle Stunden", pfad: "stunden/", ort: "mehr" },
+    { id: "fuer-lehrkraefte", titel: "Für Lehrkräfte", pfad: "fuer-lehrkraefte/", ort: "mehr" },
+    { id: "lehrkraft", titel: "Lehrkraft (Passwort)", pfad: "lehrkraft/", ort: "mehr" },
     { id: "hilfe", titel: "Hilfe", pfad: "hilfe/", ort: "mehr" }
   ];
   const SYMBOLE = {
