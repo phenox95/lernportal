@@ -6,13 +6,17 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="druck.css">
 <style>
-.rechnung td{height:10mm;vertical-align:middle}
-.rechnung td.vg{color:#111}
-.rang{display:flex;gap:4mm;align-items:center;margin-top:1mm}
-.rang span{flex:1;border-bottom:.75pt solid #111;height:7mm;display:flex;align-items:flex-end;padding-bottom:.5mm}
+.rechnung td{height:9mm;vertical-align:middle}
+.rang{display:flex;gap:4mm;align-items:center}
+.rang span{flex:1;border-bottom:.75pt solid #111;height:7mm}
 .los{border:1.2pt dashed #111;padding:3mm 4mm;line-height:2.1;font-size:10pt}
 .los i{display:inline-block;border-bottom:.75pt solid #111;font-style:normal}
 .schere{font-size:7.5pt;color:#444;margin-bottom:1mm}
+.fall{border-left:2pt solid #111;padding:1mm 3mm}
+.fall+.fall{margin-top:2mm}
+.formel{display:inline-block;border:1pt solid #111;padding:1mm 2mm;margin-top:1.5mm;font-weight:700}
+.zeile{display:flex;gap:2mm;align-items:flex-end}
+.zeile span{flex:1;border-bottom:.75pt solid #111;height:7mm}
 </style>
 </head>
 <body>
@@ -36,71 +40,130 @@
           <tr><td>Club-Mate</td><td>500 ml</td><td>20 mg</td></tr>
           <tr><td>fritz-kola</td><td>330 ml</td><td>25 mg</td></tr>
         </table>
+        <p style="margin-top:1.5mm">Zum Vergleich: Eine typische Dose Energydrink mit 250 ml enthält etwa 80 mg Koffein.</p>
       </div>
-      <div class="q">Herstellerangaben, Stand Dezember 2026. Die Werte können sich ändern: Prüfe auf dem Etikett nach.</div>
+      <div class="q">Herstellerangaben, Stand Dezember 2026. Vergleichswert: BfR, Fragen und Antworten zu Koffein.</div>
     </div>
     <div class="material">
       <div class="mk">M2 <span>Der Richtwert</span></div>
       <div class="mi">
         <p>Für Jugendliche gilt: Bis zu <b>3 mg Koffein pro kg Körpergewicht</b> am Tag sind unbedenklich. Das ist der <b>Richtwert</b>.</p>
-        <p style="margin-top:1.5mm">Eine Person wiegt 50 kg. Ihr Richtwert: 3 mg × 50 = <b>150 mg</b> am Tag.</p>
+        <p class="formel">Höchstmenge pro Tag = 3 mg × Körpergewicht in kg</p>
         <p style="margin-top:1.5mm">Auch Kaffee, Cola, Eistee und Schokolade enthalten Koffein. Sie zählen mit.</p>
       </div>
       <div class="q">Nach BfR: Fragen und Antworten zu Koffein; EFSA (2015).</div>
     </div>
   </div>
 
+  <div class="zwei">
+    <div class="material">
+      <div class="mk">M3 <span>Was Jugendliche berichten</span></div>
+      <div class="mi zeilen">
+        <p>Wer viele Energydrinks trinkt, berichtet oft</p>
+        <p>von Herzklopfen, schlechtem Schlaf, Kopf-</p>
+        <p>schmerzen und Engegefühl in der Brust.</p>
+        <p>Eine Studie der Charité fand bei Jugendlichen</p>
+        <p>mit hohem Konsum zunächst keine Schäden</p>
+        <p>am Herzen. Koffein wirkt nicht bei allen</p>
+        <p>Menschen gleich stark. Schon etwa 100 mg</p>
+        <p>kurz vor dem Schlafen können den Schlaf stören.</p>
+      </div>
+      <div class="q">Nach BfR: Presseinformation zur EDKAR-Studie; EFSA (2015).</div>
+    </div>
+    <div class="material">
+      <div class="mk">Zwei Fälle</div>
+      <div class="mi">
+        <div class="fall"><b>Fall A:</b> Eine Person wiegt <b>45 kg</b>. Sie trinkt am Nachmittag <b>1 Dose</b> Monster Energy (500 ml).</div>
+        <div class="fall"><b>Fall B:</b> Eine Person wiegt <b>70 kg</b>. Sie trinkt <b>2 Dosen</b> Monster Energy (je 500 ml) und lernt bis <b>23 Uhr</b>.</div>
+      </div>
+    </div>
+  </div>
+
   <div class="aufgabe">
     <div class="nr">1</div>
     <div class="txt">
-      <p><b>Berechne</b> mit M1, wie viel mg Koffein in jedem Getränk stecken. Trage die Rechnung in die Tabelle ein. Tipp: 500 ml sind 5 × 100 ml, 330 ml sind 3,3 × 100 ml.</p>
+      <p><b>Berechne</b> mit M1 das Koffein pro Getränk. Rechenweg: mg pro 100 ml × ml ÷ 100.</p>
       <table class="rechnung">
-        <tr><th style="width:30mm">Getränk</th><th>Rechnung</th><th style="width:30mm">Koffein pro Getränk</th><th style="width:34mm">über oder unter 150 mg?</th></tr>
-        <tr><td>Monster Energy</td><td></td><td></td><td></td></tr>
-        <tr><td>Club-Mate</td><td></td><td></td><td></td></tr>
-        <tr><td>fritz-kola</td><td></td><td></td><td></td></tr>
+        <tr><th style="width:32mm">Getränk</th><th>Rechnung</th><th style="width:36mm">Koffein pro Getränk</th></tr>
+        <tr><td>Monster Energy</td><td></td><td></td></tr>
+        <tr><td>Club-Mate</td><td></td><td></td></tr>
+        <tr><td>fritz-kola</td><td></td><td></td></tr>
       </table>
     </div>
-    <div class="st"><i>●○○</i>E</div>
+    <div class="st"><i>●○○</i>F</div>
   </div>
 
   <div class="aufgabe">
     <div class="nr">2</div>
     <div class="txt">
-      <div class="teil"><span class="kaestchen"></span><p>a) <b>Vergleiche</b> jedes Getränk mit dem Richtwert aus M2. Trage in die letzte Spalte von Aufgabe 1 „über“ oder „unter“ ein.</p></div>
-      <div class="teil"><span class="kaestchen"></span><p>b) <b>Ordne</b> die Getränke von wenig zu viel Koffein pro Getränk.</p></div>
-      <div class="rang"><b>1.</b><span></span><b>2.</b><span></span><b>3.</b><span></span></div>
+      <p><b>Berechne</b> mit M2 die Höchstmenge pro Tag für beide Fälle.</p>
+      <div class="zeile"><b>Fall A:</b><span></span><b>Fall B:</b><span></span></div>
     </div>
-    <div class="st"><i>●●○</i>F</div>
+    <div class="st"><i>●○○</i>F</div>
   </div>
 
   <div class="aufgabe">
     <div class="nr">3</div>
     <div class="txt">
-      <p><b>Entscheide</b>, welches Getränk du einer Person mit 50 kg am ehesten empfiehlst. <b>Begründe</b> mit deinen Zahlen aus Aufgabe 1 und 2.</p>
-      <div class="linien"><i></i><i></i></div>
+      <p><b>Beurteile</b> beide Fälle mit deinen Zahlen aus Aufgabe 1 und 2. Denke bei Fall B auch an M3.</p>
+      <div class="linien"><i></i><i></i><i></i><i></i></div>
     </div>
-    <div class="st"><i>●●○</i>F</div>
+    <div class="st"><i>●●○</i>F–G</div>
+  </div>
+
+  <div class="fuss"><span>Seite 1 von 2</span><span>Bio 10 · Wie viel Koffein ist okay?</span></div>
+</section>
+
+<section class="seite">
+  <div class="aufgabe">
+    <div class="nr">4</div>
+    <div class="txt">
+      <div class="teil"><span class="kaestchen"></span><p>a) <b>Entwickle</b> drei Kriterien, nach denen du ein Getränk empfehlen würdest.</p></div>
+      <div class="linien"><i></i><i></i><i></i></div>
+      <div class="teil"><span class="kaestchen"></span><p>b) <b>Ordne</b> die Getränke nach deinem wichtigsten Kriterium. Beginne mit dem besten.</p></div>
+      <div class="rang"><b>1.</b><span></span><b>2.</b><span></span><b>3.</b><span></span></div>
+      <div class="teil"><span class="kaestchen"></span><p>c) <b>Entscheide</b>, welches Getränk du Fall A am ehesten empfiehlst. Nutze deine Kriterien.</p></div>
+      <div class="linien"><i></i><i></i><i></i></div>
+    </div>
+    <div class="st"><i>●●○</i>G</div>
+  </div>
+
+  <div class="aufgabe">
+    <div class="nr">5</div>
+    <div class="txt">
+      <p><b>Erläutere</b> mit M2 und M3, warum der Richtwert allein für eine Entscheidung nicht reicht.</p>
+      <div class="linien"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="st"><i>●●○</i>G</div>
+  </div>
+
+  <div class="aufgabe">
+    <div class="nr">+</div>
+    <div class="txt">
+      <p>Bonus: <b>Entwickle</b> eine Regel für den Schulkiosk. Berücksichtige, was Eltern, Schule und Hersteller wollen.</p>
+      <div class="linien"><i></i><i></i><i></i></div>
+    </div>
+    <div class="st"><i>●●●</i>H</div>
   </div>
 
   <div class="zwei">
     <div class="hilfe"><span class="t">Wortspeicher</span>
-      <div class="wort"><span><b>Kof-fe-in</b></span><span><b>Richt-wert</b> = Menge, die als unbedenklich gilt</span><span><b>mg</b> = Mil-li-gramm</span><span><b>Kör-per-ge-wicht</b></span></div>
+      <div class="wort"><span><b>Kof-fe-in</b></span><span><b>Richt-wert</b> = Menge, die als unbedenklich gilt</span><span><b>Höchst-men-ge</b></span><span><b>mg</b> = Mil-li-gramm</span><span><b>Kri-te-ri-um</b> = Maßstab für eine Entscheidung</span></div>
     </div>
-    <div class="hilfe"><span class="t">Satzbausteine</span>Ich empfehle …, weil es nur … mg Koffein hat. · Das ist weniger als der Richtwert von 150 mg. · … liegt mit … mg über dem Richtwert. · Pro 100 ml hat … mehr Koffein, aber …</div>
+    <div class="hilfe"><span class="t">Satzbausteine</span>Fall … liegt mit … mg über/unter der Höchstmenge. · Ein Kriterium ist … · Ich empfehle …, weil … · Der Richtwert reicht nicht, weil …</div>
   </div>
 
   <div>
     <p class="schere">Exit-Ticket: am Ende der Stunde an der Linie abschneiden. Für die Tombola behältst du es in der Hand.</p>
     <div class="los">
       <b>Mein Los</b><br>
-      Ich empfehle für eine Person mit 50 kg am ehesten <i style="width:45mm">&nbsp;</i>,<br>
-      weil <i style="width:160mm">&nbsp;</i>.<br>
+      Für Fall A empfehle ich am ehesten <i style="width:50mm">&nbsp;</i>,<br>
+      weil <i style="width:170mm">&nbsp;</i>.<br>
       Name: <i style="width:50mm">&nbsp;</i> &nbsp; Tombola (freiwillig): 1) <i style="width:13mm">&nbsp;</i> 2) <i style="width:13mm">&nbsp;</i> 3) <i style="width:13mm">&nbsp;</i> mg
     </div>
   </div>
 
-  <div class="fuss"><span>Seite 1 von 1</span><span>Bio 10 · Wie viel Koffein ist okay?</span></div>
+  <div class="fuss"><span>Seite 2 von 2</span><span>Bio 10 · Wie viel Koffein ist okay?</span></div>
 </section>
 </body>
 </html>

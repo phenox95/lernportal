@@ -25,6 +25,10 @@ def kopfzeile(phase, minuten, form):
             % (e(phase), minuten, minuten, minuten, e(form)))
 
 
+def kopf_ohne_zeit(phase, form):
+    return '<p class="pr-phase"><span>%s</span><span class="pr-form">%s</span></p>' % (e(phase), e(form))
+
+
 def auftrag(nr, inhalt, niveau="", klein=False):
     n = ' <span class="pr-niveau">%s</span>' % niveau if niveau else ""
     return '<p class="pr-auftrag%s"><span class="pr-nr">%s</span><span>%s%s</span></p>' % (" pr-klein" if klein else "", nr, inhalt, n)
@@ -63,7 +67,7 @@ def tombola():
                    '<circle cx="60" cy="60" r="6" class="ed-tr-achse"/></svg>')
     daten = json.dumps(TOMBOLA_FRAGEN, ensure_ascii=False)
     return ('<section class="pr-folie" aria-label="Tombola: Steh auf, wenn du nah dran bist" data-klasse>'
-            + kopfzeile("Tombola", 6, "alle, freiwillig") +
+            + kopfzeile("Tombola", 4, "alle, freiwillig") +
             '<h2>Steh auf, wenn du nah dran bist!</h2>'
             '<p class="ed-reiter-zeile">' + reiter + '</p>'
             '<p class="ed-frage" data-frage></p>'
@@ -80,10 +84,10 @@ def tombola():
             '<p class="ed-trommel-zeile">Es stehen <button type="button" class="ed-knopf-klein" data-n="-1" aria-label="eins weniger">−</button>'
             '<b data-anzahl>4</b><button type="button" class="ed-knopf-klein" data-n="1" aria-label="eins mehr">+</button>, '
             'Preise: <button type="button" class="ed-knopf-klein" data-k="-1" aria-label="ein Preis weniger">−</button>'
-            '<b data-preise>1</b><button type="button" class="ed-knopf-klein" data-k="1" aria-label="ein Preis mehr">+</button>'
+            '<b data-preise>3</b><button type="button" class="ed-knopf-klein" data-k="1" aria-label="ein Preis mehr">+</button>'
             '<button type="button" class="ed-knopf" data-ziehen>Trommel drehen</button></p>'
             '<p class="ed-gezogen" data-gezogen aria-live="polite"></p></div></div>'
-            '<p class="ed-regel" data-regel>Je Frage gibt es ein Getränk. Wer schon gewonnen hat, schaut in den nächsten Runden zu. Die Gewinner zeigen ihr Los. Getrunken wird zu Hause, nicht in der Schule.</p>'
+            '<p class="ed-regel" data-regel>Eine Runde: Die 3, die am nächsten dran sind, gewinnen. Mehr Zeit? Dann eine Runde je Getränk. Die Gewinner zeigen ihr Los. Getrunken wird zu Hause, nicht in der Schule.</p>'
             '<script type="application/json" data-fragen>' + daten + '</script></section>')
 
 def folien(bild):
@@ -97,23 +101,46 @@ def folien(bild):
         return ('<figure class="%s"><img src="%s" width="1200" height="800" alt="%s" decoding="async"><figcaption>%s%s</figcaption></figure>'
                 % (cls, bild, e(BILD_ALT), (e(text) + " ") if text else "", e(NACHWEIS)))
 
-    # Sicherung: Balken (eigene Zeichnung), 3 px je mg
-    def balken(y, name, mg, s, ueber=False):
+    # Sicherung 1: Balken (eigene Zeichnung), 3 px je mg
+    def balken(y, name, mg, s):
         w = mg * 3
         return ('<g class="pr-s" data-s="%d"><text class="ed-name" x="0" y="%d">%s</text>'
-                '<rect class="ed-bk%s" x="190" y="%d" width="%.0f" height="44"/>'
-                '<text class="ed-wert" x="%.0f" y="%d">%s mg%s</text></g>'
-                % (s, y + 31, e(name), " ed-ueber" if ueber else "", y, w, 190 + w + 12, y + 31, ("%.1f" % mg).replace(".0", "").replace(".", ","), ", zu viel" if ueber else ""))
-    SVG = ('<svg class="ed-diagramm" viewBox="0 0 900 300" role="img" aria-label="Balkendiagramm: Koffein pro Getränk. fritz-kola 82,5 mg, Club-Mate 100 mg, Monster Energy 160 mg. Eine gestrichelte Linie markiert den Richtwert von 150 mg. Nur Monster Energy liegt darüber.">'
-           + balken(20, "Monster Energy", 160, 1, True) + balken(90, "Club-Mate", 100, 2) + balken(160, "fritz-kola", 82.5, 3) +
-           '<g class="pr-s" data-s="4"><line class="ed-grenze" x1="640" y1="4" x2="640" y2="222"/><text class="ed-grenz-text" x="640" y="256" text-anchor="middle">Richtwert 150 mg</text></g></svg>')
+                '<rect class="ed-bk" x="190" y="%d" width="%.0f" height="44"/>'
+                '<text class="ed-wert" x="%.0f" y="%d">%s mg</text></g>'
+                % (s, y + 31, e(name), y, w, 190 + w + 12, y + 31, ("%.1f" % mg).replace(".0", "").replace(".", ",")))
+    SVG = ('<svg class="ed-diagramm" viewBox="0 0 900 240" role="img" aria-label="Balkendiagramm: Koffein pro Getränk. Monster Energy 160 mg, Club-Mate 100 mg, fritz-kola 82,5 mg.">'
+           + balken(20, "Monster Energy", 160, 1) + balken(90, "Club-Mate", 100, 2) + balken(160, "fritz-kola", 82.5, 3) + '</svg>')
 
-    SCHRITTE = [("Wie viel Koffein hat die Dose Monster Energy?", "Monster Energy", "500 ml sind 5 × 100 ml. 5 × 32 mg = 160 mg."),
-                ("Und die Flasche Club-Mate?", "Club-Mate", "5 × 20 mg = 100 mg."),
-                ("Und die fritz-kola?", "fritz-kola", "330 ml sind 3,3 × 100 ml. 3,3 × 25 mg = 82,5 mg."),
-                ("Welches Getränk liegt über dem Richtwert?", "Vergleich", "Nur Monster Energy: 160 mg sind mehr als 150 mg.")]
-    schritte = "".join('<li class="pr-schritt" data-s="%d"><p class="pr-frage">%s</p><p class="pr-antwort"><b>%s:</b> %s</p></li>' % (i + 1, e(f), e(t), e(a))
-                       for i, (f, t, a) in enumerate(SCHRITTE))
+    # Sicherung 3: getrunken gegen Höchstmenge, 1,6 px je mg
+    def fall(y, name, getrunken, grenze, s):
+        return ('<g class="pr-s" data-s="%d"><text class="ed-name" x="0" y="%d">%s</text>'
+                '<rect class="ed-bk ed-ueber" x="190" y="%d" width="%.0f" height="44"/>'
+                '<text class="ed-wert" x="%.0f" y="%d">%d mg</text>'
+                '<line class="ed-grenze ed-grenze-rot" x1="%.0f" y1="%d" x2="%.0f" y2="%d"/>'
+                '<text class="ed-grenz-text" x="%.0f" y="%d" text-anchor="middle">Höchstmenge %d mg</text></g>'
+                % (s, y + 31, e(name), y, getrunken * 1.6, 190 + getrunken * 1.6 + 12, y + 31, getrunken,
+                   190 + grenze * 1.6, y - 8, 190 + grenze * 1.6, y + 52, 190 + grenze * 1.6, y + 76, grenze))
+    SVG3 = ('<svg class="ed-diagramm" viewBox="0 0 900 260" role="img" aria-label="Balkendiagramm: Fall A trinkt 160 mg, Höchstmenge 135 mg. Fall B trinkt 320 mg, Höchstmenge 210 mg. Beide liegen darüber.">'
+            + fall(30, "Fall A, 45 kg", 160, 135, 1) + fall(150, "Fall B, 70 kg", 320, 210, 2) + '</svg>')
+
+    def schritte(liste, start=1):
+        return "".join('<li class="pr-schritt" data-s="%d"><p class="pr-frage">%s</p><p class="pr-antwort"><b>%s:</b> %s</p></li>' % (i + start, e(f), e(t), e(a))
+                       for i, (f, t, a) in enumerate(liste))
+
+    S1 = schritte([("Wie viel Koffein hat die Dose Monster Energy?", "Monster Energy", "32 mg × 500 ml ÷ 100 = 160 mg."),
+                   ("Und die Flasche Club-Mate?", "Club-Mate", "20 mg × 500 ml ÷ 100 = 100 mg."),
+                   ("Und die fritz-kola?", "fritz-kola", "25 mg × 330 ml ÷ 100 = 82,5 mg."),
+                   ("Pro 100 ml hat die Kola mehr Koffein als die Mate. Warum hat die Mate trotzdem mehr?", "Gesamtmenge", "Die Mate-Flasche ist größer. Entscheidend ist, wie viel man insgesamt trinkt.")])
+    S2 = schritte([("Wie viel Koffein ist für Fall A (45 kg) am Tag höchstens okay?", "Fall A", "3 mg × 45 = 135 mg am Tag."),
+                   ("Und für Fall B (70 kg)?", "Fall B", "3 mg × 70 = 210 mg am Tag."),
+                   ("Warum ist die Höchstmenge nicht für alle gleich?", "Körpergewicht", "Der Richtwert gilt pro kg. Wer mehr wiegt, hat eine höhere Höchstmenge.")])
+    S3 = schritte([("Fall A trinkt 1 Dose Monster Energy. Liegt das über der Höchstmenge?", "Fall A", "Ja. 160 mg sind 25 mg mehr als 135 mg."),
+                   ("Fall B trinkt 2 Dosen. Wie sieht es da aus?", "Fall B", "2 × 160 mg = 320 mg. Das sind 110 mg mehr als 210 mg."),
+                   ("Was macht Fall B noch riskanter?", "Uhrzeit", "Fall B lernt bis 23 Uhr. Koffein am Abend kann den Schlaf stören (M3).")])
+    S45 = schritte([("Welche Kriterien helfen bei der Entscheidung?", "Zum Beispiel", "Koffein pro Dose oder Flasche, Abstand zur eigenen Höchstmenge, Uhrzeit, weiteres Koffein am selben Tag."),
+                    ("In welcher Reihenfolge liegen die Getränke, nach Koffein pro Getränk?", "Reihenfolge", "fritz-kola (82,5 mg), Club-Mate (100 mg), Monster Energy (160 mg)."),
+                    ("Was empfehlt ihr Fall A?", "Zum Beispiel", "fritz-kola oder Club-Mate: Beide liegen unter 135 mg. Wichtig ist eure Begründung mit Kriterien."),
+                    ("Warum reicht der Richtwert allein nicht?", "Zum Beispiel", "Kaffee, Cola und Schokolade zählen mit. Koffein wirkt nicht bei allen gleich. Am Abend stört es den Schlaf, auch unter dem Richtwert.")])
 
     M1 = ('<table class="pr-tabelle ed-m1"><thead><tr><th scope="col">Getränk</th><th scope="col">Menge</th><th scope="col">Koffein pro 100 ml</th></tr></thead><tbody>'
           '<tr><th scope="row">Monster Energy</th><td>500 ml</td><td>32 mg</td></tr>'
@@ -121,10 +148,6 @@ def folien(bild):
           '<tr><th scope="row">fritz-kola</th><td>330 ml</td><td>25 mg</td></tr></tbody></table>')
 
     stimmen = "".join('<button type="button" class="pr-stimme"><b>0</b><span>%s</span></button>' % t for t in ("½ Liter", "1 Liter", "2 Liter", "4 Liter"))
-    strich = "".join('<div class="pr-strich-feld"><button type="button" class="pr-strich-plus"><b>0</b><span>%s</span></button>'
-                     '<button type="button" class="pr-strich-minus" aria-label="Einen Strich zurück bei %s">−</button></div>' % (n, n)
-                     for n in ("Monster Energy", "Club-Mate", "fritz-kola"))
-
     return [
         '<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Biologie, Klasse 10, Gesundheit</span></p>'
         '<h1 class="ed-h1">Energydrinks</h1><p class="pr-lead">Wie viel Koffein ist okay? Letzte Stunde vor den Ferien.</p></div>'
@@ -152,43 +175,68 @@ def folien(bild):
         '<p>Das ergaben Befragungen von Jugendlichen. Murmelt 1 Minute: Was fällt euch auf?</p>'
         '<p class="pr-tipp">Quelle: Bundesinstitut für Risikobewertung (BfR), Stellungnahme 037/2026.</p></div></div></section>',
 
-        '<section class="pr-folie" aria-label="Fragen entwickeln">' + kopfzeile("Fragen", 3, "alle") +
+        '<section class="pr-folie" aria-label="Fragen entwickeln">' + kopfzeile("Fragen", 2, "alle") +
         '<h2>Welche Fragen stellen sich euch?</h2>'
         '<div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was fällt euch auf?|Was wollt ihr über die drei Getränke wissen?|Was müsste man vergleichen?|Welche Frage stellt sich euch?">Was fällt euch auf?</p>'
         '<button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button>'
         '<form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form>'
         '<ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Fragestarter: Wie viel …? Welches …? Ab wann …? Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>',
 
-        '<section class="pr-folie" aria-label="Erarbeitung">' + kopfzeile("Erarbeitung", 15, "allein, dann zu zweit") +
-        '<h2>Wie viel Koffein steckt drin?</h2><div class="ed-arbeit"><div>'
+        '<section class="pr-folie" aria-label="Material M1 und M2">' + kopf_ohne_zeit("Material", "alle, wird vorgelesen") +
+        '<h2>Wie viel Koffein steckt drin?</h2><div class="ed-zwei"><div>'
         '<p class="ed-mk">M1 Das steht auf dem Etikett</p>' + M1 +
         '<p class="ed-quelle">Herstellerangaben, Stand Dezember 2026. Prüft auf euren Getränken nach.</p>'
+        '<p class="ed-m2">Zum Vergleich: Eine typische Dose Energydrink mit 250 ml enthält etwa 80 mg Koffein.</p>'
+        '<p class="ed-quelle">Quelle: BfR, Fragen und Antworten zu Koffein.</p></div><div>'
         '<p class="ed-mk">M2 Der Richtwert</p><p class="ed-m2">Für Jugendliche gilt: Bis zu <b>3 mg Koffein pro kg Körpergewicht</b> am Tag sind unbedenklich. '
-        'Eine Person wiegt 50 kg. Ihr <b>Richtwert</b> liegt bei <b>150 mg</b> am Tag.</p>'
-        '<p class="ed-quelle">Nach BfR, Fragen und Antworten zu Koffein, und EFSA (2015).</p></div><div>'
-        + auftrag(1, "<b>Berechne</b> das Koffein pro Getränk in mg.", "●○○ E", klein=True)
-        + auftrag(2, "<b>Vergleiche</b> jedes Getränk mit 150 mg. <b>Ordne</b> die Getränke von wenig zu viel Koffein.", "●●○ F", klein=True)
-        + auftrag(3, "<b>Entscheide</b>, welches Getränk du einer Person mit 50 kg am ehesten empfiehlst. <b>Begründe</b> mit deinen Zahlen.", "●●○ F", klein=True) +
-        '<p class="pr-hilfe ed-hilfe">M1 und M2 werden vorgelesen. Rechenweg: 500 ml sind 5 × 100 ml, also 5 × 32 mg.<br>Satzbausteine: Ich empfehle …, weil es nur … mg hat. · … liegt über dem Richtwert.</p>'
+        'Das ist der <b>Richtwert</b>.</p><p class="ed-m2 ed-formel">Höchstmenge pro Tag = 3 mg × Körpergewicht in kg</p>'
+        '<p class="ed-m2">Auch Kaffee, Cola, Eistee und Schokolade enthalten Koffein. Sie zählen mit.</p>'
+        '<p class="ed-quelle">Nach BfR, Fragen und Antworten zu Koffein, und EFSA (2015).</p></div></div></section>',
+
+        '<section class="pr-folie" aria-label="Material M3 und Fälle">' + kopf_ohne_zeit("Material", "alle, wird vorgelesen") +
+        '<h2>Was passiert im Körper?</h2><div class="ed-zwei"><div>'
+        '<p class="ed-mk">M3 Was Jugendliche berichten</p>'
+        '<p class="ed-m2">Wer viele Energydrinks trinkt, berichtet oft von Herzklopfen, schlechtem Schlaf, Kopfschmerzen und Engegefühl in der Brust.</p>'
+        '<p class="ed-m2">Eine Studie der Charité fand bei Jugendlichen mit hohem Konsum zunächst keine Schäden am Herzen.</p>'
+        '<p class="ed-m2">Koffein wirkt nicht bei allen Menschen gleich stark. Schon etwa 100 mg kurz vor dem Schlafen können den Schlaf stören.</p>'
+        '<p class="ed-quelle">Nach BfR, Presseinformation zur EDKAR-Studie, und EFSA (2015).</p></div><div>'
+        '<div class="ed-fall"><p class="ed-mk">Fall A</p><p class="ed-m2">Eine Person wiegt <b>45 kg</b>. Sie trinkt am Nachmittag <b>1 Dose</b> Monster Energy (500 ml).</p></div>'
+        '<div class="ed-fall"><p class="ed-mk">Fall B</p><p class="ed-m2">Eine Person wiegt <b>70 kg</b>. Sie trinkt <b>2 Dosen</b> Monster Energy (je 500 ml) und lernt bis <b>23 Uhr</b>.</p></div>'
         '</div></div></section>',
 
-        '<section class="pr-folie pr-aufbau" aria-label="Sicherung: Koffein pro Getränk" data-aufbau data-stand="0">' + kopfzeile("Sicherung", 4, "alle, am Board") +
-        '<h2>Schritt für Schritt</h2><div class="pr-aufbau-raster ed-aufbau">' + SVG + '<ol class="pr-schritte">' + schritte + '</ol></div>'
-        '<p class="pr-nachweis">Eigene Darstellung nach den Herstellerangaben in M1. Richtwert für eine Person mit 50 kg.</p></section>',
+        '<section class="pr-folie" aria-label="Aufgaben">' + kopfzeile("Erarbeitung", 20, "allein, dann zu zweit") +
+        '<h2>Eure Aufgaben</h2><div class="ed-aufgaben">'
+        + auftrag(1, "<b>Berechne</b> das Koffein pro Getränk in mg (M1).", "●○○ F", klein=True)
+        + auftrag(2, "<b>Berechne</b> die Höchstmenge pro Tag für Fall A und Fall B (M2).", "●○○ F", klein=True)
+        + auftrag(3, "<b>Beurteile</b> beide Fälle mit deinen Zahlen aus Aufgabe 1 und 2.", "●●○ F–G", klein=True)
+        + auftrag(4, "a) <b>Entwickle</b> drei Kriterien für eine Empfehlung. b) <b>Ordne</b> die Getränke. c) <b>Entscheide</b>, was du Fall A empfiehlst.", "●●○ G", klein=True)
+        + auftrag(5, "<b>Erläutere</b>, warum der Richtwert allein nicht reicht (M3).", "●●○ G", klein=True)
+        + auftrag("+", "Bonus: <b>Entwickle</b> eine Regel für den Schulkiosk. Berücksichtige Eltern, Schule und Hersteller.", "●●● H", klein=True) +
+        '<p class="pr-hilfe ed-hilfe">Rechenweg: mg pro Getränk = mg pro 100 ml × ml ÷ 100. · Satzbausteine: Fall … liegt mit … mg über/unter der Höchstmenge. · Ich empfehle …, weil …</p>'
+        '</div></section>',
 
-        '<section class="pr-folie" aria-label="Sicherung: Was empfehlt ihr?">' + kopfzeile("Sicherung", 3, "alle") +
-        '<h2>Was empfehlt ihr?</h2>'
-        + auftrag(1, "<b>Nenne</b> deine Empfehlung für die Person mit 50 kg. Die Klasse zählt mit.", klein=True) +
-        '<div class="pr-strich" data-strich>' + strich + '</div>'
-        '<p class="pr-merk pr-merk-luecken"><b>Achtung</b>: Pro 100 ml hat die Kola ' + luecke("mehr") + ' Koffein als die Mate. '
-        'Die Flasche ist aber ' + luecke("kleiner") + '. Entscheidend ist die ' + luecke("Gesamtmenge") + '.</p>'
-        '<p class="pr-tipp">Tippe ein Feld an, dann erscheint das Wort. <b>Prüfe</b> deine Rechnung im Heft.</p></section>',
+        '<section class="pr-folie pr-aufbau" aria-label="Sicherung Aufgabe 1" data-aufbau data-stand="0">' + kopfzeile("Sicherung", 2, "alle, am Board") +
+        '<h2>Aufgabe 1: Koffein pro Getränk</h2><div class="pr-aufbau-raster ed-aufbau">' + SVG + '<ol class="pr-schritte">' + S1 + '</ol></div>'
+        '<p class="pr-nachweis">Eigene Darstellung nach den Herstellerangaben in M1.</p></section>',
 
-        '<section class="pr-folie" aria-label="Exit-Ticket und Tombola">' + kopfzeile("Exit-Ticket", 4, "allein") +
+        '<section class="pr-folie pr-aufbau" aria-label="Sicherung Aufgabe 2" data-aufbau data-stand="0">' + kopfzeile("Sicherung", 2, "alle") +
+        '<h2>Aufgabe 2: Höchstmenge pro Tag</h2><p class="ed-m2 ed-formel">Höchstmenge = 3 mg × Körpergewicht in kg</p>'
+        '<ol class="pr-schritte ed-schritte-breit">' + S2 + '</ol></section>',
+
+        '<section class="pr-folie pr-aufbau" aria-label="Sicherung Aufgabe 3" data-aufbau data-stand="0">' + kopfzeile("Sicherung", 2, "alle") +
+        '<h2>Aufgabe 3: Wie sind die Fälle zu beurteilen?</h2><div class="pr-aufbau-raster ed-aufbau">' + SVG3 + '<ol class="pr-schritte">' + S3 + '</ol></div>'
+        '<p class="pr-nachweis">Eigene Darstellung nach M1 und M2.</p></section>',
+
+        '<section class="pr-folie pr-aufbau" aria-label="Sicherung Aufgabe 4 und 5" data-aufbau data-stand="0">' + kopfzeile("Sicherung", 2, "alle") +
+        '<h2>Aufgabe 4 und 5: Kriterien und Grenzen</h2>'
+        '<ol class="pr-schritte ed-schritte-breit">' + S45 + '</ol>'
+        '<p class="pr-tipp">Mehrere Antworten sind möglich. <b>Prüfe</b> deine Begründung im Heft.</p></section>',
+
+        '<section class="pr-folie" aria-label="Exit-Ticket und Tombola">' + kopfzeile("Exit-Ticket", 2, "allein") +
         '<h2>Zurück zu unserer Frage</h2><p class="pr-leitfrage" data-leitfrage>Hier steht eure Frage aus dem Anfang der Stunde.</p>'
         '<div class="ed-exit"><div>'
-        + auftrag(1, "<b>Vervollständige</b> den Satz auf deinem Los. Schreibe deinen Namen dazu.", "●●○ F") +
-        '<div class="ed-los"><p>Ich empfehle für 50 kg am ehesten <i></i>,</p><p>weil <i class="lang"></i>.</p><p>Name: <i></i></p><p>Tombola: 1) <i class="kurz"></i> mg 2) <i class="kurz"></i> mg 3) <i class="kurz"></i> mg</p></div></div>'
+        + auftrag(1, "<b>Vervollständige</b> den Satz auf deinem Los. Schreibe deinen Namen dazu.", "●●○ F–G") +
+        '<div class="ed-los"><p>Für Fall A empfehle ich am ehesten <i></i>,</p><p>weil <i class="lang"></i>.</p><p>Name: <i></i></p><p>Tombola: 1) <i class="kurz"></i> mg 2) <i class="kurz"></i> mg 3) <i class="kurz"></i> mg</p></div></div>'
         '<div class="pr-hilfe ed-tombola"><p><b>Tombola</b> (freiwillig): <b>Schätze</b> und schreibe die Zahlen auf dein Los.</p><ol class="ed-tfragen">'
         + "".join('<li>' + e(t["frage"]) + '</li>' for t in TOMBOLA_FRAGEN) +
         '</ol><p>Behalte dein Los in der Hand. Getrunken wird zu Hause, nicht in der Schule.</p></div></div></section>',
@@ -203,6 +251,14 @@ def folien(bild):
 
 STIL = """<style>
 /* Nur für diese Stunde. Farben aus garden.css. */
+.ed-zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:44px;align-items:start}
+.ed-zwei .ed-m2{margin:0 0 10px}
+.ed-formel{display:inline-block;border:2px solid var(--color-ink);padding:6px 14px;font-weight:700;margin:4px 0 12px}
+.ed-fall{border-left:6px solid var(--color-accent);padding:4px 0 4px 16px;margin:0 0 22px}
+.ed-aufgaben .pr-auftrag{margin-bottom:10px}
+.ed-aufgaben .pr-niveau{display:inline;margin-left:10px;white-space:nowrap}
+.ed-schritte-breit{max-width:1000px}
+.ed-schritte-breit .pr-schritt{font-size:24px}
 .ed-arbeit{display:grid;grid-template-columns:560px minmax(0,1fr);grid-gap:40px;align-items:start}
 .ed-mk{margin:0 0 6px;font-family:var(--font-display);font-size:24px;color:var(--fach)}
 .ed-m1{font-size:22px;margin:0}
@@ -221,6 +277,7 @@ STIL = """<style>
 .ed-bk{fill:var(--color-accent)}
 .ed-bk.ed-ueber{fill:var(--color-ink)}
 .ed-grenze{stroke:var(--color-ink);stroke-width:3;stroke-dasharray:10 7}
+.ed-grenze-rot{stroke:#B2182B;stroke-width:5;stroke-dasharray:none}
 .ed-exit{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-gap:40px;align-items:start;margin-top:10px}
 .ed-los{border:2px dashed var(--color-ink);padding:14px 20px;font-size:24px;line-height:1.5;margin-top:10px}
 .ed-los p{margin:0 0 8px}
@@ -303,7 +360,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var anzahl = q("[data-anzahl]"), preise = q("[data-preise]"), gezogen = q("[data-gezogen]"), ziehen = q("[data-ziehen]");
   var trBild = q("[data-tr-bild]"), reiter = f.querySelectorAll("[data-runde]");
   var ruhig = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var stufe = -1, belegt = false, ton = null, konf = null, n = 4, k = 1;
+  var stufe = -1, belegt = false, ton = null, konf = null, n = 4, k = 3;
   var START = "<b>Alle, die mitmachen: Steht auf</b> und haltet euer Los in der Hand. Wer nicht mitmacht, schaut zu.";
   function sag(t, c) { ansage.className = "ed-ansage" + (c ? " " + c : ""); ansage.innerHTML = t; }
   function audio() { try { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; ton = ton || new AC(); if (ton.resume) ton.resume(); return ton; } catch (e) { return null; } }
