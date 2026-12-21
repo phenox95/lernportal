@@ -1,85 +1,66 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Stundenkalender: Was war in meiner Lerngruppe wann dran? – Lernportal.">
-  <link rel="icon" href="../assets/favicon/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="../assets/favicon/favicon.ico" sizes="48x48">
-  <link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
-  <link rel="manifest" href="../manifest.json">
-  <title>Kalender – Lernportal</title>
-  <link rel="stylesheet" href="../assets/css/styles.css">
-  <link rel="stylesheet" href="../assets/css/kalender.css">
-  <script src="../assets/js/prefs.js"></script>
-  <script src="../assets/js/nav.js" defer></script>
-  <script src="../assets/js/kalender.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalender</title>
+<meta name="description" content="Was war in deiner Lerngruppe dran? Wähle deine Gruppe und tippe auf einen Tag.">
+<link rel="preload" href="../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/garden/garden.css">
+<script src="../assets/garden/garden.js"></script>
 </head>
-<body data-page="kalender" data-root="../">
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href=".././" aria-label="Lernportal Startseite"><span class="brand-dot" aria-hidden="true"></span>Lernportal</a>
-      <nav class="top-nav" aria-label="Hauptnavigation">
-        <a href="../biologie/">Biologie</a>
-        <a href="../geografie/">Geografie</a>
-        <a href="../alle/">Alle Materialien</a>
-        <a href="../fakten/">Fakten-Check</a>
-        <a href="../kalender/" aria-current="page">Kalender</a>
-        <a href="../begriffe/">Begriffe</a>
-        <a href="../bne/">Nachhaltigkeit</a>
-        <a href="../nachrichten/">Nachrichten</a>
-        <a href="../hilfe/">Hilfe</a>
-      </nav>
-      <div class="header-tools" id="prefs-slot"></div>
-    </div>
-  </header>
-
-  <main>
-    <section class="fach-intro">
-      <div class="wrap">
-        <p class="eyebrow">Stundenkalender</p>
-        <h1 class="title">Kalender</h1>
-        <p class="lead">Hier siehst du, was in deiner Lerngruppe wann dran war. Wähle zuerst deine Gruppe.</p>
-      </div>
-    </section>
-    <div class="wrap kal">
-      <noscript><p class="empty-message">Diese Seite braucht JavaScript. Bitte aktiviere es im Browser.</p></noscript>
-      <div class="kal-gruppe">
-        <label for="kal-gruppe">Meine Lerngruppe</label>
-        <select id="kal-gruppe" aria-describedby="kal-naechste"></select>
-      </div>
-      <p class="kal-naechste" id="kal-naechste" aria-live="polite"></p>
-      <p class="kal-naechste kal-ferien" id="kal-ferien"></p>
-
-      <section aria-labelledby="kal-monat">
-        <div class="kal-kopf">
-          <button type="button" class="kal-pfeil" id="kal-zurueck" aria-label="Voriger Monat">‹</button>
-          <h2 id="kal-monat" aria-live="polite"></h2>
-          <button type="button" class="kal-pfeil" id="kal-weiter" aria-label="Nächster Monat">›</button>
-          <button type="button" class="kal-heute" id="kal-heute">Heute</button>
-        </div>
-        <div class="kal-raster" id="kal-raster" role="grid" aria-labelledby="kal-monat"></div>
-        <p class="kal-legende"><span class="kal-punkt kal-unterricht" aria-hidden="true"></span> Unterricht <span class="kal-punkt kal-eintrag" aria-hidden="true"></span> Eintrag vorhanden <span class="kal-punkt kal-sw-ferien" aria-hidden="true"></span> Ferien <span class="kal-punkt kal-sw-frei" aria-hidden="true"></span> Feiertag oder unterrichtsfrei</p>
-      </section>
-
-      <section class="kal-tag" id="kal-tag" aria-live="polite" aria-labelledby="kal-tag-titel">
-        <h2 id="kal-tag-titel">Tag wählen</h2>
-        <div id="kal-tag-inhalt"><p class="hint">Tippe im Kalender auf einen Tag.</p></div>
-      </section>
-
-      <section aria-labelledby="kal-liste-titel">
-        <h2 id="kal-liste-titel">Was war dran?</h2>
-        <div id="kal-liste"><p class="loading-message">Kalender wird geladen …</p></div>
-      </section>
-    </div>
-  </main>
-
-  <div class="wrap">
-    <footer class="site-footer">
-      <span>Lernportal · Biologie &amp; Geografie · © <span id="year"></span></span>
-      <span class="footer-links"><a href="../hilfe/">Hilfe</a><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></span>
-    </footer>
+<body data-root="../">
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="../">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="../">Start</a><a href="../biologie/">Biologie</a><a href="../geografie/">Geografie</a><a href="../alle/">Material</a><a href="../bne/">Nachhaltigkeit</a><a href="../nachrichten/">Nachrichten</a><a href="../begriffe/">Begriffe</a><a href="../kalender/" aria-current="page">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
   </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="../">Start</a></li><li><a href="../biologie/">Biologie</a></li><li><a href="../geografie/">Geografie</a></li><li><a href="../alle/">Material</a></li><li><a href="../bne/">Nachhaltigkeit</a></li><li><a href="../nachrichten/">Nachrichten</a></li><li><a href="../begriffe/">Begriffe</a></li><li><a href="../kalender/">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" class="kal-g" data-fach="">
+<section class="titel rahmen" aria-labelledby="h-kal">
+  <div class="titel-text">
+    <div><h1 id="h-kal">Kalender</h1>
+      <p class="lead" style="margin-top:1.25rem">Hier siehst du, was in deiner Lerngruppe wann dran war. Gefehlt? Dann holst du es hier nach.</p></div>
+    <div class="kal-g-wahl"><label for="kal-gruppe"><b>Meine Lerngruppe</b></label>
+      <select id="kal-gruppe" class="kal-g-select"></select>
+      <p class="kal-g-naechste" id="kal-naechste" aria-live="polite"></p>
+      <p class="klein neben" id="kal-ferien"></p></div>
+  </div>
+</section>
+<noscript><p class="rahmen">Diese Seite braucht JavaScript.</p></noscript>
+<section class="abschnitt rahmen kal-g-raster-teil" aria-labelledby="kal-monat">
+  <div class="kal-g-monat">
+    <div class="kal-g-kopf"><h2 id="kal-monat">Monat</h2>
+      <p class="kal-g-blaettern"><button type="button" class="kal-g-pfeil" id="kal-zurueck" aria-label="Voriger Monat"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button type="button" class="knopf" id="kal-heute">Heute</button>
+      <button type="button" class="kal-g-pfeil" id="kal-weiter" aria-label="Nächster Monat"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></p></div>
+    <div class="kal-g-raster" id="kal-raster" role="grid" aria-labelledby="kal-monat"></div>
+    <ul class="kal-g-legende klein" aria-label="Legende">
+      <li><span class="kal-g-l unterricht"></span>Unterricht</li><li><span class="kal-g-l eintrag">●</span>Es ist etwas eingetragen</li>
+      <li><span class="kal-g-l ferien"></span>Ferien</li><li><span class="kal-g-l frei"></span>Feiertag oder unterrichtsfrei</li></ul>
+  </div>
+  <div class="kal-g-tag"><h2 id="kal-tag-titel">Tag wählen</h2><div id="kal-tag-inhalt" aria-live="polite"><p class="klein neben">Tippe im Kalender auf einen Tag.</p></div></div>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-liste">
+  <div class="abschnitt-kopf"><h2 id="h-liste">Was war dran?</h2><p class="mass">Alles, was in deiner Gruppe eingetragen ist. Das Neueste steht oben.</p></div>
+  <div id="kal-liste" class="kal-g-liste"></div>
+  <p class="klein neben">Ferien und freie Tage: Senatsverwaltung für Bildung, Jugend und Familie Berlin. Gemerkt wird nur deine Lerngruppe, auf diesem Gerät.</p>
+</section>
+</main>
+<script src="../assets/garden/kalender.js" defer></script>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="../stunden/">Alle Stunden</a></li><li><a href="../alle/">Alle Materialien</a></li><li><a href="../werkzeuge/karteikasten/">Karteikasten</a></li><li><a href="../labor/begriffe-sprachen/">Begriffe in Familiensprachen</a></li><li><a href="../suchsel/">Suchsel</a></li><li><a href="../labor/">Labor</a></li></ul>
+    <ul class="klein"><li><a href="../hilfe/">Hilfe</a></li><li><a href="../fuer-lehrkraefte/">Für Lehrkräfte</a></li><li><a href="../werkzeuge/quellenblatt/">Quellenblatt</a></li><li><a href="../impressum/">Impressum</a></li><li><a href="../datenschutz/">Datenschutz</a></li><li><a href="../assets/garden/LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
 </body>
 </html>

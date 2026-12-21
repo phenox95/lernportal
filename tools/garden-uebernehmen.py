@@ -42,6 +42,58 @@ UEBUNGEN = ("b9-nervensystem-sinnesorgane-uebung b9-nervensystem-lernlandkarte b
             "b9-nervensystem-synapse-stoffe b10-genetik-hundezuchtverein-muenzwurf g7-risikoraeume-lerncheck-uebung "
             "g8-migration-mystery-familien g9-klimawandel-klima-info g9-ressourcen-e-fuels-uebung "
             "g9-ressourcen-lerncheck-faelle-uebung g9-ressourcen-lerncheck-lek-uebung").split()
+# Etappe 6: Seiten, die eine bestehende Portalseite an derselben Adresse ersetzen. Ihre Daten kommen live
+# (siehe skript_anpassen und LIVE), eingefrorene Daten aus dem Entwurf werden entfernt.
+SEITEN["kalender.html"] = "kalender/"
+# Seiten mit Live-Daten: (Muster, Ersatz) entfernt die im Entwurf eingefrorenen Inhalte. "live" setzt <body data-live>,
+# dann lädt assets/garden/live.js die JSON-Dateien und danach das Bedienskript der Seite.
+LIVE = {
+    "kalender.html": {"weg": [(r'<script type="application/json" id="kal-daten">.*?</script>\n?', "")]},
+    "nachrichten.html": {"live": "nachrichten.js", "weg": [
+        (r'(<h2 id="h-neu">Neueste Meldung</h2></div>\n)  <article [^\n]*\n', r'\1  <div id="n-neu"><p class="klein neben">Die Meldungen werden geladen …</p></div>\n'),
+        (r'<div id="n-liste">[^\n]*</div>\n', '<div id="n-liste"></div>\n'),
+        # Themenarchiv (Fragen der Woche) wie bisher auf nachrichten/, Adresse #archiv
+        (r'(<p class="klein neben">Es erscheinen nur Quellen[^\n]*\n</section>\n)',
+         r'\1<section class="abschnitt rahmen" id="archiv" aria-labelledby="h-archiv">\n'
+         r'  <div class="abschnitt-kopf"><h2 id="h-archiv">Themenarchiv</h2><p class="mass">Alle Fragen der Woche bis heute. '
+         r'Tippe auf eine Frage. Dann siehst du Bild, Erklärung und Material.</p></div>\n'
+         r'  <ul class="bne-mats" id="n-archiv"></ul>\n</section>\n')]},
+    "fakten.html": {"live": "fakten.js", "weg": [
+        (r'<div class="f-themen" role="group" aria-label="Thema wählen">[^\n]*</div>\n((?:  <p class="klein neben f-hinweis"[^\n]*\n)*)',
+         '<div class="f-themen" role="group" aria-label="Thema wählen" id="f-themen"></div>\n  <div id="f-hinweise"></div>\n'),
+        (r'<div class="f-karten" id="f-karten">[^\n]*</div>\n', '<div class="f-karten" id="f-karten"><p class="klein neben">Die Aussagen werden geladen …</p></div>\n'
+         '  <div id="f-material"></div>\n'),
+        (r'(<select id="f-wahl">)<option value="">Meldung wählen</option>.*?</select>', r'\1<option value="">Meldung wählen</option></select>')]},
+    "bne.html": {"live": "bne.js", "weg": []},
+    "suchsel.html": {"live": "suchsel.js", "weg": [
+        (r'(<p class="klein neben" id="su-zahl" aria-live="polite">)\d+ Suchsel</p>\n  <section class="su-g-fach"[^\n]*\n',
+         r'\1Die Suchsel werden geladen …</p>\n  <div id="su-gruppen"></div>\n'),
+        (r'<script type="application/json" id="su-daten">.*?</script>\n', "")]},
+    "begriffe.html": {"live": "begriffe.js", "weg": [
+        (r'<p class="bg-zahlen klein">[^\n]*</p>', '<p class="bg-zahlen klein" id="bg-zahlen"></p>'),
+        (r'(<nav class="bg-leiste" id="bg-leiste-az" aria-label="Buchstaben">)[^\n]*(</nav>)', r'\1\2'),
+        (r'(<nav class="bg-leiste bg-leiste-thema" id="bg-leiste-thema" aria-label="Themen">)[^\n]*(</nav>)', r'\1\2'),
+        (r'(<div class="bg-ansicht-az" id="bg-az">)[^\n]*\n', r'\1</div>\n'),
+        (r'(<p><button type="button" class="knopf" id="bg-u-schliessen">Übung beenden</button></p></section>)[^\n]*\n', r'\1</div>\n')]},
+    # Neue Adresse stunden/ (bisher keine Seite dafür), Stunde per Anker stunden/#b9-gesundheit-allergie
+    "stunde.html": {"live": "stunde.js", "name": "stunden", "weg": [
+        (r'<p class="klein">\d+ Stunden, davon \d+ mit Präsentation\.[^<]*</p>', '<p class="klein" id="sd-zahlen"></p>'),
+        (r'<div class="sd-gruppen">[^\n]*</div>\n', '<div class="sd-gruppen" id="sd-gruppen"><p class="klein neben">Die Stunden werden geladen …</p></div>\n'),
+        (r'<div class="sd-details">\n.*?\n</div>\n</main>', '<div class="sd-details" id="sd-details"></div>\n</main>')]},
+    # Do Now und Karteikasten: Begriffe je Stunde live statt daten/stunden-begriffe.js (Schnappschuss im Entwurf)
+    "lehrkraft.html": {"live": "lehrkraft.js", "name": "stundenbegriffe", "weg": [
+        (r'<script src="daten/stunden-begriffe.js"></script>\n', ""),
+        (r'\s*<li><a href="stunde-allergie.html">.*?</li>', "")]},
+    "karteikasten.html": {"live": "werkzeuge-mehr.js", "name": "stundenbegriffe", "weg": [
+        (r'<script src="daten/stunden-begriffe.js" defer></script>\n', "")]},
+}
+for _s in ("nachrichten", "fakten", "bne", "suchsel", "begriffe"):
+    SEITEN[_s + ".html"] = _s + "/"
+SEITEN["stunde.html"] = "stunden/"
+# Öffentliche Lehrkraft-Seite (Do Now, QR, Ablauf-Werkzeuge). lehrkraft/ bleibt der geschützte Bereich mit Passwort.
+SEITEN["lehrkraft.html"] = "fuer-lehrkraefte/"
+# Wie die bisherigen Seiten an diesen Adressen auffindbar (ohne noindex); Suchsel war schon vorher noindex
+AUFFINDBAR = ("kalender/", "nachrichten/", "fakten/", "bne/", "begriffe/", "stunden/", "fuer-lehrkraefte/")
 for _k in UEBUNGEN:
     SEITEN["uebung-%s.html" % _k] = "uebungen/%s/" % _k
 for _n in ("farbmesser hoerbereich kompass schatten seismograph rueckkanal papierkarten planspiel zaehlbogen mystery "
@@ -106,18 +158,21 @@ UEBERSICHT = [
 
 # Skripte, die nach assets/garden/ kommen (Entwurfsname -> Portalname)
 SKRIPTE = {"werkzeuge.js": "werkzeuge.js", "werkzeuge-mehr.js": "werkzeuge-mehr.js",
-           "film.js": "film.js", "erde.js": "erde.js"}
+           "film.js": "film.js", "erde.js": "erde.js", "kalender.js": "kalender.js",
+           "nachrichten.js": "nachrichten.js", "fakten.js": "fakten.js", "bne.js": "bne.js",
+           "suchsel.js": "suchsel.js", "begriffe.js": "begriffe.js", "stunde.js": "stunde.js", "lehrkraft.js": "lehrkraft.js"}
 
 # Entwurfsseiten, die (noch) nicht übernommen sind -> bestehende Portalseite
 GEGENSTUECK = {
     "index.html": "", "biologie.html": "biologie/", "geografie.html": "geografie/",
-    "materialien.html": "alle/", "stunde.html": "alle/", "bne.html": "bne/",
-    "nachrichten.html": "nachrichten/", "begriffe.html": "begriffe/", "kalender.html": "kalender/",
+    "materialien.html": "alle/", "bne.html": "bne/",
+    "kalender.html": "kalender/",
     "hilfe.html": "hilfe/", "impressum.html": "impressum/", "datenschutz.html": "datenschutz/",
-    "lehrkraft.html": "lehrkraft/", "suchsel.html": "suchsel/", "labor.html": "labor/",
+    "lehrkraft.html": "lehrkraft/", "labor.html": "labor/",
     "fakten.html": "fakten/",
     "sprachen.html": "labor/begriffe-sprachen/", "LIZENZEN.md": "assets/garden/LIZENZEN.md",
     "werkzeug-erdbeben.html": "labor/erdbeben/",
+    "stunde-allergie.html": "biologie/klasse-9/gesundheit/allergie/",
 }
 
 # Dateien im Entwurf -> Portal
@@ -137,7 +192,6 @@ DATEIEN = {
     "portal/lernmodul.js": "assets/js/lernmodul.js",
     "portal/beschriften.js": "assets/js/beschriften.js",
     "portal/schrittfilm.js": "assets/js/schrittfilm.js",
-    "daten/stunden-begriffe.js": "assets/garden/daten/stunden-begriffe.js",
 }
 # Entwurfsdateien, die so wie sie sind nach assets/garden/ kommen
 for _c in ("material.css", "lernmodul.css", "schrittfilm.css", "beschriften.css"):
@@ -149,9 +203,10 @@ KOPIEN = {"uebung-haut.css": "assets/garden/uebung-haut.css",
           "portal/schrittfilm.css": "assets/garden/portal/schrittfilm.css",
           "portal/beschriften.css": "assets/garden/portal/beschriften.css",
           "labor-haut.css": "assets/garden/labor-haut.css",
-          "daten/stunden-begriffe.js": "assets/garden/daten/stunden-begriffe.js"}
+}
 for _e, _p in SKRIPTE.items():
     DATEIEN[_e] = "assets/garden/" + _p
+DATEIEN["live.js"] = "assets/garden/live.js"  # im Portal geschrieben (Etappe 6), nicht aus dem Entwurf
 
 PORTAL_URL = "https://phenox95.github.io/lernportal/"
 # Etappe 5 (Felix' Ja am 21.12.2026): neue Seiten sind verlinkt, alte Labor- und Übungsadressen leiten weiter.
@@ -308,7 +363,7 @@ def umbiegen(html, ort):
     html = re.sub(r"inset:(\d+%)", r"top:\1;right:\1;bottom:\1;left:\1", html)
     html = re.sub(r'<p class="hinweis">Entwurf 5[^<]*</p>\n?', "", html)
     html = html.replace(" (Entwurf 5)</title>", "</title>")
-    if VERLINKT and ort.startswith(("uebungen/", "filme/")):
+    if VERLINKT and (ort.startswith(("uebungen/", "filme/")) or ort in AUFFINDBAR):
         # Die bisherigen Übungsseiten waren auffindbar, ihre neuen Fassungen sollen es auch sein (Labor-Werkzeuge bleiben noindex)
         html = re.sub(r'<meta name="robots" content="noindex">\n?', "", html)
     if VERLINKT:
@@ -325,7 +380,60 @@ def umbiegen(html, ort):
     return html
 
 
-def skript_anpassen(js):
+KALENDER_LADEN = r"""  /* Portal-Fassung: Daten live aus kalender.json und projects.json (wie bisher assets/js/kalender.js), nichts eingefroren */
+  var ROOT = document.body.getAttribute("data-root") || "../";
+  var sicher = function (p) { return typeof p === "string" && /^[a-z0-9][a-z0-9\-_\/]*\/$/i.test(p) && p.indexOf("..") < 0 ? p : ""; };
+  function holen(u, fertig, fehler) {
+    var x = new XMLHttpRequest();
+    x.open("GET", ROOT + u);
+    x.onload = function () {
+      if (x.status < 200 || x.status >= 300) return fehler();
+      var d; try { d = JSON.parse(x.responseText); } catch (e) { return fehler(); }
+      fertig(d);
+    };
+    x.onerror = fehler;
+    x.send();
+  }
+  function stundenTitel(t) {
+    ["Die Zelle – ", "Gesundheit – Krankheit – ", "Der Hundezuchtverein – "].forEach(function (w) { if (t.indexOf(w) === 0) t = t.slice(w.length); });
+    return t.replace(/ – /g, ": ").replace(/^Stunde \d+: /, "");
+  }
+  function laden(weiter) {
+    var fehler = function () { var z = $("kal-naechste"); if (z) z.textContent = "Der Kalender konnte gerade nicht geladen werden. Lade die Seite später noch einmal."; };
+    holen("kalender.json", function (kal) {
+      holen("projects.json", function (proj) {
+        proj = Object.prototype.toString.call(proj) === "[object Array]" ? proj : (proj.projects || []);
+        var material = {};
+        proj.forEach(function (p) {
+          var pfad = sicher(p.path);
+          if (!pfad) return;
+          material[pfad] = { t: stundenTitel(p.title || ""), art: p.type || "", url: ROOT + pfad,
+            lesen: /pr[äa]sentation/i.test(p.type || "") ? ROOT + pfad + "?ansicht=lesen" : "" };
+        });
+        weiter({ lerngruppen: kal.lerngruppen || [], eintraege: kal.eintraege || [], frei: kal.frei || [], material: material });
+      }, fehler);
+    }, fehler);
+  }
+"""
+
+
+def skript_anpassen(js, name=""):
+    js = js.replace(": Lernportal (Entwurf 5)", ": Lernportal")
+    if name == "kalender.js":
+        alt = """  var quelle = $("kal-daten");
+  if (!quelle) return;
+  var daten = JSON.parse(quelle.textContent);
+"""
+        assert alt in js, "kalender.js: Datenblock nicht gefunden"
+        js = js.replace(alt, KALENDER_LADEN + "  laden(function (daten) {\n", 1)
+        js = js.rstrip()
+        assert js.endswith("})();")
+        js = js[:-len("})();")] + "  });\n})();\n"
+        z = """      if (m.art) k.appendChild(neu("p", "kal-g-art klein neben", m.art));"""
+        assert z in js
+        js = js.replace(z, z + """
+      if (m.lesen) { var lp = neu("p", "kal-g-art klein"), l = neu("a", "", "Nachlesen"); l.href = m.lesen; lp.appendChild(l); k.appendChild(lp); }""")
+        js = js.replace("Daten stehen in #kal-daten (aus kalender.json und projects.json).", "Daten live aus kalender.json und projects.json.")
     js = js.replace("/* Entwurf 5 Garden:", "/* Garden (Portal-Fassung aus Entwurf 5, geschrieben von tools/garden-uebernehmen.py):", 1)
     # Daten liegen im Portal in daten/ an der Wurzel; Pfad relativ zum Skript (assets/garden/)
     js = js.replace('x.open("GET", "daten/erdbeben.json");',
@@ -553,7 +661,7 @@ def main():
     if "--pruefen" in sys.argv:
         sys.exit(1 if pruefen() else 0)
     for e, p in SKRIPTE.items():
-        js = skript_anpassen(git_show(e))
+        js = skript_anpassen(git_show(e), e)
         open(os.path.join(WURZEL, "assets/garden", p), "w", encoding="utf-8").write(js)
         print("Skript", p)
     for e, p in KOPIEN.items():
@@ -563,6 +671,18 @@ def main():
     for e, ort in SEITEN.items():
         os.makedirs(os.path.join(WURZEL, ort), exist_ok=True)
         html = git_show(e)
+        if e in LIVE:
+            regel = LIVE[e]
+            for muster, ersatz in regel["weg"]:
+                html, n = re.subn(muster, ersatz, html, count=1, flags=re.S)
+                assert n == 1, e + ": eingefrorene Inhalte nicht gefunden: " + muster[:60]
+            body = '<body data-root="%s"' % ("../" * ort.count("/"))
+            if regel.get("live"):
+                body += ' data-live="%s"' % regel.get("name", regel["live"][:-3])
+                html, n = re.subn(r'<script src="%s" defer></script>' % re.escape(regel["live"]),
+                                  '<script src="live.js" data-danach="%s" defer></script>' % regel["live"], html)
+                assert n == 1, e + ": Bedienskript nicht gefunden"
+            html = html.replace("<body>", body + ">", 1)
         if e.startswith("uebung-"):
             html = relativ_aufloesen(html, uebungen()[e[len("uebung-"):-len(".html")]]["pfad"])
             html = stile_begrenzen(html)
