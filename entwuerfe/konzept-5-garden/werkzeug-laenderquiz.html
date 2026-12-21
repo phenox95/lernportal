@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Länder-Quiz (Orientieren) (Entwurf 5)</title>
+<meta name="claude:search" content="Entwurf 5 für ein Lernportal Biologie und Geografie, Klasse 7 bis 10, im Hallmark-Theme Garden: Vollkorn-Überschriften, Andika-Fließtext, ein Foto mit Wald und Gletscher, zwei Einstiege, Fragen aus dem Unterricht, Lernmodule, Klimastreifen, Lesemodus.">
+<meta name="description" content="Wo liegt Polen, wo Syrien, wo Ghana? Finde die Länder auf der Karte.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="schrift/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="garden.css">
+<script src="garden.js"></script>
+<style>
+/* labor/labor.css aus dem Portal, auf .lab-portal begrenzt */
+.lab-portal{--dk:#0B4F3C;--g:#0F6E56;--mint:#E8F3EC;--y:#F4B400;--b:#1F6BA5;--ink:#1A2B24;--grey:#5B6A63;--bg:#fff}.lab-portal *{box-sizing:border-box}.lab-portal{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Andika,Verdana,system-ui,sans-serif}.lab-portal{max-width:980px;margin:0 auto;padding:20px 16px 60px}.lab-portal h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:.3em 0 .4em;color:var(--dk)}.lab-portal h2{font-size:24px;margin:1.4em 0 .4em;color:var(--dk)}.lab-portal .zurueck{display:inline-block;min-height:44px;padding:10px 0;color:var(--g);font-weight:700}.lab-portal .kasten{background:var(--mint);border-radius:14px;padding:14px 18px;margin:12px 0}.lab-portal .kasten.warn{border-left:6px solid var(--y)}.lab-portal button,.lab-portal .b{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:12px;border:0;background:var(--g);color:#fff;cursor:pointer}.lab-portal button.sek{background:transparent;color:var(--g);border:2px solid var(--g)}.lab-portal button:focus-visible,.lab-portal a:focus-visible,.lab-portal input:focus-visible,.lab-portal select:focus-visible{outline:3px solid var(--y);outline-offset:2px}.lab-portal .material{border:2px solid var(--g);border-radius:14px;padding:14px 18px;margin:12px 0}.lab-portal .quelle{font-size:14px;color:var(--grey)}
+@media (prefers-reduced-motion:reduce){.lab-portal *{animation:none!important;transition:none!important}}
+
+.lab-portal #kf{border:2px solid var(--g);border-radius:14px;background:#cfe6f2;overflow:hidden}.lab-portal svg{display:block;width:100%;height:auto;max-height:62vh;touch-action:manipulation}.lab-portal path{fill:#e9e3d0;stroke:#6b6b5a;stroke-width:.12;vector-effect:non-scaling-stroke;cursor:pointer}.lab-portal path:hover{fill:#f4dd9a}.lab-portal path.ok{fill:#2a9d8f!important}.lab-portal path.bad{fill:#e76f51!important}.lab-portal path.ziel{fill:#F4B400!important;stroke:#000;stroke-width:2}.lab-portal .leiste{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.lab-portal select{font:inherit;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--g);background:var(--bg);color:var(--ink)}.lab-portal #frage{font-size:26px;font-weight:700;margin:10px 0}.lab-portal #opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}.lab-portal #opt button{background:transparent;color:var(--ink);border:2px solid var(--g)}.lab-portal .erg{font-size:22px}
+
+</style>
+<link rel="stylesheet" href="labor-haut.css">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<p class="hinweis">Entwurf 5 „Garden“. Ein Prototyp, nicht das echte Portal. Was noch nicht nachgebaut ist, öffnet das echte Portal.</p>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="index.html">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="index.html">Start</a><a href="biologie.html">Biologie</a><a href="geografie.html" aria-current="page">Geografie</a><a href="materialien.html">Material</a><a href="bne.html">Nachhaltigkeit</a><a href="nachrichten.html">Nachrichten</a><a href="begriffe.html">Begriffe</a><a href="kalender.html">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="index.html">Start</a></li><li><a href="biologie.html">Biologie</a></li><li><a href="geografie.html">Geografie</a></li><li><a href="materialien.html">Material</a></li><li><a href="bne.html">Nachhaltigkeit</a></li><li><a href="nachrichten.html">Nachrichten</a></li><li><a href="begriffe.html">Begriffe</a></li><li><a href="kalender.html">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" class="lab-w" data-werkzeug="laenderquiz">
+<section class="titel rahmen" aria-labelledby="h-wz">
+  <p class="klein neben"><a href="geografie.html">Geografie</a>, Quiz, Sich orientieren</p>
+  <div class="titel-text"><div><h1 id="h-wz">Länder-Quiz (Orientieren)</h1><p class="lead" style="margin-top:1.25rem">Wo liegt Polen, wo Syrien, wo Ghana? Finde die Länder auf der Karte.</p></div><aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so">So arbeitest du</b></p><p class="klein">Lies zuerst die Aufgabe im Kasten. Vermute, dann probiere aus. Die Seite rechnet nur auf deinem Gerät und speichert nichts.</p></aside></div>
+</section>
+<div class="lab-rahmen rahmen"><div class="lab-portal" data-fach="geo">
+<div class="kasten"><b>Sich orientieren, Stufe D bis E:</b> Länder finden und benennen. Die Karte liegt auf dem Gerät (keine Kartenkacheln aus dem Internet). Tipp für DaZ: Der gesuchte Name erscheint auch in der Familiensprache. Kleine Staaten fehlen in dieser Karte.</div>
+<div class="leiste">
+ <label for="reg"><b>Gebiet</b></label><select id="reg"><option value="eu">Europa</option><option value="af">Afrika</option><option value="as">Asien</option><option value="am">Amerika</option><option value="welt">Welt</option></select>
+ <label for="mod"><b>Aufgabe</b></label><select id="mod"><option value="klick">Land auf der Karte anklicken</option><option value="wahl">Markiertes Land benennen</option></select>
+ <label for="spr"><b>Zusätzlich in</b></label><select id="spr"><option value="">nur Deutsch</option><option value="ar">Arabisch</option><option value="tr">Türkisch</option><option value="uk">Ukrainisch</option><option value="ru">Russisch</option><option value="pl">Polnisch</option><option value="fa">Persisch</option><option value="en">Englisch</option></select>
+ <button type="button" id="go">Neues Spiel (10 Fragen)</button>
+</div>
+<p id="frage" aria-live="polite">Wähle Gebiet und Aufgabe, dann „Neues Spiel“.</p>
+<div id="opt"></div>
+<div id="kf"><svg id="sv" role="img" aria-label="Karte"></svg></div>
+<p id="erg" class="erg" aria-live="polite"></p>
+<p class="quelle" id="quelle"></p>
+<script>
+(function(){
+ var REG={eu:{k:['Europe'],b:[-25,34,45,72],c:.62},af:{k:['Africa'],b:[-20,-36,53,38],c:.95},as:{k:['Asia'],b:[25,-12,150,78],c:.7},am:{k:['North America','South America'],b:[-170,-57,-30,75],c:.8},welt:{k:null,b:[-180,-60,180,85],c:.8}};
+ var L=null,sv=document.getElementById('sv'),NS='http://www.w3.org/2000/svg',pfade=[],fragen,qi,punkte,ziel,reg;
+ function $(i){return document.getElementById(i)}
+ function bau(r){var R=REG[r],x0=R.b[0]*R.c,y0=-R.b[3],w=(R.b[2]-R.b[0])*R.c,h=R.b[3]-R.b[1];sv.setAttribute('viewBox',x0+' '+y0+' '+w+' '+h);sv.textContent='';pfade=[];
+  L.forEach(function(l,i){var inn=R.k?R.k.indexOf(l.k)>=0:true;var d='';l.r.forEach(function(ring){ring.forEach(function(p,j){d+=(j?'L':'M')+(p[0]*R.c).toFixed(2)+' '+(-p[1]).toFixed(2)});d+='Z'});
+   var p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.dataset.i=i;p.dataset.in=inn?1:0;if(!inn)p.style.opacity='.45';sv.appendChild(p);pfade[i]=p})}
+ function name(l,s){return l.n[s]||l.n.de}
+ function frageText(l){var s=$('spr').value,t=name(l,'de');if(s&&l.n[s])t+=' · '+(s==='ar'||s==='fa'?'\u2067'+l.n[s]+'\u2069':l.n[s]);return t}
+ function frag(){ziel=fragen[qi];[].forEach.call(sv.querySelectorAll('path'),function(p){p.classList.remove('ok','bad','ziel')});$('opt').textContent='';
+  if($('mod').value==='klick'){$('frage').textContent='Frage '+(qi+1)+' von 10: Finde '+frageText(L[ziel]);$('frage').lang='de'}
+  else{pfade[ziel].classList.add('ziel');$('frage').textContent='Frage '+(qi+1)+' von 10: Wie heißt das markierte Land?';
+   var pool=L.map(function(_,i){return i}).filter(function(i){return i!==ziel&&pfade[i].dataset.in==='1'}).sort(function(){return Math.random()-.5}).slice(0,3).concat(ziel).sort(function(){return Math.random()-.5});
+   pool.forEach(function(i){var b=document.createElement('button');b.type='button';b.textContent=name(L[i],'de');b.onclick=function(){antwort(i)};$('opt').appendChild(b)})}}
+ function antwort(i){if(i===undefined)return;if(i===ziel){punkte++;pfade[ziel].classList.add('ok')}else{if($('mod').value==='klick')pfade[i].classList.add('bad');pfade[ziel].classList.add('ok')}
+  [].forEach.call($('opt').children,function(b){b.disabled=true});$('frage').textContent=(i===ziel?'Richtig: ':'Gesucht war: ')+name(L[ziel],'de');
+  setTimeout(function(){qi++;if(qi<fragen.length)frag();else{$('frage').textContent='Fertig.';$('opt').textContent='';$('erg').textContent=punkte+' von '+fragen.length+' richtig.'}},1100)}
+ sv.addEventListener('click',function(e){if($('mod').value!=='klick'||!fragen||qi>=fragen.length||sv.querySelector('path.ok'))return;var p=e.target.closest('path');if(p&&p.dataset.in==='1')antwort(+p.dataset.i)});
+ $('go').onclick=function(){if(!L)return;reg=$('reg').value;bau(reg);var R=REG[reg];var pool=L.map(function(_,i){return i}).filter(function(i){return pfade[i].dataset.in==='1'&&(L[i].e||0)>1500000});
+  fragen=pool.sort(function(){return Math.random()-.5}).slice(0,10);qi=0;punkte=0;$('erg').textContent='';frag()};
+ $('reg').onchange=function(){if(L){bau($('reg').value);fragen=null;$('frage').textContent='Wähle die Aufgabe und starte ein neues Spiel.'}};
+ fetch('../../daten/laender.json').then(function(r){return r.json()}).then(function(d){L=d.laender;bau('eu');$('quelle').textContent='Quelle: '+d.quelle}).catch(function(){$('frage').textContent='Die Kartendaten konnten nicht geladen werden (über einen Server öffnen).'});
+})();
+</script>
+</div></div>
+<p class="rahmen klein neben lab-herkunft">Inhalt und Technik aus dem Labor im Portal: <a href="https://phenox95.github.io/lernportal/labor/laenderquiz/">Länder-Quiz (Orientieren) (Original)</a>.</p>
+</main>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="stunde.html">Alle Stunden</a></li><li><a href="materialien.html">Alle Materialien</a></li><li><a href="karteikasten.html">Karteikasten</a></li><li><a href="sprachen.html">Begriffe in Familiensprachen</a></li><li><a href="suchsel.html">Suchsel</a></li><li><a href="labor.html">Labor</a></li></ul>
+    <ul class="klein"><li><a href="hilfe.html">Hilfe</a></li><li><a href="lehrkraft.html">Für Lehrkräfte</a></li><li><a href="quellenblatt.html">Quellenblatt</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>

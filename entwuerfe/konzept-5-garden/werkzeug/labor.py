@@ -282,13 +282,16 @@ NACHGEBAUT = [("reaktion", "werkzeug-reaktion.html", "Biologie"), ("raeuber-beut
               ("kompass", "werkzeug-kompass.html", "Geografie, mit Sensor"), ("schatten", "werkzeug-schatten.html", "Geografie"),
               ("seismograph", "werkzeug-seismograph.html", "Geografie, mit Sensor"), ("zaehlbogen", "werkzeug-zaehlbogen.html", "Biologie, Ablauf"),
               ("mystery", "werkzeug-mystery.html", "Biologie, Ablauf"), ("rueckkanal", "werkzeug-rueckkanal.html", "Lehrkraft-Bereich, Ablauf"),
-              ("papierkarten", "werkzeug-papierkarten.html", "Lehrkraft-Bereich, Ablauf"), ("planspiel", "werkzeug-planspiel.html", "Lehrkraft-Bereich, Ablauf")]
-ZIELE = [
-    ("Kommt auf die Fachseiten", ["energiebilanz",
-                                  "klimaszenarien", "meeresspiegel", "wirkungsgefuege", "phet-selektion", "laenderquiz",
-                                  "meeresspiegel-karte", "strom", "warming", "streuplot", "vergleich"]),
-    ("Kommt in den Lehrkraft-Bereich", ["referentenansicht"]),
-]
+              ("papierkarten", "werkzeug-papierkarten.html", "Lehrkraft-Bereich, Ablauf"), ("planspiel", "werkzeug-planspiel.html", "Lehrkraft-Bereich, Ablauf"),
+              # vierte Runde (21.12.): Modelle, Daten, Karten; Referentenansicht steckt in praes-extra.js (Taste R)
+              ("energiebilanz", "werkzeug-energiebilanz.html", "Geografie, Modell"), ("klimaszenarien", "werkzeug-klimaszenarien.html", "Geografie, Modell"),
+              ("meeresspiegel", "werkzeug-meeresspiegel.html", "Geografie, Modell"), ("meeresspiegel-karte", "werkzeug-meeresspiegel-karte.html", "Geografie, Karte"),
+              ("wirkungsgefuege", "werkzeug-wirkungsgefuege.html", "Geografie"), ("phet-selektion", "werkzeug-phet-selektion.html", "Biologie, Simulation"),
+              ("laenderquiz", "werkzeug-laenderquiz.html", "Geografie, Quiz"), ("strom", "werkzeug-strom.html", "Geografie, Daten"),
+              ("warming", "werkzeug-warming.html", "Geografie"), ("streuplot", "werkzeug-streuplot.html", "Geografie, Daten"),
+              ("vergleich", "werkzeug-vergleich.html", "Baustein für alle Seiten"),
+              ("referentenansicht", "praesentation-allergie.html", "In jeder Präsentation (Taste R)")]
+ZIELE = []  # alles nachgebaut (21.12.)
 alle = [k for k, _, _ in NACHGEBAUT] + [k for _, ks in ZIELE for k in ks]
 fehlt = sorted(set(EINTRAEGE) - set(alle))
 if fehlt or len(alle) != len(set(alle)) or set(alle) - set(EINTRAEGE):
@@ -309,10 +312,10 @@ LAB = bauen.kopf("Labor", "Neue Werkzeuge im Test. Was fertig ist, zieht auf die
   <div class="abschnitt-kopf"><h2 id="h-neu">Schon im neuen Stil</h2><p class="mass">Fachwerkzeuge stehen auch auf den Fachseiten. Bausteine wie Vorlesen und Lesen gibt es auf jeder Seite.</p></div>
   <ul class="lab-g-liste">""" + neu + """</ul>
 </section>
-<section class="abschnitt rahmen" aria-labelledby="h-rest">
+""" + (("""<section class="abschnitt rahmen" aria-labelledby="h-rest">
   <div class="abschnitt-kopf"><h2 id="h-rest">Noch im alten Labor</h2><p class="mass">""" + str(len(alle) - len(NACHGEBAUT)) + """ Werkzeuge. Die Links führen ins echte Portal.</p></div>
   <div class="lab-g-ziele">""" + rest + """</div>
-</section>
+</section>""") if ZIELE else "") + """
 </main>
 """ + FUSS
 open(os.path.join(ENTWURF, "labor.html"), "w", encoding="utf-8").write(LAB)
@@ -332,7 +335,12 @@ WZ = (("werkzeug-reaktion.html", "Wie schnell reagierst du?", "Reaktionszeit zeh
       ("werkzeug-mystery.html", "Warum bleiben die Tomaten klein?", "Mystery: Karten ordnen, bis eine Erklärung entsteht.", "Biologie"),
       ("werkzeug-kompass.html", "Wo ist Norden?", "Das Handy als Kompass, Richtungen in der Schule bestimmen.", "Geografie"),
       ("werkzeug-schatten.html", "Wie lang ist dein Schatten?", "Sonnenhöhe ausrechnen und auf dem Schulhof nachmessen.", "Geografie"),
-      ("werkzeug-seismograph.html", "Handy als Seismograf", "Klopfen, stampfen, Kurven vergleichen.", "Geografie"))
+      ("werkzeug-seismograph.html", "Handy als Seismograf", "Klopfen, stampfen, Kurven vergleichen.", "Geografie"),
+      ("werkzeug-phet-selektion.html", "Warum ändert sich eine Population?", "Kaninchen, Wölfe und Schnee: natürliche Selektion in der Simulation.", "Biologie"),
+      ("werkzeug-meeresspiegel-karte.html", "Welche Küsten gehen unter?", "Meeresspiegel höher stellen, auf echten Höhendaten nachsehen.", "Geografie"),
+      ("werkzeug-strom.html", "Woher kommt der Strom nachts?", "Strommix in Deutschland, Stunde für Stunde.", "Geografie"),
+      ("werkzeug-energiebilanz.html", "Warum wird die Erde wärmer?", "Energie rein, Energie raus: ein einfaches Modell mit Reglern.", "Geografie"),
+      ("werkzeug-laenderquiz.html", "Wo liegt Ghana?", "Länder auf der Karte finden, Namen auch in der Familiensprache.", "Geografie"))
 for datei, fach in (("biologie.html", "Biologie"), ("geografie.html", "Geografie")):
     karten = "".join('<li><a class="lab-g-karte" href="%s"><span class="lab-g-titel">%s</span><span class="lab-g-text">%s</span></a></li>'
                      % (d, e(t), e(x)) for d, t, x, f in WZ if f == fach)

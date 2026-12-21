@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energiebilanz der Erde (Entwurf 5)</title>
+<meta name="claude:search" content="Entwurf 5 für ein Lernportal Biologie und Geografie, Klasse 7 bis 10, im Hallmark-Theme Garden: Vollkorn-Überschriften, Andika-Fließtext, ein Foto mit Wald und Gletscher, zwei Einstiege, Fragen aus dem Unterricht, Lernmodule, Klimastreifen, Lesemodus.">
+<meta name="description" content="Die Sonne schickt Energie, die Erde gibt Wärme ab. Was passiert mit der Temperatur, wenn mehr Eis da ist oder mehr CO₂?">
+<meta name="robots" content="noindex">
+<link rel="preload" href="schrift/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="garden.css">
+<script src="garden.js"></script>
+<style>
+/* labor/labor.css aus dem Portal, auf .lab-portal begrenzt */
+.lab-portal{--dk:#0B4F3C;--g:#0F6E56;--mint:#E8F3EC;--y:#F4B400;--b:#1F6BA5;--ink:#1A2B24;--grey:#5B6A63;--bg:#fff}.lab-portal *{box-sizing:border-box}.lab-portal{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Andika,Verdana,system-ui,sans-serif}.lab-portal{max-width:980px;margin:0 auto;padding:20px 16px 60px}.lab-portal h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:.3em 0 .4em;color:var(--dk)}.lab-portal h2{font-size:24px;margin:1.4em 0 .4em;color:var(--dk)}.lab-portal .zurueck{display:inline-block;min-height:44px;padding:10px 0;color:var(--g);font-weight:700}.lab-portal .kasten{background:var(--mint);border-radius:14px;padding:14px 18px;margin:12px 0}.lab-portal .kasten.warn{border-left:6px solid var(--y)}.lab-portal button,.lab-portal .b{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:12px;border:0;background:var(--g);color:#fff;cursor:pointer}.lab-portal button.sek{background:transparent;color:var(--g);border:2px solid var(--g)}.lab-portal button:focus-visible,.lab-portal a:focus-visible,.lab-portal input:focus-visible,.lab-portal select:focus-visible{outline:3px solid var(--y);outline-offset:2px}.lab-portal .material{border:2px solid var(--g);border-radius:14px;padding:14px 18px;margin:12px 0}.lab-portal .quelle{font-size:14px;color:var(--grey)}
+@media (prefers-reduced-motion:reduce){.lab-portal *{animation:none!important;transition:none!important}}
+
+.lab-portal .regler{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:12px 0}.lab-portal .regler label{display:block;font-weight:700}.lab-portal input[type=range]{width:100%}.lab-portal .erg{font-size:clamp(34px,8vw,56px);font-weight:700;color:var(--dk)}.lab-portal .tw{overflow-x:auto}.lab-portal table{border-collapse:collapse;width:100%;max-width:640px}.lab-portal th,.lab-portal td{padding:6px 10px;border-bottom:1px solid #8aa59a55;text-align:left}
+</style>
+<link rel="stylesheet" href="labor-haut.css">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<p class="hinweis">Entwurf 5 „Garden“. Ein Prototyp, nicht das echte Portal. Was noch nicht nachgebaut ist, öffnet das echte Portal.</p>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="index.html">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="index.html">Start</a><a href="biologie.html">Biologie</a><a href="geografie.html" aria-current="page">Geografie</a><a href="materialien.html">Material</a><a href="bne.html">Nachhaltigkeit</a><a href="nachrichten.html">Nachrichten</a><a href="begriffe.html">Begriffe</a><a href="kalender.html">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="index.html">Start</a></li><li><a href="biologie.html">Biologie</a></li><li><a href="geografie.html">Geografie</a></li><li><a href="materialien.html">Material</a></li><li><a href="bne.html">Nachhaltigkeit</a></li><li><a href="nachrichten.html">Nachrichten</a></li><li><a href="begriffe.html">Begriffe</a></li><li><a href="kalender.html">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" class="lab-w" data-werkzeug="energiebilanz">
+<section class="titel rahmen" aria-labelledby="h-wz">
+  <p class="klein neben"><a href="geografie.html">Geografie</a>, Modell, Klimawandel</p>
+  <div class="titel-text"><div><h1 id="h-wz">Energiebilanz der Erde</h1><p class="lead" style="margin-top:1.25rem">Die Sonne schickt Energie, die Erde gibt Wärme ab. Was passiert mit der Temperatur, wenn mehr Eis da ist oder mehr CO₂?</p></div><aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so">So arbeitest du</b></p><p class="klein">Lies zuerst die Aufgabe im Kasten. Vermute, dann probiere aus. Die Seite rechnet nur auf deinem Gerät und speichert nichts.</p></aside></div>
+</section>
+<div class="lab-rahmen rahmen"><div class="lab-portal" data-fach="geo">
+<div class="kasten"><b>Systeme erschließen (Modelle nutzen, Stufe F bis G):</b> <b>Sage vorher</b>, wie die Temperatur sich ändert, wenn die Erde mehr Sonnenlicht zurückwirft (z. B. mehr Eis) oder wenn die Atmosphäre mehr Wärme zurückhält (mehr Treibhausgase). <b>Verändere</b> die Regler, <b>beschreibe</b> die Wirkung und <b>erkläre</b> sie mit Energie, die ankommt und abgeht. <b>Beurteile</b> die Grenzen des Modells.</div>
+<div class="regler">
+<div><label for="a">Rückstrahlung der Erde (Albedo): <output id="ao"></output></label><input type="range" id="a" min="0.15" max="0.55" step="0.01" value="0.30"></div>
+<div><label for="e">Wärme, die die Atmosphäre zurückhält: <output id="eo"></output></label><input type="range" id="e" min="0.5" max="0.95" step="0.01" value="0.78"></div>
+<div><label for="s">Sonneneinstrahlung (W/m² am Rand der Atmosphäre): <output id="so"></output></label><input type="range" id="s" min="1300" max="1420" step="1" value="1361"></div>
+</div>
+<p>Mittlere Erdtemperatur im Modell:</p><p class="erg" id="T" aria-live="polite"></p>
+<div class="tw"><table><tbody>
+<tr><th>Absorbierte Sonnenenergie je m² Erdoberfläche (Mittel)</th><td id="in"></td></tr>
+<tr><th>Abgestrahlt ins Weltall (im Gleichgewicht gleich viel)</th><td id="out"></td></tr>
+<tr><th>Temperatur ohne Atmosphäre (Vergleich)</th><td id="T0"></td></tr></tbody></table></div>
+<div class="leiste" style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><button type="button" class="sek" id="r1">Ausgangslage</button><button type="button" class="sek" id="r2">Mehr Treibhausgase</button><button type="button" class="sek" id="r3">Mehr Eis (Albedo hoch)</button></div>
+<p class="kasten warn"><b>Modell (Ein-Schicht-Atmosphäre):</b> Die Erde nimmt Sonnenenergie auf und strahlt Wärme ab. Eine Schicht Atmosphäre hält einen Teil der Wärme zurück. Das Modell kennt keine Wolken, keine Meere, keine Jahreszeiten und keine Rückkopplungen und zeigt das Prinzip, nicht eine Vorhersage. Die Ausgangswerte (Albedo 0,30, Rückhalt 0,78) sind gerundete Näherungen, die ein Mittel von etwa 15 Grad Celsius ergeben.</p>
+<script>
+(function(){
+ function $(i){return document.getElementById(i)}
+ var SIG=5.670374e-8;function c(x){return String(Math.round(x*10)/10).replace('.',',')}
+ function rechne(){var a=+$('a').value,e=+$('e').value,S=+$('s').value;
+  var in_=S*(1-a)/4,T=Math.pow(in_/(SIG*(1-e/2)),0.25),T0=Math.pow(in_/SIG,0.25);
+  $('ao').textContent=String(a).replace('.',',');$('eo').textContent=String(e).replace('.',',');$('so').textContent=S;
+  $('T').textContent=c(T-273.15)+' °C';$('in').textContent=c(in_)+' W/m²';$('out').textContent=c(in_)+' W/m²';$('T0').textContent=c(T0-273.15)+' °C'}
+ ['a','e','s'].forEach(function(i){$(i).oninput=rechne});
+ function set(a,e,s){$('a').value=a;$('e').value=e;$('s').value=s;rechne()}
+ $('r1').onclick=function(){set(0.30,0.78,1361)};$('r2').onclick=function(){set(0.30,0.84,1361)};$('r3').onclick=function(){set(0.38,0.78,1361)};rechne();
+})();
+</script>
+</div></div>
+<p class="rahmen klein neben lab-herkunft">Inhalt und Technik aus dem Labor im Portal: <a href="https://phenox95.github.io/lernportal/labor/energiebilanz/">Energiebilanz der Erde (Original)</a>.</p>
+</main>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="stunde.html">Alle Stunden</a></li><li><a href="materialien.html">Alle Materialien</a></li><li><a href="karteikasten.html">Karteikasten</a></li><li><a href="sprachen.html">Begriffe in Familiensprachen</a></li><li><a href="suchsel.html">Suchsel</a></li><li><a href="labor.html">Labor</a></li></ul>
+    <ul class="klein"><li><a href="hilfe.html">Hilfe</a></li><li><a href="lehrkraft.html">Für Lehrkräfte</a></li><li><a href="quellenblatt.html">Quellenblatt</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>

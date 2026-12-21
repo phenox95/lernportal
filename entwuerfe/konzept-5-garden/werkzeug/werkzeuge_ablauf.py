@@ -44,7 +44,31 @@ WERKZEUGE = {
                    "Jede Gruppe zählt, was in ihrem Gebiet lebt. Die Klasse sieht die Summe aller Gruppen.", "bio"),
     "mystery": ("bio", '<a href="biologie.html">Biologie</a>, Ablauf-Werkzeug, Zusammenhänge erklären',
                 "Zwei Beete, gleiche Tomaten, aber nur in einem wachsen sie gut. Ordne die Karten so, dass eine Erklärung entsteht.", "bio"),
+    # vierte Runde (21.12. vormittags): Modelle, Daten, Karten
+    "energiebilanz": ("geo", '<a href="geografie.html">Geografie</a>, Modell, Klimawandel',
+                      "Die Sonne schickt Energie, die Erde gibt Wärme ab. Was passiert mit der Temperatur, wenn mehr Eis da ist oder mehr CO₂?", "geo"),
+    "klimaszenarien": ("geo", '<a href="geografie.html">Geografie</a>, Modell, Klimawandel',
+                       "Weniger Kohle, mehr Bäume, weniger Fleisch: Was senkt die Erwärmung am stärksten? Probiere es mit Reglern aus.", "geo"),
+    "meeresspiegel": ("geo", '<a href="geografie.html">Geografie</a>, Modell, Klimawandel und Risikoräume',
+                      "Wie viele Häuser stehen unter Wasser, wenn das Meer 1 Meter steigt? Das hängt von der Küste ab.", "geo"),
+    "meeresspiegel-karte": ("geo", '<a href="geografie.html">Geografie</a>, Karte, Klimawandel und Risikoräume',
+                            "Stell den Meeresspiegel höher und sieh auf echten Höhendaten, welche Küsten und Städte unter Wasser liegen.", "geo"),
+    "wirkungsgefuege": ("geo", '<a href="geografie.html">Geografie</a>, Werkzeug, Systeme erschließen',
+                        "Was hängt womit zusammen? Lege Kästen an, zieh Pfeile und finde Kreisläufe, die sich selbst verstärken.", "geo"),
+    "phet-selektion": ("bio", '<a href="biologie.html">Biologie</a>, Simulation, Evolution',
+                       "Weiße Kaninchen im Schnee, braune in der Wüste. Warum ändert sich eine Population? Probiere es in der Simulation aus.", "bio"),
+    "laenderquiz": ("geo", '<a href="geografie.html">Geografie</a>, Quiz, Sich orientieren',
+                    "Wo liegt Polen, wo Syrien, wo Ghana? Finde die Länder auf der Karte.", "geo"),
+    "strom": ("geo", '<a href="geografie.html">Geografie</a>, Daten, Ressourcen und Energie',
+              "Woher kommt unser Strom um 3 Uhr nachts? Und woher mittags? Echte Zahlen aus Deutschland, Stunde für Stunde.", "geo"),
+    "warming": ("geo", '<a href="geografie.html">Geografie</a>, Werkzeug, Darstellen',
+                "Ein Streifen pro Jahr, blau für kalt, rot für warm. Mach aus Zahlen ein Bild und prüfe, wie die Farben wirken.", "geo"),
+    "streuplot": ("geo", '<a href="geografie.html">Geografie</a>, Daten, Analysieren',
+                  "Jeder Punkt ist ein Land. Haben reiche Länder mehr CO₂ pro Kopf? Lies das Diagramm selbst.", "geo"),
+    "vergleich": ("geo", '<a href="geografie.html">Geografie</a>, Baustein, Bilder vergleichen',
+                  "Zwei Bilder vom gleichen Ort, ein Regler dazwischen. Was hat sich verändert?", "geo"),
 }
+ABLAUF = {"rueckkanal", "papierkarten", "planspiel", "zaehlbogen", "mystery"}
 SENSOR = {"farbmesser", "hoerbereich", "kompass", "schatten", "seismograph"}
 
 
@@ -111,7 +135,15 @@ def baue(name):
     # Skripte des Portals: qrcode.js liegt im Entwurf, jsQR in portal/
     rumpf = rumpf.replace('src="../../assets/js/qrcode.js"', 'src="qrcode.js"')
     rumpf = rumpf.replace('src="../../assets/js/vendor/jsQR.js"', 'src="portal/jsQR.js"')
-    rest = re.findall(r'(?:src|href)="(\.\./[^"]*)"', rumpf)
+    # weitere Bausteine aus assets/js kommen nach portal/ (Inhalt unverändert)
+    for js in set(re.findall(r'src="\.\./\.\./assets/js/([a-z0-9-]+\.js)"', rumpf)):
+        open(os.path.join(ENTWURF, "portal", js), "w", encoding="utf-8").write(git("assets/js/" + js))
+        rumpf = rumpf.replace('src="../../assets/js/%s"' % js, 'src="portal/%s"' % js)
+    # Verweise zwischen Laborseiten -> Garden-Seiten
+    rumpf = re.sub(r'href="\.\./([a-z-]+)/"', lambda m: 'href="werkzeug-%s.html"' % m.group(1) if m.group(1) in WERKZEUGE else m.group(0), rumpf)
+    rumpf = re.sub(r"'\.\./([a-z-]+)/#'", lambda m: "'werkzeug-%s.html#'" % m.group(1) if m.group(1) in WERKZEUGE else m.group(0), rumpf)
+    # Daten (../../daten/…) bleiben: Der Entwurf liegt wie labor/<name>/ zwei Ebenen unter der Wurzel des Repos.
+    rest = [r for r in re.findall(r'(?:src|href)="(\.\./[^"]*)"', rumpf) if not r.startswith("../../daten/")]
     if rest:
         raise SystemExit("%s: Pfad ins Portal nicht umgebogen: %s" % (name, rest))
     druck = "papierkarten" == name
@@ -130,7 +162,7 @@ def baue(name):
 </div></div>
 <p class="rahmen klein neben lab-herkunft">Inhalt und Technik aus dem Labor im Portal: <a href="%slabor/%s/">%s (Original)</a>.</p>
 </main>
-""" % (" lab-druck" if druck else "", name, "", ort, e(titel), lead, (SO_SENSOR % (GERAET[name], "" if name in ("hoerbereich", "schatten") else " Am besten geht es auf einem Handy oder Tablet.")) if name in SENSOR else SO_ABLAUF, fach, rumpf.strip(),
+""" % (" lab-druck" if druck else "", name, "", ort, e(titel), lead, (SO_SENSOR % (GERAET[name], "" if name in ("hoerbereich", "schatten") else " Am besten geht es auf einem Handy oder Tablet.")) if name in SENSOR else (SO_ABLAUF if name in ABLAUF else SO_MODELL), fach, rumpf.strip(),
        PORTAL, name, e(titel))
     seite += FUSS
     open(os.path.join(ENTWURF, "werkzeug-%s.html" % name), "w", encoding="utf-8").write(seite)
@@ -147,6 +179,9 @@ SO_SENSOR = ('<aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so"
 SO_ABLAUF = ('<aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so">So arbeitet ihr</b></p>'
              '<p class="klein">Keine Konten, keine Namen. Ergebnisse stecken nur im QR-Code oder bleiben auf dem Gerät der Lehrkraft. '
              'Die Kamera startet erst nach Antippen und speichert kein Bild.</p></aside>')
+
+SO_MODELL = ('<aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so">So arbeitest du</b></p>'
+             '<p class="klein">Lies zuerst die Aufgabe im Kasten. Vermute, dann probiere aus. Die Seite rechnet nur auf deinem Gerät und speichert nichts.</p></aside>')
 
 LABOR_CSS = "/* labor/labor.css aus dem Portal, auf .lab-portal begrenzt */\n" + css_begrenzen(git("labor/labor.css"))
 
