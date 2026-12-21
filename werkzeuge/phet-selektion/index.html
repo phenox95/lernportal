@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natürliche Selektion mit PhET</title>
+<meta name="description" content="Weiße Kaninchen im Schnee, braune in der Wüste. Warum ändert sich eine Population? Probiere es in der Simulation aus.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/garden/garden.css">
+<script src="../../assets/garden/garden.js"></script>
+<style>
+/* labor/labor.css aus dem Portal, auf .lab-portal begrenzt */
+.lab-portal{--dk:#0B4F3C;--g:#0F6E56;--mint:#E8F3EC;--y:#F4B400;--b:#1F6BA5;--ink:#1A2B24;--grey:#5B6A63;--bg:#fff}.lab-portal *{box-sizing:border-box}.lab-portal{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Andika,Verdana,system-ui,sans-serif}.lab-portal{max-width:980px;margin:0 auto;padding:20px 16px 60px}.lab-portal h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:.3em 0 .4em;color:var(--dk)}.lab-portal h2{font-size:24px;margin:1.4em 0 .4em;color:var(--dk)}.lab-portal .zurueck{display:inline-block;min-height:44px;padding:10px 0;color:var(--g);font-weight:700}.lab-portal .kasten{background:var(--mint);border-radius:14px;padding:14px 18px;margin:12px 0}.lab-portal .kasten.warn{border-left:6px solid var(--y)}.lab-portal button,.lab-portal .b{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:12px;border:0;background:var(--g);color:#fff;cursor:pointer}.lab-portal button.sek{background:transparent;color:var(--g);border:2px solid var(--g)}.lab-portal button:focus-visible,.lab-portal a:focus-visible,.lab-portal input:focus-visible,.lab-portal select:focus-visible{outline:3px solid var(--y);outline-offset:2px}.lab-portal .material{border:2px solid var(--g);border-radius:14px;padding:14px 18px;margin:12px 0}.lab-portal .quelle{font-size:14px;color:var(--grey)}
+@media (prefers-reduced-motion:reduce){.lab-portal *{animation:none!important;transition:none!important}}
+
+.lab-portal .karte{border:3px solid var(--g);border-radius:16px;padding:16px 20px;margin:14px 0}.lab-portal .karte a.b{display:inline-block;text-decoration:none;margin:6px 8px 6px 0}.lab-portal .lizenz{font-size:15px}.lab-portal ol.auf li{margin:10px 0}.lab-portal .tag{display:inline-block;padding:1px 8px;border-radius:8px;background:var(--mint);font-size:13px;font-weight:700}
+</style>
+<link rel="stylesheet" href="../../assets/garden/labor-haut.css">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="../../">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="../../">Start</a><a href="../../biologie/" aria-current="page">Biologie</a><a href="../../geografie/">Geografie</a><a href="../../alle/">Material</a><a href="../../bne/">Nachhaltigkeit</a><a href="../../nachrichten/">Nachrichten</a><a href="../../begriffe/">Begriffe</a><a href="../../kalender/">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="../../">Start</a></li><li><a href="../../biologie/">Biologie</a></li><li><a href="../../geografie/">Geografie</a></li><li><a href="../../alle/">Material</a></li><li><a href="../../bne/">Nachhaltigkeit</a></li><li><a href="../../nachrichten/">Nachrichten</a></li><li><a href="../../begriffe/">Begriffe</a></li><li><a href="../../kalender/">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" class="lab-w" data-werkzeug="phet-selektion">
+<section class="titel rahmen" aria-labelledby="h-wz">
+  <p class="klein neben"><a href="../../biologie/">Biologie</a>, Simulation, Evolution</p>
+  <div class="titel-text"><div><h1 id="h-wz">Natürliche Selektion mit PhET</h1><p class="lead" style="margin-top:1.25rem">Weiße Kaninchen im Schnee, braune in der Wüste. Warum ändert sich eine Population? Probiere es in der Simulation aus.</p></div><aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so">So arbeitest du</b></p><p class="klein">Lies zuerst die Aufgabe im Kasten. Vermute, dann probiere aus. Die Seite rechnet nur auf deinem Gerät und speichert nichts.</p></aside></div>
+</section>
+<div class="lab-rahmen rahmen"><div class="lab-portal" data-fach="bio">
+<div class="kasten"><b>Biologie 3.8 Evolution (Geschichte und Verwandtschaft, Variabilität und Angepasstheit), Erkenntnisse gewinnen, Mit Modellen umgehen, Stufe F bis G:</b> Eine Kaninchenpopulation mit erblichen Merkmalen trifft auf Umweltfaktoren. Die Klasse <b>sagt vorher</b>, <b>untersucht</b> mit dem Modell, <b>erklärt</b> die Veränderung der Anteile und <b>beurteilt</b> das Modell.</div>
+<div class="karte">
+<p><b>Simulation „Natürliche Selektion“</b> der PhET Interactive Simulations, University of Colorado Boulder. Sie öffnet auf der Seite von PhET (Drittanbieter, USA). Das Portal bettet sie nicht ein und kopiert sie nicht.</p>
+<a class="b" href="https://phet.colorado.edu/de/simulations/natural-selection" rel="noopener noreferrer" target="_blank">Beschreibung bei PhET (Deutsch)</a>
+<a class="b" href="https://phet.colorado.edu/sims/html/natural-selection/latest/natural-selection_de.html" rel="noopener noreferrer" target="_blank">Simulation starten (Deutsch)</a>
+<p class="lizenz"><span class="tag">Am 17.11.2026 an der Quelle geprüft</span> Version 1.5.17 (Build 29.10.2026). Im Dateikopf der Simulation steht: „licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)“, „Attribution is required near point of use“ und „COMMERCIAL USE REQUIRES A COMMERCIAL LICENSE AGREEMENT FROM THE UNIVERSITY OF COLORADO BOULDER“. Vorgeschlagene Namensnennung laut PhET: „Simulation by PhET Interactive Simulations, University of Colorado Boulder, licensed under CC BY-NC 4.0 (https://phet.colorado.edu).“ Frühere Versionen (vor dem 29.03.2026) standen unter CC BY 4.0, die neue Fassung nicht mehr.</p>
+<p class="lizenz"><b>Folge für das Portal:</b> Nur verlinken. Für die Unterrichtsnutzung (nicht kommerziell) ist die Simulation frei, Kopien ins öffentliche Repository oder auf kommerzielle Seiten nicht.</p>
+</div>
+<h2>Ablauf (Entwurf, fachlich gegenzulesen)</h2>
+<p>Begriffe wie in der deutschen Fassung der Simulation: Kaninchen, Pelz, Ohren, Zähne (dominant und rezessiv), Umweltfaktoren (Futter Knappheit, Hartes Futter, Wölfe), „Mutation hinzufügen“, Reiter „Einführung“ und „Experimente“, Anzeigen „Population“, „Anteile“ und „Stammbaum“.</p>
+<ol class="auf">
+<li><b>Sage vorher</b> (allein, 2 Min.): Was geschieht mit einer Kaninchenpopulation, wenn ein neues erbliches Merkmal auftritt und Wölfe da sind? Schreibe deine Vermutung in dein Heft.</li>
+<li><b>Starte</b> den Reiter „Einführung“ und <b>füge</b> eine Mutation hinzu. <b>Beschreibe</b>, wie sich die Anteile der Merkmale über die Generationen verändern (Anzeige „Anteile“).</li>
+<li><b>Untersuche</b> in „Experimente“ je einen Umweltfaktor (zum Beispiel „Wölfe“, dann „Hartes Futter“). <b>Vergleiche</b> die Ergebnisse in einer Tabelle (Faktor, Merkmal, Veränderung).</li>
+<li><b>Erkläre</b> mit den Begriffen Variabilität, Vererbung, Überleben und Fortpflanzung, warum sich Anteile verändern. <b>Begründe</b>, warum das nicht „Anpassen“ einzelner Tiere ist.</li>
+<li><b>Beurteile</b>, wo das Modell die Wirklichkeit vereinfacht (eine Art, wenige Merkmale, feste Umweltfaktoren, keine Krankheiten, kein Zufall der Umwelt).</li>
+</ol>
+<div data-hilfen data-namen="Hinweis|Satzanfang"><p>Denke an drei Schritte: Unterschiede gibt es schon (Variabilität), nicht alle Tiere überleben gleich gut, Überlebende bekommen mehr Nachkommen.</p><p>Weil Kaninchen mit … häufiger überleben, bekommen sie mehr …, deshalb steigt der Anteil von …</p></div>
+<p class="kasten warn"><b>Fehlvorstellungen, auf die zu achten ist:</b> „Die Tiere passen sich bewusst an“, „Die Mutation entsteht, weil die Tiere sie brauchen“. Das Modell zeigt Auslese bei vorhandener Variabilität. Gegenlesen und eigene Fassung für die Lerngruppe schreiben. Erwartungshorizonte gehören nicht in das öffentliche Repository.</p>
+<script src="../../assets/js/hilfen.js" defer></script>
+</div></div>
+<p class="rahmen klein neben lab-herkunft">Inhalt und Technik aus dem Labor im Portal: <a href="../../labor/phet-selektion/">Natürliche Selektion mit PhET (Original)</a>.</p>
+</main>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="../../alle/">Alle Materialien</a></li><li><a href="../../werkzeuge/karteikasten/">Karteikasten</a></li><li><a href="../../labor/begriffe-sprachen/">Begriffe in Familiensprachen</a></li><li><a href="../../suchsel/">Suchsel</a></li><li><a href="../../labor/">Labor</a></li></ul>
+    <ul class="klein"><li><a href="../../hilfe/">Hilfe</a></li><li><a href="../../lehrkraft/">Für Lehrkräfte</a></li><li><a href="../../werkzeuge/quellenblatt/">Quellenblatt</a></li><li><a href="../../impressum/">Impressum</a></li><li><a href="../../datenschutz/">Datenschutz</a></li><li><a href="../../assets/garden/LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>

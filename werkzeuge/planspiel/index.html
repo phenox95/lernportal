@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planspiel Klimaverhandlung</title>
+<meta name="description" content="Sechs Delegationen verhandeln ein Klimaziel. Die Seite gibt Rollen, Uhr und Abstimmung vor.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/garden/garden.css">
+<script src="../../assets/garden/garden.js"></script>
+<style>
+/* labor/labor.css aus dem Portal, auf .lab-portal begrenzt */
+.lab-portal{--dk:#0B4F3C;--g:#0F6E56;--mint:#E8F3EC;--y:#F4B400;--b:#1F6BA5;--ink:#1A2B24;--grey:#5B6A63;--bg:#fff}.lab-portal *{box-sizing:border-box}.lab-portal{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Andika,Verdana,system-ui,sans-serif}.lab-portal{max-width:980px;margin:0 auto;padding:20px 16px 60px}.lab-portal h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:.3em 0 .4em;color:var(--dk)}.lab-portal h2{font-size:24px;margin:1.4em 0 .4em;color:var(--dk)}.lab-portal .zurueck{display:inline-block;min-height:44px;padding:10px 0;color:var(--g);font-weight:700}.lab-portal .kasten{background:var(--mint);border-radius:14px;padding:14px 18px;margin:12px 0}.lab-portal .kasten.warn{border-left:6px solid var(--y)}.lab-portal button,.lab-portal .b{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:12px;border:0;background:var(--g);color:#fff;cursor:pointer}.lab-portal button.sek{background:transparent;color:var(--g);border:2px solid var(--g)}.lab-portal button:focus-visible,.lab-portal a:focus-visible,.lab-portal input:focus-visible,.lab-portal select:focus-visible{outline:3px solid var(--y);outline-offset:2px}.lab-portal .material{border:2px solid var(--g);border-radius:14px;padding:14px 18px;margin:12px 0}.lab-portal .quelle{font-size:14px;color:var(--grey)}
+@media (prefers-reduced-motion:reduce){.lab-portal *{animation:none!important;transition:none!important}}
+
+.lab-portal .leiste{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.lab-portal .uhr{font-size:clamp(46px,12vw,90px);font-weight:700;font-variant-numeric:tabular-nums;color:var(--dk);text-align:center}.lab-portal .ph{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.lab-portal .ph span{padding:6px 12px;border-radius:10px;border:2px solid var(--g);font-weight:700;font-size:15px}.lab-portal .ph span.an{background:var(--g);color:#fff}.lab-portal .rolle{border:3px solid var(--g);border-radius:14px;padding:16px;min-height:150px;margin:10px 0;background:var(--mint)}.lab-portal .abst{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.lab-portal .abst div{border:2px solid var(--g);border-radius:12px;padding:10px;text-align:center}.lab-portal .abst b{font-size:36px;display:block}
+
+</style>
+<link rel="stylesheet" href="../../assets/garden/labor-haut.css">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="../../">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="../../">Start</a><a href="../../biologie/">Biologie</a><a href="../../geografie/">Geografie</a><a href="../../alle/">Material</a><a href="../../bne/">Nachhaltigkeit</a><a href="../../nachrichten/">Nachrichten</a><a href="../../begriffe/">Begriffe</a><a href="../../kalender/">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="../../">Start</a></li><li><a href="../../biologie/">Biologie</a></li><li><a href="../../geografie/">Geografie</a></li><li><a href="../../alle/">Material</a></li><li><a href="../../bne/">Nachhaltigkeit</a></li><li><a href="../../nachrichten/">Nachrichten</a></li><li><a href="../../begriffe/">Begriffe</a></li><li><a href="../../kalender/">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" class="lab-w" data-werkzeug="planspiel">
+<section class="titel rahmen" aria-labelledby="h-wz">
+  <p class="klein neben"><a href="../../lehrkraft/">Für Lehrkräfte</a>, Ablauf-Werkzeug, Urteilen</p>
+  <div class="titel-text"><div><h1 id="h-wz">Planspiel Klimaverhandlung</h1><p class="lead" style="margin-top:1.25rem">Sechs Delegationen verhandeln ein Klimaziel. Die Seite gibt Rollen, Uhr und Abstimmung vor.</p></div><aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so">So arbeitet ihr</b></p><p class="klein">Keine Konten, keine Namen. Ergebnisse stecken nur im QR-Code oder bleiben auf dem Gerät der Lehrkraft. Die Kamera startet erst nach Antippen und speichert kein Bild.</p></aside></div>
+</section>
+<div class="lab-rahmen rahmen"><div class="lab-portal" data-fach="geo">
+<div class="kasten"><b>Urteilen, Kommunizieren (Perspektiven, Stufe F bis H):</b> Delegationen verhandeln ein gemeinsames Klimaziel. Ablauf: Rolle lesen, Position vorbereiten, Verhandeln, Abstimmen, Auswerten. <b>Beurteile</b> am Ende, welche Interessen sich durchgesetzt haben und warum. Beutelsbacher Konsens: Rollen sind Positionen, keine Meinungen der Lehrkraft oder der Klasse.</div>
+<p class="kasten warn"><b>Entwurf, fachlich und sprachlich gegenlesen:</b> Die Rollentexte sind vereinfachte, erfundene Beispiele, keine Zahlen. Sie müssen vor dem Einsatz zur Lerngruppe passen.</p>
+<h2>Phasen und Uhr</h2>
+<div class="ph" id="ph"></div><p class="uhr" id="uhr" aria-live="off">00:00</p>
+<div class="leiste"><button type="button" id="st">▶ Start</button><button type="button" class="sek" id="wt">Nächste Phase</button><button type="button" class="sek" id="rs">Zurück auf Anfang</button></div>
+<h2>Rolle ziehen (für eine Gruppe, verdeckt)</h2>
+<div class="leiste"><label for="gn"><b>Gruppe</b></label><select id="gn" style="font:inherit;min-height:44px"></select><button type="button" id="zieh">Rolle ziehen</button><button type="button" class="sek" id="weg" disabled>Verdecken</button></div>
+<div class="rolle" id="rolle" aria-live="polite">Karte ziehen und nur der Gruppe zeigen. „Verdecken“ blendet sie wieder aus.</div>
+<h2>Abstimmung (Handzeichen, Lehrkraft zählt)</h2>
+<p><label for="vo"><b>Antrag</b></label> <input type="text" id="vo" value="Die Staaten senken ihre Emissionen bis 2040 um die Hälfte." style="font:inherit;min-height:44px;width:100%;padding:6px 10px;border:2px solid var(--g);border-radius:10px;background:var(--bg);color:var(--ink)"></p>
+<div class="abst"><div>Ja<b id="vj">0</b><button type="button" data-v="j">+1</button></div><div>Nein<b id="vn">0</b><button type="button" data-v="n">+1</button></div><div>Enthaltung<b id="ve">0</b><button type="button" data-v="e">+1</button></div></div>
+<div class="leiste"><button type="button" class="sek" id="vr">Stimmen zurücksetzen</button></div>
+<script>
+(function(){
+ function $(i){return document.getElementById(i)}
+ var P=[['Vorbereiten',5],['Verhandeln',12],['Abstimmen',3],['Auswerten',8]];
+ var R=[['Inselstaat','Dein Land liegt kaum über dem Meeresspiegel. Ein steigender Meeresspiegel bedroht Häuser und Trinkwasser. Du willst schnelle, verbindliche Ziele und Geld für Anpassung.'],
+ ['Industrieland','Dein Land hat lange viel CO₂ ausgestoßen und hat eine starke Industrie. Du willst Ziele, die Arbeitsplätze nicht gefährden, und setzt auf neue Technik.'],
+ ['Schwellenland','Deine Wirtschaft wächst schnell und braucht viel Energie. Du willst, dass Länder mit früherem Ausstoß mehr leisten und dir bei sauberer Technik helfen.'],
+ ['Förderland für Erdöl','Dein Land lebt vom Verkauf von Erdöl. Du willst, dass Ziele schrittweise kommen und dein Land Zeit für neue Einnahmen bekommt.'],
+ ['Umweltverband','Du vertrittst Menschen, die für Klimaschutz eintreten. Du willst strenge Ziele, Kontrolle und klare Zahlen, und fragst nach Folgen für arme Länder.'],
+ ['Wirtschaftsverband','Du vertrittst Firmen. Du willst verlässliche Regeln und Planungssicherheit, und fragst nach Kosten und Wettbewerb.']];
+ var phase=0,rest=P[0][1]*60,lauf=null,gezogen={};
+ function fm(s){return ('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2)}
+ function zeigen(){$('ph').innerHTML=P.map(function(p,i){return '<span class="'+(i===phase?'an':'')+'">'+p[0]+' · '+p[1]+' Min.</span>'}).join('');$('uhr').textContent=fm(rest)}
+ function tick(){if(rest>0){rest--;zeigen()}else{stopp();try{var c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);g.gain.value=.1;o.frequency.value=660;o.start();setTimeout(function(){o.stop()},400)}catch(e){}}}
+ function stopp(){clearInterval(lauf);lauf=null;$('st').textContent='▶ Start'}
+ $('st').onclick=function(){if(lauf){stopp();return}lauf=setInterval(tick,1000);$('st').textContent='❚❚ Pause'};
+ $('wt').onclick=function(){stopp();phase=(phase+1)%P.length;rest=P[phase][1]*60;zeigen()};$('rs').onclick=function(){stopp();phase=0;rest=P[0][1]*60;zeigen()};
+ for(var i=1;i<=6;i++){var o=document.createElement('option');o.textContent='Gruppe '+i;$('gn').appendChild(o)}
+ $('zieh').onclick=function(){var g=$('gn').value;var frei=R.map(function(_,i){return i}).filter(function(i){return Object.keys(gezogen).every(function(k){return gezogen[k]!==i})});if(gezogen[g]===undefined){if(!frei.length){$('rolle').textContent='Alle Rollen sind vergeben.';return}gezogen[g]=frei[Math.floor(Math.random()*frei.length)]}
+  var r=R[gezogen[g]];$('rolle').innerHTML='<b>'+g+': '+r[0]+'</b><p>'+r[1]+'</p>';$('weg').disabled=false};
+ $('weg').onclick=function(){$('rolle').textContent='Verdeckt. Wähle die nächste Gruppe.';$('weg').disabled=true};
+ var v={j:0,n:0,e:0};[].forEach.call(document.querySelectorAll('[data-v]'),function(b){b.onclick=function(){v[b.dataset.v]++;$('v'+b.dataset.v).textContent=v[b.dataset.v]}});
+ $('vr').onclick=function(){v={j:0,n:0,e:0};['vj','vn','ve'].forEach(function(i){$(i).textContent=0})};
+ zeigen();
+})();
+</script>
+</div></div>
+<p class="rahmen klein neben lab-herkunft">Inhalt und Technik aus dem Labor im Portal: <a href="../../labor/planspiel/">Planspiel Klimaverhandlung (Original)</a>.</p>
+</main>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="../../alle/">Alle Materialien</a></li><li><a href="../../werkzeuge/karteikasten/">Karteikasten</a></li><li><a href="../../labor/begriffe-sprachen/">Begriffe in Familiensprachen</a></li><li><a href="../../suchsel/">Suchsel</a></li><li><a href="../../labor/">Labor</a></li></ul>
+    <ul class="klein"><li><a href="../../hilfe/">Hilfe</a></li><li><a href="../../lehrkraft/">Für Lehrkräfte</a></li><li><a href="../../werkzeuge/quellenblatt/">Quellenblatt</a></li><li><a href="../../impressum/">Impressum</a></li><li><a href="../../datenschutz/">Datenschutz</a></li><li><a href="../../assets/garden/LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>

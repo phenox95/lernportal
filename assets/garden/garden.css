@@ -1524,9 +1524,10 @@ body { color: var(--color-ink); }
 /* Seitenkopf der Unterseiten */
 .titel { position: relative; padding-top: var(--space-lg); padding-bottom: var(--space-xl); }
 .titel::after { content: ""; position: absolute; left: var(--gutter); right: var(--gutter); bottom: 0; border-top: 2px solid var(--color-ink); }
-.titel > p:first-child { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin-bottom: var(--space-sm);
+.titel > p:first-child { display: block; margin-bottom: var(--space-sm);
   font-weight: 700; color: var(--color-ink-2); }
-.titel > p:first-child::before { content: ""; -webkit-flex: 0 0 auto; flex: 0 0 auto; width: 0.75rem; height: 0.75rem; margin-right: var(--space-xs); background: var(--color-ink); }
+.titel > p:first-child::before { content: ""; display: inline-block; vertical-align: -0.05em; width: 0.75rem; height: 0.75rem; margin-right: var(--space-xs); background: var(--color-ink); }
+/* 21.12.: block statt flex, sonst bricht ein Pfad aus Link und Text am Handy in zwei Spalten um (Farbmesser) */
 html[data-seitenfach="bio"] .titel > p:first-child::before { background: var(--color-accent); }
 html[data-seitenfach="geo"] .titel > p:first-child::before { background: var(--color-geo); }
 html[data-seitenfach="bio"] .titel::after { border-top-color: var(--color-accent); }

@@ -32,19 +32,57 @@ SEITEN = {
     "werkzeug-massstab.html": "werkzeuge/massstab/",
     "werkzeug-weltzeit.html": "werkzeuge/weltzeit/",
     "quellenblatt.html": "werkzeuge/quellenblatt/",
+    # Etappe 2: übrige Labor-Nachbauten (Inhalt und Skripte der Laborseiten, Garden-Rahmen) und Karteikasten
+    "karteikasten.html": "werkzeuge/karteikasten/",
 }
+for _n in ("farbmesser hoerbereich kompass schatten seismograph rueckkanal papierkarten planspiel zaehlbogen mystery "
+           "energiebilanz klimaszenarien meeresspiegel meeresspiegel-karte wirkungsgefuege phet-selektion laenderquiz "
+           "strom warming streuplot vergleich").split():
+    SEITEN["werkzeug-%s.html" % _n] = "werkzeuge/%s/" % _n
 
-# Übersichtsseite werkzeuge/: (Ort, Titel, Fach und Einordnung, Original im Labor)
+# Übersichtsseite werkzeuge/: Gruppen mit (Ordner unter werkzeuge/, Titel, Einordnung, Original im Labor)
 UEBERSICHT = [
-    ("werkzeuge/reaktion/", "Wie schnell reagierst du?", "Biologie, Klasse 9, Nervensystem", "labor/reaktion/"),
-    ("werkzeuge/raeuber-beute/", "Räuber und Beute", "Biologie, Ökologie", "labor/raeuber-beute/"),
-    ("werkzeuge/kreuzung/", "Kreuzungsquadrat", "Biologie, Klasse 10, Genetik", "labor/kreuzung/"),
-    ("werkzeuge/mikroskop/", "Mikroskop-Bild vermessen", "Biologie, Zelle", "labor/mikroskop/"),
-    ("werkzeuge/klimadiagramm/", "Klimadiagramm zeichnen", "Geografie, Klima", "labor/klimadiagramm/"),
-    ("werkzeuge/erdbebenkarte/", "Karte ohne Karte: Erdbeben", "Geografie, Plattentektonik", "labor/erdbeben/"),
-    ("werkzeuge/massstab/", "Schulhof-Maßstab", "Geografie, Karten", "labor/massstab/"),
-    ("werkzeuge/weltzeit/", "Weltzeit-Uhr", "Geografie, Orientierung", "labor/weltzeit/"),
-    ("werkzeuge/quellenblatt/", "Quellenblatt und Lizenz-Check", "Für alle Fächer", "labor/quellenblatt/"),
+    ("Biologie", [
+        ("reaktion", "Wie schnell reagierst du?", "Klasse 9, Nervensystem", "reaktion"),
+        ("raeuber-beute", "Räuber und Beute", "Ökologie, Modell", "raeuber-beute"),
+        ("kreuzung", "Kreuzungsquadrat", "Klasse 10, Genetik", "kreuzung"),
+        ("mikroskop", "Mikroskop-Bild vermessen", "Zelle", "mikroskop"),
+        ("farbmesser", "Kamera-Farbmesser", "mit Kamera", "farbmesser"),
+        ("hoerbereich", "Hörbereich", "mit Ton, Sinnesorgane", "hoerbereich"),
+        ("phet-selektion", "Natürliche Selektion", "Simulation, Evolution", "phet-selektion"),
+    ]),
+    ("Geografie", [
+        ("klimadiagramm", "Klimadiagramm zeichnen", "Klima", "klimadiagramm"),
+        ("erdbebenkarte", "Karte ohne Karte: Erdbeben", "Plattentektonik", "erdbeben"),
+        ("massstab", "Schulhof-Maßstab", "Karten", "massstab"),
+        ("weltzeit", "Weltzeit-Uhr", "Orientierung", "weltzeit"),
+        ("kompass", "Kompass", "mit Sensor", "kompass"),
+        ("schatten", "Schatten und Sonnenstand", "Erde und Sonne", "schatten"),
+        ("seismograph", "Handy-Seismograf", "mit Sensor, Risikoräume", "seismograph"),
+        ("laenderquiz", "Länder-Quiz", "Orientierung", "laenderquiz"),
+    ]),
+    ("Klima, Energie und Daten", [
+        ("energiebilanz", "Energiebilanz der Erde", "Modell", "energiebilanz"),
+        ("klimaszenarien", "Klimaszenarien", "Lehrmodell", "klimaszenarien"),
+        ("meeresspiegel", "Meeresspiegelanstieg", "Modell", "meeresspiegel"),
+        ("meeresspiegel-karte", "Meeresspiegel auf der Karte", "Karte mit Höhendaten", "meeresspiegel-karte"),
+        ("strom", "Strommix in Deutschland", "echte Daten", "strom"),
+        ("warming", "Warming Stripes selbst machen", "Darstellen", "warming"),
+        ("streuplot", "Streudiagramm selbst deuten", "Daten analysieren", "streuplot"),
+        ("wirkungsgefuege", "Wirkungsgefüge", "Systeme erschließen", "wirkungsgefuege"),
+    ]),
+    ("Für den Unterricht", [
+        ("zaehlbogen", "Zählbogen mit Klassendatensatz", "Daten erheben", "zaehlbogen"),
+        ("mystery", "Mystery digital", "Zusammenhänge erklären", "mystery"),
+        ("rueckkanal", "Rückkanal per QR", "Ergebnisse sammeln", "rueckkanal"),
+        ("papierkarten", "Papierkarten-Abstimmung", "Abstimmen ohne Handys", "papierkarten"),
+        ("planspiel", "Planspiel Klimaverhandlung", "Urteilen", "planspiel"),
+    ]),
+    ("Für alle Fächer", [
+        ("karteikasten", "Karteikasten", "Begriffe üben", "karteikasten"),
+        ("quellenblatt", "Quellenblatt und Lizenz-Check", "Quellen angeben", "quellenblatt"),
+        ("vergleich", "Vorher-Nachher-Schieber", "Bilder vergleichen", "vergleich"),
+    ]),
 ]
 
 # Skripte, die nach assets/garden/ kommen (Entwurfsname -> Portalname)
@@ -57,7 +95,7 @@ GEGENSTUECK = {
     "nachrichten.html": "nachrichten/", "begriffe.html": "begriffe/", "kalender.html": "kalender/",
     "hilfe.html": "hilfe/", "impressum.html": "impressum/", "datenschutz.html": "datenschutz/",
     "lehrkraft.html": "lehrkraft/", "suchsel.html": "suchsel/", "labor.html": "labor/",
-    "fakten.html": "fakten/", "karteikasten.html": "labor/karteikasten/",
+    "fakten.html": "fakten/",
     "sprachen.html": "labor/begriffe-sprachen/", "LIZENZEN.md": "assets/garden/LIZENZEN.md",
     "werkzeug-erdbeben.html": "labor/erdbeben/",
 }
@@ -70,7 +108,20 @@ DATEIEN = {
     "schrift/andika-bold.woff2": "assets/fonts/andika-bold.woff2",
     "schrift/vollkorn-600-latin.woff2": "assets/garden/schrift/vollkorn-600-latin.woff2",
     "schrift/vollkorn-600-latin-ext.woff2": "assets/garden/schrift/vollkorn-600-latin-ext.woff2",
+    "labor-haut.css": "assets/garden/labor-haut.css",
+    "qrcode.js": "assets/js/qrcode.js",
+    # Portal-Skripte, im Entwurf unverändert kopiert (gleiche Datei): auf das Original zeigen
+    "portal/jsQR.js": "assets/js/vendor/jsQR.js",
+    "portal/hilfen.js": "assets/js/hilfen.js",
+    "portal/vergleich.js": "assets/js/vergleich.js",
+    "portal/lernmodul.js": "assets/js/lernmodul.js",
+    "portal/beschriften.js": "assets/js/beschriften.js",
+    "portal/schrittfilm.js": "assets/js/schrittfilm.js",
+    "daten/stunden-begriffe.js": "assets/garden/daten/stunden-begriffe.js",
 }
+# Entwurfsdateien, die so wie sie sind nach assets/garden/ kommen
+KOPIEN = {"labor-haut.css": "assets/garden/labor-haut.css",
+          "daten/stunden-begriffe.js": "assets/garden/daten/stunden-begriffe.js"}
 for _e, _p in SKRIPTE.items():
     DATEIEN[_e] = "assets/garden/" + _p
 
@@ -86,7 +137,7 @@ def ziel_fuer(href):
     """Portal-Pfad (relativ zur Wurzel) für einen Entwurfs-Link, oder None (unverändert lassen)."""
     if href.startswith(PORTAL_URL):
         return href[len(PORTAL_URL):]
-    if re.match(r"^(https?:|mailto:|#|data:|//)", href):
+    if re.match(r"^(https?:|mailto:|#|data:|//|'|\{)", href) or href == "":
         return None
     name, _, anker = href.partition("#")
     if name in SEITEN:
@@ -114,7 +165,12 @@ def umbiegen(html, ort):
         return '%s="%s"' % (attr, (vor + z) if z else vor)
 
     html = re.sub(r'\b(href|src)="([^"]*)"', ersetze, html)
+    # Board: inset ausschreiben (Papierkarten aus dem Labor)
+    html = re.sub(r"inset:(\d+%)", r"top:\1;right:\1;bottom:\1;left:\1", html)
     html = re.sub(r'<p class="hinweis">Entwurf 5[^<]*</p>\n?', "", html)
+    html = html.replace(" (Entwurf 5)</title>", "</title>")
+    if "stunde.html" not in SEITEN:  # „Alle Stunden“ zeigte sonst doppelt auf alle/
+        html = re.sub(r'<li><a href="(\.\./)*alle/">Alle Stunden</a></li>', "", html)
     html = re.sub(r'<meta name="claude:search"[^>]*>\n?', "", html)
     if re.search(r"Entwurf|Prototyp", html):
         for z in html.splitlines():
@@ -137,7 +193,7 @@ def skript_anpassen(js):
 
 def uebersicht():
     """werkzeuge/index.html: Rahmen (Kopf, Fuß) aus der ersten übernommenen Seite, eigener Hauptteil."""
-    vorlage = open(os.path.join(WURZEL, UEBERSICHT[0][0], "index.html"), encoding="utf-8").read()
+    vorlage = open(os.path.join(WURZEL, "werkzeuge", UEBERSICHT[0][1][0][0], "index.html"), encoding="utf-8").read()
     kopf, rest = vorlage.split('<main id="inhalt"', 1)
     fuss = rest[rest.index("</main>") + len("</main>"):]
     fuss = re.sub(r'<script src="[^"]*werkzeuge(-mehr)?\.js"[^>]*></script>\n?', "", fuss)
@@ -148,23 +204,23 @@ def uebersicht():
     kopf = re.sub(r'<meta name="description" content="[^"]*">',
                   '<meta name="description" content="Werkzeuge für Biologie und Geografie zum Ausprobieren: messen, zeichnen, vermessen, Quellen prüfen.">', kopf)
     kopf = re.sub(r'<script src="[^"]*werkzeuge(-mehr)?\.js"[^>]*></script>\n?', "", kopf)
-    karten = "".join(
-        '<li><a class="lab-g-karte" href="%s"><span class="lab-g-titel">%s</span>'
-        '<span class="lab-g-tags">%s</span></a></li>' % (o[len("werkzeuge/"):], t, f)
-        for o, t, f, _ in UEBERSICHT)
-    alt = "".join('<li><a href="../%s">%s</a></li>' % (l, t) for _, t, _, l in UEBERSICHT)
+    gruppen, alt = "", ""
+    for i, (gruppe, eintraege) in enumerate(UEBERSICHT):
+        karten = "".join(
+            '<li><a class="lab-g-karte" href="%s/"><span class="lab-g-titel">%s</span>'
+            '<span class="lab-g-tags">%s</span></a></li>' % (o, t, f) for o, t, f, _ in eintraege)
+        gruppen += ('<section class="abschnitt rahmen" aria-labelledby="h-g%d">\n'
+                    '  <div class="abschnitt-kopf"><h2 id="h-g%d">%s</h2></div>\n'
+                    '  <ul class="lab-g-liste">%s</ul>\n</section>\n') % (i, i, gruppe, karten)
+        alt += "".join('<li><a href="../labor/%s/">%s</a></li>' % (l, t) for _, t, _, l in eintraege)
     main = """<main id="inhalt" class="lab-g">
 <section class="titel rahmen" aria-labelledby="h-wz">
   <div class="titel-text">
     <div><h1 id="h-wz">Werkzeuge zum Ausprobieren</h1>
-      <p class="lead" style="margin-top:1.25rem">Hier misst, zeichnest und vermisst du selbst. Jedes Werkzeug hat Aufgaben auf drei Niveaus. Deine Eingaben bleiben auf diesem Gerät.</p></div>
+      <p class="lead" style="margin-top:1.25rem">Hier misst, zeichnest und vermisst du selbst. Deine Eingaben bleiben auf diesem Gerät.</p><p class="mass" style="margin-top:1rem">Niveau der Aufgaben: ●○○ Mindest, ●●○ Regel, ●●● Erweiterung. Alle Texte kannst du dir vorlesen lassen.</p></div>
   </div>
 </section>
-<section class="abschnitt rahmen" aria-labelledby="h-liste">
-  <div class="abschnitt-kopf"><h2 id="h-liste">Alle Werkzeuge</h2><p class="mass">Niveau: ●○○ Mindest, ●●○ Regel, ●●● Erweiterung. Alle Texte kannst du dir vorlesen lassen.</p></div>
-  <ul class="lab-g-liste">""" + karten + """</ul>
-</section>
-<section class="abschnitt rahmen" aria-labelledby="h-alt">
+""" + gruppen + """<section class="abschnitt rahmen" aria-labelledby="h-alt">
   <div class="abschnitt-kopf"><h2 id="h-alt">Die bisherigen Fassungen</h2><p class="mass">Die Werkzeuge gibt es weiter im Labor, im bisherigen Aussehen.</p></div>
   <ul class="klein">""" + alt + """</ul>
 </section>
@@ -178,10 +234,12 @@ def uebersicht():
 def pruefen():
     fehler = 0
     for ort in list(SEITEN.values()) + ["werkzeuge/"]:
+        if not os.path.isfile(os.path.join(WURZEL, ort, "index.html")):
+            print("Fehlt Seite:", ort); fehler += 1; continue
         datei = os.path.join(WURZEL, ort, "index.html")
         html = open(datei, encoding="utf-8").read()
         for href in re.findall(r'\b(?:href|src)="([^"#]*)', html):
-            if not href or re.match(r"^(https?:|mailto:|data:)", href):
+            if not href or re.match(r"^(https?:|mailto:|data:|'|\{)", href):
                 continue
             z = os.path.normpath(os.path.join(WURZEL, ort, href))
             if not (os.path.isfile(z) or os.path.isfile(os.path.join(z, "index.html"))):
@@ -198,6 +256,10 @@ def main():
         js = skript_anpassen(git_show(e))
         open(os.path.join(WURZEL, "assets/garden", p), "w", encoding="utf-8").write(js)
         print("Skript", p)
+    for e, p in KOPIEN.items():
+        os.makedirs(os.path.dirname(os.path.join(WURZEL, p)), exist_ok=True)
+        open(os.path.join(WURZEL, p), "w", encoding="utf-8").write(git_show(e))
+        print("Datei", p)
     for e, ort in SEITEN.items():
         os.makedirs(os.path.join(WURZEL, ort), exist_ok=True)
         open(os.path.join(WURZEL, ort, "index.html"), "w", encoding="utf-8").write(umbiegen(git_show(e), ort))

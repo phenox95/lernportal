@@ -11,3 +11,8 @@
 - Weltzeit-Uhr: Küsten aus Natural Earth (gemeinfrei), wie `daten/weltkarte.json`.
 - Klimadiagramm Berlin: gerundete Beispielwerte, keine amtlichen Messwerte.
 - Mikroskop: Übungsbild Zwiebelhaut als eigene Zeichnung, Zellmaße als typische Schätzwerte (220 bis 360 µm lang).
+
+### Etappe 2 (21.12.2026)
+
+- 21 weitere Werkzeuge (Sensor, Kamera, Ablauf, Modelle, Daten): Inhalt und Skripte der Laborseiten aus `labor/` unverändert im Garden-Rahmen, Haut `labor-haut.css` (eigene Arbeit). Daten, Bilder und Lizenzen wie im jeweiligen Labor-Werkzeug (`daten/`, Nachweise dort). QR-Leser jsQR (Cosmo Wolfe, Apache 2.0) aus `assets/js/vendor/`. Die Simulation „Natural Selection“ wird von PhET (University of Colorado Boulder, CC BY 4.0) eingebettet, wie im Labor.
+- `daten/stunden-begriffe.js` (Karteikasten): Begriffe aus den Präsentationen mit `"geprueft": true`, Stand 21.12.2026. Neue Begriffe kommen erst mit einem neuen Lauf von `tools/garden-uebernehmen.py` dazu.
