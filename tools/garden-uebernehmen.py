@@ -86,7 +86,8 @@ UEBERSICHT = [
 ]
 
 # Skripte, die nach assets/garden/ kommen (Entwurfsname -> Portalname)
-SKRIPTE = {"werkzeuge.js": "werkzeuge.js", "werkzeuge-mehr.js": "werkzeuge-mehr.js"}
+SKRIPTE = {"werkzeuge.js": "werkzeuge.js", "werkzeuge-mehr.js": "werkzeuge-mehr.js",
+           "film.js": "film.js", "erde.js": "erde.js"}
 
 # Entwurfsseiten, die (noch) nicht übernommen sind -> bestehende Portalseite
 GEGENSTUECK = {
@@ -126,11 +127,32 @@ for _e, _p in SKRIPTE.items():
     DATEIEN[_e] = "assets/garden/" + _p
 
 PORTAL_URL = "https://phenox95.github.io/lernportal/"
+BILDER = set()  # Bilddateien aus dem Entwurf, die die übernommenen Seiten brauchen (werden nach assets/garden/bilder/ kopiert)
+
+# Etappe 3: Blender-Filme als eigene Seiten. Ordner -> (Entwurfsseite, Abschnitts-id, Fach für Pfadzeile, Skripte)
+FILME = {
+    "erde": ("geografie.html", "h-erde", ("geografie", "Geografie", "Klasse 7, Risikoräume"), ("erde.js",)),
+    "jahreszeiten": ("geografie.html", "h-jahreszeiten", ("geografie", "Geografie", "Erde und Sonne"), ("film.js",)),
+    "platten": ("geografie.html", "h-platten", ("geografie", "Geografie", "Klasse 7, Risikoräume"), ("film.js",)),
+    "synapse": ("biologie.html", "h-synapse", ("biologie", "Biologie", "Klasse 9, Nervensystem"), ("film.js",)),
+}
 
 
 def git_show(pfad):
     return subprocess.run(["git", "-C", WURZEL, "show", REF + ":" + ENTWURF + pfad],
                           check=True, capture_output=True).stdout.decode("utf-8")
+
+
+_UEBUNGEN = None
+
+
+def uebung_original(datei):
+    """Bisherige Portal-Adresse einer Übung (aus daten/uebungen.json im Entwurf)."""
+    global _UEBUNGEN
+    if _UEBUNGEN is None:
+        import json
+        _UEBUNGEN = {u["datei"]: u for u in json.loads(git_show("daten/uebungen.json"))}
+    return _UEBUNGEN[datei]["pfad"]
 
 
 def ziel_fuer(href):
@@ -140,12 +162,19 @@ def ziel_fuer(href):
     if re.match(r"^(https?:|mailto:|#|data:|//|'|\{)", href) or href == "":
         return None
     name, _, anker = href.partition("#")
+    if name.endswith("/") or name.startswith("../"):  # schon ein Portal-Pfad
+        return None
     if name in SEITEN:
         p = SEITEN[name]
     elif name in DATEIEN:
         p = DATEIEN[name]
     elif name in GEGENSTUECK:
         p = GEGENSTUECK[name]
+    elif name.startswith("uebung-") and name.endswith(".html"):
+        p = uebung_original(name)
+    elif name.startswith("bilder/"):
+        p = "assets/garden/" + name
+        BILDER.add(name)
     elif name.startswith("werkzeug-") and name.endswith(".html"):
         p = "labor/" + name[len("werkzeug-"):-len(".html")] + "/"
     else:
@@ -164,7 +193,7 @@ def umbiegen(html, ort):
             return m.group(0)
         return '%s="%s"' % (attr, (vor + z) if z else vor)
 
-    html = re.sub(r'\b(href|src)="([^"]*)"', ersetze, html)
+    html = re.sub(r'\b(href|src|poster|data-ende)="([^"]*)"', ersetze, html)
     # Board: inset ausschreiben (Papierkarten aus dem Labor)
     html = re.sub(r"inset:(\d+%)", r"top:\1;right:\1;bottom:\1;left:\1", html)
     html = re.sub(r'<p class="hinweis">Entwurf 5[^<]*</p>\n?', "", html)
@@ -231,9 +260,65 @@ def uebersicht():
     print("Seite werkzeuge/ (Übersicht)")
 
 
+def git_bytes(pfad):
+    return subprocess.run(["git", "-C", WURZEL, "show", REF + ":" + ENTWURF + pfad],
+                          check=True, capture_output=True).stdout
+
+
+def filme():
+    """filme/<name>/: je ein Blender-Film mit Namen und Aufgaben aus den Fachseiten des Entwurfs, dazu filme/ als Übersicht."""
+    vorlage = git_show("werkzeug-reaktion.html")
+    kopf, rest = vorlage.split('<main id="inhalt"', 1)
+    fuss = rest[rest.index("</main>") + len("</main>"):]
+    fuss = re.sub(r'<script src="werkzeuge(-mehr)?\.js"[^>]*></script>\n?', "", fuss)
+    kopf = re.sub(r'<script src="werkzeuge(-mehr)?\.js"[^>]*></script>\n?', "", kopf)
+    karten = []
+    for name, (quelle, hid, (fach_ord, fach, einordnung), skripte) in FILME.items():
+        html = git_show(quelle)
+        m = re.search(r'<section class="abschnitt rahmen" aria-labelledby="%s">(.*?)</section>' % hid, html, re.S)
+        inhalt = m.group(1)
+        k = re.match(r'<div class="abschnitt-kopf"><h2 id="[^"]*">(.*?)</h2><p class="mass">(.*?)</p></div>', inhalt)
+        titel, lead = k.group(1), k.group(2)
+        inhalt = inhalt[k.end():]
+        sk = "".join('<script src="%s" defer></script>' % x for x in skripte)
+        main = ('<main id="inhalt">\n<section class="titel rahmen" aria-labelledby="h-film">\n'
+                '  <p class="klein neben"><a href="biologie.html">%s</a>, %s, Film zum Anschauen</p>\n'
+                '  <div class="titel-text"><div><h1 id="h-film">%s</h1><p class="lead" style="margin-top:1.25rem">%s</p></div></div>\n'
+                '</section>\n<section class="abschnitt rahmen" aria-label="Film und Aufgaben">%s</section>\n'
+                '<p class="rahmen klein neben">Alle Filme: <a href="#FILME">Filme zum Anschauen</a></p>\n</main>\n%s') % (
+                    fach, einordnung, titel, lead, inhalt, sk)
+        main = main.replace('href="biologie.html">Geografie', 'href="geografie.html">Geografie')
+        seite = kopf + main + fuss
+        seite = re.sub(r"<title>[^<]*</title>", "<title>%s</title>" % re.sub("<[^>]+>", "", titel), seite)
+        seite = re.sub(r'<meta name="description" content="[^"]*">',
+                       '<meta name="description" content="%s">' % re.sub("<[^>]+>", "", lead), seite)
+        ort = "filme/%s/" % name
+        seite = umbiegen(seite, ort).replace('href="#FILME"', 'href="../"')
+        os.makedirs(os.path.join(WURZEL, ort), exist_ok=True)
+        open(os.path.join(WURZEL, ort, "index.html"), "w", encoding="utf-8").write(seite)
+        start = re.search(r'poster="[^"]*?(bilder/[^"]+)"', seite).group(1)
+        karten.append('<li><a class="lab-g-karte" href="%s/"><img src="../assets/garden/%s" width="960" height="540" alt="" loading="lazy">'
+                      '<span class="lab-g-titel">%s</span><span class="lab-g-tags">%s, %s</span></a></li>'
+                      % (name, start, re.sub("<[^>]+>", "", titel), fach, einordnung))
+        print("Seite", ort)
+    # Übersicht
+    main = ('<main id="inhalt" class="lab-g">\n<section class="titel rahmen" aria-labelledby="h-fi">\n'
+            '  <div class="titel-text"><div><h1 id="h-fi">Filme zum Anschauen</h1><p class="lead" style="margin-top:1.25rem">'
+            'Kurze Filme ohne Ton. Die Namen erscheinen im Bild. Mit dem Regler steuerst du den Film selbst.</p></div></div>\n'
+            '</section>\n<section class="abschnitt rahmen" aria-label="Alle Filme"><ul class="lab-g-liste fi-liste">%s</ul></section>\n</main>\n') % "".join(karten)
+    seite = kopf + main + fuss
+    seite = re.sub(r"<title>[^<]*</title>", "<title>Filme zum Anschauen</title>", seite)
+    seite = re.sub(r'<meta name="description" content="[^"]*">',
+                   '<meta name="description" content="Eigene Filme für Biologie und Geografie: Erdinneres, Jahreszeiten, Plattentektonik, Synapse.">', seite)
+    seite = umbiegen(seite, "filme/")
+    seite = seite.replace('src="../assets/garden/bilder/', 'src="../assets/garden/bilder/')
+    open(os.path.join(WURZEL, "filme", "index.html"), "w", encoding="utf-8").write(seite)
+    print("Seite filme/ (Übersicht)")
+
+
 def pruefen():
     fehler = 0
-    for ort in list(SEITEN.values()) + ["werkzeuge/"]:
+    for ort in list(SEITEN.values()) + ["werkzeuge/", "filme/"] + ["filme/%s/" % n for n in FILME]:
         if not os.path.isfile(os.path.join(WURZEL, ort, "index.html")):
             print("Fehlt Seite:", ort); fehler += 1; continue
         datei = os.path.join(WURZEL, ort, "index.html")
@@ -265,6 +350,12 @@ def main():
         open(os.path.join(WURZEL, ort, "index.html"), "w", encoding="utf-8").write(umbiegen(git_show(e), ort))
         print("Seite", ort)
     uebersicht()
+    filme()
+    for b in sorted(BILDER):
+        z = os.path.join(WURZEL, "assets/garden", b)
+        os.makedirs(os.path.dirname(z), exist_ok=True)
+        open(z, "wb").write(git_bytes(b))
+        print("Bild", "assets/garden/" + b)
     sys.exit(1 if pruefen() else 0)
 
 

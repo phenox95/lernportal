@@ -16,3 +16,8 @@
 
 - 21 weitere Werkzeuge (Sensor, Kamera, Ablauf, Modelle, Daten): Inhalt und Skripte der Laborseiten aus `labor/` unverändert im Garden-Rahmen, Haut `labor-haut.css` (eigene Arbeit). Daten, Bilder und Lizenzen wie im jeweiligen Labor-Werkzeug (`daten/`, Nachweise dort). QR-Leser jsQR (Cosmo Wolfe, Apache 2.0) aus `assets/js/vendor/`. Die Simulation „Natural Selection“ wird von PhET (University of Colorado Boulder, CC BY 4.0) eingebettet, wie im Labor.
 - `daten/stunden-begriffe.js` (Karteikasten): Begriffe aus den Präsentationen mit `"geprueft": true`, Stand 21.12.2026. Neue Begriffe kommen erst mit einem neuen Lauf von `tools/garden-uebernehmen.py` dazu.
+
+### Etappe 3: Filme (`filme/`, 21.12.2026)
+
+- `bilder/erde-0.webp` bis `erde-5.webp`, `bilder/erde-film.*`, `bilder/filme/jahreszeiten.*`, `platten.*`, `synapse.*` (WebM, MP4, Start- und Endbild): eigene Filme und Bilder, mit Blender 5.3 (GPL, Ausgabe frei nutzbar) gerendert. Skripte auf dem Entwurfs-Branch unter `entwuerfe/konzept-5-garden/werkzeug/blender/` (`erde-film.py`, `jahreszeiten-film.py`, `platten-film.py`, `synapse-film.py`, `film_post.py`), mit ffmpeg kodiert. Keine Personen.
+- Erdoberfläche (Erdfilm, Jahreszeiten): NASA Visible Earth, Blue Marble „Whole world - land and oceans 12000.jpg“, gemeinfrei (NASA Goddard Space Flight Center), https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans_12000.jpg. Relief und Glanz: Natural Earth ne_50m_land, gemeinfrei.
