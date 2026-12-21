@@ -1,67 +1,75 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
-  <meta name="robots" content="noindex">
-  <link rel="icon" href="../assets/favicon/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="../assets/favicon/favicon.ico" sizes="48x48">
-  <link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
-  <link rel="manifest" href="../manifest.json">
-  <title>Suchsel – Lernportal</title>
-  <meta name="description" content="Alle Suchsel im Überblick: Fachbegriffe im Buchstabengitter finden, am Bildschirm spielen oder als PDF ausdrucken.">
-  <link rel="stylesheet" href="../assets/css/styles.css">
-  <link rel="stylesheet" href="../assets/css/suchsel-uebersicht.css">
-  <script src="../assets/js/prefs.js"></script>
-  <script src="../assets/js/nav.js" defer></script>
-  <script src="../assets/js/suchsel-uebersicht.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suchsel</title>
+<meta name="description" content="Fachbegriffe im Buchstabengitter finden. Am Bildschirm spielen oder als Blatt ausdrucken.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/garden/garden.css">
+<script src="../assets/garden/garden.js"></script>
 </head>
-<body data-page="suchsel" data-root="../">
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="../" aria-label="Lernportal Startseite"><span class="brand-dot" aria-hidden="true"></span>Lernportal</a>
-      <nav class="top-nav" aria-label="Hauptnavigation">
-        <a href="../biologie/">Biologie</a>
-        <a href="../geografie/">Geografie</a>
-        <a href="../alle/">Alle Materialien</a>
-        <a href="../fakten/">Fakten-Check</a>
-        <a href="../suchsel/" aria-current="page">Suchsel</a>
-        <a href="../begriffe/">Begriffe</a>
-        <a href="../bne/">Nachhaltigkeit</a>
-        <a href="../nachrichten/">Nachrichten</a>
-        <a href="../hilfe/">Hilfe</a>
-      </nav>
-      <div class="header-tools" id="prefs-slot"></div>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="wrap">
-        <a class="back-link" href="../"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Lernportal</a>
-        <p class="eyebrow">Zwischendurch</p>
-        <h1 class="title">Suchsel</h1>
-        <p class="lead">Finde die Fachbegriffe im Buchstabengitter. Spiele am Bildschirm oder drucke das Blatt aus.</p>
-      </div>
-    </section>
-    <div class="wrap">
-      <div class="su-filter" role="group" aria-label="Fach wählen">
-        <button type="button" class="su-knopf" data-fach="" aria-pressed="true">Alle</button>
-        <button type="button" class="su-knopf" data-fach="Biologie" aria-pressed="false">Biologie</button>
-        <button type="button" class="su-knopf" data-fach="Geografie" aria-pressed="false">Geografie</button>
-      </div>
-      <p class="result-count" id="su-zahl" aria-live="polite"></p>
-      <div id="su-liste"><p class="loading-message">Suchsel werden geladen …</p></div>
-      <noscript><p>Diese Seite braucht JavaScript. Alle Suchsel findest du auch unter <a href="../alle/">Alle Materialien</a>.</p></noscript>
-    </div>
-  </main>
-
-  <div class="wrap">
-    <footer class="site-footer">
-      <span>Lernportal · Biologie &amp; Geografie · © <span id="year"></span></span>
-      <span class="footer-links"><a href="../hilfe/">Hilfe</a><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></span>
-    </footer>
+<body data-root="../" data-live="suchsel">
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="../">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="../">Start</a><a href="../biologie/">Biologie</a><a href="../geografie/">Geografie</a><a href="../alle/">Material</a><a href="../bne/">Nachhaltigkeit</a><a href="../nachrichten/">Nachrichten</a><a href="../begriffe/">Begriffe</a><a href="../kalender/">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
   </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="../">Start</a></li><li><a href="../biologie/">Biologie</a></li><li><a href="../geografie/">Geografie</a></li><li><a href="../alle/">Material</a></li><li><a href="../bne/">Nachhaltigkeit</a></li><li><a href="../nachrichten/">Nachrichten</a></li><li><a href="../begriffe/">Begriffe</a></li><li><a href="../kalender/">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" class="su-g">
+<section class="titel rahmen" aria-labelledby="h-su">
+  <div class="titel-text">
+    <div><h1 id="h-su">Suchsel</h1>
+      <p class="lead" style="margin-top:1.25rem">Finde die Fachbegriffe im Buchstabengitter. Spiele am Bildschirm oder drucke das Blatt aus.</p></div>
+    <aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so">So spielst du</b></p>
+      <p class="klein">Ziehe mit dem Finger über ein Wort. Oder tippe erst den ersten, dann den letzten Buchstaben an. Die Wörter stehen waagerecht oder senkrecht. Du darfst dir alles vorlesen lassen.</p></aside>
+  </div>
+</section>
+<noscript><p class="rahmen">Das Suchsel am Bildschirm braucht JavaScript. Die Blätter zum Ausdrucken findest du im Portal.</p></noscript>
+<section class="abschnitt rahmen su-g-auswahl" aria-labelledby="h-wahl">
+  <div class="abschnitt-kopf"><h2 id="h-wahl">Wähle ein Suchsel</h2>
+    <div class="su-g-filter" role="group" aria-label="Fach wählen">
+      <button type="button" class="su-g-fknopf" data-f="" aria-pressed="true">Alle</button>
+      <button type="button" class="su-g-fknopf" data-f="Biologie" aria-pressed="false">Biologie</button>
+      <button type="button" class="su-g-fknopf" data-f="Geografie" aria-pressed="false">Geografie</button></div></div>
+  <p class="klein neben" id="su-zahl" aria-live="polite">Die Suchsel werden geladen …</p>
+  <div id="su-gruppen"></div>
+</section>
+<section class="abschnitt rahmen su-g-spiel" id="su-spiel" aria-labelledby="su-titel" hidden>
+  <p class="klein neben"><span id="su-ort"></span>. <a href="#h-wahl">Anderes Suchsel wählen</a></p>
+  <h2 id="su-titel" tabindex="-1">Suchsel</h2>
+  <section class="lm-g-aufgabe" aria-labelledby="a1"><p class="lm-g-kopf"><b id="a1">Aufgabe 1</b><span class="lm-g-niveau" title="Niveau Mindest">●○○</span></p>
+    <p class="lm-g-auftrag" id="su-a1"></p></section>
+  <div class="su-g-feld">
+    <div class="su-g-links"><p class="su-g-zaehler" id="su-zaehler" aria-live="polite"></p>
+      <div class="su-g-gitter" id="su-gitter" role="grid"></div>
+      <div class="lm-g-leiste"><button type="button" class="knopf" id="su-tipp">Tipp</button><button type="button" class="knopf" id="su-neu">Neu beginnen</button></div>
+      <p class="lm-g-rm" id="su-rm" aria-live="polite"></p></div>
+    <div class="su-g-rechts"><p class="su-g-wl-titel"><b>Wortliste</b></p><ul class="su-g-woerter" id="su-woerter" aria-label="Wortliste"></ul>
+      <p class="klein neben">Das ß steht im Gitter als SS.</p></div>
+  </div>
+  <section class="lm-g-aufgabe" aria-labelledby="a2"><p class="lm-g-kopf"><b id="a2">Aufgabe 2</b><span class="lm-g-niveau" id="su-n2"></span></p>
+    <p class="lm-g-auftrag" id="su-a2"></p><div id="su-hilfe"></div>
+    <label class="vh" for="su-schreib">Schreibraum für Aufgabe 2</label><textarea class="lm-g-schreib" id="su-schreib" rows="5"></textarea></section>
+  <p class="su-g-druck"><a class="knopf voll" id="su-pdf" href="#" target="_blank" rel="noopener">Blatt zum Ausdrucken (PDF)</a></p>
+  <p class="klein neben">Gefundene Wörter und dein Text bleiben nur auf diesem Gerät.</p>
+</section>
+</main>
+<script src="../assets/garden/live.js" data-danach="suchsel.js" defer></script>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="../stunden/">Alle Stunden</a></li><li><a href="../alle/">Alle Materialien</a></li><li><a href="../werkzeuge/karteikasten/">Karteikasten</a></li><li><a href="../labor/begriffe-sprachen/">Begriffe in Familiensprachen</a></li><li><a href="../suchsel/">Suchsel</a></li><li><a href="../labor/">Labor</a></li></ul>
+    <ul class="klein"><li><a href="../hilfe/">Hilfe</a></li><li><a href="../fuer-lehrkraefte/">Für Lehrkräfte</a></li><li><a href="../werkzeuge/quellenblatt/">Quellenblatt</a></li><li><a href="../impressum/">Impressum</a></li><li><a href="../datenschutz/">Datenschutz</a></li><li><a href="../assets/garden/LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
 </body>
 </html>

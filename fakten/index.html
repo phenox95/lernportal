@@ -1,125 +1,89 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Stimmt das wirklich? Mythen im Check zu Impfen, Windkraft und Klima, Quellen prüfen, Meldungen vergleichen und ruhig über Fakten sprechen.">
-  <link rel="icon" href="../assets/favicon/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="../assets/favicon/favicon.ico" sizes="48x48">
-  <link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
-  <title>Fakten-Check – Lernportal</title>
-  <link rel="stylesheet" href="../assets/css/styles.css">
-  <link rel="stylesheet" href="../assets/css/fakten.css">
-  <script src="../assets/js/prefs.js"></script>
-  <script src="../assets/js/nav.js" defer></script>
-  <script src="../assets/js/fakten.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fakten-Check: Lernportal</title>
+<meta name="description" content="Mythen prüfen, Quellen bewerten, Meldungen vergleichen und ruhig über Fakten sprechen.">
+<link rel="preload" href="../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/garden/garden.css">
+<script src="../assets/garden/garden.js"></script>
 </head>
-<body data-page="fakten" data-root="../">
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href=".././" aria-label="Lernportal Startseite"><span class="brand-dot" aria-hidden="true"></span>Lernportal</a>
-      <nav class="top-nav" aria-label="Hauptnavigation">
-        <a href="../biologie/">Biologie</a>
-        <a href="../geografie/">Geografie</a>
-        <a href="../alle/">Alle Materialien</a>
-        <a href="../fakten/" aria-current="page">Fakten-Check</a>
-        <a href="../begriffe/">Begriffe</a>
-        <a href="../bne/">Nachhaltigkeit</a>
-        <a href="../nachrichten/">Nachrichten</a>
-        <a href="../hilfe/">Hilfe</a>
-      </nav>
-      <div class="header-tools" id="prefs-slot"></div>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="wrap">
-        <p class="eyebrow">Fakten-Check</p>
-        <h1 class="title">Stimmt das wirklich?</h1>
-        <p class="lead">Im Netz steht vieles. Nicht alles ist richtig. Hier übst du, Aussagen und Quellen zu prüfen. Rate zuerst, schau dann nach.</p>
-        <nav class="f-sprung" aria-label="Auf dieser Seite">
-          <a href="#mythen">Mythen-Check</a>
-          <a href="#quellencheck">Quellen prüfen</a>
-          <a href="#meldung">Meldung prüfen</a>
-          <a href="#gespraech">Gespräche führen</a>
-        </nav>
-      </div>
-    </section>
-
-    <div class="wrap">
-
-      <section class="section" id="mythen" aria-labelledby="h-mythen">
-        <h2 id="h-mythen" class="aktuell-h">Mythen-Check: Stimmt das?</h2>
-        <p class="woche-hinweis">Lies die Aussage. Tippe, ob sie stimmt. Dann siehst du die Antwort und die Quelle.</p>
-        <div class="f-pills" id="f-themen" role="group" aria-label="Thema wählen"></div>
-        <p class="f-thema-hinweis" id="f-thema-hinweis" hidden></p>
-        <p class="result-count" id="f-punkte" aria-live="polite"></p>
-        <div id="f-karten"><p class="loading-message">Aussagen werden geladen …</p></div>
-        <div id="f-thema-material"></div>
-      </section>
-
-      <section class="section" id="quellencheck" aria-labelledby="h-quellen">
-        <h2 id="h-quellen" class="aktuell-h">Quellencheck in fünf Fragen</h2>
-        <p class="woche-hinweis">Diese fünf Fragen helfen bei jedem Text, Video oder Beitrag.</p>
-        <ol class="f-fragen">
-          <li><strong>Wer schreibt?</strong><span>Gut: Name, Fachgebiet, Organisation, Impressum.</span><span>Vorsicht: anonym, kein Impressum.</span></li>
-          <li><strong>Wo steht es?</strong><span>Gut: Fachzeitschrift, Hochschule, Behörde, seriöses Medium.</span><span>Vorsicht: Forum, Blog, Video ohne Quelle.</span></li>
-          <li><strong>Gibt es Belege?</strong><span>Gut: Zahlen und ein Link zur Studie.</span><span>Vorsicht: „Studien zeigen …“ ohne Namen.</span></li>
-          <li><strong>Passt es zum Gesamtbild?</strong><span>Gut: Viele unabhängige Quellen sagen dasselbe.</span><span>Vorsicht: eine Quelle gegen alle anderen.</span></li>
-          <li><strong>Wie ist der Ton?</strong><span>Gut: sachlich.</span><span>Vorsicht: Panik, Verschwörung, „die da oben“.</span></li>
-        </ol>
-        <div id="f-material"></div>
-      </section>
-
-      <section class="section" id="meldung" aria-labelledby="h-meldung">
-        <h2 id="h-meldung" class="aktuell-h">Prüfe selbst eine Meldung</h2>
-        <p class="woche-hinweis">Wähle eine Meldung. Beantworte die fünf Fragen. Du siehst, wie viele gute Zeichen es gibt. Die Meldungen sind ausgewählt. Auch dort gilt: Vergleiche mehrere Quellen.</p>
-        <label class="filter-label" for="f-wahl">Meldung</label>
-        <div class="select-wrap">
-          <select id="f-wahl"><option value="">Meldung wählen</option></select>
-          <span data-icon="down" data-size="18" aria-hidden="true"></span>
-        </div>
-        <div id="f-bogen" hidden></div>
-        <h3 class="n-unter" id="f-andere-h" hidden>Gleiches Thema, andere Sicht</h3>
-        <div id="f-andere"></div>
-      </section>
-
-      <section class="section" id="gespraech" aria-labelledby="h-gespraech">
-        <h2 id="h-gespraech" class="aktuell-h">Ruhig darüber sprechen</h2>
-        <p class="woche-hinweis">Du musst niemanden überzeugen. Es hilft, ruhig zu bleiben und nachzufragen.</p>
-
-        <h3 class="n-unter">Das Faktensandwich in vier Schritten</h3>
-        <p class="woche-hinweis">Diese Methode nutzt das Robert Koch-Institut, um Mythen zu erklären. Der Fakt steht am Anfang und am Ende. <a href="https://www.rki.de/DE/Themen/Infektionskrankheiten/Impfen/Informationsmaterialien/Impfmythen/falschinformationen-wirksam-aufklaeren-node.html" target="_blank" rel="noopener noreferrer">RKI: Falschinformationen wirksam aufklären (externe Seite)</a></p>
-        <ol class="f-sandwich">
-          <li><strong>1. Fakt</strong><span>„Impfstoffe können die Krankheit nicht auslösen.“</span></li>
-          <li><strong>2. Mythos</strong><span>„Manche sagen, man werde von der Impfung krank.“</span></li>
-          <li><strong>3. Erklärung</strong><span>„Fieber nach der Impfung zeigt, dass das Immunsystem arbeitet. Das ist nicht die Krankheit.“</span></li>
-          <li><strong>4. Fakt noch einmal</strong><span>„Impfstoffe können die Krankheit nicht auslösen.“</span></li>
-        </ol>
-
-        <h3 class="n-unter">Gesprächskarten</h3>
-        <p class="woche-hinweis">Wenn jemand etwas sagt, das du nicht glaubst: Probiere einen dieser Sätze.</p>
-        <ul class="f-sprechkarten">
-          <li><strong>Woher weißt du das?</strong><span>Du fragst nach der Quelle. Das ist kein Vorwurf.</span></li>
-          <li><strong>Was würde dich überzeugen?</strong><span>So merkst du, was der anderen Person wichtig ist.</span></li>
-          <li><strong>Da sind wir uns einig: …</strong><span>Suche zuerst etwas Gemeinsames.</span></li>
-          <li><strong>Ich habe gelesen, dass … Quelle: …</strong><span>Du nennst einen Fakt und die Quelle dazu.</span></li>
-          <li><strong>Ich weiß es nicht. Wir können nachschauen.</strong><span>Nicht alles wissen ist in Ordnung.</span></li>
-          <li><strong>Wir müssen uns nicht einig werden.</strong><span>Du darfst das Gespräch freundlich beenden.</span></li>
-        </ul>
-        <p><button type="button" class="f-knopf" id="f-druck">Gesprächskarten drucken</button></p>
-      </section>
-
-    </div>
-  </main>
-
-  <div class="wrap">
-    <footer class="site-footer">
-      <span>Lernportal · Biologie &amp; Geografie · © <span id="year"></span></span>
-      <span class="footer-links"><a href="../hilfe/">Hilfe</a><a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a></span>
-    </footer>
+<body data-root="../" data-live="fakten">
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="../">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="../">Start</a><a href="../biologie/">Biologie</a><a href="../geografie/">Geografie</a><a href="../alle/">Material</a><a href="../bne/">Nachhaltigkeit</a><a href="../nachrichten/">Nachrichten</a><a href="../begriffe/">Begriffe</a><a href="../kalender/">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
   </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="../">Start</a></li><li><a href="../biologie/">Biologie</a></li><li><a href="../geografie/">Geografie</a></li><li><a href="../alle/">Material</a></li><li><a href="../bne/">Nachhaltigkeit</a></li><li><a href="../nachrichten/">Nachrichten</a></li><li><a href="../begriffe/">Begriffe</a></li><li><a href="../kalender/">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+<main id="inhalt" class="fach-bne fakten">
+<section class="bne-kopf" aria-labelledby="h-f">
+  <div class="rahmen bne-kopf-innen">
+    <p class="bne-groesse" aria-hidden="true">?</p>
+    <div>
+      <p class="pfad klein">Fakten-Check</p>
+      <h1 id="h-f">Stimmt das wirklich?</h1>
+      <p class="lead">Im Netz steht vieles. Nicht alles ist richtig. Rate zuerst, schau dann nach.</p>
+    </div>
+  </div>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-my">
+  <div class="abschnitt-kopf"><h2 id="h-my">Mythen-Check</h2><p class="mass">Lies die Aussage. Tippe, ob sie stimmt. Dann siehst du die Antwort und die Quelle.</p></div>
+  <div class="f-themen" role="group" aria-label="Thema wählen" id="f-themen"></div>
+  <div id="f-hinweise"></div>
+  <p class="klein neben" id="f-punkte" aria-live="polite"></p>
+  <div class="f-karten" id="f-karten"><p class="klein neben">Die Aussagen werden geladen …</p></div>
+  <div id="f-material"></div>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-q">
+  <div class="abschnitt-kopf"><h2 id="h-q">Quellencheck in fünf Fragen</h2><p class="mass">Diese fünf Fragen helfen bei jedem Text, Video oder Beitrag.</p></div>
+  <ol class="f-fragen"><li><span class="f-nr">1</span><div><h3>Wer schreibt?</h3><p><b>Gut:</b> Name, Fachgebiet, Organisation, Impressum.</p><p><b>Vorsicht:</b> anonym, kein Impressum.</p></div></li><li><span class="f-nr">2</span><div><h3>Wo steht es?</h3><p><b>Gut:</b> Fachzeitschrift, Hochschule, Behörde, seriöses Medium.</p><p><b>Vorsicht:</b> Forum, Blog, Video ohne Quelle.</p></div></li><li><span class="f-nr">3</span><div><h3>Gibt es Belege?</h3><p><b>Gut:</b> Zahlen und ein Link zur Studie.</p><p><b>Vorsicht:</b> „Studien zeigen …“ ohne Namen.</p></div></li><li><span class="f-nr">4</span><div><h3>Passt es zum Gesamtbild?</h3><p><b>Gut:</b> Viele unabhängige Quellen sagen dasselbe.</p><p><b>Vorsicht:</b> eine Quelle gegen alle anderen.</p></div></li><li><span class="f-nr">5</span><div><h3>Wie ist der Ton?</h3><p><b>Gut:</b> sachlich.</p><p><b>Vorsicht:</b> Panik, Verschwörung, „die da oben“.</p></div></li></ol>
+  <p class="f-druck-leiste" hidden><button type="button" class="knopf voll" data-drucken="bogen">Prüfbogen drucken</button><span class="klein neben">Ein A4-Blatt in Schwarz-Weiß mit den fünf Fragen und Schreiblinien.</span></p>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-m">
+  <div class="abschnitt-kopf"><h2 id="h-m">Prüfe selbst eine Meldung</h2><p class="mass">Wähle eine Meldung, öffne sie und beantworte die fünf Fragen. Auch bei diesen Meldungen gilt: Vergleiche mehrere Quellen.</p></div>
+  <div class="filter"><div class="filter-feld f-breit"><label for="f-wahl"><b>Meldung</b></label><select id="f-wahl"><option value="">Meldung wählen</option></select></div></div>
+  <div id="f-bogen" hidden></div>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-g">
+  <div class="abschnitt-kopf"><h2 id="h-g">Ruhig darüber sprechen</h2><p class="mass">Du musst niemanden überzeugen. Es hilft, ruhig zu bleiben und nachzufragen.</p></div>
+  <div class="f-gespraech">
+    <div><h3>Das Faktensandwich in vier Schritten</h3><p class="klein neben">Diese Methode nutzt das Robert Koch-Institut, um Mythen zu erklären. Der Fakt steht am Anfang und am Ende.</p><ol class="f-sandwich"><li><b>Fakt</b><span>„Impfstoffe können die Krankheit nicht auslösen.“</span></li><li><b>Mythos</b><span>„Manche sagen, man werde von der Impfung krank.“</span></li><li><b>Erklärung</b><span>„Fieber nach der Impfung zeigt, dass das Immunsystem arbeitet. Das ist nicht die Krankheit.“</span></li><li><b>Fakt noch einmal</b><span>„Impfstoffe können die Krankheit nicht auslösen.“</span></li></ol></div>
+    <div><h3>Gesprächskarten</h3><p class="klein neben">Wenn jemand etwas sagt, das du nicht glaubst: Probiere einen dieser Sätze.</p><ul class="f-sprech"><li><b>Woher weißt du das?</b><span>Du fragst nach der Quelle. Das ist kein Vorwurf.</span></li><li><b>Was würde dich überzeugen?</b><span>So merkst du, was der anderen Person wichtig ist.</span></li><li><b>Da sind wir uns einig: …</b><span>Suche zuerst etwas Gemeinsames.</span></li><li><b>Ich habe gelesen, dass … Quelle: …</b><span>Du nennst einen Fakt und die Quelle dazu.</span></li><li><b>Ich weiß es nicht. Wir können nachschauen.</b><span>Nicht alles wissen ist in Ordnung.</span></li><li><b>Wir müssen uns nicht einig werden.</b><span>Du darfst das Gespräch freundlich beenden.</span></li></ul></div>
+  </div>
+  <p class="f-druck-leiste" hidden><button type="button" class="knopf" data-drucken="karten">Gesprächskarten drucken</button><span class="klein neben">Sechs Karten zum Ausschneiden.</span></p>
+  <p class="klein neben bne-quelle">Alle Antworten stammen aus Quellen der festen Liste (Bundesbehörden, Fachinstitute, öffentlich-rechtliche Medien). Es wird nur verlinkt, nichts kopiert.</p>
+</section>
+<section class="f-blatt" aria-hidden="true">
+  <div class="f-blatt-bogen">
+    <div class="f-blatt-kopf"><span>Fakten-Check: Meldung prüfen</span><span>Name: ______________________ Klasse: ______</span><span>●●○</span></div>
+    <div class="f-blatt-box"><b>Stimmt diese Meldung?</b> Prüfe sie mit fünf Fragen.</div>
+    <p><b>Meldung (Titel und Quelle):</b></p><div class="f-blatt-linie"></div>
+    <div class="f-blatt-frage"><p><b>1. Prüfe:</b> Wer schreibt? <span>Gut: Name, Fachgebiet, Organisation, Impressum. Vorsicht: anonym, kein Impressum.</span></p><div class="f-blatt-linie"></div><div class="f-blatt-linie"></div></div><div class="f-blatt-frage"><p><b>2. Prüfe:</b> Wo steht es? <span>Gut: Fachzeitschrift, Hochschule, Behörde, seriöses Medium. Vorsicht: Forum, Blog, Video ohne Quelle.</span></p><div class="f-blatt-linie"></div><div class="f-blatt-linie"></div></div><div class="f-blatt-frage"><p><b>3. Prüfe:</b> Gibt es Belege? <span>Gut: Zahlen und ein Link zur Studie. Vorsicht: „Studien zeigen …“ ohne Namen.</span></p><div class="f-blatt-linie"></div><div class="f-blatt-linie"></div></div><div class="f-blatt-frage"><p><b>4. Prüfe:</b> Passt es zum Gesamtbild? <span>Gut: Viele unabhängige Quellen sagen dasselbe. Vorsicht: eine Quelle gegen alle anderen.</span></p><div class="f-blatt-linie"></div><div class="f-blatt-linie"></div></div><div class="f-blatt-frage"><p><b>5. Prüfe:</b> Wie ist der Ton? <span>Gut: sachlich. Vorsicht: Panik, Verschwörung, „die da oben“.</span></p><div class="f-blatt-linie"></div><div class="f-blatt-linie"></div></div>
+    <div class="f-blatt-frage"><p><b>6. Beurteile</b> die Meldung: glaubwürdig, eher glaubwürdig oder nicht glaubwürdig? Begründe mit zwei Fragen von oben.</p><div class="f-blatt-linie"></div><div class="f-blatt-linie"></div><div class="f-blatt-linie"></div></div>
+    <div class="f-blatt-box"><b>Satzbausteine:</b> Die Meldung ist glaubwürdig, weil … · Ich bin vorsichtig, weil … · Eine zweite Quelle sagt …</div>
+    <p class="f-blatt-quelle">Lernportal, Fakten-Check. Du darfst dir das Blatt vorlesen lassen.</p>
+  </div>
+  <div class="f-blatt-karten">
+    <div class="f-blatt-kopf"><span>Fakten-Check: Gesprächskarten zum Ausschneiden</span><span>Klasse: ______</span></div>
+    <ul><li><b>Woher weißt du das?</b>Du fragst nach der Quelle. Das ist kein Vorwurf.</li><li><b>Was würde dich überzeugen?</b>So merkst du, was der anderen Person wichtig ist.</li><li><b>Da sind wir uns einig: …</b>Suche zuerst etwas Gemeinsames.</li><li><b>Ich habe gelesen, dass … Quelle: …</b>Du nennst einen Fakt und die Quelle dazu.</li><li><b>Ich weiß es nicht. Wir können nachschauen.</b>Nicht alles wissen ist in Ordnung.</li><li><b>Wir müssen uns nicht einig werden.</b>Du darfst das Gespräch freundlich beenden.</li></ul>
+    <p class="f-blatt-quelle">Lernportal, Fakten-Check. Ausschneiden, mischen, ziehen: Probiere den Satz im Gespräch aus.</p>
+  </div>
+</section>
+</main>
+<script src="../assets/garden/live.js" data-danach="fakten.js" defer></script>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="../stunden/">Alle Stunden</a></li><li><a href="../alle/">Alle Materialien</a></li><li><a href="../werkzeuge/karteikasten/">Karteikasten</a></li><li><a href="../labor/begriffe-sprachen/">Begriffe in Familiensprachen</a></li><li><a href="../suchsel/">Suchsel</a></li><li><a href="../labor/">Labor</a></li></ul>
+    <ul class="klein"><li><a href="../hilfe/">Hilfe</a></li><li><a href="../fuer-lehrkraefte/">Für Lehrkräfte</a></li><li><a href="../werkzeuge/quellenblatt/">Quellenblatt</a></li><li><a href="../impressum/">Impressum</a></li><li><a href="../datenschutz/">Datenschutz</a></li><li><a href="../assets/garden/LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
 </body>
 </html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alle Stunden: Lernportal</title>
+<meta name="description" content="Jede Stunde mit Präsentation, Arbeitsblättern, Begriffen und dem Weg durch das Thema.">
+<link rel="preload" href="../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/garden/garden.css">
+<script src="../assets/garden/garden.js"></script>
+</head>
+<body data-root="../" data-live="stunden">
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="../">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="../">Start</a><a href="../biologie/">Biologie</a><a href="../geografie/">Geografie</a><a href="../alle/">Material</a><a href="../bne/">Nachhaltigkeit</a><a href="../nachrichten/">Nachrichten</a><a href="../begriffe/">Begriffe</a><a href="../kalender/">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="../">Start</a></li><li><a href="../biologie/">Biologie</a></li><li><a href="../geografie/">Geografie</a></li><li><a href="../alle/">Material</a></li><li><a href="../bne/">Nachhaltigkeit</a></li><li><a href="../nachrichten/">Nachrichten</a></li><li><a href="../begriffe/">Begriffe</a></li><li><a href="../kalender/">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+<main id="inhalt" class="sd-seite">
+<div class="sd-uebersicht" id="alle">
+<section class="titel rahmen" aria-labelledby="h-alle">
+  <p class="klein neben">Stunden</p>
+  <div class="titel-text">
+    <div><h1 id="h-alle">Alle Stunden</h1>
+      <p class="lead" style="margin-top:1.25rem">Jede Stunde hat eine Seite. Dort findest du die Präsentation, die Arbeitsblätter und die Begriffe.</p></div>
+    <aside class="lm-g-legende"><p><b>In Zahlen</b></p><p class="klein" id="sd-zahlen"></p></aside>
+  </div>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-liste">
+  <h2 class="vh" id="h-liste">Stunden nach Fach und Thema</h2>
+  <div class="filter" id="sd-filter" hidden>
+    <div class="filter-feld"><label for="sd-fach"><b>Fach</b></label><select id="sd-fach"><option value="">Beide Fächer</option><option value="b">Biologie</option><option value="g">Geografie</option></select></div>
+    <div class="filter-feld"><label for="sd-klasse"><b>Klasse</b></label><select id="sd-klasse"><option value="">Alle Klassen</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+    <div class="filter-feld sd-knopf-feld"><button type="button" class="f-thema" id="sd-praes" aria-pressed="false">Nur mit Präsentation</button></div>
+  </div>
+  <p class="klein neben" id="sd-zahl" aria-live="polite"></p>
+  <div class="sd-gruppen" id="sd-gruppen"><p class="klein neben">Die Stunden werden geladen …</p></div>
+</section>
+</div>
+<div class="sd-details" id="sd-details"></div>
+</main>
+<script src="../assets/js/qrcode.js" defer></script>
+<script src="../assets/garden/live.js" data-danach="stunde.js" defer></script>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="../stunden/">Alle Stunden</a></li><li><a href="../alle/">Alle Materialien</a></li><li><a href="../werkzeuge/karteikasten/">Karteikasten</a></li><li><a href="../labor/begriffe-sprachen/">Begriffe in Familiensprachen</a></li><li><a href="../suchsel/">Suchsel</a></li><li><a href="../labor/">Labor</a></li></ul>
+    <ul class="klein"><li><a href="../hilfe/">Hilfe</a></li><li><a href="../fuer-lehrkraefte/">Für Lehrkräfte</a></li><li><a href="../werkzeuge/quellenblatt/">Quellenblatt</a></li><li><a href="../impressum/">Impressum</a></li><li><a href="../datenschutz/">Datenschutz</a></li><li><a href="../assets/garden/LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>
