@@ -21,7 +21,8 @@ FACH = {"Biologie": ("b", "biologie.html", "bio"), "Geografie": ("g", "geografie
 # Schon im neuen Stil nachgebaut: Pfad im Portal -> Seite im Entwurf
 NEU = {"biologie/klasse-9/gesundheit/allergie/praesentation/": "praesentation-allergie.html",
        "geografie/klasse-9/ressourcen/erneuerbare-energien/praesentation/": "praesentation-erneuerbare-energien.html",
-       "biologie/klasse-9/nervensystem/nervenzelle/": "lernmodul-nervenzelle.html"}
+       "biologie/klasse-9/nervensystem/nervenzelle/": "lernmodul-nervenzelle.html",
+       "biologie/klasse-10/gesundheit/energydrinks/praesentation/": "praesentation-energydrinks.html"}
 for p in projekte:
     if p.get("type") == "Interaktives Suchsel":
         NEU[p["path"]] = "suchsel.html#s-" + p["path"].rstrip("/").split("/")[-1].replace("suchsel-", "")
