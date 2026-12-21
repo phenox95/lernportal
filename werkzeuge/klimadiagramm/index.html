@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klimadiagramm zeichnen</title>
+<meta name="description" content="Zwölf Monatswerte eintragen, das Klimadiagramm entsteht, dann beschreiben und vergleichen.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/garden/garden.css">
+<script src="../../assets/garden/garden.js"></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="../../">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="../../">Start</a><a href="../../biologie/">Biologie</a><a href="../../geografie/">Geografie</a><a href="../../alle/">Material</a><a href="../../bne/">Nachhaltigkeit</a><a href="../../nachrichten/">Nachrichten</a><a href="../../begriffe/">Begriffe</a><a href="../../kalender/">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="../../">Start</a></li><li><a href="../../biologie/">Biologie</a></li><li><a href="../../geografie/">Geografie</a></li><li><a href="../../alle/">Material</a></li><li><a href="../../bne/">Nachhaltigkeit</a></li><li><a href="../../nachrichten/">Nachrichten</a></li><li><a href="../../begriffe/">Begriffe</a></li><li><a href="../../kalender/">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" class="wz-g" data-werkzeug="klimadiagramm">
+<section class="titel rahmen" aria-labelledby="h-wz">
+  <p class="klein neben"><a href="../../geografie/">Geografie</a>, Werkzeug zum Thema Klima</p>
+  <div class="titel-text">
+    <div><h1 id="h-wz">Klimadiagramm zeichnen</h1><p class="lead" style="margin-top:1.25rem">Trage Temperatur und Niederschlag für zwölf Monate ein. Das Diagramm zeichnet sich selbst. Dann liest du es wie ein Profi.</p></div>
+    <aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so">So arbeitest du</b></p>
+      <p class="klein">Jede Aufgabe hat ein Niveau: ●○○ Mindest, ●●○ Regel, ●●● Erweiterung. Du darfst dir alle Texte vorlesen lassen, auch mit dem Knopf Vorlesen. Hilfen deckst du nacheinander auf. Deine Eingaben bleiben auf diesem Gerät.</p></aside>
+  </div>
+</section>
+
+<section class="abschnitt rahmen" aria-labelledby="h-kd">
+  <h2 class="vh" id="h-kd">Klimadiagramm</h2>
+  <div class="wz-g-kd-kopf">
+    <p class="wz-g-eingabe"><label for="kd-ort">Ort:</label> <input id="kd-ort" class="wz-g-text" type="text" maxlength="30"></p>
+    <div class="lm-g-leiste wz-g-leiste"><button type="button" class="knopf" id="kd-berlin">Berlin laden</button><button type="button" class="knopf" id="kd-leer">Leeres Raster</button></div>
+  </div>
+  <div class="lm-g-scroll"><table class="wz-g-tabelle"><thead><tr><th scope="col"><span class="vh">Wert</span></th><th scope="col">Jan</th><th scope="col">Feb</th><th scope="col">Mär</th><th scope="col">Apr</th><th scope="col">Mai</th><th scope="col">Jun</th><th scope="col">Jul</th><th scope="col">Aug</th><th scope="col">Sep</th><th scope="col">Okt</th><th scope="col">Nov</th><th scope="col">Dez</th></tr></thead><tbody><tr><th scope="row">°C</th><td><input class="wz-g-kd" type="text" inputmode="decimal" data-k="t" data-i="0" aria-label="Temperatur Jan"></td><td><input class="wz-g-kd" type="text" inputmode="decimal" data-k="t" data-i="1" aria-label="Temperatur Feb"></td><td><input class="wz-g-kd" type="text" inputmode="decimal" data-k="t" data-i="2" aria-label="Temperatur Mär"></td><td><input class="wz-g-kd" type="text" inputmode="decimal" data-k="t" data-i="3" aria-label="Temperatur Apr"></td><td><input class="wz-g-kd" type="text" inputmode="decimal" data-k="t" data-i="4" aria-label="Temperatur Mai"></td><td><input class="wz-g-kd" type="text" inputmode="decimal" data-k="t" data-i="5" aria-label="Temperatur Jun"></td><td><input class="wz-g-kd" type="text" inputmode="decimal" data-k="t" data-i="6" aria-label="Temperatur Jul"></td><td><input class="wz-g-kd" type="text" inputmode="decimal" data-k="t" data-i="7" aria-label="Temperatur Aug"></td><td><input class="wz-g-kd" type="text" inputmode="decimal" data-k="t" data-i="8" aria-label="Temperatur Sep"></td><td><input class="wz-g-kd" type="text" inputmode="decimal" data-k="t" data-i="9" aria-label="Temperatur Okt"></td><td><input class="wz-g-kd" type="text" inputmode="decimal" data-k="t" data-i="10" aria-label="Temperatur Nov"></td><td><input class="wz-g-kd" type="text" inputmode="decimal" data-k="t" data-i="11" aria-label="Temperatur Dez"></td></tr><tr><th scope="row">mm</th><td><input class="wz-g-kd" type="text" inputmode="decimal" data-k="n" data-i="0" aria-label="Niederschlag Jan"></td><td><input class="wz-g-kd" type="text" inputmode="decimal" data-k="n" data-i="1" aria-label="Niederschlag Feb"></td><td><input class="wz-g-kd" type="text" inputmode="decimal" data-k="n" data-i="2" aria-label="Niederschlag Mär"></td><td><input class="wz-g-kd" type="text" inputmode="decimal" data-k="n" data-i="3" aria-label="Niederschlag Apr"></td><td><input class="wz-g-kd" type="text" inputmode="decimal" data-k="n" data-i="4" aria-label="Niederschlag Mai"></td><td><input class="wz-g-kd" type="text" inputmode="decimal" data-k="n" data-i="5" aria-label="Niederschlag Jun"></td><td><input class="wz-g-kd" type="text" inputmode="decimal" data-k="n" data-i="6" aria-label="Niederschlag Jul"></td><td><input class="wz-g-kd" type="text" inputmode="decimal" data-k="n" data-i="7" aria-label="Niederschlag Aug"></td><td><input class="wz-g-kd" type="text" inputmode="decimal" data-k="n" data-i="8" aria-label="Niederschlag Sep"></td><td><input class="wz-g-kd" type="text" inputmode="decimal" data-k="n" data-i="9" aria-label="Niederschlag Okt"></td><td><input class="wz-g-kd" type="text" inputmode="decimal" data-k="n" data-i="10" aria-label="Niederschlag Nov"></td><td><input class="wz-g-kd" type="text" inputmode="decimal" data-k="n" data-i="11" aria-label="Niederschlag Dez"></td></tr></tbody></table></div>
+  <figure class="wz-g-bild wz-g-kd-bild" aria-labelledby="kd-cap">
+    <svg id="kd-diagramm" viewBox="0 0 760 450" role="img" aria-labelledby="kd-cap"></svg>
+    <figcaption id="kd-cap" class="klein"><span class="wz-g-leg"><span class="wz-g-l warm"></span>Temperatur in °C (Linie, linke Achse)</span> <span class="wz-g-leg"><span class="wz-g-l kalt"></span>Niederschlag in mm (Säulen, rechte Achse)</span> <span class="wz-g-leg"><span class="wz-g-l humid"></span>humid (feucht): Säule höher als Linie</span> <span class="wz-g-leg"><span class="wz-g-l arid"></span>arid (trocken): Linie höher als Säule</span> Regel: 10 °C entsprechen 20 mm.</figcaption>
+  </figure>
+  <p class="klein neben" id="kd-hinweis">Die Werte für Berlin sind gerundete Beispielwerte, keine amtlichen Messwerte. Echte Werte findest du im Atlas oder beim Deutschen Wetterdienst.</p>
+  <div class="wz-g-aufgaben">
+  <section class="lm-g-aufgabe" aria-labelledby="a1"><p class="lm-g-kopf"><b id="a1">Aufgabe 1</b><span class="lm-g-niveau" title="Niveau Mindest">●○○</span></p><p class="lm-g-auftrag"><b>Beschreibe</b> das Klimadiagramm von Berlin. Nenne den wärmsten und den kältesten Monat und den Monat mit dem meisten Niederschlag.</p><div class="lm-g-hilfe"><p class="lm-g-hilfe-titel">Satzbausteine</p><ul><li>Der wärmste Monat ist …, der kälteste Monat ist …</li><li>Es fällt am meisten Niederschlag im …</li></ul></div><label class="vh" for="kd-s1">Schreibraum für Aufgabe 1</label><textarea class="lm-g-schreib" id="kd-s1" rows="4" data-merken></textarea><div class="lm-g-leiste"><button type="button" class="knopf" id="kd-kennwerte" aria-expanded="false" aria-controls="kd-ausw">Kennwerte prüfen</button></div><p class="lm-g-rm" id="kd-ausw" aria-live="polite" hidden></p></section>
+  <section class="lm-g-aufgabe" aria-labelledby="a2"><p class="lm-g-kopf"><b id="a2">Aufgabe 2</b><span class="lm-g-niveau" title="Niveau Regel">●●○</span></p><p class="lm-g-auftrag"><b>Vergleiche</b> Berlin mit einem zweiten Ort. Trage dazu mit „Leeres Raster“ die Werte aus deinem Atlas ein.</p><div class="lm-g-hilfe"><p class="lm-g-hilfe-titel">Satzbausteine</p><ul><li>Im Vergleich zu Berlin ist es in … wärmer / kälter, weil …</li><li>In … fällt mehr / weniger Niederschlag.</li></ul></div><div data-hilfen><p data-name="Hinweis">Klimadiagramme findest du im Atlas meist bei den Karten zu Klimazonen.</p></div><label class="vh" for="kd-s2">Schreibraum für Aufgabe 2</label><textarea class="lm-g-schreib" id="kd-s2" rows="4" data-merken></textarea></section>
+  <section class="lm-g-aufgabe" aria-labelledby="a3"><p class="lm-g-kopf"><b id="a3">Aufgabe 3</b><span class="lm-g-niveau" title="Niveau Erweiterung">●●●</span></p><p class="lm-g-auftrag"><b>Ordne</b> den zweiten Ort einer Klimazone zu. <b>Begründe</b> deine Zuordnung mit zwei Werten aus dem Diagramm.</p><div data-hilfen><p data-name="Hinweis">Schau auf die Temperatur im kältesten und im wärmsten Monat. Schau dann auf das Band humid und arid.</p><p data-name="Satzanfang">Der Ort liegt in der … Zone, weil der kälteste Monat … °C hat und …</p></div><label class="vh" for="kd-s3">Schreibraum für Aufgabe 3</label><textarea class="lm-g-schreib" id="kd-s3" rows="4" data-merken></textarea></section>
+  </div>
+  <p class="klein neben">Nachgebaut aus dem Labor im Portal: <a href="../../labor/klimadiagramm/">Klimadiagramm (Original)</a>.</p>
+</section>
+
+</main>
+<script src="../../assets/garden/werkzeuge.js" defer></script>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="../../alle/">Alle Stunden</a></li><li><a href="../../alle/">Alle Materialien</a></li><li><a href="../../labor/karteikasten/">Karteikasten</a></li><li><a href="../../labor/begriffe-sprachen/">Begriffe in Familiensprachen</a></li><li><a href="../../suchsel/">Suchsel</a></li><li><a href="../../labor/">Labor</a></li></ul>
+    <ul class="klein"><li><a href="../../hilfe/">Hilfe</a></li><li><a href="../../lehrkraft/">Für Lehrkräfte</a></li><li><a href="../../werkzeuge/quellenblatt/">Quellenblatt</a></li><li><a href="../../impressum/">Impressum</a></li><li><a href="../../datenschutz/">Datenschutz</a></li><li><a href="../../assets/garden/LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>

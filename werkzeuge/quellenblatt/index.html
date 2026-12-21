@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quellenblatt</title>
+<meta name="description" content="Quellenvermerk nach TULLU erzeugen und sechs Lizenzfälle entscheiden.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/garden/garden.css">
+<script src="../../assets/garden/garden.js"></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="../../">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="../../">Start</a><a href="../../biologie/">Biologie</a><a href="../../geografie/">Geografie</a><a href="../../alle/" aria-current="page">Material</a><a href="../../bne/">Nachhaltigkeit</a><a href="../../nachrichten/">Nachrichten</a><a href="../../begriffe/">Begriffe</a><a href="../../kalender/">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="../../">Start</a></li><li><a href="../../biologie/">Biologie</a></li><li><a href="../../geografie/">Geografie</a></li><li><a href="../../alle/">Material</a></li><li><a href="../../bne/">Nachhaltigkeit</a></li><li><a href="../../nachrichten/">Nachrichten</a></li><li><a href="../../begriffe/">Begriffe</a></li><li><a href="../../kalender/">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" class="wz-g" data-werkzeug="quellenblatt">
+<section class="titel rahmen" aria-labelledby="h-wz">
+  <p class="klein neben">Baustein für alle Seiten, Medienbildung</p>
+  <div class="titel-text">
+    <div><h1 id="h-wz">Quellenblatt</h1><p class="lead" style="margin-top:1.25rem">Du willst ein Bild aus dem Netz zeigen? Prüfe zuerst die Lizenz. Dann schreibst du den Vermerk.</p></div>
+    <aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so">So arbeitest du</b></p>
+      <p class="klein">Jede Aufgabe hat ein Niveau: ●○○ Mindest, ●●○ Regel, ●●● Erweiterung. Du darfst dir alle Texte vorlesen lassen, auch mit dem Knopf Vorlesen. Hilfen deckst du nacheinander auf. Deine Eingaben bleiben auf diesem Gerät.</p></aside>
+  </div>
+</section>
+
+<section class="abschnitt rahmen" aria-labelledby="h-qb1">
+  <div class="abschnitt-kopf"><h2 id="h-qb1">1. Quellenvermerk schreiben</h2><p class="mass">Ein Bild aus dem Netz darfst du nur zeigen, wenn die Lizenz es erlaubt. Dann schreibst du dazu, woher es kommt. Die Regel heißt <b>TULLU</b>.</p></div>
+  <ul class="qb-tullu"><li><b>T</b>itel</li><li><b>U</b>rheber</li><li><b>L</b>izenz</li><li><b>L</b>ink zur Quelle</li><li><b>U</b>mgeändert? Dann sag wie.</li></ul>
+  <div class="wz-g-raster">
+  <div class="qb-formular">
+    <p class="wz-g-eingabe"><label for="qb-ti">Titel des Bildes</label></p><input class="wz-g-text qb-feld" id="qb-ti" maxlength="80" data-merken>
+    <p class="wz-g-eingabe"><label for="qb-ur">Urheberin oder Urheber</label></p><input class="wz-g-text qb-feld" id="qb-ur" maxlength="60" data-merken>
+    <p class="wz-g-eingabe"><label for="qb-li">Lizenz</label></p><select class="wz-g-text qb-feld" id="qb-li"></select>
+    <p class="wz-g-eingabe"><label for="qb-qu">Link zur Seite, auf der du es gefunden hast</label></p><input class="wz-g-text qb-feld" id="qb-qu" type="url" maxlength="200" data-merken>
+    <p class="wz-g-eingabe"><label for="qb-be">Was hast du verändert? (leer lassen, wenn nichts)</label></p><input class="wz-g-text qb-feld" id="qb-be" maxlength="80" placeholder="zum Beispiel: zugeschnitten" data-merken>
+  </div>
+  <div>
+    <figure class="wz-g-bild qb-vorschau" aria-labelledby="qb-cap"><p class="qb-ausgabe" id="qb-aus" aria-live="polite"></p>
+      <figcaption id="qb-cap" class="klein">So steht dein Vermerk unter dem Bild.</figcaption></figure>
+    <div class="lm-g-leiste wz-g-leiste"><button type="button" class="knopf" id="qb-kop">Vermerk kopieren</button></div>
+  </div>
+  </div>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-qb2">
+  <div class="abschnitt-kopf"><h2 id="h-qb2">2. Darf ich das verwenden?</h2><p class="mass">Lies den Fall. Entscheide. Dann siehst du die Antwort.</p></div>
+  <ol class="qb-faelle" id="qb-faelle"></ol>
+  <p class="lm-g-rm" id="qb-punkte" aria-live="polite"></p>
+  <p class="wz-g-warn"><b>Vereinfacht, keine Rechtsberatung.</b> Die Fälle zeigen Grundregeln. In der Schule gibt es zusätzliche Regeln. Frag im Zweifel deine Lehrkraft.</p>
+  <div class="wz-g-aufgaben">
+  <section class="lm-g-aufgabe" aria-labelledby="a1"><p class="lm-g-kopf"><b id="a1">Aufgabe 1</b><span class="lm-g-niveau" title="Niveau Mindest">●○○</span></p><p class="lm-g-auftrag"><b>Erstelle</b> einen Quellenvermerk für ein Bild aus deinem Plakat oder deiner Präsentation.</p><div data-hilfen><p data-name="Hinweis">Auf Wikimedia Commons steht die Lizenz unter dem Bild. Tippe auf „Weitere Einzelheiten“.</p></div></section>
+  <section class="lm-g-aufgabe" aria-labelledby="a2"><p class="lm-g-kopf"><b id="a2">Aufgabe 2</b><span class="lm-g-niveau" title="Niveau Regel">●●○</span></p><p class="lm-g-auftrag"><b>Entscheide</b> bei allen sechs Fällen. <b>Begründe</b> einen Fall mit der Lizenz.</p><div class="lm-g-hilfe"><p class="lm-g-hilfe-titel">Satzbausteine</p><ul><li>Ich darf das Bild (nicht) verwenden, weil die Lizenz … erlaubt / verbietet.</li></ul></div><label class="vh" for="qb-s2">Schreibraum für Aufgabe 2</label><textarea class="lm-g-schreib" id="qb-s2" rows="3" data-merken></textarea></section>
+  <section class="lm-g-aufgabe" aria-labelledby="a3"><p class="lm-g-kopf"><b id="a3">Aufgabe 3</b><span class="lm-g-niveau" title="Niveau Erweiterung">●●●</span></p><p class="lm-g-auftrag"><b>Beurteile</b>: Warum ist es fair, die Urheberin oder den Urheber zu nennen, auch wenn niemand es kontrolliert?</p><div class="lm-g-hilfe"><p class="lm-g-hilfe-titel">Satzbausteine</p><ul><li>Es ist fair, weil …</li><li>Wenn niemand Quellen nennt, dann …</li></ul></div><label class="vh" for="qb-s3">Schreibraum für Aufgabe 3</label><textarea class="lm-g-schreib" id="qb-s3" rows="3" data-merken></textarea></section>
+  </div>
+  <p class="klein neben">Nachgebaut aus dem Labor im Portal: <a href="../../labor/quellenblatt/">Quellenblatt und Lizenz-Check (Original)</a>.</p>
+</section>
+
+</main>
+<script src="../../assets/garden/werkzeuge.js" defer></script>
+<script src="../../assets/garden/werkzeuge-mehr.js" defer></script>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="../../alle/">Alle Stunden</a></li><li><a href="../../alle/">Alle Materialien</a></li><li><a href="../../labor/karteikasten/">Karteikasten</a></li><li><a href="../../labor/begriffe-sprachen/">Begriffe in Familiensprachen</a></li><li><a href="../../suchsel/">Suchsel</a></li><li><a href="../../labor/">Labor</a></li></ul>
+    <ul class="klein"><li><a href="../../hilfe/">Hilfe</a></li><li><a href="../../lehrkraft/">Für Lehrkräfte</a></li><li><a href="../../werkzeuge/quellenblatt/">Quellenblatt</a></li><li><a href="../../impressum/">Impressum</a></li><li><a href="../../datenschutz/">Datenschutz</a></li><li><a href="../../assets/garden/LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>

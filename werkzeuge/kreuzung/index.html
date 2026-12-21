@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schwarz oder braun?</title>
+<meta name="description" content="Kreuzungsquadrat: Erbgang vorhersagen, prüfen und Welpen würfeln.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/garden/garden.css">
+<script src="../../assets/garden/garden.js"></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="../../">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="../../">Start</a><a href="../../biologie/">Biologie</a><a href="../../geografie/">Geografie</a><a href="../../alle/">Material</a><a href="../../bne/">Nachhaltigkeit</a><a href="../../nachrichten/">Nachrichten</a><a href="../../begriffe/">Begriffe</a><a href="../../kalender/">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="../../">Start</a></li><li><a href="../../biologie/">Biologie</a></li><li><a href="../../geografie/">Geografie</a></li><li><a href="../../alle/">Material</a></li><li><a href="../../bne/">Nachhaltigkeit</a></li><li><a href="../../nachrichten/">Nachrichten</a></li><li><a href="../../begriffe/">Begriffe</a></li><li><a href="../../kalender/">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" class="wz-g" data-werkzeug="kreuzung">
+<section class="titel rahmen" aria-labelledby="h-wz">
+  <p class="klein neben"><a href="../../biologie/">Biologie</a>, Klasse 10, Werkzeug zum Thema Genetik (Hundezuchtverein)</p>
+  <div class="titel-text">
+    <div><h1 id="h-wz">Schwarz oder braun?</h1><p class="lead" style="margin-top:1.25rem">Zwei schwarze Labradore bekommen Welpen. Einer ist braun. Wie kann das sein? Das Kreuzungsquadrat zeigt es.</p></div>
+    <aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so">So arbeitest du</b></p>
+      <p class="klein">Jede Aufgabe hat ein Niveau: ●○○ Mindest, ●●○ Regel, ●●● Erweiterung. Du darfst dir alle Texte vorlesen lassen, auch mit dem Knopf Vorlesen. Hilfen deckst du nacheinander auf. Deine Eingaben bleiben auf diesem Gerät.</p></aside>
+  </div>
+</section>
+
+<section class="abschnitt rahmen" aria-labelledby="h-kr">
+  <h2 class="vh" id="h-kr">Kreuzungsquadrat</h2>
+  <div class="wz-g-raster">
+  <div>
+    <div class="wz-g-regler">
+      <p class="wz-g-regler-titel"><b>Eltern wählen</b></p>
+      <div class="kr-eltern">
+        <div><p class="kr-titel">Elternteil 1</p><div class="kr-wahl" role="group" aria-label="Elternteil 1" data-elter="1"><button type="button" class="su-g-fknopf" data-g="BB">BB</button><button type="button" class="su-g-fknopf" data-g="Bb" aria-pressed="true">Bb</button><button type="button" class="su-g-fknopf" data-g="bb">bb</button></div></div>
+        <div><p class="kr-titel">Elternteil 2</p><div class="kr-wahl" role="group" aria-label="Elternteil 2" data-elter="2"><button type="button" class="su-g-fknopf" data-g="BB">BB</button><button type="button" class="su-g-fknopf" data-g="Bb" aria-pressed="true">Bb</button><button type="button" class="su-g-fknopf" data-g="bb">bb</button></div></div>
+      </div>
+    </div>
+    <section class="lm-g-aufgabe" aria-labelledby="a1"><p class="lm-g-kopf"><b id="a1">Aufgabe 1</b><span class="lm-g-niveau" title="Niveau Mindest">●○○</span></p><p class="lm-g-auftrag"><b>Sage vorher</b>: Wie viele von 4 Welpen sind schwarz, wie viele braun? Schreibe deine Vermutung auf, bevor du das Quadrat aufdeckst.</p><p class="wz-g-eingabe"><label for="kr-vermutung">Meine Vermutung: schwarz von 4</label> <input id="kr-vermutung" class="wz-g-zahl" type="number" min="0" max="4" step="1" inputmode="numeric" data-merken></p><button type="button" class="knopf voll" id="kr-auf">Quadrat aufdecken</button></section>
+  </div>
+  <div>
+    <figure class="wz-g-bild" aria-labelledby="kr-cap">
+      <div class="kr-quadrat zu" id="kr-quadrat" role="table" aria-label="Kreuzungsquadrat"></div>
+      <figcaption id="kr-cap" class="klein">Oben und links stehen die Keimzellen der Eltern. In jedem Feld steht ein möglicher Welpe. <span class="wz-g-leg"><span class="kr-farbe schwarz"></span>schwarz</span> <span class="wz-g-leg"><span class="kr-farbe braun"></span>braun</span></figcaption>
+    </figure>
+    <p class="lm-g-rm" id="kr-erwartung" aria-live="polite">Erst vermuten, dann aufdecken.</p>
+  </div>
+  </div>
+  <div class="wz-g-raster kr-wurf-raster">
+  <div>
+    <section class="lm-g-aufgabe" aria-labelledby="a2"><p class="lm-g-kopf"><b id="a2">Aufgabe 2</b><span class="lm-g-niveau" title="Niveau Regel">●●○</span></p><p class="lm-g-auftrag"><b>Würfle</b> Würfe mit 4, 20 und 100 Welpen. <b>Vergleiche</b> jedes Ergebnis mit der Erwartung aus dem Quadrat.</p><div class="kr-wahl" role="group" aria-label="Anzahl Welpen"><button type="button" class="su-g-fknopf" data-n="4">4 Welpen</button><button type="button" class="su-g-fknopf" data-n="20" aria-pressed="true">20 Welpen</button><button type="button" class="su-g-fknopf" data-n="100">100 Welpen</button></div><button type="button" class="knopf voll" id="kr-wurf">Würfeln</button><div class="lm-g-hilfe"><p class="lm-g-hilfe-titel">Satzbausteine</p><ul><li>Erwartet waren … %, gewürfelt habe ich … %.</li><li>Bei 100 Welpen liegt das Ergebnis näher an …</li></ul></div><label class="vh" for="kr-s2">Schreibraum für Aufgabe 2</label><textarea class="lm-g-schreib" id="kr-s2" rows="3" data-merken></textarea></section>
+  </div>
+  <div>
+    <figure class="wz-g-bild" aria-labelledby="kr-wcap"><div class="kr-welpen" id="kr-welpen" aria-hidden="true"></div>
+      <figcaption id="kr-wcap" class="klein"><span id="kr-wurf-text">Noch nicht gewürfelt.</span></figcaption></figure>
+  </div>
+  </div>
+  <div class="wz-g-aufgaben">
+  <section class="lm-g-aufgabe" aria-labelledby="a3"><p class="lm-g-kopf"><b id="a3">Aufgabe 3</b><span class="lm-g-niveau" title="Niveau Erweiterung">●●●</span></p><p class="lm-g-auftrag"><b>Erkläre</b>, warum bei wenigen Welpen das Verhältnis oft nicht 3 : 1 ist. <b>Beurteile</b> dann, wo das Modell die Wirklichkeit vereinfacht.</p><div data-hilfen><p data-name="Hinweis">Jeder Welpe ist ein neuer Zufall, wie ein Münzwurf. Bei 4 Würfen kommt selten genau 2-mal Kopf.</p><p data-name="Zwischenschritt">Beim echten Labrador entscheidet ein zweites Gen, ob das Fell gelb wird. Das zeigt dieses Modell nicht.</p></div><label class="vh" for="kr-s3">Schreibraum für Aufgabe 3</label><textarea class="lm-g-schreib" id="kr-s3" rows="4" data-merken></textarea></section>
+  <section class="lm-g-aufgabe" aria-labelledby="a4"><p class="lm-g-kopf"><b id="a4">Aufgabe 4</b><span class="lm-g-niveau" title="Niveau Regel">●●○</span></p><p class="lm-g-auftrag"><b>Nenne</b> die Eltern, bei denen alle Welpen schwarz sind. Es gibt mehr als eine Lösung. Prüfe mit dem Quadrat.</p><label class="vh" for="kr-s4">Schreibraum für Aufgabe 4</label><textarea class="lm-g-schreib" id="kr-s4" rows="2" data-merken></textarea></section>
+  </div>
+  <p class="wz-g-warn"><b>Modell:</b> ein Gen, zwei Allele, B (schwarz) ist dominant über b (braun). Die Keimzellen treffen zufällig aufeinander. Gelbe Labradore und andere Gene zeigt das Modell nicht.</p>
+  <p class="klein neben">Nachgebaut aus dem Labor im Portal: <a href="../../labor/kreuzung/">Kreuzungsquadrat (Original)</a>.</p>
+</section>
+
+</main>
+<script src="../../assets/garden/werkzeuge.js" defer></script>
+<script src="../../assets/garden/werkzeuge-mehr.js" defer></script>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="../../alle/">Alle Stunden</a></li><li><a href="../../alle/">Alle Materialien</a></li><li><a href="../../labor/karteikasten/">Karteikasten</a></li><li><a href="../../labor/begriffe-sprachen/">Begriffe in Familiensprachen</a></li><li><a href="../../suchsel/">Suchsel</a></li><li><a href="../../labor/">Labor</a></li></ul>
+    <ul class="klein"><li><a href="../../hilfe/">Hilfe</a></li><li><a href="../../lehrkraft/">Für Lehrkräfte</a></li><li><a href="../../werkzeuge/quellenblatt/">Quellenblatt</a></li><li><a href="../../impressum/">Impressum</a></li><li><a href="../../datenschutz/">Datenschutz</a></li><li><a href="../../assets/garden/LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>
