@@ -45,6 +45,7 @@ UEBUNGEN = ("b9-nervensystem-sinnesorgane-uebung b9-nervensystem-lernlandkarte b
 # Etappe 6: Seiten, die eine bestehende Portalseite an derselben Adresse ersetzen. Ihre Daten kommen live
 # (siehe skript_anpassen und LIVE), eingefrorene Daten aus dem Entwurf werden entfernt.
 SEITEN["kalender.html"] = "kalender/"
+HILFE_PRAES = '<section class="hl-block" aria-labelledby="h-praes"><h3 id="h-praes">Präsentation bedienen</h3>\n      <p>Die Werkzeuge stehen am rechten Rand der Folie. Mit einer Tastatur geht es schneller:</p><ul class="hl-tasten"><li><kbd>→</kbd> <kbd>←</kbd><span>Folie vor und zurück</span></li><li><kbd>F</kbd><span>Vollbild</span></li><li><kbd>Q</kbd><span>Link und QR-Code</span></li><li><kbd>P</kbd><span>Stift an und aus</span></li><li><kbd>T</kbd><span>Timer</span></li><li><kbd>L</kbd><span>Lärmampel</span></li><li><kbd>.</kbd><span>Folie ausblenden (schwarz)</span></li><li><kbd>W</kbd><span>Weitere Werkzeuge</span></li><li><kbd>B</kbd><span>Blende</span></li><li><kbd>Z</kbd><span>Wer ist dran?</span></li><li><kbd>G</kbd><span>Gruppen losen</span></li><li><kbd>S</kbd><span>Stoppuhr</span></li><li><kbd>Esc</kbd><span>Stift ausschalten</span></li></ul><ul class="hl-liste"><li><b>Timer:</b> Ein Tipp auf die Minutenangabe einer Folie startet den Timer mit dieser Zeit.</li><li><b>Stift:</b> Solange der Stift an ist, lässt sich die Folie nicht bedienen.</li><li><b>Lärmampel:</b> Sie braucht das Mikrofon. Der Browser fragt erst nach dem Klick auf „Start“. Es wird nichts aufgenommen.</li><li><b>Buch-Knopf:</b> Er wechselt zur Leseansicht. So sehen die Schülerinnen und Schüler die Präsentation auf dem Handy.</li><li><b>Knopf „Portal“:</b> Er führt zurück zur Startseite des Portals.</li></ul></section>'
 # Seiten mit Live-Daten: (Muster, Ersatz) entfernt die im Entwurf eingefrorenen Inhalte. "live" setzt <body data-live>,
 # dann lädt assets/garden/live.js die JSON-Dateien und danach das Bedienskript der Seite.
 LIVE = {
@@ -95,14 +96,27 @@ LIVE = {
         (r'(<h2 id="h-themen">Alle Themenfelder</h2>\n    <p class="mass">)[^<]*(?:<a [^>]*>[^<]*</a>[^<]*)?</p>', r'\1Nach dem Rahmenlehrplan Berlin-Brandenburg. Tippe auf ein Themenfeld. Unten erscheint sein Material.</p>'),
         (r'<ul class="zeilen themen">[^\n]*\n</section>\n', '<ul class="zeilen themen" id="fach-themen"></ul>\n</section>\n' + '<section class="abschnitt rahmen" id="fach-aktuell" aria-labelledby="h-aktuell">\\n  <div class="abschnitt-kopf"><h2 id="h-aktuell">Aktuell</h2><p class="mass">Neue Meldungen zum Fach, kurz eingeordnet. <a href="nachrichten.html">Alle Nachrichten</a></p></div>\\n  <div id="fach-aktuell-liste"></div>\\n</section>\\n<section class="abschnitt rahmen" aria-labelledby="h-liste" id="liste">\\n  <div class="abschnitt-kopf"><h2 id="h-liste">Material</h2><p class="mass">Alle Seiten des Fachs, nach Themenfeld. Wähle Klasse und Art oder suche nach einem Wort.</p></div>\\n  <form class="filter" onsubmit="return false">\\n    <div class="filter-feld"><label for="f-text"><b>Suche</b></label><input type="search" id="f-text" autocomplete="off"></div>\\n    <div class="filter-feld" hidden><label for="f-fach"><b>Fach</b></label><select id="f-fach"></select></div>\\n    <div class="filter-feld"><label for="f-klasse"><b>Klasse</b></label><select id="f-klasse"></select></div>\\n    <div class="filter-feld"><label for="f-art"><b>Art</b></label><select id="f-art"></select></div>\\n  </form>\\n  <p class="klein neben" id="f-zahl" aria-live="polite">Das Material wird geladen …</p>\\n  <p class="klein" id="f-feld" hidden><span id="f-feld-name"></span> <button class="textlink" type="button" id="f-feld-weg">Alle Themenfelder zeigen</button></p>\\n  <div id="material-liste"></div>\\n  <p id="f-leer" class="lead" hidden>Nichts gefunden. Ändere die Filter oder das Suchwort.</p>\\n</section>\\n'),
         (r'<a href="labor.html">Mehr im Labor</a>', '<a href="https://phenox95.github.io/lernportal/werkzeuge/">Alle Werkzeuge</a> · <a href="https://phenox95.github.io/lernportal/filme/">Filme</a> · <a href="https://phenox95.github.io/lernportal/uebungen/">Übungen und Lernmodule</a>')]},
+    # Etappe 8: Startseite (live), Hilfe (Bedienung der bisherigen Präsentationen bleibt beschrieben), Impressum und Datenschutz (Text wörtlich)
+    "index.html": {"live": "start.js", "name": "start", "weg": [
+        (r'<div class="einstiege rahmen">\n.*?\n</div>\n', '<div class="einstiege rahmen" id="sx-einstiege"></div>\n'),
+        (r'<ul class="sx-stufen">[^\n]*</ul>', '<ul class="sx-stufen" id="sx-stufen"></ul>'),
+        (r'<div class="rahmen sx-impuls" id="sx-impuls">[^\n]*</div>\n', '<div class="rahmen sx-impuls" id="sx-impuls"></div>\n'),
+        (r'<ul class="sx-meldungen">[^\n]*</ul>', '<ul class="sx-meldungen" id="sx-meldungen"></ul>'),
+        (r'<script>window.START_INDEX = .*?</script>\n', "")]},
+    "hilfe.html": {"weg": [
+        (r'<section class="hl-block" aria-labelledby="h-praes">.*?</section>', HILFE_PRAES),
+        (r'Mit <b>Lesen</b> oben rechts machst du die Schrift größer.', 'Mit <b>Lesen</b> oben rechts machst du die Schrift größer. Auf Stunden- und Präsentationsseiten heißt der Knopf <b>Aa</b>.')]},
+    "impressum.html": {"weg": [(r'\s*<p[^>]*>Der Text ist unverändert aus dem jetzigen Portal übernommen\.[^<]*</p>', "")]},
+    "datenschutz.html": {"weg": [(r'\s*<p[^>]*>Der Text ist unverändert aus dem jetzigen Portal übernommen\.[^<]*</p>', "")]},
 }
-for _s in ("nachrichten", "fakten", "bne", "suchsel", "begriffe", "biologie", "geografie"):
+for _s in ("nachrichten", "fakten", "bne", "suchsel", "begriffe", "biologie", "geografie", "hilfe", "impressum", "datenschutz"):
     SEITEN[_s + ".html"] = _s + "/"
 SEITEN["stunde.html"] = "stunden/"
+SEITEN["index.html"] = ""
 # Öffentliche Lehrkraft-Seite (Do Now, QR, Ablauf-Werkzeuge). lehrkraft/ bleibt der geschützte Bereich mit Passwort.
 SEITEN["lehrkraft.html"] = "fuer-lehrkraefte/"
 # Wie die bisherigen Seiten an diesen Adressen auffindbar (ohne noindex); Suchsel war schon vorher noindex
-AUFFINDBAR = ("kalender/", "nachrichten/", "fakten/", "bne/", "begriffe/", "stunden/", "fuer-lehrkraefte/")
+AUFFINDBAR = ("kalender/", "nachrichten/", "fakten/", "bne/", "begriffe/", "stunden/", "fuer-lehrkraefte/", "", "biologie/", "geografie/")
 for _k in UEBUNGEN:
     SEITEN["uebung-%s.html" % _k] = "uebungen/%s/" % _k
 for _n in ("farbmesser hoerbereich kompass schatten seismograph rueckkanal papierkarten planspiel zaehlbogen mystery "
@@ -170,19 +184,20 @@ SKRIPTE = {"werkzeuge.js": "werkzeuge.js", "werkzeuge-mehr.js": "werkzeuge-mehr.
            "film.js": "film.js", "erde.js": "erde.js", "kalender.js": "kalender.js",
            "nachrichten.js": "nachrichten.js", "fakten.js": "fakten.js", "bne.js": "bne.js",
            "suchsel.js": "suchsel.js", "begriffe.js": "begriffe.js", "stunde.js": "stunde.js", "lehrkraft.js": "lehrkraft.js",
-           "material.js": "material.js", "bio.js": "bio.js", "reise.js": "reise.js", "geo.js": "geo.js", "geo-daten.js": "geo-daten.js"}
+           "material.js": "material.js", "bio.js": "bio.js", "reise.js": "reise.js", "geo.js": "geo.js", "geo-daten.js": "geo-daten.js",
+           "start.js": "start.js"}
 
 # Entwurfsseiten, die (noch) nicht übernommen sind -> bestehende Portalseite
 GEGENSTUECK = {
-    "index.html": "",
     "materialien.html": "alle/", "bne.html": "bne/",
     "kalender.html": "kalender/",
-    "hilfe.html": "hilfe/", "impressum.html": "impressum/", "datenschutz.html": "datenschutz/",
+    
     "lehrkraft.html": "lehrkraft/", "labor.html": "labor/",
     "fakten.html": "fakten/",
     "sprachen.html": "labor/begriffe-sprachen/", "LIZENZEN.md": "assets/garden/LIZENZEN.md",
     "werkzeug-erdbeben.html": "labor/erdbeben/",
     "stunde-allergie.html": "biologie/klasse-9/gesundheit/allergie/",
+    "lernmodul-nervenzelle.html": "uebungen/b9-nervensystem-nervenzelle/",
 }
 
 # Dateien im Entwurf -> Portal
@@ -356,7 +371,7 @@ def relativ_aufloesen(html, pfad):
 
 
 def umbiegen(html, ort):
-    tiefe = ort.strip("/").count("/") + 1
+    tiefe = ort.strip("/").count("/") + 1 if ort else 0
     vor = "../" * tiefe
 
     def ersetze(m):
@@ -373,6 +388,13 @@ def umbiegen(html, ort):
     html = re.sub(r"inset:(\d+%)", r"top:\1;right:\1;bottom:\1;left:\1", html)
     html = re.sub(r'<p class="hinweis">Entwurf 5[^<]*</p>\n?', "", html)
     html = html.replace(" (Entwurf 5)</title>", "</title>")
+    html = html.replace('href=""', 'href="./"')
+    # Etappe 8: Symbol, App-Manifest und Offline-Speicher wie auf den bisherigen Seiten
+    if "favicon.svg" not in html:
+        w = "../" * ort.count("/")
+        html = html.replace("</title>\n", '</title>\n<link rel="icon" href="%sassets/favicon/favicon.svg" type="image/svg+xml">\n'
+                            '<link rel="icon" href="%sassets/favicon/favicon.ico" sizes="48x48">\n<link rel="apple-touch-icon" href="%sassets/favicon/apple-touch-icon.png">\n'
+                            '<link rel="manifest" href="%smanifest.json">\n<script src="%sassets/garden/offline.js" defer></script>\n' % (w, w, w, w, w), 1)
     if VERLINKT and (ort.startswith(("uebungen/", "filme/")) or ort in AUFFINDBAR):
         # Die bisherigen Übungsseiten waren auffindbar, ihre neuen Fassungen sollen es auch sein (Labor-Werkzeuge bleiben noindex)
         html = re.sub(r'<meta name="robots" content="noindex">\n?', "", html)
@@ -694,7 +716,7 @@ def main():
             for muster, ersatz in regel["weg"]:
                 html, n = re.subn(muster, ersatz, html, count=1, flags=re.S)
                 assert n == 1, e + ": eingefrorene Inhalte nicht gefunden: " + muster[:60]
-            body = '<body data-root="%s"' % ("../" * ort.count("/"))
+            body = '<body data-root="%s"' % ("../" * ort.count("/") or "./")
             if regel.get("neu"):  # Bedienskript gibt es im Entwurf nicht: live.js vor </main> einfügen
                 body += ' data-live="%s"' % regel["name"]
                 html = html.replace("</main>\n", '</main>\n<script src="live.js" data-danach="%s" defer></script>\n' % regel["live"], 1)
