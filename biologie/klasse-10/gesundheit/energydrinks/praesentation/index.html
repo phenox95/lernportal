@@ -38,7 +38,148 @@
 .ed-los i.lang{min-width:420px}
 .ed-tombola{font-size:21px;margin-top:0}
 .ed-tombola p{margin:0 0 8px}
+.ed-tb{display:grid;grid-template-columns:440px minmax(0,1fr);grid-gap:44px;align-items:start;margin-top:6px}
+.ed-rad-feld{position:relative;width:440px;height:440px}
+.ed-rad{width:440px;height:440px;-webkit-transform:rotate(0deg);transform:rotate(0deg)}
+.ed-rad.dreht{-webkit-transition:-webkit-transform 4.2s cubic-bezier(.15,.7,.2,1);transition:transform 4.2s cubic-bezier(.15,.7,.2,1)}
+.ed-rad-svg{width:440px;height:440px;display:block}
+.ed-seg path{stroke:#F3F5E9;stroke-width:3}
+.ed-seg text{font-family:var(--font-body);font-size:24px;font-weight:700}
+.ed-seg-m path{fill:#14201A}.ed-seg-m text{fill:#7CD957}
+.ed-seg-c path{fill:#E8B33A}.ed-seg-c text{fill:#3A2A08}
+.ed-seg-f path{fill:#FFFFFF}.ed-seg-f text{fill:#111111}
+.ed-seg.weg path{fill:#C9CCBF}.ed-seg.weg text{fill:#6A7066;text-decoration:line-through}
+.ed-rad-rand{fill:none;stroke:#072311;stroke-width:6}
+.ed-rad-mitte{fill:#072311}
+.ed-zeiger{position:absolute;left:50%;top:-14px;margin-left:-20px;width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;border-top:42px solid #B2182B;z-index:2}
+.ed-ansage{font-family:var(--font-display);font-size:34px;line-height:1.25;min-height:130px;margin:0 0 14px;color:var(--color-ink)}
+.ed-ansage.gewinn{-webkit-animation:ed-pop .6s ease-out;animation:ed-pop .6s ease-out}
+.ed-ansage.trommel{-webkit-animation:ed-wackel .25s linear infinite;animation:ed-wackel .25s linear infinite}
+.ed-knoepfe{margin:0 0 18px}
+.ed-knopf{font:inherit;font-size:26px;font-weight:700;padding:14px 28px;border:0;background:#1F6A19;color:#FFFFFF;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.ed-knopf[disabled]{background:#8A9584;cursor:default}
+.ed-knopf-klein{font:inherit;font-size:18px;padding:12px 16px;margin-left:12px;border:2px solid #4D5D4C;background:transparent;color:#4D5D4C;cursor:pointer;touch-action:manipulation}
+.ed-preise{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);grid-gap:14px}
+.ed-preis{display:flex;align-items:center;border:2px solid #BFC6B0;padding:8px;background:#FFFFFF}
+.ed-preis-bild{flex:0 0 46px;width:46px;height:92px;background-image:url(../bilder/getraenke.webp);background-size:138px 92px;background-repeat:no-repeat;margin-right:10px}
+.ed-bild-monster{background-position:0 0}.ed-bild-mate{background-position:50% 0}.ed-bild-fritz{background-position:100% 0}
+.ed-preis-text{display:flex;flex-direction:column;font-size:19px;line-height:1.25}
+.ed-preis-text small{font-size:16px;color:#4D5D4C}
+.ed-preis.gewonnen{border-color:#072311;background:#E4EBD2}
+.ed-preis.gewonnen small{color:#072311;font-weight:700}
+.ed-regel{font-size:18px;color:#4D5D4C;margin:0;max-width:36em}
+.ed-konfetti{position:absolute;left:0;top:0;width:440px;height:440px;pointer-events:none;overflow:visible}
+.ed-konfetti i{position:absolute;left:210px;top:200px;width:12px;height:18px;opacity:1;-webkit-transition:-webkit-transform 1.5s ease-out,opacity 1.5s ease-in;transition:transform 1.5s ease-out,opacity 1.5s ease-in}
+@-webkit-keyframes ed-pop{0%{-webkit-transform:scale(.6)}70%{-webkit-transform:scale(1.08)}100%{-webkit-transform:scale(1)}}
+@keyframes ed-pop{0%{transform:scale(.6)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+@-webkit-keyframes ed-wackel{0%,100%{-webkit-transform:translateX(0)}50%{-webkit-transform:translateX(3px)}}
+@keyframes ed-wackel{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+@media (prefers-reduced-motion: reduce){.ed-rad.dreht{-webkit-transition:none;transition:none}.ed-ansage.trommel,.ed-ansage.gewinn{-webkit-animation:none;animation:none}.ed-konfetti{display:none}}
 </style>
+<script>
+/* Tombola: kein Speichern, keine Namen. ES5 für ältere Board-Browser. */
+document.addEventListener("DOMContentLoaded", function () {
+  var f = document.querySelector("[data-tombola]"); if (!f) return;
+  var rad = f.querySelector("[data-rad]"), ansage = f.querySelector("[data-ansage]"), knopf = f.querySelector("[data-ziehen]");
+  var konf = f.querySelector("[data-konfetti]"), segs = f.querySelectorAll(".ed-seg");
+  var ruhig = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var NAMEN = { monster: "Monster Energy", mate: "Club-Mate", fritz: "fritz-kola" };
+  var SPRUCH = {
+    monster: "Denk an den Richtwert: lieber teilen als allein austrinken.",
+    mate: "Eine Flasche liegt unter dem Richtwert, zwei nicht mehr.",
+    fritz: "Die kleinste Flasche, aber pro 100 ml mehr Koffein als die Mate."
+  };
+  var winkel = 0, gezogen = [], laeuft = false, ton = null;
+  function sag(t, k) { ansage.className = "ed-ansage" + (k ? " " + k : ""); ansage.innerHTML = t; }
+  function trommel(ms) {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      ton = ton || new AC(); if (ton.resume) ton.resume();
+      var t0 = ton.currentTime, n = Math.floor(ms / 70);
+      for (var i = 0; i < n; i++) {
+        var o = ton.createOscillator(), g = ton.createGain();
+        o.type = "triangle"; o.frequency.value = 90 + Math.random() * 30;
+        var t = t0 + i * 0.07, v = 0.15 + 0.25 * (i / n);
+        g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+        o.connect(g); g.connect(ton.destination); o.start(t); o.stop(t + 0.07);
+      }
+      var b = ton.createOscillator(), bg = ton.createGain(), te = t0 + ms / 1000;
+      b.type = "sine"; b.frequency.value = 70; bg.gain.setValueAtTime(0.6, te); bg.gain.exponentialRampToValueAtTime(0.001, te + 0.5);
+      b.connect(bg); bg.connect(ton.destination); b.start(te); b.stop(te + 0.5);
+    } catch (e) {}
+  }
+  function fanfare() {
+    try {
+      if (!ton) return; var t0 = ton.currentTime, nt = [523, 659, 784, 1047];
+      for (var i = 0; i < nt.length; i++) {
+        var o = ton.createOscillator(), g = ton.createGain(), t = t0 + i * 0.12;
+        o.type = "square"; o.frequency.value = nt[i]; g.gain.setValueAtTime(0.08, t); g.gain.exponentialRampToValueAtTime(0.001, t + (i === 3 ? 0.6 : 0.15));
+        o.connect(g); g.connect(ton.destination); o.start(t); o.stop(t + 0.7);
+      }
+    } catch (e) {}
+  }
+  function konfetti() {
+    if (ruhig) return; konf.innerHTML = "";
+    var farben = ["#7CD957", "#E8B33A", "#B2182B", "#1F6A19", "#2166AC", "#072311"];
+    for (var i = 0; i < 46; i++) {
+      var s = document.createElement("i"), a = Math.random() * Math.PI * 2, r = 160 + Math.random() * 220;
+      s.style.background = farben[i % farben.length];
+      s.setAttribute("data-z", "translate(" + Math.round(Math.cos(a) * r) + "px," + Math.round(Math.sin(a) * r - 60) + "px) rotate(" + Math.round(360 + Math.random() * 360) + "deg)");
+      konf.appendChild(s);
+    }
+    void konf.offsetWidth;
+    var st = konf.querySelectorAll("i");
+    for (i = 0; i < st.length; i++) { st[i].style.transform = st[i].style.webkitTransform = st[i].getAttribute("data-z"); st[i].style.opacity = "0"; }
+    setTimeout(function () { konf.innerHTML = ""; }, 2200);
+  }
+  function frei() {
+    var l = [];
+    for (var i = 0; i < segs.length; i++) if (gezogen.indexOf(segs[i].getAttribute("data-getraenk")) < 0) l.push(i);
+    return l;
+  }
+  function drehen() {
+    var l = frei(), idx = l[Math.floor(Math.random() * l.length)], g = segs[idx].getAttribute("data-getraenk");
+    /* Segment idx liegt bei idx*60 Grad; damit es oben unter dem Zeiger steht: Rad um -idx*60 drehen (plus Zufall im Segment). */
+    var ziel = (360 - idx * 60 + (Math.random() * 36 - 18)) % 360;
+    var aktuell = ((winkel % 360) + 360) % 360, plus = ziel - aktuell; if (plus < 0) plus += 360;
+    winkel += 5 * 360 + plus;
+    sag("Das Rad dreht sich …", "trommel");
+    var fertig = false;
+    function ende() {
+      if (fertig) return; fertig = true;
+      gezogen.push(g);
+      for (var i = 0; i < segs.length; i++) if (segs[i].getAttribute("data-getraenk") === g) segs[i].setAttribute("class", segs[i].getAttribute("class") + " weg");
+      var k = f.querySelector('[data-preis="' + g + '"]'); k.className += " gewonnen"; k.querySelector("small").textContent = "Gewinn " + gezogen.length;
+      fanfare(); konfetti();
+      sag("Gewinn " + gezogen.length + ": <b>" + NAMEN[g] + "</b>! " + SPRUCH[g], "gewinn");
+      laeuft = false;
+      if (gezogen.length < 3) { knopf.disabled = false; knopf.textContent = "Nächste Ziehung"; }
+      else { knopf.textContent = "Alles verlost"; }
+    }
+    if (ruhig) { rad.style.transform = rad.style.webkitTransform = "rotate(" + winkel + "deg)"; ende(); return; }
+    rad.className = "ed-rad dreht";
+    rad.style.transform = rad.style.webkitTransform = "rotate(" + winkel + "deg)";
+    rad.addEventListener("transitionend", ende); rad.addEventListener("webkitTransitionEnd", ende);
+    setTimeout(ende, 4600);
+  }
+  knopf.addEventListener("click", function () {
+    if (laeuft || gezogen.length >= 3) return; laeuft = true; knopf.disabled = true;
+    var nr = gezogen.length + 1;
+    sag("Ziehung " + nr + ": Zieh jetzt ein Los aus der Trommel und lies den Namen laut vor!", "trommel");
+    var ms = ruhig ? 400 : 2800; trommel(ms);
+    setTimeout(drehen, ms);
+  });
+  f.querySelector("[data-neu]").addEventListener("click", function () {
+    if (laeuft) return; gezogen = []; winkel = 0;
+    rad.className = "ed-rad"; rad.style.transform = rad.style.webkitTransform = "rotate(0deg)";
+    for (var i = 0; i < segs.length; i++) segs[i].setAttribute("class", segs[i].getAttribute("class").replace(/ weg/g, ""));
+    var k = f.querySelectorAll(".ed-preis");
+    for (i = 0; i < k.length; i++) { k[i].className = "ed-preis"; k[i].querySelector("small").textContent = "noch im Topf"; }
+    knopf.disabled = false; knopf.textContent = "Ziehung starten";
+    sag("Wer zieht das erste Los? Tippe auf <b>Ziehung starten</b>.");
+  });
+});
+</script>
 </head>
 <body class="pr-body pr-bio" data-speicher="praes-b10-energydrinks" data-root="../../../../../">
 <main class="pr-buehne" id="pr-buehne">
@@ -51,7 +192,8 @@
 <section class="pr-folie" aria-label="Erarbeitung"><p class="pr-phase"><span>Erarbeitung</span><button type="button" class="pr-zeit" data-min="15" aria-label="15 Minuten. Antippen startet die Uhr.">15 Min.</button><span class="pr-form">allein, dann zu zweit</span></p><h2>Wie viel Koffein steckt drin?</h2><div class="ed-arbeit"><div><p class="ed-mk">M1 Das steht auf dem Etikett</p><table class="pr-tabelle ed-m1"><thead><tr><th scope="col">Getränk</th><th scope="col">Menge</th><th scope="col">Koffein pro 100 ml</th></tr></thead><tbody><tr><th scope="row">Monster Energy</th><td>500 ml</td><td>32 mg</td></tr><tr><th scope="row">Club-Mate</th><td>500 ml</td><td>20 mg</td></tr><tr><th scope="row">fritz-kola</th><td>330 ml</td><td>25 mg</td></tr></tbody></table><p class="ed-quelle">Herstellerangaben, Stand Dezember 2026. Prüft auf euren Getränken nach.</p><p class="ed-mk">M2 Der Richtwert</p><p class="ed-m2">Für Jugendliche gilt: Bis zu <b>3 mg Koffein pro kg Körpergewicht</b> am Tag sind unbedenklich. Eine Person wiegt 50 kg. Ihr <b>Richtwert</b> liegt bei <b>150 mg</b> am Tag.</p><p class="ed-quelle">Nach BfR, Fragen und Antworten zu Koffein, und EFSA (2015).</p></div><div><p class="pr-auftrag pr-klein"><span class="pr-nr">1</span><span><b>Berechne</b> das Koffein pro Getränk in mg. <span class="pr-niveau">●○○ E</span></span></p><p class="pr-auftrag pr-klein"><span class="pr-nr">2</span><span><b>Vergleiche</b> jedes Getränk mit 150 mg. <b>Ordne</b> die Getränke von wenig zu viel Koffein. <span class="pr-niveau">●●○ F</span></span></p><p class="pr-auftrag pr-klein"><span class="pr-nr">3</span><span><b>Entscheide</b>, welches Getränk du einer Person mit 50 kg am ehesten empfiehlst. <b>Begründe</b> mit deinen Zahlen. <span class="pr-niveau">●●○ F</span></span></p><p class="pr-hilfe ed-hilfe">M1 und M2 werden vorgelesen. Rechenweg: 500 ml sind 5 × 100 ml, also 5 × 32 mg.<br>Satzbausteine: Ich empfehle …, weil es nur … mg hat. · … liegt über dem Richtwert.</p></div></div></section>
 <section class="pr-folie pr-aufbau" aria-label="Sicherung: Koffein pro Getränk" data-aufbau data-stand="0"><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">alle, am Board</span></p><h2>Schritt für Schritt</h2><div class="pr-aufbau-raster ed-aufbau"><svg class="ed-diagramm" viewBox="0 0 900 300" role="img" aria-label="Balkendiagramm: Koffein pro Getränk. fritz-kola 82,5 mg, Club-Mate 100 mg, Monster Energy 160 mg. Eine gestrichelte Linie markiert den Richtwert von 150 mg. Nur Monster Energy liegt darüber."><g class="pr-s" data-s="1"><text class="ed-name" x="0" y="51">Monster Energy</text><rect class="ed-bk ed-ueber" x="190" y="20" width="480" height="44"/><text class="ed-wert" x="682" y="51">160 mg, zu viel</text></g><g class="pr-s" data-s="2"><text class="ed-name" x="0" y="121">Club-Mate</text><rect class="ed-bk" x="190" y="90" width="300" height="44"/><text class="ed-wert" x="502" y="121">100 mg</text></g><g class="pr-s" data-s="3"><text class="ed-name" x="0" y="191">fritz-kola</text><rect class="ed-bk" x="190" y="160" width="248" height="44"/><text class="ed-wert" x="450" y="191">82,5 mg</text></g><g class="pr-s" data-s="4"><line class="ed-grenze" x1="640" y1="4" x2="640" y2="222"/><text class="ed-grenz-text" x="640" y="256" text-anchor="middle">Richtwert 150 mg</text></g></svg><ol class="pr-schritte"><li class="pr-schritt" data-s="1"><p class="pr-frage">Wie viel Koffein hat die Dose Monster Energy?</p><p class="pr-antwort"><b>Monster Energy:</b> 500 ml sind 5 × 100 ml. 5 × 32 mg = 160 mg.</p></li><li class="pr-schritt" data-s="2"><p class="pr-frage">Und die Flasche Club-Mate?</p><p class="pr-antwort"><b>Club-Mate:</b> 5 × 20 mg = 100 mg.</p></li><li class="pr-schritt" data-s="3"><p class="pr-frage">Und die fritz-kola?</p><p class="pr-antwort"><b>fritz-kola:</b> 330 ml sind 3,3 × 100 ml. 3,3 × 25 mg = 82,5 mg.</p></li><li class="pr-schritt" data-s="4"><p class="pr-frage">Welches Getränk liegt über dem Richtwert?</p><p class="pr-antwort"><b>Vergleich:</b> Nur Monster Energy: 160 mg sind mehr als 150 mg.</p></li></ol></div><p class="pr-nachweis">Eigene Darstellung nach den Herstellerangaben in M1. Richtwert für eine Person mit 50 kg.</p></section>
 <section class="pr-folie" aria-label="Sicherung: Was empfehlt ihr?"><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle</span></p><h2>Was empfehlt ihr?</h2><p class="pr-auftrag pr-klein"><span class="pr-nr">1</span><span><b>Nenne</b> deine Empfehlung für die Person mit 50 kg. Die Klasse zählt mit.</span></p><div class="pr-strich" data-strich><div class="pr-strich-feld"><button type="button" class="pr-strich-plus"><b>0</b><span>Monster Energy</span></button><button type="button" class="pr-strich-minus" aria-label="Einen Strich zurück bei Monster Energy">−</button></div><div class="pr-strich-feld"><button type="button" class="pr-strich-plus"><b>0</b><span>Club-Mate</span></button><button type="button" class="pr-strich-minus" aria-label="Einen Strich zurück bei Club-Mate">−</button></div><div class="pr-strich-feld"><button type="button" class="pr-strich-plus"><b>0</b><span>fritz-kola</span></button><button type="button" class="pr-strich-minus" aria-label="Einen Strich zurück bei fritz-kola">−</button></div></div><p class="pr-merk pr-merk-luecken"><b>Achtung</b>: Pro 100 ml hat die Kola <button type="button" class="pr-luecke" data-aufdecken aria-expanded="false"><span>mehr</span></button> Koffein als die Mate. Die Flasche ist aber <button type="button" class="pr-luecke" data-aufdecken aria-expanded="false"><span>kleiner</span></button>. Entscheidend ist die <button type="button" class="pr-luecke" data-aufdecken aria-expanded="false"><span>Gesamtmenge</span></button>.</p><p class="pr-tipp">Tippe ein Feld an, dann erscheint das Wort. <b>Prüfe</b> deine Rechnung im Heft.</p></section>
-<section class="pr-folie" aria-label="Exit-Ticket und Tombola"><p class="pr-phase"><span>Exit-Ticket</span><button type="button" class="pr-zeit" data-min="8" aria-label="8 Minuten. Antippen startet die Uhr.">8 Min.</button><span class="pr-form">allein, dann alle</span></p><h2>Zurück zu unserer Frage</h2><p class="pr-leitfrage" data-leitfrage>Hier steht eure Frage aus dem Anfang der Stunde.</p><div class="ed-exit"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Vervollständige</b> den Satz auf deinem Los. Schreibe deinen Namen dazu. <span class="pr-niveau">●●○ F</span></span></p><div class="ed-los"><p>Ich empfehle für 50 kg am ehesten <i></i>,</p><p>weil <i class="lang"></i>.</p><p>Name: <i></i></p></div></div><div class="pr-hilfe ed-tombola"><p><b>So läuft die Tombola</b></p><p>Jedes vollständige Los kommt in die Lostrommel. Wir ziehen 3 Lose. Es zählt, dass du mitmachst, nicht, was du empfiehlst.</p><p>Die Gewinner nehmen ihr Getränk mit nach Hause. In der Schule wird es nicht getrunken.</p></div></div></section>
+<section class="pr-folie" aria-label="Exit-Ticket und Tombola"><p class="pr-phase"><span>Exit-Ticket</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">allein</span></p><h2>Zurück zu unserer Frage</h2><p class="pr-leitfrage" data-leitfrage>Hier steht eure Frage aus dem Anfang der Stunde.</p><div class="ed-exit"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Vervollständige</b> den Satz auf deinem Los. Schreibe deinen Namen dazu. <span class="pr-niveau">●●○ F</span></span></p><div class="ed-los"><p>Ich empfehle für 50 kg am ehesten <i></i>,</p><p>weil <i class="lang"></i>.</p><p>Name: <i></i></p></div></div><div class="pr-hilfe ed-tombola"><p><b>So läuft die Tombola</b></p><p>Jedes vollständige Los kommt in die Lostrommel. Auf der nächsten Folie ziehen wir 3 Lose. Es zählt, dass du mitmachst, nicht, was du empfiehlst.</p><p>Die Gewinner nehmen ihr Getränk mit nach Hause. In der Schule wird es nicht getrunken.</p></div></div></section>
+<section class="pr-folie" aria-label="Tombola" data-tombola><p class="pr-phase"><span>Tombola</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">alle</span></p><h2>Die große Koffein-Ziehung</h2><div class="ed-tb"><div class="ed-rad-feld"><span class="ed-zeiger" aria-hidden="true"></span><div class="ed-rad" data-rad><svg class="ed-rad-svg" viewBox="0 0 400 400" aria-hidden="true"><g class="ed-seg ed-seg-m" data-getraenk="monster"><path d="M200 200 L105.0 35.5 A190 190 0 0 1 295.0 35.5 Z"/><text x="200.0" y="82.0" transform="rotate(0 200.0 82.0)" text-anchor="middle" dominant-baseline="middle">Monster</text></g><g class="ed-seg ed-seg-c" data-getraenk="mate"><path d="M200 200 L295.0 35.5 A190 190 0 0 1 390.0 200.0 Z"/><text x="302.2" y="141.0" transform="rotate(60 302.2 141.0)" text-anchor="middle" dominant-baseline="middle">Club-Mate</text></g><g class="ed-seg ed-seg-f" data-getraenk="fritz"><path d="M200 200 L390.0 200.0 A190 190 0 0 1 295.0 364.5 Z"/><text x="302.2" y="259.0" transform="rotate(120 302.2 259.0)" text-anchor="middle" dominant-baseline="middle">fritz-kola</text></g><g class="ed-seg ed-seg-m" data-getraenk="monster"><path d="M200 200 L295.0 364.5 A190 190 0 0 1 105.0 364.5 Z"/><text x="200.0" y="318.0" transform="rotate(180 200.0 318.0)" text-anchor="middle" dominant-baseline="middle">Monster</text></g><g class="ed-seg ed-seg-c" data-getraenk="mate"><path d="M200 200 L105.0 364.5 A190 190 0 0 1 10.0 200.0 Z"/><text x="97.8" y="259.0" transform="rotate(240 97.8 259.0)" text-anchor="middle" dominant-baseline="middle">Club-Mate</text></g><g class="ed-seg ed-seg-f" data-getraenk="fritz"><path d="M200 200 L10.0 200.0 A190 190 0 0 1 105.0 35.5 Z"/><text x="97.8" y="141.0" transform="rotate(300 97.8 141.0)" text-anchor="middle" dominant-baseline="middle">fritz-kola</text></g><circle cx="200" cy="200" r="190" class="ed-rad-rand"/><circle cx="200" cy="200" r="34" class="ed-rad-mitte"/></svg></div><div class="ed-konfetti" data-konfetti aria-hidden="true"></div></div><div class="ed-tb-rechts"><p class="ed-ansage" data-ansage aria-live="polite">Wer zieht das erste Los? Tippe auf <b>Ziehung starten</b>.</p><p class="ed-knoepfe"><button type="button" class="ed-knopf" data-ziehen>Ziehung starten</button><button type="button" class="ed-knopf-klein" data-neu>Von vorn</button></p><ol class="ed-preise"><li class="ed-preis" data-preis="monster"><span class="ed-preis-bild ed-bild-monster" aria-hidden="true"></span><span class="ed-preis-text"><b>Monster</b><small>noch im Topf</small></span></li><li class="ed-preis" data-preis="mate"><span class="ed-preis-bild ed-bild-mate" aria-hidden="true"></span><span class="ed-preis-text"><b>Club-Mate</b><small>noch im Topf</small></span></li><li class="ed-preis" data-preis="fritz"><span class="ed-preis-bild ed-bild-fritz" aria-hidden="true"></span><span class="ed-preis-text"><b>fritz-kola</b><small>noch im Topf</small></span></li></ol><p class="ed-regel">So geht es: Trommelwirbel, ein Los aus der Trommel ziehen, Name vorlesen. Dann dreht das Rad und entscheidet das Getränk. Gezogene Lose bleiben draußen. Getrunken wird zu Hause, nicht in der Schule.</p></div></div></section>
 <section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Schluss"><div><p class="pr-phase"><span>Abschluss</span></p><h1>Schöne Ferien</h1><p class="pr-lead">Koffein steckt auch in Kaffee, Cola, Eistee und Schokolade. Alles zählt zum Richtwert dazu.</p></div><figure class="pr-titel-foto"><img src="../bilder/getraenke.webp" width="1200" height="800" alt="Drei Fotos nebeneinander: eine schwarze Dose Monster Energy mit grünem Krallen-Logo, eine braune Flasche Club-Mate mit gelbem Etikett und eine Flasche fritz-kola mit schwarzem Etikett." decoding="async"><figcaption>Fotos von links: Bxxiaolin, bearbeitet von Pittigrilli, CC BY-SA 4.0; Tetzemann, CC0; Leeturtle, CC BY-SA 4.0. Alle über Wikimedia Commons, zugeschnitten und zusammengesetzt (CC BY-SA 4.0). Die Dose links stammt aus China (330 ml).</figcaption></figure></section>
 </div>
 <nav class="pr-leiste" aria-label="Folien">
