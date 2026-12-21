@@ -205,6 +205,16 @@ Für Stunden mit Aufgaben zum Ausfüllen, Zuordnen und Prüfen gibt es **eine** 
 
 Hinweise: Klassennamen `.nr` und `.hilfe` nicht verwenden (kollidieren mit `material.css`). Inhalte der Lehrkraft (Zielkorridor, Erwartungshorizont) kommen nicht in die Folien, nur Lösungen, die Schülerinnen und Schüler selbst per Knopf prüfen.
 
+## Präsentationen im Garden-Stil (ab 21.12.2026)
+
+Neue Präsentationen entstehen im Stil des Entwurfs „Garden“ (Entwurf 5, `entwuerfe/konzept-5-garden/` auf dem Entwurfs-Branch). Erste Stunde im Portal: `biologie/klasse-10/gesundheit/energydrinks/` (Wunsch von Felix, 21.12.2026). Ältere Präsentationen bleiben vorerst im bisherigen Stil.
+
+- **Technik:** `assets/garden/` enthält die Portal-Fassung der Garden-Bausteine: `garden.css` (Stil, Schriften Vollkorn und Andika), `garden.js` (Lesemodus, lädt `bausteine.js`: Vorlesen, Leselineal), `praes.js` (Folien 1280 × 720, Aufbau, Schätzen, Aufdecken, Fragenfeld, Leitfrage, Strichliste), `praes-werkzeuge.js` und `.css` (Werkzeugleiste: Stift, Timer, Lärmampel mit Märchenriff, Blende, Wer ist dran?, Gruppen, Stoppuhr, Notizzettel, Link und QR-Code, Leseansicht, Belohnungsspiele aus `assets/games/`) und `praes-extra.js` (Referentenansicht R, Foto in die Folie F). Abweichungen vom Entwurf: Andika kommt aus `assets/fonts/`, QR-Code aus `assets/js/qrcode.js`, Spiele aus `assets/games/`, Aquarium-Bilder (eigene Blender-Renders) aus `assets/garden/bilder/aquarium/`; Pfade rechnen die Skripte relativ zu ihrem eigenen Ort.
+- **Aufbau einer Folie:** `<section class="pr-folie">` mit Kopfzeile `.pr-phase` (Phase, `.pr-zeit` mit `data-min` startet den Timer, `.pr-form` Sozialform), `h2`, Aufgaben `.pr-auftrag` mit fettem Operator und `.pr-niveau`, Wortspeicher `.pr-wort`, Hilfen `.pr-hilfe`, Lösung nur per Knopf (`details.pr-loesung`, `data-aufdecken`). Sicherung als Aufbau: `data-aufbau` mit `.pr-schritt` (erster Tipp zeigt die Frage, zweiter die Antwort) und passenden `.pr-s[data-s]` in der Zeichnung.
+- **Erzeugen:** Die Seite wird von einem Skript in `<stunde>/quelle/praesentation.py` geschrieben (Muster: Energydrinks). `--entwurf ORDNER` schreibt zusätzlich die Fassung für den Entwurfsordner.
+- **Bilder:** eigene Zeichnungen, Blender-Renders (Skript in `quelle/`) oder klar lizenzierte Fotos; Bildzeile unter dem Bild („Bild: …“). Keine Marken, keine erkennbaren Personen.
+- `lp-spiel-daten` steht wie bisher in der Präsentation; die Begriffe-Seite liest ihn unverändert.
+
 ## Lehrkraft-Begleitansicht (verschlüsselt)
 
 Zu einer Stunde gehört eine Begleitansicht für die Lehrkraft (iPad): Folienvorschau, Ablauf, Impulse, erwartete Antworten, Stolpersteine, Timer. Weil das Portal öffentlich ist, liegt sie **nur verschlüsselt** unter `<stunde>/lehrkraft/index.html`.

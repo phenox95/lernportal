@@ -1,188 +1,69 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<link rel="icon" href="../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../../../assets/favicon/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../../../../assets/favicon/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Energydrinks: Wie viel Koffein ist okay?</title>
-<meta name="description" content="Biologie Klasse 10, Themenfeld Gesundheit: Koffein pro Getränk berechnen, mit dem Richtwert vergleichen und eine begründete Empfehlung geben. Abschlussstunde vor den Weihnachtsferien mit Exit-Ticket.">
-<link rel="stylesheet" href="../../../../../assets/css/material.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation-design.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation.css">
-<link rel="stylesheet" href="../../../../../assets/css/stunde.css">
-<script src="../../../../../assets/js/prefs.js"></script>
-<script src="../../../../../assets/js/material.js" defer></script>
+<meta name="description" content="Präsentation Biologie Klasse 10: Koffein pro Getränk berechnen, mit dem Richtwert vergleichen und eine begründete Empfehlung geben.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-werkzeuge.css">
+<script src="../../../../../assets/garden/garden.js"></script>
 <style>
-/* Nur, was diese Stunde zusätzlich braucht. Farben über Variablen des Designs. */
-.slide{padding-right:132px}.slide .badge{right:132px}
-.ed-karte{border:2px solid var(--g);border-radius:16px;padding:14px 20px;font-size:24px;line-height:1.35;background:#fff;color:var(--ink)}
-.dark .ed-karte{background:rgba(255,255,255,.08);color:#fff;border-color:var(--ad)}
-.ed-zahl{display:block;font-size:44px;line-height:1.1;color:var(--y)}
-.ed-regal{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:end}
-.ed-regal figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
-.ed-regal svg{height:230px;width:auto}
-.ed-regal svg .k{fill:rgba(255,255,255,.1);stroke:var(--ad);stroke-width:4;stroke-linejoin:round}
-.ed-regal svg .e{fill:none;stroke:var(--ad);stroke-width:3}
-.ed-regal figcaption{font-size:22px;color:#fff;text-align:center;line-height:1.25}
-.ed-regal figcaption small{display:block;font-size:18px;color:var(--ad)}
-.ed-txt{background:#fff;border:2px solid var(--g);border-radius:16px;padding:8px 16px;font-size:18px;line-height:1.3}
-.ed-txt h3{font-size:20px;margin:2px 0 6px;font-weight:500;color:var(--dk)}
-.ed-txt p{margin:0 0 6px}
-.ed-tab{width:100%;border-collapse:collapse;font-size:20px}
-.ed-tab th,.ed-tab td{border:2px solid var(--g);padding:4px 10px;text-align:left}
-.ed-tab th{background:var(--tint);font-weight:500}
-.ed-tab td.z{text-align:right;white-space:nowrap}
-.ed-q{font-size:15px;color:var(--ink3);margin:6px 0 0}
-.dark .ed-q{color:#e8efe9}
-.ed-schritt{border:2px solid var(--g);border-radius:14px;padding:8px 14px;background:#fff;font-size:21px;line-height:1.3}
-.ed-schritt small{display:block;font-size:15px;color:var(--ink3);margin-bottom:2px}
-.ed-balken{display:grid;grid-template-columns:150px 1fr;gap:8px 12px;align-items:center;font-size:20px;position:relative}
-.ed-balken .bk{height:30px;background:var(--g);border-radius:4px;transform-origin:left center}
-.ed-balken .bk.ueber{background:var(--dk)}
-.ed-balken .wert{font-size:18px;margin-left:8px;white-space:nowrap}
-.ed-bahn{position:relative;display:flex;align-items:center}
-.ed-grenze{position:absolute;top:-6px;bottom:-6px;border-left:3px dashed var(--ink);}
-.ed-los{border:2px dashed var(--g);border-radius:14px;padding:12px 18px;font-size:24px;line-height:1.6;background:#fff}
-.ed-los i{display:inline-block;min-width:180px;border-bottom:2px solid var(--ink3);font-style:normal}
+/* Nur für diese Stunde. Farben aus garden.css. */
+.ed-arbeit{display:grid;grid-template-columns:560px minmax(0,1fr);grid-gap:40px;align-items:start}
+.ed-mk{margin:0 0 6px;font-family:var(--font-display);font-size:24px;color:var(--fach)}
+.ed-m1{font-size:22px;margin:0}
+.ed-m1 td{text-align:right}
+.ed-m2{margin:0;font-size:22px;line-height:1.4}
+.ed-quelle{margin:4px 0 14px;font-size:15px;color:var(--color-muted)}
+.ed-hilfe{font-size:20px;padding:10px 16px;margin-top:10px}
+.ed-impuls{display:grid;grid-template-columns:660px minmax(0,1fr);grid-gap:40px;align-items:center}
+.ed-impuls-bild{margin:0}
+.ed-impuls-bild img{width:660px;height:440px;object-fit:cover;display:block}
+.ed-impuls-text{font-size:30px}
+.pr-titelfolie h1.ed-h1{font-size:84px}
+.ed-aufbau{grid-template-columns:600px minmax(0,1fr)}
+.ed-diagramm{width:600px;height:auto}
+.ed-name,.ed-wert,.ed-grenz-text{font-family:var(--font-body);font-size:24px;fill:var(--color-ink)}
+.ed-bk{fill:var(--color-accent)}
+.ed-bk.ed-ueber{fill:var(--color-ink)}
+.ed-grenze{stroke:var(--color-ink);stroke-width:3;stroke-dasharray:10 7}
+.ed-exit{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-gap:40px;align-items:start;margin-top:10px}
+.ed-los{border:2px dashed var(--color-ink);padding:14px 20px;font-size:24px;line-height:1.5;margin-top:10px}
+.ed-los p{margin:0 0 8px}
+.ed-los i{display:inline-block;min-width:200px;border-bottom:2px solid var(--color-muted)}
+.ed-los i.lang{min-width:420px}
+.ed-tombola{font-size:21px;margin-top:0}
+.ed-tombola p{margin:0 0 8px}
 </style>
 </head>
-<body class="lp-pres" data-root="../../../../../" data-title="Energydrinks: Wie viel Koffein ist okay?" data-subject="Biologie" data-grade="Klasse 10">
-<noscript><p class="lp-noscript"><a href="../../../../../">Zurück zum Portal</a> · Diese Seite benötigt JavaScript für die vollständige Darstellung.</p></noscript>
-<div id="buehne">
-<div id="stage">
-
-<!-- 1 DO NOW (Wiederholung Stunde 9: Mutagene, Körper- und Keimzelle) -->
-<section class="slide" data-min="3">
-<p class="phase" data-ph="dn">Do Now</p>
-<h1 class="k">Do Now</h1>
-<span class="badge">3 Min. · allein</span>
-<div class="split" style="grid-template-columns:1.3fr 1fr">
-<div>
-<p class="task big" style="font-size:27px"><span class="snr">DN</span><span><b>Erkläre</b> in einem Satz in deinem Heft: Herr J. bekommt nach vielen Sonnenbränden Hautkrebs. Warum erben seine Kinder den Hautkrebs nicht?</span><i class="lvl">●○○ E</i></p>
-<p class="shilfe" style="font-size:21px;margin-top:14px">Wortspeicher: <b>Kör-per-zel-le</b> · <b>Keim-zel-le</b> · <b>ver-er-ben</b><br>Satzanfang: Der Hautkrebs entsteht in einer …, deshalb …</p>
+<body class="pr-body pr-bio" data-speicher="praes-b10-energydrinks" data-root="../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Biologie, Klasse 10, Gesundheit</span></p><h1 class="ed-h1">Energydrinks</h1><p class="pr-lead">Wie viel Koffein ist okay? Letzte Stunde vor den Ferien.</p></div><figure class="pr-titel-foto"><img src="../bilder/getraenke.webp" width="1200" height="800" alt="Eine schlanke grüne Dose, eine braune Glasflasche mit gelbem Etikett und eine kleinere Flasche mit dunklem Getränk und rotem Etikett stehen nebeneinander auf einem Holztisch." decoding="async"><figcaption>Bild: eigene Darstellung, mit Blender gerendert, keine echten Marken.</figcaption></figure></section>
+<section class="pr-folie" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, still, ins Heft</span></p><h2>Erinnerst du dich?</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Erkläre</b> in einem Satz: Herr J. bekommt nach vielen Sonnenbränden Hautkrebs. Warum erben seine Kinder den Hautkrebs nicht?</span></p><p class="pr-wort"><span>Kör-per-zel-le</span><span>Keim-zel-le</span><span>ver-er-ben</span></p><p class="pr-hilfe">Satzanfang: Der Hautkrebs entsteht in einer …, deshalb …</p><p class="pr-tipp">Du darfst dir die Aufgabe vorlesen lassen.</p><details class="pr-loesung"><summary>Abgleich zeigen</summary><p>Die Mutation liegt in einer Körperzelle der Haut. Nur Mutationen in Keimzellen (Eizelle, Spermium) werden vererbt.</p></details></section>
+<section class="pr-folie pr-impuls" aria-label="Impuls" data-film><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="1" aria-label="1 Minuten. Antippen startet die Uhr.">1 Min.</button><span class="pr-form">alle, erst still schauen</span></p><h2>Drei davon werden heute verlost</h2><div class="ed-impuls"><figure class="pr-foto ed-impuls-bild"><img src="../bilder/getraenke.webp" width="1200" height="800" alt="Eine schlanke grüne Dose, eine braune Glasflasche mit gelbem Etikett und eine kleinere Flasche mit dunklem Getränk und rotem Etikett stehen nebeneinander auf einem Holztisch." decoding="async"><figcaption>Bild: eigene Darstellung, mit Blender gerendert, keine echten Marken.</figcaption></figure><p class="pr-lead ed-impuls-text">Ein Energydrink, eine Mate, eine Kola. Am Ende der Stunde gehen drei davon mit nach Hause.</p></div></section>
+<section class="pr-folie" aria-label="Schätzen"><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle, erst schätzen</span></p><h2>Was schätzt ihr?</h2><div class="pr-schaetz-raster" data-schaetzen><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Schätze</b>: Wie viel Energydrink trinken manche Jugendliche an einem einzigen Tag?</span></p><div class="pr-stimmen"><button type="button" class="pr-stimme"><b>0</b><span>½ Liter</span></button><button type="button" class="pr-stimme"><b>0</b><span>1 Liter</span></button><button type="button" class="pr-stimme"><b>0</b><span>2 Liter</span></button><button type="button" class="pr-stimme"><b>0</b><span>4 Liter</span></button></div><p class="pr-tipp">Tippt eure Schätzung an. Jede Stimme zählt.</p><button type="button" class="knopf voll" data-aufloesen>Auflösen</button></div><div class="pr-aufloesung"><p class="pr-riesig">bis zu <b data-zaehler data-bis="4">4</b> Liter</p><p>Das ergaben Befragungen von Jugendlichen. Murmelt 1 Minute: Was fällt euch auf?</p><p class="pr-tipp">Quelle: Bundesinstitut für Risikobewertung (BfR), Stellungnahme 037/2026.</p></div></div></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was fällt euch auf?|Was wollt ihr über die drei Getränke wissen?|Was müsste man vergleichen?|Welche Frage stellt sich euch?">Was fällt euch auf?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Fragestarter: Wie viel …? Welches …? Ab wann …? Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie" aria-label="Erarbeitung"><p class="pr-phase"><span>Erarbeitung</span><button type="button" class="pr-zeit" data-min="15" aria-label="15 Minuten. Antippen startet die Uhr.">15 Min.</button><span class="pr-form">allein, dann zu zweit</span></p><h2>Wie viel Koffein steckt drin?</h2><div class="ed-arbeit"><div><p class="ed-mk">M1 Das steht auf dem Etikett</p><table class="pr-tabelle ed-m1"><thead><tr><th scope="col">Getränk</th><th scope="col">Menge</th><th scope="col">Koffein pro 100 ml</th></tr></thead><tbody><tr><th scope="row">Monster Energy</th><td>500 ml</td><td>32 mg</td></tr><tr><th scope="row">Club-Mate</th><td>500 ml</td><td>20 mg</td></tr><tr><th scope="row">fritz-kola</th><td>330 ml</td><td>25 mg</td></tr></tbody></table><p class="ed-quelle">Herstellerangaben, Stand Dezember 2026. Prüft auf euren Getränken nach.</p><p class="ed-mk">M2 Der Richtwert</p><p class="ed-m2">Für Jugendliche gilt: Bis zu <b>3 mg Koffein pro kg Körpergewicht</b> am Tag sind unbedenklich. Eine Person wiegt 50 kg. Ihr <b>Richtwert</b> liegt bei <b>150 mg</b> am Tag.</p><p class="ed-quelle">Nach BfR, Fragen und Antworten zu Koffein, und EFSA (2015).</p></div><div><p class="pr-auftrag pr-klein"><span class="pr-nr">1</span><span><b>Berechne</b> das Koffein pro Getränk in mg. <span class="pr-niveau">●○○ E</span></span></p><p class="pr-auftrag pr-klein"><span class="pr-nr">2</span><span><b>Vergleiche</b> jedes Getränk mit 150 mg. <b>Ordne</b> die Getränke von wenig zu viel Koffein. <span class="pr-niveau">●●○ F</span></span></p><p class="pr-auftrag pr-klein"><span class="pr-nr">3</span><span><b>Entscheide</b>, welches Getränk du einer Person mit 50 kg am ehesten empfiehlst. <b>Begründe</b> mit deinen Zahlen. <span class="pr-niveau">●●○ F</span></span></p><p class="pr-hilfe ed-hilfe">M1 und M2 werden vorgelesen. Rechenweg: 500 ml sind 5 × 100 ml, also 5 × 32 mg.<br>Satzbausteine: Ich empfehle …, weil es nur … mg hat. · … liegt über dem Richtwert.</p></div></div></section>
+<section class="pr-folie pr-aufbau" aria-label="Sicherung: Koffein pro Getränk" data-aufbau data-stand="0"><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">alle, am Board</span></p><h2>Schritt für Schritt</h2><div class="pr-aufbau-raster ed-aufbau"><svg class="ed-diagramm" viewBox="0 0 900 300" role="img" aria-label="Balkendiagramm: Koffein pro Getränk. fritz-kola 82,5 mg, Club-Mate 100 mg, Monster Energy 160 mg. Eine gestrichelte Linie markiert den Richtwert von 150 mg. Nur Monster Energy liegt darüber."><g class="pr-s" data-s="1"><text class="ed-name" x="0" y="51">Monster Energy</text><rect class="ed-bk ed-ueber" x="190" y="20" width="480" height="44"/><text class="ed-wert" x="682" y="51">160 mg, zu viel</text></g><g class="pr-s" data-s="2"><text class="ed-name" x="0" y="121">Club-Mate</text><rect class="ed-bk" x="190" y="90" width="300" height="44"/><text class="ed-wert" x="502" y="121">100 mg</text></g><g class="pr-s" data-s="3"><text class="ed-name" x="0" y="191">fritz-kola</text><rect class="ed-bk" x="190" y="160" width="248" height="44"/><text class="ed-wert" x="450" y="191">82,5 mg</text></g><g class="pr-s" data-s="4"><line class="ed-grenze" x1="640" y1="4" x2="640" y2="222"/><text class="ed-grenz-text" x="640" y="256" text-anchor="middle">Richtwert 150 mg</text></g></svg><ol class="pr-schritte"><li class="pr-schritt" data-s="1"><p class="pr-frage">Wie viel Koffein hat die Dose Monster Energy?</p><p class="pr-antwort"><b>Monster Energy:</b> 500 ml sind 5 × 100 ml. 5 × 32 mg = 160 mg.</p></li><li class="pr-schritt" data-s="2"><p class="pr-frage">Und die Flasche Club-Mate?</p><p class="pr-antwort"><b>Club-Mate:</b> 5 × 20 mg = 100 mg.</p></li><li class="pr-schritt" data-s="3"><p class="pr-frage">Und die fritz-kola?</p><p class="pr-antwort"><b>fritz-kola:</b> 330 ml sind 3,3 × 100 ml. 3,3 × 25 mg = 82,5 mg.</p></li><li class="pr-schritt" data-s="4"><p class="pr-frage">Welches Getränk liegt über dem Richtwert?</p><p class="pr-antwort"><b>Vergleich:</b> Nur Monster Energy: 160 mg sind mehr als 150 mg.</p></li></ol></div><p class="pr-nachweis">Eigene Darstellung nach den Herstellerangaben in M1. Richtwert für eine Person mit 50 kg.</p></section>
+<section class="pr-folie" aria-label="Sicherung: Was empfehlt ihr?"><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle</span></p><h2>Was empfehlt ihr?</h2><p class="pr-auftrag pr-klein"><span class="pr-nr">1</span><span><b>Nenne</b> deine Empfehlung für die Person mit 50 kg. Die Klasse zählt mit.</span></p><div class="pr-strich" data-strich><div class="pr-strich-feld"><button type="button" class="pr-strich-plus"><b>0</b><span>Monster Energy</span></button><button type="button" class="pr-strich-minus" aria-label="Einen Strich zurück bei Monster Energy">−</button></div><div class="pr-strich-feld"><button type="button" class="pr-strich-plus"><b>0</b><span>Club-Mate</span></button><button type="button" class="pr-strich-minus" aria-label="Einen Strich zurück bei Club-Mate">−</button></div><div class="pr-strich-feld"><button type="button" class="pr-strich-plus"><b>0</b><span>fritz-kola</span></button><button type="button" class="pr-strich-minus" aria-label="Einen Strich zurück bei fritz-kola">−</button></div></div><p class="pr-merk pr-merk-luecken"><b>Achtung</b>: Pro 100 ml hat die Kola <button type="button" class="pr-luecke" data-aufdecken aria-expanded="false"><span>mehr</span></button> Koffein als die Mate. Die Flasche ist aber <button type="button" class="pr-luecke" data-aufdecken aria-expanded="false"><span>kleiner</span></button>. Entscheidend ist die <button type="button" class="pr-luecke" data-aufdecken aria-expanded="false"><span>Gesamtmenge</span></button>.</p><p class="pr-tipp">Tippe ein Feld an, dann erscheint das Wort. <b>Prüfe</b> deine Rechnung im Heft.</p></section>
+<section class="pr-folie" aria-label="Exit-Ticket und Tombola"><p class="pr-phase"><span>Exit-Ticket</span><button type="button" class="pr-zeit" data-min="8" aria-label="8 Minuten. Antippen startet die Uhr.">8 Min.</button><span class="pr-form">allein, dann alle</span></p><h2>Zurück zu unserer Frage</h2><p class="pr-leitfrage" data-leitfrage>Hier steht eure Frage aus dem Anfang der Stunde.</p><div class="ed-exit"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Vervollständige</b> den Satz auf deinem Los. Schreibe deinen Namen dazu. <span class="pr-niveau">●●○ F</span></span></p><div class="ed-los"><p>Ich empfehle für 50 kg am ehesten <i></i>,</p><p>weil <i class="lang"></i>.</p><p>Name: <i></i></p></div></div><div class="pr-hilfe ed-tombola"><p><b>So läuft die Tombola</b></p><p>Jedes vollständige Los kommt in die Lostrommel. Wir ziehen 3 Lose. Es zählt, dass du mitmachst, nicht, was du empfiehlst.</p><p>Die Gewinner nehmen ihr Getränk mit nach Hause. In der Schule wird es nicht getrunken.</p></div></div></section>
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Schluss"><div><p class="pr-phase"><span>Abschluss</span></p><h1>Schöne Ferien</h1><p class="pr-lead">Koffein steckt auch in Kaffee, Cola, Eistee und Schokolade. Alles zählt zum Richtwert dazu.</p></div><figure class="pr-titel-foto"><img src="../bilder/getraenke.webp" width="1200" height="800" alt="Eine schlanke grüne Dose, eine braune Glasflasche mit gelbem Etikett und eine kleinere Flasche mit dunklem Getränk und rotem Etikett stehen nebeneinander auf einem Holztisch." decoding="async"><figcaption>Bild: eigene Darstellung, mit Blender gerendert, keine echten Marken.</figcaption></figure></section>
 </div>
-<div>
-<p class="shilfe" style="font-size:21px">Schreibe in dein <b>Heft</b>. Oben stehen Datum und „Energydrinks“.</p>
-<div class="row" style="margin-top:12px"><button class="b lz" data-zeige type="button">Abgleich</button></div>
-<div class="lsg-box" style="margin-top:10px"><div class="ed-karte" style="font-size:21px">Die Mutation liegt in einer <b>Körperzelle</b> der Haut. Nur Mutationen in <b>Keimzellen</b> (Eizelle, Spermium) werden vererbt.</div></div>
-</div>
-</div>
-</section>
-
-<!-- 2 IMPULS: drei Getränke, eine Tombola -->
-<section class="slide dark" data-film data-folge>
-<p class="phase" data-ph="im">Impuls</p>
-<h1 class="k">Drei davon werden heute verlost</h1>
-<span class="badge">2 Min. · Plenum</span>
-<div class="split" style="grid-template-columns:1.25fr 1fr;gap:28px;align-items:center">
-<div class="ed-regal" data-teil="1" role="img" aria-label="Zeichnung: eine Dose Energydrink mit 500 ml, eine Flasche Mate mit 500 ml, eine Flasche Kola mit 330 ml">
-<figure><svg viewBox="0 0 120 260" aria-hidden="true"><path class="k" d="M22 30 Q22 18 34 16 H86 Q98 18 98 30 V236 Q98 248 86 250 H34 Q22 248 22 236 Z"/><path class="e" d="M30 16 H90 M22 46 H98 M22 222 H98"/></svg><figcaption>Energydrink<small>Dose · 500 ml</small></figcaption></figure>
-<figure><svg viewBox="0 0 120 260" aria-hidden="true"><path class="k" d="M48 8 H72 V40 Q72 60 92 80 Q100 90 100 104 V240 Q100 252 88 252 H32 Q20 252 20 240 V104 Q20 90 28 80 Q48 60 48 40 Z"/><path class="e" d="M48 20 H72 M20 140 H100 M20 200 H100"/></svg><figcaption>Mate<small>Flasche · 500 ml</small></figcaption></figure>
-<figure><svg viewBox="0 0 120 260" aria-hidden="true"><path class="k" d="M50 70 H70 V96 Q70 110 84 124 Q92 132 92 144 V242 Q92 252 82 252 H38 Q28 252 28 242 V144 Q28 132 36 124 Q50 110 50 96 Z"/><path class="e" d="M50 80 H70 M28 180 H92 M28 220 H92"/></svg><figcaption>Kola<small>Flasche · 330 ml</small></figcaption></figure>
-</div>
-<div data-teil="2" class="ed-karte">Manche Jugendliche trinken an einem Tag bis zu
-<span class="ed-zahl"><span data-zaehler data-bis="4" data-stellen="0" data-start="600" data-dauer="1400">4</span> Liter Energydrinks.</span></div>
-</div>
-<p class="lead" data-teil="3" style="font-size:28px;color:var(--y);margin-top:14px">Murmelt 1 Minute mit eurem Nachbarn: Was fällt euch auf?</p>
-<p class="ed-q">Zeichnung: eigene Darstellung, keine Marken. 4 Liter: Bundesinstitut für Risikobewertung (BfR), Stellungnahme 037/2026.</p>
-</section>
-
-<!-- 3 FRAGENENTWICKLUNG -->
-<section class="slide" data-min="3">
-<p class="phase" data-ph="im">Fragenentwicklung</p>
-<h1 class="k">Welche Frage stellt sich euch?</h1>
-<span class="badge">3 Min. · Plenum</span>
-<div data-fragenfeld data-impulse="Was fällt euch auf?|Was wollt ihr über die drei Getränke wissen?|Was müsste man vergleichen?|Welche Frage stellt sich euch?"></div>
-</section>
-
-<!-- 4 ERARBEITUNG: Kernaufgabe -->
-<section class="slide" data-min="15">
-<p class="phase" data-ph="er">Erarbeitung</p>
-<h1 class="k">Wie viel Koffein steckt drin?</h1>
-<span class="badge">15 Min. · allein, dann zu zweit</span>
-<div class="split" style="grid-template-columns:1fr 1.1fr;gap:20px">
-<div>
-<div class="ed-txt"><h3>M1 Das steht auf dem Etikett</h3>
-<table class="ed-tab">
-<tr><th>Getränk</th><th>Menge</th><th>Koffein pro 100 ml</th></tr>
-<tr><td>Monster Energy</td><td class="z">500 ml</td><td class="z">32 mg</td></tr>
-<tr><td>Club-Mate</td><td class="z">500 ml</td><td class="z">20 mg</td></tr>
-<tr><td>fritz-kola</td><td class="z">330 ml</td><td class="z">25 mg</td></tr>
-</table>
-<p class="ed-q" style="margin-top:4px">Herstellerangaben, Stand Dezember 2026. Prüft auf euren Getränken nach.</p></div>
-<div class="ed-txt" style="margin-top:10px"><h3>M2 Der Richtwert</h3>
-<p>Für Jugendliche gilt: Bis zu <b>3 mg Koffein pro kg Körpergewicht</b> am Tag sind unbedenklich. Das ist der <b>Richtwert</b>.</p>
-<p>Eine Person wiegt 50 kg. Für sie liegt der Richtwert bei <b>150 mg</b> am Tag.</p>
-<p class="ed-q">Nach BfR, Fragen und Antworten zu Koffein, und EFSA (2015).</p></div>
-</div>
-<div>
-<p class="task s" style="font-size:20px"><span class="snr">1</span><span><b>Berechne</b> mit M1 das Koffein pro Getränk in mg.</span><i class="lvl">●○○ E</i></p>
-<p class="shilfe" style="font-size:18px;margin:2px 0 8px">Rechenweg: 500 ml sind 5 × 100 ml. Also 5 × 32 mg = … mg</p>
-<p class="task s" style="font-size:20px"><span class="snr">2</span><span><b>Vergleiche</b> jedes Getränk mit dem Richtwert von 150 mg. <b>Ordne</b> die Getränke von wenig zu viel Koffein.</span><i class="lvl">●●○ F</i></p>
-<p class="task s" style="font-size:20px"><span class="snr">3</span><span><b>Entscheide</b>, welches Getränk du einer Person mit 50 kg am ehesten empfiehlst. <b>Begründe</b> mit deinen Zahlen.</span><i class="lvl">●●○ F</i></p>
-<p class="shilfe" style="font-size:18px;margin-top:8px">Satzbausteine: Ich empfehle …, weil es … mg Koffein hat. · Das ist weniger als … · … liegt über dem Richtwert.</p>
-<p class="lead s" style="font-size:18px;margin-top:6px">Erst allein, dann vergleicht ihr zu zweit. Mit Arbeitsblatt: Aufgaben 1 bis 3.</p>
-</div>
-</div>
-</section>
-
-<!-- 5 SICHERUNG: Lösungsschritte per Klick -->
-<section class="slide" data-min="7" data-aufbau>
-<p class="phase" data-ph="si">Sicherung</p>
-<h1 class="k">Schritt für Schritt</h1>
-<span class="badge">7 Min. · Plenum</span>
-<p class="tip" style="margin:-4px 0 10px;font-size:21px">Unsere Frage für heute: <b data-leitfrage></b></p>
-<div class="grid3" style="gap:12px">
-<div class="ed-schritt" data-s="1"><small>Monster Energy</small>5 × 32 mg = <b>160 mg</b></div>
-<div class="ed-schritt" data-s="2"><small>Club-Mate</small>5 × 20 mg = <b>100 mg</b></div>
-<div class="ed-schritt" data-s="3"><small>fritz-kola</small>3,3 × 25 mg = <b>82,5 mg</b></div>
-</div>
-<div class="ed-balken" data-s="4" style="margin-top:16px">
-<span>fritz-kola</span><div class="ed-bahn"><div class="bk" data-bewegung="wachsen" style="width:330px"></div><span class="wert">82,5 mg</span></div>
-<span>Club-Mate</span><div class="ed-bahn"><div class="bk" data-bewegung="wachsen" style="width:400px;--lp-d:.2s"></div><span class="wert">100 mg</span></div>
-<span>Monster Energy</span><div class="ed-bahn"><div class="bk ueber" data-bewegung="wachsen" style="width:640px;--lp-d:.4s"></div><span class="wert">160 mg, über dem Richtwert</span></div>
-<span></span><div class="ed-bahn" style="height:24px"><span class="ed-grenze" style="left:600px;top:-120px;bottom:20px"></span><span style="position:absolute;left:540px;font-size:17px">Richtwert 150 mg</span></div>
-</div>
-<div class="merk" data-s="5" style="font-size:22px;margin-top:8px"><b>Achtung:</b> Pro 100 ml hat die Kola mehr Koffein als die Mate. Die Flasche ist aber kleiner. Entscheidend ist, wie viel man <b>insgesamt</b> trinkt.</div>
-<p class="shilfe" data-s="6" style="font-size:19px;margin-top:8px"><b>Prüfe</b> deine Rechnung im Heft und verbessere sie mit einer anderen Farbe.</p>
-</section>
-
-<!-- 6 REFLEXION: Exit-Ticket und Tombola -->
-<section class="slide" data-min="8">
-<p class="phase" data-ph="re">Exit-Ticket</p>
-<h1 class="k">Exit-Ticket und Tombola</h1>
-<span class="badge">8 Min. · allein</span>
-<div class="split" style="grid-template-columns:1.2fr 1fr;gap:24px">
-<div>
-<p class="task big" style="font-size:24px"><span class="snr">E</span><span><b>Vervollständige</b> den Satz auf deinem Los. Schreibe deinen Namen dazu.</span><i class="lvl">●●○ F</i></p>
-<div class="ed-los" style="margin-top:10px">Ich empfehle für 50 kg am ehesten <i>&nbsp;</i>,<br>weil <i style="min-width:380px">&nbsp;</i>.<br><span style="font-size:19px">Name: <i>&nbsp;</i></span></div>
-</div>
-<div>
-<div class="ed-karte" style="font-size:21px"><b>So läuft die Tombola</b><br>Jedes vollständige Los kommt in die Lostrommel. Wir ziehen 3 Lose. Es zählt, dass du mitmachst, nicht, was du empfiehlst.</div>
-<p class="shilfe" style="font-size:19px;margin-top:12px">Die Gewinnerinnen und Gewinner nehmen ihr Getränk <b>mit nach Hause</b>. In der Schule wird es nicht getrunken.</p>
-</div>
-</div>
-</section>
-
-<!-- 7 SCHLUSS -->
-<section class="slide dark">
-<p class="phase" data-ph="re">Abschluss</p>
-<h1 class="k">Schöne Ferien</h1>
-<div class="ed-karte" style="font-size:26px;margin-top:20px">Koffein steckt nicht nur in Energydrinks. Auch Kaffee, Cola, Eistee und Schokolade zählen zum Richtwert dazu.</div>
-<p class="lead" style="font-size:26px;color:var(--y);margin-top:20px">Wir sehen uns im neuen Jahr.</p>
-</section>
-
-<div id="nummer"></div>
-<div id="nav"><i></i></div>
-<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
-</div>
-</div>
-
-<!-- ENTWURF: Spielinhalte vor dem Einsatz fachlich gegenlesen, dann "geprueft": true setzen. -->
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../assets/garden/praes.js" defer></script>
 <script type="application/json" id="lp-spiel-daten">
 {
  "titel": "Energydrinks und Koffein",
@@ -198,8 +79,7 @@
  "spiele": ["memory", "quiz"]
 }
 </script>
-<script src="../../../../../assets/js/stunde.js" defer></script>
-<script src="../../../../../assets/js/impulsfilm.js" defer></script>
-<script src="../../../../../assets/js/praesentation.js" defer></script>
+<script src="../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../assets/garden/praes-extra.js" defer></script>
 </body>
 </html>
