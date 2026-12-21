@@ -27,4 +27,5 @@ Werkzeug für alle Etappen: `tools/garden-uebernehmen.py` holt Seiten aus dem En
 
 ## Stand
 
-- Etappe 1: 21.12.2026, `werkzeuge/` (diese Fassung).
+- Etappe 1: 21.12.2026, `werkzeuge/` mit 9 Werkzeugen (PR #405).
+- Etappe 2: 21.12.2026, 21 weitere Werkzeuge und Karteikasten, Übersicht nach Gruppen. Papierkarten: `inset` wird beim Übernehmen ausgeschrieben. Familiensprachen fehlen noch (Übersetzungen ungeprüft).
