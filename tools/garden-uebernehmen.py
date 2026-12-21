@@ -35,10 +35,29 @@ SEITEN = {
     # Etappe 2: übrige Labor-Nachbauten (Inhalt und Skripte der Laborseiten, Garden-Rahmen) und Karteikasten
     "karteikasten.html": "werkzeuge/karteikasten/",
 }
+# Etappe 4: Übungen und Lernmodule (Kennungen aus daten/uebungen.json im Entwurf)
+UEBUNGEN = ("b9-nervensystem-sinnesorgane-uebung b9-nervensystem-lernlandkarte b9-nervensystem-auge-bau "
+            "b9-nervensystem-kurzsichtigkeit b9-nervensystem-nervenzelle b9-nervensystem-erregungsleitung "
+            "b9-nervensystem-signalweg b9-nervensystem-kniereflex b9-nervensystem-beschriften b9-nervensystem-synapse "
+            "b9-nervensystem-synapse-stoffe b10-genetik-hundezuchtverein-muenzwurf g7-risikoraeume-lerncheck-uebung "
+            "g8-migration-mystery-familien g9-klimawandel-klima-info g9-ressourcen-e-fuels-uebung "
+            "g9-ressourcen-lerncheck-faelle-uebung g9-ressourcen-lerncheck-lek-uebung").split()
+for _k in UEBUNGEN:
+    SEITEN["uebung-%s.html" % _k] = "uebungen/%s/" % _k
 for _n in ("farbmesser hoerbereich kompass schatten seismograph rueckkanal papierkarten planspiel zaehlbogen mystery "
            "energiebilanz klimaszenarien meeresspiegel meeresspiegel-karte wirkungsgefuege phet-selektion laenderquiz "
            "strom warming streuplot vergleich").split():
     SEITEN["werkzeug-%s.html" % _n] = "werkzeuge/%s/" % _n
+
+# Korrekturen, die an kopierte Entwurfsdateien angehängt werden
+NACHTRAG = {"uebung-haut.css": """
+/* Portal-Nachtrag 21.12.2026 (tools/garden-uebernehmen.py): Überschriften auf dunklen Flächen behalten ihre helle Farbe
+   (Mystery-Akte: Titel war dunkelgrün auf Dunkelbraun) */
+.ub-portal .my-hero h2, .ub-portal .my-hero .my-titel { color: inherit; }
+.ub-portal .my-hero .lp-quelle { color: #d9c3b3; }
+/* Nummern-Kreis aus material.css: Ziffer hell, auch wenn die Seite .nr einfärbt (Münzwurf) */
+.ub-portal .aufgabe > .nr { color: #fff; }
+"""}
 
 # Übersichtsseite werkzeuge/: Gruppen mit (Ordner unter werkzeuge/, Titel, Einordnung, Original im Labor)
 UEBERSICHT = [
@@ -121,7 +140,15 @@ DATEIEN = {
     "daten/stunden-begriffe.js": "assets/garden/daten/stunden-begriffe.js",
 }
 # Entwurfsdateien, die so wie sie sind nach assets/garden/ kommen
-KOPIEN = {"labor-haut.css": "assets/garden/labor-haut.css",
+for _c in ("material.css", "lernmodul.css", "schrittfilm.css", "beschriften.css"):
+    DATEIEN["portal/" + _c] = "assets/garden/portal/" + _c  # auf .ub-portal begrenzte Fassungen
+DATEIEN["uebung-haut.css"] = "assets/garden/uebung-haut.css"
+KOPIEN = {"uebung-haut.css": "assets/garden/uebung-haut.css",
+          "portal/material.css": "assets/garden/portal/material.css",
+          "portal/lernmodul.css": "assets/garden/portal/lernmodul.css",
+          "portal/schrittfilm.css": "assets/garden/portal/schrittfilm.css",
+          "portal/beschriften.css": "assets/garden/portal/beschriften.css",
+          "labor-haut.css": "assets/garden/labor-haut.css",
           "daten/stunden-begriffe.js": "assets/garden/daten/stunden-begriffe.js"}
 for _e, _p in SKRIPTE.items():
     DATEIEN[_e] = "assets/garden/" + _p
@@ -146,13 +173,20 @@ def git_show(pfad):
 _UEBUNGEN = None
 
 
-def uebung_original(datei):
-    """Bisherige Portal-Adresse einer Übung (aus daten/uebungen.json im Entwurf)."""
+def uebungen():
+    """Übungen des Entwurfs (daten/uebungen.json), nach Kennung."""
     global _UEBUNGEN
     if _UEBUNGEN is None:
         import json
-        _UEBUNGEN = {u["datei"]: u for u in json.loads(git_show("daten/uebungen.json"))}
-    return _UEBUNGEN[datei]["pfad"]
+        _UEBUNGEN = {u["kennung"]: u for u in json.loads(git_show("daten/uebungen.json"))}
+    return _UEBUNGEN
+
+
+def uebung_original(datei):
+    """Garden-Fassung, wenn übernommen, sonst die bisherige Portal-Adresse der Übung."""
+    if datei in SEITEN:
+        return SEITEN[datei]
+    return uebungen()[datei[len("uebung-"):-len(".html")]]["pfad"]
 
 
 def ziel_fuer(href):
@@ -162,8 +196,21 @@ def ziel_fuer(href):
     if re.match(r"^(https?:|mailto:|#|data:|//|'|\{)", href) or href == "":
         return None
     name, _, anker = href.partition("#")
+    name, _, frage = name.partition("?")
+    if name.startswith("PORTAL:"):  # aufgelöster Pfad einer Übung (siehe relativ_aufloesen)
+        z = name[len("PORTAL:"):]
+        for k in UEBUNGEN:
+            if uebungen()[k]["pfad"] == z:
+                z = "uebungen/%s/" % k
+        return z + ("?" + frage if frage else "") + ("#" + anker if anker else "")
     if name.endswith("/") or name.startswith("../"):  # schon ein Portal-Pfad
         return None
+    if frage:
+        z = ziel_fuer(name)
+        return z + "?" + frage + ("#" + anker if anker else "")
+    if name.startswith("uebungen/"):  # eigene Dateien einer Übung: im Entwurf Kopien, im Portal die Originale
+        k, rest = name[len("uebungen/"):].split("/", 1)
+        return uebungen()[k]["pfad"] + rest + ("#" + anker if anker else "")
     if name in SEITEN:
         p = SEITEN[name]
     elif name in DATEIEN:
@@ -182,12 +229,72 @@ def ziel_fuer(href):
     return p + ("#" + anker if anker else "")
 
 
+def css_begrenzen(css, wurzel=".ub-portal"):
+    """Selektoren ohne wurzel davor auf wurzel begrenzen (:root, html, body werden zu wurzel).
+    @media/@supports bleiben, @keyframes und @font-face bleiben unberührt."""
+    aus, i, stapel = [], 0, []
+    while i < len(css):
+        j, k = css.find("{", i), css.find("}", i)
+        if k != -1 and (j == -1 or k < j):
+            aus.append(css[i:k + 1]); i = k + 1
+            if stapel:
+                stapel.pop()
+            continue
+        if j == -1:
+            aus.append(css[i:]); break
+        vor = css[i:j]
+        kopf = vor.strip()
+        if kopf.startswith("@"):
+            stapel.append("kf" if ("keyframes" in kopf or "font-face" in kopf) else "at")
+            aus.append(vor + "{")
+        elif stapel and stapel[-1] == "kf":
+            stapel.append("regel"); aus.append(vor + "{")
+        else:
+            teile = []
+            for t in kopf.split(","):
+                t = t.strip()
+                t = re.sub(r"^(:root|html|body)\b", wurzel, t)
+                if not t.startswith(wurzel):
+                    t = wurzel + " " + t
+                teile.append(t)
+            stapel.append("regel")
+            aus.append(vor[:len(vor) - len(vor.lstrip())] + ", ".join(teile) + " {")
+        i = j + 1
+    return "".join(aus)
+
+
+def stile_begrenzen(html):
+    return re.sub(r"(<style[^>]*>)(.*?)(</style>)", lambda m: m.group(1) + css_begrenzen(m.group(2)) + m.group(3), html, flags=re.S)
+
+
+def relativ_aufloesen(html, pfad):
+    """Links einer Übungsseite wie ../signalweg/ beziehen sich auf ihren bisherigen Ort: zum Portal-Pfad auflösen."""
+    def ersetze(m):
+        v = m.group(2)
+        if v.startswith(PORTAL_URL):
+            # Der Entwurf hat ../x/ fälschlich zur Portal-Wurzel aufgelöst: liegt x dort nicht, war es relativ zur Übung gemeint
+            rest_url = v[len(PORTAL_URL):]
+            erster = rest_url.split("/", 1)[0].split("#")[0]
+            if erster and not os.path.exists(os.path.join(WURZEL, erster)):
+                v = "../" + rest_url
+        if not v.startswith("../"):
+            return m.group(0)
+        haupt, sep, rest = v.partition("?") if "?" in v else v.partition("#")
+        z = os.path.normpath(os.path.join(pfad, haupt)).replace(os.sep, "/")
+        if haupt.endswith("/"):
+            z += "/"
+        return '%s="PORTAL:%s%s%s"' % (m.group(1), z, sep, rest)
+    return re.sub(r'\b(href|src)="([^"]*)"', ersetze, html)
+
+
 def umbiegen(html, ort):
     tiefe = ort.strip("/").count("/") + 1
     vor = "../" * tiefe
 
     def ersetze(m):
         attr, href = m.group(1), m.group(2)
+        if attr == "data-ende" and not href.startswith("bilder/"):  # data-ende ist auch Text (Signalweg)
+            return m.group(0)
         z = ziel_fuer(href)
         if z is None:
             return m.group(0)
@@ -316,14 +423,40 @@ def filme():
     print("Seite filme/ (Übersicht)")
 
 
+def uebungen_uebersicht():
+    """uebungen/index.html: alle übernommenen Übungen nach Fach und Klasse."""
+    vorlage = open(os.path.join(WURZEL, "werkzeuge", "index.html"), encoding="utf-8").read()
+    kopf, rest = vorlage.split('<main id="inhalt"', 1)
+    fuss = rest[rest.index("</main>") + len("</main>"):]
+    kopf = re.sub(r"<title>[^<]*</title>", "<title>Übungen und Lernmodule</title>", kopf)
+    kopf = re.sub(r'<meta name="description" content="[^"]*">',
+                  '<meta name="description" content="Übungen und Lernmodule für Biologie und Geografie mit Selbstkontrolle.">', kopf)
+    gruppen = {}
+    for k in UEBUNGEN:
+        u = uebungen()[k]
+        gruppen.setdefault((u["fach"], int(re.sub(r"\D", "", u["klasse"]))), []).append(u)
+    teile = []
+    for i, ((fach, klasse), liste) in enumerate(sorted(gruppen.items())):
+        karten = "".join('<li><a class="lab-g-karte" href="%s/"><span class="lab-g-titel">%s</span><span class="lab-g-tags">%s</span></a></li>'
+                         % (u["kennung"], u["titel"], u["typ"]) for u in liste)
+        teile.append('<section class="abschnitt rahmen" aria-labelledby="h-u%d">\n  <div class="abschnitt-kopf"><h2 id="h-u%d">%s, Klasse %d</h2></div>\n'
+                     '  <ul class="lab-g-liste">%s</ul>\n</section>\n' % (i, i, fach, klasse, karten))
+    main = ('<main id="inhalt" class="lab-g">\n<section class="titel rahmen" aria-labelledby="h-ue">\n'
+            '  <div class="titel-text"><div><h1 id="h-ue">Übungen und Lernmodule</h1><p class="lead" style="margin-top:1.25rem">'
+            'Hier übst du allein oder zu zweit. Du prüfst deine Antworten selbst. Deine Eingaben bleiben auf diesem Gerät.</p></div></div>\n'
+            '</section>\n%s</main>') % "".join(teile)
+    open(os.path.join(WURZEL, "uebungen", "index.html"), "w", encoding="utf-8").write(kopf + main + fuss)
+    print("Seite uebungen/ (Übersicht)")
+
+
 def pruefen():
     fehler = 0
-    for ort in list(SEITEN.values()) + ["werkzeuge/", "filme/"] + ["filme/%s/" % n for n in FILME]:
+    for ort in list(SEITEN.values()) + ["werkzeuge/", "filme/", "uebungen/"] + ["filme/%s/" % n for n in FILME]:
         if not os.path.isfile(os.path.join(WURZEL, ort, "index.html")):
             print("Fehlt Seite:", ort); fehler += 1; continue
         datei = os.path.join(WURZEL, ort, "index.html")
         html = open(datei, encoding="utf-8").read()
-        for href in re.findall(r'\b(?:href|src)="([^"#]*)', html):
+        for href in re.findall(r'\b(?:href|src)="([^"#?]*)', html):
             if not href or re.match(r"^(https?:|mailto:|data:|'|\{)", href):
                 continue
             z = os.path.normpath(os.path.join(WURZEL, ort, href))
@@ -343,14 +476,19 @@ def main():
         print("Skript", p)
     for e, p in KOPIEN.items():
         os.makedirs(os.path.dirname(os.path.join(WURZEL, p)), exist_ok=True)
-        open(os.path.join(WURZEL, p), "w", encoding="utf-8").write(git_show(e))
+        open(os.path.join(WURZEL, p), "w", encoding="utf-8").write(git_show(e) + NACHTRAG.get(e, ""))
         print("Datei", p)
     for e, ort in SEITEN.items():
         os.makedirs(os.path.join(WURZEL, ort), exist_ok=True)
-        open(os.path.join(WURZEL, ort, "index.html"), "w", encoding="utf-8").write(umbiegen(git_show(e), ort))
+        html = git_show(e)
+        if e.startswith("uebung-"):
+            html = relativ_aufloesen(html, uebungen()[e[len("uebung-"):-len(".html")]]["pfad"])
+            html = stile_begrenzen(html)
+        open(os.path.join(WURZEL, ort, "index.html"), "w", encoding="utf-8").write(umbiegen(html, ort))
         print("Seite", ort)
     uebersicht()
     filme()
+    uebungen_uebersicht()
     for b in sorted(BILDER):
         z = os.path.join(WURZEL, "assets/garden", b)
         os.makedirs(os.path.dirname(z), exist_ok=True)
