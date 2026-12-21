@@ -1,0 +1,30 @@
+# Garden-Design ausrollen (ab 21.12.2026)
+
+Felix hat entschieden, das Design aus Entwurf 5 „Garden“ (Branch `entwurf/konzept-5-garden`, Draft-PR #390) Stück für Stück ins Portal zu übernehmen. Reihenfolge: risikoärmstes zuerst. **Startseite, Menü (`assets/js/nav.js`) und bestehende Seiten ändern sich erst nach Felix' ausdrücklichem Ja.**
+
+Werkzeug für alle Etappen: `tools/garden-uebernehmen.py` holt Seiten aus dem Entwurfs-Branch, setzt sie an ihren Portal-Ort und biegt Pfade, Kopf und Fußzeile auf das Portal um. Stil und Skripte liegen in `assets/garden/`.
+
+## Etappen
+
+| Nr. | Was | Ändert Bestehendes? | Prüfschritt |
+|---|---|---|---|
+| 1 | **Werkzeuge** unter `werkzeuge/`: Reaktionstest, Räuber und Beute, Kreuzungsquadrat, Mikroskop, Klimadiagramm, Erdbebenkarte, Maßstab, Weltzeit, Quellenblatt, Übersicht `werkzeuge/`. Noch nirgends verlinkt, `noindex` | nein | `tools/check.py`, `tools/umbruch-pruefen.js werkzeuge/`, Browser 1280 px und 390 px ohne Fehler, Daten laden, ES5 (kein `=>`, `let`, `const`), kein `color-mix`, `inset`, `:has` |
+| 2 | Weitere Werkzeuge: die übrigen Labor-Nachbauten (Sensor, Kamera, Ablauf, Modelle) mit den Skripten aus `labor/` (keine Kopien), Karteikasten mit Stunden-Begriffen. Familiensprachen erst, wenn die Übersetzungen gegengelesen sind | nein | wie 1, dazu Kamera, Mikrofon, Kompass und QR am Handy und am Board |
+| 3 | **Blender-Filme** (Reise zum Erdmittelpunkt, Jahreszeiten, Plattentektonik, Synapse) als eigene Seiten | nein | Video spult (Range-Anfragen), MP4 läuft am Board, Größe unter 1,5 MB je Film, Namen lesbar am Handy |
+| 4 | Übungen und Lernmodule im Garden-Rahmen, neben den bisherigen | nein | jede Übung einmal durchspielen, Speichern im Browser, Board-Touch |
+| 5 | **Verlinken**: Labor, Fachseiten und Präsentationsleiste zeigen auf die neuen Seiten, alte Adressen leiten weiter | ja, Ja nötig | Linkprüfung, alte QR-Codes funktionieren |
+| 6 | Neue Seitentypen, die Bestehendes ersetzen: Stundenseiten, Lehrkraft-Bereich, Kalender, Begriffe, Suchsel, BNE, Nachrichten, Fakten-Check | ja, Ja nötig | je Seite Vorher/Nachher-Bild für Felix, Funktionen wie bisher (Filter, Speichern, Druck) |
+| 7 | Fachseiten Biologie und Geografie, Materialübersicht | ja, Ja nötig | alle Materialien auffindbar, `check.py` |
+| 8 | Startseite, Kopf, Menü, Fußzeile, Hilfe, Impressum, Datenschutz, danach Offline-Speicher (`sw.js`) | ja, Ja nötig | Gerätetest Handy, Tablet, Board; Rechtstexte wörtlich |
+
+Ältere Präsentationen bleiben im bisherigen Stil, bis Felix sie einzeln umstellen will (siehe `docs/praesentationen.md`, „Präsentationen im Garden-Stil“).
+
+## Regeln bei jeder Etappe
+
+- Board: ES5-Skripte, kein `color-mix()` ohne Ersatz, kein `inset`, kein `:has()`, `aspect-ratio` nur mit Ersatz (siehe `docs/gestaltung.md`, „Ältere Browser“). Touch: Pointer-Events, `touch-action` bei Ziehflächen.
+- Bilder: eigene Zeichnungen, Blender-Renders oder klar lizenzierte Fotos, Nachweis in `assets/garden/LIZENZEN.md`. Keine erkennbaren Personen.
+- Nichts für die Lehrkraft (Lösungen, Erwartungshorizonte) in öffentliche Seiten.
+
+## Stand
+
+- Etappe 1: 21.12.2026, `werkzeuge/` (diese Fassung).
