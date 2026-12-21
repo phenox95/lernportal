@@ -40,8 +40,9 @@ def luecke(w):
 
 def folien(bild):
     """bild = Pfad zum Bild der drei Getränke (relativ zur Seite)."""
-    BILD_ALT = "Eine schlanke grüne Dose, eine braune Glasflasche mit gelbem Etikett und eine kleinere Flasche mit dunklem Getränk und rotem Etikett stehen nebeneinander auf einem Holztisch."
-    NACHWEIS = "Bild: eigene Darstellung, mit Blender gerendert, keine echten Marken."
+    BILD_ALT = "Drei Fotos nebeneinander: eine schwarze Dose Monster Energy mit grünem Krallen-Logo, eine braune Flasche Club-Mate mit gelbem Etikett und eine Flasche fritz-kola mit schwarzem Etikett."
+    NACHWEIS = ("Fotos von links: Bxxiaolin, bearbeitet von Pittigrilli, CC BY-SA 4.0; Tetzemann, CC0; Leeturtle, CC BY-SA 4.0. "
+                "Alle über Wikimedia Commons, zugeschnitten und zusammengesetzt (CC BY-SA 4.0). Die Dose links stammt aus China (330 ml).")
 
     def figur(cls, text=""):
         return ('<figure class="%s"><img src="%s" width="1200" height="800" alt="%s" decoding="async"><figcaption>%s%s</figcaption></figure>'
