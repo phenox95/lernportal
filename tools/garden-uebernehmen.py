@@ -154,6 +154,9 @@ for _e, _p in SKRIPTE.items():
     DATEIEN[_e] = "assets/garden/" + _p
 
 PORTAL_URL = "https://phenox95.github.io/lernportal/"
+# Etappe 5 (Felix' Ja am 21.12.2026): neue Seiten sind verlinkt, alte Labor- und Übungsadressen leiten weiter.
+# Dann fallen Hinweise auf die „Originale“ weg, weil sie nur zurück auf die neue Seite führen würden.
+VERLINKT = True
 BILDER = set()  # Bilddateien aus dem Entwurf, die die übernommenen Seiten brauchen (werden nach assets/garden/bilder/ kopiert)
 
 # Etappe 3: Blender-Filme als eigene Seiten. Ordner -> (Entwurfsseite, Abschnitts-id, Fach für Pfadzeile, Skripte)
@@ -305,6 +308,13 @@ def umbiegen(html, ort):
     html = re.sub(r"inset:(\d+%)", r"top:\1;right:\1;bottom:\1;left:\1", html)
     html = re.sub(r'<p class="hinweis">Entwurf 5[^<]*</p>\n?', "", html)
     html = html.replace(" (Entwurf 5)</title>", "</title>")
+    if VERLINKT and ort.startswith(("uebungen/", "filme/")):
+        # Die bisherigen Übungsseiten waren auffindbar, ihre neuen Fassungen sollen es auch sein (Labor-Werkzeuge bleiben noindex)
+        html = re.sub(r'<meta name="robots" content="noindex">\n?', "", html)
+    if VERLINKT:
+        html = re.sub(r'<p class="[^"]*\b(?:lab|ub)-herkunft\b[^"]*">.*?</p>\n?', "", html)
+        html = re.sub(r' ?Nachgebaut aus dem Labor im Portal: <a [^>]*>[^<]*</a>\.', "", html)
+        html = re.sub(r'<p class="klein neben">\s*</p>\n?', "", html)
     if "stunde.html" not in SEITEN:  # „Alle Stunden“ zeigte sonst doppelt auf alle/
         html = re.sub(r'<li><a href="(\.\./)*alle/">Alle Stunden</a></li>', "", html)
     html = re.sub(r'<meta name="claude:search"[^>]*>\n?', "", html)
@@ -349,6 +359,11 @@ def uebersicht():
                     '  <div class="abschnitt-kopf"><h2 id="h-g%d">%s</h2></div>\n'
                     '  <ul class="lab-g-liste">%s</ul>\n</section>\n') % (i, i, gruppe, karten)
         alt += "".join('<li><a href="../labor/%s/">%s</a></li>' % (l, t) for _, t, _, l in eintraege)
+    if VERLINKT:
+        alt_teil = ""
+    else:
+        alt_teil = ('<section class="abschnitt rahmen" aria-labelledby="h-alt">\n  <div class="abschnitt-kopf"><h2 id="h-alt">Die bisherigen Fassungen</h2>'
+                    '<p class="mass">Die Werkzeuge gibt es weiter im Labor, im bisherigen Aussehen.</p></div>\n  <ul class="klein">' + alt + '</ul>\n</section>\n')
     main = """<main id="inhalt" class="lab-g">
 <section class="titel rahmen" aria-labelledby="h-wz">
   <div class="titel-text">
@@ -356,11 +371,7 @@ def uebersicht():
       <p class="lead" style="margin-top:1.25rem">Hier misst, zeichnest und vermisst du selbst. Deine Eingaben bleiben auf diesem Gerät.</p><p class="mass" style="margin-top:1rem">Niveau der Aufgaben: ●○○ Mindest, ●●○ Regel, ●●● Erweiterung. Alle Texte kannst du dir vorlesen lassen.</p></div>
   </div>
 </section>
-""" + gruppen + """<section class="abschnitt rahmen" aria-labelledby="h-alt">
-  <div class="abschnitt-kopf"><h2 id="h-alt">Die bisherigen Fassungen</h2><p class="mass">Die Werkzeuge gibt es weiter im Labor, im bisherigen Aussehen.</p></div>
-  <ul class="klein">""" + alt + """</ul>
-</section>
-</main>"""
+""" + gruppen + alt_teil + """</main>"""
     html = kopf + main + fuss
     os.makedirs(os.path.join(WURZEL, "werkzeuge"), exist_ok=True)
     open(os.path.join(WURZEL, "werkzeuge", "index.html"), "w", encoding="utf-8").write(html)
@@ -429,6 +440,8 @@ def uebungen_uebersicht():
     kopf, rest = vorlage.split('<main id="inhalt"', 1)
     fuss = rest[rest.index("</main>") + len("</main>"):]
     kopf = re.sub(r"<title>[^<]*</title>", "<title>Übungen und Lernmodule</title>", kopf)
+    if VERLINKT:
+        kopf = re.sub(r'<meta name="robots" content="noindex">\n?', "", kopf)
     kopf = re.sub(r'<meta name="description" content="[^"]*">',
                   '<meta name="description" content="Übungen und Lernmodule für Biologie und Geografie mit Selbstkontrolle.">', kopf)
     gruppen = {}
@@ -447,6 +460,75 @@ def uebungen_uebersicht():
             '</section>\n%s</main>') % "".join(teile)
     open(os.path.join(WURZEL, "uebungen", "index.html"), "w", encoding="utf-8").write(kopf + main + fuss)
     print("Seite uebungen/ (Übersicht)")
+
+
+WEITER = """<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weiterleitung</title>
+<meta http-equiv="refresh" content="0; url=%(z)s">
+<link rel="canonical" href="%(z)s">
+<meta name="robots" content="noindex">
+%(daten)s</head>
+<body>
+<p>Diese Seite ist umgezogen: <a href="%(z)s">weiter zur neuen Adresse</a>.</p>
+</body>
+</html>
+"""
+
+
+def weiterleitung(alt_ordner, neu_ordner):
+    """Alte index.html durch eine Weiterleitung ersetzen. Die Begriffe (lp-spiel-daten) bleiben in der Datei,
+    weil die Begriffe-Seite und tools/check.py sie unter der alten Adresse lesen."""
+    datei = os.path.join(WURZEL, alt_ordner, "index.html")
+    alt = open(datei, encoding="utf-8").read()
+    m = re.search(r'<script[^>]*id="lp-spiel-daten"[^>]*>.*?</script>', alt, re.S)
+    z = os.path.relpath(os.path.join(WURZEL, neu_ordner), os.path.join(WURZEL, alt_ordner)).replace(os.sep, "/") + "/"
+    open(datei, "w", encoding="utf-8").write(WEITER % {"z": z, "daten": (m.group(0) + "\n") if m else ""})
+
+
+def verlinken():
+    """Etappe 5: alte Adressen leiten weiter, Labor und Fachseiten zeigen auf die neuen Seiten. Menü und Startseite bleiben."""
+    if not VERLINKT:
+        return
+    labor = {}
+    for _, eintraege in UEBERSICHT:
+        for ordner, _, _, alt in eintraege:
+            labor[alt] = ordner
+            weiterleitung("labor/%s/" % alt, "werkzeuge/%s/" % ordner)
+    for k in UEBUNGEN:
+        weiterleitung(uebungen()[k]["pfad"], "uebungen/%s/" % k)
+    print("Weiterleitungen:", len(labor), "Labor,", len(UEBUNGEN), "Übungen")
+    # Labor-Übersicht: Karten der übernommenen Werkzeuge direkt auf die neue Seite, Hinweis oben
+    p = os.path.join(WURZEL, "labor", "index.html")
+    h = open(p, encoding="utf-8").read()
+    h = re.sub(r'<a href="([a-z-]+)/">', lambda m: '<a href="../werkzeuge/%s/">' % labor[m.group(1)] if m.group(1) in labor else m.group(0), h)
+    hinweis = ('<p class="kasten" id="garden-hinweis">Die meisten Werkzeuge sind fertig und haben jetzt eine eigene Seite: '
+               '<a href="../werkzeuge/">Werkzeuge zum Ausprobieren</a>. Dazu gibt es <a href="../filme/">Filme</a> und '
+               '<a href="../uebungen/">Übungen</a>. Hier bleiben die Prototypen, die noch in Arbeit sind.</p>')
+    if 'id="garden-hinweis"' not in h:
+        h = h.replace("<h1>Labor: Prototypen</h1>", "<h1>Labor: Prototypen</h1>\n" + hinweis, 1)
+    open(p, "w", encoding="utf-8").write(h)
+    # Fachseiten: Abschnitt „Selbst ausprobieren“ vor „Aktuell“
+    for fach, gruppe in (("biologie", "h-g0"), ("geografie", "h-g1")):
+        p = os.path.join(WURZEL, fach, "index.html")
+        h = open(p, encoding="utf-8").read()
+        if 'id="fach-selbst"' in h:
+            continue
+        name = fach.capitalize()
+        block = ('<section class="section" id="fach-selbst" aria-labelledby="h-selbst">\n'
+                 '        <h2 id="h-selbst">Selbst ausprobieren</h2>\n        <div class="group">\n' + "".join(
+                     '          <a class="row" href="%s"><span class="row-main"><span class="row-title">%s</span><span class="row-meta">%s</span></span>'
+                     '<span class="row-chev" data-icon="chevron" data-size="20" aria-hidden="true"></span></a>\n' % x for x in (
+                         ("../werkzeuge/#" + gruppe, "Werkzeuge", "Messen, simulieren, zeichnen, auch an der Tafel"),
+                         ("../filme/", "Filme", "Kurze Filme ohne Ton, mit Namen im Bild und Aufgaben"),
+                         ("../uebungen/", "Übungen und Lernmodule", "Allein oder zu zweit üben, Antworten selbst prüfen"))) +
+                 '        </div>\n      </section>\n      ')
+        h = h.replace('<section class="section" id="fach-aktuell"', block + '<section class="section" id="fach-aktuell"', 1)
+        open(p, "w", encoding="utf-8").write(h)
+    print("Labor-Übersicht und Fachseiten verlinkt")
 
 
 def pruefen():
@@ -489,6 +571,7 @@ def main():
     uebersicht()
     filme()
     uebungen_uebersicht()
+    verlinken()
     for b in sorted(BILDER):
         z = os.path.join(WURZEL, "assets/garden", b)
         os.makedirs(os.path.dirname(z), exist_ok=True)
