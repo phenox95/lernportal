@@ -90,7 +90,7 @@ HILFE += '<main id="inhalt" class="hl-seite">' + kopfbereich(
         "Jede Stunde hat eine Seite mit Präsentation, Arbeitsblättern und Begriffen. Alle Stunden stehen unter <a href=\"stunde.html\">Alle Stunden</a>.",
         "Unten auf der Stundenseite steht ein <b>QR-Code</b>. Die Klasse scannt ihn mit der Handykamera.",
         "Arbeitsblätter öffnen als PDF. Sie haben echten Text, darum funktioniert Vorlesen auch dort.",
-        "Werkzeuge für den Ablauf (Do Now, Rückkanal, Planspiel) stehen im <a href=\"lehrkraft.html\">Bereich für Lehrkräfte</a>."]) + """</section>
+        "Werkzeuge für den Ablauf (Do Now, Rückkanal, Papierkarten, Planspiel) stehen im <a href=\"lehrkraft.html\">Bereich für Lehrkräfte</a>."]) + """</section>
     <section class="hl-block" aria-labelledby="h-praes"><h3 id="h-praes">Präsentation bedienen</h3>
       <ul class="hl-tasten">""" + tasten + """</ul>""" + liste([
         "Auf dem Board: Pfeile am Rand antippen oder über die Folie wischen.",
@@ -160,9 +160,9 @@ lab = git("labor/index.html")
 eintr = {}
 for href, t, x in re.findall(r'<li><a href="([^"]+)">(.*?)</a><p>(.*?)</p>', lab):
     eintr[href.strip("/").split("/")[-1]] = (html.unescape(t), html.unescape(re.sub(r"<[^>]+>", "", x)), PORTAL + "labor/" + href)
-ABLAUF = ["rueckkanal", "papierkarten", "planspiel"]
-abl = "".join('<li><a class="lab-g-karte" href="%s"><span class="lab-g-titel">%s</span><span class="lab-g-text">%s</span><span class="lab-g-tags">im jetzigen Portal</span></a></li>'
-              % (e(eintr[k][2]), e(eintr[k][0]), e(eintr[k][1])) for k in ABLAUF if k in eintr)
+ABLAUF = ["rueckkanal", "papierkarten", "planspiel", "zaehlbogen", "mystery"]  # seit 21.12. im Garden-Stil (werkzeuge_ablauf.py)
+abl = "".join('<li><a class="lab-g-karte" href="werkzeug-%s.html"><span class="lab-g-titel">%s</span><span class="lab-g-text">%s</span></a></li>'
+              % (k, e(eintr[k][0]), e(eintr[k][1])) for k in ABLAUF if k in eintr)
 
 PHASEN = [("Do Now", "3 Min.", "Stille Wiederholung der Vorstunde, schriftlich, ohne Erklärung."),
           ("Impuls", "bis 2 Min.", "Bild, Zahl oder Widerspruch, ohne Vorerklärung erschließbar."),
@@ -207,7 +207,7 @@ LK += '<main id="inhalt" class="lk-seite" data-werkzeug="lehrkraft">' + kopfbere
     <input class="wz-g-text lk-qr-feld" id="lk-qr-adresse" type="url" inputmode="url" placeholder="https://…">
     <div class="sd-teilen" id="lk-qr"></div></div>
   <div><h2 id="h-wz">Werkzeuge für den Ablauf</h2>
-    <p class="mass">Diese Werkzeuge gibt es bisher nur im jetzigen Portal. Sie ziehen später hierher um.</p>
+    <p class="mass">Ergebnisse sammeln, abstimmen, verhandeln, zählen. Keine Konten, keine Namen. Die Kamera startet erst nach Antippen.</p>
     <ul class="lab-g-liste lk-liste">""" + abl + """</ul></div>
 </section>
 <section class="abschnitt rahmen" aria-labelledby="h-reg">

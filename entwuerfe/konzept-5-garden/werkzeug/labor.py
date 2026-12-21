@@ -276,12 +276,18 @@ NACHGEBAUT = [("reaktion", "werkzeug-reaktion.html", "Biologie"), ("raeuber-beut
               ("vorlesen", "hoerprobe-vorlesen.html", "Baustein für alle Seiten"), ("lesedarstellung", "index.html", "Baustein für alle Seiten (Knopf Lesen)"),
               ("hilfen", "werkzeug-reaktion.html", "Baustein für alle Seiten (Hilfen auf Abruf)"),
               ("begriffe-sprachen", "sprachen.html", "Baustein für alle Seiten"), ("karteikasten", "karteikasten.html", "Baustein für alle Seiten"),
-              ("quellenblatt", "quellenblatt.html", "Baustein für alle Seiten"), ("donow", "lehrkraft.html#h-dn", "Lehrkraft-Bereich")]
+              ("quellenblatt", "quellenblatt.html", "Baustein für alle Seiten"), ("donow", "lehrkraft.html#h-dn", "Lehrkraft-Bereich"),
+              # dritte Runde (21.12., werkzeug/werkzeuge_ablauf.py): Sensoren und Ablauf
+              ("farbmesser", "werkzeug-farbmesser.html", "Biologie, mit Kamera"), ("hoerbereich", "werkzeug-hoerbereich.html", "Biologie, mit Ton"),
+              ("kompass", "werkzeug-kompass.html", "Geografie, mit Sensor"), ("schatten", "werkzeug-schatten.html", "Geografie"),
+              ("seismograph", "werkzeug-seismograph.html", "Geografie, mit Sensor"), ("zaehlbogen", "werkzeug-zaehlbogen.html", "Biologie, Ablauf"),
+              ("mystery", "werkzeug-mystery.html", "Biologie, Ablauf"), ("rueckkanal", "werkzeug-rueckkanal.html", "Lehrkraft-Bereich, Ablauf"),
+              ("papierkarten", "werkzeug-papierkarten.html", "Lehrkraft-Bereich, Ablauf"), ("planspiel", "werkzeug-planspiel.html", "Lehrkraft-Bereich, Ablauf")]
 ZIELE = [
-    ("Kommt auf die Fachseiten", ["hoerbereich", "seismograph", "farbmesser", "kompass", "schatten", "energiebilanz",
-                                  "klimaszenarien", "meeresspiegel", "wirkungsgefuege", "mystery", "phet-selektion", "laenderquiz",
-                                  "meeresspiegel-karte", "strom", "warming", "streuplot", "zaehlbogen", "vergleich"]),
-    ("Kommt in den Lehrkraft-Bereich", ["rueckkanal", "papierkarten", "planspiel", "referentenansicht"]),
+    ("Kommt auf die Fachseiten", ["energiebilanz",
+                                  "klimaszenarien", "meeresspiegel", "wirkungsgefuege", "phet-selektion", "laenderquiz",
+                                  "meeresspiegel-karte", "strom", "warming", "streuplot", "vergleich"]),
+    ("Kommt in den Lehrkraft-Bereich", ["referentenansicht"]),
 ]
 alle = [k for k, _, _ in NACHGEBAUT] + [k for _, ks in ZIELE for k in ks]
 fehlt = sorted(set(EINTRAEGE) - set(alle))
@@ -319,7 +325,14 @@ WZ = (("werkzeug-reaktion.html", "Wie schnell reagierst du?", "Reaktionszeit zeh
       ("werkzeug-mikroskop.html", "Wie groß ist eine Zelle?", "Maßstab setzen, Zellen im Mikroskopbild messen, Mittelwert bilden.", "Biologie"),
       ("werkzeug-kreuzung.html", "Schwarz oder braun?", "Kreuzungsquadrat aufdecken und Welpen würfeln. Wann stimmt 3 : 1?", "Biologie"),
       ("werkzeug-massstab.html", "Wie weit ist das in echt?", "Maßstab mit Regler und Leiste ausrechnen, auf dem Schulhof nachmessen.", "Geografie"),
-      ("werkzeug-weltzeit.html", "Wie spät ist es in Tokio?", "Uhrzeiten, Zeitzonen und die Nachtseite der Erde auf einer Karte.", "Geografie"))
+      ("werkzeug-weltzeit.html", "Wie spät ist es in Tokio?", "Uhrzeiten, Zeitzonen und die Nachtseite der Erde auf einer Karte.", "Geografie"),
+      ("werkzeug-farbmesser.html", "Wie rot ist Rotkohlsaft?", "Die Kamera misst den Farbton von Proben als Zahl.", "Biologie"),
+      ("werkzeug-hoerbereich.html", "Wie hoch hörst du?", "Ton langsam höher stellen und die eigene Hörgrenze finden.", "Biologie"),
+      ("werkzeug-zaehlbogen.html", "Was lebt auf der Wiese?", "In Gruppen zählen, per QR-Code sammeln, die Summe der Klasse sehen.", "Biologie"),
+      ("werkzeug-mystery.html", "Warum bleiben die Tomaten klein?", "Mystery: Karten ordnen, bis eine Erklärung entsteht.", "Biologie"),
+      ("werkzeug-kompass.html", "Wo ist Norden?", "Das Handy als Kompass, Richtungen in der Schule bestimmen.", "Geografie"),
+      ("werkzeug-schatten.html", "Wie lang ist dein Schatten?", "Sonnenhöhe ausrechnen und auf dem Schulhof nachmessen.", "Geografie"),
+      ("werkzeug-seismograph.html", "Handy als Seismograf", "Klopfen, stampfen, Kurven vergleichen.", "Geografie"))
 for datei, fach in (("biologie.html", "Biologie"), ("geografie.html", "Geografie")):
     karten = "".join('<li><a class="lab-g-karte" href="%s"><span class="lab-g-titel">%s</span><span class="lab-g-text">%s</span></a></li>'
                      % (d, e(t), e(x)) for d, t, x, f in WZ if f == fach)

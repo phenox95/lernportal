@@ -1,0 +1,84 @@
+/* Garden-Haut für Labor-Werkzeuge aus dem Portal (werkzeug-<name>.html, erzeugt von werkzeug/werkzeuge_ablauf.py).
+   Das CSS der Laborseiten ist auf .lab-portal begrenzt und arbeitet mit wenigen Variablen. Hier werden sie
+   auf die Garden-Farben gesetzt, dazu Schrift, eckige Formen, Linien statt Flächen. Keine color-mix (altes Chrome am Board). */
+
+.lab-portal {
+  --dk: var(--color-ink);
+  --g: var(--color-accent);
+  --mint: var(--color-paper-2);
+  --y: var(--color-marker);
+  --b: var(--color-medi);
+  --ink: var(--color-ink);
+  --grey: var(--color-muted);
+  --bg: #FBFCF6;
+  max-width: 62rem;
+  margin: 0;
+  padding: 0 0 var(--space-lg, 2rem);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--color-ink-2);
+  background: transparent;
+}
+.lab-portal[data-fach="geo"] { --g: var(--color-geo); }
+
+/* eckig, Linien statt Schatten */
+.lab-portal *, .lab-portal *::before, .lab-portal *::after { border-radius: 0 !important; box-shadow: none !important; }
+.lab-portal h2, .lab-portal h3 { font-family: var(--font-display); font-weight: 600; color: var(--color-ink); font-size: 1.5rem; margin: 2rem 0 0.6rem; line-height: 1.15; }
+
+/* Kästen: Hinweis mit Linie links, Aufgabe mit Linie oben in Fachfarbe */
+.lab-portal .kasten { background: var(--color-paper-2); border: 0; border-left: 4px solid var(--color-rule-2); padding: 0.9rem 1.1rem; }
+.lab-portal .kasten.warn { border-left-color: var(--color-reiz); background: #F7EFE6; }
+.lab-portal .kasten b:first-child { color: var(--color-ink); }
+.lab-portal .material, .lab-portal .karte, .lab-portal .rolle { background: #FBFCF6; border: 0; border-top: 4px solid var(--g); }
+
+/* Knöpfe: gefüllt in Fachfarbe, zweitrangig mit Linie in Tinte */
+.lab-portal button { font-family: var(--font-body); font-weight: 700; min-height: 2.75rem; padding: 0.4rem 1.1rem;
+  background: var(--g); color: var(--color-accent-ink); border: 0; touch-action: manipulation; }
+.lab-portal button:hover:not(:disabled) { background: var(--color-ink); }
+.lab-portal button.sek { background: transparent; color: var(--color-ink); border: 0; box-shadow: inset 0 0 0 2px var(--color-ink) !important; }
+.lab-portal button.sek:hover:not(:disabled) { background: var(--color-paper-2); }
+.lab-portal button:disabled { opacity: 0.45; cursor: not-allowed; }
+.lab-portal button[aria-selected="true"] { background: var(--color-ink); color: var(--color-accent-ink); outline: 0; box-shadow: inset 0 -4px 0 var(--color-marker) !important; }
+.lab-portal .tabs button[aria-selected=true] { outline: 0; }
+.lab-portal :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+
+/* Papierkarten: Buchstaben an den Kartenrändern (Klasse b) sind keine Knöpfe */
+.lab-portal .kk b { background: none; color: #000; padding: 0; min-height: 0; font-family: var(--font-body); }
+
+/* altes Chrome am Board (vor 88): kein aspect-ratio, kein inset */
+@supports not (aspect-ratio: 1) {
+  .lab-portal .kk { height: 0; padding-top: 100%; }
+  .lab-portal .kk svg { top: 22%; left: 22%; }
+}
+
+/* Felder */
+.lab-portal input[type="text"], .lab-portal input[type="number"], .lab-portal select, .lab-portal textarea {
+  font: inherit; min-height: 2.75rem; padding: 0.35rem 0.6rem; border: 2px solid var(--color-rule-2); background: #FBFCF6; color: var(--color-ink); }
+.lab-portal input:focus, .lab-portal select:focus, .lab-portal textarea:focus { border-color: var(--color-ink); }
+.lab-portal input[type="range"] { accent-color: var(--g); min-height: 2.75rem; touch-action: manipulation; }
+
+/* Tabellen */
+.lab-portal table { border-collapse: collapse; }
+.lab-portal th { font-family: var(--font-body); text-align: left; border-bottom: 2px solid var(--color-ink); }
+.lab-portal td { border-bottom: 1px solid var(--color-rule); }
+
+.lab-portal .quelle { font-size: 0.8rem; color: var(--color-muted); }
+.lab-portal video, .lab-portal canvas { max-width: 100%; }
+
+.lab-rahmen { margin-top: var(--space-lg, 2rem); }
+.lab-herkunft { margin-top: var(--space-xl, 3rem); }
+
+/* Handy: Leisten untereinander, Knöpfe ganze Breite */
+@media (max-width: 40em) {
+  .lab-portal { font-size: 1rem; }
+  .lab-portal .tabs { flex-wrap: wrap; }
+  .lab-portal .tabs button { flex: 1 1 100%; }
+}
+
+/* Papierkarten drucken: nur die Karten */
+@media print {
+  .lab-druck .titel, .lab-druck .lab-herkunft, .fuss, .sprung { display: none !important; }
+  .lab-druck .lab-rahmen { margin: 0; padding: 0; max-width: none; }
+  .lab-portal { max-width: none; }
+}

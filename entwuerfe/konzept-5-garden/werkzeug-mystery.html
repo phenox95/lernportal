@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mystery digital (Entwurf 5)</title>
+<meta name="claude:search" content="Entwurf 5 für ein Lernportal Biologie und Geografie, Klasse 7 bis 10, im Hallmark-Theme Garden: Vollkorn-Überschriften, Andika-Fließtext, ein Foto mit Wald und Gletscher, zwei Einstiege, Fragen aus dem Unterricht, Lernmodule, Klimastreifen, Lesemodus.">
+<meta name="description" content="Zwei Beete, gleiche Tomaten, aber nur in einem wachsen sie gut. Ordne die Karten so, dass eine Erklärung entsteht.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="schrift/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="garden.css">
+<script src="garden.js"></script>
+<style>
+/* labor/labor.css aus dem Portal, auf .lab-portal begrenzt */
+.lab-portal{--dk:#0B4F3C;--g:#0F6E56;--mint:#E8F3EC;--y:#F4B400;--b:#1F6BA5;--ink:#1A2B24;--grey:#5B6A63;--bg:#fff}.lab-portal *{box-sizing:border-box}.lab-portal{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Andika,Verdana,system-ui,sans-serif}.lab-portal{max-width:980px;margin:0 auto;padding:20px 16px 60px}.lab-portal h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:.3em 0 .4em;color:var(--dk)}.lab-portal h2{font-size:24px;margin:1.4em 0 .4em;color:var(--dk)}.lab-portal .zurueck{display:inline-block;min-height:44px;padding:10px 0;color:var(--g);font-weight:700}.lab-portal .kasten{background:var(--mint);border-radius:14px;padding:14px 18px;margin:12px 0}.lab-portal .kasten.warn{border-left:6px solid var(--y)}.lab-portal button,.lab-portal .b{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:12px;border:0;background:var(--g);color:#fff;cursor:pointer}.lab-portal button.sek{background:transparent;color:var(--g);border:2px solid var(--g)}.lab-portal button:focus-visible,.lab-portal a:focus-visible,.lab-portal input:focus-visible,.lab-portal select:focus-visible{outline:3px solid var(--y);outline-offset:2px}.lab-portal .material{border:2px solid var(--g);border-radius:14px;padding:14px 18px;margin:12px 0}.lab-portal .quelle{font-size:14px;color:var(--grey)}
+@media (prefers-reduced-motion:reduce){.lab-portal *{animation:none!important;transition:none!important}}
+
+.lab-portal #brett{position:relative;height:620px;border:2px dashed var(--g);border-radius:14px;overflow:hidden;touch-action:none;background:var(--bg)}.lab-portal .kt{position:absolute;width:190px;min-height:70px;padding:8px 10px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:#1A2B24;font-size:15px;line-height:1.35;cursor:grab;user-select:none;box-shadow:0 2px 6px #0003}.lab-portal .kt.u{background:#cfe0f6}.lab-portal .kt.w{background:#f6c9c0}.lab-portal .kt.n{background:#e4e4e4}.lab-portal .kt:focus-visible{outline:3px solid var(--y)}.lab-portal .leiste{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.lab-portal textarea{width:100%;min-height:90px;font:inherit;padding:10px;border:2px solid var(--g);border-radius:10px;background:var(--bg);color:var(--ink)}.lab-portal .lg{font-size:15px}.lab-portal .lg i{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid #000;margin:0 4px 0 12px;vertical-align:-2px}
+
+</style>
+<link rel="stylesheet" href="labor-haut.css">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<p class="hinweis">Entwurf 5 „Garden“. Ein Prototyp, nicht das echte Portal. Was noch nicht nachgebaut ist, öffnet das echte Portal.</p>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="index.html">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="index.html">Start</a><a href="biologie.html" aria-current="page">Biologie</a><a href="geografie.html">Geografie</a><a href="materialien.html">Material</a><a href="bne.html">Nachhaltigkeit</a><a href="nachrichten.html">Nachrichten</a><a href="begriffe.html">Begriffe</a><a href="kalender.html">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="index.html">Start</a></li><li><a href="biologie.html">Biologie</a></li><li><a href="geografie.html">Geografie</a></li><li><a href="materialien.html">Material</a></li><li><a href="bne.html">Nachhaltigkeit</a></li><li><a href="nachrichten.html">Nachrichten</a></li><li><a href="begriffe.html">Begriffe</a></li><li><a href="kalender.html">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" class="lab-w" data-werkzeug="mystery">
+<section class="titel rahmen" aria-labelledby="h-wz">
+  <p class="klein neben"><a href="biologie.html">Biologie</a>, Ablauf-Werkzeug, Zusammenhänge erklären</p>
+  <div class="titel-text"><div><h1 id="h-wz">Mystery digital</h1><p class="lead" style="margin-top:1.25rem">Zwei Beete, gleiche Tomaten, aber nur in einem wachsen sie gut. Ordne die Karten so, dass eine Erklärung entsteht.</p></div><aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so">So arbeitet ihr</b></p><p class="klein">Keine Konten, keine Namen. Ergebnisse stecken nur im QR-Code oder bleiben auf dem Gerät der Lehrkraft. Die Kamera startet erst nach Antippen und speichert kein Bild.</p></aside></div>
+</section>
+<div class="lab-rahmen rahmen"><div class="lab-portal" data-fach="bio">
+<div class="kasten"><b>Systeme erschließen (Verknüpfen, Stufe E bis G):</b> <b>Lies</b> die Karten. <b>Ordne</b> sie auf dem Brett so, dass eine Erklärung für die Leitfrage entsteht (Karten nahe zusammen oder in einer Kette). <b>Kennzeichne</b> mit „Farbe wechseln“ Ursachen (blau), Wirkungen (rot) und unwichtige Karten (grau). <b>Erkläre</b> dann in 3 bis 5 Sätzen und <b>begründe</b> auch, welche Karten du nicht gebraucht hast.</div>
+<p class="kasten"><b>Leitfrage:</b> <span id="lf"></span></p>
+<div class="leiste"><button type="button" class="sek" id="farbe">Farbe wechseln (Karte wählen)</button><button type="button" class="sek" id="misch">Karten mischen</button><button type="button" class="sek" id="exp">Anordnung als Text</button></div>
+<p class="lg"><i style="background:#cfe0f6"></i>Ursache<i style="background:#f6c9c0"></i>Wirkung<i style="background:#e4e4e4"></i>nicht wichtig</p>
+<div id="brett" role="application" aria-label="Brett mit Karten. Karten mit Maus oder Finger ziehen, mit Pfeiltasten verschieben"></div>
+<h2>Eigene Karten (optional)</h2>
+<p class="quelle">Eine Karte je Zeile. Die erste Zeile ist die Leitfrage. Nichts wird gespeichert.</p>
+<textarea id="eig" aria-label="Eigene Karten, erste Zeile Leitfrage"></textarea><div class="leiste"><button type="button" class="sek" id="lad">Eigene Karten laden</button></div>
+<pre id="aus" class="kasten" style="white-space:pre-wrap" aria-live="polite"></pre>
+<p class="kasten warn"><b>Beispiel (Entwurf, fachlich gegenlesen):</b> Die Karten sind selbst geschrieben und vereinfacht. Echte Mystery-Karten aus Verlagswerken nicht übernehmen (Urheberrecht), Methode nach David Leat.</p>
+<script>
+(function(){
+ function $(i){return document.getElementById(i)}
+ var BSP=['Warum bleiben die Tomatenpflanzen im Schulgarten klein?','Das Beet liegt an einer hohen Mauer im Norden. Im Sommer scheint dort nur etwa 3 Stunden täglich die Sonne.','Die Blätter sind hell, fast gelbgrün.','Die Pflanzen in einem sonnigen Beet vor dem Haus sind doppelt so hoch.','Der Boden im Beet ist sandig.','Es wird jeden Tag gegossen.','Pflanzen bilden in den grünen Blättern mit Lichtenergie Traubenzucker.','Aus Traubenzucker bauen Pflanzen neue Teile, zum Beispiel Blätter und Früchte.','Im sonnigen Beet wird auch jeden Tag gegossen.','Der Hausmeister mäht den Rasen am Montag.','Im Beet an der Mauer wachsen nur wenige Tomaten, sie reifen spät.','Die Tomatensorte ist in beiden Beeten gleich.'];
+ var K=[],drag=null,sel=null,FARBE=['','u','w','n'];
+ function bau(liste){$('lf').textContent=liste[0];K=liste.slice(1);var b=$('brett');b.textContent='';var m=K.slice().sort(function(){return Math.random()-.5});
+  m.forEach(function(t,i){var d=document.createElement('div');d.className='kt';d.tabIndex=0;d.textContent=t;d.dataset.f='0';var cols=Math.max(1,Math.floor((b.clientWidth||900)/205));d.style.left=(8+(i%cols)*205)+'px';d.style.top=(8+Math.floor(i/cols)*105)+'px';b.appendChild(d);
+   d.addEventListener('pointerdown',function(e){sel=d;[].forEach.call(b.children,function(c){c.style.zIndex=1});d.style.zIndex=5;drag={d:d,ox:e.clientX-d.offsetLeft,oy:e.clientY-d.offsetTop};d.setPointerCapture(e.pointerId);e.preventDefault()});
+   d.addEventListener('keydown',function(e){var s=e.shiftKey?40:12,k=e.key;if(k==='ArrowLeft')d.style.left=Math.max(0,d.offsetLeft-s)+'px';else if(k==='ArrowRight')d.style.left=Math.min(b.clientWidth-d.offsetWidth,d.offsetLeft+s)+'px';else if(k==='ArrowUp')d.style.top=Math.max(0,d.offsetTop-s)+'px';else if(k==='ArrowDown')d.style.top=Math.min(b.clientHeight-d.offsetHeight,d.offsetTop+s)+'px';else if(k==='Enter'||k===' '){sel=d;farbe()}else return;e.preventDefault()});
+   d.addEventListener('focus',function(){sel=d})});}
+ document.addEventListener('pointermove',function(e){if(!drag)return;var b=$('brett');drag.d.style.left=Math.max(0,Math.min(b.clientWidth-drag.d.offsetWidth,e.clientX-drag.ox))+'px';drag.d.style.top=Math.max(0,Math.min(b.clientHeight-drag.d.offsetHeight,e.clientY-drag.oy))+'px'});
+ document.addEventListener('pointerup',function(){drag=null});
+ function farbe(){if(!sel)return;var f=(+sel.dataset.f+1)%4;sel.dataset.f=f;sel.className='kt '+FARBE[f]}
+ $('farbe').onclick=farbe;$('misch').onclick=function(){bau([$('lf').textContent].concat(K))};
+ $('exp').onclick=function(){var ks=[].slice.call($('brett').children).sort(function(a,b){return a.offsetLeft-b.offsetLeft||a.offsetTop-b.offsetTop});
+  var n={0:'ohne Kennzeichen',1:'Ursache',2:'Wirkung',3:'nicht wichtig'};$('aus').textContent='Leitfrage: '+$('lf').textContent+'\n'+ks.map(function(k,i){return (i+1)+'. ['+n[k.dataset.f]+'] '+k.textContent}).join('\n')};
+ $('lad').onclick=function(){var z=$('eig').value.split('\n').map(function(s){return s.trim()}).filter(Boolean);if(z.length<3){$('aus').textContent='Mindestens eine Leitfrage und zwei Karten.';return}bau(z)};
+ bau(BSP);
+})();
+</script>
+</div></div>
+<p class="rahmen klein neben lab-herkunft">Inhalt und Technik aus dem Labor im Portal: <a href="https://phenox95.github.io/lernportal/labor/mystery/">Mystery digital (Original)</a>.</p>
+</main>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="stunde.html">Alle Stunden</a></li><li><a href="materialien.html">Alle Materialien</a></li><li><a href="karteikasten.html">Karteikasten</a></li><li><a href="sprachen.html">Begriffe in Familiensprachen</a></li><li><a href="suchsel.html">Suchsel</a></li><li><a href="labor.html">Labor</a></li></ul>
+    <ul class="klein"><li><a href="hilfe.html">Hilfe</a></li><li><a href="lehrkraft.html">Für Lehrkräfte</a></li><li><a href="quellenblatt.html">Quellenblatt</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>

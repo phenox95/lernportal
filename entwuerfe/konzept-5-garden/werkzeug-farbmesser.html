@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kamera als Farbmesser (Entwurf 5)</title>
+<meta name="claude:search" content="Entwurf 5 für ein Lernportal Biologie und Geografie, Klasse 7 bis 10, im Hallmark-Theme Garden: Vollkorn-Überschriften, Andika-Fließtext, ein Foto mit Wald und Gletscher, zwei Einstiege, Fragen aus dem Unterricht, Lernmodule, Klimastreifen, Lesemodus.">
+<meta name="description" content="Rotkohlsaft wird in Zitrone rot und in Natron grün. Aber wie rot genau? Die Kamera misst den Farbton als Zahl.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="schrift/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="garden.css">
+<script src="garden.js"></script>
+<style>
+/* labor/labor.css aus dem Portal, auf .lab-portal begrenzt */
+.lab-portal{--dk:#0B4F3C;--g:#0F6E56;--mint:#E8F3EC;--y:#F4B400;--b:#1F6BA5;--ink:#1A2B24;--grey:#5B6A63;--bg:#fff}.lab-portal *{box-sizing:border-box}.lab-portal{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Andika,Verdana,system-ui,sans-serif}.lab-portal{max-width:980px;margin:0 auto;padding:20px 16px 60px}.lab-portal h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:.3em 0 .4em;color:var(--dk)}.lab-portal h2{font-size:24px;margin:1.4em 0 .4em;color:var(--dk)}.lab-portal .zurueck{display:inline-block;min-height:44px;padding:10px 0;color:var(--g);font-weight:700}.lab-portal .kasten{background:var(--mint);border-radius:14px;padding:14px 18px;margin:12px 0}.lab-portal .kasten.warn{border-left:6px solid var(--y)}.lab-portal button,.lab-portal .b{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:12px;border:0;background:var(--g);color:#fff;cursor:pointer}.lab-portal button.sek{background:transparent;color:var(--g);border:2px solid var(--g)}.lab-portal button:focus-visible,.lab-portal a:focus-visible,.lab-portal input:focus-visible,.lab-portal select:focus-visible{outline:3px solid var(--y);outline-offset:2px}.lab-portal .material{border:2px solid var(--g);border-radius:14px;padding:14px 18px;margin:12px 0}.lab-portal .quelle{font-size:14px;color:var(--grey)}
+@media (prefers-reduced-motion:reduce){.lab-portal *{animation:none!important;transition:none!important}}
+
+.lab-portal #bw{position:relative;max-width:640px}.lab-portal video,.lab-portal canvas#snap{width:100%;height:auto;display:block;border-radius:14px;background:#000}.lab-portal #ziel{position:absolute;left:50%;top:50%;width:80px;height:80px;margin:-40px 0 0 -40px;border:4px solid #fff;outline:3px solid #000;border-radius:10px;pointer-events:none}.lab-portal .leiste{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.lab-portal table{border-collapse:collapse;width:100%;max-width:640px}.lab-portal td,.lab-portal th{border:2px solid var(--g);padding:6px 10px;text-align:left}.lab-portal .sw{display:inline-block;width:34px;height:34px;border:2px solid var(--ink);border-radius:8px;vertical-align:middle;margin-right:8px}
+
+</style>
+<link rel="stylesheet" href="labor-haut.css">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<p class="hinweis">Entwurf 5 „Garden“. Ein Prototyp, nicht das echte Portal. Was noch nicht nachgebaut ist, öffnet das echte Portal.</p>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="index.html">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="index.html">Start</a><a href="biologie.html" aria-current="page">Biologie</a><a href="geografie.html">Geografie</a><a href="materialien.html">Material</a><a href="bne.html">Nachhaltigkeit</a><a href="nachrichten.html">Nachrichten</a><a href="begriffe.html">Begriffe</a><a href="kalender.html">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="index.html">Start</a></li><li><a href="biologie.html">Biologie</a></li><li><a href="geografie.html">Geografie</a></li><li><a href="materialien.html">Material</a></li><li><a href="bne.html">Nachhaltigkeit</a></li><li><a href="nachrichten.html">Nachrichten</a></li><li><a href="begriffe.html">Begriffe</a></li><li><a href="kalender.html">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" class="lab-w" data-werkzeug="farbmesser">
+<section class="titel rahmen" aria-labelledby="h-wz">
+  <p class="klein neben"><a href="biologie.html">Biologie</a>, Werkzeug mit Kamera, Erkenntnisse gewinnen</p>
+  <div class="titel-text"><div><h1 id="h-wz">Kamera als Farbmesser</h1><p class="lead" style="margin-top:1.25rem">Rotkohlsaft wird in Zitrone rot und in Natron grün. Aber wie rot genau? Die Kamera misst den Farbton als Zahl.</p></div><aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so">So arbeitest du</b></p><p class="klein">Das Werkzeug fragt erst nach dem Antippen nach der Kamera. Es speichert kein Bild. Nichts geht ins Internet. Am besten geht es auf einem Handy oder Tablet.</p></aside></div>
+</section>
+<div class="lab-rahmen rahmen"><div class="lab-portal" data-fach="bio">
+<div class="kasten"><b>Aufgabe (Erkenntnisse gewinnen, Stufe E bis F):</b> Rotkohlsaft ändert mit dem pH-Wert seine Farbe. <b>Miss</b> mit dem Kamerabild den Farbton von Proben (Zitrone, Wasser, Natron). <b>Ordne</b> die Messwerte nach Farbton und <b>erkläre</b>, warum Augenmaß nicht reicht. Gleiches Licht, gleicher Abstand, weißes Papier als Hintergrund.</div>
+<div class="leiste"><button type="button" id="an">Kamera starten</button><button type="button" id="mess" disabled>Messen und speichern</button><button type="button" class="sek" id="aus" disabled>Kamera stoppen</button></div>
+<div id="bw"><video id="v" playsinline muted aria-label="Kamerabild"></video><div id="ziel" aria-hidden="true"></div></div>
+<canvas id="snap" width="64" height="64" hidden></canvas>
+<p id="st" class="kasten" aria-live="polite">Die Kamera startet erst nach Antippen. Das Bild bleibt im Browser, es wird nichts aufgenommen oder gesendet. Ausgewertet wird nur ein kleines Quadrat in der Mitte.</p>
+<table id="tab" aria-label="Messwerte"><thead><tr><th>Probe</th><th>Farbe</th><th>Farbton (°)</th><th>Rot / Grün / Blau</th></tr></thead><tbody></tbody></table>
+<p class="quelle">Hinweis: Der Farbton hängt vom Licht ab. Weißabgleich der Kamera nicht automatisch ändern lassen (Papier zuerst messen und als Probe 0 eintragen).</p>
+<script>
+(function(){
+ var v=document.getElementById('v'),sn=document.getElementById('snap'),sx=sn.getContext('2d',{willReadFrequently:true}),strom=null,nr=0;
+ function hsv(r,g,b){r/=255;g/=255;b/=255;var mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn,h=0;if(d){if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60;if(h<0)h+=360}return Math.round(h)}
+ document.getElementById('an').onclick=function(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){document.getElementById('st').textContent='Dieser Browser hat keinen Kamerazugriff (https oder localhost nötig).';return}
+  navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false}).then(function(s){strom=s;v.srcObject=s;v.play();document.getElementById('mess').disabled=false;document.getElementById('aus').disabled=false;document.getElementById('st').textContent='Kamera läuft. Halte die Probe in den weißen Rahmen.'})
+  .catch(function(){document.getElementById('st').textContent='Kein Zugriff auf die Kamera (abgelehnt oder keine vorhanden).'})};
+ function aus(){if(strom){strom.getTracks().forEach(function(t){t.stop()});strom=null}v.srcObject=null;document.getElementById('mess').disabled=true;document.getElementById('aus').disabled=true}
+ document.getElementById('aus').onclick=aus;addEventListener('pagehide',aus);
+ document.getElementById('mess').onclick=function(){
+  var w=v.videoWidth,h=v.videoHeight;if(!w)return;var q=Math.round(Math.min(w,h)*.12);
+  sx.drawImage(v,(w-q)/2,(h-q)/2,q,q,0,0,64,64);var d=sx.getImageData(0,0,64,64).data,r=0,g=0,b=0,n=d.length/4;
+  for(var i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}r=Math.round(r/n);g=Math.round(g/n);b=Math.round(b/n);
+  var tr=document.createElement('tr');tr.innerHTML='<td contenteditable="true" aria-label="Name der Probe">Probe '+(nr++)+'</td><td><span class="sw" style="background:rgb('+r+','+g+','+b+')"></span></td><td>'+hsv(r,g,b)+'</td><td>'+r+' / '+g+' / '+b+'</td>';
+  document.querySelector('#tab tbody').appendChild(tr)};
+})();
+</script>
+</div></div>
+<p class="rahmen klein neben lab-herkunft">Inhalt und Technik aus dem Labor im Portal: <a href="https://phenox95.github.io/lernportal/labor/farbmesser/">Kamera als Farbmesser (Original)</a>.</p>
+</main>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="stunde.html">Alle Stunden</a></li><li><a href="materialien.html">Alle Materialien</a></li><li><a href="karteikasten.html">Karteikasten</a></li><li><a href="sprachen.html">Begriffe in Familiensprachen</a></li><li><a href="suchsel.html">Suchsel</a></li><li><a href="labor.html">Labor</a></li></ul>
+    <ul class="klein"><li><a href="hilfe.html">Hilfe</a></li><li><a href="lehrkraft.html">Für Lehrkräfte</a></li><li><a href="quellenblatt.html">Quellenblatt</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>

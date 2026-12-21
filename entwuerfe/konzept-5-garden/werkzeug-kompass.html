@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kompass und Himmelsrichtung (Entwurf 5)</title>
+<meta name="claude:search" content="Entwurf 5 für ein Lernportal Biologie und Geografie, Klasse 7 bis 10, im Hallmark-Theme Garden: Vollkorn-Überschriften, Andika-Fließtext, ein Foto mit Wald und Gletscher, zwei Einstiege, Fragen aus dem Unterricht, Lernmodule, Klimastreifen, Lesemodus.">
+<meta name="description" content="Dein Handy weiß, wo Norden ist. Prüfe, ob es recht hat, und finde die Richtung zu Orten in deiner Schule.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="schrift/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="garden.css">
+<script src="garden.js"></script>
+<style>
+/* labor/labor.css aus dem Portal, auf .lab-portal begrenzt */
+.lab-portal{--dk:#0B4F3C;--g:#0F6E56;--mint:#E8F3EC;--y:#F4B400;--b:#1F6BA5;--ink:#1A2B24;--grey:#5B6A63;--bg:#fff}.lab-portal *{box-sizing:border-box}.lab-portal{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Andika,Verdana,system-ui,sans-serif}.lab-portal{max-width:980px;margin:0 auto;padding:20px 16px 60px}.lab-portal h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:.3em 0 .4em;color:var(--dk)}.lab-portal h2{font-size:24px;margin:1.4em 0 .4em;color:var(--dk)}.lab-portal .zurueck{display:inline-block;min-height:44px;padding:10px 0;color:var(--g);font-weight:700}.lab-portal .kasten{background:var(--mint);border-radius:14px;padding:14px 18px;margin:12px 0}.lab-portal .kasten.warn{border-left:6px solid var(--y)}.lab-portal button,.lab-portal .b{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:12px;border:0;background:var(--g);color:#fff;cursor:pointer}.lab-portal button.sek{background:transparent;color:var(--g);border:2px solid var(--g)}.lab-portal button:focus-visible,.lab-portal a:focus-visible,.lab-portal input:focus-visible,.lab-portal select:focus-visible{outline:3px solid var(--y);outline-offset:2px}.lab-portal .material{border:2px solid var(--g);border-radius:14px;padding:14px 18px;margin:12px 0}.lab-portal .quelle{font-size:14px;color:var(--grey)}
+@media (prefers-reduced-motion:reduce){.lab-portal *{animation:none!important;transition:none!important}}
+
+.lab-portal #ro{width:min(80vw,340px);height:auto;display:block;margin:12px auto}.lab-portal .grad{font-size:44px;font-weight:700;text-align:center;color:var(--dk)}.lab-portal .leiste{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}.lab-portal input[type=range]{width:100%}
+</style>
+<link rel="stylesheet" href="labor-haut.css">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<p class="hinweis">Entwurf 5 „Garden“. Ein Prototyp, nicht das echte Portal. Was noch nicht nachgebaut ist, öffnet das echte Portal.</p>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="index.html">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="index.html">Start</a><a href="biologie.html">Biologie</a><a href="geografie.html" aria-current="page">Geografie</a><a href="materialien.html">Material</a><a href="bne.html">Nachhaltigkeit</a><a href="nachrichten.html">Nachrichten</a><a href="begriffe.html">Begriffe</a><a href="kalender.html">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="index.html">Start</a></li><li><a href="biologie.html">Biologie</a></li><li><a href="geografie.html">Geografie</a></li><li><a href="materialien.html">Material</a></li><li><a href="bne.html">Nachhaltigkeit</a></li><li><a href="nachrichten.html">Nachrichten</a></li><li><a href="begriffe.html">Begriffe</a></li><li><a href="kalender.html">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" class="lab-w" data-werkzeug="kompass">
+<section class="titel rahmen" aria-labelledby="h-wz">
+  <p class="klein neben"><a href="geografie.html">Geografie</a>, Werkzeug mit Sensor, Sich orientieren</p>
+  <div class="titel-text"><div><h1 id="h-wz">Kompass und Himmelsrichtung</h1><p class="lead" style="margin-top:1.25rem">Dein Handy weiß, wo Norden ist. Prüfe, ob es recht hat, und finde die Richtung zu Orten in deiner Schule.</p></div><aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so">So arbeitest du</b></p><p class="klein">Das Werkzeug fragt erst nach dem Antippen nach dem Lagesensor. Es speichert nichts. Nichts geht ins Internet. Am besten geht es auf einem Handy oder Tablet.</p></aside></div>
+</section>
+<div class="lab-rahmen rahmen"><div class="lab-portal" data-fach="geo">
+<div class="kasten"><b>Sich orientieren (Karten, Orientierungsraster, Stufe D bis E):</b> <b>Bestimme</b> mit dem Gerät die Himmelsrichtung, in die dein Handy zeigt. <b>Vergleiche</b> mit der Karte und <b>nenne</b> die Richtung zu drei Orten im Schulhaus oder auf dem Schulhof. <b>Beurteile</b>, wie genau der Kompass ist (Metall, Magnete, Gerät).</div>
+<svg id="ro" viewBox="-110 -110 220 220" role="img" aria-label="Kompassrose"><circle r="100" fill="none" stroke="currentColor" stroke-width="3"/><g id="rose"><text y="-78" text-anchor="middle" font-size="22" font-weight="700" fill="#c0392b">N</text><text x="80" y="8" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">O</text><text y="94" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">S</text><text x="-80" y="8" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">W</text></g><path d="M0 -60 L8 0 L-8 0 Z" fill="#c0392b" opacity=".0"/><path d="M0 -95 L10 -75 L-10 -75 Z" fill="#F4B400" stroke="#000" stroke-width="2"/></svg>
+<p class="grad" id="gr" aria-live="polite">– °</p><p class="grad" style="font-size:28px" id="ri"></p>
+<div class="leiste"><button type="button" id="an">Kompass starten</button></div>
+<label for="hand"><b>Ohne Sensor:</b> Richtung von Hand einstellen</label><input type="range" id="hand" min="0" max="359" value="0">
+<p id="st" class="kasten" aria-live="polite">Der Sensor wird erst nach Antippen gelesen. Nichts wird gespeichert oder gesendet. Der Kompass funktioniert nur auf Geräten mit Magnetsensor (meist Handy oder Tablet).</p>
+<script>
+(function(){
+ function $(i){return document.getElementById(i)}
+ var N=['Norden','Nordosten','Osten','Südosten','Süden','Südwesten','Westen','Nordwesten'];
+ function zeige(h){h=((h%360)+360)%360;$('gr').textContent=Math.round(h)+' °';$('ri').textContent=N[Math.round(h/45)%8];$('rose').setAttribute('transform','rotate('+(-h)+')')}
+ function ev(e){var h=null;if(typeof e.webkitCompassHeading==='number')h=e.webkitCompassHeading;else if(e.absolute&&typeof e.alpha==='number')h=360-e.alpha;else if(typeof e.alpha==='number')h=360-e.alpha;if(h!==null){$('st').dataset.ok='1';zeige(h)}}
+ $('an').onclick=function(){
+  function los(){addEventListener('deviceorientationabsolute',ev,true);addEventListener('deviceorientation',ev,true);$('st').textContent='Kompass läuft. Halte das Gerät flach.';setTimeout(function(){if(!$('st').dataset.ok)$('st').textContent='Keine Sensordaten. Nutze den Regler unten.'},2500)}
+  if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){DeviceOrientationEvent.requestPermission().then(function(r){if(r==='granted')los();else $('st').textContent='Zugriff abgelehnt.'}).catch(function(){$('st').textContent='Zugriff nicht möglich.'})}
+  else if('DeviceOrientationEvent' in window)los();else $('st').textContent='Kein Orientierungssensor in diesem Browser.'};
+ $('hand').oninput=function(){zeige(+$('hand').value)};zeige(0);
+})();
+</script>
+</div></div>
+<p class="rahmen klein neben lab-herkunft">Inhalt und Technik aus dem Labor im Portal: <a href="https://phenox95.github.io/lernportal/labor/kompass/">Kompass und Himmelsrichtung (Original)</a>.</p>
+</main>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="stunde.html">Alle Stunden</a></li><li><a href="materialien.html">Alle Materialien</a></li><li><a href="karteikasten.html">Karteikasten</a></li><li><a href="sprachen.html">Begriffe in Familiensprachen</a></li><li><a href="suchsel.html">Suchsel</a></li><li><a href="labor.html">Labor</a></li></ul>
+    <ul class="klein"><li><a href="hilfe.html">Hilfe</a></li><li><a href="lehrkraft.html">Für Lehrkräfte</a></li><li><a href="quellenblatt.html">Quellenblatt</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>

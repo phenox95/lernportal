@@ -19,6 +19,9 @@ for p in projekte:
         t = p["path"].strip("/").split("/")
         ziele[p["path"]] = "stunde.html#" + p["subject"][0].lower() + re.sub(r"\D", "", t[1]) + "-" + "-".join(t[2:])
 ziele["biologie/klasse-9/gesundheit/allergie/"] = "stunde-allergie.html"
+# Labor-Werkzeuge, die im Garden-Stil nachgebaut sind (werkzeuge_ablauf.py, werkzeuge_mehr.py, labor.py)
+for f in glob.glob(os.path.join(ENTWURF, "werkzeug-*.html")):
+    ziele["labor/%s/" % os.path.basename(f)[9:-5]] = os.path.basename(f)
 AUS = {"stunde.html", "stunde-allergie.html", "lehrkraft.html", "labor.html", "praesentation-allergie.html"}
 gesamt = 0
 for f in sorted(glob.glob(os.path.join(ENTWURF, "*.html"))):

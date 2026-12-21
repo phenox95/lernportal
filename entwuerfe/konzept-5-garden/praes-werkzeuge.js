@@ -1435,10 +1435,10 @@
     z.appendChild(raster);
     /* Ablauf-Werkzeuge des Portals: öffnen in einem neuen Tab */
     const ab = neu("div", "lp-pr-ablauf");
-    ab.appendChild(neu("p", "lp-pr-ablauf-kopf", "Für den Ablauf (im Portal)"));
+    ab.appendChild(neu("p", "lp-pr-ablauf-kopf", "Für den Ablauf"));
     [["Rückkanal", "rueckkanal"], ["Papierkarten", "papierkarten"], ["Planspiel", "planspiel"], ["Zählbogen", "zaehlbogen"], ["Mystery", "mystery"]].forEach(([t, pfad]) => {
       const a = neu("a", "lp-pr-klein lp-pr-wahl", t);
-      a.href = "https://phenox95.github.io/lernportal/labor/" + pfad + "/"; a.target = "_blank"; a.rel = "noopener";
+      a.href = "werkzeug-" + pfad + ".html"; a.target = "_blank"; a.rel = "noopener";
       ab.appendChild(a);
     });
     z.appendChild(ab);

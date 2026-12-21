@@ -53,6 +53,7 @@ Erdoberfläche: NASA Visible Earth, Blue Marble „Whole world - land and oceans
 
 ## Nacht 18./19.12.
 - `qrcode.js`: QR Code Generator for JavaScript, Kazuhiko Arase, MIT-Lizenz (Kopie aus assets/js/qrcode.js im Portal). „QR Code“ ist eine Marke der DENSO WAVE INCORPORATED.
+- `portal/jsQR.js`: jsQR (QR-Code-Leser), Cosmo Wolfe, Apache-Lizenz 2.0 (Kopie aus assets/js/vendor/jsQR.js im Portal). Für Rückkanal, Papierkarten und Zählbogen.
 - Weltzeit-Karte (`werkzeug-weltzeit.html`): Küsten aus daten/weltkarte.json im Portal (Natural Earth, gemeinfrei).
 - Übungsbild Zwiebelhaut (`werkzeug-mikroskop.html`): eigene Zeichnung im Browser, Zellmaße als typische Schätzwerte (220 bis 360 µm lang), kein Foto.
 - `daten/begriffe-sprachen.js`: aus daten/begriffe-sprachen.json im Portal, ungeprüfte eigene Zusammenstellung, auf der Seite als ungeprüft gekennzeichnet.

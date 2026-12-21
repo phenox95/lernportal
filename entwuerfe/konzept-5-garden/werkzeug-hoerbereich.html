@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hörbereich testen (Entwurf 5)</title>
+<meta name="claude:search" content="Entwurf 5 für ein Lernportal Biologie und Geografie, Klasse 7 bis 10, im Hallmark-Theme Garden: Vollkorn-Überschriften, Andika-Fließtext, ein Foto mit Wald und Gletscher, zwei Einstiege, Fragen aus dem Unterricht, Lernmodule, Klimastreifen, Lesemodus.">
+<meta name="description" content="Hörst du einen Ton mit 15 000 Hertz? Viele Erwachsene hören ihn nicht mehr. Teste, wo deine Grenze liegt.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="schrift/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="garden.css">
+<script src="garden.js"></script>
+<style>
+/* labor/labor.css aus dem Portal, auf .lab-portal begrenzt */
+.lab-portal{--dk:#0B4F3C;--g:#0F6E56;--mint:#E8F3EC;--y:#F4B400;--b:#1F6BA5;--ink:#1A2B24;--grey:#5B6A63;--bg:#fff}.lab-portal *{box-sizing:border-box}.lab-portal{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Andika,Verdana,system-ui,sans-serif}.lab-portal{max-width:980px;margin:0 auto;padding:20px 16px 60px}.lab-portal h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:.3em 0 .4em;color:var(--dk)}.lab-portal h2{font-size:24px;margin:1.4em 0 .4em;color:var(--dk)}.lab-portal .zurueck{display:inline-block;min-height:44px;padding:10px 0;color:var(--g);font-weight:700}.lab-portal .kasten{background:var(--mint);border-radius:14px;padding:14px 18px;margin:12px 0}.lab-portal .kasten.warn{border-left:6px solid var(--y)}.lab-portal button,.lab-portal .b{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:12px;border:0;background:var(--g);color:#fff;cursor:pointer}.lab-portal button.sek{background:transparent;color:var(--g);border:2px solid var(--g)}.lab-portal button:focus-visible,.lab-portal a:focus-visible,.lab-portal input:focus-visible,.lab-portal select:focus-visible{outline:3px solid var(--y);outline-offset:2px}.lab-portal .material{border:2px solid var(--g);border-radius:14px;padding:14px 18px;margin:12px 0}.lab-portal .quelle{font-size:14px;color:var(--grey)}
+@media (prefers-reduced-motion:reduce){.lab-portal *{animation:none!important;transition:none!important}}
+
+.lab-portal input[type=range]{width:100%}.lab-portal .leiste{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.lab-portal output{font-size:34px;font-weight:700;color:var(--dk)}
+</style>
+<link rel="stylesheet" href="labor-haut.css">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<p class="hinweis">Entwurf 5 „Garden“. Ein Prototyp, nicht das echte Portal. Was noch nicht nachgebaut ist, öffnet das echte Portal.</p>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="index.html">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="index.html">Start</a><a href="biologie.html" aria-current="page">Biologie</a><a href="geografie.html">Geografie</a><a href="materialien.html">Material</a><a href="bne.html">Nachhaltigkeit</a><a href="nachrichten.html">Nachrichten</a><a href="begriffe.html">Begriffe</a><a href="kalender.html">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="index.html">Start</a></li><li><a href="biologie.html">Biologie</a></li><li><a href="geografie.html">Geografie</a></li><li><a href="materialien.html">Material</a></li><li><a href="bne.html">Nachhaltigkeit</a></li><li><a href="nachrichten.html">Nachrichten</a></li><li><a href="begriffe.html">Begriffe</a></li><li><a href="kalender.html">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" class="lab-w" data-werkzeug="hoerbereich">
+<section class="titel rahmen" aria-labelledby="h-wz">
+  <p class="klein neben"><a href="biologie.html">Biologie</a>, Werkzeug mit Ton, Sinnesorgane</p>
+  <div class="titel-text"><div><h1 id="h-wz">Hörbereich testen</h1><p class="lead" style="margin-top:1.25rem">Hörst du einen Ton mit 15 000 Hertz? Viele Erwachsene hören ihn nicht mehr. Teste, wo deine Grenze liegt.</p></div><aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so">So arbeitest du</b></p><p class="klein">Das Werkzeug spielt nur Töne über den Lautsprecher. Stelle das Gerät vorher leise. Nichts geht ins Internet.</p></aside></div>
+</section>
+<div class="lab-rahmen rahmen"><div class="lab-portal" data-fach="bio">
+<div class="kasten warn"><b>Vor dem Start (Gehör schützen):</b> Stelle die Lautstärke des Geräts <b>leise</b> ein, bevor du einen Ton startest. Beginne mit Kopfhörern nie mit voller Lautstärke. Bei Unwohlsein sofort stoppen. Kleine Lautsprecher geben hohe und tiefe Töne oft nicht wieder.</div>
+<div class="kasten"><b>Erkenntnisse gewinnen (Untersuchung, Stufe E bis F):</b> <b>Sage vorher</b>, bis zu welcher Frequenz du hörst. <b>Miss</b>: Erhöhe die Frequenz langsam und notiere den letzten Ton, den du noch hörst. <b>Vergleiche</b> die Werte in der Klasse und <b>erkläre</b>, warum die Werte streuen (Alter, Gerät, Umgebung, Lautstärke).</div>
+<p>Frequenz: <output id="hz" aria-live="polite">1000 Hz</output></p>
+<label for="f"><b>Frequenz (logarithmisch, 20 Hz bis 20 000 Hz)</b></label><input type="range" id="f" min="0" max="1000" value="500" step="1">
+<label for="v"><b>Tonstärke</b> (zusätzlich zur Gerätelautstärke)</label><input type="range" id="v" min="0" max="100" value="20">
+<div class="leiste"><button type="button" id="an">▶ Ton an</button><button type="button" class="sek" id="aus" disabled>■ Ton aus</button><button type="button" class="sek" id="merk">Diesen Wert notieren</button></div>
+<p id="st" class="kasten" aria-live="polite">Der Ton startet erst nach Antippen. Es wird nichts aufgenommen oder gesendet.</p>
+<ol id="liste"></ol>
+<script>
+(function(){
+ function $(i){return document.getElementById(i)}
+ var ctx=null,osz=null,gain=null,MIN=20,MAX=20000;
+ function hz(){return Math.round(MIN*Math.pow(MAX/MIN,$('f').value/1000))}
+ function anz(){var h=hz();$('hz').textContent=String(h).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' Hz';if(osz)osz.frequency.setTargetAtTime(h,ctx.currentTime,0.03)}
+ function vol(){var v=Math.pow($('v').value/100,2)*0.25;if(gain)gain.gain.setTargetAtTime(v,ctx.currentTime,0.03)}
+ $('f').oninput=anz;$('v').oninput=vol;
+ $('an').onclick=function(){var AC=window.AudioContext||window.webkitAudioContext;if(!AC){$('st').textContent='Dieser Browser kann keinen Ton erzeugen.';return}
+  if(!ctx)ctx=new AC();if(ctx.resume)ctx.resume();if(osz)return;osz=ctx.createOscillator();gain=ctx.createGain();osz.type='sine';osz.frequency.value=hz();gain.gain.value=0;osz.connect(gain);gain.connect(ctx.destination);osz.start();vol();
+  $('an').disabled=true;$('aus').disabled=false;$('st').textContent='Ton läuft. Erhöhe die Frequenz langsam.'};
+ function stopp(){if(osz){try{gain.gain.setTargetAtTime(0,ctx.currentTime,0.02);var o=osz;setTimeout(function(){try{o.stop()}catch(e){}},120)}catch(e){}osz=null;gain=null}$('an').disabled=false;$('aus').disabled=true;$('st').textContent='Ton aus.'}
+ $('aus').onclick=stopp;addEventListener('pagehide',stopp);
+ $('merk').onclick=function(){var li=document.createElement('li');li.textContent=$('hz').textContent;$('liste').appendChild(li)};
+ anz();
+})();
+</script>
+</div></div>
+<p class="rahmen klein neben lab-herkunft">Inhalt und Technik aus dem Labor im Portal: <a href="https://phenox95.github.io/lernportal/labor/hoerbereich/">Hörbereich testen (Original)</a>.</p>
+</main>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="stunde.html">Alle Stunden</a></li><li><a href="materialien.html">Alle Materialien</a></li><li><a href="karteikasten.html">Karteikasten</a></li><li><a href="sprachen.html">Begriffe in Familiensprachen</a></li><li><a href="suchsel.html">Suchsel</a></li><li><a href="labor.html">Labor</a></li></ul>
+    <ul class="klein"><li><a href="hilfe.html">Hilfe</a></li><li><a href="lehrkraft.html">Für Lehrkräfte</a></li><li><a href="quellenblatt.html">Quellenblatt</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>
