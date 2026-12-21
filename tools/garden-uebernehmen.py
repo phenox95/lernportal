@@ -86,8 +86,17 @@ LIVE = {
         (r'\s*<li><a href="stunde-allergie.html">.*?</li>', "")]},
     "karteikasten.html": {"live": "werkzeuge-mehr.js", "name": "stundenbegriffe", "weg": [
         (r'<script src="daten/stunden-begriffe.js" defer></script>\n', "")]},
+    # Etappe 7: Fachseiten. Themenfelder, Aktuell und Materialliste live, Schaustücke (Lineal, Mitose, Klima, Insel, Filme) wie im Entwurf
+    "biologie.html": {"live": "material.js", "name": "fach", "neu": True, "weg": [
+        (r'(<h2 id="h-themen">Alle Themenfelder</h2>\n    <p class="mass">)[^<]*(?:<a [^>]*>[^<]*</a>[^<]*)?</p>', r'\1Nach dem Rahmenlehrplan Berlin-Brandenburg. Tippe auf ein Themenfeld. Unten erscheint sein Material.</p>'),
+        (r'<ul class="zeilen themen">[^\n]*\n</section>\n', '<ul class="zeilen themen" id="fach-themen"></ul>\n</section>\n' + '<section class="abschnitt rahmen" id="fach-aktuell" aria-labelledby="h-aktuell">\\n  <div class="abschnitt-kopf"><h2 id="h-aktuell">Aktuell</h2><p class="mass">Neue Meldungen zum Fach, kurz eingeordnet. <a href="nachrichten.html">Alle Nachrichten</a></p></div>\\n  <div id="fach-aktuell-liste"></div>\\n</section>\\n<section class="abschnitt rahmen" aria-labelledby="h-liste" id="liste">\\n  <div class="abschnitt-kopf"><h2 id="h-liste">Material</h2><p class="mass">Alle Seiten des Fachs, nach Themenfeld. Wähle Klasse und Art oder suche nach einem Wort.</p></div>\\n  <form class="filter" onsubmit="return false">\\n    <div class="filter-feld"><label for="f-text"><b>Suche</b></label><input type="search" id="f-text" autocomplete="off"></div>\\n    <div class="filter-feld" hidden><label for="f-fach"><b>Fach</b></label><select id="f-fach"></select></div>\\n    <div class="filter-feld"><label for="f-klasse"><b>Klasse</b></label><select id="f-klasse"></select></div>\\n    <div class="filter-feld"><label for="f-art"><b>Art</b></label><select id="f-art"></select></div>\\n  </form>\\n  <p class="klein neben" id="f-zahl" aria-live="polite">Das Material wird geladen …</p>\\n  <p class="klein" id="f-feld" hidden><span id="f-feld-name"></span> <button class="textlink" type="button" id="f-feld-weg">Alle Themenfelder zeigen</button></p>\\n  <div id="material-liste"></div>\\n  <p id="f-leer" class="lead" hidden>Nichts gefunden. Ändere die Filter oder das Suchwort.</p>\\n</section>\\n'),
+        (r'<a href="labor.html">Mehr im Labor</a>', '<a href="https://phenox95.github.io/lernportal/werkzeuge/">Alle Werkzeuge</a> · <a href="https://phenox95.github.io/lernportal/filme/">Filme</a> · <a href="https://phenox95.github.io/lernportal/uebungen/">Übungen und Lernmodule</a>')]},
+    "geografie.html": {"live": "material.js", "name": "fach", "neu": True, "weg": [
+        (r'(<h2 id="h-themen">Alle Themenfelder</h2>\n    <p class="mass">)[^<]*(?:<a [^>]*>[^<]*</a>[^<]*)?</p>', r'\1Nach dem Rahmenlehrplan Berlin-Brandenburg. Tippe auf ein Themenfeld. Unten erscheint sein Material.</p>'),
+        (r'<ul class="zeilen themen">[^\n]*\n</section>\n', '<ul class="zeilen themen" id="fach-themen"></ul>\n</section>\n' + '<section class="abschnitt rahmen" id="fach-aktuell" aria-labelledby="h-aktuell">\\n  <div class="abschnitt-kopf"><h2 id="h-aktuell">Aktuell</h2><p class="mass">Neue Meldungen zum Fach, kurz eingeordnet. <a href="nachrichten.html">Alle Nachrichten</a></p></div>\\n  <div id="fach-aktuell-liste"></div>\\n</section>\\n<section class="abschnitt rahmen" aria-labelledby="h-liste" id="liste">\\n  <div class="abschnitt-kopf"><h2 id="h-liste">Material</h2><p class="mass">Alle Seiten des Fachs, nach Themenfeld. Wähle Klasse und Art oder suche nach einem Wort.</p></div>\\n  <form class="filter" onsubmit="return false">\\n    <div class="filter-feld"><label for="f-text"><b>Suche</b></label><input type="search" id="f-text" autocomplete="off"></div>\\n    <div class="filter-feld" hidden><label for="f-fach"><b>Fach</b></label><select id="f-fach"></select></div>\\n    <div class="filter-feld"><label for="f-klasse"><b>Klasse</b></label><select id="f-klasse"></select></div>\\n    <div class="filter-feld"><label for="f-art"><b>Art</b></label><select id="f-art"></select></div>\\n  </form>\\n  <p class="klein neben" id="f-zahl" aria-live="polite">Das Material wird geladen …</p>\\n  <p class="klein" id="f-feld" hidden><span id="f-feld-name"></span> <button class="textlink" type="button" id="f-feld-weg">Alle Themenfelder zeigen</button></p>\\n  <div id="material-liste"></div>\\n  <p id="f-leer" class="lead" hidden>Nichts gefunden. Ändere die Filter oder das Suchwort.</p>\\n</section>\\n'),
+        (r'<a href="labor.html">Mehr im Labor</a>', '<a href="https://phenox95.github.io/lernportal/werkzeuge/">Alle Werkzeuge</a> · <a href="https://phenox95.github.io/lernportal/filme/">Filme</a> · <a href="https://phenox95.github.io/lernportal/uebungen/">Übungen und Lernmodule</a>')]},
 }
-for _s in ("nachrichten", "fakten", "bne", "suchsel", "begriffe"):
+for _s in ("nachrichten", "fakten", "bne", "suchsel", "begriffe", "biologie", "geografie"):
     SEITEN[_s + ".html"] = _s + "/"
 SEITEN["stunde.html"] = "stunden/"
 # Öffentliche Lehrkraft-Seite (Do Now, QR, Ablauf-Werkzeuge). lehrkraft/ bleibt der geschützte Bereich mit Passwort.
@@ -160,11 +169,12 @@ UEBERSICHT = [
 SKRIPTE = {"werkzeuge.js": "werkzeuge.js", "werkzeuge-mehr.js": "werkzeuge-mehr.js",
            "film.js": "film.js", "erde.js": "erde.js", "kalender.js": "kalender.js",
            "nachrichten.js": "nachrichten.js", "fakten.js": "fakten.js", "bne.js": "bne.js",
-           "suchsel.js": "suchsel.js", "begriffe.js": "begriffe.js", "stunde.js": "stunde.js", "lehrkraft.js": "lehrkraft.js"}
+           "suchsel.js": "suchsel.js", "begriffe.js": "begriffe.js", "stunde.js": "stunde.js", "lehrkraft.js": "lehrkraft.js",
+           "material.js": "material.js", "bio.js": "bio.js", "reise.js": "reise.js", "geo.js": "geo.js", "geo-daten.js": "geo-daten.js"}
 
 # Entwurfsseiten, die (noch) nicht übernommen sind -> bestehende Portalseite
 GEGENSTUECK = {
-    "index.html": "", "biologie.html": "biologie/", "geografie.html": "geografie/",
+    "index.html": "",
     "materialien.html": "alle/", "bne.html": "bne/",
     "kalender.html": "kalender/",
     "hilfe.html": "hilfe/", "impressum.html": "impressum/", "datenschutz.html": "datenschutz/",
@@ -419,6 +429,14 @@ KALENDER_LADEN = r"""  /* Portal-Fassung: Daten live aus kalender.json und proje
 
 def skript_anpassen(js, name=""):
     js = js.replace(": Lernportal (Entwurf 5)", ": Lernportal")
+    if name == "material.js":
+        for alt, neu in (('document.querySelectorAll(".kachel[data-feld]")', 'document.querySelectorAll(".kachel[data-feld], .zeile[data-feld]")'),
+                         ('kacheln[q].className = "kachel" + (kacheln[q] === k ? " aktiv" : "");',
+                          'kacheln[q].className = kacheln[q].className.replace(/ aktiv\\b/g, "") + (kacheln[q] === k ? " aktiv" : "");'),
+                         ('for (var q = 0; q < kacheln.length; q++) kacheln[q].className = "kachel";',
+                          'for (var q = 0; q < kacheln.length; q++) kacheln[q].className = kacheln[q].className.replace(/ aktiv\\b/g, "");')):
+            assert alt in js, "material.js: " + alt
+            js = js.replace(alt, neu)
     if name == "kalender.js":
         alt = """  var quelle = $("kal-daten");
   if (!quelle) return;
@@ -623,7 +641,7 @@ def verlinken():
     for fach, gruppe in (("biologie", "h-g0"), ("geografie", "h-g1")):
         p = os.path.join(WURZEL, fach, "index.html")
         h = open(p, encoding="utf-8").read()
-        if 'id="fach-selbst"' in h:
+        if 'id="fach-selbst"' in h or 'class="fach-hero"' in h:
             continue
         name = fach.capitalize()
         block = ('<section class="section" id="fach-selbst" aria-labelledby="h-selbst">\n'
@@ -677,11 +695,20 @@ def main():
                 html, n = re.subn(muster, ersatz, html, count=1, flags=re.S)
                 assert n == 1, e + ": eingefrorene Inhalte nicht gefunden: " + muster[:60]
             body = '<body data-root="%s"' % ("../" * ort.count("/"))
-            if regel.get("live"):
+            if regel.get("neu"):  # Bedienskript gibt es im Entwurf nicht: live.js vor </main> einfügen
+                body += ' data-live="%s"' % regel["name"]
+                html = html.replace("</main>\n", '</main>\n<script src="live.js" data-danach="%s" defer></script>\n' % regel["live"], 1)
+            elif regel.get("live"):
                 body += ' data-live="%s"' % regel.get("name", regel["live"][:-3])
                 html, n = re.subn(r'<script src="%s" defer></script>' % re.escape(regel["live"]),
                                   '<script src="live.js" data-danach="%s" defer></script>' % regel["live"], html)
                 assert n == 1, e + ": Bedienskript nicht gefunden"
+            if regel.get("name") == "fach":
+                # Themenfelder direkt unter den Kopf: Wer sein Material sucht, muss nicht an den Schaustücken vorbei scrollen
+                m = re.search(r'<section class="abschnitt rahmen ohne-linie" aria-labelledby="h-themen">.*?</section>\n', html, re.S)
+                html = html[:m.start()] + html[m.end():]
+                k = html.index("</section>", html.index('class="fach-hero"')) + len("</section>\n")
+                html = html[:k] + "\n" + m.group(0) + html[k:]
             html = html.replace("<body>", body + ">", 1)
         if e.startswith("uebung-"):
             html = relativ_aufloesen(html, uebungen()[e[len("uebung-"):-len(".html")]]["pfad"])

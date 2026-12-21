@@ -599,7 +599,85 @@
     }, meldeFehler);
   }
 
-  var BAUSTEINE = { nachrichten: nachrichten, fakten: fakten, bne: bne, suchsel: suchsel, begriffe: begriffe, stunden: stunden, stundenbegriffe: stundenbegriffe };
+  /* ---------- Fachseiten Biologie und Geografie (projects.json, themenfelder.json, nachrichten.json) ----------
+     Themenfelder mit Zahl, „Aktuell“ und die Materialliste des Fachs mit Filtern (material.js) entstehen live.
+     Alte Adressen biologie/?klasse=Klasse%207 und Anker #tf-3-1 / #feld-bio-3-1 öffnen weiter das Passende. */
+  var ARTSYM = {"book-open": "<path d=\"M12 5v16\" /> <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" />", "grid-3x3": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"M3 15h18\" /> <path d=\"M9 3v18\" /> <path d=\"M15 3v18\" />", "presentation": "<path d=\"M2 3h20\" /> <path d=\"M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3\" /> <path d=\"m7 21 5-5 5 5\" />", "puzzle": "<path d=\"M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z\" />", "pencil-line": "<path d=\"M13 21h8\" /> <path d=\"m15 5 4 4\" /> <path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" />", "activity": "<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\" />", "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" />"};
+  var ARTK = { "Materialseite": ["Stunde", "book-open"], "Interaktives Suchsel": ["Suchsel", "grid-3x3"], "Interaktive Präsentation": ["Präsentation", "presentation"],
+    "Präsentation": ["Präsentation", "presentation"], "Lernmodul": ["Lernmodul", "puzzle"], "Interaktive Übung": ["Übung", "pencil-line"],
+    "Simulation": ["Simulation", "activity"], "Arbeitsblatt": ["Arbeitsblatt", "printer"] };
+  function artSymbol(n) {
+    return '<svg class="sym-art" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (ARTSYM[n] || "") + "</svg>";
+  }
+  function klasseNum(g) { var m = /\d+/.exec(g || ""); return m ? parseInt(m[0], 10) : 99; }
+  function fach() {
+    var main = document.querySelector("main"), F = /fach-geo/.test(main.className) ? "Geografie" : "Biologie", k = F === "Biologie" ? "bio" : "geo";
+    alle(["projects.json", "themenfelder.json", "nachrichten.json"], function (d) {
+      var alleP = projekteAus(d[0]), felder = (d[1] || {})[F] || [], o = stundenOrdnen(alleP, d[1] || {});
+      var proj = {}, sids = {};
+      alleP.forEach(function (p) { proj[p.path] = p; });
+      o.st.forEach(function (p) { sids[p.path] = o.sid(p); });
+      var liste = alleP.filter(function (p) { return p.subject === F; });
+      var ziel = function (p) {
+        if (sids[p.path]) return ROOT + "stunden/#" + sids[p.path];
+        if (p.type === "Interaktives Suchsel") return ROOT + "suchsel/#s-" + p.path.replace(/\/$/, "").split("/").pop().replace("suchsel-", "");
+        return ROOT + p.path;
+      };
+      /* Themenfelder */
+      $("fach-themen").innerHTML = felder.map(function (t) {
+        var n = liste.filter(function (p) { return p.themenfeld === t.nr; }).length, fid = k + "-" + t.nr;
+        var kopf = '<span class="zeile-kopf">' + symbol(t.icon) + '<span><span class="zeile-titel">' + e(titel(t.titel)) + '</span><span class="zeile-text">Klasse ' + e(t.klassen) + "</span></span></span>";
+        var info = '<span class="zeile-info">' + (n ? n + " Material" + (n === 1 ? "" : "ien") : "Noch keine Materialien") + "</span>";
+        return n ? '<li><a class="zeile" href="#feld-' + k + "-" + String(t.nr).replace(".", "-") + '" data-feld="' + e(fid) + '">' + kopf + info + "</a></li>"
+          : '<li><span class="zeile">' + kopf + info + "</span></li>";
+      }).join("");
+      /* Aktuell: die 3 neuesten Meldungen des Fachs */
+      var nach = ((d[2] && d[2].eintraege) || []).filter(function (x) { return (x.faecher || []).indexOf(F) >= 0; })
+        .sort(function (a, b) { return a.datum < b.datum ? 1 : a.datum > b.datum ? -1 : 0; }).slice(0, 3);
+      $("fach-aktuell-liste").innerHTML = nach.length ? nach.map(function (x) { return meldung(x, proj, false); }).join("") : '<p class="klein neben">Gerade gibt es keine Meldung.</p>';
+      /* Material */
+      var arten = [], klassen = [];
+      liste.forEach(function (p) {
+        var a = (ARTK[p.type] || [p.type])[0];
+        if (arten.indexOf(a) < 0) arten.push(a);
+        if (klassen.indexOf(p.grade) < 0) klassen.push(p.grade);
+      });
+      arten.sort();
+      klassen.sort(function (a, b) { return klasseNum(a) - klasseNum(b) || (a < b ? -1 : a > b ? 1 : 0); });
+      var opt = function (l) { return '<option value="">Alle</option>' + l.map(function (w) { return '<option value="' + e(w) + '">' + e(w) + "</option>"; }).join(""); };
+      $("f-klasse").innerHTML = opt(klassen);
+      $("f-art").innerHTML = opt(arten);
+      $("f-fach").innerHTML = '<option value="' + F + '">' + F + "</option>";
+      var html = '<section class="mat-fach ' + k + '" data-fach="' + F + '" aria-labelledby="h-mat-' + k + '"><h3 class="vh" id="h-mat-' + k + '">' + F + "</h3>";
+      felder.forEach(function (t) {
+        var ein = liste.filter(function (p) { return p.themenfeld === t.nr; });
+        if (!ein.length) return;
+        ein.sort(function (a, b) {
+          var x = [klasseNum(a.grade), a.reihe || "", a.folge || 0, a.title], y = [klasseNum(b.grade), b.reihe || "", b.folge || 0, b.title];
+          for (var i = 0; i < 4; i++) if (x[i] !== y[i]) return x[i] < y[i] ? -1 : 1;
+          return 0;
+        });
+        html += '<div class="mat-feld" id="feld-' + k + "-" + String(t.nr).replace(".", "-") + '" data-feld="' + k + "-" + e(t.nr) + '"><h3 class="mat-feld-kopf">' + symbol(t.icon) +
+          '<span class="mat-feld-titel"><span class="nr">' + e(t.nr) + "</span> " + e(t.kurz) + '</span><span class="mat-zahl klein neben"></span></h3><ul class="mat-liste">' +
+          ein.map(function (p) {
+            var a = ARTK[p.type] || [p.type, "book-open"], name = stundenTitel(p), reihe = p.reihe ? titel(p.reihe) : "";
+            return '<li data-fach="' + F + '" data-klasse="' + e(p.grade) + '" data-art="' + e(a[0]) + '" data-text="' + e((name + " " + reihe).toLowerCase()) + '"><a class="mat-zeile" href="' + e(ziel(p)) + '">' +
+              '<span class="mat-titel">' + e(name) + '</span><span class="mat-meta klein">' + artSymbol(a[1]) + "<span>" + e(a[0]) + '</span><span class="mat-klasse">' +
+              e(String(p.grade || "").replace("Klasse ", "Kl. ")) + "</span></span></a></li>";
+          }).join("") + "</ul></div>";
+      });
+      $("material-liste").innerHTML = html + "</section>";
+      danach(function () {
+        /* Alte Anker #tf-3-1 und neue #feld-bio-3-1 wählen das Themenfeld */
+        var h = /^#(?:tf|feld-(?:bio|geo))-(\d+)-(\d+)$/.exec(location.hash || "");
+        var z = h && document.querySelector('.zeile[data-feld="' + k + "-" + h[1] + "." + h[2] + '"]');
+        if (z) z.click();
+      });
+    }, meldeFehler);
+  }
+
+  var BAUSTEINE = { fach: fach, nachrichten: nachrichten, fakten: fakten, bne: bne, suchsel: suchsel, begriffe: begriffe, stunden: stunden, stundenbegriffe: stundenbegriffe };
   /* Für andere Garden-Skripte (z. B. Kalender): dieselben Helfer */
   window.gardenLive = { holen: holen, alle: alle, e: e, titel: titel, stundenTitel: stundenTitel, datum: datum, projekte: projekteAus, root: ROOT };
   if (BAUSTEINE[SEITE]) BAUSTEINE[SEITE]();
