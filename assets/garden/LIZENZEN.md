@@ -26,3 +26,14 @@
 
 - 18 Übungen und Lernmodule: Inhalt und Skripte unverändert von den bisherigen Seiten, im Garden-Rahmen. Bilder und eigene Dateien (z. B. Nervenzelle unter dem Mikroskop, Klima-Grafiken) werden nicht kopiert, sondern an ihrem bisherigen Ort geladen. Nachweise stehen dort.
 - `uebung-haut.css` und `portal/*.css` (Stile der Materialseiten und Lernmodule): eigene Arbeit, Fassungen für den Garden-Rahmen.
+
+## Etappe 7: Fachseiten Biologie und Geografie
+
+| Datei | Inhalt | Urheber | Lizenz | Quelle |
+|---|---|---|---|---|
+| `bilder/start-aletsch.webp` | Aletschgletscher mit Lärchenwald, Schweiz (Kopfbild Geografie) | JoachimKohler-HB | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de) | [Commons](https://commons.wikimedia.org/wiki/File:Aletschgletscher,_Aletschwald_und_Wannenh%C3%B6rner_(2017).jpg) |
+| `bilder/mitose-zwiebelwurzel.webp` | Wurzelspitze der Zwiebel, Zellen in Mitose (Biologie) | Josef Reischig | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.de) | [Commons](https://commons.wikimedia.org/wiki/File:Mitosis_(261_13)_Pressed;_root_meristem_of_onion_(cells_in_prophase,_metaphase,_anaphase,_telophase).jpg), auf 1280 px verkleinert |
+| `bilder/insel-relief.webp` | Erfundene Insel, aus einer Formel berechnet (Geografie, Meeresspiegel) | eigene Berechnung | frei | – |
+
+- Klimastreifen der Geografie-Seite: Daten NASA GISTEMP v4 (gemeinfrei), im Entwurf in die Seite gezeichnet.
+- Art-Symbole der Materialliste: Lucide, ISC-Lizenz. Keine erkennbaren Personen in den Bildern.
