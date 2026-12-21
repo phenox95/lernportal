@@ -2018,3 +2018,47 @@ html { scroll-padding-top: 4rem; }
 .pr-film-raster .pr-wort span { font-size: 22px; padding: 4px 12px; margin-bottom: 8px; }
 .nz-legende { margin-bottom: 8px; }
 .pr-sehtabelle tbody th { width: 390px; font-size: 20px; } .pr-sehtabelle tbody th img { width: 104px; height: 68px; } .pr-sehtabelle tbody th span { padding-top: 10px; }
+
+/* 40  21.12.: Blender-Filme mit Namen (Jahreszeiten, Plattentektonik, Synapse). film.js, werkzeug/filme.py.
+   Namen sitzen auf einem Punkt im Bild, das Schild steht oben, unten, links, rechts oder mittig (data-seite).
+   Ohne JavaScript bleiben die Namen weg, die nummerierte Liste neben den Aufgaben nennt sie. Am Handy nur Nummern. */
+.bfilm { margin: 0 0 var(--space-xl); max-width: 60rem; }
+.bfilm-bild { position: relative; overflow: hidden; background: var(--color-weltraum); }
+.bfilm-bild video { display: block; width: 100%; height: auto; background: var(--color-weltraum); }
+.bfilm-name { display: none; position: absolute; width: 0; height: 0; pointer-events: none; }
+.bfilm-bild.js .bfilm-name { display: block; opacity: 0; -webkit-transition: opacity 250ms ease-out; transition: opacity 250ms ease-out; }
+.bfilm-bild.js .bfilm-name.an { opacity: 1; }
+.bfilm-name i { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--color-weltraum-ink); box-shadow: 0 0 0 2px var(--color-weltraum); }
+.bfilm-name::before { content: ""; position: absolute; background: var(--color-weltraum-ink); }
+.bfilm-name b { position: absolute; white-space: nowrap; font-size: var(--text-sm); font-weight: 700; line-height: 1.3; color: var(--color-weltraum-ink);
+  background: rgba(10, 13, 16, 0.8); padding: 0.15rem 0.5rem 0.2rem 0.25rem; border-radius: 3px; }
+.bfilm-nr { display: inline-block; min-width: 1.35rem; height: 1.35rem; margin-right: 0.35rem; border: 2px solid var(--color-weltraum-ink); border-radius: 50%;
+  text-align: center; line-height: 1.05rem; font-size: 0.8rem; }
+.bfilm-name[data-seite="oben"] b { left: 0; bottom: 1.05rem; -webkit-transform: translateX(-50%); transform: translateX(-50%); }
+.bfilm-name[data-seite="oben"]::before { left: -1px; bottom: 4px; width: 2px; height: 0.8rem; }
+.bfilm-name[data-seite="unten"] b { left: 0; top: 1.05rem; -webkit-transform: translateX(-50%); transform: translateX(-50%); }
+.bfilm-name[data-seite="unten"]::before { left: -1px; top: 4px; width: 2px; height: 0.8rem; }
+.bfilm-name[data-seite="links"] b { right: 1.05rem; top: 0; -webkit-transform: translateY(-50%); transform: translateY(-50%); }
+.bfilm-name[data-seite="links"]::before { right: 4px; top: -1px; height: 2px; width: 0.8rem; }
+.bfilm-name[data-seite="rechts"] b { left: 1.05rem; top: 0; -webkit-transform: translateY(-50%); transform: translateY(-50%); }
+.bfilm-name[data-seite="rechts"]::before { left: 4px; top: -1px; height: 2px; width: 0.8rem; }
+.bfilm-name[data-seite="mitte"] i, .bfilm-name[data-seite="mitte"]::before { display: none; }
+.bfilm-name[data-seite="mitte"] b { left: 0; top: 0; -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%); }
+.bfilm-steuer { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-items: flex-end; align-items: flex-end; margin-top: var(--space-sm); }
+.bfilm-steuer[hidden] { display: none; }
+.bfilm-steuer .knopf.voll { margin: 0 var(--space-lg) var(--space-md) 0; min-width: 8.5rem; }
+.bfilm-steuer .regler { -webkit-flex: 1 1 14rem; flex: 1 1 14rem; }
+.bfilm-stand { font-weight: 400; margin-left: 0.4em; }
+.bfilm-weiter { margin-top: var(--space-lg); }
+@media (max-width: 40em) {
+  .bfilm-name b { font-size: 0; padding: 0; background: none; }
+  .bfilm-nr { font-size: 0.8rem; margin-right: 0; background: var(--color-weltraum); }
+  .bfilm-name::before { display: none; }
+  .bfilm-name[data-seite] b { left: 0; top: 0; bottom: auto; right: auto; -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%); }
+  .bfilm-name i { display: none; }
+}
+.bfilm-name[data-seite="oben-weit"] b { left: 0; bottom: 3.2rem; -webkit-transform: translateX(-50%); transform: translateX(-50%); }
+.bfilm-name[data-seite="oben-weit"]::before { left: -1px; bottom: 4px; width: 2px; height: 3rem; }
+@media (max-width: 40em) { .bfilm-name[data-seite="oben-weit"] b { -webkit-transform: translate(-50%, -150%); transform: translate(-50%, -150%); } }
+/* 41  Übersicht filme/: Startbild über dem Titel der Karte */
+.fi-liste img { display: block; width: 100%; height: auto; margin: 0 0 var(--space-sm); background: var(--color-weltraum); }

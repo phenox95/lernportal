@@ -29,3 +29,4 @@ Werkzeug für alle Etappen: `tools/garden-uebernehmen.py` holt Seiten aus dem En
 
 - Etappe 1: 21.12.2026, `werkzeuge/` mit 9 Werkzeugen (PR #405).
 - Etappe 2: 21.12.2026, 21 weitere Werkzeuge und Karteikasten, Übersicht nach Gruppen. Papierkarten: `inset` wird beim Übernehmen ausgeschrieben. Familiensprachen fehlen noch (Übersetzungen ungeprüft).
+- Etappe 3: 21.12.2026, `filme/` mit Übersicht und 4 Filmen (Reise zum Erdmittelpunkt, Jahreszeiten, Plattentektonik, Synapse), Namen im Bild, Regler, Aufgaben mit Lösung zum Aufklappen. Medien in `assets/garden/bilder/` (zusammen 3,6 MB), Skripte `film.js` und `erde.js`, CSS Abschnitte 40 und 41 in `garden.css`.
