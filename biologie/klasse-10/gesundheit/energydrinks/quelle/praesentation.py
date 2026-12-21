@@ -38,40 +38,46 @@ def luecke(w):
     return '<button type="button" class="pr-luecke" data-aufdecken aria-expanded="false"><span>%s</span></button>' % e(w)
 
 
-def tombola():
-    """Folie Tombola: Lose ziehen Lehrkraft oder SuS von Hand, das Glücksrad entscheidet, welches Getränk das Los gewinnt.
-    Es werden keine Namen eingegeben oder gespeichert."""
-    segmente = []
-    farben = {"monster": "ed-seg-m", "mate": "ed-seg-c", "fritz": "ed-seg-f"}
-    namen = {"monster": "Monster", "mate": "Club-Mate", "fritz": "fritz-kola"}
-    reihe = ["monster", "mate", "fritz", "monster", "mate", "fritz"]
-    import math
-    for i, k in enumerate(reihe):
-        a0 = math.radians(i * 60 - 90 - 30)
-        a1 = math.radians(i * 60 - 90 + 30)
-        x0, y0 = 200 + 190 * math.cos(a0), 200 + 190 * math.sin(a0)
-        x1, y1 = 200 + 190 * math.cos(a1), 200 + 190 * math.sin(a1)
-        am = math.radians(i * 60 - 90)
-        tx, ty = 200 + 118 * math.cos(am), 200 + 118 * math.sin(am)
-        segmente.append('<g class="ed-seg %s" data-getraenk="%s"><path d="M200 200 L%.1f %.1f A190 190 0 0 1 %.1f %.1f Z"/>'
-                        '<text x="%.1f" y="%.1f" transform="rotate(%d %.1f %.1f)" text-anchor="middle" dominant-baseline="middle">%s</text></g>'
-                        % (farben[k], k, x0, y0, x1, y1, tx, ty, i * 60, tx, ty, namen[k]))
-    rad = ('<svg class="ed-rad-svg" viewBox="0 0 400 400" aria-hidden="true">' + "".join(segmente) +
-           '<circle cx="200" cy="200" r="190" class="ed-rad-rand"/><circle cx="200" cy="200" r="34" class="ed-rad-mitte"/></svg>')
-    karten = "".join(
-        '<li class="ed-preis" data-preis="%s"><span class="ed-preis-bild ed-bild-%s" aria-hidden="true"></span><span class="ed-preis-text"><b>%s</b><small>noch im Topf</small></span></li>'
-        % (k, k, namen[k]) for k in ("monster", "mate", "fritz"))
-    return ('<section class="pr-folie" aria-label="Tombola" data-tombola>' + kopfzeile("Tombola", 4, "alle") +
-            '<h2>Die große Koffein-Ziehung</h2><div class="ed-tb">'
-            '<div class="ed-rad-feld"><span class="ed-zeiger" aria-hidden="true"></span><div class="ed-rad" data-rad>' + rad + '</div>'
-            '<div class="ed-konfetti" data-konfetti aria-hidden="true"></div></div>'
-            '<div class="ed-tb-rechts"><p class="ed-ansage" data-ansage aria-live="polite">Wer zieht das erste Los? Tippe auf <b>Ziehung starten</b>.</p>'
-            '<p class="ed-knoepfe"><button type="button" class="ed-knopf" data-ziehen>Ziehung starten</button>'
-            '<button type="button" class="ed-knopf-klein" data-neu>Von vorn</button></p>'
-            '<ol class="ed-preise">' + karten + '</ol>'
-            '<p class="ed-regel">So geht es: Trommelwirbel, ein Los aus der Trommel ziehen, Name vorlesen. Dann dreht das Rad und entscheidet das Getränk. '
-            'Gezogene Lose bleiben draußen. Getrunken wird zu Hause, nicht in der Schule.</p></div></div></section>')
+FRAGEN = [
+    # (Frage, Antwort als Zahl, Einheit, Erklärung) – Werte aus M1/M2 bzw. mit Quelle
+    ("Wie viel Koffein steckt in einer 500-ml-Dose Monster Energy?", 160, "mg", "32 mg pro 100 ml mal 5 (M1)."),
+    ("Wie viel Koffein steckt in einer 500-ml-Flasche Club-Mate?", 100, "mg", "20 mg pro 100 ml mal 5 (M1)."),
+    ("Wie viel Koffein steckt in einer 330-ml-Flasche fritz-kola?", 82.5, "mg", "25 mg pro 100 ml mal 3,3 (M1)."),
+    ("Wie viel Koffein am Tag gilt für eine Person mit 60 kg als unbedenklich?", 180, "mg", "3 mg pro kg Körpergewicht: 3 mal 60 (M2)."),
+    ("Wie viel Koffein steckt in einer 330-ml-Dose Coca-Cola?", 33, "mg", "10 mg pro 100 ml (Angabe des Herstellers)."),
+    ("Wie viel Koffein steckt in einer Tasse Filterkaffee (200 ml)?", 90, "mg", "Etwa 90 mg (EFSA, Europäische Behörde für Lebensmittelsicherheit)."),
+    ("Ab wie viel mg Koffein pro Liter muss „Erhöhter Koffeingehalt“ auf dem Etikett stehen?", 150, "mg pro Liter", "Ab 150 mg pro Liter (EU-Lebensmittelinformationsverordnung)."),
+    ("Wie viel Koffein am Tag gilt für eine Person mit 40 kg als unbedenklich?", 120, "mg", "3 mg pro kg Körpergewicht: 3 mal 40 (M2)."),
+]
 
+
+def tombola():
+    """Folie Tombola als Schätzduell: zwei Papierlose werden gezogen, beide schätzen, wer näher liegt, gewinnt.
+    Auf der Folie stehen nur „Los A“ und „Los B“. Es werden keine Namen eingegeben oder gespeichert."""
+    namen = {"monster": "Monster", "mate": "Club-Mate", "fritz": "fritz-kola"}
+    karten = "".join(
+        '<li><button type="button" class="ed-preis" data-preis="%s" disabled><span class="ed-preis-bild ed-bild-%s" aria-hidden="true"></span>'
+        '<span class="ed-preis-text"><b>%s</b><small>noch im Topf</small></span></button></li>'
+        % (k, k, namen[k]) for k in ("monster", "mate", "fritz"))
+    daten = json.dumps([{"f": f, "a": a, "x": einheit, "e": erkl} for f, a, einheit, erkl in FRAGEN], ensure_ascii=False)
+    return ('<section class="pr-folie" aria-label="Tombola: Koffein-Schätzduell" data-duell>' + kopfzeile("Tombola", 5, "zwei vorne, alle raten mit") +
+            '<h2>Das Koffein-Schätzduell</h2>'
+            '<p class="ed-schritt" data-schritt aria-live="polite"><b>Duell 1.</b> Zieht zwei Lose aus der Trommel. Die beiden kommen nach vorn.</p>'
+            '<div class="ed-duell">'
+            '<div class="ed-frage-feld"><p class="ed-frage" data-frage></p>'
+            '<div class="ed-tipps"><label class="ed-tipp ed-tipp-a"><span>Los A schätzt</span><input type="text" inputmode="decimal" autocomplete="off" data-tipp="a"><em data-einheit></em></label>'
+            '<label class="ed-tipp ed-tipp-b"><span>Los B schätzt</span><input type="text" inputmode="decimal" autocomplete="off" data-tipp="b"><em data-einheit></em></label></div>'
+            '<div class="ed-skala" data-skala aria-hidden="true"><span class="ed-linie"></span>'
+            '<span class="ed-mark ed-mark-a" data-mark="a">A</span><span class="ed-mark ed-mark-b" data-mark="b">B</span>'
+            '<span class="ed-mark ed-mark-l" data-mark="l"></span></div>'
+            '<p class="ed-ansage" data-ansage aria-live="polite"></p>'
+            '<p class="ed-knoepfe"><button type="button" class="ed-knopf" data-aufloesen>Auflösen</button>'
+            '<button type="button" class="ed-knopf-klein" data-andere>Andere Frage</button>'
+            '<button type="button" class="ed-knopf-klein" data-neu>Von vorn</button></p></div>'
+            '<div class="ed-tb-rechts"><ol class="ed-preise">' + karten + '</ol>'
+            '<p class="ed-regel"><b>Regeln</b>: Beide schätzen laut, die Klasse darf flüstern. Wer näher liegt, sucht sich ein Getränk aus. '
+            'Wer verliert, legt das Los zurück in die Trommel. Es zählt, dass du mitgemacht hast. Getrunken wird zu Hause, nicht in der Schule.</p></div>'
+            '</div><script type="application/json" data-fragen>' + daten + '</script></section>')
 
 def folien(bild):
     """bild = Pfad zum Bild der drei Getränke (relativ zur Seite)."""
@@ -176,7 +182,7 @@ def folien(bild):
         '<div class="ed-exit"><div>'
         + auftrag(1, "<b>Vervollständige</b> den Satz auf deinem Los. Schreibe deinen Namen dazu.", "●●○ F") +
         '<div class="ed-los"><p>Ich empfehle für 50 kg am ehesten <i></i>,</p><p>weil <i class="lang"></i>.</p><p>Name: <i></i></p></div></div>'
-        '<div class="pr-hilfe ed-tombola"><p><b>So läuft die Tombola</b></p><p>Jedes vollständige Los kommt in die Lostrommel. Auf der nächsten Folie ziehen wir 3 Lose. '
+        '<div class="pr-hilfe ed-tombola"><p><b>So läuft die Tombola</b></p><p>Jedes vollständige Los kommt in die Lostrommel. Auf der nächsten Folie treten immer zwei Lose im Schätzduell gegeneinander an. '
         'Es zählt, dass du mitmachst, nicht, was du empfiehlst.</p><p>Die Gewinner nehmen ihr Getränk mit nach Hause. In der Schule wird es nicht getrunken.</p></div></div></section>',
 
         TOMBOLA,
@@ -214,146 +220,174 @@ STIL = """<style>
 .ed-los i.lang{min-width:420px}
 .ed-tombola{font-size:21px;margin-top:0}
 .ed-tombola p{margin:0 0 8px}
-.ed-tb{display:grid;grid-template-columns:440px minmax(0,1fr);grid-gap:44px;align-items:start;margin-top:6px}
-.ed-rad-feld{position:relative;width:440px;height:440px}
-.ed-rad{width:440px;height:440px;-webkit-transform:rotate(0deg);transform:rotate(0deg)}
-.ed-rad.dreht{-webkit-transition:-webkit-transform 4.2s cubic-bezier(.15,.7,.2,1);transition:transform 4.2s cubic-bezier(.15,.7,.2,1)}
-.ed-rad-svg{width:440px;height:440px;display:block}
-.ed-seg path{stroke:#F3F5E9;stroke-width:3}
-.ed-seg text{font-family:var(--font-body);font-size:24px;font-weight:700}
-.ed-seg-m path{fill:#14201A}.ed-seg-m text{fill:#7CD957}
-.ed-seg-c path{fill:#E8B33A}.ed-seg-c text{fill:#3A2A08}
-.ed-seg-f path{fill:#FFFFFF}.ed-seg-f text{fill:#111111}
-.ed-seg.weg path{fill:#C9CCBF}.ed-seg.weg text{fill:#6A7066;text-decoration:line-through}
-.ed-rad-rand{fill:none;stroke:#072311;stroke-width:6}
-.ed-rad-mitte{fill:#072311}
-.ed-zeiger{position:absolute;left:50%;top:-14px;margin-left:-20px;width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;border-top:42px solid #B2182B;z-index:2}
-.ed-ansage{font-family:var(--font-display);font-size:34px;line-height:1.25;min-height:130px;margin:0 0 14px;color:var(--color-ink)}
+.ed-schritt{font-size:24px;margin:2px 0 12px;padding:8px 14px;background:#E4EBD2;border-left:6px solid #1F6A19}
+.ed-duell{display:grid;grid-template-columns:minmax(0,1fr) 330px;grid-gap:36px;align-items:start}
+.ed-frage{font-family:var(--font-display);font-size:34px;line-height:1.2;margin:0 0 14px;min-height:82px}
+.ed-tipps{display:flex;margin:0 0 10px}
+.ed-tipp{display:flex;align-items:center;font-size:22px;margin-right:28px}
+.ed-tipp span{font-weight:700;margin-right:10px}
+.ed-tipp input{font:inherit;font-size:30px;width:120px;padding:6px 10px;border:3px solid #072311;background:#FFFFFF;text-align:right}
+.ed-tipp-a input{border-color:#2166AC}.ed-tipp-b input{border-color:#B2182B}
+.ed-tipp em{font-style:normal;margin-left:8px}
+.ed-skala{position:relative;height:96px;margin:4px 30px 0 30px}
+.ed-linie{position:absolute;left:0;right:0;top:56px;height:4px;background:#4D5D4C}
+.ed-mark{position:absolute;top:18px;left:0;margin-left:-22px;width:44px;height:36px;line-height:36px;text-align:center;font-weight:700;font-size:20px;color:#FFFFFF;opacity:0;-webkit-transition:left 1.4s cubic-bezier(.2,.8,.2,1),opacity .3s;transition:left 1.4s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.ed-mark:after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-8px;border-left:8px solid transparent;border-right:8px solid transparent;border-top:10px solid #072311}
+.ed-mark-a{background:#2166AC}.ed-mark-a:after{border-top-color:#2166AC}
+.ed-mark-b{background:#B2182B}.ed-mark-b:after{border-top-color:#B2182B}
+.ed-mark-l{top:62px;margin-left:-90px;width:180px;background:#072311;font-size:18px;white-space:nowrap}
+.ed-mark-l:after{bottom:auto;top:-10px;border-top:0;border-bottom:10px solid #072311}
+.ed-mark.zeig{opacity:1}
+.ed-ansage{font-family:var(--font-display);font-size:28px;line-height:1.25;min-height:70px;margin:6px 0 10px;color:var(--color-ink)}
 .ed-ansage.gewinn{-webkit-animation:ed-pop .6s ease-out;animation:ed-pop .6s ease-out}
 .ed-ansage.trommel{-webkit-animation:ed-wackel .25s linear infinite;animation:ed-wackel .25s linear infinite}
-.ed-knoepfe{margin:0 0 18px}
-.ed-knopf{font:inherit;font-size:26px;font-weight:700;padding:14px 28px;border:0;background:#1F6A19;color:#FFFFFF;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.ed-knoepfe{margin:0}
+.ed-knopf{font:inherit;font-size:26px;font-weight:700;padding:12px 26px;border:0;background:#1F6A19;color:#FFFFFF;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .ed-knopf[disabled]{background:#8A9584;cursor:default}
-.ed-knopf-klein{font:inherit;font-size:18px;padding:12px 16px;margin-left:12px;border:2px solid #4D5D4C;background:transparent;color:#4D5D4C;cursor:pointer;touch-action:manipulation}
-.ed-preise{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);grid-gap:14px}
-.ed-preis{display:flex;align-items:center;border:2px solid #BFC6B0;padding:8px;background:#FFFFFF}
-.ed-preis-bild{flex:0 0 46px;width:46px;height:92px;background-image:url(../bilder/getraenke.webp);background-size:138px 92px;background-repeat:no-repeat;margin-right:10px}
+.ed-knopf-klein{font:inherit;font-size:18px;padding:12px 14px;margin-left:12px;border:2px solid #4D5D4C;background:transparent;color:#4D5D4C;cursor:pointer;touch-action:manipulation}
+.ed-preise{list-style:none;margin:0 0 14px;padding:0}
+.ed-preise li{margin:0 0 10px}
+.ed-preis{font:inherit;width:100%;display:flex;align-items:center;text-align:left;border:2px solid #BFC6B0;padding:6px 10px;background:#FFFFFF;color:#072311;cursor:pointer;touch-action:manipulation}
+.ed-preis[disabled]{cursor:default}
+.ed-preis.waehlbar{border:3px solid #1F6A19;-webkit-animation:ed-puls 1.2s ease-in-out infinite;animation:ed-puls 1.2s ease-in-out infinite}
+.ed-preis-bild{flex:0 0 40px;width:40px;height:80px;background-image:url(../bilder/getraenke.webp);background-size:120px 80px;background-repeat:no-repeat;margin-right:12px}
 .ed-bild-monster{background-position:0 0}.ed-bild-mate{background-position:50% 0}.ed-bild-fritz{background-position:100% 0}
-.ed-preis-text{display:flex;flex-direction:column;font-size:19px;line-height:1.25}
-.ed-preis-text small{font-size:16px;color:#4D5D4C}
+.ed-preis-text{display:flex;flex-direction:column;font-size:21px;line-height:1.25}
+.ed-preis-text small{font-size:17px;color:#4D5D4C}
 .ed-preis.gewonnen{border-color:#072311;background:#E4EBD2}
 .ed-preis.gewonnen small{color:#072311;font-weight:700}
-.ed-regel{font-size:18px;color:#4D5D4C;margin:0;max-width:36em}
-.ed-konfetti{position:absolute;left:0;top:0;width:440px;height:440px;pointer-events:none;overflow:visible}
-.ed-konfetti i{position:absolute;left:210px;top:200px;width:12px;height:18px;opacity:1;-webkit-transition:-webkit-transform 1.5s ease-out,opacity 1.5s ease-in;transition:transform 1.5s ease-out,opacity 1.5s ease-in}
+.ed-regel{font-size:17px;color:#4D5D4C;margin:0}
+.ed-konfetti{position:fixed;left:50%;top:45%;width:0;height:0;pointer-events:none;z-index:50}
+.ed-konfetti i{position:absolute;left:0;top:0;width:12px;height:18px;opacity:1;-webkit-transition:-webkit-transform 1.5s ease-out,opacity 1.5s ease-in;transition:transform 1.5s ease-out,opacity 1.5s ease-in}
 @-webkit-keyframes ed-pop{0%{-webkit-transform:scale(.6)}70%{-webkit-transform:scale(1.08)}100%{-webkit-transform:scale(1)}}
 @keyframes ed-pop{0%{transform:scale(.6)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
 @-webkit-keyframes ed-wackel{0%,100%{-webkit-transform:translateX(0)}50%{-webkit-transform:translateX(3px)}}
 @keyframes ed-wackel{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
-@media (prefers-reduced-motion: reduce){.ed-rad.dreht{-webkit-transition:none;transition:none}.ed-ansage.trommel,.ed-ansage.gewinn{-webkit-animation:none;animation:none}.ed-konfetti{display:none}}
+@-webkit-keyframes ed-puls{0%,100%{background:#FFFFFF}50%{background:#E4EBD2}}
+@keyframes ed-puls{0%,100%{background:#FFFFFF}50%{background:#E4EBD2}}
+@media (prefers-reduced-motion: reduce){.ed-mark{-webkit-transition:none;transition:none}.ed-ansage.trommel,.ed-ansage.gewinn,.ed-preis.waehlbar{-webkit-animation:none;animation:none}.ed-konfetti{display:none}}
 </style>
 <script>
-/* Tombola: kein Speichern, keine Namen. ES5 für ältere Board-Browser. */
+/* Tombola als Schätzduell. Kein Speichern, keine Namen. ES5 für ältere Board-Browser. */
 document.addEventListener("DOMContentLoaded", function () {
-  var f = document.querySelector("[data-tombola]"); if (!f) return;
-  var rad = f.querySelector("[data-rad]"), ansage = f.querySelector("[data-ansage]"), knopf = f.querySelector("[data-ziehen]");
-  var konf = f.querySelector("[data-konfetti]"), segs = f.querySelectorAll(".ed-seg");
+  var f = document.querySelector("[data-duell]"); if (!f) return;
+  var FR = JSON.parse(f.querySelector("[data-fragen]").textContent);
+  var q = function (s) { return f.querySelector(s); };
+  var frageEl = q("[data-frage]"), ansage = q("[data-ansage]"), schritt = q("[data-schritt]"), auf = q("[data-aufloesen]");
+  var inA = q('[data-tipp="a"]'), inB = q('[data-tipp="b"]'), einh = f.querySelectorAll("[data-einheit]");
+  var mA = q('[data-mark="a"]'), mB = q('[data-mark="b"]'), mL = q('[data-mark="l"]');
+  var preise = f.querySelectorAll(".ed-preis");
   var ruhig = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var NAMEN = { monster: "Monster Energy", mate: "Club-Mate", fritz: "fritz-kola" };
-  var SPRUCH = {
-    monster: "Denk an den Richtwert: lieber teilen als allein austrinken.",
-    mate: "Eine Flasche liegt unter dem Richtwert, zwei nicht mehr.",
-    fritz: "Die kleinste Flasche, aber pro 100 ml mehr Koffein als die Mate."
-  };
-  var winkel = 0, gezogen = [], laeuft = false, ton = null;
+  var reihe = [], aktuell = null, gewonnen = 0, phase = "raten", ton = null, konf = null;
+  function zahl(t) { var s = String(t).replace(/[ ]/g, "").replace(",", "."); return s === "" || isNaN(s) ? null : Number(s); }
+  function de(x) { return String(Math.round(x * 10) / 10).replace(".", ","); }
   function sag(t, k) { ansage.className = "ed-ansage" + (k ? " " + k : ""); ansage.innerHTML = t; }
+  function mischen() { reihe = []; for (var i = 0; i < FR.length; i++) reihe.push(i); for (i = reihe.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = reihe[i]; reihe[i] = reihe[j]; reihe[j] = t; } }
+  function neueFrage() {
+    if (!reihe.length) mischen();
+    aktuell = FR[reihe.shift()];
+    frageEl.textContent = aktuell.f;
+    for (var i = 0; i < einh.length; i++) einh[i].textContent = aktuell.x;
+    inA.value = ""; inB.value = ""; inA.disabled = inB.disabled = false;
+    mA.className = "ed-mark ed-mark-a"; mB.className = "ed-mark ed-mark-b"; mL.className = "ed-mark ed-mark-l";
+    sag(""); auf.disabled = false; phase = "raten";
+  }
+  function audio() { try { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; ton = ton || new AC(); if (ton.resume) ton.resume(); return ton; } catch (e) { return null; } }
   function trommel(ms) {
+    var c = audio(); if (!c) return;
     try {
-      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-      ton = ton || new AC(); if (ton.resume) ton.resume();
-      var t0 = ton.currentTime, n = Math.floor(ms / 70);
+      var t0 = c.currentTime, n = Math.floor(ms / 70);
       for (var i = 0; i < n; i++) {
-        var o = ton.createOscillator(), g = ton.createGain();
+        var o = c.createOscillator(), g = c.createGain(), t = t0 + i * 0.07, v = 0.12 + 0.25 * (i / n);
         o.type = "triangle"; o.frequency.value = 90 + Math.random() * 30;
-        var t = t0 + i * 0.07, v = 0.15 + 0.25 * (i / n);
         g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
-        o.connect(g); g.connect(ton.destination); o.start(t); o.stop(t + 0.07);
+        o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.07);
       }
-      var b = ton.createOscillator(), bg = ton.createGain(), te = t0 + ms / 1000;
-      b.type = "sine"; b.frequency.value = 70; bg.gain.setValueAtTime(0.6, te); bg.gain.exponentialRampToValueAtTime(0.001, te + 0.5);
-      b.connect(bg); bg.connect(ton.destination); b.start(te); b.stop(te + 0.5);
     } catch (e) {}
   }
   function fanfare() {
+    var c = audio(); if (!c) return;
     try {
-      if (!ton) return; var t0 = ton.currentTime, nt = [523, 659, 784, 1047];
+      var t0 = c.currentTime, nt = [523, 659, 784, 1047];
       for (var i = 0; i < nt.length; i++) {
-        var o = ton.createOscillator(), g = ton.createGain(), t = t0 + i * 0.12;
+        var o = c.createOscillator(), g = c.createGain(), t = t0 + i * 0.12;
         o.type = "square"; o.frequency.value = nt[i]; g.gain.setValueAtTime(0.08, t); g.gain.exponentialRampToValueAtTime(0.001, t + (i === 3 ? 0.6 : 0.15));
-        o.connect(g); g.connect(ton.destination); o.start(t); o.stop(t + 0.7);
+        o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.7);
       }
     } catch (e) {}
   }
   function konfetti() {
-    if (ruhig) return; konf.innerHTML = "";
-    var farben = ["#7CD957", "#E8B33A", "#B2182B", "#1F6A19", "#2166AC", "#072311"];
-    for (var i = 0; i < 46; i++) {
-      var s = document.createElement("i"), a = Math.random() * Math.PI * 2, r = 160 + Math.random() * 220;
+    if (ruhig) return;
+    if (!konf) { konf = document.createElement("div"); konf.className = "ed-konfetti"; konf.setAttribute("aria-hidden", "true"); document.body.appendChild(konf); }
+    konf.innerHTML = "";
+    var farben = ["#7CD957", "#E8B33A", "#B2182B", "#1F6A19", "#2166AC", "#072311"], i;
+    for (i = 0; i < 60; i++) {
+      var s = document.createElement("i"), a = Math.random() * Math.PI * 2, r = 180 + Math.random() * 320;
       s.style.background = farben[i % farben.length];
-      s.setAttribute("data-z", "translate(" + Math.round(Math.cos(a) * r) + "px," + Math.round(Math.sin(a) * r - 60) + "px) rotate(" + Math.round(360 + Math.random() * 360) + "deg)");
+      s.setAttribute("data-z", "translate(" + Math.round(Math.cos(a) * r) + "px," + Math.round(Math.sin(a) * r - 80) + "px) rotate(" + Math.round(360 + Math.random() * 360) + "deg)");
       konf.appendChild(s);
     }
     void konf.offsetWidth;
     var st = konf.querySelectorAll("i");
     for (i = 0; i < st.length; i++) { st[i].style.transform = st[i].style.webkitTransform = st[i].getAttribute("data-z"); st[i].style.opacity = "0"; }
-    setTimeout(function () { konf.innerHTML = ""; }, 2200);
+    setTimeout(function () { konf.innerHTML = ""; }, 2000);
   }
-  function frei() {
-    var l = [];
-    for (var i = 0; i < segs.length; i++) if (gezogen.indexOf(segs[i].getAttribute("data-getraenk")) < 0) l.push(i);
-    return l;
-  }
-  function drehen() {
-    var l = frei(), idx = l[Math.floor(Math.random() * l.length)], g = segs[idx].getAttribute("data-getraenk");
-    /* Segment idx liegt bei idx*60 Grad; damit es oben unter dem Zeiger steht: Rad um -idx*60 drehen (plus Zufall im Segment). */
-    var ziel = (360 - idx * 60 + (Math.random() * 36 - 18)) % 360;
-    var aktuell = ((winkel % 360) + 360) % 360, plus = ziel - aktuell; if (plus < 0) plus += 360;
-    winkel += 5 * 360 + plus;
-    sag("Das Rad dreht sich …", "trommel");
-    var fertig = false;
-    function ende() {
-      if (fertig) return; fertig = true;
-      gezogen.push(g);
-      for (var i = 0; i < segs.length; i++) if (segs[i].getAttribute("data-getraenk") === g) segs[i].setAttribute("class", segs[i].getAttribute("class") + " weg");
-      var k = f.querySelector('[data-preis="' + g + '"]'); k.className += " gewonnen"; k.querySelector("small").textContent = "Gewinn " + gezogen.length;
-      fanfare(); konfetti();
-      sag("Gewinn " + gezogen.length + ": <b>" + NAMEN[g] + "</b>! " + SPRUCH[g], "gewinn");
-      laeuft = false;
-      if (gezogen.length < 3) { knopf.disabled = false; knopf.textContent = "Nächste Ziehung"; }
-      else { knopf.textContent = "Alles verlost"; }
+  function setze(m, wert, max, text) { m.style.left = (Math.max(0, Math.min(1, wert / max)) * 100) + "%"; if (text) m.textContent = text; m.className += " zeig"; }
+  function waehlbar(an) {
+    for (var i = 0; i < preise.length; i++) {
+      var frei = preise[i].className.indexOf("gewonnen") < 0;
+      preise[i].disabled = !(an && frei);
+      preise[i].className = preise[i].className.replace(/ waehlbar/g, "") + (an && frei ? " waehlbar" : "");
     }
-    if (ruhig) { rad.style.transform = rad.style.webkitTransform = "rotate(" + winkel + "deg)"; ende(); return; }
-    rad.className = "ed-rad dreht";
-    rad.style.transform = rad.style.webkitTransform = "rotate(" + winkel + "deg)";
-    rad.addEventListener("transitionend", ende); rad.addEventListener("webkitTransitionEnd", ende);
-    setTimeout(ende, 4600);
   }
-  knopf.addEventListener("click", function () {
-    if (laeuft || gezogen.length >= 3) return; laeuft = true; knopf.disabled = true;
-    var nr = gezogen.length + 1;
-    sag("Ziehung " + nr + ": Zieh jetzt ein Los aus der Trommel und lies den Namen laut vor!", "trommel");
-    var ms = ruhig ? 400 : 2800; trommel(ms);
-    setTimeout(drehen, ms);
+  auf.addEventListener("click", function () {
+    if (phase !== "raten") return;
+    var a = zahl(inA.value), b = zahl(inB.value);
+    if (a === null || b === null) { sag("Erst beide Schätzungen eintragen, als Zahl."); return; }
+    phase = "warten"; auf.disabled = true; inA.disabled = inB.disabled = true;
+    var L = aktuell.a, max = Math.max(L, a, b) * 1.15 || 1;
+    mA.style.left = mB.style.left = mL.style.left = "0%";
+    void mA.offsetWidth;
+    setze(mA, a, max); setze(mB, b, max);
+    sag("Und die richtige Antwort ist …", "trommel"); trommel(ruhig ? 300 : 1800);
+    setTimeout(function () {
+      setze(mL, L, max, de(L) + " " + aktuell.x);
+      var dA = Math.abs(a - L), dB = Math.abs(b - L);
+      if (dA === dB) {
+        sag("<b>" + de(L) + " " + aktuell.x + "</b>. Gleich nah dran! Stechfrage: Tippt auf <b>Andere Frage</b>.", "gewinn");
+        phase = "raten"; auf.disabled = true; return;
+      }
+      var w = dA < dB ? "A" : "B";
+      fanfare(); konfetti();
+      sag("<b>" + de(L) + " " + aktuell.x + "</b>. " + aktuell.e + " <b>Los " + w + " gewinnt!</b> Tippe rechts dein Getränk an.", "gewinn");
+      schritt.innerHTML = "<b>Los " + w + "</b> sucht sich ein Getränk aus. Das andere Los kommt zurück in die Trommel.";
+      phase = "wahl"; waehlbar(true);
+    }, ruhig ? 300 : 1900);
   });
-  f.querySelector("[data-neu]").addEventListener("click", function () {
-    if (laeuft) return; gezogen = []; winkel = 0;
-    rad.className = "ed-rad"; rad.style.transform = rad.style.webkitTransform = "rotate(0deg)";
-    for (var i = 0; i < segs.length; i++) segs[i].setAttribute("class", segs[i].getAttribute("class").replace(/ weg/g, ""));
-    var k = f.querySelectorAll(".ed-preis");
-    for (i = 0; i < k.length; i++) { k[i].className = "ed-preis"; k[i].querySelector("small").textContent = "noch im Topf"; }
-    knopf.disabled = false; knopf.textContent = "Ziehung starten";
-    sag("Wer zieht das erste Los? Tippe auf <b>Ziehung starten</b>.");
+  for (var i = 0; i < preise.length; i++) preise[i].addEventListener("click", function () {
+    if (phase !== "wahl" || this.className.indexOf("gewonnen") >= 0) return;
+    gewonnen++;
+    this.className = "ed-preis gewonnen"; this.querySelector("small").textContent = "Gewinn " + gewonnen;
+    waehlbar(false);
+    if (gewonnen >= 3) {
+      phase = "ende"; schritt.innerHTML = "<b>Alles verlost.</b> Danke fürs Mitmachen! Getrunken wird zu Hause.";
+      sag("Glückwunsch an alle drei!", "gewinn"); fanfare(); konfetti(); return;
+    }
+    var rest = [];
+    for (var j = 0; j < preise.length; j++) if (preise[j].className.indexOf("gewonnen") < 0) rest.push(NAMEN[preise[j].getAttribute("data-preis")]);
+    schritt.innerHTML = "<b>Duell " + (gewonnen + 1) + ".</b> Zieht zwei neue Lose. Noch im Topf: " + rest.join(" und ") + ".";
+    neueFrage();
   });
+  q("[data-andere]").addEventListener("click", function () { if (phase === "raten" || phase === "warten") { phase = "raten"; neueFrage(); } });
+  q("[data-neu]").addEventListener("click", function () {
+    gewonnen = 0; mischen();
+    for (var k = 0; k < preise.length; k++) { preise[k].className = "ed-preis"; preise[k].querySelector("small").textContent = "noch im Topf"; }
+    waehlbar(false);
+    schritt.innerHTML = "<b>Duell 1.</b> Zieht zwei Lose aus der Trommel. Die beiden kommen nach vorn.";
+    neueFrage();
+  });
+  mischen(); neueFrage();
 });
 </script>
 """
