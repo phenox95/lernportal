@@ -2289,3 +2289,28 @@ html { scroll-padding-top: 4rem; }
   #n-archiv li + li { margin-top: 0; border-top: 1px solid var(--color-rule); }
   #n-archiv a { padding: 0.8rem 0; }
 }
+
+/* 44  22.12.: Jeder Eintrag einer Liste ist am Handy eine eigene Karte (Felix: „Man könnte denke, dass wäre einfach ein Block
+   und alles würde zusammengehören“). Innen eng (Titel und Zusatzzeile gehören zusammen), dazwischen Papier. */
+@media screen and (max-width: 40em) {
+  .themen li, .einstieg .tfliste li, .mat-liste li, .sd-liste li, .sd-reihe li, .bg-eintrag, #n-archiv li, .st-material li, .st-begriffe li, .kal-g-karte,
+  .n-monat .meldung, #fach-aktuell-liste .meldung, .sx-meldung, .lab-g-karte, .su-g-wahl, .sx-karte { border: 1px solid var(--color-rule); }
+  .themen li, .einstieg .tfliste li, .mat-liste li, .sd-liste li, .sd-reihe li, .bg-eintrag, #n-archiv li, .st-material li,
+  .n-monat .meldung, #fach-aktuell-liste .meldung, .sx-meldung { margin: 0 0 0.75rem; background: var(--color-paper-2); }
+  .themen li + li, .einstieg .tfliste li + li, .mat-liste li + li, #n-archiv li + li, .bg-eintrag + .bg-eintrag,
+  .n-monat .meldung + .meldung, #fach-aktuell-liste .meldung + .meldung, .sx-meldung:first-child { margin-top: 0; border: 1px solid var(--color-rule); }
+  .themen .zeile, .mat-zeile, #n-archiv a { padding: 0.85rem var(--space-md); }
+  .einstieg .tfliste a { padding: 0.4rem var(--space-md); }
+  .sd-liste li, .sd-reihe li, .st-material li { padding: 0.85rem var(--space-md); }
+  .bg-eintrag { padding: 0.9rem var(--space-md); }
+  .bg-ueben-an .bg-eintrag.zu .bg-erkl { background: var(--color-paper-3); }
+  .sd-reihe li.jetzt { background: var(--color-paper-3); }
+  .n-monat .meldung, #fach-aktuell-liste .meldung { padding: 1rem var(--space-md) 0.35rem; }
+  .sx-meldung { padding: 1rem var(--space-md); }
+  .themen .zeile-text, .mat-meta, .sd-liste li > .klein { margin-top: 0.15rem; }
+  .themen .zeile-titel, .mat-titel { line-height: 1.25; }
+  .st-begriffe, .sx-karten, .lab-g-liste { grid-gap: 0.75rem; }
+  .su-g-wahl, .kal-g-karte { margin-bottom: 0.75rem; }
+  .kal-g-karte { border-left: 4px solid var(--fach); }
+  .mat-liste, .sd-liste, .sd-reihe { padding-top: 0.75rem; }
+}
