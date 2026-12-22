@@ -173,7 +173,7 @@ def los(setze, ende, namen=None):
         json.dump(namen() if namen else {}, open(os.path.join(AUS, "pos.json"), "w"), ensure_ascii=False, indent=1)
         return
     bis = F0 if MODUS == "test" else min(F1, ende)
-    folge = range(F0, bis + 1)
+    folge = range(F0, bis + 1, int(os.environ.get("SCHRITT", "1")))     # SCHRITT=12: nur jedes 12. Bild (Kontaktbogen)
     if os.environ.get("RUECKWAERTS"):
         folge = reversed(folge)
     for f in folge:
