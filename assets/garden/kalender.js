@@ -138,10 +138,12 @@
 
   function listeZeichnen() {
     var box = $("kal-liste"); box.innerHTML = "";
+    if (window.gardenReihe) window.gardenReihe(box, 4, "Einträge");
     if (!gruppe) return;
     var l = daten.eintraege.filter(function (e) { return e.gruppe === gruppe.id && ausIso(e.datum) && e.datum <= iso(heute); }).sort(function (a, b) { return a.datum < b.datum ? 1 : -1; });
     if (!l.length) { box.appendChild(neu("p", "", "Für " + gruppe.klasse + " " + gruppe.fach + " ist noch nichts eingetragen.")); return; }
     l.forEach(function (e) { box.appendChild(karte(e, ausIso(e.datum))); });
+    if (window.gardenReihe) window.gardenReihe(box, 4, "Einträge");
   }
 
   function alles() {

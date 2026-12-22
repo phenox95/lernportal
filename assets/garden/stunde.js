@@ -6,6 +6,11 @@
   var uebersicht = document.getElementById("alle");
   if (!uebersicht) return;
   var stunden = document.querySelectorAll(".sd-stunde");
+  /* Am Handy: zuerst Präsentation und Material, der Rest als Überschriften (garden.js) */
+  if (window.gardenKlapp) {
+    window.gardenKlapp(document.querySelectorAll(".sd-stunde .titel + .st-zwei > div:not(:first-child), .sd-stunde .st-zwei:not(:nth-child(2)) > div"), "h2");
+    window.gardenLang(document.querySelectorAll(".sd-stunde .lead"));
+  }
   var titel0 = document.title;
   var fachWort = { b: "bio", g: "geo" };
 
