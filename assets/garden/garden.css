@@ -1243,7 +1243,7 @@ a.kachel:hover { border: 0; padding: var(--space-md) var(--space-md) var(--space
 .kal-g-l.ferien { background: var(--color-paper-3); }
 .kal-g-l.frei { border: 2px dashed var(--color-paper-3); }
 .kal-g-tag h2 { margin-bottom: var(--space-sm); }
-.kal-g-karte { margin: 0 0 var(--space-sm); padding: var(--space-sm) var(--space-md); background: var(--color-paper-2); border-left: 4px solid var(--fach); }
+.kal-g-karte { margin: 0 0 var(--space-sm); padding: var(--space-sm) var(--space-md); background: var(--color-paper-2); }
 .kal-g-karte h3 { margin: var(--space-xs) 0 0; font-size: 1.2rem; }
 .kal-g-karte p { margin: 0; }
 .kal-g-datum { font-size: var(--text-sm); color: var(--color-muted); }
@@ -1251,7 +1251,7 @@ a.kachel:hover { border: 0; padding: var(--space-md) var(--space-md) var(--space
 .kal-g-liste { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: 0 var(--space-lg); max-width: 64rem; }
 @media (min-width: 52em) { .kal-g-liste { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .kal-g-frei-text { font-weight: 400; color: var(--color-muted); }
-@media (max-width: 30em) { .kal-g-frei-text { font-size: 0.7rem; } }
+@media (max-width: 30em) { .kal-g-frei-text { font-size: 0.75rem; } }
 
 /* 28 Suchsel (18.12.): Vorlage suchsel/ und assets/js/suchsel.js im Portal. Gefunden = Fläche + ✓ in der Liste */
 .su-g-filter { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; }
@@ -2311,6 +2311,5 @@ html { scroll-padding-top: 4rem; }
   .themen .zeile-titel, .mat-titel { line-height: 1.25; }
   .st-begriffe, .sx-karten, .lab-g-liste { grid-gap: 0.75rem; }
   .su-g-wahl, .kal-g-karte { margin-bottom: 0.75rem; }
-  .kal-g-karte { border-left: 4px solid var(--fach); }
   .mat-liste, .sd-liste, .sd-reihe { padding-top: 0.75rem; }
 }
