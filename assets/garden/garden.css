@@ -2276,8 +2276,8 @@ html { scroll-padding-top: 4rem; }
   .f-karten { grid-gap: var(--space-xl); }
 
   /* Ablauf einer Stunde: Zeit links, Text daneben in voller Breite */
-  .st-ablauf li, .lk-ablauf li { grid-template-columns: 4.75rem minmax(0, 1fr); grid-gap: 0.25rem var(--space-sm); padding: 0.9rem 0; }
-  .st-ablauf .st-min { grid-row: 1 / span 2; }
+  .st-ablauf li, .lk-ablauf li { grid-template-columns: 5.75rem minmax(0, 1fr); grid-gap: 0.25rem var(--space-sm); padding: 0.9rem 0; }
+  .st-ablauf .st-min { grid-row: 1 / span 2; white-space: nowrap; }
   .st-phase, .st-was { grid-column: 2; }
 
   .fuss li { margin-bottom: 0.75rem; }
