@@ -49,6 +49,7 @@
   /* Filter der Übersicht */
   var filter = document.getElementById("sd-filter"), fach = document.getElementById("sd-fach"), klasse = document.getElementById("sd-klasse"),
       praes = document.getElementById("sd-praes"), zahl = document.getElementById("sd-zahl"), gruppen = document.querySelectorAll(".sd-gruppe");
+  if (window.gardenKlapp) window.gardenKlapp(gruppen, "h3", ".sd-liste li");
   function filtern() {
     var f = fach.value, k = klasse.value, nurP = praes.getAttribute("aria-pressed") === "true", n = 0;
     for (var i = 0; i < gruppen.length; i++) {
@@ -59,8 +60,10 @@
         zeilen[j].hidden = !z; if (z) sichtbar++;
       }
       g.hidden = !sichtbar; n += sichtbar;
+      if (window.gardenKlapp) window.gardenKlapp.zahl(g, sichtbar);
     }
     zahl.textContent = n === 1 ? "1 Stunde" : n + " Stunden";
+    if (window.gardenKlapp) window.gardenKlapp.filter(gruppen, !!k);
   }
   if (filter) {
     filter.hidden = false;

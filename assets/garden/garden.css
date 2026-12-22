@@ -2062,3 +2062,109 @@ html { scroll-padding-top: 4rem; }
 @media (max-width: 40em) { .bfilm-name[data-seite="oben-weit"] b { -webkit-transform: translate(-50%, -150%); transform: translate(-50%, -150%); } }
 /* 41  Übersicht filme/: Startbild über dem Titel der Karte */
 .fi-liste img { display: block; width: 100%; height: auto; margin: 0 0 var(--space-sm); background: var(--color-weltraum); }
+
+/* 42  22.12.: Handy kompakt (Felix: „Ich finde die Seiten sehr lang“). Kleinere Titel, engere Abstände, dichtere Listen.
+   Lange Listen und Schaustücke beginnen geschlossen (garden.js gardenKlapp). Fließtext bleibt 18 px, Tippflächen mindestens 44 px.
+   Gilt nur am Bildschirm bis 40em, nicht für Präsentationen. Zum Zurücknehmen nur diesen Abschnitt löschen. */
+.klapp-knopf, .klapp-zahl, .n-mehr, .nur-handy { display: none; }
+@media screen and (max-width: 40em) {
+  body:not(.pr-body) { --text-section: 1.5rem; --text-title: 1.25rem; --text-lead: 1.1875rem;
+    --space-lg: 1.125rem; --space-xl: 1.5rem; --space-2xl: 2rem; --space-3xl: 2.5rem; }
+  .nur-handy { display: inline; }
+
+  /* Seitenköpfe und Abschnitte */
+  .titel h1 { font-size: 2rem; }
+  .titel .lead { margin-top: var(--space-xs) !important; }
+  .fach-hero-innen { padding-top: var(--space-md); padding-bottom: var(--space-md); grid-gap: var(--space-sm); }
+  .fach-hero h1 { font-size: 2.5rem; margin-bottom: var(--space-xs); }
+  .fach-hero-bild img { height: 10rem; }
+  .abschnitt-kopf { grid-gap: var(--space-xs); margin-bottom: var(--space-md); }
+  .einstieg h2 { padding-top: var(--space-md); }
+  .einstieg .tfliste { margin: var(--space-xs) 0; }
+  .einstieg .tfliste li + li, .zeilen li + li, .mat-liste li + li { margin-top: 0; }
+  .einstieg .tfliste a { min-height: 2.75rem; padding: 0.25rem 0; }
+  .sx-start .einstieg { padding-bottom: var(--space-md); }
+  .sx-karte { padding: var(--space-xs) var(--space-sm); }
+  .sx-karte-titel { margin: 0; font-size: 1.1875rem; }
+  .sx-impuls-band, .sx-band { padding: var(--space-xl) 0; }
+  .fuss { padding: var(--space-xl) 0; }
+  .fuss .rahmen { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-gap: var(--space-md); }
+  .fuss .rahmen > div { grid-column: 1 / -1; }
+
+  /* Filter: Auswahlfelder nebeneinander */
+  .filter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-gap: var(--space-sm); margin-bottom: var(--space-sm); }
+  .filter > * { grid-column: 1 / -1; }
+  .filter > .filter-feld { grid-column: auto; min-width: 0; max-width: none; margin: 0; }
+  .filter > .filter-feld:first-child:nth-last-child(n+4), .filter > .bg-suche, .filter > .sd-knopf-feld { grid-column: 1 / -1; }
+  .filter-feld label { margin-bottom: 0.15rem; }
+
+  /* Themenfelder der Fachseiten */
+  .themen .zeile { min-height: 2.75rem; padding: 0.5rem 0; }
+  .themen .zeile-titel { display: block; font-size: 1.1875rem; }
+  .themen .zeile-text { margin-top: 0; font-size: var(--text-sm); line-height: 1.4; color: var(--color-muted); }
+  .themen .zeile-info { display: none; }
+
+  /* Einklappen: ganze Kopfzeile ist die Tippfläche */
+  .klapp.zu > *:not(.klapp-kopf) { display: none !important; }
+  .klapp-kopf { position: relative; }
+  .klapp-titel { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
+  .klapp-zahl { display: block; margin-left: auto; padding-left: var(--space-sm); font-family: var(--font-body); font-weight: 400; letter-spacing: 0; color: var(--color-muted); }
+  .klapp-knopf { display: block; -webkit-flex: none; flex: none; width: 1.5rem; height: 1.5rem; margin-left: auto; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+  .klapp-zahl + .klapp-knopf, .mat-zahl + .klapp-knopf { margin-left: var(--space-sm); }
+  .klapp-knopf::before { content: ""; display: block; width: 0.6rem; height: 0.6rem; margin: 0.55rem auto 0; border: solid currentColor; border-width: 2px 0 0 2px; -webkit-transform: rotate(45deg); transform: rotate(45deg); }
+  .klapp.zu > .klapp-kopf .klapp-knopf::before { margin-top: 0.3rem; -webkit-transform: rotate(225deg); transform: rotate(225deg); }
+  .klapp-knopf::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+  .klapp-kopf a { position: relative; z-index: 1; }
+  .klapp-knopf:focus-visible { outline: 0; }
+  .klapp-knopf:focus-visible::after { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+
+  /* Schaustücke der Fachseiten */
+  .fach-bio > .abschnitt, .fach-geo > .abschnitt { padding-top: var(--space-lg); padding-bottom: var(--space-lg); }
+  .fach-bio > .band, .fach-geo > .band { margin-top: 0; padding: var(--space-lg) 0; }
+  .reise { padding-top: var(--space-lg); }
+  .reise-kopf { padding-bottom: var(--space-lg); }
+  .klapp.zu > .abschnitt-kopf { margin-bottom: 0; }
+  .reise.js .reise-spur { height: 380vh; }
+
+  /* Materialliste, Stunden, Begriffe */
+  .mat-fach { margin-top: var(--space-sm); }
+  .mat-feld { margin-top: 0; }
+  .mat-feld-kopf { min-height: 2.75rem; margin: 0; padding: 0.35rem 0; font-size: 1.1875rem; }
+  .mat-zeile { min-height: 2.75rem; padding: 0.4rem 0; line-height: 1.35; }
+  .mat-meta { margin-top: 0; }
+  .sd-gruppen { grid-gap: 0; }
+  .sd-gruppe h3 { min-height: 2.75rem; margin: 0; padding: 0.35rem 0; -webkit-flex-wrap: nowrap; flex-wrap: nowrap; border-bottom-width: 1px; font-size: 1.125rem; }
+  .sd-fach { -webkit-flex: none; flex: none; font-size: 0.8125rem; }
+  .sd-liste { padding-bottom: var(--space-md); }
+  .sd-liste li { line-height: 1.35; }
+  .bg-werkzeug { padding-top: var(--space-md); }
+  .bg-treffer { min-height: 0; margin: 0 0 var(--space-xs); }
+  .bg-ansicht { margin: 0; }
+  .bg-gruppe { padding: 0; border-top-width: 1px; }
+  .bg-bu { font-size: 1.5rem; min-height: 2.75rem; }
+  .bg-eintrag { padding: 0.4rem 0; }
+  .bg-wort { font-size: 1.1875rem; }
+  .bg-silben { display: inline; margin-left: 0.5em; }
+  .bg-erkl { margin: 0; line-height: 1.4; }
+  .bg-tf-kopf { padding: var(--space-xs) 0; }
+  .bg-tf-kopf .sym, .bg-tf-zahl { display: none; }
+  .bg-tf-nr { margin: 0; }
+  .bg-tf { margin: 0; font-size: 1.1875rem; }
+  .bg-leiste-thema .sym { display: inline-block; }
+  .bg-ueben-wahl { position: relative; z-index: 1; }
+  .js-bg .klapp.zu .bg-ueben-wahl { display: none; }
+  .bg-ueben-wahl .knopf { margin: var(--space-xs) var(--space-md) 0 0; }
+
+  /* Meldungen: Bild klein neben Titel und Text */
+  .meldung, .meldung.mit-bild, .meldung.gross.mit-bild { display: block; overflow: hidden; padding: var(--space-sm) 0; }
+  .meldung.mit-bild > .n-bild { float: right; width: 5.5rem; margin: 0.25rem 0 var(--space-xs) var(--space-sm); }
+  .meldung .n-titel { font-size: 1.1875rem; }
+  .meldung.gross .n-titel { font-size: 1.5rem; }
+  .n-meta { margin-bottom: 0.15rem; line-height: 1.35; }
+  .n-meta > * { margin-right: var(--space-sm); }
+  .n-text { line-height: 1.45; }
+  .meldung.kurz .n-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 0; }
+  .meldung.kurz .n-art-erkl, .meldung.kurz .n-dazu, .meldung.kurz .n-tags { display: none; }
+  .n-mehr { display: inline-block; min-height: 2.75rem; padding: 0 var(--space-md) 0 0; border: 0; background: none; color: var(--color-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+  .n-monat-kopf { min-height: 2.75rem; margin: 0; padding: 0.35rem 0; font-size: 1.25rem; }
+}

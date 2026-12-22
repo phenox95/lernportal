@@ -9,6 +9,9 @@
   var f = { fach: document.getElementById("f-fach"), klasse: document.getElementById("f-klasse"), art: document.getElementById("f-art") };
   var text = document.getElementById("f-text"), zahl = document.getElementById("f-zahl"), leer = document.getElementById("f-leer");
   var feld = "", feldBox = document.getElementById("f-feld"), feldName = document.getElementById("f-feld-name"), feldWeg = document.getElementById("f-feld-weg");
+  /* Am Handy sind die Themenfelder zuerst geschlossen (garden.js) */
+  if (window.gardenKlapp) window.gardenKlapp(felder, ".mat-feld-kopf");
+  if (window.gardenMeldungen) window.gardenMeldungen(document.querySelectorAll("#fach-aktuell-liste .meldung"));
   function filtern() {
     var n = 0, i, w = text.value.toLowerCase().replace(/^\s+|\s+$/g, "");
     for (i = 0; i < zeilen.length; i++) {
@@ -37,6 +40,7 @@
     zahl.textContent = gezeigt + " von " + zeilen.length + " Seiten";
     leer.hidden = gezeigt > 0;
     feldBox.hidden = !feld;
+    if (window.gardenKlapp) window.gardenKlapp.filter(felder, !!(feld || w || f.klasse.value || f.art.value));
   }
   text.addEventListener("input", filtern);
   for (var k in f) if (f.hasOwnProperty(k)) f[k].addEventListener("change", filtern);

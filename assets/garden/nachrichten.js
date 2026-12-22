@@ -5,6 +5,11 @@
   if (!liste) return;
   var fach = document.getElementById("n-fach"), art = document.getElementById("n-art"), zahl = document.getElementById("n-zahl");
   var meldungen = liste.querySelectorAll(".meldung"), monate = liste.querySelectorAll(".n-monat");
+  if (window.gardenKlapp) {
+    window.gardenKlapp(monate, ".n-monat-kopf", ".meldung");
+    window.gardenKlapp.oeffnen(monate[0]);
+    window.gardenMeldungen(meldungen);
+  }
   function filtern() {
     var n = 0, i;
     for (i = 0; i < meldungen.length; i++) {
@@ -17,8 +22,10 @@
       var s = monate[i].querySelectorAll(".meldung"), v = 0;
       for (var j = 0; j < s.length; j++) if (!s[j].hidden) v++;
       monate[i].hidden = v === 0;
+      if (window.gardenKlapp) window.gardenKlapp.zahl(monate[i], v);
     }
     zahl.textContent = n + " von " + meldungen.length + " Meldungen";
+    if (window.gardenKlapp) window.gardenKlapp.filter(monate, !!(fach.value || art.value));
   }
   fach.addEventListener("change", filtern);
   art.addEventListener("change", filtern);

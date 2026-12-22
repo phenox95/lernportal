@@ -628,7 +628,8 @@
       /* Themenfelder */
       $("fach-themen").innerHTML = felder.map(function (t) {
         var n = liste.filter(function (p) { return p.themenfeld === t.nr; }).length, fid = k + "-" + t.nr;
-        var kopf = '<span class="zeile-kopf">' + symbol(t.icon) + '<span><span class="zeile-titel">' + e(titel(t.titel)) + '</span><span class="zeile-text">Klasse ' + e(t.klassen) + "</span></span></span>";
+        var kopf = '<span class="zeile-kopf">' + symbol(t.icon) + '<span><span class="zeile-titel">' + e(titel(t.titel)) + '</span><span class="zeile-text">Klasse ' + e(t.klassen) +
+          '<span class="nur-handy"> · ' + (n ? n + " Material" + (n === 1 ? "" : "ien") : "noch keine Materialien") + "</span></span></span></span>";
         var info = '<span class="zeile-info">' + (n ? n + " Material" + (n === 1 ? "" : "ien") : "Noch keine Materialien") + "</span>";
         return n ? '<li><a class="zeile" href="#feld-' + k + "-" + String(t.nr).replace(".", "-") + '" data-feld="' + e(fid) + '">' + kopf + info + "</a></li>"
           : '<li><span class="zeile">' + kopf + info + "</span></li>";
