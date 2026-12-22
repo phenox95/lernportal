@@ -2,6 +2,7 @@
    1. Lesemodus vor dem ersten Zeichnen setzen (Skript im <head>, ohne defer).
    2. Menü und Lesemodus-Feld auf- und zuklappen (Esc schließt).
    3. Fachseite: In der Maßstabsleiste die Stufe markieren, die gerade zu sehen ist.
+   3b. Am Handy lange Abschnitte einklappen (gardenKlapp, CSS Abschnitt 42).
    4. bausteine.js nachladen: Vorlesen, Leselineal, Hilfen auf Abruf.
    Speichert nur im Browser (localStorage), sendet nichts. Ohne JavaScript bleibt
    jede Seite vollständig lesbar; es fehlen nur Lesemodus und Markierung. */
@@ -213,7 +214,99 @@
       }
     }
   }
-  function bauen() { seitenfach(); kopfzeile(); bildquellen(); felder(); lesemodus(); leiste(); nachladen(); window.gardenMerken(); }
+
+  /* Einklappen am Handy (22.12., Felix: Seiten zu lang). Die Knöpfe stehen immer im Code, sichtbar und wirksam sind sie nur
+     in schmalen Fenstern (CSS Abschnitt 42). Am Rechner, am Board und im Druck bleibt alles offen. */
+  function klappKnopf(name) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "klapp-knopf";
+    b.setAttribute("aria-label", name + ": zeigen oder verbergen");
+    return b;
+  }
+  function klappSetzen(box, auf) {
+    var b = box.querySelector(".klapp-knopf");
+    if (!b) return;
+    box.classList.toggle("zu", !auf);
+    b.setAttribute("aria-expanded", auf ? "true" : "false");
+  }
+  /* Zeichnungen und Regler messen ihre Breite neu, sobald sie zu sehen sind */
+  function neuMessen() {
+    var ev = document.createEvent("Event"); ev.initEvent("resize", false, false); window.dispatchEvent(ev);
+  }
+  var gardenKlapp = window.gardenKlapp = function (boxen, kopfWahl, zaehlWahl) {
+    Array.prototype.forEach.call(boxen, function (box) {
+      if (box.className.indexOf("klapp ") >= 0) return;
+      var kopf = box.querySelector(kopfWahl);
+      if (!kopf) return;
+      var h = /^H\d$/.test(kopf.tagName) ? kopf : kopf.querySelector("h2, h3"), b = klappKnopf(h.textContent.replace(/\s+/g, " ").trim());
+      if (zaehlWahl) {
+        var z = document.createElement("span");
+        z.className = "klapp-zahl klein"; z.textContent = box.querySelectorAll(zaehlWahl).length;
+        h.appendChild(z);
+      }
+      kopf.classList.add("klapp-kopf"); h.classList.add("klapp-titel");
+      h.appendChild(b);
+      box.className = "klapp " + box.className;
+      klappSetzen(box, false);
+      b.addEventListener("click", function () {
+        var auf = box.classList.contains("zu");
+        klappSetzen(box, auf);
+        if (auf) neuMessen();
+      });
+    });
+  };
+  gardenKlapp.oeffnen = function (box) { if (box) klappSetzen(box, true); };
+  /* Bei Suche oder Filter alle Gruppen öffnen, danach wieder schließen */
+  gardenKlapp.filter = function (boxen, aktiv) {
+    if (!boxen.length || (!aktiv && !boxen[0].gardenGefiltert)) return;
+    boxen[0].gardenGefiltert = aktiv;
+    Array.prototype.forEach.call(boxen, function (b) { klappSetzen(b, aktiv); });
+  };
+  gardenKlapp.zahl = function (box, n) { var z = box.querySelector(".klapp-zahl"); if (z) z.textContent = n; };
+  /* Ein Link auf eine Stelle in einem geschlossenen Abschnitt öffnet ihn */
+  gardenKlapp.ziel = function (hash) {
+    var id = "", el;
+    try { id = decodeURIComponent(String(hash || "").replace(/^#/, "")); } catch (x) { return null; }
+    el = id && document.getElementById(id);
+    for (var k = el; k && k.classList; k = k.parentNode) if (k.classList.contains("zu")) { klappSetzen(k, true); neuMessen(); }
+    return el || null;
+  };
+  /* Meldungen: am Handy zuerst Titel und 2 Zeilen, der Rest auf Tipp */
+  window.gardenMeldungen = function (boxen) {
+    Array.prototype.forEach.call(boxen, function (m) {
+      var t = m.querySelector(".n-titel");
+      if (!t || m.querySelector(".n-mehr")) return;
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "n-mehr klein"; b.textContent = "Mehr";
+      b.setAttribute("aria-expanded", "false");
+      b.setAttribute("aria-label", "Mehr zu: " + t.textContent);
+      m.classList.add("kurz");
+      m.appendChild(b);
+      b.addEventListener("click", function () {
+        var auf = m.classList.contains("kurz");
+        m.classList.toggle("kurz", !auf);
+        b.textContent = auf ? "Weniger" : "Mehr";
+        b.setAttribute("aria-expanded", auf ? "true" : "false");
+        b.setAttribute("aria-label", (auf ? "Weniger zu: " : "Mehr zu: ") + t.textContent);
+      });
+    });
+  };
+  /* Fachseiten: die Schaustücke (Lineal, Mitose, Filme, Insel) beginnen am Handy geschlossen */
+  function schaustuecke() {
+    if (document.body.getAttribute("data-live") === "fach") {
+      var s = document.querySelectorAll("main > .reise, main > .abschnitt, main > .band > .rahmen");
+      gardenKlapp(Array.prototype.filter.call(s, function (x) {
+        return x.id !== "liste" && x.id !== "fach-aktuell" && !x.querySelector("#fach-themen");
+      }), ".reise-kopf, .abschnitt-kopf");
+    }
+    document.addEventListener("click", function (ev) {
+      var a = ev.target.closest ? ev.target.closest("a[href^='#']") : null;
+      if (a) gardenKlapp.ziel(a.getAttribute("href"));
+    });
+    window.addEventListener("hashchange", function () { gardenKlapp.ziel(location.hash); });
+    if (location.hash) { var z = gardenKlapp.ziel(location.hash); if (z) z.scrollIntoView(); }
+  }
+  function bauen() { seitenfach(); kopfzeile(); bildquellen(); schaustuecke(); felder(); lesemodus(); leiste(); nachladen(); window.gardenMerken(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bauen);
   else bauen();
 })();

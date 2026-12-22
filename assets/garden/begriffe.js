@@ -14,6 +14,12 @@
   function norm(t) { return t.toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss"); }
   for (var i = 0; i < eintraege.length; i++) texte.push(norm(eintraege[i].querySelector(".bg-wort-knopf").textContent + " " + eintraege[i].querySelector(".bg-erkl").textContent));
 
+  if (window.gardenKlapp) {
+    window.gardenKlapp(gruppen, ".bg-bu, .bg-tf-kopf", ".bg-eintrag");
+    var amZiel = window.gardenKlapp.ziel(location.hash);
+    if (amZiel) amZiel.scrollIntoView();
+  }
+
   function filtern() {
     var q = norm(suche.value.trim()), k = klasse.value, n = 0;
     for (var i = 0; i < eintraege.length; i++) {
@@ -25,13 +31,15 @@
       if (ok && (el.parentNode.parentNode.parentNode.id === "bg-thema") === thema()) n++;
     }
     for (i = 0; i < gruppen.length; i++) {
-      var sichtbar = gruppen[i].querySelectorAll(".bg-eintrag:not([hidden])").length > 0;
+      var anzahl = gruppen[i].querySelectorAll(".bg-eintrag:not([hidden])").length, sichtbar = anzahl > 0;
       gruppen[i].hidden = !sichtbar;
+      if (window.gardenKlapp) window.gardenKlapp.zahl(gruppen[i], anzahl);
       var a = document.querySelector('.bg-leiste a[data-bu="' + gruppen[i].id.slice(2) + '"]');
       if (a) { a.className = sichtbar ? "" : "leer"; if (sichtbar) a.removeAttribute("aria-disabled"); else a.setAttribute("aria-disabled", "true"); }
     }
     nichts.hidden = n > 0;
     treffer.textContent = (!q && !k && !fach) ? "" : n + (n === 1 ? " Begriff" : " Begriffe") + " gefunden";
+    if (window.gardenKlapp) window.gardenKlapp.filter(gruppen, !!q);
   }
   suche.addEventListener("input", filtern);
   klasse.addEventListener("change", filtern);
