@@ -291,6 +291,43 @@
       });
     });
   };
+  /* Lange Einleitungen: am Handy 2 Zeilen und „Mehr“ (CSS Abschnitt 43) */
+  var gardenLang = window.gardenLang = function (texte) {
+    Array.prototype.forEach.call(texte, function (p) {
+      if (!p || p.textContent.length < 100 || p.classList.contains("text-lang")) return;
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "text-mehr klein"; b.textContent = "Mehr lesen";
+      b.setAttribute("aria-expanded", "false");
+      p.classList.add("text-lang", "gekuerzt");
+      p.parentNode.insertBefore(b, p.nextSibling);
+      function setzen(auf) {
+        p.classList.toggle("gekuerzt", !auf);
+        b.textContent = auf ? "Weniger" : "Mehr lesen";
+        b.setAttribute("aria-expanded", auf ? "true" : "false");
+      }
+      b.addEventListener("click", function () { setzen(p.classList.contains("gekuerzt")); });
+      p.addEventListener("focusin", function () { setzen(true); });
+    });
+  };
+  /* Lange Reihen gleicher Einträge: am Handy zuerst n, der Rest auf Tipp. Neu aufrufen, wenn sich die Liste ändert. */
+  var gardenReihe = window.gardenReihe = function (liste, n, was) {
+    if (!liste) return;
+    var alt = liste.nextSibling;
+    if (alt && alt.className === "reihe-mehr") alt.parentNode.removeChild(alt);
+    liste.classList.remove("reihe-kurz");
+    var k = liste.children;
+    if (k.length <= n + 1) return;
+    for (var i = 0; i < k.length; i++) k[i].classList.toggle("weitere", i >= n);
+    liste.classList.add("reihe-kurz");
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "reihe-mehr"; b.textContent = "Alle " + k.length + " " + was + " zeigen";
+    b.addEventListener("click", function () {
+      liste.classList.remove("reihe-kurz");
+      b.parentNode.removeChild(b);
+      var ziel = k[n].querySelector("a, button"); if (ziel) ziel.focus();
+    });
+    liste.parentNode.insertBefore(b, liste.nextSibling);
+  };
   /* Fachseiten: die Schaustücke (Lineal, Mitose, Filme, Insel) beginnen am Handy geschlossen */
   function schaustuecke() {
     if (document.body.getAttribute("data-live") === "fach") {
@@ -299,6 +336,10 @@
         return x.id !== "liste" && x.id !== "fach-aktuell" && !x.querySelector("#fach-themen");
       }), ".reise-kopf, .abschnitt-kopf");
     }
+    /* Hilfe, Fakten-Check, Nachhaltigkeit, Für Lehrkräfte: Textblöcke beginnen am Handy als Überschriften */
+    gardenKlapp(document.querySelectorAll(".hl-block, .f-gespraech > div, .f-fragen li > div, .bne-erkl > div"), "h3");
+    gardenKlapp(document.querySelectorAll(".lk-seite .st-zwei > div:not(:first-child), .lk-seite [aria-labelledby='h-qr'] > div, .lk-seite [aria-labelledby='h-reg']"), ".abschnitt-kopf, h2");
+    gardenLang(document.querySelectorAll(".sx-aktuell .abschnitt-kopf p, [aria-labelledby='h-dn'] .abschnitt-kopf p, [aria-labelledby='h-ziele'] .abschnitt-kopf p, [aria-labelledby='h-m'] .abschnitt-kopf p"));
     document.addEventListener("click", function (ev) {
       var a = ev.target.closest ? ev.target.closest("a[href^='#']") : null;
       if (a) gardenKlapp.ziel(a.getAttribute("href"));

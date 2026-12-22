@@ -20,12 +20,12 @@
     });
     treffer.sort(function (a, b) { var s = falten(roh); return (falten(a.t).indexOf(s) < 0) - (falten(b.t).indexOf(s) < 0); });
     var h = "";
-    if (FAKTEN.test(roh)) h += '<li><a href="fakten.html"><b>Fakten-Check: Stimmt das wirklich?</b><span class="klein neben">Mythen prüfen, Quellen prüfen, Gespräche führen</span></a></li>';
+    if (FAKTEN.test(roh)) h += '<li><a href="fakten/"><b>Fakten-Check: Stimmt das wirklich?</b><span class="klein neben">Mythen prüfen, Quellen prüfen, Gespräche führen</span></a></li>';
     h += treffer.slice(0, 7).map(function (x) {
       return '<li><a href="' + esc(x.h) + '"><b>' + esc(x.t) + '</b><span class="klein neben">' + esc(x.a + " · " + x.f + " · " + x.k) + "</span></a></li>";
     }).join("");
     box.innerHTML = h
-      ? '<ul>' + h + '</ul>' + (treffer.length > 7 ? '<p class="klein"><a href="materialien.html?q=' + encodeURIComponent(roh) + '">Alle ' + treffer.length + ' Treffer zeigen</a></p>' : "")
+      ? '<ul>' + h + '</ul>' + (treffer.length > 7 ? '<p class="klein"><a href="alle/?q=' + encodeURIComponent(roh) + '">Alle ' + treffer.length + ' Treffer zeigen</a></p>' : "")
       : '<p class="klein">Dazu gibt es noch kein Material. Versuche ein anderes Wort.</p>';
     box.hidden = false;
   }
@@ -62,10 +62,11 @@
       ziel.innerHTML =
         '<div class="sx-impuls-bild">' + (w.b ? '<img src="' + esc(w.b) + '" width="1000" height="563" alt="' + esc(w.alt) + '"><p class="bildzeile">' + esc(w.src) + "</p>" : '<div class="sx-impuls-ohne"><span>?</span></div>') + "</div>" +
         '<div class="sx-impuls-text"><p class="sx-label">Impuls der Woche' + (w.k ? " · " + esc(w.k) : "") + '</p><h2 id="h-impuls" class="sx-frage">' + esc(w.q) + "</h2>" +
-        '<p class="sx-ziele">' + w.z.map(function (z) { return '<a class="sx-ziel" href="bne.html#ziel-' + z.n + '">Ziel ' + z.n + " " + esc(z.t) + "</a>"; }).join("") + "</p>" +
+        '<p class="sx-ziele">' + w.z.map(function (z) { return '<a class="sx-ziel" href="bne/#ziel-' + z.n + '">Ziel ' + z.n + " " + esc(z.t) + "</a>"; }).join("") + "</p>" +
         (w.e ? '<div class="sx-kurz"><p class="sx-label">Kurz erklärt</p><p>' + esc(w.e) + "</p></div>" : "") +
         (w.m.length ? '<div class="sx-mat"><p class="sx-label">Dazu im Unterricht</p><ul>' + w.m.map(function (m) { return '<li><a href="' + esc(m.h) + '">' + esc(m.t) + "</a></li>"; }).join("") + "</ul></div>" : "") +
         "</div>";
+      if (window.gardenLang) window.gardenLang(ziel.querySelectorAll(".sx-kurz p:last-child"));
     }
   }
 })();

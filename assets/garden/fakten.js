@@ -23,8 +23,11 @@
     });
   }
   var filter = wurzel.querySelectorAll(".f-thema"), hinweise = wurzel.querySelectorAll(".f-hinweis");
+  if (window.gardenReihe) window.gardenReihe(document.getElementById("f-karten"), 3, "Aussagen");
   function thema(t) {
-    var j;
+    var j, mehr = wurzel.querySelector("#f-karten + .reihe-mehr");
+    document.getElementById("f-karten").classList.toggle("reihe-kurz", t === "alle" && !!mehr);
+    if (mehr) mehr.hidden = t !== "alle";
     for (j = 0; j < filter.length; j++) filter[j].setAttribute("aria-pressed", filter[j].getAttribute("data-t") === t ? "true" : "false");
     for (j = 0; j < karten.length; j++) karten[j].hidden = !(t === "alle" || karten[j].getAttribute("data-t") === t);
     for (j = 0; j < hinweise.length; j++) hinweise[j].hidden = hinweise[j].getAttribute("data-t") !== t;

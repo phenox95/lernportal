@@ -592,6 +592,7 @@
             '">Im Karteikasten wiederholen</a></p></div><ul class="st-begriffe">' + bg.map(function (b) {
               return "<li><b>" + e(b[0]) + "</b>" + (b[2] ? '<span class="bg-silben">' + e(b[2]) + "</span>" : "") + "<span>" + e(b[1]) + "</span></li>";
             }).join("") + "</ul></section>";
+          if (window.gardenKlapp) window.gardenKlapp(ort.children, ".abschnitt-kopf");
         }
       };
       window.addEventListener("hashchange", begriffeHolen);
