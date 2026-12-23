@@ -32,9 +32,15 @@
 
 | Datei | Inhalt | Urheber | Lizenz | Quelle |
 |---|---|---|---|---|
-| `bilder/start-aletsch.webp` | Aletschgletscher mit Lärchenwald, Schweiz (Kopfbild Geografie) | JoachimKohler-HB | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de) | [Commons](https://commons.wikimedia.org/wiki/File:Aletschgletscher,_Aletschwald_und_Wannenh%C3%B6rner_(2017).jpg) |
+| `bilder/start-aletsch.webp` | Aletschgletscher mit Lärchenwald, Schweiz (Startseite) | JoachimKohler-HB | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de) | [Commons](https://commons.wikimedia.org/wiki/File:Aletschgletscher,_Aletschwald_und_Wannenh%C3%B6rner_(2017).jpg) |
+| `bilder/yukon-delta.webp` | Delta des Yukon, Alaska, 22.09.2002, Landsat 7 (Kopfbild Geografie, ab 23.12.2026) | NASA Earth Observatory, Jesse Allen und Robert Simmon, Landsat-Daten des USGS | gemeinfrei (NASA/USGS) | [NASA](https://science.nasa.gov/earth/earth-observatory/yukon-delta-alaska-72762/), Datei über [Commons](https://commons.wikimedia.org/wiki/File:Yukon_Delta,_Alaska_-_NASA_Earth_Observatory.jpg), auf 720 × 540 px zugeschnitten |
 | `bilder/mitose-zwiebelwurzel.webp` | Wurzelspitze der Zwiebel, Zellen in Mitose (Biologie) | Josef Reischig | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.de) | [Commons](https://commons.wikimedia.org/wiki/File:Mitosis_(261_13)_Pressed;_root_meristem_of_onion_(cells_in_prophase,_metaphase,_anaphase,_telophase).jpg), auf 1280 px verkleinert |
 | `bilder/insel-relief.webp` | Erfundene Insel, aus einer Formel berechnet (Geografie, Meeresspiegel) | eigene Berechnung | frei | – |
 
 - Klimastreifen der Geografie-Seite: Daten NASA GISTEMP v4 (gemeinfrei), im Entwurf in die Seite gezeichnet.
 - Art-Symbole der Materialliste: Lucide, ISC-Lizenz. Keine erkennbaren Personen in den Bildern.
+
+## Das Auge (`werkzeuge/auge/`, 23.12.2026)
+
+- `bilder/auge/modell.webp`: eigenes Computermodell, mit Blender gerendert (`tools/auge-modell/modell.py`, `fundus.py`). Studiolicht: `studio_small_09` von Poly Haven, CC0.
+- `bilder/auge/schnitt.webp`: eigene Zeichnung (`tools/auge-modell/schnitt.py`).
