@@ -86,3 +86,5 @@ main h2 + p{margin-top:var(--space-sm)}
 .ze-rund{border-radius:50%;overflow:hidden;background:#EFEFE6;max-width:23rem;margin:0 auto}.ze-rund img{width:100%}
 main .au-wahl{margin-top:var(--space-md)}
 @media (min-width:60em){.ze-paar{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-column-gap:var(--space-xl);align-items:center}}
+
+.ge-feld{position:relative}.ge-feld canvas{display:block;width:100%;height:auto;border:2px solid #1d2420}.ge-feld #ge-leer{position:absolute;left:3%;top:8%;margin:0;padding:.4rem .8rem;background:#F3F5E9;font-weight:700}.ge-feld .klein{margin-top:var(--space-xs)}

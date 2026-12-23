@@ -58,7 +58,7 @@
   <div class="ge-tun"><p>Gewählt: <b id="ge-wo"></b>. Setze dort ein:</p><button type="button" class="ge-b ge-A" data-tue="A" aria-label="Base A einsetzen">A</button><button type="button" class="ge-b ge-C" data-tue="C" aria-label="Base C einsetzen">C</button><button type="button" class="ge-b ge-G" data-tue="G" aria-label="Base G einsetzen">G</button><button type="button" class="ge-b ge-T" data-tue="T" aria-label="Base T einsetzen">T</button></div>
   <div class="ge-tun"><button type="button" class="knopf" data-tue="weg">Base löschen</button><button type="button" class="knopf" data-tue="rein">A einfügen</button><button type="button" class="knopf" data-tue="neu">Original</button></div>
   <div class="au-tisch">
-  <svg class="au-modell" viewBox="-460 -275 920 550" role="img" aria-label="Rote Blutzelle mit Hämoglobin. Je nach Mutation ist sie rund oder sichelförmig."><g id="ge-bild"></g><text id="ge-leer" x="0" y="12" text-anchor="middle" display="none">Form der Blutzelle: siehe Text</text></svg>
+  <div class="ge-feld"><canvas id="ge-blut" width="1000" height="560" role="img" aria-label="Rote Blutzellen fließen durch eine enge Ader. Rechts in der Lupe: Hämoglobine in einer Zelle. Je nach Mutation sind die Zellen rund oder sichelförmig."></canvas><p id="ge-leer" style="display:none">Form der Blutzelle: siehe Text</p><p class="klein neben">Links: rote Blutzellen in einer engen Ader. In der Lupe: Hämoglobine in einer Zelle, blau ist Sauerstoff.</p></div>
   <div class="au-neben">
     <div class="au-stand" aria-live="polite"><span class="au-schritt">Protein</span><p id="ge-text"></p></div>
     <div class="au-stand" aria-live="polite"><span class="au-schritt">Blutzelle</span><p id="ge-folge"></p></div>
@@ -66,7 +66,7 @@
   </div>
   </div>
   <details class="au-hilfe"><summary>Satzanfänge</summary><p class="mass">Die Base … ist ausgetauscht. Deshalb steht im Protein …<br>Das Protein bleibt gleich, weil …<br>Beim Tauschen ändert sich …, beim Löschen ändert sich …<br>Valin meidet Wasser. Deshalb …</p></details>
-  <p class="klein neben mass"><b>Das ist ein Modell.</b> Du siehst 7 von 146 Aminosäuren der Beta-Kette. Gezeigt ist der Strang, den die Zelle abliest. In einer roten Blutzelle stecken rund 270 Millionen Hämoglobine, hier sind es 36. Die Sichelzelle entsteht im Modell, wenn beide Allele die Mutation haben.</p>
+  <p class="klein neben mass"><b>Das ist ein Modell.</b> Du siehst 7 von 146 Aminosäuren der Beta-Kette. Gezeigt ist der Strang, den die Zelle abliest. In einer roten Blutzelle stecken rund 270 Millionen Hämoglobine, in der Lupe siehst du nur wenige. Die Zellen fließen hier viel langsamer als in echt. Die Sichelzelle entsteht im Modell, wenn beide Allele die Mutation haben.</p>
 </section>
 <script src="../../assets/garden/modell.js"></script>
 <script src="genmutation.js"></script>
