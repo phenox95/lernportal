@@ -1,19 +1,9 @@
-/* Das Auge: Nummern im Modellbild und Strahlengang im Schnitt (ES5, für ältere Boards).
+/* Das Auge: Strahlengang im Schnitt (ES5, für ältere Boards).
    Vereinfachtes Auge: Brechwert B = 1336 / 24 mm, Bildweite = 1336 / (B + Licht von nahen Dingen + Brille + Akkommodation). */
 (function () {
   "use strict";
   function $(i) { return document.getElementById(i); }
   function zahl(x, n) { return x.toFixed(n).replace(".", ","); }
-
-  [].forEach.call(document.querySelectorAll(".au-punkt"), function (b) {
-    var nr = b.textContent;
-    b.addEventListener("click", function () {
-      var an = b.getAttribute("aria-pressed") !== "true";
-      b.setAttribute("aria-pressed", String(an));
-      b.setAttribute("aria-label", an ? nr + " " + b.getAttribute("data-n") : "Nummer " + nr + ": Namen zeigen");
-      $("au-geprueft").textContent = [].map.call(document.querySelectorAll('.au-punkt[aria-pressed="true"]'), function (p) { return p.textContent + " " + p.getAttribute("data-n"); }).join(", ");
-    });
-  });
 
   /* Maße der Zeichnung: Mitte (910, 500), 330 px je Einheit */
   var B = 1336 / 24, MX = 910, MY = 500, K = 330, NETZ = MX + 1.036 * K, JE_MM = 50;

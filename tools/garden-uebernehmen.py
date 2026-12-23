@@ -138,6 +138,7 @@ NACHTRAG = {"uebung-haut.css": """
 UEBERSICHT = [
     ("Biologie", [
         ("auge", "Das Auge", "Klasse 9, Kurzsichtigkeit und Brille", "auge"),
+        ("synapse", "Die Synapse", "Klasse 9, Signal zwischen Nervenzellen", "synapse"),
         ("reaktion", "Wie schnell reagierst du?", "Klasse 9, Nervensystem", "reaktion"),
         ("raeuber-beute", "Räuber und Beute", "Ökologie, Modell", "raeuber-beute"),
         ("kreuzung", "Kreuzungsquadrat", "Klasse 10, Genetik", "kreuzung"),
