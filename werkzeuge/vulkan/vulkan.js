@@ -29,34 +29,57 @@
   /* Reihenfolge von hinten nach vorn */
   var gWolke = gruppe(), gKegel = gruppe(), gStrom = gruppe(), gSchlot = gruppe(), gVorn = gruppe(), i, k;
   var andere = neu("path", { fill: "none", stroke: T, "stroke-width": 3.5, "stroke-dasharray": "3 11", "stroke-linecap": "round" }, gWolke);
-  /* Aschewolke: gerechnete Ballen (asche-0 bis 3), sie steigen aus dem Krater und driften nach rechts */
-  var BALL = [];
-  for (i = 0; i < 70; i++) BALL.push({ s: i / 70, w: zufall(i + 3) * 2 - 1, r: .7 + .6 * zufall(i + 40), dr: zufall(i + 11) * 50 - 25 });
   /* Der fertige Schnitt ist ein Bild (tools/vulkan-modell/bauen.py). Der Ausschnitt deckt ihn Lage für Lage auf. */
   var BILD = "../../assets/garden/bilder/vulkan/", XL = "http://www.w3.org/1999/xlink", OBEN = { zaeh: 229, duenn: 430 }, kegel = {};
   function foto(datei, x, y, w, h, wo) { var e = neu("image", { x: x, y: y, width: w, height: h, preserveAspectRatio: "none", href: BILD + datei }, wo); e.setAttributeNS(XL, "xlink:href", BILD + datei); return e; }
   var schere = neu("path", {}, el("vu-schere")), rand = null;
   ["zaeh", "duenn"].forEach(function (a) { kegel[a] = foto(a + ".webp", 0, OBEN[a], 1600, BO - OBEN[a], neu("g", { "clip-path": "url(#vu-schere)" }, gKegel)); });
   rand = neu("path", { fill: "none", stroke: T, "stroke-width": 3, "stroke-linejoin": "round" }, gKegel);
-  BALL.forEach(function (b, i) { b.e = foto("asche-" + i % 4 + ".webp", -1.32, -1.32, 2.64, 2.64, gWolke); });
-  var strom = [neu("path", {}, gStrom), neu("path", {}, gStrom), neu("path", {}, gStrom), neu("path", {}, gStrom)];
-  strom.forEach(function (e, j) { e.setAttribute("fill", "none"); e.setAttribute("stroke-linecap", "round"); e.setAttribute("stroke-linejoin", "round"); e.setAttribute("stroke", j < 2 ? "#7A1C0C" : "#F0661E"); });
   var kammerform = neu("path", {}, el("vu-kammer")); foto("magma.webp", 520, 700, 560, 190, neu("g", { "clip-path": "url(#vu-kammer)" }, gSchlot));
   var kammer = neu("path", { fill: "none", stroke: "#3a1a12", "stroke-width": 5 }, gSchlot);
-  var rohr = neu("path", { fill: "#6B625B", stroke: T, "stroke-width": 3 }, gSchlot), saeule = neu("path", { fill: "#E8561A", stroke: "#7A1C0C", "stroke-width": 2 }, gSchlot);
-  var gas = []; for (i = 0; i < 34; i++) gas.push({ s: zufall(i + 700), w: zufall(i + 740) * 2 - 1, e: neu("circle", { fill: "#FFE9B0", stroke: "#7A1C0C", "stroke-width": 1.5 }, gSchlot) });
+  var rohr = neu("path", { fill: "#6B625B", stroke: T, "stroke-width": 3 }, gSchlot), saeule = neu("path", { fill: "url(#vu-magma)", stroke: "#5a1608", "stroke-width": 2.5 }, gSchlot);
+  var gas = []; for (i = 0; i < 34; i++) gas.push({ s: zufall(i + 700), w: zufall(i + 740) * 2 - 1, e: neu("circle", { fill: "#FFE3A6", "fill-opacity": .55, stroke: "#FFF3D2", "stroke-width": 1, "stroke-opacity": .8 }, gSchlot) });
   var druck = []; for (i = 0; i < 6; i++) druck.push(neu("path", { fill: "none", stroke: T, "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" }, gSchlot));
-  var brocken = []; for (i = 0; i < 26; i++) brocken.push({ w: zufall(i + 90) * 2 - 1, v: .5 + .5 * zufall(i + 120), s: zufall(i + 150), e: neu("path", { fill: "#E8561A", stroke: "#4a1208", "stroke-width": 2 }, gVorn) });
+  /* Ausbruch: Leinwand über der Zeichnung. Die Aschewolke ist eine berechnete Strömung in 36 Bildern (tools/vulkan-modell/rauch.py). */
+  var LW = el("vu-feuer"), cx = LW.getContext("2d"), WOLKE = new Image(), WB = 360, WH = 490, uhr = 0, SPR = [];
+  WOLKE.onload = function () { WB = WOLKE.width / 6; WH = WOLKE.height / 6; zeichne(); }; WOLKE.src = BILD + "rauch.webp";
+  for (i = 0; i < 230; i++) SPR.push({ s: zufall(i + 150), w: (zufall(i + 90) + zufall(i + 91.5) + zufall(i + 93.7)) / 1.5 - 1, v: .45 + .55 * zufall(i + 120), g: zufall(i + 210), d: .75 + .5 * zufall(i + 260) });
 
   function kegelspitze(n) { return BO - hoehe(art, n, MX); }
-  function weg(n, seite, anteil) {                                 /* Lavastrom liegt auf dem Hang */
-    var m = masse(art, n), L = m.b * anteil, p = [], x; if (L < 14) return "";
-    for (x = 24; x <= L; x += 8) p.push((MX + seite * x).toFixed(0) + " " + (BO - hoehe(art, n, MX + seite * x) + 1).toFixed(1));
-    return p.length > 1 ? "M" + p.join("L") : "";
-  }
   function schlotX(y) { return MX + 9 * Math.sin(y / 58) + 4 * Math.sin(y / 23); }
   function rohrform(y0, y1, b) { var a = [], c = [], y; for (y = y0; y < y1 + 10; y += 10) { a.push((schlotX(y) - b).toFixed(1) + " " + Math.min(y, y1).toFixed(1)); c.unshift((schlotX(y) + b).toFixed(1) + " " + Math.min(y, y1).toFixed(1)); } return "M" + a.concat(c).join("L") + "Z"; }
 
+  /* Farbe der Glut: 1 = gelb und heiß, 0 = dunkle Kruste */
+  function glut(h, a) { h = h < 0 ? 0 : h > 1 ? 1 : h; var r = Math.round(60 + 195 * zw(h, 0, .45)), g = Math.round(22 + 60 * zw(h, .12, .5) + 130 * zw(h, .5, 1)), b = Math.round(16 + 14 * h + 80 * zw(h, .8, 1)); return "rgba(" + r + "," + g + "," + b + "," + a + ")"; }
+  function strom(n, seite, L, dicke, kalt, zaeh, f) {             /* Lava fließt als Zunge auf dem Hang */
+    var x0 = zaeh ? 22 : 36, o = [], u = [], x, q, h, y, st = 4, lauf = f * (zaeh ? 260 : 900), k, g, d; if (L < x0 + 12) return;
+    for (x = x0; x <= L; x += st) { q = (x - x0) / (L - x0); y = BO - hoehe(art, n, MX + seite * x); h = dicke * (.55 + .45 * q) * Math.sqrt(Math.max(0, 1 - Math.pow(q, 9))) * (1 + .20 * rau((x - lauf * .6) / 19, 21) + .13 * rau((x - lauf) / 8, 23)) * zw(q, 0, .05); o.push([MX + seite * x, y - h]); u.push([MX + seite * x, y + 2]); }
+    if (o.length < 3) return; cx.beginPath(); cx.moveTo(u[0][0], u[0][1]); o.forEach(function (p) { cx.lineTo(p[0], p[1]); }); u.reverse().forEach(function (p) { cx.lineTo(p[0], p[1]); }); cx.closePath();
+    g = cx.createLinearGradient(MX + seite * x0, 0, MX + seite * L, 0); for (k = 0; k <= 4; k++) g.addColorStop(k / 4, glut((zaeh ? .78 - .42 * k / 4 : .92 - .34 * k / 4) * (1 - kalt), 1)); cx.fillStyle = g; cx.fill();
+    /* dunkle Krustenschollen, sie treiben mit dem Strom */
+    cx.save(); cx.clip(); d = zaeh ? 15 : 22;
+    for (k = 0; k * d < L + 40; k++) { x = (k * d + lauf * .8 + zufall(k + 60) * 9) % (L + 20); if (x < x0) continue; q = (x - x0) / (L - x0); h = Math.min(1, (zaeh ? .35 + .6 * q : .10 + .55 * q) + kalt); if (zufall(k * 3 + 17) > h + .15) continue; y = BO - hoehe(art, n, MX + seite * x) - dicke * (.35 + .5 * zufall(k + 5)); cx.beginPath(); cx.ellipse ? cx.ellipse(MX + seite * x, y, d * (.28 + .30 * h), dicke * .30, seite * (zaeh ? .55 : .12), 0, 7) : cx.arc(MX + seite * x, y, dicke * .4, 0, 7); cx.fillStyle = "rgba(52,24,20," + (.35 + .5 * h).toFixed(2) + ")"; cx.fill(); }
+    cx.restore(); cx.lineWidth = 1.6; cx.strokeStyle = "rgba(40,16,12,.75)"; cx.beginPath(); o.forEach(function (p, i) { cx[i ? "lineTo" : "moveTo"](p[0], p[1]); }); cx.stroke();
+  }
+  function feuer(f, n, oben, zaeh) {
+    var h = S.getAttribute("viewBox").split(" "), vx = +h[0], vb = +h[2], b = LW.getBoundingClientRect().width, w = Math.round(Math.min(1600, b * Math.min(2, window.devicePixelRatio || 1))), hh = Math.round(w * 900 / vb), m; if (!w) return;
+    if (LW.width !== w || LW.height !== hh) { LW.width = w; LW.height = hh; } m = w / vb; cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, w, hh); if (f < .46 || f > .999) return; cx.setTransform(m, 0, 0, m, -vx * m, 0);
+    var lang = zw(f, .5, .80), kalt = zw(f, .82, 1), i, p, a, x, y, v, c, vy, vx2, spd, t0, an, g, r, z, k, gr, br, ho;
+    if (f > .5) { var mm = masse(art, n).b, en = 1 - zw(f, .97, 1); cx.globalAlpha = en; strom(n, 1, mm * lang * (zaeh ? .44 : .97), zaeh ? 17 : 10, kalt, zaeh, f); strom(n, -1, mm * lang * (zaeh ? .36 : .80), zaeh ? 15 : 9, kalt, zaeh, f + .3); cx.globalAlpha = 1; }
+    /* Wolke: zwei Bilder weich überblenden */
+    if (WOLKE.complete && WOLKE.naturalWidth) {
+      z = zw(f, .455, .47) * Math.min(35, Math.max(0, (f - .46) / .53 * 35)); k = Math.floor(z); v = z - k; gr = zaeh ? 2.3 : .8; br = WB * gr; ho = WH * gr; x = MX - br * 52 / 144; y = oben + (zaeh ? 34 : 14) - ho;
+      for (i = 0; i < 2; i++) { a = i ? v : 1; if (k + i > 35) continue; cx.globalAlpha = a * (zaeh ? 1 : .6);  cx.drawImage(WOLKE, (k + i) % 6 * WB, Math.floor((k + i) / 6) * WH, WB, WH, x, y, br, ho); } cx.globalAlpha = 1;
+    }
+    /* Glut im Krater und Lavafetzen: jede Bahn ist ein Wurf, der Schweif zeigt die Geschwindigkeit */
+    an = zw(f, .47, .53) * (1 - zw(f, .74, .86)); if (an > .01) { g = cx.createRadialGradient(MX, oben + 6, 2, MX, oben + 6, zaeh ? 58 : 74); g.addColorStop(0, "rgba(255,196,92," + (.85 * an).toFixed(2) + ")"); g.addColorStop(.35, "rgba(240,104,30," + (.30 * an).toFixed(2) + ")"); g.addColorStop(1, "rgba(240,104,30,0)"); cx.fillStyle = g; cx.fillRect(MX - 90, oben - 80, 180, 160); }
+    cx.lineCap = "round"; vy = zaeh ? 235 : 150; gr = zaeh ? 330 : 400;
+    for (i = 0; i < SPR.length; i++) {
+      p = SPR[i]; if (zaeh && i > 120) break; t0 = .475 + p.s * .30; a = (f - t0) * (zaeh ? 14 : 13); if (a <= 0) continue;
+      vx2 = p.w * (zaeh ? 190 : 62) * (.5 + .5 * p.g); c = vy * p.v * (zaeh ? 1.15 : 1.25); x = MX + vx2 * a; y = oben + 6 - c * a + gr * a * a / 2; if (Math.abs(x - MX) > 14 && y > BO - hoehe(art, n, x) - 1 || a > 3 || Math.abs(x - MX) <= 14 && a > .3 && y > oben + 4) continue;
+      spd = -c + gr * a; r = (zaeh ? 1.6 + 4.2 * p.g * p.g : 1.4 + 2.2 * p.g); v = zaeh ? .026 : .05; cx.strokeStyle = glut(1.02 - a * (zaeh ? .55 : .50) * p.d, .95); cx.lineWidth = r * 1.7; cx.beginPath(); cx.moveTo(x - vx2 * v, y - spd * v); cx.lineTo(x, y); cx.stroke();
+    }
+  }
   function zeichne() {
     var n = Math.floor(t + 1e-6), f = t - n, zaeh = art === "zaeh"; if (n >= MAXN) { n = MAXN; f = 0; }
     var pDruck = zw(f, .02, .26) * (1 - zw(f, .5, .85)), steig = zw(f, .24, .48), aus = zw(f, .47, .56) * (1 - zw(f, .78, .95)), wachs = zw(f, .52, .95), jetzt = n + wachs;
@@ -74,6 +97,7 @@
     var kopf = f > 0 ? unten - (unten - ob) * (steig - zw(f, .84, 1) * .75) : unten - (unten - ob) * .25; if (f === 0 && n === 0) kopf = unten;
     if (f > 0 && n > 0) kopf = Math.min(kopf, unten - (unten - ob) * .25);
     saeule.setAttribute("d", kopf < unten - 6 ? rohrform(kopf, unten + 10, 9.5) : "");
+    el("vu-magma").setAttribute("patternTransform", "translate(" + (MX - 95) + " " + (-(t * (zaeh ? 420 : 700)) % 380).toFixed(1) + ")");
     gas.forEach(function (g, i) {
       var lauf = (g.s + t * 1.4) % 1, y = unten + 40 - (unten + 40 - kopf) * lauf, inn = y < unten - 4, an = f > .02 && f < .9 && y > kopf + 6;
       g.e.setAttribute("display", an ? "inline" : "none"); if (!an) return;
@@ -85,24 +109,7 @@
       druck[j].setAttribute("display", pDruck > .12 ? "inline" : "none");
       druck[j].setAttribute("d", "M" + x0 + " " + y0 + "L" + x1.toFixed(1) + " " + y1.toFixed(1) + "M" + (x1 - h * Math.cos(a - .6)).toFixed(1) + " " + (y1 - h * Math.sin(a - .6)).toFixed(1) + "L" + x1.toFixed(1) + " " + y1.toFixed(1) + "L" + (x1 - h * Math.cos(a + .6)).toFixed(1) + " " + (y1 - h * Math.sin(a + .6)).toFixed(1));
     });
-    /* Lavaströme */
-    var lang = zw(f, .5, .78) * (zaeh ? .42 : .97), weg_ = f > .5 && f < .985, kalt = zw(f, .8, .98);
-    [[0, 1, 1], [1, -1, .8], [2, 1, 1], [3, -1, .8]].forEach(function (z) {
-      var e = strom[z[0]]; e.setAttribute("display", weg_ ? "inline" : "none"); if (!weg_) return;
-      e.setAttribute("d", weg(jetzt, z[1], lang * z[2])); e.setAttribute("stroke-width", (z[0] < 2 ? (zaeh ? 17 : 12) : (zaeh ? 11 : 7)) * (1 - .3 * kalt)); if (z[0] > 1) e.setAttribute("stroke", kalt > .6 ? "#8a3a24" : kalt > .25 ? "#C24A1C" : "#F0661E");
-    });
-    /* Wolke und Brocken */
-    var stark = zaeh ? 1 : .24, decke = 90;
-    BALL.forEach(function (b, i) {
-      var alter = (f - .48 - b.s * .26) / .40, an = alter > 0 && alter < 1 && (zaeh || i % 6 === 0); b.e.setAttribute("display", an ? "inline" : "none"); if (!an) return;
-      var h = Math.pow(alter, .6), ho = zaeh ? (oben - decke) : 110, y = oben - 6 - h * ho, br = zaeh ? 16 + h * h * 235 : 10 + 24 * h, x = MX + b.w * br + (zaeh ? 210 : 60) * Math.pow(alter, 2.2), r = (zaeh ? 22 + 74 * h : 9 + 14 * h) * b.r;
-      b.e.setAttribute("transform", "translate(" + x.toFixed(1) + " " + Math.max(y, r + 8).toFixed(1) + ") rotate(" + (b.dr + alter * 40 * b.w).toFixed(1) + ") scale(" + r.toFixed(1) + ")"); b.e.setAttribute("opacity", ((zaeh ? 1 : .6) * zw(alter, 0, .06) * (1 - zw(alter, .72, 1))).toFixed(2));
-    });
-    brocken.forEach(function (b, i) {
-      var a = (f - .48 - b.s * .24) / .14, an = a > 0 && a < 1 && (zaeh || i < 16); b.e.setAttribute("display", an ? "inline" : "none"); if (!an) return;
-      var w = b.w * (zaeh ? 250 : 74) * b.v, ho = (zaeh ? 210 : 100) * b.v, x = MX + w * a, y = oben + 4 - 4 * ho * a * (1 - a) + a * a * (BO - hoehe(art, jetzt, MX + w) - oben), r = zaeh ? 5 + 6 * b.s : 4 + 3 * b.s;
-      b.e.setAttribute("d", "M" + (x - r).toFixed(1) + " " + y.toFixed(1) + "L" + (x - r * .3).toFixed(1) + " " + (y - r).toFixed(1) + "L" + (x + r).toFixed(1) + " " + (y - r * .4).toFixed(1) + "L" + (x + r * .7).toFixed(1) + " " + (y + r * .8).toFixed(1) + "L" + (x - r * .5).toFixed(1) + " " + (y + r * .9).toFixed(1) + "Z");
-    });
+    feuer(f, jetzt, oben, zaeh);
     /* Texte */
     var kopfz, satz;
     if (t === 0) { kopfz = "Vor dem ersten Ausbruch"; satz = "Unter dem flachen Boden sammelt sich Magma. Starte den ersten Ausbruch."; }
@@ -119,12 +126,12 @@
     el("vu-aus").textContent = zaeh ? "Lava und Asche" : "fast nur Lava";
   }
   function halt() { if (laeuft) cancelAnimationFrame(laeuft); laeuft = 0; el("vu-los").textContent = t > 0 && t < MAXN ? "Weiter" : "Abspielen"; }
-  function lauf(z) { var dt = Math.min(.1, (z - letzte) / 1000); letzte = z; t = Math.min(MAXN, t + dt / (t < 1 ? 9 : t < 2 ? 6 : 2.6)); if (t >= MAXN) { t = MAXN; zeichne(); halt(); return; } zeichne(); laeuft = requestAnimationFrame(lauf); }
+  function lauf(z) { var dt = Math.min(.1, (z - letzte) / 1000); letzte = z; t = Math.min(MAXN, t + dt / (t < 1 ? 12 : t < 2 ? 9 : 4.5)); if (t >= MAXN) { t = MAXN; zeichne(); halt(); return; } zeichne(); laeuft = requestAnimationFrame(lauf); }
   el("vu-los").addEventListener("click", function () { if (laeuft) { halt(); return; } if (t >= MAXN) t = 0; el("vu-los").textContent = "Anhalten"; letzte = performance.now(); laeuft = requestAnimationFrame(lauf); });
   el("vu-t").addEventListener("input", function () { t = parseFloat(this.value); if (laeuft) halt(); zeichne(); });
   el("vu-vgl").addEventListener("change", zeichne);
   [].forEach.call(document.querySelectorAll("input[name=vu-art]"), function (r) { r.addEventListener("change", function () { if (r.checked) { art = r.value; zeichne(); } }); });
   /* Am Handy näher heran */
   function nah() { var h = window.matchMedia && matchMedia("(max-width:40em)").matches; S.setAttribute("viewBox", h ? "220 0 1160 900" : "0 0 1600 900"); }
-  nah(); window.addEventListener("resize", nah); zeichne();
+  nah(); window.addEventListener("resize", function () { nah(); zeichne(); }); zeichne();
 })();

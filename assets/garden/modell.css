@@ -49,6 +49,7 @@ main h2 + p{margin-top:var(--space-sm)}
 .eb-taten{list-style:none;margin:var(--space-sm) 0;padding:0;max-width:44rem}.eb-taten li{position:relative;padding:.5rem 0 .5rem 2rem;border-top:1px solid var(--color-rule-2)}
 .eb-taten li::before{content:"✗";position:absolute;left:.2rem;font-weight:700;color:#A3240F}.eb-taten li.ja::before{content:"✓";color:#1F6B2B}.eb-taten span{display:block;font-size:var(--text-sm);color:var(--color-muted)}
 /* Vulkan */
+.vu-feld{position:relative}.vu-feld .au-modell{display:block}.vu-feld canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 #vu-bild text{paint-order:stroke;stroke:#F6F7EC;stroke-width:9px;stroke-linejoin:round}
 /* Monsun */
 .mo-karte{cursor:auto}.mo-karte .mo-ht{fill:#fff;stroke:none}.eb-karte.mo-karte .mo-ht{font-size:68px;font-weight:700}.mo-stand{min-height:8.6rem}

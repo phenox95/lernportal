@@ -55,15 +55,19 @@
   </ol>
   <fieldset class="au-wahl"><legend>Wähle dein Magma</legend><label><input type="radio" name="vu-art" value="zaeh" checked> zähflüssig, viel Gas</label><label><input type="radio" name="vu-art" value="duenn"> dünnflüssig, wenig Gas</label></fieldset>
   <div class="au-tisch">
+  <div class="vu-feld">
   <svg class="au-modell" id="vu-bild" viewBox="0 0 1600 900" role="img" aria-label="Schnitt durch den Boden mit Magmakammer und Schlot. Darüber wächst mit jedem Ausbruch ein Vulkan.">
     <defs>
       <clipPath id="vu-schere"></clipPath><clipPath id="vu-kammer"></clipPath>
+      <pattern id="vu-magma" width="190" height="380" patternUnits="userSpaceOnUse"><svg width="190" height="190"><image href="../../assets/garden/bilder/vulkan/magma.webp" xlink:href="../../assets/garden/bilder/vulkan/magma.webp" x="-260" y="-75" width="710" height="340" preserveAspectRatio="none"/></svg><g transform="translate(0 380) scale(1 -1)"><svg width="190" height="190"><image href="../../assets/garden/bilder/vulkan/magma.webp" xlink:href="../../assets/garden/bilder/vulkan/magma.webp" x="-260" y="-75" width="710" height="340" preserveAspectRatio="none"/></svg></g></pattern>
     </defs>
     <image href="../../assets/garden/bilder/vulkan/grund.webp" xlink:href="../../assets/garden/bilder/vulkan/grund.webp" x="0" y="560" width="1600" height="340" preserveAspectRatio="none"/>
     <path d="M0 560H1600" stroke="#1d2420" stroke-width="3.5"/>
     <g id="vu-teile"></g>
     <text x="800" y="890" text-anchor="middle" class="vu-n">Magmakammer</text><text x="832" y="640" class="vu-n">Schlot</text>
   </svg>
+  <canvas id="vu-feuer" width="1600" height="900" aria-hidden="true"></canvas>
+  </div>
   <div class="au-neben">
     <div class="au-stand" aria-live="polite"><span class="au-schritt" id="vu-kopf"></span><p id="vu-text"></p></div>
     <div class="au-regler">

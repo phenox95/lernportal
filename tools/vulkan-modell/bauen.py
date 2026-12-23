@@ -1,4 +1,4 @@
-"""Bilder für „Vulkan bauen“: fertiger Schnitt durch beide Vulkane, Untergrund, Magma und Aschewolken. Die Seite deckt den Schnitt Ausbruch für Ausbruch auf.
+"""Bilder für „Vulkan bauen“: fertiger Schnitt durch beide Vulkane, Untergrund und Magma. Die Aschewolke macht rauch.py. Die Seite deckt den Schnitt Ausbruch für Ausbruch auf.
 Die Form muss zu hoehe() in werkzeuge/vulkan/vulkan.js passen. Aufruf: python3 bauen.py ZIELORDNER"""
 import sys; from gestein import *
 Z = sys.argv[1]; F = 2; W, H = 1600 * F, 900 * F; MX, BO, MAXN = 800, 560, 10; fotos = holen(); rng = np.random.default_rng(11)
@@ -28,13 +28,3 @@ for a in ("zaeh", "duenn"):
 # Magma
 h, w = 190 * F, 560 * F; Xm, Ym = np.meshgrid(np.arange(w), np.arange(h)); q = np.sqrt(((Xm - w / 2) / (w * .46)) ** 2 + ((Ym - h / 2) / (h * .40)) ** 2); ti = np.clip(1 - q, 0, 1) + (.04 * rau(rng, h, w, 9) + .06 * rau(rng, h, w, 26))
 m = np.stack([np.interp(ti, [0, .08, .3, .7, 1], k) for k in ((104, 176, 222, 240, 250), (28, 52, 92, 136, 164), (20, 20, 26, 44, 64))], -1) * (1 + (1 - np.clip(ti, 0, 1))[..., None] * .10 * nimm("fels", Xm.astype(np.float32), Ym.astype(np.float32), 1.3)[..., None]); sichern(m, "magma")
-# Aschewolken: Ballen aus Rauschen, von links oben beleuchtet
-S = 320; yy, xx = np.mgrid[:S, :S] / S * 2 - 1; ob = Image.new("RGBA", (S * 4, S))
-for k in range(4):
-    r = np.hypot(xx, yy); ho = np.sqrt(np.clip(1 - r * r * 1.25, 0, 1)) * 60
-    for s, st in ((34, 26), (17, 13), (8, 4.5)): ho = ho + np.abs(rau(rng, S, S, s)) * st * np.clip(1.15 - r, 0, 1)
-    gy, gx = np.gradient(gaussian_filter(ho, 1.2)); nn = 1 / np.sqrt(1 + gx * gx * .5 + gy * gy * .5); li = np.clip((-gx * -.42 * -1 - gy * .55 * -1 * -1) * .7 * nn + .62 * nn, 0, 1.2); hohl = np.clip((ho - gaussian_filter(ho, 9)) / 22 + .55, 0, 1)
-    v = 92 + 120 * li * (.5 + .5 * hohl) + 34 * hohl; al = np.clip((ho - 22 + 7 * rau(rng, S, S, 10)) / 20, 0, 1) * np.clip((1 - r) * 6, 0, 1)
-    b = np.stack([v * 1.02, v * .99, v * .95, al * 255], -1); ob.paste(Image.fromarray(np.clip(b, 0, 255).astype(np.uint8)), (k * S, 0))
-ob = ob.resize((S * 2, S // 2), Image.LANCZOS)
-for k in range(4): ob.crop((k * S // 2, 0, (k + 1) * S // 2, S // 2)).save(f"{Z}/asche-{k}.webp", quality=82, method=6)
