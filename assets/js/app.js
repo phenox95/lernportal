@@ -709,7 +709,16 @@
       ? '<p class="empty-message">Für diese Auswahl gibt es noch kein Material.</p>'
       : gegliedert ? gegliederteListe(visible)
       : `<div class="group">${visible.map(p => row(p, page === "alle", { beschreibung: page === "alle" })).join("")}</div>`;
-    if (gegliedert) kompaktSchalter();
+    if (gegliedert) {
+      kompaktSchalter();
+      /* Material im Garden-Design: Themenfelder beginnen am Handy geschlossen, mit Filter offen (garden.js) */
+      const klappen = window.gardenKlapp;
+      if (page === "alle" && klappen) {
+        const felder = list.querySelectorAll(".tf-abschnitt");
+        klappen(felder, ".tf-abschnitt-titel", ".row");
+        felder.forEach(f => { if (f.dataset.zahl) klappen.zahl(f, f.dataset.zahl); if (filtering) klappen.oeffnen(f); });
+      }
+    }
   }
 
   /* Liste nach Fach und Themenfeld (Reihenfolge aus themenfelder.json), darin nach Reihe; der Kopf führt zur Themenfeld-Seite */
@@ -723,8 +732,8 @@
       if (!mine.length) return;
       mine.forEach(p => vergeben.add(p));
       const href = root + "themenfeld/?fach=" + encodeURIComponent(fach) + "&nr=" + encodeURIComponent(tf.nr);
-      teile.push(`<section class="tf-abschnitt" data-tf-fach="${escapeHtml(fach)}" data-tf-nr="${escapeHtml(tf.nr)}">
-        <h2 class="tf-abschnitt-titel"><a href="${escapeHtml(href)}"><span class="tf-icon" aria-hidden="true">${icon(tf.icon, 20)}</span><span>${escapeHtml((zweiFaecher ? fach + " · " : "") + (tf.kurz || tf.titel))}</span><span class="tf-abschnitt-nr">${escapeHtml(tf.nr)}</span></a></h2>
+      teile.push(`<section class="tf-abschnitt" data-tf-fach="${escapeHtml(fach)}" data-tf-nr="${escapeHtml(tf.nr)}" data-zahl="${stundenZahl(mine)}">
+        <h2 class="tf-abschnitt-titel"><a href="${escapeHtml(href)}"><span class="tf-icon" aria-hidden="true">${icon(tf.icon, 20)}</span><span>${escapeHtml((zweiFaecher ? fach + " · " : "") + (tf.kurz || tf.titel))}</span> <span class="tf-abschnitt-nr">${escapeHtml(tf.nr)}</span></a></h2>
         ${reihenListe(mine, 3)}</section>`);
     }));
     const rest = items.filter(p => !vergeben.has(p));

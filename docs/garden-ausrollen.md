@@ -50,4 +50,5 @@ Werkzeug für alle Etappen: `tools/garden-uebernehmen.py` holt Seiten aus dem En
 
 - `alle/` („Material“) hat jetzt Kopf, Fuß, Lesemodus und Farben des Garden-Designs. Die Liste kommt weiter aus `assets/js/app.js` und `assets/css/styles.css`, das Aussehen gibt `assets/garden/material.css`. `alle/?q=Vulkan` übernimmt das Suchwort der Startseite.
 - Regeln für `garden.css`: `:hover` nur in `@media (hover: hover) and (pointer: fine)`. Bereiche, die `live.js` füllt, bekommen eine Mindesthöhe (`:empty`), damit die Seite beim Laden nicht springt (Abschnitt 45).
+- Am Handy sind die Themenfelder bei „Material“ eingeklappt, mit Filter offen, bei einer Suche erscheint die flache Trefferliste.
 - Noch im alten Design: `themenfeld/`, `labor/`, `offline.html`, einzelne Stunden- und Präsentationsseiten.

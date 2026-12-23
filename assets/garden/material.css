@@ -38,4 +38,15 @@ body{background:var(--color-paper);color:var(--color-ink);font-size:1.0625rem}
 @media (hover:none),(pointer:coarse){
 .mat-neu .reihe-ziel:hover{border-color:var(--rahmen)}
 .mat-neu .stunden-sprung a:hover{background:none}
+.mat-neu .tf-abschnitt-titel a:hover .tf-abschnitt-nr{text-decoration:none}
+}
+/* Handy: Themenfelder einklappen. Geschlossen öffnet die ganze Zeile die Liste, offen führt der Titel zum Themenfeld. */
+@media (max-width:40em){
+.mat-neu .tf-abschnitt{margin-top:0}
+.mat-neu .tf-abschnitt-nr{display:none}
+.mat-neu .tf-abschnitt-titel .tf-icon{flex:none}
+.mat-neu .tf-abschnitt-titel{margin-bottom:.75rem;padding:.35rem 0;font-size:1.25rem}
+.mat-neu .tf-abschnitt.zu .tf-abschnitt-titel{margin-bottom:0;border-bottom-width:1px}
+.mat-neu .tf-abschnitt.zu .tf-abschnitt-titel a{pointer-events:none}
+.mat-neu .tf-abschnitt.zu .tf-abschnitt-titel a span{text-decoration:none!important}
 }
