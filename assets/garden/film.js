@@ -3,6 +3,8 @@
    Ein Name ist zu sehen, solange die Filmzeit dazwischen liegt. Ohne data-bis bleibt er bis zum Ende.
    Abspielen, Regler zum selbst Steuern. Startet einmal, wenn der Film ins Bild kommt.
    Bei „Ohne Bewegung“ oder prefers-reduced-motion: kein Start, der Film steht auf dem Endbild.
+   data-bahn="Sekunde,x,y;…" (x und y in Prozent): Der Name wandert mit, wenn sich das Bild bewegt.
+   data-ton am <figure>: Der Film hat Ton. Er startet stumm, ein Knopf schaltet den Ton an.
    ES5, läuft auch im alten Chrome der Tafel. */
 (function () {
   "use strict";
@@ -22,6 +24,22 @@
       von.push(Number(namen[i].getAttribute("data-von")) || 0);
       bis.push(namen[i].getAttribute("data-bis") ? Number(namen[i].getAttribute("data-bis")) : 1e9);
     }
+    var bahnen = [], wandert = false;
+    for (var b = 0; b < namen.length; b++) {
+      var roh = namen[b].getAttribute("data-bahn"), punkte = null;
+      if (roh) {
+        punkte = roh.split(";"); wandert = true;
+        for (var c = 0; c < punkte.length; c++) punkte[c] = punkte[c].split(",").map(Number);
+      }
+      bahnen.push(punkte);
+    }
+    function lege(el, bahn, t) {
+      var n = 0;
+      while (n < bahn.length - 2 && t > bahn[n + 1][0]) n++;
+      var p = bahn[n], q = bahn[n + 1] || p, a = q[0] > p[0] ? Math.min(1, Math.max(0, (t - p[0]) / (q[0] - p[0]))) : 0;
+      el.style.left = (p[1] + (q[1] - p[1]) * a).toFixed(2) + "%";
+      el.style.top = (p[2] + (q[2] - p[2]) * a).toFixed(2) + "%";
+    }
     v.removeAttribute("controls"); steuer.hidden = false;
     bild.className += " js";
 
@@ -31,6 +49,7 @@
       for (var j = 0; j < namen.length; j++) {
         var an = (t >= von[j] && t <= bis[j]) || (ende && bis[j] > 1e8);
         namen[j].className = "bfilm-name" + (an ? " an" : "");
+        if (an && bahnen[j]) lege(namen[j], bahnen[j], t);
       }
       if (stand) stand.textContent = (Math.round(t * 10) / 10).toFixed(1).replace(".", ",") + " s";
     }
@@ -38,7 +57,16 @@
     v.addEventListener("seeked", zeige);
     v.addEventListener("ended", function () { knopf.textContent = "Noch einmal"; zeige(); });
     v.addEventListener("pause", function () { if (!v.ended) knopf.textContent = "Weiter"; });
-    v.addEventListener("play", function () { knopf.textContent = "Anhalten"; });
+    v.addEventListener("play", function () { knopf.textContent = "Anhalten"; if (wandert) laufend(); });
+    // timeupdate kommt nur etwa viermal je Sekunde, wandernde Namen brauchen jedes Bild
+    function laufend() { if (v.paused || v.ended) return; zeige(); window.requestAnimationFrame(laufend); }
+    if (fig.getAttribute("data-ton") !== null) {
+      v.muted = true;
+      var ton = document.createElement("button");
+      ton.type = "button"; ton.className = "knopf bfilm-ton"; ton.textContent = "Ton an";
+      ton.addEventListener("click", function () { v.muted = !v.muted; ton.textContent = v.muted ? "Ton an" : "Ton aus"; });
+      knopf.parentNode.insertBefore(ton, knopf.nextSibling);
+    }
     knopf.addEventListener("click", function () {
       if (!v.paused && !v.ended) { v.pause(); return; }
       if (v.ended || (v.duration && v.currentTime >= v.duration - 0.05)) v.currentTime = 0;
