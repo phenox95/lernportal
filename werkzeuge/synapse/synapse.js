@@ -78,6 +78,16 @@
     $("sy-o").textContent = n + " von 6"; $("sy-neu").textContent = t < 70 ? "noch nicht" : neuesSignal ? "ja" : "nein";
   }
 
+  /* Schmaler Bildschirm: nur den Bereich um den Spalt zeigen, sonst sind die Transmitter zu klein */
+  var schmal = window.matchMedia ? window.matchMedia("(max-width:40em)") : null;
+  function ausschnitt() {
+    var nah = !!(schmal && schmal.matches);
+    $("sy-svg").setAttribute("viewBox", nah ? "560 40 724 864" : "0 0 1600 960");
+    $("sy-svg").setAttribute("class", nah ? "au-modell nah" : "au-modell");
+    $("sy-nah").style.display = nah ? "" : "none"; $("sy-weit").style.display = nah ? "none" : "";
+  }
+  ausschnitt(); window.addEventListener("resize", ausschnitt);
+
   var laeuft = null, vor = 0;
   function stopp() { laeuft = null; $("sy-los").textContent = "Abspielen"; }
   function bild(z) {

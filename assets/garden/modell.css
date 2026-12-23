@@ -25,7 +25,8 @@
 .au-wer{margin:var(--space-sm) 0 var(--space-xs)}.au-hilfe{margin:var(--space-md) 0}.au-hilfe summary{min-height:2.75rem;line-height:2.75rem;cursor:pointer;font-weight:700}
 main h2 + p{margin-top:var(--space-sm)}
 @media (min-width:60em){.au-tisch{display:grid;grid-template-columns:minmax(0,1fr) 21rem;grid-column-gap:var(--space-xl);align-items:center}}
-@media (max-width:40em){.au-modell text{font-size:62px}.au-punkt{font-size:.875rem}.au-punkt::before{width:1.5rem;height:1.5rem;margin:-.75rem 0 0 -.75rem}}
+.au-modell.nah text{font-size:28px}
+@media (max-width:40em){.au-modell:not(.nah) text{font-size:62px}.au-punkt{font-size:.875rem}.au-punkt::before{width:1.5rem;height:1.5rem;margin:-.75rem 0 0 -.75rem}}
 .au-lauf{display:flex;align-items:center}
 .au-lauf .knopf{margin:0 var(--space-md) 0 0;min-width:6.5rem;text-align:left}
 .au-lauf input{flex:1 1 auto;min-width:0}
