@@ -177,6 +177,8 @@ def leicht_teile():
             if st == "o2": P(-.52, 0, .68, BL); P(.52, 0, .68, BL); text("O₂", x, -.86 * g, z, .95 * g, HELL)
             if st == "co2": P(-.98, 0, .56, GR2, .1); P(.98, 0, .56, GR2, .1); P(0, 0, .78, GR); text("CO₂", x, -.92 * g, z, .74 * g, HELL)
             if st == "h2o": P(-.62, -.52, .40, TU2, .05); P(.62, -.52, .40, TU2, .05); P(0, .1, .80, TU); text("H₂O", x, -.90 * g, z + .1 * g, .74 * g, HELL)
+            if st == "kugel": P(0, 0, .72, OR)
+            if st == "rest": P(0, 0, .40, TU2)
             if st == "zucker":
                 for k in range(6): w = math.pi / 6 + k * math.pi / 3; P(1.08 * math.cos(w), 1.08 * math.sin(w), .72, OR)
                 text("Zucker", x, -.95 * g, z, .86 * g, DUNKEL)
@@ -196,7 +198,7 @@ def licht_mol():
 
 def karte():
     zeig = leicht_teile(); licht_mol(); art = os.environ["ART"]
-    for st, x, g in (("co2", -4.0, .72), ("h2o", -1.45, .72), ("o2", .85, .72), ("zucker", 3.75, .78)): zeig(art, st, x, 0, g)
+    for st, x, g in ((("kugel", -2.0, .78), ("rest", 1.0, .72)) if os.environ.get("EINZELN") else (("co2", -4.0, .72), ("h2o", -1.45, .72), ("o2", .85, .72), ("zucker", 3.75, .78))): zeig(art, st, x, 0, g)
     cam = kamera((0, -20, 0), (0, 0, 0), 62); sc.render.resolution_y = int(RES * .26); import json; json.dump(zeig.TX, open(AUS + "/tx.json", "w"))
 
 def leicht():

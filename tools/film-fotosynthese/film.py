@@ -1,14 +1,14 @@
 """Film „Fotosynthese“ (2. Fassung, Mikroskop-Look): setzt jedes Bild aus gezeichneten Hintergründen und den Teilchen zusammen.
     python3 film.py bild ZIEL VON BIS [SCHRITT]   schreibt ZIEL/f0000.png …
     python3 film.py lage                          schreibt lage.json (Namen für die Filmseite, Prozent)
-Braucht im selben Ordner: laub.png, q0.png (0 0 1600), q1.png, q2.png (blatt.py), grau.png, gruen.png (chloroplast.py), teilchen.png + teilchen.json (teilchen.py), andika-b.ttf
+Braucht im selben Ordner: laub.png, q0.png (0 0 1600), q1.png, q2.png (blatt.py), em2/grau.png, em2/gruen.png (chloroplast.py), teilchen.png + teilchen.json (teilchen.py), andika-b.ttf
 """
 import json, math, os, random, sys
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from scipy.ndimage import gaussian_filter
 
-W, H, FPS, DAUER = 1280, 720, 24, 18.6
+W, H, FPS, DAUER = 1280, 720, 24, 23.4
 LICHT = 11.0
 SCHNITT_X = 1290
 ZIEL, BENDE = (842, 235), 44.
@@ -30,10 +30,13 @@ P_H2O = [platz(x + j(), z + j()) for x, z in [(-3.18, 1.55), (-2.46, 1.40), (-3.
 P_CO2 = [platz(x + j(), z + j()) for x, z in [(-3.06, -.76), (-2.30, -.92), (-3.10, -1.24), (-2.34, -1.42), (-3.06, -1.70), (-2.30, -1.86 + .02)]]
 P_O2 = [platz(x + j(), z + j()) for x, z in [(2.44, 1.46), (3.10, 1.62), (2.58, .96), (3.22, 1.10), (2.92, .56), (3.20, .06)]]
 P_Z = platz(2.86, -1.10)
-STAPEL = [(.30, .56), (.29, .40), (.38, .30), (.45, .45), (.53, .47), (.47, .53)]     # hier geht Wasser hinein, hier entsteht Sauerstoff
-RAUM = [(.33, .66), (.40, .57), (.36, .50), (.45, .69), (.43, .62), (.40, .72)]
-O_AUS = [(.62, .29), (.55, .30), (.62, .47), (.70, .48), (.69, .55), (.75, .50)]
-GR = {"co2": .33, "h2o": .34, "o2": .36, "zucker": .43}
+STAPEL = [(.270, .400), (.383, .305), (.466, .292), (.547, .290), (.628, .295), (.703, .490)]     # grüne Stapel: hier wird Wasser zerlegt
+MITTE = (.490, .548)                                     # hier entsteht der Traubenzucker
+WINKEL = [math.pi / 6 + k * math.pi / 3 for k in (2, 3, 4, 1, 0, 5)]
+RING = [(MITTE[0] + .100 * math.cos(w), MITTE[1] - .110 * math.sin(w)) for w in WINKEL]
+T_REIN, T_O, T_RAUS, T_Z, T_ZR, T_NEU = 11.8, 14.6, 16.7, 17.3, 19.9, 21.2     # Stoffe hinein, Sauerstoff entsteht, geht hinaus, Zucker entsteht, geht hinaus, neue Stoffe
+SAETZE = [(9.0, 11.0, "Ohne Licht passiert nichts."), (11.6, 14.3, "Wasser und Kohlenstoffdioxid gehen hinein."), (14.5, 17.1, "Wasser wird zerlegt. Sauerstoff entsteht."), (17.3, 20.2, "Kohlenstoffdioxid und der Rest vom Wasser werden zu Zucker.")]
+GR = {"co2": .33, "h2o": .34, "o2": .36, "zucker": .43, "kugel": .43, "rest": .34}
 
 
 def kurve(p, t):
@@ -45,6 +48,11 @@ def kurve(p, t):
 def kamera_b(t):
     """Blattquerschnitt: Mitte und Breite des Ausschnitts."""
     v = w3((t - 5.5) / 3.1); b = 1600 * (BENDE / 1600) ** v; a = (1600 - b) / (1600 - BENDE); return misch(800, ZIEL[0], a), misch(450, ZIEL[1], a), b
+
+
+def kamera_c(t):
+    """Chloroplast: Mitte und Vergrößerung. Zur Umwandlung geht es nah heran."""
+    v = w3((t - 12.6) / 1.9) * (1 - w3((t - 19.1) / 1.6)); return misch(.5, .490, v), misch(.5, .490, v), 1 + .62 * v
 
 
 def zustand(t):
@@ -60,26 +68,32 @@ def zustand(t):
                 e = (ZIEL[0] + (plaetze[i][0] - .5) * BENDE, ZIEL[1] + (plaetze[i][1] - .5) * BENDE * 9 / 16); x, y = kurve([(a + (7 if i % 2 else -7) * (k > 1) * (st == 'co2'), c + (9 if i % 2 else -9) * (0 < k < 5) * (st == 'h2o')) for k, (a, c) in enumerate(weg)] + [e], v)
                 f = w3((t - 6.0) / 2.4); g = GR[st] * misch(.62, 1, f); an = aus3((t - s) / .35) if st == "h2o" else 1; a, c = ruhe(i); Z.append((st, i, (x - cx) / b + .5 + a * f, (y - cy) / h + .5 + c * f, g * (.4 + .6 * an), an, dreh(i)))
     if t >= 8.8:
-        for st, plaetze, ziele, s0 in (("h2o", P_H2O, STAPEL, LICHT + .75), ("co2", P_CO2, RAUM, LICHT + .95)):
-            for i in range(6):
-                s = s0 + .13 * i; v = (t - s) / 1.05; a, c = ruhe(i); a *= 1 - kl(v * 4); c *= 1 - kl(v * 4)
-                if v < 1: p = zurueck(v); k = kl((v - .72) / .28); Z.append((st, i, misch(plaetze[i][0], ziele[i][0], p) + a, misch(plaetze[i][1], ziele[i][1], p) + c, GR[st] * (1 - .5 * w3((v - .35) / .65)), 1 - k * k, dreh(i)))
-        for i in range(6):                               # Sauerstoff: leicht und schnell
-            v = (t - (13.25 + .17 * i)) / 1.25
-            if v > 0: p = feder(v); a, c = ruhe(i + 3, .0035 * kl(v)); Z.append(("o2", i, misch(O_AUS[i][0], P_O2[i][0], p) + a, misch(O_AUS[i][1], P_O2[i][1], p) + c, GR["o2"] * misch(.35, 1, aus3(v)), kl(v * 5), dreh(i)))
-        v = (t - 14.35) / 1.55                           # Traubenzucker: schwer und langsam
-        if v > 0: e = w3(kl(v / .45)); p = kl((v - .38) / .62) ** 2.1; n = max(0, t - 15.9); Z.append(("zucker", 0, misch(.55, P_Z[0], p), misch(.60, P_Z[1], p) - .035 * math.sin(math.pi * p) + .010 * math.exp(-n * 7) * math.sin(n * 26) * (v > 1), GR["zucker"] * misch(.25, 1, e), kl(v * 5), 0))
-        for st, plaetze, s0 in (("h2o", P_H2O, 16.35), ("co2", P_CO2, 16.45)):     # neue Stoffe stehen bereit
+        T = []; o_weg = lambda i: (t - T_RAUS - .15 * (5 - i)) / 1.3
+        for i in range(6):
+            a, c = ruhe(i); g = GR["h2o"]                # Wasser: zum grünen Stapel, dort zerlegt
+            v = (t - T_REIN - .17 * i) / 1.25; z = (t - T_O - .22 * i) / .5; p = zurueck(v, 1.2) if v < 1 else 1; n = 1 - .75 * kl(v * 3)
+            if z < 1: T.append(("h2o", i, misch(P_H2O[i][0], STAPEL[i][0], p) + a * n, misch(P_H2O[i][1], STAPEL[i][1], p) + c * n, g * (misch(1, .82, kl(v)) + .10 * math.sin(math.pi * kl(z * 1.6))), 1 - w3((z - .35) / .5), dreh(i) * n))
+            if z > .3:                                   # Sauerstoff entsteht am selben Ort und geht später hinaus
+                e = feder((z - .3) / .9, 2.2); v = o_weg(i); p = feder(v, .9) if v > 0 else 0; a, c = ruhe(i + 3, .002); T.append(("o2", i, misch(STAPEL[i][0], P_O2[i][0], p) + a, misch(STAPEL[i][1], P_O2[i][1], p) + c, GR["o2"] * misch(.4, misch(.82, 1, kl(v)), e), kl((z - .3) * 4), dreh(i)))
+                for k in (0, 1):                         # der Rest vom Wasser wandert zum Kohlenstoffdioxid
+                    v = (t - T_O - .22 * i - .35 - .15 * k) / 1.5; e = RING[i]; x0, y0 = STAPEL[i][0] + (.022 if k else -.022), STAPEL[i][1] + .035; p = w3(v); zu = w3((t - T_Z - .16 * i) / .5); T.append(("rest", 2 * i + k, misch(x0, e[0] + (.030 if k else -.030), p), misch(y0, e[1] - .055, p) + .03 * math.sin(math.pi * p) * (1 if k else -1), GR["rest"] * .82, kl((z - .3) * 4) * (1 - zu), 0))
+            v = (t - T_REIN - .75 - .17 * i) / 1.25; z = (t - T_Z - .16 * i) / .6; p = zurueck(v, 1.2) if v < 1 else 1; n = 1 - .75 * kl(v * 3); a, c = ruhe(i); eng = w3((t - T_Z - 1.45) / .65); f = GR["zucker"]
+            if z < 1: T.append(("co2", i, misch(P_CO2[i][0], RING[i][0], p) + a * n, misch(P_CO2[i][1], RING[i][1], p) + c * n, GR["co2"] * misch(1, .82, kl(v)), 1 - w3((z - .35) / .5), dreh(i) * n))
+            if z > .3 and t < T_Z + 2.35: w = WINKEL[i]; q_ = 139 * f; T.append(("kugel", i, misch(RING[i][0], MITTE[0] + q_ * math.cos(w) / W, eng), misch(RING[i][1], MITTE[1] - q_ * math.sin(w) / H, eng), GR["kugel"] * misch(.5, misch(.82, 1, eng), feder((z - .3) / .9, 2.0)), kl((z - .3) * 4), 0))
+        fertig = t - T_Z - 2.05
+        if fertig > 0: p = kl((t - T_ZR) / 1.0) ** 1.9; n = max(0, t - T_ZR - 1.0); T.append(("zucker", 0, misch(MITTE[0], P_Z[0], p), misch(MITTE[1], P_Z[1], p) - .05 * math.sin(math.pi * p) + .010 * math.exp(-n * 7) * math.sin(n * 26) * (n > 0), GR["zucker"] * (1 + .10 * math.exp(-fertig * 5) * math.sin(kl(fertig * 2) * math.pi)), kl(fertig / .25), 0))
+        for st, plaetze, s0 in (("h2o", P_H2O, T_NEU), ("co2", P_CO2, T_NEU + .1)):     # neue Stoffe stehen bereit
             for i in range(6):
                 v = (t - s0 - .07 * i) / .95
-                if v > 0: p = aus3(v); a, c = ruhe(i, .0035 * kl(v)); Z.append((st, i, misch(plaetze[i][0] - .30, plaetze[i][0], p) + a, plaetze[i][1] + c, GR[st], 1, dreh(i)))
+                if v > 0: p = aus3(v); a, c = ruhe(i, .0035 * kl(v)); T.append((st, i, misch(plaetze[i][0] - .30, plaetze[i][0], p) + a, plaetze[i][1] + c, GR[st], 1, dreh(i)))
+        cx, cy, z = kamera_c(t); T.sort(key=lambda k: {"co2": 0, "h2o": 1, "rest": 2, "kugel": 2, "o2": 3, "zucker": 4}[k[0]]); Z += [(st, i, (x - cx) * z + .5, (y - cy) * z + .5, g * z ** .8, a, d) for st, i, x, y, g, a, d in T]
     return Z
 
 
 class Film:
     def __init__(s):
         s.laub = Image.open("laub.png").convert("RGB"); s.eb = [(Image.open(n).convert("RGB"), x, y, b) for n, x, y, b in EBENEN]
-        s.grau, s.gruen = [np.asarray(Image.open(n).convert("RGB").resize((W * 5 // 4, H * 5 // 4), Image.LANCZOS)) for n in ("grau.png", "gruen.png")]
+        s.grau, s.gruen = [np.asarray(Image.open(n).convert("RGB").resize((W * 13 // 8, H * 13 // 8), Image.LANCZOS)) for n in ("em2/grau.png", "em2/gruen.png")]
         hh, ww = s.grau.shape[:2]; y, x = np.mgrid[:hh:4, :ww:4].astype("f4"); x /= ww; y /= hh; dx, dy = .34, .94; lang = (x - .30) * dx + y * dy * .5625     # Weg entlang des Lichts
         quer = np.abs((x - .33) * dy * 1.0 - y * .5625 * dx * 1.0); s.weg = lang / lang.max(); s.strahl = np.clip(1 - (quer - .16 - .20 * y) / .16, 0, 1); s.strahl = s.strahl ** 2 * (3 - 2 * s.strahl)
         r = np.random.default_rng(3); a = Image.fromarray(r.uniform(0, 1, (7, 11)).astype("f4")).resize((x.shape[1], x.shape[0]), Image.NEAREST); s.eigen = gaussian_filter(np.asarray(a), 6)
@@ -119,8 +133,16 @@ class Film:
         l = t - LICHT; gr = lambda a: np.asarray(Image.fromarray(a.astype("f4")).resize((s.grau.shape[1], s.grau.shape[0]), Image.BILINEAR))[..., None]
         front = np.clip((l / .75 * 1.25 - s.weg) / .25, 0, 1) if l > 0 else 0 * s.weg; gru = np.clip((l - .25 - .55 * s.weg - .45 * s.eigen) / .45, 0, 1) if l > 0 else front
         g = gr(gru); bild = s.grau * (1 - g) + s.gruen * g; hell = front * (.30 + .70 * s.strahl); hell = gr(hell); dunkel = np.array([.57, .60, .65], "f4"); licht = np.array([1.08, 1.05, .93], "f4")
-        bild = bild * (dunkel + (licht - dunkel) * hell); im = Image.fromarray(np.clip(bild, 0, 255).astype("u1")); z = 1.25 / (1 + .045 * w3((t - 8.6) / 8)); bw, bh = W * z, H * z; mx, my = im.width / 2, im.height / 2; n = max(0, t - 15.9); sto = 3.0 * math.exp(-n * 9) * math.sin(n * 40) if n else 0
-        return im.resize((W, H), Image.LANCZOS, box=(mx - bw / 2, max(0, min(im.height - bh, my - bh / 2 + sto)), mx + bw / 2, max(0, min(im.height - bh, my - bh / 2 + sto)) + bh))
+        bild = bild * (dunkel + (licht - dunkel) * hell); im = Image.fromarray(np.clip(bild, 0, 255).astype("u1"))
+        cx, cy, z = kamera_c(t); n = max(0, t - T_ZR - 1.0); sto = .004 * math.exp(-n * 9) * math.sin(n * 40) if n else 0; bw, bh = im.width / z, im.height / z
+        x0, y0 = min(im.width - bw, max(0, cx * im.width - bw / 2)), min(im.height - bh, max(0, (cy + sto) * im.height - bh / 2)); return im.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + bw, y0 + bh))
+
+    def satz(s, im, t):                                  # kurze Sätze unten im Bild
+        for a, b, text in SAETZE:
+            k = min(kl((t - a) / .25), kl((b - t) / .25))
+            if k <= 0: continue
+            f = ImageFont.truetype("andika-b.ttf", 38); br = f.getlength(text) / 2; o = im.copy(); d = ImageDraw.Draw(o); mx = W * (.6 if a < 12 else .5); d.rounded_rectangle([mx - br - 24, H - 84, mx + br + 24, H - 22], 8, fill=(12, 22, 16)); d.text((mx, H - 53), text, font=f, fill="white", anchor="mm"); im = Image.blend(im, o, k)
+        return im
 
     def bild(s, t):
         if t < 2.35: im = s.a(t)
@@ -128,7 +150,7 @@ class Film:
         elif t < 8.15: im = s.b(t)
         elif t < 8.75: im = Image.blend(s.b(t), s.c(t), w3((t - 8.15) / .6))
         else: im = s.c(t)
-        return s.teilchen(im, zustand(t))
+        return s.satz(s.teilchen(im, zustand(t)), t)
 
 
 def lage():
@@ -140,8 +162,11 @@ def lage():
     neu(1, "Laubblatt", "oben", .2, 1.4, lambda t: (32, 27)); neu(2, "Spaltöffnung", "rechts", 3.0, 5.7, lambda t: b_ort(t, 975, 803)); neu(3, "Leitbündel", "unten", 3.0, 5.7, lambda t: b_ort(t, 430, 700))
     neu(4, "Kohlenstoffdioxid", "rechts", 4.4, 6.4, lambda t: (lambda p: (round(p[0] + 3.4, 1), p[1]))(teil(t, "co2", 0))); neu(5, "Wasser", "oben", 4.4, 6.4, lambda t: (lambda p: (p[0], round(p[1] - 4.2, 1)))(teil(t, "h2o", 0)))
     neu(6, "Chloroplast", "oben", 9.0, LICHT, lambda t: (50, 28)); neu(5, "Wasser", "rechts", 9.0, LICHT, lambda t: (19.5, 32)); neu(4, "Kohlenstoffdioxid", "rechts", 9.0, LICHT, lambda t: (22, 88))
-    neu(7, "Licht", "rechts", LICHT + .4, DAUER, lambda t: (34, 7), False); neu(8, "Sauerstoff", "links", 14.9, DAUER, lambda t: (79, 21), False); neu(9, "Traubenzucker", "links", 16.0, DAUER, lambda t: (81.5, 88), False)
-    neu(5, "Wasser", "rechts", 17.4, DAUER, lambda t: (19.5, 32), False); neu(4, "Kohlenstoffdioxid", "rechts", 17.4, DAUER, lambda t: (22, 88), False); neu(6, "Chloroplast", "oben", 16.0, DAUER, lambda t: (50, 28), False)
+    rechts = lambda st, i, d: lambda t: (lambda p: (round(p[0] + d, 1), p[1]))(teil(t, st, i)); oben = lambda st, i, d: lambda t: (lambda p: (p[0], round(p[1] - d, 1)))(teil(t, st, i))
+    neu(7, "Licht", "rechts", LICHT + .4, 12.6, lambda t: (34, 7)); neu(5, "Wasser", "oben", 13.6, T_O, oben("h2o", 2, 7)); neu(4, "Kohlenstoffdioxid", "links", 14.0, T_Z - .1, rechts("co2", 0, -6.3)); neu(8, "Sauerstoff", "oben", T_O + 1.2, T_RAUS, oben("o2", 2, 6.5))
+    neu(9, "Traubenzucker", "rechts", T_Z + 2.4, T_ZR, rechts("zucker", 0, 12)); e = T_NEU + 1.0
+    neu(7, "Licht", "rechts", e, DAUER, lambda t: (34, 7), False); neu(8, "Sauerstoff", "links", 20.8, DAUER, lambda t: (79, 21), False); neu(9, "Traubenzucker", "links", 21.0, DAUER, lambda t: (81.5, 88), False)
+    neu(5, "Wasser", "rechts", e, DAUER, lambda t: (19.5, 32), False); neu(4, "Kohlenstoffdioxid", "rechts", e, DAUER, lambda t: (22, 88), False); neu(6, "Chloroplast", "oben", 21.0, DAUER, lambda t: (50, 28), False)
     json.dump(N, open("lage.json", "w"), ensure_ascii=False)
 
 

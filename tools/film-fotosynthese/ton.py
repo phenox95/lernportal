@@ -4,7 +4,7 @@
 import sys, wave
 import numpy as np
 
-R = 44100; DAUER = 18.6; N = int(R * DAUER); rng = np.random.default_rng(5)
+R = 44100; DAUER = 23.4; N = int(R * DAUER); rng = np.random.default_rng(5)
 aus = np.zeros((N, 2))
 
 
@@ -50,18 +50,22 @@ L = 11.0
 n = int(2.6 * R); t = np.arange(n) / R
 setze(np.sin(2 * np.pi * (48 * t + 26 * (1 - np.exp(-t * 14)) / 14)) * huelle(n, 0.004, 0.42), L, 0.46)
 setze(rausch(int(0.5 * R), 1500, 7000) * huelle(int(0.5 * R), 0.003, 0.09), L, 0.10)
-n = int(7.4 * R); t = np.arange(n) / R; ak = np.zeros(n)
+n = int(12.2 * R); t = np.arange(n) / R; ak = np.zeros(n)
 for k, f in enumerate((220, 277.2, 329.6, 440, 659.3)):
     ak += np.sin(2 * np.pi * f * t + k) * (0.75 + 0.25 * np.sin(2 * np.pi * (0.23 + 0.07 * k) * t + k)) / (1 + 0.5 * k)
-setze(ak * np.minimum(1, t / 0.25) * np.exp(-t / 3.2) * np.clip((7.4 - t) / 1.4, 0, 1), L, 0.075)
-setze(zug(2.0, 0.65, 250, 2600), L + 0.75, 0.15, -0.3)
-for i in range(6):
-    setze(ton((523.3, 587.3, 659.3, 784.0, 880.0, 1046.5)[i], 0.5, 0.09, (1, .2), 0.5), 13.3 + .17 * i, 0.11, 0.15 + 0.1 * (i % 3))
-setze(ton(110, 1.6, 0.5, (1, .5, .25, .1)), 14.4, 0.12, 0.1); setze(zug(1.0, 0.9, 120, 900), 14.9, 0.12, 0.1)
+setze(ak * np.minimum(1, t / 0.25) * (.35 + .65 * np.exp(-t / 3.2)) * np.clip((12.2 - t) / 1.8, 0, 1), L, 0.07)
+setze(zug(2.4, 0.65, 250, 2600), 12.0, 0.14, -0.3)
+for i in range(6):                                       # Wasser wird zu Sauerstoff: Tropfen, dann heller Ton
+    setze(ton(720 + 60 * i, 0.3, 0.06, (1, .15), 0.35), 14.65 + .22 * i, 0.07, -.4 + .15 * i)
+    setze(ton((523.3, 587.3, 659.3, 784.0, 880.0, 1046.5)[i], 0.6, 0.11, (1, .2), 0.5), 14.8 + .22 * i, 0.10, -.4 + .15 * i)
+    setze(ton((196, 220, 246.9, 261.6, 293.7, 329.6)[i], 0.8, 0.16, (1, .5, .2)), 17.55 + .16 * i, 0.09, 0)      # Kugel für Kugel entsteht Zucker
+setze(zug(1.6, 0.4, 500, 3500), 16.7, 0.08, 0.4)
+for k, f in enumerate((196, 246.9, 293.7)): setze(ton(f, 1.8, 0.6, (1, .5, .2)), 19.35, 0.07, 0)
+setze(zug(1.05, 0.9, 120, 900), 19.85, 0.12, 0.2)
 n = int(1.4 * R); t = np.arange(n) / R
-setze(np.sin(2 * np.pi * (62 * t + 40 * (1 - np.exp(-t * 20)) / 20)) * huelle(n, 0.003, 0.22), 15.9, 0.40, 0.3)
-setze(ton(440, 1.6, 0.45, (1, .3, .1)), 15.9, 0.06, 0.3)
-setze(zug(1.2, 0.35, 300, 1400), 16.35, 0.06, -0.5)
+setze(np.sin(2 * np.pi * (62 * t + 40 * (1 - np.exp(-t * 20)) / 20)) * huelle(n, 0.003, 0.22), 20.9, 0.40, 0.3)
+setze(ton(440, 1.6, 0.45, (1, .3, .1)), 20.9, 0.06, 0.3)
+setze(zug(1.2, 0.35, 300, 1400), 21.2, 0.06, -0.5)
 # etwas Raum, Grenze, Ausblenden
 for d, a in ((0.031, .22), (0.047, .18), (0.071, .14), (0.113, .09)):
     k = int(d * R); aus[k:] += aus[:-k][:, ::-1] * a
