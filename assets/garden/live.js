@@ -550,6 +550,8 @@
               e(stundenTitel(p)) + '</a><span class="klein neben">' + e(marken.join(" · ")) + "</span></li>";
           }).join("") + "</ol></section>";
       }).join("");
+      /* Gleich einklappen (nur am Handy wirksam), nicht erst wenn stunde.js geladen ist: sonst springt die Liste */
+      if (window.gardenKlapp) window.gardenKlapp(document.querySelectorAll(".sd-gruppe"), "h3", ".sd-liste li");
       $("sd-zahlen").textContent = st.length + " Stunden, davon " + np + " mit Präsentation.";
       $("sd-details").innerHTML = st.map(detail).join("");
       var nachSid = {};

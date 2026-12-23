@@ -1,0 +1,41 @@
+/* Material (alle/): Die Liste kommt aus app.js und styles.css, diese Datei gibt ihr das Garden-Aussehen.
+   Zuerst laden: styles.css, garden.css, dann diese Datei. */
+/* Farben von styles.css auf die Garden-Farben legen, damit Hell, Kontrast und Dunkel aus dem Lesemodus gelten */
+html{color-scheme:light}
+html[data-theme=dunkel]{color-scheme:dark}
+.mat-neu{--bg:var(--color-paper);--surface:var(--color-paper);--field:var(--color-paper-2);--text:var(--color-ink);--text-2:var(--color-muted);--line:var(--color-rule-2);--rahmen:var(--color-ink);--focus:var(--color-focus);--bio:var(--color-accent);--geo:var(--color-geo);--bio-tint:var(--color-paper-2);--geo-tint:var(--color-paper-2);--shadow:none;--shadow-hover:none}
+body{background:var(--color-paper);color:var(--color-ink);font-size:1.0625rem}
+/* Platz halten, bis die Liste geladen ist */
+.mat-neu #project-list{min-height:100vh}
+.mat-neu .wrap{max-width:none;padding-left:var(--gutter);padding-right:var(--gutter);width:auto;margin:0 auto}
+@media(min-width:80em){.mat-neu .wrap{max-width:78rem}}
+.mat-neu .hero{padding:3rem 0 1.5rem;background:none}
+.mat-neu h1.title{font-family:var(--font-display);font-weight:600;font-size:clamp(2.25rem,5vw,3.5rem);letter-spacing:0;margin:0 0 .75rem;color:var(--color-ink)}
+.mat-neu .lead{color:var(--color-ink-2);font-size:1.1875rem;margin:0 0 1.5rem}
+.mat-neu .search{max-width:none;background:var(--color-paper);border:2px solid var(--color-ink);border-radius:2px;box-shadow:none}
+.mat-neu .search input{font-size:1.125rem;color:var(--color-ink)}
+.mat-neu .filter-label{color:var(--color-ink);font-weight:700;font-size:1rem}
+.mat-neu .segmented{display:flex;flex-wrap:wrap;gap:.5rem;background:none;padding:0;border-radius:0;box-shadow:none}
+.mat-neu .segmented button{flex:none;min-height:2.75rem;padding:0 1rem;border:2px solid var(--color-ink);border-radius:0;background:var(--color-paper);color:var(--color-ink);font-weight:700;font-size:1rem;box-shadow:none}
+.mat-neu .segmented button[aria-pressed=true]{background:var(--color-ink);color:var(--color-paper);box-shadow:none;border-color:var(--color-ink)}
+.mat-neu .select-wrap select{min-height:2.75rem;background:var(--color-paper);border:2px solid var(--color-ink);border-radius:2px;color:var(--color-ink);font-size:1rem}
+@media(min-width:52em){.mat-neu .filters{display:grid;grid-template-columns:auto 1fr;gap:1.25rem 3rem}
+.mat-neu .filter-row{grid-column:1/-1}}
+.mat-neu .result-count{color:var(--color-muted);font-size:1rem}
+.mat-neu #project-list h2,.mat-neu #project-list h2 *{font-family:var(--font-display);font-weight:600}
+.mat-neu #project-list h2{font-size:1.75rem;color:var(--color-ink)}
+.mat-neu #project-list h3{font-family:var(--font-display);font-weight:600;font-size:1.25rem}
+.mat-neu #project-list,.mat-neu #project-list a{color:var(--color-ink)}
+/* Liste: Unterstrichen ist nur der Titel, Marken sind eckig wie im übrigen Portal */
+.mat-neu #project-list a{text-decoration:none}
+.mat-neu #project-list a .row-title,.mat-neu .tf-abschnitt-titel a span:not(.tf-icon):not(.tf-abschnitt-nr){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.mat-neu .chip,.mat-neu .reihe-ziel,.mat-neu .reihe-kompakt,.mat-neu .stunden-sprung a,.mat-neu .tf-icon{border-radius:2px}
+.mat-neu .tf-icon{background:var(--color-paper-2);color:var(--color-ink)}
+.mat-neu .stunden-sprung{background:var(--color-paper)}
+.kopf-klein .mat-neu .stunden-sprung{top:3.125rem}
+.mat-neu .stunde-block{scroll-margin-top:calc(var(--kopf-h,3.5rem) + 4rem)}
+/* Am Board und am Handy bleibt nach dem Antippen nichts hervorgehoben */
+@media (hover:none),(pointer:coarse){
+.mat-neu .reihe-ziel:hover{border-color:var(--rahmen)}
+.mat-neu .stunden-sprung a:hover{background:none}
+}

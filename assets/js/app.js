@@ -734,7 +734,7 @@
 
   /* Reihen ab zwei Einträgen: Schalter „Kompakt“ (nur Nummer und Titel), Voreinstellung an, die Wahl bleibt im Browser */
   function kompaktSchalter() {
-    const kopf = document.querySelector(".site-header");
+    const kopf = document.querySelector(".site-header, .kopf");
     document.documentElement.style.setProperty("--kopf-h", (kopf ? Math.round(kopf.getBoundingClientRect().height) : 56) + "px");
     let kompakt = true; try { kompakt = localStorage.getItem("lp-liste-kompakt") !== "0"; } catch (e) { /* ok */ }
     list.querySelectorAll(".reihe-lang").forEach(sec => {
@@ -846,6 +846,10 @@
     const bne = params.get("bne");
     if (/^\d{1,2}$/.test(bne || "") && Number(bne) >= 1 && Number(bne) <= 17) state.bne = String(Number(bne));
 
+    /* Suchwort aus der Startseite: alle/?q=Vulkan */
+    const suchwort = (params.get("q") || "").trim();
+    if (page === "alle" && suchwort) { state.query = suchwort; $("#q").value = suchwort; }
+
     const gradeControl = $("#grade-control");
     const subjectControl = $("#subject-control");
     setPressed(gradeControl, state.grade);
@@ -908,7 +912,7 @@
     /* Höhe der klebenden Kopfleiste merken (die Sprungleiste klebt darunter) und Schalter „Kompakt“ */
     kompaktSchalter();
     window.addEventListener("resize", () => {
-      const kopf = document.querySelector(".site-header");
+      const kopf = document.querySelector(".site-header, .kopf");
       document.documentElement.style.setProperty("--kopf-h", (kopf ? Math.round(kopf.getBoundingClientRect().height) : 56) + "px");
     });
     renderVerbindungen(tf, fach, items);
