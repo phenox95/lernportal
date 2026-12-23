@@ -465,3 +465,10 @@ body.lp-seite[data-dichte="9-10"] { --lp-abstand: 1rem; --lp-radius: 0.5rem; }
 .lp-noscript { margin: 0; padding: 0.75rem 1rem; background: var(--lp-gruppe); font-family: var(--lp-schrift); }
 /* Ältere Browser ohne color-mix(): Zweitfarbe = Textfarbe */
 @supports not (color:color-mix(in srgb,red 50%,blue)){.lp-titelblock{--lp-text2:var(--lp-text)}}
+
+/* Präsentation am Handy: Der Titel bekommt eine eigene Zeile unter den Knöpfen */
+@media (max-width: 40em) {
+  .lp-pres .lp-kopf-innen { flex-wrap: wrap; }
+  .lp-pres .lp-kopf-titel { order: 9; flex: 1 0 100%; padding: 0 0.35em 0.5em; }
+  .lp-pres .lp-zurueck { margin-right: auto; }
+}

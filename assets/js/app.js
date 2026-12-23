@@ -709,7 +709,16 @@
       ? '<p class="empty-message">Für diese Auswahl gibt es noch kein Material.</p>'
       : gegliedert ? gegliederteListe(visible)
       : `<div class="group">${visible.map(p => row(p, page === "alle", { beschreibung: page === "alle" })).join("")}</div>`;
-    if (gegliedert) kompaktSchalter();
+    if (gegliedert) {
+      kompaktSchalter();
+      /* Material im Garden-Design: Themenfelder beginnen am Handy geschlossen, mit Filter offen (garden.js) */
+      const klappen = window.gardenKlapp;
+      if (page === "alle" && klappen) {
+        const felder = list.querySelectorAll(".tf-abschnitt");
+        klappen(felder, ".tf-abschnitt-titel", ".row");
+        felder.forEach(f => { if (f.dataset.zahl) klappen.zahl(f, f.dataset.zahl); if (filtering) klappen.oeffnen(f); });
+      }
+    }
   }
 
   /* Liste nach Fach und Themenfeld (Reihenfolge aus themenfelder.json), darin nach Reihe; der Kopf führt zur Themenfeld-Seite */
@@ -723,8 +732,8 @@
       if (!mine.length) return;
       mine.forEach(p => vergeben.add(p));
       const href = root + "themenfeld/?fach=" + encodeURIComponent(fach) + "&nr=" + encodeURIComponent(tf.nr);
-      teile.push(`<section class="tf-abschnitt" data-tf-fach="${escapeHtml(fach)}" data-tf-nr="${escapeHtml(tf.nr)}">
-        <h2 class="tf-abschnitt-titel"><a href="${escapeHtml(href)}"><span class="tf-icon" aria-hidden="true">${icon(tf.icon, 20)}</span><span>${escapeHtml((zweiFaecher ? fach + " · " : "") + (tf.kurz || tf.titel))}</span><span class="tf-abschnitt-nr">${escapeHtml(tf.nr)}</span></a></h2>
+      teile.push(`<section class="tf-abschnitt" data-tf-fach="${escapeHtml(fach)}" data-tf-nr="${escapeHtml(tf.nr)}" data-zahl="${stundenZahl(mine)}">
+        <h2 class="tf-abschnitt-titel"><a href="${escapeHtml(href)}"><span class="tf-icon" aria-hidden="true">${icon(tf.icon, 20)}</span><span>${escapeHtml((zweiFaecher ? fach + " · " : "") + (tf.kurz || tf.titel))}</span> <span class="tf-abschnitt-nr">${escapeHtml(tf.nr)}</span></a></h2>
         ${reihenListe(mine, 3)}</section>`);
     }));
     const rest = items.filter(p => !vergeben.has(p));
@@ -734,7 +743,7 @@
 
   /* Reihen ab zwei Einträgen: Schalter „Kompakt“ (nur Nummer und Titel), Voreinstellung an, die Wahl bleibt im Browser */
   function kompaktSchalter() {
-    const kopf = document.querySelector(".site-header");
+    const kopf = document.querySelector(".site-header, .kopf");
     document.documentElement.style.setProperty("--kopf-h", (kopf ? Math.round(kopf.getBoundingClientRect().height) : 56) + "px");
     let kompakt = true; try { kompakt = localStorage.getItem("lp-liste-kompakt") !== "0"; } catch (e) { /* ok */ }
     list.querySelectorAll(".reihe-lang").forEach(sec => {
@@ -846,6 +855,10 @@
     const bne = params.get("bne");
     if (/^\d{1,2}$/.test(bne || "") && Number(bne) >= 1 && Number(bne) <= 17) state.bne = String(Number(bne));
 
+    /* Suchwort aus der Startseite: alle/?q=Vulkan */
+    const suchwort = (params.get("q") || "").trim();
+    if (page === "alle" && suchwort) { state.query = suchwort; $("#q").value = suchwort; }
+
     const gradeControl = $("#grade-control");
     const subjectControl = $("#subject-control");
     setPressed(gradeControl, state.grade);
@@ -908,7 +921,7 @@
     /* Höhe der klebenden Kopfleiste merken (die Sprungleiste klebt darunter) und Schalter „Kompakt“ */
     kompaktSchalter();
     window.addEventListener("resize", () => {
-      const kopf = document.querySelector(".site-header");
+      const kopf = document.querySelector(".site-header, .kopf");
       document.documentElement.style.setProperty("--kopf-h", (kopf ? Math.round(kopf.getBoundingClientRect().height) : 56) + "px");
     });
     renderVerbindungen(tf, fach, items);
