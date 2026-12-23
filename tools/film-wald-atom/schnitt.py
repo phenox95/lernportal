@@ -2,7 +2,7 @@
     python3 schnitt.py ORDNER ZIEL      (ORDNER enthält s1 bis s5 aus rendern.sh)
 """
 import os, sys
-from PIL import Image, ImageFilter
+from PIL import Image, ImageEnhance, ImageFilter
 ordner, ziel, BLENDE = sys.argv[1], sys.argv[2], 10
 LAENGEN = [216, 132, 84, 132, 140]; os.makedirs(ziel, exist_ok=True)
 sz = [[os.path.join(ordner, "s%d" % (i + 1), "f%03d.png" % f) for f in range(n)] for i, n in enumerate(LAENGEN)]
@@ -17,7 +17,10 @@ VIG = [rand.point(lambda w, k=k: 255 - int((255 - w) * k)) for k in STAERKE]
 
 def lade(s, i):
     if s == 0 and i < RUHE and i % 4: return Image.blend(lade(0, i - i % 4), lade(0, i - i % 4 + 4), i % 4 / 4)
-    im = Image.open(sz[s][i]).convert("RGBA"); b = grund.copy(); b.paste(im, (0, 0), im); return Image.composite(b, grund, VIG[s])
+    im = Image.open(sz[s][i]).convert("RGBA")
+    if s == 0:       # Der Nebel macht den Wald flau: etwas mehr Kontrast und Farbe, bis zur Buche ausgeblendet
+        k = min(1, max(0, (108 - i) / 50)); f = im.convert("RGB"); f = ImageEnhance.Color(f).enhance(1 + .22 * k).point(lambda w: int(min(255, max(0, w + k * (.30 * (w - 105)) + 8 * k)))); im = f.convert("RGBA")
+    b = grund.copy(); b.paste(im, (0, 0), im); return Image.composite(b, grund, VIG[s])
 
 
 n = 0
