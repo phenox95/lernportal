@@ -137,6 +137,7 @@ NACHTRAG = {"uebung-haut.css": """
 # Übersichtsseite werkzeuge/: Gruppen mit (Ordner unter werkzeuge/, Titel, Einordnung, Original im Labor)
 UEBERSICHT = [
     ("Biologie", [
+        ("auge", "Das Auge", "Klasse 9, Kurzsichtigkeit und Brille", "auge"),
         ("reaktion", "Wie schnell reagierst du?", "Klasse 9, Nervensystem", "reaktion"),
         ("raeuber-beute", "Räuber und Beute", "Ökologie, Modell", "raeuber-beute"),
         ("kreuzung", "Kreuzungsquadrat", "Klasse 10, Genetik", "kreuzung"),

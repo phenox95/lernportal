@@ -38,3 +38,8 @@
 
 - Klimastreifen der Geografie-Seite: Daten NASA GISTEMP v4 (gemeinfrei), im Entwurf in die Seite gezeichnet.
 - Art-Symbole der Materialliste: Lucide, ISC-Lizenz. Keine erkennbaren Personen in den Bildern.
+
+## Das Auge (`werkzeuge/auge/`, 23.12.2026)
+
+- `bilder/auge/modell.webp`: eigenes Computermodell, mit Blender gerendert (`tools/auge-modell/modell.py`, `fundus.py`). Studiolicht: `studio_small_09` von Poly Haven, CC0.
+- `bilder/auge/schnitt.webp`: eigene Zeichnung (`tools/auge-modell/schnitt.py`).
