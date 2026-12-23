@@ -51,11 +51,11 @@
     cx.drawImage(RC, 0, 0, B, H);
     /* Regentropfen: wo mehr Regen fällt, sind mehr Striche */
     cx.lineCap = "round"; cx.strokeStyle = "rgba(255,255,255,.85)"; cx.lineWidth = 3 * k; cx.beginPath();
-    for (i = 0; i < TR.length; i += k > 1 ? 2 : 1) { p = TR[i]; r = feld(R, RB, RH, p.x, p.y); if (r < 3 + p.s * 26) continue; q = ruhig ? .5 : (p.z + uhr * 1.5) % 1; x = p.x - q * 9 * k; y = p.y + q * 26 * k; cx.moveTo(x, y); cx.lineTo(x - 4 * k, y + 12 * k); }
+    for (i = 0; i < TR.length / (k > 1 ? 2 : 1); i++) { p = TR[i]; r = feld(R, RB, RH, p.x, p.y); if (r < 3 + p.s * 26) continue; q = ruhig ? .5 : (p.z + uhr * 1.5) % 1; x = p.x - q * 9 * k; y = p.y + q * 26 * k; cx.moveTo(x, y); cx.lineTo(x - 4 * k, y + 12 * k); }
     cx.stroke();
     /* Wind: jeder Pfeil folgt der Strömung, je stärker der Wind, desto länger und schneller */
     cx.lineJoin = "round";
-    for (i = 0; i < PF.length; i += k > 1 ? 3 : 1) {
+    for (i = 0; i < PF.length / (k > 1 ? 3 : 1); i++) {
       p = PF[i]; q = (p.z + uhr / p.d) % 1; m = Math.floor(p.z + uhr / p.d);
       if (p.lauf !== m) { p.lauf = m; n = p.n + m * 211; p.x = halton(n % 7919 + 1, 2) * B; p.y = halton(n % 7919 + 1, 3) * H; }
       x = p.x; y = p.y; if (ruhig) q = .5;
