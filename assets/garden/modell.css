@@ -48,3 +48,8 @@ main h2 + p{margin-top:var(--space-sm)}
 .eb-werte{border-collapse:collapse;width:100%}.eb-werte th,.eb-werte td{padding:.35rem 0;border-top:1px solid var(--color-rule-2);text-align:left;font-weight:400}.eb-werte td{font-weight:700;text-align:right;white-space:nowrap}
 .eb-taten{list-style:none;margin:var(--space-sm) 0;padding:0;max-width:44rem}.eb-taten li{position:relative;padding:.5rem 0 .5rem 2rem;border-top:1px solid var(--color-rule-2)}
 .eb-taten li::before{content:"✗";position:absolute;left:.2rem;font-weight:700;color:#A3240F}.eb-taten li.ja::before{content:"✓";color:#1F6B2B}.eb-taten span{display:block;font-size:var(--text-sm);color:var(--color-muted)}
+/* Monsun */
+.mo-karte{cursor:auto}.mo-karte .mo-ht{fill:#fff;stroke:none}.eb-karte.mo-karte .mo-ht{font-size:68px;font-weight:700}.mo-stand{min-height:8.6rem}
+.mo-klima{display:block;width:100%;height:auto;margin-top:var(--space-md)}.mo-klima text{font:21px Andika,Verdana,sans-serif;fill:var(--color-ink)}
+.mo-t,.mo-h{display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;border-radius:50%;text-align:center;color:#fff;font-weight:700;background:#B3240F}.mo-h{background:#123F73;margin-left:.5em}
+@media (max-width:40em){.mo-karte .mo-meer{display:none}.mo-klima text{font-size:24px}}
