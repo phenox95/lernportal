@@ -148,6 +148,7 @@ UEBERSICHT = [
         ("phet-selektion", "Natürliche Selektion", "Simulation, Evolution", "phet-selektion"),
     ]),
     ("Geografie", [
+        ("erdbeben", "Alarm für Tokio", "Klasse 7, Erdbeben und Warnzeit", "erdbeben"),
         ("klimadiagramm", "Klimadiagramm zeichnen", "Klima", "klimadiagramm"),
         ("erdbebenkarte", "Karte ohne Karte: Erdbeben", "Plattentektonik", "erdbeben"),
         ("massstab", "Schulhof-Maßstab", "Karten", "massstab"),
