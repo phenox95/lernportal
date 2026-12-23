@@ -2334,7 +2334,6 @@ html { scroll-padding-top: 4rem; }
 .f-laden { min-height: 670px; }
 #sx-einstiege:empty { min-height: 868px; }
 #sx-stufen:empty { min-height: 198px; }
-#sx-impuls:empty { min-height: 660px; }
 #sx-meldungen:empty { min-height: 522px; }
 .kal-g-raster:empty { min-height: 431px; }
 .kal-g-naechste:empty { min-height: 58px; }
@@ -2349,4 +2348,40 @@ html { scroll-padding-top: 4rem; }
   .kal-g-raster:empty { min-height: 436px; }
   #f-themen:empty { min-height: 56px; }
   #bg-leiste-az:empty { min-height: 60px; }
+}
+
+/* 46  Startseite: Frage der Woche direkt unter der Suche (Vorschau 23.12.2026) ------ */
+.sx-start .sx-hero { display: block; padding-top: var(--space-xl); padding-bottom: var(--space-xl); }
+.sx-start .sx-hero h1 { max-width: none; font-size: clamp(1.75rem, 3.2vw, 2.75rem); margin-bottom: var(--space-md); }
+.sx-start .sx-hero .lead { margin-bottom: var(--space-md); }
+.sx-start .sx-impuls-band { padding: 0; background: var(--color-tinte); color: var(--color-tinte-ink); }
+.sx-impuls:empty { min-height: 640px; }
+.sx-i-bild { margin: 0 calc(var(--gutter) * -1); }
+.sx-i-bild img { width: 100%; height: 11rem; object-fit: cover; }
+.sx-i-text { padding: var(--space-lg) 0 var(--space-md); }
+.sx-i-text .sx-label { color: var(--color-accent-2); }
+.sx-i-text .sx-frage { color: var(--color-tinte-kopf); font-size: clamp(1.75rem, 3.6vw, 3rem); }
+.sx-i-tf { margin: 0 0 var(--space-xs); font-weight: 700; }
+.sx-i-tipps { list-style: none; margin: 0 0 var(--space-md); padding: 0; }
+.sx-i-tipps li { border-top: 1px solid var(--color-muted); }
+.sx-i-tipps li:last-child { border-bottom: 1px solid var(--color-muted); }
+.sx-i-tipp { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; width: 100%; min-height: 3.25rem; padding: var(--space-xs) 0; border: 0; background: none; color: var(--color-tinte-kopf); font-size: 1.1875rem; font-weight: 700; text-align: left; cursor: pointer; }
+.sx-i-tipp::before { content: ""; -webkit-flex: none; flex: none; width: 1.1rem; height: 1.1rem; margin-right: var(--space-sm); border: 2px solid var(--color-accent-2); border-radius: 50%; }
+.sx-i-tipp[aria-pressed="true"]::before { border-width: 0.4rem; }
+.sx-i-tipp[aria-pressed="true"] span { text-decoration: underline; text-decoration-color: var(--color-accent-2); text-decoration-thickness: 3px; text-underline-offset: 0.25em; }
+@media (hover: hover) and (pointer: fine) { .sx-i-tipp:hover span { text-decoration: underline; text-underline-offset: 0.25em; } }
+.sx-i-tipp:focus-visible { outline: 3px solid var(--color-accent-2); outline-offset: 2px; }
+.sx-i-auf p { margin: 0 0 var(--space-sm); max-width: 36em; }
+.sx-i-auf a { display: inline-block; padding: var(--space-xs) 0; color: var(--color-accent-2); font-weight: 700; }
+.sx-i-quelle { padding: var(--space-xs) var(--gutter) 0; font-size: 0.75rem; line-height: 1.4; }
+.sx-start .sx-band { margin-top: 0; }
+@media (max-width: 40em) { .sx-start .sx-hero { padding-top: var(--space-lg); padding-bottom: var(--space-lg); } .sx-start .sx-hero .lead { display: none; } .sx-impuls:empty { min-height: 610px; } }
+@media (min-width: 52em) {
+  .sx-impuls { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-column-gap: var(--space-2xl); -webkit-align-items: start; align-items: start; padding-top: var(--space-xl); padding-bottom: var(--space-lg); }
+  .sx-impuls:empty { min-height: 560px; }
+  .sx-i-bild { margin: 0; }
+  .sx-i-bild img { height: 29rem; }
+  .sx-i-text { padding: 0; }
+  .sx-i-quelle { padding: var(--space-xs) 0 0; }
+  .sx-impuls.ohne-bild { grid-template-columns: minmax(0, 46rem); }
 }
