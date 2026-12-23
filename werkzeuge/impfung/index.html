@@ -57,22 +57,24 @@
     <label for="im-t">Tage nach der Ansteckung: <output id="im-to"></output></label>
     <div class="au-lauf"><button type="button" class="knopf" id="im-los">Abspielen</button><input type="range" id="im-t" min="0" max="28" step="0.1" value="0"></div>
   </div>
-  <ul class="im-legende"><li><svg viewBox="0 0 44 44" aria-hidden="true"><g stroke="#C24F36" stroke-width="5" stroke-linecap="round"><path d="M22 6V38M6 22H38M11 11L33 33M33 11L11 33"/></g><circle cx="22" cy="22" r="11" fill="#DDCB9A" stroke="#1d2420" stroke-width="2"/></svg>Virus</li><li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 36V24L12 11M22 24L32 11" fill="none" stroke="#2F6AA8" stroke-width="5" stroke-linecap="round"/></svg>Antikörper</li><li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="15" fill="#E4DFD6" stroke="#1d2420" stroke-width="2"/><circle cx="23" cy="21" r="8.5" fill="#B9B2A8" stroke="#1d2420" stroke-width="1.4"/></svg>Abwehrzelle, passt nicht zum Virus</li><li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="15" fill="#CFE0EF" stroke="#1d2420" stroke-width="2"/><circle cx="23" cy="21" r="8.5" fill="#8FB2D3" stroke="#1d2420" stroke-width="1.4"/></svg>Abwehrzelle, passt zum Virus</li><li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19.5" fill="none" stroke="#2F6AA8" stroke-width="3.5"/><circle cx="22" cy="22" r="15" fill="#B9D3EA" stroke="#1d2420" stroke-width="2"/><circle cx="23" cy="21" r="8.5" fill="#5F8FC0" stroke="#1d2420" stroke-width="1.4"/></svg>Gedächtniszelle</li></ul>
+  <ul class="im-legende"><li><img src="../../assets/garden/bilder/impfung/virus.webp" width="44" height="44" alt="">Virus</li><li><img src="../../assets/garden/bilder/impfung/anti-0.webp" width="44" height="44" alt="">Antikörper</li><li><img src="../../assets/garden/bilder/impfung/fress.webp" width="44" height="44" alt="">Fresszelle</li><li><img src="../../assets/garden/bilder/impfung/fremd-0.webp" width="44" height="44" alt="">Abwehrzelle, passt nicht zum Virus</li><li><img src="../../assets/garden/bilder/impfung/passt-0.webp" width="44" height="44" alt="">Abwehrzelle, passt zum Virus</li><li><img src="../../assets/garden/bilder/impfung/ged-0.webp" width="44" height="44" alt="">Gedächtniszelle, mit vielen Rezeptoren</li></ul>
   <div class="im-paar">
   <div>
     <h3>Person A: nicht geimpft</h3><p class="im-wer">Der Körper trifft das Virus zum ersten Mal.</p>
-    <svg class="au-modell" id="im-bild-1" viewBox="0 0 760 775" role="img" aria-label="Blut von Person A mit Viren, Abwehrzellen und Antikörpern. Darunter zwei Kurven: Viren steigen bis Tag 12, Antikörper erst ab Tag 9."></svg>
+    <canvas class="im-blut" id="im-blut-1" width="760" height="430" role="img" aria-label="Blut von Person A: Zellen, Viren und Antikörper in Bewegung. Was passiert, steht im Text darunter."></canvas>
+    <svg class="au-modell" id="im-bild-1" viewBox="0 495 760 280" role="img" aria-label="Blut von Person A mit Viren, Abwehrzellen und Antikörpern. Darunter zwei Kurven: Viren steigen bis Tag 12, Antikörper erst ab Tag 9."></svg>
     <div class="au-stand" aria-live="polite"><p id="im-1-text"></p><p><b id="im-1-kr"></b></p></div>
   </div>
   <div>
     <h3>Person B: geimpft</h3><p class="im-wer">Durch die Impfung kennt der Körper das Virus schon.</p>
-    <svg class="au-modell" id="im-bild-2" viewBox="0 0 760 775" role="img" aria-label="Blut von Person B mit Viren, Gedächtniszellen und Antikörpern. Darunter zwei Kurven: Antikörper steigen schon ab Tag 3, Viren bleiben wenige."></svg>
+    <canvas class="im-blut" id="im-blut-2" width="760" height="430" role="img" aria-label="Blut von Person B: Zellen, Viren und Antikörper in Bewegung. Was passiert, steht im Text darunter."></canvas>
+    <svg class="au-modell" id="im-bild-2" viewBox="0 495 760 280" role="img" aria-label="Blut von Person B mit Viren, Gedächtniszellen und Antikörpern. Darunter zwei Kurven: Antikörper steigen schon ab Tag 3, Viren bleiben wenige."></svg>
     <div class="au-stand" aria-live="polite"><p id="im-2-text"></p><p><b id="im-2-kr"></b></p></div>
   </div>
   </div>
   <p class="mass">Rote Strichlinie: Viren. Blaue Linie: Antikörper. Orange Fläche: Zeit, in der die Person krank ist.</p>
   <details class="au-hilfe"><summary>Satzanfänge</summary><p class="mass">Zuerst … Ab Tag … Am Ende …<br>Bei Person A steigt …, bei Person B steigt …<br>Gedächtniszellen erkennen …, deshalb …<br>Die Aussage ist richtig / falsch, weil … Masern können …</p></details>
-  <p class="klein neben mass"><b>Das ist ein Modell.</b> Die Kurven zeigen den typischen Verlauf, keine Messwerte. Bei Masern vergehen meist 10 bis 12 Tage bis zum Fieber und etwa 14 Tage bis zum Ausschlag. Masern können Lunge und Gehirn schädigen. Nach 2 Impfungen sind fast alle Menschen geschützt. Im Körper arbeiten noch mehr Abwehrzellen mit, zum Beispiel Zellen, die befallene Zellen zerstören. Zahlen zu Masern: CDC, Pink Book.</p>
+  <p class="klein neben mass"><b>Das ist ein Modell.</b> Die Zellen sind echte Aufnahmen aus dem Elektronenmikroskop, eingefärbt. Viren und Antikörper sind in echt viel kleiner als die Zellen. Die Kurven zeigen den typischen Verlauf, keine Messwerte. Bei Masern vergehen meist 10 bis 12 Tage bis zum Fieber und etwa 14 Tage bis zum Ausschlag. Masern können Lunge und Gehirn schädigen. Nach 2 Impfungen sind fast alle Menschen geschützt. Im Körper arbeiten noch mehr Abwehrzellen mit, zum Beispiel Zellen, die befallene Zellen zerstören. Zahlen zu Masern: CDC, Pink Book. Zellen: OpenOrganelle, HHMI Janelia (CC BY 4.0).</p>
 </section>
 <script src="../../assets/garden/modell.js"></script>
 <script src="impfung.js"></script>

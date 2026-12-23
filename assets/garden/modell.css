@@ -75,8 +75,12 @@ main h2 + p{margin-top:var(--space-sm)}
 @media (min-width:60em){.im-paar{display:grid;grid-template-columns:1fr 1fr;grid-column-gap:var(--space-xl)}}
 @media (max-width:59.99em){.im-paar > div + div{margin-top:var(--space-lg)}}
 .im-legende{list-style:none;margin:var(--space-sm) 0;padding:0}.im-legende li{display:inline-block;margin:0 var(--space-md) var(--space-xs) 0}.im-legende svg{display:inline-block;width:2.2rem;height:2.2rem;vertical-align:middle;margin-right:.4rem}
+.im-legende img{display:inline-block;width:2.6rem;height:2.6rem;object-fit:contain;vertical-align:middle;margin-right:.4rem}
+.im-blut{display:block;width:100%;height:auto;border:2px solid #1d2420;margin-bottom:var(--space-xs)}
 .im-lauf{max-width:44rem}
 /* Zelle */
+.ze-echt figure{margin:0 0 var(--space-md)}.ze-echt img{width:100%;height:auto;display:block}.ze-echt figcaption{margin-top:var(--space-xs)}
+@media (min-width:48em){.ze-echt{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-column-gap:var(--space-xl)}}
 .ze-paar img{width:100%;height:auto;display:block}.ze-paar figure{margin:0 0 var(--space-md);position:relative}.ze-paar figcaption{margin-top:var(--space-xs)}
 .ze-leer{position:absolute;left:0;right:0;top:40%;text-align:center;display:none}
 .ze-rund{border-radius:50%;overflow:hidden;background:#EFEFE6;max-width:23rem;margin:0 auto}.ze-rund img{width:100%}

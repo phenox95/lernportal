@@ -1,0 +1,1 @@
+G=$1; for x in 230:0 152:1 136:2 118:3 100:4 78:5 58:6; do export CUT=${x%:*} KERN=${x%:*} STEH=26 ALLES=0 FORM=.5625 WEIT=36000 AUS=tier-${x#*:}; python3 sicht2.py $G >/dev/null; python3 farbe2.py $2 >/dev/null; done
