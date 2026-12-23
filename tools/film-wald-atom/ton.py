@@ -4,8 +4,8 @@
 import sys, wave
 import numpy as np
 
-R = 44100; DAUER = 712 / 24; N = int(R * DAUER); rng = np.random.default_rng(7)
-aus = np.zeros((N, 2)); S = (0, 206, 328, 440, 572)      # erstes Bild jeder Szene
+R = 44100; DAUER = 944 / 24; N = int(R * DAUER); rng = np.random.default_rng(7)
+aus = np.zeros((N, 2)); S = (0, 206, 328, 440, 734)      # erstes Bild jeder Szene
 
 
 def rausch(n, tief, hoch):
@@ -56,11 +56,13 @@ setze(zug(1.35, .80, 180, 2400), b(1, 188), .26)
 # 2 bis 4: Jede Stufe klingt tiefer und leiser. Zu jeder Ankunft ein heller Ton, eine Leiter nach oben
 bett(b(2, -4), b(3, 6), 73.4, .085); setze(zug(2.0, .45, 140, 1000), b(2, 14), .09); setze(ton(587.3, 1.8, .55, (1, .25, .1)), b(2, 58), .055); setze(zug(1.7, .85, 150, 1700), b(2, 92), .20)
 bett(b(3, -4), b(4, 6), 65.4, .080); setze(ton(659.3, 1.8, .55, (1, .25, .1)), b(3, 12), .055); setze(ton(220, 1.2, .35, (1, .4, .2)), b(3, 30), .06, .2); setze(zug(3.2, .72, 130, 1300), b(3, 44), .16)
-bett(b(4, -4), b(4, 138), 55.0, .075, 1.0, 1.6); setze(ton(784.0, 1.8, .55, (1, .25, .1)), b(4, 48), .055)
-for i in range(14): setze(ton((784, 880, 1046.5, 1174.7, 1318.5)[(i * 3) % 5], .35, .07, (1, .15)), b(4, 12 + i * 2.8), .026 * (1 - i / 22), .7 * np.sin(i * 1.9))
-setze(zug(2.0, .60, 110, 700), b(4, 88), .10)
-# 5 Stille, dann der Atomkern: tiefer Schlag und ein klarer Klang, der stehen bleibt
-L = b(5, 58)
+bett(b(4, -4), b(4, 300), 55.0, .075, 1.0, 1.6); setze(ton(698.5, 1.8, .55, (1, .25, .1)), b(4, 60), .055); setze(ton(784.0, 1.8, .55, (1, .25, .1)), b(4, 212), .055)
+for t0, laut in ((30, .020), (128, .026)):               # viele kleine Teile: leises Klimpern
+    for i in range(14): setze(ton((784, 880, 1046.5, 1174.7, 1318.5)[(i * 3) % 5], .35, .07, (1, .15)), b(4, t0 + i * 2.8), laut * (1 - i / 22), .7 * np.sin(i * 1.9))
+setze(zug(3.0, .60, 120, 1100), b(4, 68), .13); setze(zug(2.2, .60, 110, 800), b(4, 160), .10); setze(zug(2.2, .60, 100, 700), b(4, 248), .10)
+# 5 Atom: heller Ton, dann der lange Flug ins Leere, zuletzt der Atomkern: tiefer Schlag und ein Klang, der stehen bleibt
+bett(b(5, -10), b(5, 104), 49.0, .06, 1.0, 2.0); setze(ton(880.0, 1.8, .55, (1, .25, .1)), b(5, 40), .055); setze(zug(3.6, .82, 90, 1500), b(5, 66), .17)
+L = b(5, 146)
 n = int(2.6 * R); t = np.arange(n) / R; setze(np.sin(2 * np.pi * (46 * t + 24 * (1 - np.exp(-t * 14)) / 14)) * huelle(n, .004, .50), L, .48)
 n = int(3.35 * R); t = np.arange(n) / R; ak = np.zeros(n)
 for k, f in enumerate((261.6, 392.0, 523.3, 784.0, 1046.5)): ak += np.sin(2 * np.pi * f * t + k) * (.8 + .2 * np.sin(2 * np.pi * (.3 + .08 * k) * t + k)) / (1 + .45 * k)

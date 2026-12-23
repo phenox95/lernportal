@@ -90,6 +90,12 @@ flaeche(rand_(0), 207); flaeche(rand_(8), 165)
 for _ in range(9500):
     x, y = random.uniform(170, 1760), random.uniform(130, 900); r = random.uniform(1.0, 2.7)
     if drin(x, y): punkt(x, y, r, random.randint(116, 153))
+r2 = random.Random(77)
+for i in range(46000):                                   # Rubisco (Ringe) und Ribosomen (dunkel), dicht in der ganzen Grundsubstanz
+    x, y = r2.uniform(170, 1760), r2.uniform(130, 900)
+    if not drin(x, y): continue
+    if i % 48 == 0: punkt(x, y, r2.uniform(2.5, 3.2), r2.randint(66, 92)); punkt(x + 1.2, y - 2, 1.7, 84); continue
+    r = r2.uniform(1.4, 2.0); g = r2.randint(116, 150); punkt(x, y, r, g); punkt(x, y, r * .45, g + 30)
 KO = [(640, 585, 138, 58, .04), (1330, 410, 105, 43, .05)]
 def frei(x, y, m=1.12): return all(((x - k[0]) / k[2]) ** 2 + ((y - k[1]) / k[3]) ** 2 > m * m for k in KO)
 # Stapel: der grüne zuerst gesetzt, die anderen füllen auf
@@ -111,13 +117,13 @@ for x0, x1, t, n in ST:                                  # Verbindungen: laufen 
         xs = np.linspace(min(a, a + s * l), max(a, a + s * l), max(6, int(l / 6))); ys = lauf(xs); gut = [drin(u, v, 13) and bool(frei(u, v)) for u, v in zip(xs, ys)]
         if sum(gut) < 5: continue
         xs, ys = xs[gut], ys[gut]; dk = np.full(len(xs), 1.9) + .5 * n4(xs + k * 90); dk[0] = dk[-1] = .3; m = np.concatenate([np.stack([xs, ys - dk], 1), np.stack([xs, ys + dk], 1)[::-1]]); flaeche(m, 172); membran(np.concatenate([m, m[:1]]), 84, 1.7)
-MG = None
+ZIEL = None
 for x0, x1, t, n in ST:
     held = int((x0, x1, t, n) == HELD); sch = random.uniform(-45, 45) * (1 - .6 * held); un = 13 * (1 - .5 * held); g0 = random.randint(-6, 14) * (1 - held)
     for k in range(n):                                   # jede Scheibe: flacher Sack mit heller Mitte
         q = (k + .5) / n - .5; a = x0 + sch * q + 80 * q * q + random.uniform(-un, un); e = x1 + sch * q - 80 * q * q + random.uniform(-un, un); o = (k + .5 - n / 2) * P; x = np.linspace(a, e, max(8, int((e - a) / 5))); y = yv(x, t) + o; ha = np.full(len(x), P * .5 - 1.0); ha[0] = ha[-1] = .5; ha[1] = ha[-2] = 1.3
         p = np.concatenate([np.stack([x, y - ha], 1), np.stack([x, y + ha], 1)[::-1]]); flaeche(np.concatenate([[(a, y[0] - P / 2)], np.stack([x, y - P / 2], 1), np.stack([x, y + P / 2], 1)[::-1]]), 78 + g0, held); flaeche(p, 146 + g0 // 2, held); membran(np.concatenate([p, p[:1]]), 38 + g0, 2.0, held)
-        if held and k == n // 2: i = len(x) // 2; MG = biege([(x[i], y[i] - ha[i])])[0]
+        if held and k == 0: i = len(x) // 2; ZIEL = biege([(x[i], y[i])])[0]
 for x, y, a, b, t in KO:                                 # Stärkekörner mit feinen Schichten
     flaeche(rund(x, y, a, b, t, .035, int(x)), 210)
     for k in np.arange(.93, .1, -.085): linie(rund(x - a * .22 * (1 - k), y, a * k, b * k, t, .035, int(x)), 203 + random.randint(-5, 4), 1.6)
@@ -127,6 +133,12 @@ for _ in range(34):                                      # Fetttröpfchen
     if drin(x, y, 24) and frei(x, y, 1.2) and not any(q[0] - 16 < x < q[1] + 16 and abs(y - yv(x, q[2])) < q[3] * P / 2 + 14 for q in ST):
         for _ in range(random.randint(1, 3)):
             r = random.uniform(5, 12); p = rund(x + random.uniform(-15, 15), y + random.uniform(-9, 9), r, r * .88, 0, .05, int(x)); flaeche(p, random.randint(32, 50)); linie(p, 24, 1.5)
+# Eiweiße in den Membranen des grünen Stapels, sichtbar erst in der Nahsicht
+for k in range(HELD[3] + 1):
+    for s in (-1, 1):
+        x = HELD[0] + 22
+        while x < HELD[1] - 22:
+            punkt(x, float(yv(x, HELD[2])) + (k - HELD[3] / 2) * P + s * random.uniform(.5, 1.3), random.uniform(.55, 1.15), random.randint(20, 62), 1); x += random.uniform(1.6, 4.5)
 membran(rand_(0), 56, 2.6); membran(rand_(8), 58, 2.6)
 GR = [(f[1].min(0) - 12, f[1].max(0) + 12) for f in F]
 def kachel(sig, saat):                                   # nahtlos wiederholbares Rauschen für die Nahsicht
@@ -143,7 +155,9 @@ def bild(cx, cy, breite, f, gruen):
     for (art, p, g, b, held), (lo, hi) in zip(F, GR):
         if hi[0] < x0 or hi[1] < y0 or lo[0] > x0 + breite or lo[1] > y0 + breite * 9 / 16: continue
         q = um(p)
-        if art == "p": r = b * s; d.ellipse([q[0][0] - r, q[0][1] - r, q[0][0] + r, q[0][1] + r], fill=g); continue
+        if art == "p": r = b * s; d.ellipse([q[0][0] - r, q[0][1] - r, q[0][0] + r, q[0][1] + r], fill=g)
+        if art == "p" and held: r /= 4; td.ellipse([q[0][0] / 4 - r, q[0][1] / 4 - r, q[0][0] / 4 + r, q[0][1] / 4 + r], fill=255)
+        if art == "p": continue
         if art == "f": d.polygon(q, fill=g)
         else:
             d.line(q, fill=g, width=max(1, round(b * s)), joint="curve")
@@ -155,9 +169,9 @@ def bild(cx, cy, breite, f, gruen):
     a = np.asarray(im.resize((W, H), Image.BOX)).astype("f"); t = np.asarray(tint.resize((W, H), Image.BILINEAR)).astype("f") / 255; k = W / 1920
     nah = weich((math.log(W / breite) - math.log(2.2)) / 1.6)
     if nah > 0:                                          # Nahsicht: Eiweiße in den Membranen, unscharfe Ränder, körniges Material
-        yy, xx = np.mgrid[0:H, 0:W].astype("f"); wx, wy = x0 + xx * breite / W, y0 + yy * breite / W; px = W / breite; dv = [.27 * korn(i, wx, wy, .55) + .16 * korn(i + 2, wx, wy, .22) for i in (0, 1)]
-        nahbild = map_coordinates(gaussian_filter(a, .30 * px), [yy + dv[0] * px, xx + dv[1] * px], order=1, mode="nearest"); t = map_coordinates(t, [yy + dv[0] * px, xx + dv[1] * px], order=1, mode="nearest")
-        nahbild = 112 + (nahbild - 112) * .74 + 13 * korn(4, wx, wy, .62) + 11 * korn(3, wx, wy, .26) + 6 * korn(0, wx, wy, .11); a = a * (1 - nah) + nahbild * nah
+        yy, xx = np.mgrid[0:H, 0:W].astype("f"); wx, wy = x0 + xx * breite / W, y0 + yy * breite / W; px = W / breite; dv = [.16 * korn(i, wx, wy, .55) + .10 * korn(i + 2, wx, wy, .22) for i in (0, 1)]
+        nahbild = map_coordinates(gaussian_filter(a, .13 * px), [yy + dv[0] * px, xx + dv[1] * px], order=1, mode="nearest"); t = map_coordinates(t, [yy + dv[0] * px, xx + dv[1] * px], order=1, mode="nearest")
+        nahbild = 112 + (nahbild - 112) * .92 + 8 * korn(4, wx, wy, .62) + 9 * korn(3, wx, wy, .26) + 6 * korn(0, wx, wy, .11); a = a * (1 - nah) + nahbild * nah
     yy, xx = np.mgrid[0:H:4, 0:W:4]; wx, wy = x0 + xx * breite / W, y0 + yy * breite / W
     gross = lambda i: np.asarray(Image.fromarray(hole(GEW[i], wx, wy).astype("f")).resize((W, H), 2))
     un = np.clip(gross(0) * .35 + .35, 0, 1); a = gaussian_filter(a, .75 * k) * (1 - un) + gaussian_filter(a, 1.9 * k) * un
@@ -169,7 +183,7 @@ def bild(cx, cy, breite, f, gruen):
 
 
 if __name__ == "__main__":
-    A, B = (965., 520., 1840.), (float(MG[0]), float(MG[1]), 14.)
+    A, B = (965., 520., 1840.), (float(ZIEL[0]), float(ZIEL[1]) + 2.75, 45.7)      # Ende passt genau auf das erste Bild von membran.py: gleicher Maßstab, oberste Scheibe an gleicher Stelle
     for f in range(VON, BIS + 1, SCHRITT):
         z = f"{ORT}/f{f:03d}.png"
         if os.path.exists(z): continue

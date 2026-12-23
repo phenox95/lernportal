@@ -4,7 +4,7 @@
 import os, sys
 from PIL import Image
 ordner, ziel, BLENDE = sys.argv[1], sys.argv[2], 10
-LAENGEN = [216, 132, 122, 142, 140]; os.makedirs(ziel, exist_ok=True)
+LAENGEN = [216, 132, 122, 304, 210]; os.makedirs(ziel, exist_ok=True)
 sz = [[os.path.join(ordner, "s%d" % (i + 1), "f%03d.png" % f) for f in range(n)] for i, n in enumerate(LAENGEN)]
 fehlt = [p for liste in sz for p in liste if not os.path.exists(p)]
 assert not fehlt, fehlt[:5]
