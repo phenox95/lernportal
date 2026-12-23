@@ -5,6 +5,8 @@
    Bei „Ohne Bewegung“ oder prefers-reduced-motion: kein Start, der Film steht auf dem Endbild.
    data-bahn="Sekunde,x,y;…" (x und y in Prozent): Der Name wandert mit, wenn sich das Bild bewegt.
    data-ton am <figure>: Der Film hat Ton. Er startet stumm, ein Knopf schaltet den Ton an.
+   .bfilm-stufen mit Knöpfen data-sprung="Sekunde": springt zu einer Stelle und hält dort an.
+   .bfilm-mass data-mass="Sekunde,log10(Meter);…": zeigt, wie breit das Bild in Wirklichkeit ist.
    ES5, läuft auch im alten Chrome der Tafel. */
 (function () {
   "use strict";
@@ -40,6 +42,25 @@
       el.style.left = (p[1] + (q[1] - p[1]) * a).toFixed(2) + "%";
       el.style.top = (p[2] + (q[2] - p[2]) * a).toFixed(2) + "%";
     }
+    var massEl = fig.querySelector(".bfilm-mass"), mass = [];
+    if (massEl) {
+      mass = massEl.getAttribute("data-mass").split(";");
+      for (var g = 0; g < mass.length; g++) mass[g] = mass[g].split(",").map(Number);
+      massEl.hidden = false; wandert = true;
+    }
+    // Zahl mit 1 gültigen Ziffer und passender Einheit, zum Beispiel "0,05 mm"
+    function laenge(m) {
+      var e = m >= 1 ? [1, "m"] : m >= 0.01 ? [0.01, "cm"] : m >= 9.5e-7 ? [0.001, "mm"] : [1e-9, "nm"], w = m / e[0];
+      var st = Math.pow(10, Math.floor(Math.log(w) / Math.LN10 + 1e-9)), r = Math.round(w / st) * st;
+      return String(Number(r.toPrecision(1))).replace(".", ",") + " " + e[1];
+    }
+    function messe(t) {
+      var n = 0;
+      while (n < mass.length - 2 && t > mass[n + 1][0]) n++;
+      var p = mass[n], q = mass[n + 1], a = Math.min(1, Math.max(0, (t - p[0]) / (q[0] - p[0])));
+      var text = "Bildbreite: etwa " + laenge(Math.pow(10, p[1] + (q[1] - p[1]) * a));
+      if (massEl.textContent !== text) massEl.textContent = text;
+    }
     v.removeAttribute("controls"); steuer.hidden = false;
     bild.className += " js";
 
@@ -51,6 +72,7 @@
         namen[j].className = "bfilm-name" + (an ? " an" : "");
         if (an && bahnen[j]) lege(namen[j], bahnen[j], t);
       }
+      if (massEl) messe(t);
       if (stand) stand.textContent = (Math.round(t * 10) / 10).toFixed(1).replace(".", ",") + " s";
     }
     v.addEventListener("timeupdate", zeige);
@@ -73,6 +95,16 @@
       spiele(v);
     });
     zeit.addEventListener("input", function () { v.pause(); if (v.duration) v.currentTime = zeit.value / 1000 * v.duration; zeige(); });
+
+    var stufen = fig.querySelector(".bfilm-stufen");
+    if (stufen) {
+      stufen.hidden = false;
+      stufen.addEventListener("click", function (e) {
+        var s = e.target.getAttribute && e.target.getAttribute("data-sprung");
+        if (s === null || !v.duration) return;
+        v.pause(); v.currentTime = Math.min(Number(s), v.duration - 0.03); zeige();
+      });
+    }
 
     if (ruhig) {
       if (fig.getAttribute("data-ende")) v.poster = fig.getAttribute("data-ende");
