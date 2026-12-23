@@ -46,7 +46,7 @@
 </section>
 <section class="abschnitt rahmen" aria-labelledby="h-au2">
   <h2 id="h-au2">2. Ein Jahr mit dem Monsun</h2>
-  <p class="mass">Schiebe den Regler durch das Jahr. Achte auf 3 Dinge: die Pfeile für den <b>Wind</b>, die blauen Flächen für den <b>Regen</b> und die <b>Temperaturen</b>.</p>
+  <p class="mass">Schiebe den Regler durch das Jahr. Achte auf 3 Dinge: die Pfeile für den <b>Wind</b>, die Wolken für den <b>Regen</b> und die <b>Temperaturen</b>.</p>
   <ol class="au-aufg">
     <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Beschreibe</b>, woher der Wind in Indien im Januar und im Juli kommt.</li>
     <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Ermittle</b> die Monate, in denen in Mumbai mehr als 100 mm Regen fallen.</li>
@@ -56,8 +56,8 @@
   <div class="au-tisch eb-tisch">
   <div class="mo-feld">
   <img src="../../assets/garden/bilder/monsun/trocken.webp" width="1600" height="1665" alt=""><img id="mo-gruen" src="../../assets/garden/bilder/monsun/gruen.webp" width="1600" height="1665" alt="">
-  <canvas id="mo-wetter" width="1600" height="1665"></canvas>
-  <svg class="au-modell eb-karte mo-karte" id="mo-karte" viewBox="0 0 1600 1665" role="img" aria-label="Karte von Südasien. Pfeile zeigen den Wind, blaue Flächen den Regen im gewählten Monat.">
+  <canvas id="mo-himmel" width="900" height="937"></canvas><canvas id="mo-wetter" width="1600" height="1665"></canvas>
+  <svg class="au-modell eb-karte mo-karte" id="mo-karte" viewBox="0 0 1600 1665" role="img" aria-label="Karte von Südasien. Pfeile zeigen den Wind, Wolken den Regen im gewählten Monat.">
     <g><circle cx="520" cy="860" r="11" fill="#fff" stroke="#1d2420" stroke-width="5"/><text x="494" y="874" text-anchor="end">Mumbai</text><circle cx="725" cy="406" r="11" fill="#fff" stroke="#1d2420" stroke-width="5"/><text x="751" y="388" text-anchor="start">Neu-Delhi</text></g>
     <g class="mo-meer"><text x="250" y="1120" text-anchor="middle">Arabisches Meer</text><text x="1150" y="1010" text-anchor="middle">Golf von Bengalen</text><text x="800" y="1600" text-anchor="middle">Indischer Ozean</text></g>
     <g id="mo-sw" opacity="0"><g><circle cx="520" cy="560" r="50" fill="#B3240F" stroke="#fff" stroke-width="7"/><text x="520" y="584" text-anchor="middle" class="mo-ht">T</text></g><g><circle cx="330" cy="1530" r="50" fill="#123F73" stroke="#fff" stroke-width="7"/><text x="330" y="1554" text-anchor="middle" class="mo-ht">H</text></g></g><g id="mo-wi" opacity="0"><g><circle cx="860" cy="190" r="50" fill="#123F73" stroke="#fff" stroke-width="7"/><text x="860" y="214" text-anchor="middle" class="mo-ht">H</text></g><g><circle cx="1130" cy="1530" r="50" fill="#B3240F" stroke="#fff" stroke-width="7"/><text x="1130" y="1554" text-anchor="middle" class="mo-ht">T</text></g></g>
@@ -74,10 +74,10 @@
     <svg class="mo-klima" viewBox="0 0 600 305" role="img" aria-label="Regen in Mumbai in jedem Monat: Juni 506, Juli 769, August 472, September 356, Oktober 82 Millimeter. In den anderen Monaten fast nichts."><text x="0" y="24">Regen in Mumbai in mm</text><path d="M58 262H592M58 172H592M58 82H592" stroke="#1d2420" stroke-width="1.5" stroke-opacity=".5"/><text x="50" y="270" text-anchor="end">0</text><text x="50" y="180" text-anchor="end">300</text><text x="50" y="90" text-anchor="end">600</text><g id="mo-balken"></g></svg>
   </div>
   </div>
-  <p class="mass mo-legende"><span class="mo-skala" aria-hidden="true"></span> Regen: Je dunkler das Blau, desto mehr Regen. Je länger der Pfeil, desto stärker der Wind.</p>
+  <p class="mass mo-legende"><b>Wolken:</b> Je dichter die Wolken, desto mehr Regen fällt dort. <b>Pfeile:</b> Je länger der Pfeil, desto stärker weht der Wind.</p>
   <p class="mass mo-legende"><span class="mo-t">T</span> Tief: warme Luft steigt auf. <span class="mo-h">H</span> Hoch: kühle Luft sinkt ab. Der Wind weht vom Hoch zum Tief.</p>
   <details class="au-hilfe"><summary>Satzanfänge</summary><p class="mass">Im Januar weht der Wind von … nach …<br>Im Sommer ist das Land … als das Meer. Deshalb …<br>Über dem Land entsteht ein …<br>Der Monsun ist wichtig für … Er ist gefährlich, wenn …</p></details>
-  <p class="klein neben mass"><b>Das ist ein Modell.</b> Wind und Regen auf der Karte sind Mittelwerte aus 30 Jahren (1990 bis 2019). In echt ist kein Tag genau so, und der Monsun kommt in jedem Jahr etwas früher oder später. Auch die Drehung der Erde lenkt den Wind ab, darum weht er schräg. Der Südosten Indiens bekommt viel Regen erst im Oktober und November. Karte: ERA5, enthält veränderte Informationen des Copernicus Climate Change Service. Balken: Mittelwerte für Mumbai-Colaba 1991 bis 2020 (IMD). Temperaturen: gerundete Mittelwerte.</p>
+  <p class="klein neben mass"><b>Das ist ein Modell.</b> Wind und Regen auf der Karte sind Mittelwerte aus 30 Jahren (1990 bis 2019). Die Wolken sind daraus berechnet, es sind keine Fotos. In echt ist kein Tag genau so, und der Monsun kommt in jedem Jahr etwas früher oder später. Auch die Drehung der Erde lenkt den Wind ab, darum weht er schräg. Der Südosten Indiens bekommt viel Regen erst im Oktober und November. Karte: ERA5, enthält veränderte Informationen des Copernicus Climate Change Service. Balken: Mittelwerte für Mumbai-Colaba 1991 bis 2020 (IMD). Temperaturen: gerundete Mittelwerte.</p>
 </section>
 <script src="../../assets/garden/modell.js"></script>
 <script src="wetter.js"></script>
