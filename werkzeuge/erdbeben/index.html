@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alarm für Tokio: Erdbeben und Warnzeit</title>
+<link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.json">
+<script src="../../assets/garden/offline.js" defer></script>
+<meta name="description" content="Löse auf der Karte von Japan ein Erdbeben aus und finde heraus, wie viele Sekunden Tokio nach dem Alarm bleiben.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/garden/garden.css">
+<script src="../../assets/garden/garden.js"></script>
+<link rel="stylesheet" href="../../assets/garden/modell.css">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="../../">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="../../">Start</a><a href="../../biologie/">Biologie</a><a href="../../geografie/">Geografie</a><a href="../../alle/">Material</a><a href="../../bne/">Nachhaltigkeit</a><a href="../../nachrichten/">Nachrichten</a><a href="../../begriffe/">Begriffe</a><a href="../../kalender/">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="../../">Start</a></li><li><a href="../../biologie/">Biologie</a></li><li><a href="../../geografie/">Geografie</a></li><li><a href="../../alle/">Material</a></li><li><a href="../../bne/">Nachhaltigkeit</a></li><li><a href="../../nachrichten/">Nachrichten</a></li><li><a href="../../begriffe/">Begriffe</a></li><li><a href="../../kalender/">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" data-werkzeug="erdbeben">
+<section class="titel rahmen" aria-labelledby="h-wz">
+  <p class="klein neben"><a href="../../geografie/">Geografie</a>, Klasse 7, Risikoräume</p>
+  <h1 id="h-wz">Alarm für Tokio</h1>
+  <p class="lead">In Japan klingelt das Handy, bevor die Erde stark bebt. Finde heraus, wie viel Zeit dann noch bleibt.</p>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-au1">
+  <h2 id="h-au1">1. Schau unter Japan</h2>
+  <p class="mass"><b>Ordne</b> jeder Nummer ein Wort zu. Schreib es auf. Tippe dann auf die Nummer und prüfe.</p>
+  <p class="mass au-woerter"><b>Wörter:</b> Erdbebenherd, Erdmantel, kontinentale Platte, ozeanische Platte, Pazifischer Ozean, Tiefseerinne, Tokio</p>
+  <div class="au-bild"><img src="../../assets/garden/bilder/erdbeben/block.webp" width="1920" height="1080" alt="Japan als Block, vorne aufgeschnitten. Rechts taucht eine Platte unter das Land ab. An der Grenze der Platten liegt ein roter Stern mit Kreisen."><button type="button" class="au-punkt" style="left:42.9%;top:47%" data-n="Tokio" aria-label="Nummer 1: Namen zeigen" aria-pressed="false">1</button><button type="button" class="au-punkt" style="left:74%;top:36%" data-n="Pazifischer Ozean" aria-label="Nummer 2: Namen zeigen" aria-pressed="false">2</button><button type="button" class="au-punkt" style="left:67.5%;top:70.5%" data-n="Tiefseerinne" aria-label="Nummer 3: Namen zeigen" aria-pressed="false">3</button><button type="button" class="au-punkt" style="left:21%;top:58.5%" data-n="kontinentale Platte" aria-label="Nummer 4: Namen zeigen" aria-pressed="false">4</button><button type="button" class="au-punkt" style="left:83%;top:75%" data-n="ozeanische Platte" aria-label="Nummer 5: Namen zeigen" aria-pressed="false">5</button><button type="button" class="au-punkt" style="left:28%;top:80%" data-n="Erdmantel" aria-label="Nummer 6: Namen zeigen" aria-pressed="false">6</button><button type="button" class="au-punkt" style="left:55.9%;top:73.8%" data-n="Erdbebenherd" aria-label="Nummer 7: Namen zeigen" aria-pressed="false">7</button></div>
+  <p class="au-geprueft" id="au-geprueft" aria-live="polite"></p>
+  <p class="klein neben mass">Land und Meeresboden sind aus echten Messdaten gebaut. Berge und Meerestiefe sind stark überhöht, das Innere der Erde ist vereinfacht. In echt schiebt sich bei Tokio noch eine dritte Platte dazwischen. Höhendaten: USGS (SRTM, GMTED2010), NOAA (ETOPO1). Küsten: Natural Earth.</p>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-au2">
+  <h2 id="h-au2">2. Löse ein Beben aus</h2>
+  <p class="mass">Bei einem Beben laufen 2 Wellen los. Die <b>schnelle Welle</b> rüttelt nur leicht. Die <b>starke Welle</b> ist langsamer und richtet die Schäden an. Messstationen spüren die schnelle Welle und lösen den Alarm aus.</p>
+  <ol class="au-aufg">
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Beschreibe</b>, wie sich die beiden Wellen auf der Karte ausbreiten.</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Untersuche</b>, wie sich die Warnzeit ändert, wenn das Beben näher an Tokio liegt.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Erkläre</b>, warum der Alarm bei einem Beben direkt unter Tokio zu spät kommt.</li>
+    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Beurteile</b> die Aussage: „Mit dem Frühwarnsystem ist Tokio sicher.“</li>
+  </ol>
+  <fieldset class="au-wahl"><legend>Wähle ein Beben oder tippe auf die Karte</legend><label><input type="radio" name="eb-fall" value="2011" checked> 2011, Tohoku</label><label><input type="radio" name="eb-fall" value="2024"> 2024, Noto</label><label><input type="radio" name="eb-fall" value="1923"> 1923, Kanto</label><label><input type="radio" name="eb-fall" value="selbst"> eigenes Beben</label></fieldset>
+  <p class="mass eb-info" id="eb-info" aria-live="polite"></p>
+  <div class="au-tisch eb-tisch">
+  <svg class="au-modell eb-karte" id="eb-karte" viewBox="0 0 1800 1620" role="group" aria-label="Karte von Japan. Tokio liegt im Südosten der Hauptinsel." data-st="144,1467 130,1394 263,1366 50,1277 157,1267 242,1256 445,1272 581,1252 17,1149 235,1140 338,1162 473,1139 571,1147 658,1151 762,1142 991,1187 226,1053 327,1051 482,1061 583,1085 688,1077 786,1070 866,1079 952,1047 332,937 445,939 546,958 645,940 757,957 887,963 996,955 586,856 671,850 766,831 848,858 973,842 789,746 884,726 991,729 1083,735 884,642 967,632 1061,653 882,518 988,535 1159,514 951,417 1099,423 983,308 1075,316 1171,344 1089,244 1168,235 1000,142 1101,121 1168,108" data-orte='{"tokio": [898, 1134], "sendai": [1092, 558], "osaka": [118, 1335], "niigata": [772, 637], "nagoya": [378, 1237], "b2011": [1354, 547], "b1923": [774, 1195], "b2024": [458, 726]}'>
+    <defs><clipPath id="eb-rand"><path d="M0 0H1800V1620H0Z"/></clipPath></defs>
+    <image href="../../assets/garden/bilder/erdbeben/karte.webp" xlink:href="../../assets/garden/bilder/erdbeben/karte.webp" width="1800" height="1620"/>
+    <g id="eb-st"></g><g id="eb-wellen" clip-path="url(#eb-rand)"></g>
+    <g class="eb-namen"><circle cx="1092" cy="558" r="9" fill="#fff" stroke="#1d2420" stroke-width="4"/><text x="1068" y="572" text-anchor="end">Sendai</text><circle cx="118" cy="1335" r="9" fill="#fff" stroke="#1d2420" stroke-width="4"/><text x="142" y="1321" text-anchor="start">Osaka</text><text x="1330" y="1500" class="eb-meer">Pazifischer Ozean</text></g>
+    <g id="eb-oben"></g>
+    <path d="M60 1560V1572H260V1560" fill="none" stroke="#1d2420" stroke-width="5"/><text x="280" y="1580">100 km</text>
+  </svg>
+  <div class="au-neben">
+    <p class="eb-zeit"><span class="au-schritt">Warnzeit für Tokio</span><b id="eb-warn"></b></p>
+    <div class="au-stand" aria-live="polite"><p id="eb-text"></p></div>
+    <div class="au-regler">
+      <label for="eb-t">Sekunden nach dem Beben: <output id="eb-to"></output></label>
+      <div class="au-lauf"><button type="button" class="knopf" id="eb-los">Abspielen</button><input type="range" id="eb-t" min="0" max="100" step="0.5" value="0"></div>
+      <label class="eb-echt"><input type="checkbox" id="eb-echt"> in Echtzeit abspielen</label>
+    </div>
+    <ul class="eb-legende"><li><span class="eb-p"></span>schnelle Welle (P-Welle)</li><li><span class="eb-s"></span>starke Welle (S-Welle)</li><li><span class="eb-m"></span>Messstation spürt die Welle</li></ul>
+    <table class="eb-werte"><tbody><tr><th scope="row">Abstand zu Tokio</th><td id="eb-d"></td></tr><tr><th scope="row">Alarm nach</th><td id="eb-a"></td></tr><tr><th scope="row">starke Welle in Tokio nach</th><td id="eb-sw"></td></tr></tbody></table>
+  </div>
+  </div>
+  <h3 class="eb-h3">Was schaffst du in dieser Zeit?</h3>
+  <ul class="eb-taten" id="eb-taten"></ul>
+  <details class="au-hilfe"><summary>Satzanfänge</summary><p class="mass">Die schnelle Welle … Die starke Welle …<br>Je näher das Beben an Tokio liegt, desto …<br>Der Alarm kommt zu spät, weil …<br>Das Frühwarnsystem hilft bei … Es hilft nicht bei …</p></details>
+  <p class="klein neben mass"><b>Das ist ein Modell.</b> Die schnelle Welle läuft hier mit 7 km pro Sekunde, die starke mit 4 km pro Sekunde. Jedes Beben liegt 20 km tief. 5 Sekunden nach der Messung an 2 Stationen kommt der Alarm. Die Orte der Stationen sind ausgedacht, in echt gibt es weit über 1.000. Beim großen Beben 2011 blieben Tokio etwa 60 bis 80 Sekunden. Wie lange die Handlungen dauern, ist geschätzt.</p>
+</section>
+<script src="../../assets/garden/modell.js"></script>
+<script src="erdbeben.js"></script>
+</main>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="../../stunden/">Alle Stunden</a></li><li><a href="../../alle/">Alle Materialien</a></li><li><a href="../../werkzeuge/karteikasten/">Karteikasten</a></li><li><a href="../../labor/begriffe-sprachen/">Begriffe in Familiensprachen</a></li><li><a href="../../suchsel/">Suchsel</a></li><li><a href="../../labor/">Labor</a></li></ul>
+    <ul class="klein"><li><a href="../../hilfe/">Hilfe</a></li><li><a href="../../fuer-lehrkraefte/">Für Lehrkräfte</a></li><li><a href="../../werkzeuge/quellenblatt/">Quellenblatt</a></li><li><a href="../../impressum/">Impressum</a></li><li><a href="../../datenschutz/">Datenschutz</a></li><li><a href="../../assets/garden/LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>

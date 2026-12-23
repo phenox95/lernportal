@@ -50,3 +50,8 @@
 
 - `bilder/synapse/modell.webp`: eigenes Computermodell, mit Blender gerendert (`tools/synapse-modell/modell.py`). Studiolicht: `studio_small_09` von Poly Haven, CC0.
 - `bilder/synapse/schnitt.webp`: eigene Zeichnung (`tools/synapse-modell/schnitt.py`, als Bild gespeichert mit `shot.js`).
+
+## Alarm für Tokio (`werkzeuge/erdbeben/`, 23.12.2026)
+
+- `bilder/erdbeben/karte.webp` und `bilder/erdbeben/block.webp`: eigene Karte und eigenes Computermodell (Blender), Skripte in `tools/erdbeben-modell/`. Lichtquelle: `studio_small_09` von Poly Haven, CC0.
+- Höhen und Meerestiefen: Terrain Tiles (Mapzen/Tilezen, AWS Open Data), mit GMTED2010 und SRTM (courtesy of the U.S. Geological Survey) und ETOPO1 (U.S. National Oceanic and Atmospheric Administration). Küstenlinien: Natural Earth (gemeinfrei).
