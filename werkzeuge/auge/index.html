@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Das Auge und die Kurzsichtigkeit</title>
+<link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.json">
+<script src="../../assets/garden/offline.js" defer></script>
+<meta name="description" content="Schau in ein aufgeschnittenes Auge, mach den Augapfel länger und finde die passende Brille.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/garden/garden.css">
+<script src="../../assets/garden/garden.js"></script>
+<style>
+/* Das Auge: Modellbild mit Nummern, Schnitt mit Reglern */
+.au-bild{position:relative;margin:var(--space-md) 0 var(--space-xs);line-height:0}
+.au-bild img{width:100%;height:auto;display:block}
+.au-punkt{position:absolute;width:2.75rem;height:2.75rem;margin:-1.375rem 0 0 -1.375rem;padding:0;border:0;background:transparent;font:700 1rem/1.75rem var(--font-body);color:#072311;cursor:pointer;white-space:nowrap;z-index:1}
+.au-punkt::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:1.75rem;height:1.75rem;margin:-.875rem 0 0 -.875rem;border-radius:50%;background:#FBFCF6;border:2px solid #072311;box-sizing:border-box}
+.au-punkt[aria-pressed="true"]::before{background:#C3DBA6}
+@media (min-width:40.01em){.au-punkt[aria-pressed="true"]{width:auto;height:2rem;margin:-1rem 0 0 -1.375rem;padding:0 .6rem;line-height:2rem;background:#FBFCF6;border-radius:2px;z-index:2}.au-punkt[aria-pressed="true"]::before{display:none}.au-punkt[aria-pressed="true"]::after{content:" " attr(data-n)}}
+.au-geprueft{min-height:1.6em;margin:var(--space-xs) 0;font-weight:700;max-width:none}
+.au-woerter{margin:var(--space-sm) 0}
+.au-aufg{list-style:none;margin:var(--space-md) 0;padding:0;max-width:44rem}
+.au-aufg li{padding:var(--space-sm) 0;border-top:1px solid var(--color-rule-2)}
+.au-aufg .niv{display:block;font-size:var(--text-sm);letter-spacing:.1em;color:var(--color-muted)}
+.au-stand{margin:var(--space-sm) 0;border-top:2px solid var(--color-ink);border-bottom:2px solid var(--color-ink);padding:var(--space-sm) 0;min-height:5.8rem}
+.au-stand p{margin:0;max-width:none}
+.au-sicht{position:relative;overflow:hidden;background:#24483A;color:#F4F6EC;min-height:8rem;display:flex;align-items:center;justify-content:center;text-align:center}
+.au-sicht.nah{background:#FDFDF8;color:#0A0F0A;border:1px solid var(--color-rule-2)}
+.au-sicht div{padding:var(--space-md);font:600 1.6rem/1.3 var(--font-display,Vollkorn,serif)}
+.au-regler label{display:block;font-weight:700}.au-regler output{font-weight:400}
+.au-regler input[type=range]{display:block;width:100%;min-height:2.75rem;margin:0 0 var(--space-xs);accent-color:var(--color-accent)}
+.au-wahl{border:0;margin:0 0 var(--space-sm);padding:0}.au-wahl legend{font-weight:700;padding:0}
+.au-wahl label{display:inline-block;min-height:2.75rem;line-height:2.75rem;margin-right:var(--space-md);cursor:pointer}.au-wahl input{width:1.25rem;height:1.25rem;vertical-align:-.2em;accent-color:var(--color-accent)}
+.au-modell{width:100%;height:auto;display:block}
+.au-modell text{font:26px Andika,Verdana,sans-serif;fill:var(--color-ink)}
+@media (min-width:60em){.au-modell text{font-size:34px}}
+.au-wer{margin:var(--space-sm) 0 var(--space-xs)}.au-hilfe{margin:var(--space-md) 0}.au-hilfe summary{min-height:2.75rem;line-height:2.75rem;cursor:pointer;font-weight:700}
+main h2 + p{margin-top:var(--space-sm)}
+@media (min-width:60em){.au-tisch{display:grid;grid-template-columns:minmax(0,1fr) 21rem;grid-column-gap:var(--space-xl);align-items:center}}
+@media (max-width:40em){.au-modell text{font-size:62px}.au-punkt{font-size:.875rem}.au-punkt::before{width:1.5rem;height:1.5rem;margin:-.75rem 0 0 -.75rem}}
+</style>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="../../">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="../../">Start</a><a href="../../biologie/" aria-current="page">Biologie</a><a href="../../geografie/">Geografie</a><a href="../../alle/">Material</a><a href="../../bne/">Nachhaltigkeit</a><a href="../../nachrichten/">Nachrichten</a><a href="../../begriffe/">Begriffe</a><a href="../../kalender/">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="../../">Start</a></li><li><a href="../../biologie/">Biologie</a></li><li><a href="../../geografie/">Geografie</a></li><li><a href="../../alle/">Material</a></li><li><a href="../../bne/">Nachhaltigkeit</a></li><li><a href="../../nachrichten/">Nachrichten</a></li><li><a href="../../begriffe/">Begriffe</a></li><li><a href="../../kalender/">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" data-werkzeug="auge">
+<section class="titel rahmen" aria-labelledby="h-wz">
+  <p class="klein neben"><a href="../../biologie/">Biologie</a>, Klasse 9, Nervensystem und Sinne</p>
+  <h1 id="h-wz">Das Auge</h1>
+  <p class="lead">Schau in ein aufgeschnittenes Auge. Finde dann heraus, warum Mia die Tafel unscharf sieht.</p>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-au1">
+  <h2 id="h-au1">1. Schau hinein</h2>
+  <p class="mass"><b>Ordne</b> jeder Nummer ein Wort zu. Schreib es auf. Tippe dann auf die Nummer und prüfe.</p>
+  <p class="mass au-woerter"><b>Wörter:</b> Augenmuskel, Blinder Fleck, Hornhaut, Iris, Lederhaut, Linse, Netzhaut, Sehnerv</p>
+  <div class="au-bild"><img src="../../assets/garden/bilder/auge/modell.webp" width="1920" height="1080" alt="Modell eines Auges, waagerecht durchgeschnitten. Links ist vorne, rechts geht der Sehnerv ab."><button type="button" class="au-punkt" style="left:21.6%;top:60%" data-n="Hornhaut" aria-label="Nummer 1: Namen zeigen" aria-pressed="false">1</button><button type="button" class="au-punkt" style="left:27.2%;top:53%" data-n="Iris" aria-label="Nummer 2: Namen zeigen" aria-pressed="false">2</button><button type="button" class="au-punkt" style="left:34.5%;top:52%" data-n="Linse" aria-label="Nummer 3: Namen zeigen" aria-pressed="false">3</button><button type="button" class="au-punkt" style="left:52%;top:29%" data-n="Netzhaut" aria-label="Nummer 4: Namen zeigen" aria-pressed="false">4</button><button type="button" class="au-punkt" style="left:63%;top:57%" data-n="Blinder Fleck" aria-label="Nummer 5: Namen zeigen" aria-pressed="false">5</button><button type="button" class="au-punkt" style="left:71.5%;top:60.5%" data-n="Sehnerv" aria-label="Nummer 6: Namen zeigen" aria-pressed="false">6</button><button type="button" class="au-punkt" style="left:64.5%;top:29%" data-n="Lederhaut" aria-label="Nummer 7: Namen zeigen" aria-pressed="false">7</button><button type="button" class="au-punkt" style="left:55%;top:5.2%" data-n="Augenmuskel" aria-label="Nummer 8: Namen zeigen" aria-pressed="false">8</button></div>
+  <p class="au-geprueft" id="au-geprueft" aria-live="polite"></p>
+  <p class="klein neben mass">Computermodell, für das Lernportal gebaut. Links ist vorne. Die Schichten sind dicker als in echt, damit du sie siehst.</p>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-au2">
+  <h2 id="h-au2">2. Mach das Auge länger</h2>
+  <p class="mass">Alle Lichtstrahlen im Bild kommen von <b>einem</b> Punkt. Der <b>Bündelpunkt</b> ist die Stelle, an der sie sich wieder treffen. Liegt er auf der Netzhaut, siehst du scharf.</p>
+  <ol class="au-aufg">
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Beschreibe</b>, wo der Bündelpunkt im normal langen Auge liegt.</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Untersuche</b>, was mit Bündelpunkt und Tafel passiert, wenn das Auge länger wird.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Untersuche</b>, welche Brille beim längsten Auge hilft. <b>Begründe</b> mit den Lichtstrahlen.</li>
+    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Erkläre</b>, warum ein kurzsichtiges Auge ein Buch ohne Brille scharf sieht.</li>
+  </ol>
+  <div class="au-tisch">
+  <svg class="au-modell" id="au-svg" viewBox="0 0 1780 1000" role="img" aria-labelledby="au-text">
+    <defs><clipPath id="au-vorn"><rect x="0" y="0" width="470" height="1000"/></clipPath><clipPath id="au-hinten"><rect x="469" y="0" width="691" height="1000"/></clipPath></defs>
+    <g transform="translate(440 0)">
+      <g id="au-dehn"><image href="../../assets/garden/bilder/auge/schnitt.webp" xlink:href="../../assets/garden/bilder/auge/schnitt.webp" width="1160" height="1000" clip-path="url(#au-hinten)"/></g>
+      <image href="../../assets/garden/bilder/auge/schnitt.webp" xlink:href="../../assets/garden/bilder/auge/schnitt.webp" width="1160" height="1000" clip-path="url(#au-vorn)"/>
+    </g>
+    <path id="au-glas" fill="#CFE3E8" fill-opacity=".9" stroke="#1d2420" stroke-width="4"/>
+    <path id="au-licht" fill="#E8B400" fill-opacity=".38"/>
+    <path id="au-rand" fill="none" stroke="#8A5A00" stroke-width="4" stroke-linejoin="round"/>
+    <circle id="au-quelle" r="11" fill="#8A5A00"/>
+    <circle id="au-punkt" r="13" fill="#B2182B" stroke="#fff" stroke-width="4"/>
+    <text id="au-t-punkt" text-anchor="middle">Bündelpunkt</text>
+    <text id="au-t-von" x="12" y="395"></text>
+    <text id="au-t-brille" x="240" y="268" text-anchor="middle">Brille</text>
+  </svg>
+  <div class="au-neben">
+    <div class="au-stand" aria-live="polite"><p id="au-text"></p></div>
+    <div class="au-regler">
+      <label for="au-lang">Länge des Auges: <output id="au-o1"></output></label><input type="range" id="au-lang" min="24" max="25.5" step="0.1" value="24">
+      <label for="au-dpt">Brille: <output id="au-o2"></output></label><input type="range" id="au-dpt" min="-4" max="4" step="0.5" value="0">
+      <fieldset class="au-wahl"><legend>Mia schaut auf</legend><label><input type="radio" name="au-ziel" value="fern" checked> die Tafel (fern)</label><label><input type="radio" name="au-ziel" value="nah"> ihr Buch (30 cm)</label></fieldset>
+    </div>
+    <p class="au-wer"><b>So sieht Mia</b></p><div class="au-sicht" id="au-sicht"><div id="au-schrift"></div></div>
+  </div>
+  </div>
+  <details class="au-hilfe"><summary>Satzanfänge</summary><p class="mass">Der Bündelpunkt liegt vor …<br>Die Lichtstrahlen treffen sich zu früh, weil …<br>Die Brille lenkt die Lichtstrahlen …<br>Dadurch rückt der Bündelpunkt …</p></details>
+  <p class="klein neben mass"><b>Das ist ein Modell.</b> Ein normales Auge ist etwa 24 mm lang. Die Verlängerung ist im Bild größer gezeichnet als in echt. Die Seite rechnet mit einem vereinfachten Auge. Die Linse im Auge kann sich stärker wölben. Das zeigt das Bild nicht. Für echte Brillen misst eine Fachperson jedes Auge.</p>
+</section>
+<script src="auge.js"></script>
+</main>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="../../stunden/">Alle Stunden</a></li><li><a href="../../alle/">Alle Materialien</a></li><li><a href="../../werkzeuge/karteikasten/">Karteikasten</a></li><li><a href="../../labor/begriffe-sprachen/">Begriffe in Familiensprachen</a></li><li><a href="../../suchsel/">Suchsel</a></li><li><a href="../../labor/">Labor</a></li></ul>
+    <ul class="klein"><li><a href="../../hilfe/">Hilfe</a></li><li><a href="../../fuer-lehrkraefte/">Für Lehrkräfte</a></li><li><a href="../../werkzeuge/quellenblatt/">Quellenblatt</a></li><li><a href="../../impressum/">Impressum</a></li><li><a href="../../datenschutz/">Datenschutz</a></li><li><a href="../../assets/garden/LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>
