@@ -21,4 +21,14 @@
     return best;
   }
   P.forEach(function (b) { b.addEventListener("click", function (e) { schalte(naechste(b, e)); }); });
+  /* Umschalten zwischen Film und Bild mit Nummern. Ohne Skript stehen beide untereinander. */
+  [].forEach.call(document.querySelectorAll(".mb-umschalt"), function (u) {
+    var K = [].slice.call(u.querySelectorAll("[data-zeigt]")), T = [].filter.call(u.parentNode.children, function (t) { return t.getAttribute("data-teil"); });
+    function zeige(was) {
+      K.forEach(function (k) { k.setAttribute("aria-pressed", String(k.getAttribute("data-zeigt") === was)); });
+      T.forEach(function (t) { t.hidden = t.getAttribute("data-teil") !== was; var v = t.querySelector("video"); if (t.hidden && v) v.pause(); });
+    }
+    K.forEach(function (k) { k.addEventListener("click", function () { zeige(k.getAttribute("data-zeigt")); }); });
+    u.hidden = false; zeige("film");
+  });
 })();

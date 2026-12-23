@@ -100,3 +100,9 @@ main .au-wahl{margin-top:var(--space-md)}
 }
 @media (min-width:60em){.mb-paar .eb-karte.au-modell text{font-size:50px}.mb-paar .eb-karte.mo-karte .mo-ht{font-size:68px}}
 .ze-kreis{position:relative}.ze-kreis .ze-rund{max-width:32rem}
+/* Film und Bild mit Nummern an derselben Stelle */
+.mb-umschalt{margin:0 0 var(--space-xs)}.mb-umschalt[hidden],[data-teil][hidden]{display:none}.mb-umschalt .knopf{margin:0 var(--space-md) 0 0}
+.mb-umschalt .knopf[aria-pressed="true"]{border-bottom:3px solid var(--color-accent);color:var(--color-accent)}
+.mb-paar .bfilm{max-width:none;margin:0 0 var(--space-md)}.mb-paar .bfilm.hell .bfilm-bild,.mb-paar .bfilm.hell video{background:#D3D5CC}.mb-paar .bfilm-stufen{margin:0}.mb-paar .bfilm-steuer .knopf.voll{margin-bottom:var(--space-sm)}
+@media (max-width:40em){.mb-paar .bfilm-name b{font-size:.8rem;padding:.1rem .35rem;background:rgba(10,13,16,.8)}.mb-paar .bfilm-stufen .knopf{margin-bottom:0}}
+@media (min-width:60em){.mb-paar.mb-drei{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr)}}
