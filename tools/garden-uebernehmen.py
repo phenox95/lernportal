@@ -139,6 +139,9 @@ UEBERSICHT = [
     ("Biologie", [
         ("auge", "Das Auge", "Klasse 9, Kurzsichtigkeit und Brille", "auge"),
         ("synapse", "Die Synapse", "Klasse 9, Signal zwischen Nervenzellen", "synapse"),
+        ("impfung", "Der Körper erinnert sich", "Klasse 9, Impfung und Abwehr", "impfung"),
+        ("genmutation", "Ein Buchstabe ändert alles", "Klasse 10, Genmutation", "genmutation"),
+        ("zelle", "Schneide eine Zelle auf", "Klasse 7, Tier- und Pflanzenzelle", "zelle"),
         ("reaktion", "Wie schnell reagierst du?", "Klasse 9, Nervensystem", "reaktion"),
         ("raeuber-beute", "Räuber und Beute", "Ökologie, Modell", "raeuber-beute"),
         ("kreuzung", "Kreuzungsquadrat", "Klasse 10, Genetik", "kreuzung"),
@@ -149,6 +152,8 @@ UEBERSICHT = [
     ]),
     ("Geografie", [
         ("erdbeben", "Alarm für Tokio", "Klasse 7, Erdbeben und Warnzeit", "erdbeben"),
+        ("vulkan", "Der Ätna", "Klasse 7, Vulkanausbruch", "vulkan"),
+        ("monsun", "Der Monsun", "Klasse 7, Wind und Regen in Indien", "monsun"),
         ("klimadiagramm", "Klimadiagramm zeichnen", "Klima", "klimadiagramm"),
         ("erdbebenkarte", "Karte ohne Karte: Erdbeben", "Plattentektonik", "erdbeben"),
         ("massstab", "Schulhof-Maßstab", "Karten", "massstab"),

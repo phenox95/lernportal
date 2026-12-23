@@ -4,6 +4,7 @@
    Abspielen, Regler zum selbst Steuern. Startet einmal, wenn der Film ins Bild kommt.
    Bei „Ohne Bewegung“ oder prefers-reduced-motion: kein Start, der Film steht auf dem Endbild.
    data-bahn="Sekunde,x,y;…" (x und y in Prozent): Der Name wandert mit, wenn sich das Bild bewegt.
+   data-start="nein": Der Film startet nicht von allein.
    data-ton am <figure>: Der Film hat Ton. Er startet stumm, ein Knopf schaltet den Ton an.
    .bfilm-stufen mit Knöpfen data-sprung="Sekunde": springt zu einer Stelle und hält dort an.
    .bfilm-mass data-mass="Sekunde,log10(Meter);…": zeigt, wie breit das Bild in Wirklichkeit ist.
@@ -111,7 +112,7 @@
       v.preload = "auto";
       v.addEventListener("loadedmetadata", function () { v.currentTime = Math.max(0, v.duration - 0.02); zeige(); });
       knopf.textContent = "Abspielen";
-    } else if ("IntersectionObserver" in window) {
+    } else if (fig.getAttribute("data-start") !== "nein" && "IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (e) {
         if (e[0].isIntersecting) { io.disconnect(); spiele(v); }
       }, { threshold: 0.6 });

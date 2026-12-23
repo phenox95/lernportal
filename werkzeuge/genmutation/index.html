@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genmutation: Ein Buchstabe ändert alles</title>
+<link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.json">
+<script src="../../assets/garden/offline.js" defer></script>
+<meta name="description" content="Tausche eine Base im Hämoglobin-Gen und sieh, was sich am Protein und an der roten Blutzelle ändert.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/garden/garden.css">
+<script src="../../assets/garden/garden.js"></script>
+<link rel="stylesheet" href="../../assets/garden/modell.css">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="../../">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="../../">Start</a><a href="../../biologie/" aria-current="page">Biologie</a><a href="../../geografie/">Geografie</a><a href="../../alle/">Material</a><a href="../../bne/">Nachhaltigkeit</a><a href="../../nachrichten/">Nachrichten</a><a href="../../begriffe/">Begriffe</a><a href="../../kalender/">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="../../">Start</a></li><li><a href="../../biologie/">Biologie</a></li><li><a href="../../geografie/">Geografie</a></li><li><a href="../../alle/">Material</a></li><li><a href="../../bne/">Nachhaltigkeit</a></li><li><a href="../../nachrichten/">Nachrichten</a></li><li><a href="../../begriffe/">Begriffe</a></li><li><a href="../../kalender/">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" data-werkzeug="genmutation">
+<section class="titel rahmen" aria-labelledby="h-wz">
+  <p class="klein neben"><a href="../../biologie/">Biologie</a>, Klasse 10, Genetik</p>
+  <h1 id="h-wz">Ein Buchstabe ändert alles</h1>
+  <p class="lead">Tausche in einem Gen einen einzigen Buchstaben. Finde heraus, wann nichts passiert und wann ein Mensch krank wird.</p>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-au1">
+  <h2 id="h-au1">Tausche einen Buchstaben</h2>
+  <p class="mass">Das ist der Anfang des Gens für <b>Hämoglobin</b>. Immer 3 Basen sind ein <b>Triplett</b>. Jedes Triplett steht für 1 Aminosäure im Protein.</p>
+  <div class="ge-dna" id="ge-dna" role="group" aria-label="DNA-Strang in Tripletts, darunter die Aminosäuren"></div>
+  <p class="ge-farben"><span class="ge-mag"></span>Aminosäure mag Wasser <br><span class="ge-meidet"></span>Aminosäure meidet Wasser</p>
+  <div class="ge-tun"><p>Gewählt: <b id="ge-wo"></b>. Setze dort ein:</p><button type="button" class="ge-b ge-A" data-tue="A" aria-label="Base A einsetzen">A</button><button type="button" class="ge-b ge-C" data-tue="C" aria-label="Base C einsetzen">C</button><button type="button" class="ge-b ge-G" data-tue="G" aria-label="Base G einsetzen">G</button><button type="button" class="ge-b ge-T" data-tue="T" aria-label="Base T einsetzen">T</button></div>
+  <div class="ge-tun"><button type="button" class="knopf" data-tue="weg">Base löschen</button><button type="button" class="knopf" data-tue="rein">A einfügen</button><button type="button" class="knopf" data-tue="neu">Original</button></div>
+  <div class="mb-paar">
+  <div class="mb-links">
+    <h3>Vom Hämoglobin zur Sichelzelle</h3><div class="mb-umschalt" role="group" aria-label="Film oder Bild zeigen" hidden><button type="button" class="knopf" data-zeigt="film" aria-pressed="true">Film</button><button type="button" class="knopf" data-zeigt="bild" aria-pressed="false">Bild mit Nummern</button></div><div data-teil="film"><figure class="bfilm hell" data-start="nein" data-ende="../../assets/garden/bilder/genmutation/sichelzelle-ende.webp"><div class="bfilm-bild"><video muted playsinline preload="metadata" controls poster="../../assets/garden/bilder/genmutation/sichelzelle-start.webp" width="1440" height="900" aria-label="Viele Hämoglobine geben Sauerstoff ab. Danach haften sie aneinander und bilden lange Fasern. Dann siehst du rote Blutzellen in einer Ader. Sie werden zu Sicheln und stauen sich an einer engen Stelle."><source src="../../assets/garden/bilder/genmutation/sichelzelle.mp4" type="video/mp4"></video><span class="bfilm-name" data-von="0.75" data-bis="2.50" data-seite="links" data-bahn="0.75,27.5,33.7;1.00,28.4,35.1;1.25,29.3,36.4;1.50,30.1,37.6;1.75,30.6,38.4;2.00,31.5,40.1;2.25,34.2,45.9;2.50,38.0,53.6" style="left:27.5%;top:33.7%" aria-hidden="true"><i></i><b>Hämoglobin</b></span><span class="bfilm-name" data-von="0.42" data-bis="1.75" data-seite="rechts" data-bahn="0.42,29.4,20.5;0.58,30.5,21.8;0.75,31.7,23.2;0.92,32.8,24.4;1.08,34.4,24.8;1.25,37.3,25.5;1.42,41.0,25.9;1.58,44.5,24.6;1.75,47.2,20.7" style="left:29.4%;top:20.5%" aria-hidden="true"><i></i><b>Sauerstoff</b></span><span class="bfilm-name" data-von="1.17" data-bis="2.42" data-seite="unten" data-bahn="1.17,83.7,67.9;1.42,81.8,67.0;1.67,79.9,66.1;1.92,78.0,65.1;2.17,76.1,64.2;2.42,74.1,63.3" style="left:83.7%;top:67.9%" aria-hidden="true"><i></i><b>Valin</b></span><span class="bfilm-name" data-von="10.79" data-bis="11.83" data-seite="rechts" data-bahn="10.79,77.8,54.8;11.00,77.8,55.1;11.21,76.5,56.2;11.42,74.9,57.9;11.62,73.4,59.8;11.83,71.9,61.7" style="left:77.8%;top:54.8%" aria-hidden="true"><i></i><b>rote Blutzelle</b></span><span class="bfilm-name" data-von="13.29" data-bis="14.96" data-seite="rechts" data-bahn="13.29,66.1,63.8;13.50,66.8,63.9;13.71,67.4,63.9;13.92,68.1,63.8;14.12,68.7,63.8;14.33,69.3,63.9;14.54,69.9,63.9;14.75,70.5,64.0;14.96,71.1,64.0" style="left:66.1%;top:63.8%" aria-hidden="true"><i></i><b>Sichelzelle</b></span><span class="bfilm-name" data-von="15.04" data-bis="16.79" data-seite="unten" data-bahn="15.04,41.8,46.0;16.88,41.8,46.0" style="left:41.8%;top:46.0%" aria-hidden="true"><i></i><b>enge Stelle</b></span><span class="bfilm-name" data-von="8.20" data-bis="9.70" data-seite="rechts" data-bahn="8.20,62.0,47.0;9.70,62.0,47.0" style="left:62.0%;top:47.0%" aria-hidden="true"><i></i><b>Faser</b></span></div><div class="bfilm-steuer" hidden><button class="knopf voll" type="button">Film abspielen</button><label class="regler">Film selbst steuern<span class="bfilm-stand"></span><input type="range" min="0" max="1000" step="1" value="0"></label></div><div class="bfilm-stufen" role="group" aria-label="Zu einer Stelle springen" hidden><button type="button" class="knopf" data-sprung="0.8">Sauerstoff geht weg</button><button type="button" class="knopf" data-sprung="4.6">Hämoglobine haften</button><button type="button" class="knopf" data-sprung="9.2">Fasern</button><button type="button" class="knopf" data-sprung="11.2">Runde Zellen</button><button type="button" class="knopf" data-sprung="16.8">Sichelzellen</button></div></figure></div><div data-teil="bild"><div class="au-bild"><img src="../../assets/garden/bilder/genmutation/molekuele.webp" width="1920" height="1080" alt="Links ein Stück einer gewundenen Doppelkette mit bunten Sprossen. Rechts zwei große Knäuel, die aneinander haften. In ihnen liegen dunkelrote Stellen und ein gelber Fleck."><button type="button" class="au-punkt" style="left:21.8%;top:8.6%" data-n="DNA" aria-label="Nummer 1: Namen zeigen" aria-pressed="false">1</button><button type="button" class="au-punkt" style="left:13.2%;top:50.0%" data-n="Basenpaar" aria-label="Nummer 2: Namen zeigen" aria-pressed="false">2</button><button type="button" class="au-punkt" style="left:50.5%;top:57%" data-n="Hämoglobin" aria-label="Nummer 3: Namen zeigen" aria-pressed="false">3</button><button type="button" class="au-punkt" style="left:54.4%;top:27%" data-n="Häm: Hier haftet Sauerstoff" aria-label="Nummer 4: Namen zeigen" aria-pressed="false">4</button><button type="button" class="au-punkt" style="left:80.7%;top:59.5%" data-n="ausgetauschte Aminosäure" aria-label="Nummer 5: Namen zeigen" aria-pressed="false">5</button></div><p class="au-geprueft" id="au-geprueft" aria-live="polite"></p></div>
+    <div class="au-stand" aria-live="polite"><span class="au-schritt">Protein</span><p id="ge-text"></p></div>
+  </div>
+  <div class="mb-rechts">
+    <h3>Ausprobieren: Blutzellen in einer Ader</h3>
+    <div class="ge-feld"><canvas id="ge-blut" width="1000" height="560" role="img" aria-label="Rote Blutzellen fließen durch eine enge Ader. Rechts in der Lupe: Hämoglobine in einer Zelle. Je nach Mutation sind die Zellen rund oder sichelförmig."></canvas><p id="ge-leer" style="display:none">Form der Blutzelle: siehe Text</p><p class="klein neben">Links: rote Blutzellen in einer engen Ader. In der Lupe: Hämoglobine in einer Zelle, blau ist Sauerstoff.</p></div>
+    <div class="au-regler"><label for="ge-o2">Sauerstoff im Blut: <output id="ge-o2o"></output></label><input type="range" id="ge-o2" min="0" max="100" value="100"></div>
+    <div class="au-stand" aria-live="polite"><span class="au-schritt">Blutzelle</span><p id="ge-folge"></p></div>
+  </div>
+  </div>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-au2">
+  <h2 id="h-au2">Aufgaben</h2>
+  <ol class="au-aufg">
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Ordne</b> jeder Nummer im Bild ein Wort zu. Schreib es auf. Tippe dann auf die Nummer und prüfe.<br><b>Wörter:</b> ausgetauschte Aminosäure, Basenpaar, DNA, Häm: Hier haftet Sauerstoff, Hämoglobin</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Beschreibe</b>, was sich am Protein ändert, wenn du im Triplett 6 die mittlere Base T gegen A tauschst.</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Ermittle</b> einen Tausch, bei dem das Protein gleich bleibt.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Vergleiche</b>, was passiert, wenn du eine Base tauschst und wenn du eine Base löschst.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Beschreibe</b> mit dem Film die Schritte vom Hämoglobin ohne Sauerstoff bis zur Sichelzelle.</li>
+    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Erkläre</b>, warum die Hämoglobine aneinander haften, wenn du im Triplett 6 die mittlere Base T gegen A tauschst. Nutze die Farben der Aminosäuren.</li>
+  
+  </ol>
+  <details class="au-hilfe"><summary>Satzanfänge</summary><p class="mass">Die Base … ist ausgetauscht. Deshalb steht im Protein …<br>Das Protein bleibt gleich, weil …<br>Beim Tauschen ändert sich …, beim Löschen ändert sich …<br>Valin meidet Wasser. Deshalb …</p></details>
+  <p class="klein neben mass">Jede Kugel ist ein Atom. Ihre Plätze sind gemessen, beide Moleküle haben den gleichen Maßstab. Die Farben sind ausgedacht. Im Bild rechts und im Film siehst du Hämoglobine eines Menschen mit Sichelzellenanämie. Im Film sind die Form der Hämoglobine und ihr Kontakt gemessen. Das Bündel der Fasern, die Blutzellen und die Ader sind nachgebaut. Strukturen: Protein Data Bank, 1BNA und 2HBS (CC0).</p>
+  <p class="klein neben mass"><b>Das ist ein Modell.</b> Du siehst 7 von 146 Aminosäuren der Beta-Kette. Gezeigt ist der Strang, den die Zelle abliest. In einer roten Blutzelle stecken rund 270 Millionen Hämoglobine, in der Lupe siehst du nur wenige. Die Zellen fließen hier viel langsamer als in echt. Die Sichelzelle entsteht im Modell, wenn beide Allele die Mutation haben.</p>
+</section>
+<script src="../../assets/garden/modell.js"></script>
+<script src="../../assets/garden/film.js" defer></script>
+<script src="genmutation.js"></script>
+</main>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="../../stunden/">Alle Stunden</a></li><li><a href="../../alle/">Alle Materialien</a></li><li><a href="../../werkzeuge/karteikasten/">Karteikasten</a></li><li><a href="../../labor/begriffe-sprachen/">Begriffe in Familiensprachen</a></li><li><a href="../../suchsel/">Suchsel</a></li><li><a href="../../labor/">Labor</a></li></ul>
+    <ul class="klein"><li><a href="../../hilfe/">Hilfe</a></li><li><a href="../../fuer-lehrkraefte/">Für Lehrkräfte</a></li><li><a href="../../werkzeuge/quellenblatt/">Quellenblatt</a></li><li><a href="../../impressum/">Impressum</a></li><li><a href="../../datenschutz/">Datenschutz</a></li><li><a href="../../assets/garden/LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>
