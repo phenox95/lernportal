@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1600,height:900}});await p.goto('file:///tmp/synapse/schnitt.html');await p.screenshot({path:'/tmp/synapse/schnitt.png',omitBackground:true});await b.close()})()
