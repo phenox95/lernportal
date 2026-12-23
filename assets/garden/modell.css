@@ -31,3 +31,5 @@ main h2 + p{margin-top:var(--space-sm)}
 .au-lauf .knopf{margin:0 var(--space-md) 0 0;min-width:6.5rem;text-align:left}
 .au-lauf input{flex:1 1 auto;min-width:0}
 .au-schritt{display:block;font-size:var(--text-sm);color:var(--color-muted)}
+.sy-fallinfo{min-height:3.2em;margin:0 0 var(--space-sm)}
+.sy-legende{margin:var(--space-xs) 0}.sy-quadrat{display:inline-block;width:.9em;height:.9em;margin-right:.5em;vertical-align:-.08em;background:#6E1F4B}
