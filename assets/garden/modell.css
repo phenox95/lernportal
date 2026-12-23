@@ -53,3 +53,26 @@ main h2 + p{margin-top:var(--space-sm)}
 .mo-klima{display:block;width:100%;height:auto;margin-top:var(--space-md)}.mo-klima text{font:21px Andika,Verdana,sans-serif;fill:var(--color-ink)}
 .mo-t,.mo-h{display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;border-radius:50%;text-align:center;color:#fff;font-weight:700;background:#B3240F}.mo-h{background:#123F73;margin-left:.5em}
 @media (max-width:40em){.mo-karte .mo-meer{display:none}.mo-klima text{font-size:24px}}
+/* Genmutation */
+.ge-dna{margin:var(--space-md) 0 var(--space-sm);display:flex;flex-wrap:wrap}
+.ge-triplett{margin:0 .9rem .9rem 0;border-top:3px solid #6f7570}.ge-basen{display:flex}
+.ge-b{width:2.75rem;height:3.4rem;margin:0;padding:0;border:0;border-right:1px solid #F3F5E9;border-radius:0 0 .5rem .5rem;font:700 1.35rem/1 var(--font-body);color:#fff;cursor:pointer;position:relative}
+.ge-A{background:#2F6B2B}.ge-T{background:#8A5A00}.ge-G{background:#24568F}.ge-C{background:#A33A2C}
+.ge-b[aria-pressed=true]{outline:4px solid #0A0F0A;outline-offset:1px;z-index:1}.ge-b.ge-neu::after{content:"neu";position:absolute;left:0;right:0;bottom:.15rem;font:700 .7rem/1 var(--font-body)}
+.ge-saeure{margin-top:.5rem;padding:.35rem .5rem;border-radius:1.2rem;border:2px solid #1d2420;text-align:center;line-height:1.25;color:#0A0F0A;width:8.25rem;box-sizing:border-box}.ge-saeure b,.ge-saeure span{display:block}.ge-saeure span{font-size:.8rem}
+.ge-mag{background:#BFDCEB}.ge-meidet{background:#F2D88F}.ge-stopp{background:#fff;border-style:dashed}.ge-saeure.ge-neu{border-width:4px;padding:calc(.35rem - 2px) .3rem}
+.ge-tun{margin:0 0 var(--space-md)}.ge-tun .knopf{margin:0 var(--space-md) 0 0;min-height:2.75rem}.ge-tun .ge-b{height:2.75rem;border-radius:.4rem;margin-right:.35rem}.ge-tun p{margin:0 0 var(--space-xs);max-width:none}
+.ge-farben span{display:inline-block;width:1.1em;height:1.1em;border-radius:50%;border:2px solid #1d2420;vertical-align:-.2em;margin-right:.4em}.ge-farben span+span{margin-left:0}.ge-farben{margin:0 0 var(--space-md)}
+@media (max-width:40em){.ge-triplett{margin-right:.55rem}}
+/* Impfung */
+.im-paar{margin:var(--space-md) 0}.im-paar h3{margin:0 0 var(--space-xs)}.im-paar .im-wer{margin:0 0 var(--space-sm);max-width:none}
+.im-paar .au-modell text{font-size:30px}.im-krank{color:#8F2412}
+@media (min-width:60em){.im-paar{display:grid;grid-template-columns:1fr 1fr;grid-column-gap:var(--space-xl)}}
+@media (max-width:59.99em){.im-paar > div + div{margin-top:var(--space-lg)}}
+.im-legende{list-style:none;margin:var(--space-sm) 0;padding:0}.im-legende li{display:inline-block;margin:0 var(--space-md) var(--space-xs) 0}.im-legende svg{display:inline-block;width:2.2rem;height:2.2rem;vertical-align:middle;margin-right:.4rem}
+.im-lauf{max-width:44rem}
+/* Zelle */
+.ze-paar img{width:100%;height:auto;display:block}.ze-paar figure{margin:0 0 var(--space-md);position:relative}.ze-paar figcaption{margin-top:var(--space-xs)}
+.ze-leer{position:absolute;left:0;right:0;top:40%;text-align:center;display:none}
+.ze-rund{border-radius:50%;overflow:hidden;background:#EFEFE6;max-width:23rem;margin:0 auto}.ze-rund img{width:156.25%;max-width:none;margin-left:-28.1%}
+@media (min-width:60em){.ze-paar{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-column-gap:var(--space-xl);align-items:center}}

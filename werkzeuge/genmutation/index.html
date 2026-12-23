@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genmutation: Ein Buchstabe ändert alles</title>
+<link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.json">
+<script src="../../assets/garden/offline.js" defer></script>
+<meta name="description" content="Tausche eine Base im Hämoglobin-Gen und sieh, was sich am Protein und an der roten Blutzelle ändert.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/garden/garden.css">
+<script src="../../assets/garden/garden.js"></script>
+<link rel="stylesheet" href="../../assets/garden/modell.css">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="../../">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="../../">Start</a><a href="../../biologie/" aria-current="page">Biologie</a><a href="../../geografie/">Geografie</a><a href="../../alle/">Material</a><a href="../../bne/">Nachhaltigkeit</a><a href="../../nachrichten/">Nachrichten</a><a href="../../begriffe/">Begriffe</a><a href="../../kalender/">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="../../">Start</a></li><li><a href="../../biologie/">Biologie</a></li><li><a href="../../geografie/">Geografie</a></li><li><a href="../../alle/">Material</a></li><li><a href="../../bne/">Nachhaltigkeit</a></li><li><a href="../../nachrichten/">Nachrichten</a></li><li><a href="../../begriffe/">Begriffe</a></li><li><a href="../../kalender/">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" data-werkzeug="genmutation">
+<section class="titel rahmen" aria-labelledby="h-wz">
+  <p class="klein neben"><a href="../../biologie/">Biologie</a>, Klasse 10, Genetik</p>
+  <h1 id="h-wz">Ein Buchstabe ändert alles</h1>
+  <p class="lead">Tausche in einem Gen einen einzigen Buchstaben. Finde heraus, wann nichts passiert und wann ein Mensch krank wird.</p>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-au1">
+  <h2 id="h-au1">1. Schau dir die Moleküle an</h2>
+  <p class="mass"><b>Ordne</b> jeder Nummer ein Wort zu. Schreib es auf. Tippe dann auf die Nummer und prüfe.</p>
+  <p class="mass au-woerter"><b>Wörter:</b> ausgetauschte Aminosäure, Basenpaar, DNA, Häm: Hier haftet Sauerstoff, Hämoglobin</p>
+  <div class="au-bild"><img src="../../assets/garden/bilder/genmutation/molekuele.webp" width="1920" height="1080" alt="Links ein Stück einer gewundenen Doppelkette mit bunten Sprossen. Rechts zwei große Knäuel, die aneinander haften. In ihnen liegen dunkelrote Stellen und ein gelber Fleck."><button type="button" class="au-punkt" style="left:21.8%;top:8.6%" data-n="DNA" aria-label="Nummer 1: Namen zeigen" aria-pressed="false">1</button><button type="button" class="au-punkt" style="left:13.2%;top:50.0%" data-n="Basenpaar" aria-label="Nummer 2: Namen zeigen" aria-pressed="false">2</button><button type="button" class="au-punkt" style="left:50.5%;top:57%" data-n="Hämoglobin" aria-label="Nummer 3: Namen zeigen" aria-pressed="false">3</button><button type="button" class="au-punkt" style="left:54.4%;top:27%" data-n="Häm: Hier haftet Sauerstoff" aria-label="Nummer 4: Namen zeigen" aria-pressed="false">4</button><button type="button" class="au-punkt" style="left:80.7%;top:59.5%" data-n="ausgetauschte Aminosäure" aria-label="Nummer 5: Namen zeigen" aria-pressed="false">5</button></div>
+  <p class="au-geprueft" id="au-geprueft" aria-live="polite"></p>
+  <p class="klein neben mass">Jede Kugel ist ein Atom. Ihre Plätze sind gemessen, beide Moleküle haben den gleichen Maßstab. Die Farben sind ausgedacht. Rechts siehst du 2 Hämoglobine eines Menschen mit Sichelzellenanämie. Strukturen: Protein Data Bank, 1BNA und 2HBS (CC0).</p>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-au2">
+  <h2 id="h-au2">2. Tausche einen Buchstaben</h2>
+  <p class="mass">Das ist der Anfang des Gens für <b>Hämoglobin</b>. Immer 3 Basen sind ein <b>Triplett</b>. Jedes Triplett steht für 1 Aminosäure im Protein.</p>
+  <ol class="au-aufg">
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Beschreibe</b>, was sich am Protein ändert, wenn du im Triplett 6 die mittlere Base T gegen A tauschst.</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Ermittle</b> einen Tausch, bei dem das Protein gleich bleibt.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Vergleiche</b>, was passiert, wenn du eine Base tauschst und wenn du eine Base löschst.</li>
+    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Erkläre</b>, warum die Hämoglobine nach dem Tausch in Aufgabe 1 aneinander haften. Nutze die Farben der Aminosäuren.</li>
+  </ol>
+  <div class="ge-dna" id="ge-dna" role="group" aria-label="DNA-Strang in Tripletts, darunter die Aminosäuren"></div>
+  <p class="ge-farben"><span class="ge-mag"></span>Aminosäure mag Wasser <br><span class="ge-meidet"></span>Aminosäure meidet Wasser</p>
+  <div class="ge-tun"><p>Gewählt: <b id="ge-wo"></b>. Setze dort ein:</p><button type="button" class="ge-b ge-A" data-tue="A" aria-label="Base A einsetzen">A</button><button type="button" class="ge-b ge-C" data-tue="C" aria-label="Base C einsetzen">C</button><button type="button" class="ge-b ge-G" data-tue="G" aria-label="Base G einsetzen">G</button><button type="button" class="ge-b ge-T" data-tue="T" aria-label="Base T einsetzen">T</button></div>
+  <div class="ge-tun"><button type="button" class="knopf" data-tue="weg">Base löschen</button><button type="button" class="knopf" data-tue="rein">A einfügen</button><button type="button" class="knopf" data-tue="neu">Original</button></div>
+  <div class="au-tisch">
+  <svg class="au-modell" viewBox="-460 -275 920 550" role="img" aria-label="Rote Blutzelle mit Hämoglobin. Je nach Mutation ist sie rund oder sichelförmig."><g id="ge-bild"></g><text id="ge-leer" x="0" y="12" text-anchor="middle" display="none">Form der Blutzelle: siehe Text</text></svg>
+  <div class="au-neben">
+    <div class="au-stand" aria-live="polite"><span class="au-schritt">Protein</span><p id="ge-text"></p></div>
+    <div class="au-stand" aria-live="polite"><span class="au-schritt">Blutzelle</span><p id="ge-folge"></p></div>
+    <div class="au-regler"><label for="ge-o2">Sauerstoff im Blut: <output id="ge-o2o"></output></label><input type="range" id="ge-o2" min="0" max="100" value="100"></div>
+  </div>
+  </div>
+  <details class="au-hilfe"><summary>Satzanfänge</summary><p class="mass">Die Base … ist ausgetauscht. Deshalb steht im Protein …<br>Das Protein bleibt gleich, weil …<br>Beim Tauschen ändert sich …, beim Löschen ändert sich …<br>Valin meidet Wasser. Deshalb …</p></details>
+  <p class="klein neben mass"><b>Das ist ein Modell.</b> Du siehst 7 von 146 Aminosäuren der Beta-Kette. Gezeigt ist der Strang, den die Zelle abliest. In einer roten Blutzelle stecken rund 270 Millionen Hämoglobine, hier sind es 36. Die Sichelzelle entsteht im Modell, wenn beide Allele die Mutation haben.</p>
+</section>
+<script src="../../assets/garden/modell.js"></script>
+<script src="genmutation.js"></script>
+</main>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="../../stunden/">Alle Stunden</a></li><li><a href="../../alle/">Alle Materialien</a></li><li><a href="../../werkzeuge/karteikasten/">Karteikasten</a></li><li><a href="../../labor/begriffe-sprachen/">Begriffe in Familiensprachen</a></li><li><a href="../../suchsel/">Suchsel</a></li><li><a href="../../labor/">Labor</a></li></ul>
+    <ul class="klein"><li><a href="../../hilfe/">Hilfe</a></li><li><a href="../../fuer-lehrkraefte/">Für Lehrkräfte</a></li><li><a href="../../werkzeuge/quellenblatt/">Quellenblatt</a></li><li><a href="../../impressum/">Impressum</a></li><li><a href="../../datenschutz/">Datenschutz</a></li><li><a href="../../assets/garden/LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>

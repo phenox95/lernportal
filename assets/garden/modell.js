@@ -14,7 +14,7 @@
     if (!e.detail || b.offsetWidth > 60) return b;             /* Tastatur oder aufgeklapptes Namensschild */
     var best = b, d = Infinity;
     P.forEach(function (p) {
-      if (p.offsetWidth > 60) return;
+      if (!p.offsetWidth || p.offsetWidth > 60) return;
       var r = p.getBoundingClientRect(), x = r.left + r.width / 2 - e.clientX, y = r.top + r.height / 2 - e.clientY;
       if (x * x + y * y < d) { d = x * x + y * y; best = p; }
     });
