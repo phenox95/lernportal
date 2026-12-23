@@ -48,11 +48,16 @@ main h2 + p{margin-top:var(--space-sm)}
 .eb-werte{border-collapse:collapse;width:100%}.eb-werte th,.eb-werte td{padding:.35rem 0;border-top:1px solid var(--color-rule-2);text-align:left;font-weight:400}.eb-werte td{font-weight:700;text-align:right;white-space:nowrap}
 .eb-taten{list-style:none;margin:var(--space-sm) 0;padding:0;max-width:44rem}.eb-taten li{position:relative;padding:.5rem 0 .5rem 2rem;border-top:1px solid var(--color-rule-2)}
 .eb-taten li::before{content:"✗";position:absolute;left:.2rem;font-weight:700;color:#A3240F}.eb-taten li.ja::before{content:"✓";color:#1F6B2B}.eb-taten span{display:block;font-size:var(--text-sm);color:var(--color-muted)}
+/* Vulkan */
+#vu-bild text{paint-order:stroke;stroke:#F6F7EC;stroke-width:9px;stroke-linejoin:round}
 /* Monsun */
 .mo-karte{cursor:auto}.mo-karte .mo-ht{fill:#fff;stroke:none}.eb-karte.mo-karte .mo-ht{font-size:68px;font-weight:700}.mo-stand{min-height:8.6rem}
+.mo-legende{margin-top:var(--space-md)}
 .mo-klima{display:block;width:100%;height:auto;margin-top:var(--space-md)}.mo-klima text{font:21px Andika,Verdana,sans-serif;fill:var(--color-ink)}
 .mo-t,.mo-h{display:inline-block;width:1.6em;height:1.6em;line-height:1.6em;border-radius:50%;text-align:center;color:#fff;font-weight:700;background:#B3240F}.mo-h{background:#123F73;margin-left:.5em}
 @media (max-width:40em){.mo-karte .mo-meer{display:none}.mo-klima text{font-size:24px}}
+.mo-feld{position:relative}.mo-feld img,.mo-feld canvas{position:absolute;left:0;top:0;width:100%;height:100%}.mo-feld .mo-karte{position:relative;display:block;background:none}
+.mo-skala{display:inline-block;width:7rem;height:1.1em;vertical-align:-.15em;margin-right:.4em;border:2px solid #1d2420;background:linear-gradient(90deg,#fff,#4A80B2 45%,#163878)}
 /* Genmutation */
 .ge-dna{margin:var(--space-md) 0 var(--space-sm);display:flex;flex-wrap:wrap}
 .ge-triplett{margin:0 .9rem .9rem 0;border-top:3px solid #6f7570}.ge-basen{display:flex}
@@ -74,5 +79,6 @@ main h2 + p{margin-top:var(--space-sm)}
 /* Zelle */
 .ze-paar img{width:100%;height:auto;display:block}.ze-paar figure{margin:0 0 var(--space-md);position:relative}.ze-paar figcaption{margin-top:var(--space-xs)}
 .ze-leer{position:absolute;left:0;right:0;top:40%;text-align:center;display:none}
-.ze-rund{border-radius:50%;overflow:hidden;background:#EFEFE6;max-width:23rem;margin:0 auto}.ze-rund img{width:156.25%;max-width:none;margin-left:-28.1%}
+.ze-rund{border-radius:50%;overflow:hidden;background:#EFEFE6;max-width:23rem;margin:0 auto}.ze-rund img{width:100%}
+main .au-wahl{margin-top:var(--space-md)}
 @media (min-width:60em){.ze-paar{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-column-gap:var(--space-xl);align-items:center}}

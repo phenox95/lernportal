@@ -55,3 +55,11 @@
 
 - `bilder/erdbeben/karte.webp` und `bilder/erdbeben/block.webp`: eigene Karte und eigenes Computermodell (Blender), Skripte in `tools/erdbeben-modell/`. Lichtquelle: `studio_small_09` von Poly Haven, CC0.
 - Höhen und Meerestiefen: Terrain Tiles (Mapzen/Tilezen, AWS Open Data), mit GMTED2010 und SRTM (courtesy of the U.S. Geological Survey) und ETOPO1 (U.S. National Oceanic and Atmospheric Administration). Küstenlinien: Natural Earth (gemeinfrei).
+
+## Modelle Ätna, Monsun, Impfung, Zelle, Genmutation
+
+- Bilder in `bilder/vulkan`, `bilder/monsun`: eigene Berechnung (Blender, numpy). Höhen und Meerestiefen: Terrain Tiles (AWS Open Data; SRTM, GMTED2010, EU-DEM, ETOPO1). EU-DEM: Produced using Copernicus data and information funded by the European Union, EU-DEM layers. Studiolicht: `studio_small_09` von Poly Haven, CC0. Küsten: Natural Earth (gemeinfrei).
+- Gesteinsschnitte in `bilder/vulkan`: gemalt mit Strukturen aus Gesteinsfotos von Poly Haven (cliff_side, marble_cliff_01, marble_cliff_03, rock_face_03, gravel_floor_02, burned_ground_01), CC0.
+- Wind und Regen in `werkzeuge/monsun/wetter.js`: ERA5, Mittel 1990 bis 2019, aufbereitet von WeatherBench 2. Enthält veränderte Informationen des Copernicus Climate Change Service. Weder die Europäische Kommission noch das ECMWF haften für die Nutzung dieser Informationen.
+- Bilder in `bilder/impfung`, `bilder/genmutation`: eigene Berechnung aus Strukturen der Protein Data Bank (CC0): 1IGT, 2RKC, 5YXW, 1BNA, 2HBS.
+- Bilder in `bilder/zelle`: eigene Berechnung (Blender, numpy).

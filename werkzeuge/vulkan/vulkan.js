@@ -18,7 +18,7 @@
     var m = masse(a, n), r = Math.abs(x - MX) / m.b; if (r >= 1) return 0;
     var h = a === "zaeh" ? m.h * (Math.pow(1 - r, 1.45) * .9 + (1 - r) * .1) : m.h * Math.pow(1 - r * r, 1.15);
     h += rau(x / 46, 3) * (a === "zaeh" ? 7 : 3) * Math.min(1, (1 - r) * 5) * Math.min(1, n);
-    h += rau(x / 15 + n * 7, 5) * (a === "zaeh" ? 2.2 : 1) * Math.min(1, (1 - r) * 5);
+    h += rau(x / 15, 5) * (a === "zaeh" ? 2.2 : 1) * Math.min(1, (1 - r) * 5);
     var k = (a === "zaeh" ? 30 : 46), d = Math.abs(x - MX) / k;            /* Krater */
     if (d < 1) h -= (a === "zaeh" ? 26 : 15) * (1 - d * d) * Math.min(1, n / 1.5);
     return Math.max(h, 0);
@@ -29,22 +29,20 @@
   /* Reihenfolge von hinten nach vorn */
   var gWolke = gruppe(), gKegel = gruppe(), gStrom = gruppe(), gSchlot = gruppe(), gVorn = gruppe(), i, k;
   var andere = neu("path", { fill: "none", stroke: T, "stroke-width": 3.5, "stroke-dasharray": "3 11", "stroke-linecap": "round" }, gWolke);
-  /* Aschewolke: Ballen mit Tuschrand, sie steigen aus dem Krater und driften nach rechts */
+  /* Aschewolke: gerechnete Ballen (asche-0 bis 3), sie steigen aus dem Krater und driften nach rechts */
   var BALL = [];
-  for (i = 0; i < 46; i++) BALL.push({ s: i / 46, w: zufall(i + 3) * 2 - 1, r: .7 + .6 * zufall(i + 40), e: neu("path", { stroke: "#3b3733", "stroke-width": 2.6, "stroke-linejoin": "round" }, gWolke) });
-  function ballen(x, y, r, n) {
-    var d = "", j, w, q, m = 9;
-    for (j = 0; j <= m; j++) { w = j / m * Math.PI * 2; q = r * (.88 + .14 * zufall(n * 13 + j % m)); d += j ? "A" + (r * .42).toFixed(1) + " " + (r * .42).toFixed(1) + " 0 0 1 " + (x + q * Math.cos(w)).toFixed(1) + " " + (y + q * Math.sin(w)).toFixed(1) : "M" + (x + q * Math.cos(w)).toFixed(1) + " " + (y + q * Math.sin(w)).toFixed(1); }
-    return d + "Z";
-  }
-  /* Lagen: je Ausbruch eine Aschelage (nur zäh) und eine Lavalage */
-  var LAGE = [];
-  for (i = MAXN; i > 0; i--) for (k = 1; k >= 0; k--) {
-    var g = neu("g", {}, gKegel); LAGE.push({ n: i, oben: k, f: neu("path", { stroke: T, "stroke-width": 2 }, g), m: neu("path", {}, g) });
-  }
+  for (i = 0; i < 70; i++) BALL.push({ s: i / 70, w: zufall(i + 3) * 2 - 1, r: .7 + .6 * zufall(i + 40), dr: zufall(i + 11) * 50 - 25 });
+  /* Der fertige Schnitt ist ein Bild (tools/vulkan-modell/bauen.py). Der Ausschnitt deckt ihn Lage für Lage auf. */
+  var BILD = "../../assets/garden/bilder/vulkan/", XL = "http://www.w3.org/1999/xlink", OBEN = { zaeh: 229, duenn: 430 }, kegel = {};
+  function foto(datei, x, y, w, h, wo) { var e = neu("image", { x: x, y: y, width: w, height: h, preserveAspectRatio: "none", href: BILD + datei }, wo); e.setAttributeNS(XL, "xlink:href", BILD + datei); return e; }
+  var schere = neu("path", {}, el("vu-schere")), rand = null;
+  ["zaeh", "duenn"].forEach(function (a) { kegel[a] = foto(a + ".webp", 0, OBEN[a], 1600, BO - OBEN[a], neu("g", { "clip-path": "url(#vu-schere)" }, gKegel)); });
+  rand = neu("path", { fill: "none", stroke: T, "stroke-width": 3, "stroke-linejoin": "round" }, gKegel);
+  BALL.forEach(function (b, i) { b.e = foto("asche-" + i % 4 + ".webp", -1.32, -1.32, 2.64, 2.64, gWolke); });
   var strom = [neu("path", {}, gStrom), neu("path", {}, gStrom), neu("path", {}, gStrom), neu("path", {}, gStrom)];
   strom.forEach(function (e, j) { e.setAttribute("fill", "none"); e.setAttribute("stroke-linecap", "round"); e.setAttribute("stroke-linejoin", "round"); e.setAttribute("stroke", j < 2 ? "#7A1C0C" : "#F0661E"); });
-  var kammer = neu("path", { fill: "url(#vu-glut)", stroke: T, "stroke-width": 4 }, gSchlot);
+  var kammerform = neu("path", {}, el("vu-kammer")); foto("magma.webp", 520, 700, 560, 190, neu("g", { "clip-path": "url(#vu-kammer)" }, gSchlot));
+  var kammer = neu("path", { fill: "none", stroke: "#3a1a12", "stroke-width": 5 }, gSchlot);
   var rohr = neu("path", { fill: "#6B625B", stroke: T, "stroke-width": 3 }, gSchlot), saeule = neu("path", { fill: "#E8561A", stroke: "#7A1C0C", "stroke-width": 2 }, gSchlot);
   var gas = []; for (i = 0; i < 34; i++) gas.push({ s: zufall(i + 700), w: zufall(i + 740) * 2 - 1, e: neu("circle", { fill: "#FFE9B0", stroke: "#7A1C0C", "stroke-width": 1.5 }, gSchlot) });
   var druck = []; for (i = 0; i < 6; i++) druck.push(neu("path", { fill: "none", stroke: T, "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" }, gSchlot));
@@ -62,21 +60,15 @@
   function zeichne() {
     var n = Math.floor(t + 1e-6), f = t - n, zaeh = art === "zaeh"; if (n >= MAXN) { n = MAXN; f = 0; }
     var pDruck = zw(f, .02, .26) * (1 - zw(f, .5, .85)), steig = zw(f, .24, .48), aus = zw(f, .47, .56) * (1 - zw(f, .78, .95)), wachs = zw(f, .52, .95), jetzt = n + wachs;
-    /* Lagen */
-    LAGE.forEach(function (L) {
-      var st = L.oben ? L.n : (zaeh ? L.n - .5 : L.n - .55), vor = L.oben ? (zaeh ? L.n - .5 : L.n - .55) : L.n - 1, bis = Math.min(st, jetzt), da = jetzt > vor + .01;
-      L.f.setAttribute("display", da ? "inline" : "none"); L.m.setAttribute("display", da ? "inline" : "none"); if (!da) return;
-      var d = flaeche(art, bis), z = zufall(L.n * 3 + L.oben);
-      L.f.setAttribute("d", d); L.m.setAttribute("d", d);
-      if (L.oben) { L.f.setAttribute("fill", zaeh ? (z > .5 ? "#6f6460" : "#645955") : (z > .5 ? "#5d5553" : "#6a5f5b")); L.m.setAttribute("fill", "url(#vu-lava)"); }
-      else { L.f.setAttribute("fill", zaeh ? (z > .5 ? "#cfae7e" : "#c39a6c") : (z > .5 ? "#7c6d66" : "#867770")); L.m.setAttribute("fill", zaeh ? "url(#vu-asche)" : "url(#vu-lava)"); }
-    });
+    /* Lagen aufdecken */
+    schere.setAttribute("d", jetzt > .02 ? flaeche(art, jetzt) : "M0 0"); kegel.zaeh.setAttribute("display", zaeh ? "inline" : "none"); kegel.duenn.setAttribute("display", zaeh ? "none" : "inline");
+    rand.setAttribute("d", jetzt > .02 ? "M" + linie(art, jetzt).join("L") : "M0 0");
     /* Vergleich */
     var za = el("vu-vgl").checked && t > 0; andere.setAttribute("display", za ? "inline" : "none"); if (za) andere.setAttribute("d", "M" + linie(zaeh ? "duenn" : "zaeh", Math.max(jetzt, .05)).join("L"));
     /* Magmakammer: wird mit dem Druck größer */
     var q = 1 + .10 * pDruck, d = "", j, w, kx = 235 * q, ky = 62 * q, oben = kegelspitze(jetzt);
     for (j = 0; j <= 40; j++) { w = j / 40 * Math.PI * 2; var u = 1 + .045 * Math.sin(w * 3 + 1) + .035 * Math.sin(w * 5 + 2); d += (j ? "L" : "M") + (MX + kx * u * Math.cos(w)).toFixed(1) + " " + (795 + ky * u * Math.sin(w)).toFixed(1); }
-    kammer.setAttribute("d", d + "Z");
+    kammer.setAttribute("d", d + "Z"); kammerform.setAttribute("d", d + "Z");
     var ob = oben + 3, unten = 795 - ky * .93;
     rohr.setAttribute("d", rohrform(ob, unten + 4, 12)); 
     var kopf = f > 0 ? unten - (unten - ob) * (steig - zw(f, .84, 1) * .75) : unten - (unten - ob) * .25; if (f === 0 && n === 0) kopf = unten;
@@ -102,9 +94,9 @@
     /* Wolke und Brocken */
     var stark = zaeh ? 1 : .24, decke = 90;
     BALL.forEach(function (b, i) {
-      var alter = (f - .48 - b.s * .26) / .40, an = alter > 0 && alter < 1 && (zaeh || i % 4 === 0); b.e.setAttribute("display", an ? "inline" : "none"); if (!an) return;
-      var h = Math.pow(alter, .6), ho = zaeh ? (oben - decke) : 110, y = oben - 6 - h * ho, br = zaeh ? 20 + h * h * 235 : 10 + 24 * h, x = MX + b.w * br + (zaeh ? 210 : 60) * Math.pow(alter, 2.2), r = (zaeh ? 21 + 72 * h : 9 + 14 * h) * b.r;
-      b.e.setAttribute("d", ballen(x, Math.max(y, r + 8), r, i)); var g = Math.round((zaeh ? 118 : 200) + 62 * (zaeh ? alter : .6) + 22 * b.w); g = Math.min(g, 236); b.e.setAttribute("fill", "rgb(" + g + "," + (g - 6) + "," + (g - 14) + ")"); b.e.setAttribute("opacity", (1 - zw(alter, .72, 1)).toFixed(2));
+      var alter = (f - .48 - b.s * .26) / .40, an = alter > 0 && alter < 1 && (zaeh || i % 6 === 0); b.e.setAttribute("display", an ? "inline" : "none"); if (!an) return;
+      var h = Math.pow(alter, .6), ho = zaeh ? (oben - decke) : 110, y = oben - 6 - h * ho, br = zaeh ? 16 + h * h * 235 : 10 + 24 * h, x = MX + b.w * br + (zaeh ? 210 : 60) * Math.pow(alter, 2.2), r = (zaeh ? 22 + 74 * h : 9 + 14 * h) * b.r;
+      b.e.setAttribute("transform", "translate(" + x.toFixed(1) + " " + Math.max(y, r + 8).toFixed(1) + ") rotate(" + (b.dr + alter * 40 * b.w).toFixed(1) + ") scale(" + r.toFixed(1) + ")"); b.e.setAttribute("opacity", ((zaeh ? 1 : .6) * zw(alter, 0, .06) * (1 - zw(alter, .72, 1))).toFixed(2));
     });
     brocken.forEach(function (b, i) {
       var a = (f - .48 - b.s * .24) / .14, an = a > 0 && a < 1 && (zaeh || i < 16); b.e.setAttribute("display", an ? "inline" : "none"); if (!an) return;

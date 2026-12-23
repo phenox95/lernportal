@@ -62,7 +62,7 @@ def wand(name,a,m0,quer):
     prof=np.interp(a,np.linspace(a[0],a[-1],len(quer)),quer); k=60; q=np.linspace(0,1,k)[:,None]; Zw=ZB+(prof[None]-ZB)*q; A=np.broadcast_to(a,Zw.shape); U=(A-a[0])/(a[-1]-a[0]); V=(Zw-ZB)/(ZO-ZB)
     return gitter(name,A,np.full_like(Zw,YV),Zw,U,V,m0) if name=='vorn' else gitter(name,np.full_like(Zw,XE),A,Zw,U,V,m0)
 mv=bildmat('vorn','vorn.png',.8,.35,.012,30); n=mv.node_tree.nodes; l=mv.node_tree.links; b=n.get('Principled BSDF'); t=n.new('ShaderNodeTexImage'); t.image=bpy.data.images.load(__import__('os').path.abspath('glut.png')); t.image.colorspace_settings.name='Non-Color'
-tf=[q for q in n if q.bl_idname=='ShaderNodeTexImage' and q!=t][0]; l.new(tf.outputs[0],b.inputs['Emission Color']); ma=n.new('ShaderNodeMath'); ma.operation='MULTIPLY'; ma.inputs[1].default_value=.16; l.new(t.outputs[0],ma.inputs[0]); l.new(ma.outputs[0],b.inputs['Emission Strength'])
+tf=[q for q in n if q.bl_idname=='ShaderNodeTexImage' and q!=t][0]; l.new(tf.outputs[0],b.inputs['Emission Color']); ma=n.new('ShaderNodeMath'); ma.operation='MULTIPLY'; ma.inputs[1].default_value=.09; l.new(t.outputs[0],ma.inputs[0]); l.new(ma.outputs[0],b.inputs['Emission Strength'])
 wand('vorn',X[0],mv,Zz[0]); wand('rechts',Y[:,-1],bildmat('rechts','rechts.png',.8,.35,.012,30),Zz[:,-1])
 # Meer
 wm=bpy.data.materials.new('Meer'); wm.use_nodes=True; n=wm.node_tree.nodes; l=wm.node_tree.links; n.clear(); o_=n.new('ShaderNodeOutputMaterial'); tr=n.new('ShaderNodeBsdfTransparent'); tr.inputs[0].default_value=(.80,.91,.94,1); gl=n.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value=.16; fr=n.new('ShaderNodeFresnel'); fr.inputs[0].default_value=1.33; mx=n.new('ShaderNodeMixShader')

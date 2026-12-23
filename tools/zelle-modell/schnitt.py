@@ -1,6 +1,6 @@
 """Dünner Schnitt durch dieselbe Zelle, wie im Lichtmikroskop (Durchlicht). Tierzelle blau angefärbt. python3 schnitt.py ORDNER"""
 import sys; from form import *; from PIL import Image; from scipy.ndimage import gaussian_filter
-AUS=sys.argv[1]; W,H=1000,640; B=4.0
+AUS=sys.argv[1]; W,H=900,900; B=4.6
 def eins(art,nr):
     Z=Zelle(art); c=SCHNITTE[nr]; P=art=='pflanze'; r=np.random.default_rng(3); xx,zz=np.meshgrid((np.arange(W)-W/2)/W*B,(H/2-np.arange(H))/W*B); p=np.stack([xx,np.full_like(xx,c),zz],-1); mh=Z.h.min()
     ra=lambda s: (lambda g:g/g.std())(gaussian_filter(r.normal(0,1,(H,W)),s)); f=lambda d,w: np.clip(.5-d/w,0,1); px=B/W

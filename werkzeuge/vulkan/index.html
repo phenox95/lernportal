@@ -42,7 +42,7 @@
   <p class="mass au-woerter"><b>Wörter:</b> alter Lavastrom, Krater, Magmakammer, Meer, Nebenkrater, Schichten aus Lava und Asche, Schlot</p>
   <div class="au-bild"><img src="../../assets/garden/bilder/vulkan/block.webp" width="1920" height="1080" alt="Der Ätna als Block, vorne aufgeschnitten. Tief unten liegt eine glühende Kammer. Von ihr führt ein Gang bis zum Gipfel, ein zweiter zu einer Stelle am Hang."><button type="button" class="au-punkt" style="left:41.2%;top:20.2%" data-n="Krater" aria-label="Nummer 1: Namen zeigen" aria-pressed="false">1</button><button type="button" class="au-punkt" style="left:41.6%;top:36.6%" data-n="Schlot" aria-label="Nummer 2: Namen zeigen" aria-pressed="false">2</button><button type="button" class="au-punkt" style="left:42.6%;top:70.6%" data-n="Magmakammer" aria-label="Nummer 3: Namen zeigen" aria-pressed="false">3</button><button type="button" class="au-punkt" style="left:55.6%;top:33.2%" data-n="Nebenkrater" aria-label="Nummer 4: Namen zeigen" aria-pressed="false">4</button><button type="button" class="au-punkt" style="left:29.6%;top:38%" data-n="Schichten aus Lava und Asche" aria-label="Nummer 5: Namen zeigen" aria-pressed="false">5</button><button type="button" class="au-punkt" style="left:62.6%;top:31%" data-n="alter Lavastrom" aria-label="Nummer 6: Namen zeigen" aria-pressed="false">6</button><button type="button" class="au-punkt" style="left:90.3%;top:43%" data-n="Meer" aria-label="Nummer 7: Namen zeigen" aria-pressed="false">7</button></div>
   <p class="au-geprueft" id="au-geprueft" aria-live="polite"></p>
-  <p class="klein neben mass">Die Oberfläche ist aus echten Messdaten gebaut, die Höhe ist fast doppelt so groß gezeichnet. Das Innere ist vereinfacht: Der echte Ätna hat viel mehr Schichten, mehrere Gipfelkrater und über 300 Nebenkrater. Seine Magmakammern liegen mehrere Kilometer tief. Höhendaten: Terrain Tiles (SRTM, EU-DEM, ETOPO1).</p>
+  <p class="klein neben mass">Die Oberfläche ist aus echten Messdaten gebaut, die Höhe ist fast doppelt so groß gezeichnet. Im Schnitt siehst du 3 Vulkane übereinander: Der Ätna ist auf den Resten von älteren Vulkanen gewachsen. Darunter liegen gefaltete Schichten aus einem alten Meer. Das Innere ist vereinfacht: Der echte Ätna hat viel mehr Schichten, mehrere Gipfelkrater und über 300 Nebenkrater. Höhendaten: Terrain Tiles (SRTM, EU-DEM, ETOPO1).</p>
 </section>
 <section class="abschnitt rahmen" aria-labelledby="h-au2">
   <h2 id="h-au2">2. Baue einen Vulkan</h2>
@@ -57,13 +57,9 @@
   <div class="au-tisch">
   <svg class="au-modell" id="vu-bild" viewBox="0 0 1600 900" role="img" aria-label="Schnitt durch den Boden mit Magmakammer und Schlot. Darüber wächst mit jedem Ausbruch ein Vulkan.">
     <defs>
-      <radialGradient id="vu-glut" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#FFC65A"/><stop offset=".55" stop-color="#F0701E"/><stop offset="1" stop-color="#B9330F"/></radialGradient>
-      <pattern id="vu-lava" width="46" height="26" patternUnits="userSpaceOnUse"><path d="M0 7q12 -5 24 0t22 -1M4 19q10 4 20 0t20 1M14 8l3 10M36 20l-2 7M37 -1l1 7" fill="none" stroke="#1d2420" stroke-width="1.6" stroke-opacity=".5"/></pattern>
-      <pattern id="vu-asche" width="38" height="32" patternUnits="userSpaceOnUse"><path d="M4 6h.1M17 3h.1M29 9h.1M10 15h.1M23 18h.1M35 22h.1M5 25h.1M15 29h.1M28 28h.1M34 4h.1" stroke="#5a3c22" stroke-width="3.4" stroke-linecap="round"/><path d="M12 7l5 2-3 4zM26 22l5 1-2 4z" fill="#8c6844" stroke="#5a3c22" stroke-width="1"/></pattern>
-      <pattern id="vu-tief" width="120" height="90" patternUnits="userSpaceOnUse"><path d="M14 12l9 9M23 12l-9 9M74 50l9 9M83 50l-9 9M44 74l8 8M52 74l-8 8M102 22l7 7M109 22l-7 7" stroke="#1d2420" stroke-width="2" stroke-opacity=".38" fill="none"/></pattern>
+      <clipPath id="vu-schere"></clipPath><clipPath id="vu-kammer"></clipPath>
     </defs>
-    <path d="M0 560H1600V900H0Z" fill="#D9C6A0"/><path d="M0 690Q200 668 420 688T860 684T1260 692T1600 676V900H0Z" fill="#B4A999"/><path d="M0 690Q200 668 420 688T860 684T1260 692T1600 676V900H0Z" fill="url(#vu-tief)"/>
-    <path d="M0 600Q260 584 520 602T1040 598T1600 594M0 640Q300 622 640 642T1200 636T1600 632" fill="none" stroke="#1d2420" stroke-width="1.8" stroke-opacity=".45"/><path d="M0 690Q200 668 420 688T860 684T1260 692T1600 676" fill="none" stroke="#1d2420" stroke-width="3"/>
+    <image href="../../assets/garden/bilder/vulkan/grund.webp" xlink:href="../../assets/garden/bilder/vulkan/grund.webp" x="0" y="560" width="1600" height="340" preserveAspectRatio="none"/>
     <path d="M0 560H1600" stroke="#1d2420" stroke-width="3.5"/>
     <g id="vu-teile"></g>
     <text x="800" y="890" text-anchor="middle" class="vu-n">Magmakammer</text><text x="832" y="640" class="vu-n">Schlot</text>
