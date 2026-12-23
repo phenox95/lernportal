@@ -37,24 +37,22 @@
   <p class="lead">Im Januar ist Mumbai trocken, im Juli steht die Stadt unter Wasser. Finde heraus, was sich dazwischen ändert.</p>
 </section>
 <section class="abschnitt rahmen" aria-labelledby="h-au1">
-  <h2 id="h-au1">1. Schau auf Südasien</h2>
-  <p class="mass"><b>Ordne</b> jeder Nummer ein Wort zu. Schreib es auf. Tippe dann auf die Nummer und prüfe.</p>
-  <p class="mass au-woerter"><b>Wörter:</b> Arabisches Meer, Gangesebene, Golf von Bengalen, Himalaya, Hochland von Tibet, Mumbai, Westghats</p>
-  <div class="au-bild"><img src="../../assets/garden/bilder/monsun/block.webp" width="1920" height="1080" alt="Südasien als Block mit hohem Relief. Indien ragt wie ein Dreieck ins Meer. Im Norden steht eine Mauer aus hohen Bergen."><button type="button" class="au-punkt" style="left:61.1%;top:22.8%" data-n="Himalaya" aria-label="Nummer 1: Namen zeigen" aria-pressed="false">1</button><button type="button" class="au-punkt" style="left:70%;top:14.5%" data-n="Hochland von Tibet" aria-label="Nummer 2: Namen zeigen" aria-pressed="false">2</button><button type="button" class="au-punkt" style="left:40.0%;top:56.3%" data-n="Westghats" aria-label="Nummer 3: Namen zeigen" aria-pressed="false">3</button><button type="button" class="au-punkt" style="left:22.2%;top:56.9%" data-n="Arabisches Meer" aria-label="Nummer 4: Namen zeigen" aria-pressed="false">4</button><button type="button" class="au-punkt" style="left:69.0%;top:52.8%" data-n="Golf von Bengalen" aria-label="Nummer 5: Namen zeigen" aria-pressed="false">5</button><button type="button" class="au-punkt" style="left:36.4%;top:46.8%" data-n="Mumbai" aria-label="Nummer 6: Namen zeigen" aria-pressed="false">6</button><button type="button" class="au-punkt" style="left:52.2%;top:30.7%" data-n="Gangesebene" aria-label="Nummer 7: Namen zeigen" aria-pressed="false">7</button></div>
-  <p class="au-geprueft" id="au-geprueft" aria-live="polite"></p>
-  <p class="klein neben mass">Land und Meeresboden sind aus echten Messdaten gebaut. Die Höhen sind stark vergrößert, sonst wären die Berge auf dieser Karte kaum zu sehen. Höhendaten: Terrain Tiles (SRTM, GMTED2010, ETOPO1). Küsten: Natural Earth.</p>
-</section>
-<section class="abschnitt rahmen" aria-labelledby="h-au2">
-  <h2 id="h-au2">2. Ein Jahr mit dem Monsun</h2>
+  <h2 id="h-au1">Ein Jahr mit dem Monsun</h2>
   <p class="mass">Schiebe den Regler durch das Jahr. Achte auf 3 Dinge: die Pfeile für den <b>Wind</b>, die Wolken für den <b>Regen</b> und die <b>Temperaturen</b>.</p>
-  <ol class="au-aufg">
-    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Beschreibe</b>, woher der Wind in Indien im Januar und im Juli kommt.</li>
-    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Ermittle</b> die Monate, in denen in Mumbai mehr als 100 mm Regen fallen.</li>
-    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Erkläre</b>, warum der Wind im Sommer vom Meer zum Land weht. Nutze die Temperaturen und die Wörter Hoch und Tief.</li>
-    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Beurteile</b> die Aussage: „Der Monsun ist ein Unglück für Indien.“</li>
-  </ol>
-  <div class="au-tisch eb-tisch">
-  <div class="mo-feld">
+  <div class="mb-paar">
+  <div class="mb-links">
+    <h3>Modell: Land und Meer</h3>
+    <div class="au-bild"><img src="../../assets/garden/bilder/monsun/block.webp" width="1920" height="1080" alt="Südasien als Block mit hohem Relief. Indien ragt wie ein Dreieck ins Meer. Im Norden steht eine Mauer aus hohen Bergen."><button type="button" class="au-punkt" style="left:61.1%;top:22.8%" data-n="Himalaya" aria-label="Nummer 1: Namen zeigen" aria-pressed="false">1</button><button type="button" class="au-punkt" style="left:70%;top:14.5%" data-n="Hochland von Tibet" aria-label="Nummer 2: Namen zeigen" aria-pressed="false">2</button><button type="button" class="au-punkt" style="left:40.0%;top:56.3%" data-n="Westghats" aria-label="Nummer 3: Namen zeigen" aria-pressed="false">3</button><button type="button" class="au-punkt" style="left:22.2%;top:56.9%" data-n="Arabisches Meer" aria-label="Nummer 4: Namen zeigen" aria-pressed="false">4</button><button type="button" class="au-punkt" style="left:69.0%;top:52.8%" data-n="Golf von Bengalen" aria-label="Nummer 5: Namen zeigen" aria-pressed="false">5</button><button type="button" class="au-punkt" style="left:36.4%;top:46.8%" data-n="Mumbai" aria-label="Nummer 6: Namen zeigen" aria-pressed="false">6</button><button type="button" class="au-punkt" style="left:52.2%;top:30.7%" data-n="Gangesebene" aria-label="Nummer 7: Namen zeigen" aria-pressed="false">7</button></div>
+    <p class="au-geprueft" id="au-geprueft" aria-live="polite"></p>
+    <div class="mb-neben"><p class="eb-zeit"><b id="mo-monat"></b></p>
+    <div class="au-stand mo-stand" aria-live="polite"><p id="mo-text"></p></div>
+    
+    <table class="eb-werte"><tbody><tr><th scope="row">Land (Neu-Delhi)</th><td id="mo-land"></td></tr><tr><th scope="row">Meer (Arabisches Meer)</th><td id="mo-meer"></td></tr><tr><th scope="row">Regen in Mumbai</th><td id="mo-mm"></td></tr></tbody></table>
+    <svg class="mo-klima" viewBox="0 0 600 305" role="img" aria-label="Regen in Mumbai in jedem Monat: Juni 506, Juli 769, August 472, September 356, Oktober 82 Millimeter. In den anderen Monaten fast nichts."><text x="0" y="24">Regen in Mumbai in mm</text><path d="M58 262H592M58 172H592M58 82H592" stroke="#1d2420" stroke-width="1.5" stroke-opacity=".5"/><text x="50" y="270" text-anchor="end">0</text><text x="50" y="180" text-anchor="end">300</text><text x="50" y="90" text-anchor="end">600</text><g id="mo-balken"></g></svg></div>
+  </div>
+  <div class="mb-rechts">
+    <h3>Animation: Wind und Regen</h3>
+    <div class="mo-feld">
   <img src="../../assets/garden/bilder/monsun/trocken.webp" width="1600" height="1665" alt=""><img id="mo-gruen" src="../../assets/garden/bilder/monsun/gruen.webp" width="1600" height="1665" alt="">
   <canvas id="mo-himmel" width="900" height="937"></canvas><canvas id="mo-wetter" width="1600" height="1665"></canvas>
   <svg class="au-modell eb-karte mo-karte" id="mo-karte" viewBox="0 0 1600 1665" role="img" aria-label="Karte von Südasien. Pfeile zeigen den Wind, Wolken den Regen im gewählten Monat.">
@@ -63,20 +61,27 @@
     <g id="mo-sw" opacity="0"><g><circle cx="520" cy="560" r="50" fill="#B3240F" stroke="#fff" stroke-width="7"/><text x="520" y="584" text-anchor="middle" class="mo-ht">T</text></g><g><circle cx="330" cy="1530" r="50" fill="#123F73" stroke="#fff" stroke-width="7"/><text x="330" y="1554" text-anchor="middle" class="mo-ht">H</text></g></g><g id="mo-wi" opacity="0"><g><circle cx="860" cy="190" r="50" fill="#123F73" stroke="#fff" stroke-width="7"/><text x="860" y="214" text-anchor="middle" class="mo-ht">H</text></g><g><circle cx="1130" cy="1530" r="50" fill="#B3240F" stroke="#fff" stroke-width="7"/><text x="1130" y="1554" text-anchor="middle" class="mo-ht">T</text></g></g>
   </svg>
   </div>
-  <div class="au-neben">
-    <p class="eb-zeit"><b id="mo-monat"></b></p>
-    <div class="au-stand mo-stand" aria-live="polite"><p id="mo-text"></p></div>
     <div class="au-regler">
       <label for="mo-t">Monat: <output id="mo-to"></output></label>
       <div class="au-lauf"><button type="button" class="knopf" id="mo-los">Abspielen</button><input type="range" id="mo-t" min="0" max="12" step="0.05" value="0.5"></div>
     </div>
-    <table class="eb-werte"><tbody><tr><th scope="row">Land (Neu-Delhi)</th><td id="mo-land"></td></tr><tr><th scope="row">Meer (Arabisches Meer)</th><td id="mo-meer"></td></tr><tr><th scope="row">Regen in Mumbai</th><td id="mo-mm"></td></tr></tbody></table>
-    <svg class="mo-klima" viewBox="0 0 600 305" role="img" aria-label="Regen in Mumbai in jedem Monat: Juni 506, Juli 769, August 472, September 356, Oktober 82 Millimeter. In den anderen Monaten fast nichts."><text x="0" y="24">Regen in Mumbai in mm</text><path d="M58 262H592M58 172H592M58 82H592" stroke="#1d2420" stroke-width="1.5" stroke-opacity=".5"/><text x="50" y="270" text-anchor="end">0</text><text x="50" y="180" text-anchor="end">300</text><text x="50" y="90" text-anchor="end">600</text><g id="mo-balken"></g></svg>
   </div>
   </div>
   <p class="mass mo-legende"><b>Wolken:</b> Je dichter die Wolken, desto mehr Regen fällt dort. <b>Pfeile:</b> Je länger der Pfeil, desto stärker weht der Wind.</p>
   <p class="mass mo-legende"><span class="mo-t">T</span> Tief: warme Luft steigt auf. <span class="mo-h">H</span> Hoch: kühle Luft sinkt ab. Der Wind weht vom Hoch zum Tief.</p>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-au2">
+  <h2 id="h-au2">Aufgaben</h2>
+  <ol class="au-aufg">
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Ordne</b> jeder Nummer im Modell ein Wort zu. Schreib es auf. Tippe dann auf die Nummer und prüfe.<br><b>Wörter:</b> Arabisches Meer, Gangesebene, Golf von Bengalen, Himalaya, Hochland von Tibet, Mumbai, Westghats</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Beschreibe</b>, woher der Wind in Indien im Januar und im Juli kommt.</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Ermittle</b> die Monate, in denen in Mumbai mehr als 100 mm Regen fallen.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Erkläre</b>, warum der Wind im Sommer vom Meer zum Land weht. Nutze die Temperaturen und die Wörter Hoch und Tief.</li>
+    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Beurteile</b> die Aussage: „Der Monsun ist ein Unglück für Indien.“</li>
+  
+  </ol>
   <details class="au-hilfe"><summary>Satzanfänge</summary><p class="mass">Im Januar weht der Wind von … nach …<br>Im Sommer ist das Land … als das Meer. Deshalb …<br>Über dem Land entsteht ein …<br>Der Monsun ist wichtig für … Er ist gefährlich, wenn …</p></details>
+  <p class="klein neben mass">Land und Meeresboden sind aus echten Messdaten gebaut. Die Höhen sind stark vergrößert, sonst wären die Berge auf dieser Karte kaum zu sehen. Höhendaten: Terrain Tiles (SRTM, GMTED2010, ETOPO1). Küsten: Natural Earth.</p>
   <p class="klein neben mass"><b>Das ist ein Modell.</b> Wind und Regen auf der Karte sind Mittelwerte aus 30 Jahren (1990 bis 2019). Die Wolken sind daraus berechnet, es sind keine Fotos. In echt ist kein Tag genau so, und der Monsun kommt in jedem Jahr etwas früher oder später. Auch die Drehung der Erde lenkt den Wind ab, darum weht er schräg. Der Südosten Indiens bekommt viel Regen erst im Oktober und November. Karte: ERA5, enthält veränderte Informationen des Copernicus Climate Change Service. Balken: Mittelwerte für Mumbai-Colaba 1991 bis 2020 (IMD). Temperaturen: gerundete Mittelwerte.</p>
 </section>
 <script src="../../assets/garden/modell.js"></script>

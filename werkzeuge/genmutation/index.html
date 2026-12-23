@@ -37,35 +37,39 @@
   <p class="lead">Tausche in einem Gen einen einzigen Buchstaben. Finde heraus, wann nichts passiert und wann ein Mensch krank wird.</p>
 </section>
 <section class="abschnitt rahmen" aria-labelledby="h-au1">
-  <h2 id="h-au1">1. Schau dir die Moleküle an</h2>
-  <p class="mass"><b>Ordne</b> jeder Nummer ein Wort zu. Schreib es auf. Tippe dann auf die Nummer und prüfe.</p>
-  <p class="mass au-woerter"><b>Wörter:</b> ausgetauschte Aminosäure, Basenpaar, DNA, Häm: Hier haftet Sauerstoff, Hämoglobin</p>
-  <div class="au-bild"><img src="../../assets/garden/bilder/genmutation/molekuele.webp" width="1920" height="1080" alt="Links ein Stück einer gewundenen Doppelkette mit bunten Sprossen. Rechts zwei große Knäuel, die aneinander haften. In ihnen liegen dunkelrote Stellen und ein gelber Fleck."><button type="button" class="au-punkt" style="left:21.8%;top:8.6%" data-n="DNA" aria-label="Nummer 1: Namen zeigen" aria-pressed="false">1</button><button type="button" class="au-punkt" style="left:13.2%;top:50.0%" data-n="Basenpaar" aria-label="Nummer 2: Namen zeigen" aria-pressed="false">2</button><button type="button" class="au-punkt" style="left:50.5%;top:57%" data-n="Hämoglobin" aria-label="Nummer 3: Namen zeigen" aria-pressed="false">3</button><button type="button" class="au-punkt" style="left:54.4%;top:27%" data-n="Häm: Hier haftet Sauerstoff" aria-label="Nummer 4: Namen zeigen" aria-pressed="false">4</button><button type="button" class="au-punkt" style="left:80.7%;top:59.5%" data-n="ausgetauschte Aminosäure" aria-label="Nummer 5: Namen zeigen" aria-pressed="false">5</button></div>
-  <p class="au-geprueft" id="au-geprueft" aria-live="polite"></p>
-  <p class="klein neben mass">Jede Kugel ist ein Atom. Ihre Plätze sind gemessen, beide Moleküle haben den gleichen Maßstab. Die Farben sind ausgedacht. Rechts siehst du 2 Hämoglobine eines Menschen mit Sichelzellenanämie. Strukturen: Protein Data Bank, 1BNA und 2HBS (CC0).</p>
-</section>
-<section class="abschnitt rahmen" aria-labelledby="h-au2">
-  <h2 id="h-au2">2. Tausche einen Buchstaben</h2>
+  <h2 id="h-au1">Tausche einen Buchstaben</h2>
   <p class="mass">Das ist der Anfang des Gens für <b>Hämoglobin</b>. Immer 3 Basen sind ein <b>Triplett</b>. Jedes Triplett steht für 1 Aminosäure im Protein.</p>
-  <ol class="au-aufg">
-    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Beschreibe</b>, was sich am Protein ändert, wenn du im Triplett 6 die mittlere Base T gegen A tauschst.</li>
-    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Ermittle</b> einen Tausch, bei dem das Protein gleich bleibt.</li>
-    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Vergleiche</b>, was passiert, wenn du eine Base tauschst und wenn du eine Base löschst.</li>
-    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Erkläre</b>, warum die Hämoglobine nach dem Tausch in Aufgabe 1 aneinander haften. Nutze die Farben der Aminosäuren.</li>
-  </ol>
   <div class="ge-dna" id="ge-dna" role="group" aria-label="DNA-Strang in Tripletts, darunter die Aminosäuren"></div>
   <p class="ge-farben"><span class="ge-mag"></span>Aminosäure mag Wasser <br><span class="ge-meidet"></span>Aminosäure meidet Wasser</p>
   <div class="ge-tun"><p>Gewählt: <b id="ge-wo"></b>. Setze dort ein:</p><button type="button" class="ge-b ge-A" data-tue="A" aria-label="Base A einsetzen">A</button><button type="button" class="ge-b ge-C" data-tue="C" aria-label="Base C einsetzen">C</button><button type="button" class="ge-b ge-G" data-tue="G" aria-label="Base G einsetzen">G</button><button type="button" class="ge-b ge-T" data-tue="T" aria-label="Base T einsetzen">T</button></div>
   <div class="ge-tun"><button type="button" class="knopf" data-tue="weg">Base löschen</button><button type="button" class="knopf" data-tue="rein">A einfügen</button><button type="button" class="knopf" data-tue="neu">Original</button></div>
-  <div class="au-tisch">
-  <div class="ge-feld"><canvas id="ge-blut" width="1000" height="560" role="img" aria-label="Rote Blutzellen fließen durch eine enge Ader. Rechts in der Lupe: Hämoglobine in einer Zelle. Je nach Mutation sind die Zellen rund oder sichelförmig."></canvas><p id="ge-leer" style="display:none">Form der Blutzelle: siehe Text</p><p class="klein neben">Links: rote Blutzellen in einer engen Ader. In der Lupe: Hämoglobine in einer Zelle, blau ist Sauerstoff.</p></div>
-  <div class="au-neben">
+  <div class="mb-paar">
+  <div class="mb-links">
+    <h3>Modell: DNA und Hämoglobin</h3>
+    <div class="au-bild"><img src="../../assets/garden/bilder/genmutation/molekuele.webp" width="1920" height="1080" alt="Links ein Stück einer gewundenen Doppelkette mit bunten Sprossen. Rechts zwei große Knäuel, die aneinander haften. In ihnen liegen dunkelrote Stellen und ein gelber Fleck."><button type="button" class="au-punkt" style="left:21.8%;top:8.6%" data-n="DNA" aria-label="Nummer 1: Namen zeigen" aria-pressed="false">1</button><button type="button" class="au-punkt" style="left:13.2%;top:50.0%" data-n="Basenpaar" aria-label="Nummer 2: Namen zeigen" aria-pressed="false">2</button><button type="button" class="au-punkt" style="left:50.5%;top:57%" data-n="Hämoglobin" aria-label="Nummer 3: Namen zeigen" aria-pressed="false">3</button><button type="button" class="au-punkt" style="left:54.4%;top:27%" data-n="Häm: Hier haftet Sauerstoff" aria-label="Nummer 4: Namen zeigen" aria-pressed="false">4</button><button type="button" class="au-punkt" style="left:80.7%;top:59.5%" data-n="ausgetauschte Aminosäure" aria-label="Nummer 5: Namen zeigen" aria-pressed="false">5</button></div>
+    <p class="au-geprueft" id="au-geprueft" aria-live="polite"></p>
     <div class="au-stand" aria-live="polite"><span class="au-schritt">Protein</span><p id="ge-text"></p></div>
-    <div class="au-stand" aria-live="polite"><span class="au-schritt">Blutzelle</span><p id="ge-folge"></p></div>
+  </div>
+  <div class="mb-rechts">
+    <h3>Animation: Blutzellen in einer Ader</h3>
+    <div class="ge-feld"><canvas id="ge-blut" width="1000" height="560" role="img" aria-label="Rote Blutzellen fließen durch eine enge Ader. Rechts in der Lupe: Hämoglobine in einer Zelle. Je nach Mutation sind die Zellen rund oder sichelförmig."></canvas><p id="ge-leer" style="display:none">Form der Blutzelle: siehe Text</p><p class="klein neben">Links: rote Blutzellen in einer engen Ader. In der Lupe: Hämoglobine in einer Zelle, blau ist Sauerstoff.</p></div>
     <div class="au-regler"><label for="ge-o2">Sauerstoff im Blut: <output id="ge-o2o"></output></label><input type="range" id="ge-o2" min="0" max="100" value="100"></div>
+    <div class="au-stand" aria-live="polite"><span class="au-schritt">Blutzelle</span><p id="ge-folge"></p></div>
   </div>
   </div>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-au2">
+  <h2 id="h-au2">Aufgaben</h2>
+  <ol class="au-aufg">
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Ordne</b> jeder Nummer im Modell ein Wort zu. Schreib es auf. Tippe dann auf die Nummer und prüfe.<br><b>Wörter:</b> ausgetauschte Aminosäure, Basenpaar, DNA, Häm: Hier haftet Sauerstoff, Hämoglobin</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Beschreibe</b>, was sich am Protein ändert, wenn du im Triplett 6 die mittlere Base T gegen A tauschst.</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Ermittle</b> einen Tausch, bei dem das Protein gleich bleibt.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Vergleiche</b>, was passiert, wenn du eine Base tauschst und wenn du eine Base löschst.</li>
+    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Erkläre</b>, warum die Hämoglobine aneinander haften, wenn du im Triplett 6 die mittlere Base T gegen A tauschst. Nutze die Farben der Aminosäuren.</li>
+  
+  </ol>
   <details class="au-hilfe"><summary>Satzanfänge</summary><p class="mass">Die Base … ist ausgetauscht. Deshalb steht im Protein …<br>Das Protein bleibt gleich, weil …<br>Beim Tauschen ändert sich …, beim Löschen ändert sich …<br>Valin meidet Wasser. Deshalb …</p></details>
+  <p class="klein neben mass">Jede Kugel ist ein Atom. Ihre Plätze sind gemessen, beide Moleküle haben den gleichen Maßstab. Die Farben sind ausgedacht. Rechts siehst du 2 Hämoglobine eines Menschen mit Sichelzellenanämie. Strukturen: Protein Data Bank, 1BNA und 2HBS (CC0).</p>
   <p class="klein neben mass"><b>Das ist ein Modell.</b> Du siehst 7 von 146 Aminosäuren der Beta-Kette. Gezeigt ist der Strang, den die Zelle abliest. In einer roten Blutzelle stecken rund 270 Millionen Hämoglobine, in der Lupe siehst du nur wenige. Die Zellen fließen hier viel langsamer als in echt. Die Sichelzelle entsteht im Modell, wenn beide Allele die Mutation haben.</p>
 </section>
 <script src="../../assets/garden/modell.js"></script>

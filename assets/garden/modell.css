@@ -88,3 +88,15 @@ main .au-wahl{margin-top:var(--space-md)}
 @media (min-width:60em){.ze-paar{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-column-gap:var(--space-xl);align-items:center}}
 
 .ge-feld{position:relative}.ge-feld canvas{display:block;width:100%;height:auto;border:2px solid #1d2420}.ge-feld #ge-leer{position:absolute;left:3%;top:8%;margin:0;padding:.4rem .8rem;background:#F3F5E9;font-weight:700}.ge-feld .klein{margin-top:var(--space-xs)}
+/* Modell und Animation nebeneinander, Aufgaben darunter. Auf breiten Bildschirmen darf das Paar über den Textrand hinaus. */
+.mb-paar{margin:var(--space-md) 0}.mb-paar h3{margin:0 0 var(--space-sm)}.mb-paar .au-bild{margin-top:0}.mb-paar .au-wahl{margin-top:0}.mb-rechts .au-regler{margin-top:var(--space-sm)}
+@media (max-width:59.99em){.mb-paar:not(.mb-drei){display:flex;flex-direction:column}.mb-paar:not(.mb-drei) .mb-links{display:contents}.mb-links .mb-neben,.mb-links .au-stand{order:3}.mb-links .mb-neben{margin-top:var(--space-md)}.mb-paar > div + div{margin-top:var(--space-md)}.mb-paar .au-geprueft:empty{min-height:0;margin:0}}
+@media (min-width:60em){
+.mb-paar,.mb-paar.im-paar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-column-gap:var(--space-lg);align-items:start;width:94vw;max-width:104rem;margin-left:50%;transform:translateX(-50%)}
+.mb-paar.mb-drei{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+.mb-paar.ze-paar{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}
+.mb-werte{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-column-gap:var(--space-xl);align-items:start}
+.mb-neben{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-column-gap:var(--space-lg)}.mb-neben .eb-zeit,.mb-neben .mo-stand{grid-column:1/-1;margin-top:0}.mb-neben .mo-stand{min-height:5.8rem}.mb-neben .mo-klima{margin-top:0}
+}
+@media (min-width:60em){.mb-paar .eb-karte.au-modell text{font-size:50px}.mb-paar .eb-karte.mo-karte .mo-ht{font-size:68px}}
+.ze-kreis{position:relative}.ze-kreis .ze-rund{max-width:32rem}

@@ -14,15 +14,16 @@
     var name = art === "tier" ? "Tierzelle" : "Pflanzenzelle";
     el("ze-modell").src = ORT + art + "-" + n + ".webp"; el("ze-modell").alt = "Modell der " + name + ", Schnitt: " + TIEF[n];
     el("ze-mikro").style.visibility = n ? "visible" : "hidden"; if (n) { el("ze-mikro").src = ORT + "mikro-" + art + "-" + n + ".webp"; el("ze-mikro").alt = "Dünner Schnitt durch die " + name + " an dieser Stelle, wie im Elektronenmikroskop"; }
+    alle(".ze-punkte").forEach(function (e) { e.style.display = n === 4 && e.getAttribute("data-zelle") === art ? "" : "none"; }); el("au-geprueft").style.visibility = n === 4 ? "" : "hidden";
     el("ze-leer").style.display = n ? "none" : "block";
     if (el("ze-text").textContent !== TEXT[art][n]) el("ze-text").textContent = TEXT[art][n]; el("ze-to").textContent = TIEF[n]; el("ze-t").value = n; el("ze-t").setAttribute("aria-valuetext", TIEF[n]);
   }
   function waehle(a) {
     art = a; alle(".au-punkt[aria-pressed=true]").forEach(function (b) { b.click(); });
     alle("[data-zelle]").forEach(function (e) { e.style.display = e.getAttribute("data-zelle") === a ? "" : "none"; });
-    alle("input[name=ze-a],input[name=ze-b]").forEach(function (r) { r.checked = r.value === a; }); hole(a); zeichne();
+    alle("input[name=ze-a]").forEach(function (r) { r.checked = r.value === a; }); hole(a); zeichne();
   }
-  alle("input[name=ze-a],input[name=ze-b]").forEach(function (r) { r.addEventListener("change", function () { if (r.checked) waehle(r.value); }); });
+  alle("input[name=ze-a]").forEach(function (r) { r.addEventListener("change", function () { if (r.checked) waehle(r.value); }); });
   ["input", "change"].forEach(function (e) { el("ze-t").addEventListener(e, function () { n = Math.round(+this.value); zeichne(); }); });
   waehle("tier");
 })();
