@@ -1,6 +1,6 @@
 """Chloroplast im Schnitt, gezeichnet nach echten Elektronenmikroskop-Bildern (kein Foto).
 Alles liegt als Linien vor und wird für jede Vergrößerung neu gezeichnet, darum bleibt es auch nah scharf.
-1 Welteinheit = 3,1 nm. Aufruf: chloroplast-em.py ORDNER VON BIS [SCHRITT] [BREITE]   (Bilder 0 bis 119, 24 B/s)
+1 Welteinheit = 3,1 nm. Aufruf: chloroplast.py ORDNER VON BIS [SCHRITT] [BREITE]   (Bilder 0 bis 119, 24 B/s)
 """
 import math, os, random, sys
 import numpy as np
@@ -169,9 +169,9 @@ def bild(cx, cy, breite, f, gruen):
 
 
 if __name__ == "__main__":
-    A, B = (965., 520., 1840.), (float(MG[0]), float(MG[1]), 46.)
+    A, B = (965., 520., 1840.), (float(MG[0]), float(MG[1]), 14.)
     for f in range(VON, BIS + 1, SCHRITT):
         z = f"{ORT}/f{f:03d}.png"
         if os.path.exists(z): continue
-        p = weich((f - 44) / 80.) if f < 84 else weich((f - 44) / 80.); br = A[2] * (B[2] / A[2]) ** p * (1 - .03 * weich(f / 44.) * (1 - p)); w = (br - B[2]) / (A[2] - B[2])
+        p = weich((f - 44) / 78.); br = A[2] * (B[2] / A[2]) ** p * (1 - .03 * weich(f / 44.) * (1 - p)); w = (br - B[2]) / (A[2] - B[2])
         bild(B[0] + (A[0] - B[0]) * w, B[1] + (A[1] - B[1]) * w, br, f, .72 * weich((f - 18) / 22.)).save(z)

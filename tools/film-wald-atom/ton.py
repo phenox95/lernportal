@@ -4,8 +4,8 @@
 import sys, wave
 import numpy as np
 
-R = 44100; DAUER = 664 / 24; N = int(R * DAUER); rng = np.random.default_rng(7)
-aus = np.zeros((N, 2)); S = (0, 206, 328, 402, 524)      # erstes Bild jeder Szene
+R = 44100; DAUER = 712 / 24; N = int(R * DAUER); rng = np.random.default_rng(7)
+aus = np.zeros((N, 2)); S = (0, 206, 328, 440, 572)      # erstes Bild jeder Szene
 
 
 def rausch(n, tief, hoch):
@@ -49,16 +49,16 @@ n = int(8.6 * R); t = np.arange(n) / R; w = rausch(n, 160, 1100) * (.65 + .35 * 
 setze(w, 0, .15)
 for t0, f0, seite in ((.55, 3100, -.6), (.78, 3500, -.6), (.98, 3200, -.6), (1.75, 2500, .5), (1.95, 2700, .5), (4.55, 3300, .6), (4.75, 3700, .6), (4.92, 3400, .6)):
     n = int(.15 * R); u = np.arange(n) / R; setze(np.sin(2 * np.pi * (f0 * u + 260 * np.sin(2 * np.pi * 9 * u) / 55)) * np.sin(np.pi * u / .15) ** 2, t0, .022, seite)
-setze(zug(2.5, .42, 170, 1800), b(1, 48), .26); setze(zug(2.1, .55, 260, 3200), b(1, 124), .24)
+setze(zug(2.3, .55, 170, 1800), b(1, 46), .24); setze(zug(2.1, .55, 260, 3200), b(1, 124), .24)
 n = int(1.6 * R); u = np.arange(n) / R; setze(rausch(n, 2500, 7000) * (.5 + .5 * np.sin(2 * np.pi * 7 * u) ** 2) * np.sin(np.pi * u / 1.6) ** 1.5, b(1, 138), .05, .2)      # Laub raschelt
 setze(ton(523.3, 1.8, .55, (1, .25, .1)), b(1, 166), .055)
 setze(zug(1.35, .80, 180, 2400), b(1, 188), .26)
 # 2 bis 4: Jede Stufe klingt tiefer und leiser. Zu jeder Ankunft ein heller Ton, eine Leiter nach oben
 bett(b(2, -4), b(3, 6), 73.4, .085); setze(zug(2.0, .45, 140, 1000), b(2, 14), .09); setze(ton(587.3, 1.8, .55, (1, .25, .1)), b(2, 58), .055); setze(zug(1.7, .85, 150, 1700), b(2, 92), .20)
-bett(b(3, -4), b(4, 6), 65.4, .080); setze(ton(659.3, 1.8, .55, (1, .25, .1)), b(3, 12), .055); setze(ton(220, 1.2, .35, (1, .4, .2)), b(3, 30), .06, .2); setze(zug(1.7, .86, 130, 1300), b(3, 44), .17)
-bett(b(4, -4), b(4, 128), 55.0, .075, 1.0, 1.6); setze(ton(784.0, 1.8, .55, (1, .25, .1)), b(4, 34), .055)
-for i in range(14): setze(ton((784, 880, 1046.5, 1174.7, 1318.5)[(i * 3) % 5], .35, .07, (1, .15)), b(4, 4 + i * 2.6), .026 * (1 - i / 22), .7 * np.sin(i * 1.9))
-setze(zug(2.0, .60, 110, 700), b(4, 80), .10)
+bett(b(3, -4), b(4, 6), 65.4, .080); setze(ton(659.3, 1.8, .55, (1, .25, .1)), b(3, 12), .055); setze(ton(220, 1.2, .35, (1, .4, .2)), b(3, 30), .06, .2); setze(zug(3.2, .72, 130, 1300), b(3, 44), .16)
+bett(b(4, -4), b(4, 138), 55.0, .075, 1.0, 1.6); setze(ton(784.0, 1.8, .55, (1, .25, .1)), b(4, 48), .055)
+for i in range(14): setze(ton((784, 880, 1046.5, 1174.7, 1318.5)[(i * 3) % 5], .35, .07, (1, .15)), b(4, 12 + i * 2.8), .026 * (1 - i / 22), .7 * np.sin(i * 1.9))
+setze(zug(2.0, .60, 110, 700), b(4, 88), .10)
 # 5 Stille, dann der Atomkern: tiefer Schlag und ein klarer Klang, der stehen bleibt
 L = b(5, 58)
 n = int(2.6 * R); t = np.arange(n) / R; setze(np.sin(2 * np.pi * (46 * t + 24 * (1 - np.exp(-t * 14)) / 14)) * huelle(n, .004, .50), L, .48)

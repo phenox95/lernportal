@@ -1,8 +1,12 @@
-import bpy,sys,math,random
+"""Szene Zelle: Querschnitt durch das Blatt, wie im Lichtmikroskop (Durchlicht).
+Rechnet wenige große Platten, jede weiter hineingezoomt; zelle-fahrt.py macht daraus die Fahrt (ein Mikroskopbild ist flach).
+    python3 zelle-platten.py BREITE SAMPLES ORDNER VERGRÖSSERUNG ...
+"""
+import bpy,sys,math,random,os,json
 from mathutils import Vector,noise
-W,S,OUT=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3]
+W,S,OUT,STUFEN=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3],[float(x) for x in sys.argv[4:]]; os.makedirs(OUT,exist_ok=True); ALLE=[]
 bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; random.seed(5)
-r=sc.render; r.engine='CYCLES'; r.resolution_x=W; r.resolution_y=W*9//16; r.filepath=OUT; r.threads_mode='FIXED'; r.threads=4
+r=sc.render; r.engine='CYCLES'; r.resolution_x=W; r.resolution_y=W*9//16; r.threads_mode='FIXED'; r.threads=4
 c=sc.cycles; c.device='CPU'; c.samples=S; c.transparent_max_bounces=90; c.max_bounces=2; c.use_denoising=False; c.use_adaptive_sampling=True; c.adaptive_threshold=.02
 sc.view_settings.view_transform='Standard'
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(.90,.885,.82,1)
@@ -64,6 +68,7 @@ def zelle(cx,cy,cz,a,b,h,e,saat,nchl,kern=True,buckel=.05):
         if any((p-q).length<(r0+rq)*.84 for q,rq in orte): continue
         orte.append((p,r0)); rot=nrm.to_track_quat('Z','Y')@Vector((0,0,1)).rotation_difference(Vector((random.gauss(0,.13),random.gauss(0,.13),1)))
         setz(random.choice(CHN),Vector((cx,cy,cz))+p,(r0*random.uniform(1,1.25),r0*random.uniform(.85,1),r0*random.uniform(.42,.6)),rot)
+    ALLE.extend((Vector((cx,cy,cz))+q,rq) for q,rq in orte)
     if kern:
         kz=random.uniform(-.5,.4)*h; kx=random.choice((-1,1))*a*.42
         setz(KN,(cx+kx,cy-b*.3,cz+kz),(.098,.085,.112)); setz(NN,(cx+kx+.02,cy-b*.3,cz+kz+.02),(.032,)*3)
@@ -81,5 +86,14 @@ for lage,y in enumerate((0,.46)):
     for i in range(16):                              # Schwammgewebe
         n+=1; zelle(-3.2+i*.43+random.uniform(-.1,.1),y+random.uniform(-.15,.15),-.83-random.choice((0,.0,.42))+random.uniform(-.07,.07),random.uniform(.2,.3),.22,random.uniform(.17,.25),2.5,n,random.randint(14,22),kern=random.random()<.4,buckel=.22)
 cd=bpy.data.cameras.new('c'); cam=bpy.data.objects.new('c',cd); sc.collection.objects.link(cam); sc.camera=cam; cd.lens=50; cam.location=(.1,-5.2,.42); cam.rotation_euler=(math.pi/2,0,math.radians(.8))
-cd.dof.use_dof=True; cd.dof.focus_distance=5.02; cd.dof.aperture_fstop=.32
-bpy.ops.render.render(write_still=True)
+cd.dof.use_dof=True; cd.dof.focus_distance=5.02
+# Ziel: ein Chloroplast vorn, nahe der Bildmitte, den wenige andere verdecken
+def bildlage(p):
+    q=cam.matrix_world.inverted()@p; return q.x/-q.z*50/36,q.y/-q.z*50/36          # Anteil der Bildbreite, Mitte = 0
+bpy.context.view_layer.update()
+kand=[(p,rr) for p,rr in ALLE if p.y<-.12 and abs(p.x-.1)<.75 and abs(p.z-.45)<.4]
+def stoerung(p): return sum(max(0,1-math.hypot(q.x-p.x,q.z-p.z)/.15)*(3 if q.y<p.y+.1 else 1) for q,_ in ALLE if q!=p)
+Z,RZ=min(kand,key=lambda k:stoerung(k[0])-12*k[1]); zx,zy=bildlage(Z); json.dump({"ziel":[zx,zy],"r":RZ,"breite":5.12*.72},open(OUT+"/ziel.json","w")); print("Ziel",Z,RZ,zx,zy,flush=True)
+for z in STUFEN:                                 # Zoom auf den Zielpunkt: Bildmitte wandert mit 1/z zum Ziel
+    mx,my=zx*(1-1/z),zy*(1-1/z); cd.lens=50*z; cd.shift_x=mx*z; cd.shift_y=my*z; cd.dof.aperture_fstop=.32*z
+    r.filepath=f"{OUT}/z{z:g}.png"; bpy.ops.render.render(write_still=True)

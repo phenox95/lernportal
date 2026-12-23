@@ -1,18 +1,17 @@
-"""Baut filme/wald-atom/index.html: Kopf und Fuß von filme/fotosynthese/, Namen aus den pos.json der Szenen (MODUS pos).
-    python3 seite.py ORDNER_MIT_pos1_BIS_pos4
+"""Baut filme/wald-atom/index.html: Kopf und Fuß von filme/fotosynthese/, Lage der Namen und Bildbreite passend zu den Fahrten in fotos.py, zelle-fahrt.py, chloroplast.py, molekuel-atom.py.
+    python3 seite.py
 """
 import json, math, os, re, sys
-H = os.path.dirname(os.path.abspath(__file__)); W = os.path.join(H, "..", ".."); START = {1: 0, 2: 206, 3: 328, 4: 402, 5: 524}
-pos = {s: json.load(open(os.path.join(sys.argv[1], "pos%d" % s, "pos.json"))) for s in (1, 2, 3, 4)}
+H = os.path.dirname(os.path.abspath(__file__)); W = os.path.join(H, "..", ".."); START = {1: 0, 2: 206, 3: 328, 4: 440, 5: 572}
 z = lambda x: ("%.2f" % x).rstrip("0").rstrip(".")
 STUFEN = [("Wald", "", 20, "Viele Bäume und andere Lebewesen auf einer Fläche. Alles, was du gleich siehst, steckt hier drin."),
           ("Baum", "etwa 25 m", 112, "Ein einzelnes Lebewesen. Im Film: eine Rotbuche."),
-          ("Blatt", "etwa 8 cm", 180, "Ein Organ des Baums. Es fängt Licht ein."),
-          ("Zelle", "etwa 0,05 mm", 206 + 78, "Der kleinste Teil des Baums, der selbst lebt. Mit dem Auge siehst du eine einzelne Zelle nicht."),
-          ("Chloroplast", "etwa 0,005 mm", 328 + 20, "Grüner Teil der Pflanzenzelle. Hier läuft die Fotosynthese ab."),
-          ("Molekül", "etwa 3 nm", 402 + 60, "Viele Atome, die fest verbunden sind. Im Film: Chlorophyll, der grüne Farbstoff. Es besteht aus 137 Atomen."),
-          ("Atom", "etwa 0,3 nm", 663, "Ein Baustein der Stoffe. Im Film: Magnesium, in der Mitte vom Chlorophyll.")]
-TEILE = [("Atomhülle", "Äußerer Teil vom Atom. Hier sind die Elektronen. Der grüne Nebel zeigt, wo sie sein können."), ("Atomkern", "Der winzige Kern in der Mitte. Er ist sehr viel kleiner als das Atom.")]
+          ("Blatt", "etwa 5 cm", 180, "Ein Organ des Baums. Es fängt Licht ein. Im Film: junge Blätter der Rotbuche."),
+          ("Zelle", "etwa 0,05 mm", 206 + 34, "Der kleinste Teil des Baums, der selbst lebt. Mit dem Auge siehst du eine einzelne Zelle nicht."),
+          ("Chloroplast", "etwa 0,005 mm", 328 + 26, "Grüner Teil der Pflanzenzelle. Hier läuft die Fotosynthese ab."),
+          ("Molekül", "etwa 3 nm", 440 + 66, "Viele Atome, die fest verbunden sind. Im Film: Chlorophyll, der grüne Farbstoff. Es besteht aus 137 Atomen."),
+          ("Atom", "etwa 0,3 nm", 711, "Ein Baustein der Stoffe. Im Film: Magnesium, in der Mitte vom Chlorophyll.")]
+TEILE = [("Atomhülle", "Äußerer Teil vom Atom. Hier sind die Elektronen. Die Punkte zeigen, wo sie sein können."), ("Atomkern", "Der winzige Kern in der Mitte. Er ist sehr viel kleiner als das Atom.")]
 NR = {s[0]: i + 1 for i, s in enumerate(STUFEN)}
 
 
@@ -22,23 +21,34 @@ def name(text, nr, seite, bahn, bis=True):
         z(bahn[0][0]), ' data-bis="%s"' % z(bahn[-1][0]) if bis else "", seite, ' data-bahn="%s"' % d if len(bahn) > 1 else "", bahn[0][1], bahn[0][2], '<span class="bfilm-nr">%s</span>' % nr if nr else "", text)
 
 
-bahn = lambda s, k: [((START[s] + f) / 24, x, y) for f, x, y in pos[s][k]]
+fest = lambda s, a, b, x, y: [((START[s] + a) / 24, x, y), ((START[s] + b) / 24, x, y)]
 wort = lambda k: k + (", " + STUFEN[NR[k] - 1][1] if STUFEN[NR[k] - 1][1] else "")
-namen = [name(wort("Wald"), 1, "oben", bahn(1, "Wald")), name(wort("Baum"), 2, "rechts", [(t, x - 3, y) for t, x, y in bahn(1, "Baum")]), name(wort("Blatt"), 3, "oben", bahn(1, "Blatt")), name(wort("Zelle"), 4, "rechts", bahn(2, "Zelle")),
-         name(wort("Chloroplast"), 5, "unten", [(t, 70, 85.5) for t, x, y in bahn(3, "Chloroplast")][::len(bahn(3, "Chloroplast")) - 1]), name(wort("Molekül"), 6, "unten", [(t, x - 12, y + 4) for t, x, y in bahn(4, "Molekül")]), name(wort("Atom"), 7, "unten", [(t, x, y + 6) for t, x, y in bahn(4, "Magnesium-Atom")]),
-         name("Atomhülle", 8, "links", [((START[5] + 76) / 24, 33.5, 50)], False), name("Atomkern", 9, "oben", [((START[5] + 76) / 24, 50, 45)], False)]
-# Bildbreite in Metern, als Zehnerlogarithmus: Sekunde,log10
-mass = [(f / 24, math.log10(b)) for f, b in pos[1]["_breite"] if f <= 206] + [((START[s] + f) / 24, math.log10(b / 1000)) for s in (2, 3, 4) for f, b in pos[s]["_breite"] if f >= 10 and (s == 4 or f <= (122 if s == 2 else 74))]
+namen = [name(wort("Wald"), 1, "oben", fest(1, 8, 48, 34, 34)), name(wort("Baum"), 2, "oben", fest(1, 94, 124, 50, 40)), name(wort("Blatt"), 3, "links", fest(1, 156, 180, 38, 70)), name(wort("Zelle"), 4, "unten", fest(2, 14, 50, 53, 76)),
+         name(wort("Chloroplast"), 5, "unten", fest(3, 12, 48, 50, 82)), name(wort("Molekül"), 6, "unten", fest(4, 50, 84, 60, 54)), name(wort("Atom"), 7, "unten", [((START[4] + f) / 24, x, 54) for f, x in ((106, 34.9), (108, 35.4), (112, 36.7), (116, 38.4), (120, 40.5), (124, 42.9), (128, 45.4), (130, 46.6))]),
+         name("Atomhülle", 8, "links", [((START[5] + 76) / 24, 33, 50)], False), name("Atomkern", 9, "oben", [((START[5] + 76) / 24, 50, 46)], False)]
+# Bildbreite in Metern, als Zehnerlogarithmus: Sekunde,log10 (geschätzt aus Baum 20 m, junges Blatt 5 cm lang, Chloroplast 5 µm, Magnesium 0,3 nm)
+weich = lambda t: (lambda q: q * q * (3 - 2 * q))(min(1., max(0., t)))
+lg = lambda a, b, p: math.log10(a) + (math.log10(b) - math.log10(a)) * p
+wald = lambda f: lg(.765 * 105, .20 * 105, .07 * f / 84 + .93 * weich((f - 40) / 52.) ** 1.2)
+baum = lambda f: lg(.97 * 37, .16 * 37, .06 * (f - 74) / 76 + .94 * weich((f - 116) / 44.) ** 1.3)
+blatt = lambda f: lg(.72 * .15, .034 * .15, .05 * (f - 140) / 76 + .95 * weich((f - 172) / 46.) ** 1.3)
+zelle = lambda f: math.log10(1.3e-4) - (.10 * weich(f / 60.) + (math.log(21.) - .10) * weich((f - 44) / 88.)) / math.log(10)
+chl = lambda f: lg(1840 * 3.1e-9, 14 * 3.1e-9, weich((f - 44) / 78.))
+mol = lambda f: lg(300e-10, 47e-10, weich(f / 58.)) + lg(1, 4.6 / 47, weich((f - 82) / 58.))
+mass = [(f / 24, wald(f) if f < 79 else baum(f) if f < 145 else blatt(f)) for f in range(0, 211, 3)] + [((START[s] + f) / 24, g(f)) for s, g, n in ((2, zelle, 126), (3, chl, 116), (4, mol, 142)) for f in range(6, n, 3)]
 glatt = []
 for t, m in mass:
-    m = min([m] + [q for _, q in glatt]); m = max(m, math.log10(4e-10))           # wird nur kleiner, das kurze Ausholen der Kamera zählt nicht
+    m = min([m] + [q for _, q in glatt]); m = max(m, math.log10(4e-10))
     if len(glatt) > 1 and abs(glatt[-1][1] - m) < .004 and abs(glatt[-2][1] - m) < .004: glatt[-1] = (t, m)
     else: glatt.append((t, m))
 sprung = "".join('<button type="button" class="knopf" data-sprung="%s">%s</button>' % (z(f / 24), n) for n, _, f, _ in STUFEN)
 liste = "".join('<li><span class="f-nr">%d</span><div><h3>%s</h3><p>%s%s</p></div></li>' % (i + 1, n, "Größe: %s. " % g if g else "", t) for i, (n, g, _, t) in enumerate(STUFEN + [(a, "", 0, b) for a, b in TEILE]))
 BILD = "../../assets/garden/bilder/filme/wald-atom"
-ALT = ("Film: Ein Wald am Morgen, von oben. Die Kamera fliegt zu einem Baum, einer Rotbuche. Sie fliegt weiter zu einem Blatt und taucht in das Blatt ein. Viele Zellen liegen nebeneinander, eine wird hell. "
-       "In der Zelle geht es zu einem Chloroplasten und dort in einen grünen Stapel. Dann ist ein Molekül Chlorophyll zu sehen. In seiner Mitte sitzt ein Magnesium-Atom. Es wird dunkel und still. Am Ende leuchtet innen im Atom der Atomkern auf.")
+ALT = ("Film: Ein Wald auf Hügeln. Die Kamera fliegt zu einem Baum, einer Rotbuche. Dann sind junge Blätter an einem Zweig zu sehen. Die Kamera taucht in ein Blatt ein. Viele Zellen liegen nebeneinander, wie im Lichtmikroskop. "
+       "In der Zelle geht es zu einem Chloroplasten, jetzt grau wie im Elektronenmikroskop. Ein Stapel ist grün gefärbt, dort geht es hinein. Dann ist ein Molekül Chlorophyll zu sehen. In seiner Mitte sitzt ein Magnesium-Atom. Das Atom besteht aus vielen Punkten. Am Ende erscheint in der Mitte der Atomkern.")
+QUELLEN = ('Fotos, zugeschnitten und als Kamerafahrt bearbeitet: Wald: Gianluca Congi, <a href="https://www.inaturalist.org/observations/291016921">iNaturalist</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>. '
+           'Rotbuche: jamie-aa, <a href="https://www.inaturalist.org/observations/302399720">iNaturalist</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>. '
+           'Blatt: Gerd Eichmann, <a href="https://commons.wikimedia.org/wiki/File:Baden-Baden-Fagus_sylvatica-34-Rot-Buche-Blatt-2012-gje.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>. Der Film steht unter CC BY-SA 4.0.')
 
 
 def aufgabe(niveau, titel, frage, loesung):
@@ -53,9 +63,9 @@ haupt = '''<main id="inhalt">
   <p class="klein neben"><a href="../../biologie/">Biologie</a>, Klasse 7 und 8, Zelle, Film zum Anschauen</p>
   <div class="titel-text"><div><h1 id="h-film">Was steckt alles in einem Wald?</h1><p class="lead" style="margin-top:1.25rem">Reise vom Wald bis zum Atom. Achte auf die Bildbreite unten links. Sie zeigt, wie klein alles wird.</p></div></div>
 </section>
-<section class="abschnitt rahmen" aria-label="Film und Aufgaben"><figure class="bfilm" id="film-wald-atom" data-ton data-ende="%(b)s-ende.webp"><div class="bfilm-bild"><video muted playsinline preload="metadata" controls poster="%(b)s-start.webp" width="960" height="540" aria-label="%(alt)s"><source src="%(b)s.webm" type="video/webm"><source src="%(b)s.mp4" type="video/mp4"></video>%(namen)s<span class="bfilm-mass" data-mass="%(mass)s" hidden></span></div><div class="bfilm-steuer" hidden><button type="button" class="knopf voll">Abspielen</button><div class="regler"><label for="film-wald-atom-zeit"><b>Selbst steuern</b> <span class="bfilm-stand klein neben"></span></label><input type="range" id="film-wald-atom-zeit" min="0" max="1000" step="1" value="0"></div></div><div class="bfilm-stufen" role="group" aria-label="Zu einer Stufe springen" hidden>%(sprung)s</div><figcaption class="bildzeile">Eigener Film, mit Blender gerendert, Ton am Computer berechnet. Vereinfacht: Die Farben von Molekül und Atom sind ausgedacht. Die Zelle und der Chloroplast sind aufgeschnitten. Der Atomkern ist viel zu groß gezeichnet. Das Molekül ist nach der echten Formel gebaut.</figcaption></figure><div class="erd-raster"><div>%(aufg)s<p class="klein neben bfilm-weiter">Weiter: <a href="../../biologie/klasse-7/zelle/zelle-zum-organismus/">Von der Zelle zum Organismus</a> · <a href="../fotosynthese/">Film: Was macht das Blatt mit dem Licht?</a></p></div><div><ol class="f-fragen bfilm-liste">%(liste)s</ol><p class="klein"><b>So klein ist das:</b> 1 nm heißt 1 Nanometer. 1 mm hat 1&nbsp;000&nbsp;000&nbsp;nm. Stell dir ein Atom so groß wie das Berliner Olympiastadion vor (300 m). Dann ist der Atomkern so groß wie eine Erbse.</p></div></div></section>
+<section class="abschnitt rahmen" aria-label="Film und Aufgaben"><figure class="bfilm hell" id="film-wald-atom" data-ton data-ende="%(b)s-ende.webp"><div class="bfilm-bild"><video muted playsinline preload="metadata" controls poster="%(b)s-start.webp" width="1280" height="720" aria-label="%(alt)s"><source src="%(b)s.webm" type="video/webm"><source src="%(b)s.mp4" type="video/mp4"></video>%(namen)s<span class="bfilm-mass" data-mass="%(mass)s" hidden></span></div><div class="bfilm-steuer" hidden><button type="button" class="knopf voll">Abspielen</button><div class="regler"><label for="film-wald-atom-zeit"><b>Selbst steuern</b> <span class="bfilm-stand klein neben"></span></label><input type="range" id="film-wald-atom-zeit" min="0" max="1000" step="1" value="0"></div></div><div class="bfilm-stufen" role="group" aria-label="Zu einer Stufe springen" hidden>%(sprung)s</div><figcaption class="bildzeile">Wald, Baum und Blatt sind echte Fotos. Ab der Zelle sind die Bilder am Computer gezeichnet, nach dem Vorbild echter Mikroskopbilder. Vereinfacht: Das Elektronenmikroskop zeigt keine Farben, ein Stapel ist nachträglich grün gefärbt. Die Farben von Molekül und Atom sind ausgedacht. Der Atomkern ist viel zu groß gezeichnet. Das Molekül ist nach der echten Formel gebaut. Der Ton ist am Computer berechnet.<br>%(quellen)s</figcaption></figure><div class="erd-raster"><div>%(aufg)s<p class="klein neben bfilm-weiter">Weiter: <a href="../../biologie/klasse-7/zelle/zelle-zum-organismus/">Von der Zelle zum Organismus</a> · <a href="../fotosynthese/">Film: Was macht das Blatt mit dem Licht?</a></p></div><div><ol class="f-fragen bfilm-liste">%(liste)s</ol><p class="klein"><b>So klein ist das:</b> 1 nm heißt 1 Nanometer. 1 mm hat 1&nbsp;000&nbsp;000&nbsp;nm. Stell dir ein Atom so groß wie das Berliner Olympiastadion vor (300 m). Dann ist der Atomkern so groß wie eine Erbse.</p></div></div></section>
 <p class="rahmen klein neben">Alle Filme: <a href="../">Filme zum Anschauen</a></p>
-</main>''' % dict(b=BILD, alt=ALT, namen="".join(namen), mass=";".join("%s,%.2f" % (z(t), m) for t, m in glatt), sprung=sprung, aufg=aufg, liste=liste)
+</main>''' % dict(b=BILD, quellen=QUELLEN, alt=ALT, namen="".join(namen), mass=";".join("%s,%.2f" % (z(t), m) for t, m in glatt), sprung=sprung, aufg=aufg, liste=liste)
 s = open(os.path.join(W, "filme", "fotosynthese", "index.html"), encoding="utf-8").read()
 s = re.sub(r'<main id="inhalt">.*?</main>', lambda m: haupt, s, flags=re.S)
 s = s.replace("<title>Was macht das Blatt mit dem Licht?</title>", "<title>Was steckt alles in einem Wald?</title>").replace('content="Reise in ein Blatt. Schau genau hin, was sich ändert, wenn das Licht kommt."', 'content="Film: Reise vom Wald über Baum, Blatt, Zelle, Chloroplast und Molekül bis zum Atom."')

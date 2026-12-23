@@ -2044,6 +2044,9 @@ html { scroll-padding-top: 4rem; }
 .bfilm-name[data-seite="rechts"]::before { left: 4px; top: -1px; height: 2px; width: 0.8rem; }
 .bfilm-name[data-seite="mitte"] i, .bfilm-name[data-seite="mitte"]::before { display: none; }
 .bfilm-name[data-seite="mitte"] b { left: 0; top: 0; -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%); }
+/* Film mit hellem Bild: dunkle Striche zu den Namen */
+.bfilm.hell .bfilm-name::before { background: var(--color-weltraum); }
+.bfilm.hell .bfilm-name i { background: var(--color-weltraum); box-shadow: 0 0 0 2px var(--color-weltraum-ink); }
 .bfilm-steuer { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-items: flex-end; align-items: flex-end; margin-top: var(--space-sm); }
 .bfilm-steuer[hidden] { display: none; }
 .bfilm-steuer .knopf.voll { margin: 0 var(--space-lg) var(--space-md) 0; min-width: 8.5rem; }
