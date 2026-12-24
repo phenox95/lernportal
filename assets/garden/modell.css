@@ -108,3 +108,8 @@ main .au-wahl{margin-top:var(--space-md)}
 @media (min-width:60em){.mb-paar.mb-drei{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr)}}
 /* Namen am linken Bildrand: am Handy nicht mittig, sonst sind sie abgeschnitten */
 @media (max-width:40em){.bfilm-name[data-rand="links"] b{left:-.3rem;-webkit-transform:translateY(-50%);transform:translateY(-50%)}}
+/* Alarm für Tokio: Karte neben dem Film */
+.mb-rechts .eb-info{margin:0 0 var(--space-xs);min-height:0}.mb-rechts .eb-legende{margin:var(--space-xs) 0 0}.eb-unten{margin-top:var(--space-sm);align-items:start}.mb-neben.eb-unten .eb-zeit{margin:0}.eb-unten .au-stand{min-height:0;margin:var(--space-xs) 0 0}
+@media (max-width:40em){.mb-neben.eb-unten{display:block}}
+@media (min-width:60em){.mb-rechts .eb-info{min-height:3.1em}.mb-rechts .eb-legende{display:flex;flex-wrap:wrap}.mb-rechts .eb-legende li{margin-right:var(--space-md)}.passt-modell .eb-taten{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-column-gap:var(--space-lg);max-width:none}}
+@media (min-width:62em){.passt-modell .eb-karte{max-width:calc((100vh - 36rem) * 1.54);min-width:70%}}

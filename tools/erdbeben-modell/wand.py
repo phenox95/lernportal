@@ -39,5 +39,5 @@ def bild(xs,surf,trog,name,herd=None):
         w=np.arctan2(Zz-herd[1],X-herd[0]); stern=.066+.036*np.cos(8*w); m=np.clip((stern-r)/px/2,0,1); m2=np.clip((stern+.014-r)/px/2,0,1); c[:]=c*(1-m2[...,None])+np.array((60,14,8),np.float32)*m2[...,None]; c[:]=c*(1-m[...,None])+np.array((232,60,28),np.float32)*m[...,None]
     Image.fromarray(np.clip(c,0,255).astype(np.uint8)).save(name)
 xs=np.linspace(XA,XE,4100); y=np.full_like(xs,YV); sv=ober(xs,y); i=np.argmin(np.where((xs>1.2)&(xs<3.6),sv,9)); tr=(xs[i],sv[i]); print('Rinne',tr)
-hx=1.02; bild(xs,sv,tr,'vorn.png',(hx,float(iface(np.array(hx),*tr))+.0))
+hx=1.02; bild(xs,sv,tr,'vorn.png',(hx,float(iface(np.array(hx),*tr))+.0)); rng=np.random.default_rng(8); bild(xs,sv,tr,'vorn-film.png')
 ys=np.linspace(YV,YH,2900); bild(ys,ober(np.full_like(ys,XE),ys),None,'rechts.png'); np.savez('profil.npz',xs=xs,sv=sv,tr=tr)
