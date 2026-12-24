@@ -9,6 +9,6 @@ print(''.join([name('Signal',1.5,2.6,front,'unten'),
  name('Bläschen öffnet sich',5.3,6.6,lambda t:f.blase(0,t)+[-.10,0,0],'links'),
  name('Transmitter',7.0,8.3,lambda t:(f.FL+.12,0,.19),'links'),
  name('Rezeptor ist besetzt',8.2,9.4,lambda t:(f.NX-.03,0,-.07),'rechts'),
- name('neues Signal',9.8,11.4,lambda t:(1.45,0,.1),'unten'),
+ name('neues Signal',9.8,11.4,lambda t:(1.25,0,.1),'unten'),
  name('Transporter',12.8,15.0,lambda t:(f.FL-.03,0,.22),'links'),
- name('Bläschen wird wieder gefüllt',15.4,17.9,lambda t:f.blase(1,t)+[-.10,0,0],'links')]),end='')
+ name('Bläschen wird wieder gefüllt',15.4,17.9,lambda t:f.blase(1,t)+[.10,0,0],'rechts')]),end='')
