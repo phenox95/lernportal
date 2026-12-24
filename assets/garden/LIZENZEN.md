@@ -133,7 +133,9 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 
 ## Präsentationen Die Zelle (`biologie/klasse-7/zelle/bilder/`, 24.12.2026)
 
-- Fotos von Flickr (CC BY 2.0), iNaturalist (CC BY 4.0) und Wikimedia Commons (Wasserpest: Toony, CC BY-SA 3.0), zugeschnitten mit `tools/zelle-bilder/fotos.py`. Urheber, Lizenz und Adresse je Bild: `biologie/klasse-7/zelle/quelle/bilder.json`. Der Ausschnitt der Wasserpest steht ebenfalls unter CC BY-SA 3.0.
+- Fotos von Flickr (CC BY 2.0), iNaturalist (CC BY 4.0) und Wikimedia Commons (Wasserpest: Toony, CC BY-SA 3.0; Blattquerschnitt: Mnolf, CC BY-SA 3.0; Seerose im Querschnitt: Berkshire Community College, CC0; Priestleys Buch: Wellcome Collection, CC BY 4.0), zugeschnitten mit `tools/zelle-bilder/fotos.py`. Urheber, Lizenz und Adresse je Bild: `biologie/klasse-7/zelle/quelle/bilder.json`. Der Ausschnitt der Wasserpest steht ebenfalls unter CC BY-SA 3.0.
 - Kork und Mikroskop: Robert Hooke, Micrographia, 1665, gemeinfrei.
+- `minze`, `maus`, `kerze-an`, `kerze-aus`: aus den Fotos freigestellt mit `tools/zelle-bilder/` (Modell U-2-Net, Apache 2.0). Bei `kerze-aus` ist die Flamme entfernt.
+- Blattquerschnitt und Seerosenblatt in `fotosynthese-4/praesentation/bilder/`: eigene Zeichnungen, `tools/zelle-bilder/blattschnitt.py`.
 - Pflanzenzelle: eigene Berechnung. Tierzelle: OpenOrganelle, HHMI Janelia, CC BY 4.0.
 - Schulbuchbilder in den Ordnern `praesentation/bilder/` waren schon vorher auf den Folien und bleiben mit ihrer Quellenzeile.

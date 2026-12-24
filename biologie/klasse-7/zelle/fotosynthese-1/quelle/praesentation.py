@@ -35,6 +35,7 @@ STIL = """
 html.lp-lesen-schmal .pr-folie .f1-paar.f1-paar { grid-template-columns: 150px minmax(0, 1fr) !important; grid-gap: 12px !important; }
 html.lp-lesen-schmal .pr-folie .f1-bild { height: 215px !important; }
 html.lp-lesen-schmal .pr-folie .f1-bild img { width: 316px !important; max-width: none !important; height: 215px !important; }
+html.lp-lesen-schmal .pr-folie .f1-bild img[style*="-376"] { margin-left: -188px !important; }
 html.lp-lesen-schmal .pr-folie .f1-paar p b { font-size: 28px; }
 """
 M2 = bild(IMG + "m2.webp", 900, 512, "M2: Schema der Fotosynthese. Pfeile führen zu den Pflanzenzellen mit Blattgrün und von ihnen weg.")

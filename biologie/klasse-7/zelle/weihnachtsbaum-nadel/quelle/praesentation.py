@@ -24,7 +24,8 @@ STIL = """
 .na-schnee { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none; }
 html.lp-lesen-schmal .pr-folie .na-schnee { display: none; }
 html.lp-lesen-schmal .pr-folie .na-paar .ze-foto img, html.lp-lesen-schmal .pr-folie .na-fest .ze-foto img { height: 230px !important; }
-html.lp-lesen-schmal .pr-folie .na-tab.na-tab { grid-template-columns: 76px repeat(2, minmax(0, 1fr)) !important; grid-gap: 4px !important; }
+html.lp-lesen-schmal .pr-folie .na-tab.na-tab { grid-template-columns: 104px repeat(2, minmax(0, 1fr)) !important; grid-gap: 4px !important; }
+html.lp-lesen-schmal .pr-folie .na-tab .na-kopf img { height: 110px !important; }
 html.lp-lesen-schmal .pr-folie .na-tab > p { font-size: 13px; }
 html.lp-lesen-schmal .pr-folie .na-tab .ub-ziel .ub-karte { padding: 2px 4px; font-size: 13px; }
 """

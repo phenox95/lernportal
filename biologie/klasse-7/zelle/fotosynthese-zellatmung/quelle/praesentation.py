@@ -23,6 +23,7 @@ STIL = """
 .fz-satz { margin: 8px 0; font-size: 21px; line-height: 2.5; }
 .fz-satz .ub-ziel { display: inline-block; min-width: 130px; height: 44px; margin: 0 4px; vertical-align: middle; line-height: 1.2; }
 .fz-satz .ub-ziel .ub-karte { width: 100%; min-height: 40px; padding: 2px 8px; text-align: center; font-weight: 700; }
+html.lp-lesen-schmal .pr-folie .fz-bild, html.lp-lesen-schmal .pr-folie .fz-bild img { height: 320px !important; }
 .fz-foto img { width: 100%; height: 430px; object-fit: cover; }
 """
 

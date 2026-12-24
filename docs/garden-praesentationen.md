@@ -27,7 +27,7 @@ Zuerst die Reihen, die nach den Ferien weitergehen.
 | 4 | Geo 7 Risikoräume (8): Ätna, Tokio 1 und 2, Haiti und Chile, Monsun (3), Jangtse | umgebaut, 24.12.2026 |
 | 5 | Geo 8 Migration (4): Pyramiden, Folgen, Bevölkerungspolitik, Mystery | umgebaut, 24.12.2026 |
 | 6 | Geo 9 und 10 (6): Dunkelflaute, Mini-COP31, COP31, Globale Jacke, Baumwolle, Doku Fast Fashion | umgebaut, 24.12.2026 |
-| 7 | Bio 7 Zelle (13). Teil 1: Entdeckung der Zelle, Zellgröße und Form, Zellmodelle, Euglena, Einzeller, Zelle zum Organismus. Teil 2: Fotosynthese 1 bis 4, Zellatmung, Fotosynthese und Zellatmung, Weihnachtsbaum-Nadel | Teil 1 umgebaut, 24.12.2026; Teil 2 offen |
+| 7 | Bio 7 Zelle (13). Teil 1: Entdeckung der Zelle, Zellgröße und Form, Zellmodelle, Euglena, Einzeller, Zelle zum Organismus. Teil 2: Fotosynthese 1 bis 4, Zellatmung, Fotosynthese und Zellatmung, Weihnachtsbaum-Nadel | umgebaut, 24.12.2026 |
 | 8 | Bio 9 Gesundheit (7): Gesund oder krank, Impfen (3), LEK-Rückgabe, Gesund leben, Vernetzen | offen |
 
-Offen: 14 Präsentationen, dazu die Vorlage `vorlage/praesentation/`. `biologie/klasse-8/zelle/fotosynthese-1/praesentation/` ist nur eine Weiterleitung und bleibt.
+Offen: 7 Präsentationen, dazu die Vorlage `vorlage/praesentation/`. `biologie/klasse-8/zelle/fotosynthese-1/praesentation/` ist nur eine Weiterleitung und bleibt.
