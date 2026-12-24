@@ -139,3 +139,9 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 - Blattquerschnitt und Seerosenblatt in `fotosynthese-4/praesentation/bilder/`: eigene Zeichnungen, `tools/zelle-bilder/blattschnitt.py`.
 - Pflanzenzelle: eigene Berechnung. Tierzelle: OpenOrganelle, HHMI Janelia, CC BY 4.0.
 - Schulbuchbilder in den Ordnern `praesentation/bilder/` waren schon vorher auf den Folien und bleiben mit ihrer Quellenzeile.
+
+## Präsentationen Gesundheit (`biologie/klasse-9/gesundheit/bilder/`, 24.12.2026)
+
+- Fotos von Flickr (CC BY 2.0) und Wikimedia Commons (gemeinfrei oder CC BY 2.0), zugeschnitten mit `tools/gesundheit-bilder/fotos.py`. Urheber, Lizenz und Adresse je Bild: `biologie/klasse-9/gesundheit/quelle/bilder.json`.
+- Gedächtniszelle, Virus und Antikörper auf den Impfen-Folien: eigene Modelle aus `assets/garden/bilder/impfung/`.
+- Schema der Herdenimmunität und Säulen: eigene Zeichnungen, `biologie/klasse-9/gesundheit/quelle/impfen.py`.
