@@ -128,25 +128,37 @@
         svg.appendChild(el("text", { x: Math.min(xe + 6, Rr - 50), y: U - Math.min(letzt[1], mx) / mx * (U - T) + 18, "class": "wz-g-name" }, "Füchse"));
       }
     }
-    var tierG = $("rb-tiere"), slotsH = [], slotsF = [], zufall = 7;
+    /* Tierfotos auf der Wiese (tools/wiese/): Größe und Ort folgen der Kamera des Bildes. e = Entfernung in m, darunter Bodenlinie und Höhe von 1 m als Anteil der Bildhöhe. */
+    var tierG = $("rb-tiere"), slotsH = [], slotsF = [], zufall = 7, WB = 640, WH = 260;
+    var KAM = [[10, 0.957, 0.222], [14, 0.754, 0.161], [20, 0.600, 0.114], [30, 0.480, 0.077]];
+    var ART = [["hase-1", 230 / 300, 0.72], ["hase-3", 244 / 300, 0.70], ["hase-2", 289 / 230, 0.56], ["fuchs", 527 / 260, 0.74]];
     function rnd() { zufall = (zufall * 9301 + 49297) % 233280; return zufall / 233280; }
-    for (var h = 0; h < 24; h++) slotsH.push([8 + (h % 12) * 52 + rnd() * 14, 58 + Math.floor(h / 12) * 40 + rnd() * 10]);
-    for (var g = 0; g < 12; g++) slotsF.push([4 + g * 52 + rnd() * 10, 74 + (g % 2) * 22 + rnd() * 8]);
     function streuen(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-    streuen(slotsH); streuen(slotsF);
+    (function () {
+      if (!tierG) return;
+      var alle = [], reihen = [27, 21.5, 17.5, 14.4, 12.1, 10.4];
+      /* 6 Reihen mit je 6 Plätzen: 4 Hasen und 2 Füchse, versetzt */
+      reihen.forEach(function (e, z) {
+        for (var i = 0; i < 6; i++) alle.push({ e: e * (0.97 + rnd() * 0.06), x: (i + 0.5 + (z % 2 ? 0.22 : -0.18) + (rnd() - 0.5) * 0.3) * WB / 6, fuchs: (i + z * 2) % 3 === 1 });
+      });
+      alle.sort(function (a, b) { return b.e - a.e; });
+      alle.forEach(function (t, n) {
+        var k = 0; while (k < KAM.length - 2 && t.e > KAM[k + 1][0]) k++;
+        var q = (1 / t.e - 1 / KAM[k][0]) / (1 / KAM[k + 1][0] - 1 / KAM[k][0]), y = (KAM[k][1] + (KAM[k + 1][1] - KAM[k][1]) * q) * WH, m = (KAM[k][2] + (KAM[k + 1][2] - KAM[k][2]) * q) * WH;
+        var a = t.fuchs ? ART[3] : ART[n % 5 === 4 ? 2 : n % 2], h = m * a[2] * 1.25, w = h * a[1], x = Math.max(w / 2 + 2, Math.min(WB - w / 2 - 2, t.x));
+        var g = el("g", { "class": "rb-tier", transform: "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ")" + (rnd() < 0.5 ? " scale(-1 1)" : "") });
+        g.appendChild(el("ellipse", { cx: 0, cy: -h * 0.05, rx: w * 0.36, ry: h * 0.06, "class": "rb-schatten" }));
+        var b = el("image", { x: (-w / 2).toFixed(1), y: (-h).toFixed(1), width: w.toFixed(1), height: h.toFixed(1) }), u = BASIS + "bilder/wiese/" + a[0] + ".webp";
+        b.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", u); b.setAttribute("href", u); g.appendChild(b); tierG.appendChild(g); (t.fuchs ? slotsF : slotsH).push(g);
+      });
+      streuen(slotsH); streuen(slotsF);
+    })();
     function wort(x) { return x < 0.4 ? "sehr wenige" : x < 1 ? "wenige" : x < 1.8 ? "mittel viele" : "viele"; }
     function tiere() {
       if (!tierG) return;
-      leeren(tierG);
-      var letzt = hist[hist.length - 1], nh = Math.round(Math.min(letzt[0], 3) / 3 * 24), nf = Math.round(Math.min(letzt[1], 3) / 3 * 12);
-      function setze(id, p, w, hgt) {
-        var u = document.createElementNS(NS, "use");
-        u.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", "#" + id); u.setAttribute("href", "#" + id);
-        u.setAttribute("x", p[0].toFixed(1)); u.setAttribute("y", p[1].toFixed(1)); u.setAttribute("width", w); u.setAttribute("height", hgt);
-        tierG.appendChild(u);
-      }
-      for (var i = 0; i < nh; i++) setze("rb-hase", slotsH[i], 42, 42);
-      for (var j = 0; j < nf; j++) setze("rb-fuchs", slotsF[j], 64, 46);
+      var letzt = hist[hist.length - 1];
+      function zeige(slots, x) { var n = Math.round(Math.min(x, 3) / 3 * slots.length); slots.forEach(function (g, i) { g.setAttribute("class", "rb-tier" + (i < n ? " da" : "")); }); }
+      zeige(slotsH, letzt[0]); zeige(slotsF, letzt[1]);
       $("rb-zahlen").textContent = "Hasen: " + wort(letzt[0]) + ". Füchse: " + wort(letzt[1]) + ".";
     }
     function stopp() { laeuft = false; clearInterval(timer); knopf.textContent = "Start"; }
