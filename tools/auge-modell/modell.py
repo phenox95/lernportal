@@ -1,7 +1,10 @@
-"""Halbes Auge, waagerechter Schnitt. Aufruf: python3 auge.py SAMPLES BREITE AUSGABE"""
+"""Halbes Auge, waagerechter Schnitt. Aufruf: python3 modell.py SAMPLES BREITE AUSGABE [NAH AUSSCHNITT]
+NAH 0 bis 1: 0 = Blick in die Ferne, 1 = Blick auf ein Buch (Ziliarmuskel angespannt, Linse runder, Pupille enger).
+AUSSCHNITT x0,x1,y0,y1 (Anteile, y von unten): nur dieser Teil wird gerechnet."""
 import bpy, sys, math, numpy as np
 from mathutils import Vector
 S,B,AUS=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3]
+NAH=float(sys.argv[4]) if len(sys.argv)>4 else 0; TEIL=[float(q) for q in sys.argv[5].split(',')] if len(sys.argv)>5 else None
 bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; rng=np.random.default_rng(3); PI=math.pi
 def netz(name,v,f,mats,mi=None,weich=True):
     me=bpy.data.meshes.new(name); me.from_pydata(v,[],f); me.update()
@@ -79,7 +82,7 @@ c0=-1.05+math.sqrt(.8**2-.58**2); w=math.degrees(math.asin(.58/.8)); wi=math.deg
 dreh('Hornhaut',bogen(.80,0.01,w,60,c0)+bogen(.735,wi,.01,60,c0),[hh,hhS],n=200)
 # Strahlenkörper mit Falten
 zp=[(-.832,.66),(-.829,.62),(-.822,.59),(-.81,.572),(-.79,.560),(-.75,.565),(-.71,.585),(-.68,.625),(-.655,.70),(-.62,.785),(-.575,.865),(-.52,.935),(-.455,.985),(-.445,1.0)]
-hinter=bogen(1.108,66,41.5,24); FA=72
+zp=[(x-.012*NAH*g,r-.062*NAH*g) for (x,r) in zp for g in [math.exp(-((x+.775)/.085)**2)]]; hinter=bogen(1.108,66,41.5,24); FA=72
 def falte(i,x,r,p):
     if i<13:
         k=.5+.5*math.cos(p*FA+.5*math.sin(p*9)); s=math.exp(-((i-5)/3.6)**2); r+=.085*s*(1-k**.7)-.012*s*math.sin(p*23+i*.8); x+=.010*s*math.sin(p*31+i)
@@ -87,17 +90,17 @@ def falte(i,x,r,p):
 dreh('Strahlenkoerper',zp+hinter,[zi,ziS],n=1500,stoer=falte)
 dreh('Fuellung',[(-.905,.655),(-.80,.655),(-.80,.775),(-.86,.71),(-.905,.66)],[ziS,ziS],phi=(.008,PI-.008))
 # Linse und Haltefasern
-lx=-.635; lp=[]
+lx=-.635+.012*NAH; lp=[]; LR=.425-.036*NAH; LV,LH=.235+.045*NAH,.185+.058*NAH
 for t in np.linspace(0.0005,PI-.0005,110):
-    d=.185 if math.cos(t)>0 else .235; lp.append((lx-d*math.copysign(abs(math.cos(t))**.93,math.cos(t)),.425*math.sin(t)**.86))
+    d=LH if math.cos(t)>0 else LV; lp.append((lx-d*math.copysign(abs(math.cos(t))**.93,math.cos(t)),LR*math.sin(t)**.86))
 P=np.array(lp); k=len(P); m=160; v=[(x,r*math.sin(a),r*math.cos(a)) for a in np.linspace(0,2*PI,m,endpoint=False) for x,r in P]
 f=[(a*k+i,a*k+i+1,((a+1)%m)*k+i+1,((a+1)%m)*k+i) for a in range(m) for i in range(k-1)]; o=netz('Linse',v,f,[li])
 cu=bpy.data.curves.new('Fasern','CURVE'); cu.dimensions='3D'; cu.bevel_depth=.0017; cu.materials.append(fa)
 for a in np.linspace(.01,PI-.01,210):
     for vorn in (0,1):
-        a2=a+rng.normal(0,.012); x0=lx+(-.05 if vorn else .05)+rng.normal(0,.008); s=cu.splines.new('POLY'); s.points.add(5); r1=.575+rng.normal(0,.008); x1=-.80+.07*(1-vorn)+rng.normal(0,.012)
+        a2=a+rng.normal(0,.012); x0=lx+(-.05 if vorn else .05)+rng.normal(0,.008); s=cu.splines.new('POLY'); s.points.add(5); r1=.575-.050*NAH+rng.normal(0,.008); x1=-.80+.07*(1-vorn)+rng.normal(0,.012)
         for i,q in enumerate(np.linspace(0,1,6)):
-            r=.412+(r1-.412)*q; x=x0+(x1-x0)*q+.006*math.sin(q*PI); ap=a+(a2-a)*q; s.points[i].co=(x,r*math.sin(ap),r*math.cos(ap),1)
+            r=LR-.013+(r1-LR+.013)*q; x=x0+(x1-x0)*q+(.006+.010*NAH)*math.sin(q*PI); ap=a+(a2-a)*q; s.points[i].co=(x,r*math.sin(ap),r*math.cos(ap),1)
 o=bpy.data.objects.new('Fasern',cu); sc.collection.objects.link(o)
 # ---------- Iris: echtes Relief
 NP,NR=1500,260; ph=np.linspace(0,PI,NP+1); s=np.linspace(0,1,NR); 
@@ -113,7 +116,7 @@ wel=(rau(22,4,1)-.5)*2.2; fasern=np.clip(1-np.abs(rau_d(170,5,2,wel)-.5)*2,0,1);
 kr=.34+.05*(rau(26,1,4)-.5); krause=np.exp(-((ss-kr)/.045)**2); kry=np.clip(rau(46,5,5)-.60,0,1)*3*np.exp(-((ss-.45)/.16)**2)
 furche=sum(np.exp(-((ss-c-.02*(rau(14,1,8+i)-.5))/.010)**2) for i,c in enumerate((.68,.78,.88)))
 H=.020*fasern**1.6+.007*fein+.032*krause*(.6+.4*fasern)-.030*np.clip(kry,0,1)-.008*furche; H*=np.clip(ss/.05,0,1)*.8+.2
-ri,ra=.205,.672; rad=ri+(ra-ri)*s; X=-.872-.035*np.sin(ss*PI*.55)-H+.02
+ri,ra=.205-.035*NAH,.672; rad=ri+(ra-ri)*s; X=-.872-.035*np.sin(ss*PI*.55)-H+.02
 farb=np.array([.085,.20,.25])*(1-fasern[...,None])*.75+np.array([.36,.56,.58])*(fasern[...,None]**1.8)
 gelb=np.exp(-((ss-.24)/.17)**2)[...,None]*(.55+.45*fasern[...,None]); farb=farb*(1-.72*gelb)+np.array([.50,.27,.075])*.72*gelb
 farb*=(1-.72*np.clip(kry,0,1))[...,None]*(1-.62*np.clip((ss-.86)/.14,0,1)**1.5)[...,None]*(.82+.36*fein)[...,None]; farb*=np.clip(ss/.045,.06,1)[...,None]
@@ -165,4 +168,5 @@ ziel=Vector((.32,.2,-.06)); k.location=ziel+Vector((-4.6,-8.0,1.75)); k.rotation
 ca.dof.use_dof=True; ca.dof.focus_distance=9.25; ca.dof.aperture_fstop=1.1
 sc.render.engine='CYCLES'; c=sc.cycles; c.device='CPU'; c.samples=S; c.use_adaptive_sampling=True; c.adaptive_threshold=.012; c.use_denoising=True; c.denoising_prefilter='ACCURATE'; c.max_bounces=12; c.transmission_bounces=10; c.transparent_max_bounces=16; c.sample_clamp_indirect=6
 sc.render.resolution_x=B; sc.render.resolution_y=B*9//16; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=.12
+if TEIL: sc.render.use_border=True; sc.render.use_crop_to_border=False; sc.render.border_min_x,sc.render.border_max_x,sc.render.border_min_y,sc.render.border_max_y=TEIL
 sc.render.image_settings.file_format='PNG'; sc.render.filepath=AUS; bpy.ops.render.render(write_still=True)

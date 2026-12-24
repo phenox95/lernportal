@@ -45,6 +45,7 @@
 
 - `bilder/auge/modell.webp`: eigenes Computermodell, mit Blender gerendert (`tools/auge-modell/modell.py`, `fundus.py`). Studiolicht: `studio_small_09` von Poly Haven, CC0.
 - `bilder/auge/schnitt.webp`: eigene Zeichnung (`tools/auge-modell/schnitt.py`).
+- `bilder/auge/tafel-buch.mp4`, `film-start.webp`, `film-ende.webp`: eigener Film aus demselben Computermodell (`tools/auge-modell/FILM.md`), 24.12.2026.
 
 ## Die Synapse (`werkzeuge/synapse/`, 23.12.2026)
 
