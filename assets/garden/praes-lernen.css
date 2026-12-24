@@ -1,0 +1,72 @@
+/* Lernportal – Bausteine der Garden-Präsentationen für Unterrichtsreihen (geladen von tools/praes_garden.py).
+   1 Aufbau mit einem Tipp je Schritt   2 Ketten, Tabellen, Bild mit Namen   3 Messen und Prüfen (assets/js/messen.js)
+   Ältere Boards: kein aspect-ratio, kein inset, kein :has(). */
+
+/* 1  Aufbau: data-einfach am Abschnitt, Schritte .pr-schritt oder .pr-s mit data-s */
+.pr-folie[data-einfach] .pr-schritt { display: block; margin: 0; font-size: inherit; line-height: inherit; visibility: hidden; opacity: 0; -webkit-transition: opacity 300ms ease-out; transition: opacity 300ms ease-out; }
+.pr-folie[data-einfach] tr.pr-schritt { display: table-row; }
+.pr-folie[data-einfach] .pr-schritt.an { visibility: visible; opacity: 1; }
+
+/* 2  Kette vom Reiz zur Reaktion: Karten mit Bild und Pfeil */
+.pr-kette { display: -webkit-flex; display: flex; margin: 0 0 18px; padding: 0; list-style: none; }
+.pr-kette > li { position: relative; -webkit-flex: 1 1 0; flex: 1 1 0; min-width: 0; margin-left: 26px; background: var(--color-paper-2); }
+.pr-kette > li:first-child { margin-left: 0; }
+.pr-folie[data-einfach] .pr-kette > li + li { margin-left: 26px; }
+.pr-kette > li + li::before { content: ""; position: absolute; left: -21px; top: 62px; border: 10px solid transparent; border-left: 15px solid var(--color-accent); border-right: 0; }
+.pr-kette img, .pr-kette svg { display: block; width: 100%; height: 132px; object-fit: cover; background: #fff; }
+.pr-kette p { margin: 0; padding: 0 10px 12px; font-size: 19px; line-height: 1.3; }
+.pr-kette b { display: block; padding: 10px 10px 2px; font-size: 20px; line-height: 1.2; color: var(--color-ink); overflow-wrap: break-word; }
+.pr-kette .zns { background: var(--color-paper-3); }
+.pr-kette .zns::after { content: "ZNS"; position: absolute; right: 0; top: 0; padding: 2px 8px; background: var(--color-ink); color: var(--color-paper); font-size: 16px; font-weight: 700; }
+
+/* Bild mit Namen: Bild und Text liegen in einem SVG */
+.pr-grafik { display: block; width: 100%; height: auto; }
+.pr-grafik text { font-family: var(--font-body); font-size: 24px; fill: var(--color-ink); }
+.pr-grafik .hell { fill: #fff; }
+.pr-grafik .fett { font-weight: 700; }
+.pr-grafik .strich { fill: none; stroke: var(--color-ink); stroke-width: 2; }
+.pr-grafik .strich-hell { fill: none; stroke: #fff; stroke-width: 2.5; }
+.pr-grafik .nr { fill: var(--color-ink); }
+.pr-grafik .nr-t { fill: #fff; font-family: var(--font-display); font-weight: 600; text-anchor: middle; }
+.pr-breit { max-width: none; }
+.pr-breit .pr-foto { margin: 0; }
+.pr-tab { width: 100%; border-collapse: collapse; font-size: 21px; line-height: 1.3; }
+.pr-tab th, .pr-tab td { padding: 7px 12px; border-bottom: 2px solid var(--color-rule); text-align: left; vertical-align: top; }
+.pr-tab thead th { border-bottom: 3px solid var(--color-accent); font-family: var(--font-display); font-weight: 600; font-size: 25px; color: var(--color-ink); }
+.pr-tab tbody td:first-child, .pr-tab tbody th { font-weight: 700; color: var(--color-ink); }
+.pr-halb { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-gap: 40px; -webkit-align-items: start; align-items: start; }
+.pr-qr-block { width: 236px; margin: 0; text-align: center; font-size: 20px; color: var(--color-muted); }
+.pr-qr-block .pr-qr { width: 236px; height: 236px; padding: 8px; box-sizing: border-box; margin: 0 0 8px; }
+.pr-qr-raster { display: grid; grid-template-columns: minmax(0, 1fr) 236px; grid-gap: 48px; -webkit-align-items: start; align-items: start; }
+.pr-qr-raster .pr-auftrag { max-width: none; }
+.pr-folie video { display: block; width: 100%; height: auto; background: var(--color-paper-3); }
+.pr-gross { margin: 0 0 20px; font-size: 34px; line-height: 1.35; }
+.pr-gross b { color: inherit; }
+.pr-satz { margin: 0 0 24px; padding: 22px 26px; background: var(--color-paper-3); font-family: var(--font-display); font-weight: 600; font-size: 32px; line-height: 1.3; color: var(--color-ink); }
+.pr-sonne { color: var(--color-sonne); }
+.pr-dunkel .pr-foto figcaption, .pr-dunkel .pr-tipp { color: var(--color-tinte-ink); }
+.pr-titel-foto figcaption a, .pr-dunkel .pr-nachweis a { color: inherit; }
+.pr-dunkel .pr-nachweis { color: var(--color-tinte-ink); }
+.pr-dunkel .pr-gross { color: var(--color-tinte-kopf); }
+.pr-dunkel .pr-gross.pr-sonne { color: var(--color-sonne); }
+.pr-dunkel .knopf { color: var(--color-tinte-kopf); border-color: var(--color-tinte-kopf); }
+.pr-dunkel .knopf.voll { color: var(--color-tinte); }
+.pr-unsere { margin: -12px 0 18px; font-size: 24px; color: var(--color-muted); }
+.pr-unsere b { color: var(--color-ink); }
+
+/* 3  Messen und Prüfen: messen.js bringt eigene Klassen mit, hier in den Farben von Garden */
+.pr-folie [data-vermuten], .pr-folie [data-boardtest], .pr-folie [data-klassenmessung], .pr-folie [data-qr-sammeln], .pr-folie .pr-messen {
+  --g: var(--color-accent); --dk: var(--color-ink); --ink: var(--color-ink); --ink2: var(--color-ink-2); --ink3: var(--color-muted);
+  --line: var(--color-rule-2); --tint: var(--color-paper-2); --mint: var(--color-paper-3); --paper: var(--color-paper); font-size: 22px; }
+.pr-folie .b { min-height: 48px; padding: 6px 18px; border: 2px solid var(--color-ink); border-radius: 0; background: var(--color-ink); font: inherit; font-size: 21px; color: var(--color-paper); cursor: pointer; }
+.pr-folie .b.sec { background: var(--color-paper); color: var(--color-ink); }
+.pr-folie .b[aria-pressed="true"], .pr-folie .vm-wahl button[aria-pressed="true"] { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+.pr-folie .vm-wahl button { margin: 0 8px 8px 0; }
+.pr-folie [data-vermuten] .vm-frage { font-size: 24px; }
+.pr-folie .km-feld, .pr-folie [data-vermuten].vm-zu .vm-pruefen::after { border-radius: 0; }
+.pr-folie .bt { min-height: 390px; }
+.pr-folie .bt-liste { font-size: 20px; }
+.pr-folie .km-plot { max-height: 250px; }
+.pr-folie .km-ein input, .pr-folie .qs-hand input { border-radius: 0; }
+.pr-folie input[type="range"] { accent-color: var(--color-accent); }
+@media (prefers-reduced-motion: reduce) { .pr-folie[data-einfach] .pr-schritt { -webkit-transition: none; transition: none; } }

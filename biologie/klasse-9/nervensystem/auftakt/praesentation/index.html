@@ -1,249 +1,64 @@
-<!doctype html>
-<!-- Gestaltung nach dem Skill "unslop" von Damir Sokolovsky (@heydamir), CC BY 4.0, https://github.com/heydamir/unslop -->
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../../../assets/favicon/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../../../../assets/favicon/apple-touch-icon.png">
-<title>Nervensystem – Auftakt: Was leistet unser Nervensystem?</title>
-<meta name="description" content="Biologie Klasse 9, Themenfeld 3.6: Auftakt der Reihe. Do Now, Impuls Elfmeter, Fragenentwicklung, Placemat, Aussagen prüfen, Lernlandkarte, Ich-kann-Einschätzung.">
-<link rel="stylesheet" href="../../../../../assets/css/material.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation-design.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation.css">
-<link rel="stylesheet" href="../../../../../assets/css/stunde.css">
-<script src="../../../../../assets/js/prefs.js"></script>
-<script src="../../../../../assets/js/material.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unser Nervensystem (Bio 9)</title>
+<meta name="description" content="Präsentation Biologie Klasse 9: Auftakt der Reihe Nervensystem.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-lernen.css">
+<script src="../../../../../assets/garden/garden.js"></script>
 <style>
-.koerper{width:100%;max-width:360px;height:auto;display:block}
-.koerper text{font-family:inherit;font-size:30px;fill:var(--ink)}
-.tor{display:block;width:100%;height:auto;overflow:hidden}
-/* Impulsfilm Elfmeter: Grundzustand = Endbild (Leseansicht, Druck, Bewegung reduzieren), .spielt startet den Film (5,4 s) */
-.tor .ball{transform:translate(78px,34px) scale(.5)}
-.tor .tw-steht{opacity:0}
-.tor .tw-fliegt,.tor .treffer{opacity:1}
-.uhr{font-size:96px;line-height:1;font-weight:500;color:var(--ad);margin:10px 0 6px;font-variant-numeric:tabular-nums}
-[data-film].spielt .ball{animation:el-ball 5.4s linear both}
-[data-film].spielt .tw-steht{animation:el-steht 5.4s linear both}
-[data-film].spielt .tw-fliegt{animation:el-fliegt 5.4s both}
-[data-film].spielt .treffer{animation:el-treffer 5.4s linear both}
-@keyframes el-ball{
- 0%,11.1%{transform:translate(350px,350px) scale(1)}
- 48.1%{transform:translate(262px,214px) scale(.8)}
- 85.2%{transform:translate(160px,104px) scale(.6)}
- 100%{transform:translate(78px,34px) scale(.5)}}
-@keyframes el-steht{0%,48.1%{opacity:1}53.7%,100%{opacity:0}}
-@keyframes el-fliegt{
- 0%,48.1%{opacity:0;transform:translate(120px,90px) rotate(40deg)}
- 50%{opacity:1;animation-timing-function:ease-out}
- 85.2%,100%{opacity:1;transform:none}}
-@keyframes el-treffer{0%,84%{opacity:0}86%{opacity:1}100%{opacity:1}}
-.tor .tw-fliegt{transform-box:view-box;transform-origin:290px 160px}
-.zahl{font-size:44px;line-height:1.25;color:#fff;margin:8px 0 0}
-.placemat{width:100%;max-width:420px;height:auto;display:block}
-.placemat text{font-family:inherit;font-size:22px;fill:var(--ink2)}
-.myth{display:grid;grid-template-columns:1fr 420px;gap:16px;align-items:center;margin:0 0 12px}
-.myth p{margin:0;font-size:25px;line-height:1.3}
-.myth .tally{gap:8px}
-.myth .tc{font-size:17px;padding:6px 4px 8px}
-.myth .tc .tn{font-size:30px}
-.stationen{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:8px 0 20px}
-.station{border:1.5px solid var(--line);border-top:6px solid var(--g);border-radius:12px;padding:12px 14px;background:#fff}
-.station b{display:block;font-size:24px;font-weight:500;color:var(--dk)}
-.station span{font-size:18px;line-height:1.3;color:var(--ink2)}
-.station svg{width:44px;height:44px;fill:none;stroke:var(--g);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.qrbox{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px;display:inline-block}
-.qrbox svg{display:block;width:200px;height:200px}
-.ichkann{margin:0;padding-left:30px;font-size:25px;line-height:1.5}
-.lf{font-size:30px;line-height:1.35;font-weight:500}
+/* Impulsfilm Elfmeter, 5,4 s: Fahrt über das Foto vom Schützen über den Ball zum Torwart. Grundzustand = ganzes Foto */
+.el-bild { -webkit-transform-origin: 0 0; transform-origin: 0 0; }
+.pr-film-an .el-bild { -webkit-animation: el-bild 5.4s ease-in-out both; animation: el-bild 5.4s ease-in-out both; }
+@-webkit-keyframes el-bild { 0%, 10% { -webkit-transform: translate(0, -226px) scale(2.2); } 38% { -webkit-transform: translate(-310px, -358px) scale(2.2); } 68%, 80% { -webkit-transform: translate(-625px, -622px) scale(2.2); } 100% { -webkit-transform: translate(0, 0) scale(1); } }
+@keyframes el-bild { 0%, 10% { transform: translate(0, -226px) scale(2.2); } 38% { transform: translate(-310px, -358px) scale(2.2); } 68%, 80% { transform: translate(-625px, -622px) scale(2.2); } 100% { transform: translate(0, 0) scale(1); } }
+.el-raster { display: grid; grid-template-columns: 820px minmax(0, 1fr); grid-gap: 36px; -webkit-align-items: center; align-items: center; }
+.el-uhr { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 92px; line-height: 1; color: var(--color-sonne); font-variant-numeric: tabular-nums; }
+.mythen { display: grid; grid-template-columns: minmax(0, 1fr) 500px; grid-gap: 14px 24px; -webkit-align-items: center; align-items: center; }
+.mythen p { margin: 0; font-size: 25px; line-height: 1.3; }
+.mythen .pr-strich { grid-gap: 10px; margin: 0; }
+.mythen .pr-strich-plus { min-height: 82px; padding: 8px 12px; font-size: 18px; }
+.mythen .pr-strich-plus b { font-size: 36px; }
+.mythen .pr-strich-minus { right: 0; top: 0; }
+.stationen { display: -webkit-flex; display: flex; list-style: none; margin: 0 0 20px; padding: 0; }
+.stationen li { -webkit-flex: 1; flex: 1; margin-left: 14px; background: var(--color-paper-2); font-size: 19px; line-height: 1.3; }
+.stationen li:first-child { margin-left: 0; }
+.stationen img, .stationen svg { display: block; width: 100%; height: 118px; object-fit: cover; background: #fff; }
+.stationen b { display: block; padding: 10px 12px 0; font-size: 22px; color: var(--color-ink); }
+.stationen span { display: block; padding: 0 12px 10px; }
+.ich-kann { margin: 0; padding-left: 34px; font-size: 25px; line-height: 1.6; }
+@media (prefers-reduced-motion: reduce) { .el-bild { -webkit-animation: none !important; animation: none !important; } }
 </style>
 </head>
-<body class="lp-pres" data-root="../../../../../" data-title="Nervensystem – Auftakt: Was leistet unser Nervensystem?" data-subject="Biologie" data-grade="Klasse 9">
-<noscript><p style="padding:1rem;font-size:1rem;background:#fff">Diese Präsentation braucht JavaScript. Bitte aktiviere es im Browser.</p></noscript>
-<div id="buehne">
-<div id="stage">
-
-<section class="slide">
-<p class="phase">Themenfeld 3.6 · Bau und Funktion des Nervensystems</p>
-<h1 class="k" style="font-size:60px;margin-top:140px">Unser Nervensystem</h1>
-<p class="lead">Biologie · Jahrgang 9 · Auftakt der Reihe</p>
-</section>
-
-<section class="slide" data-min="3">
-<p class="phase" data-ph="dn">Do Now · Vorwissen</p>
-<h1 class="k">Was kennst du schon?</h1>
-<span class="badge">3 Min. · allein · Heft</span>
-<div class="split" style="grid-template-columns:1fr 1.2fr;align-items:center">
-<svg class="koerper" viewBox="0 0 360 440" role="img" aria-label="Umriss eines Menschen von vorn mit drei Pfeilen. Pfeil A zeigt auf den Kopf, Pfeil B auf die Mitte des Rückens, Pfeil C auf den Arm.">
- <g fill="none" stroke="var(--ink2)" stroke-width="3">
-  <circle cx="160" cy="60" r="38"/>
-  <path d="M120 110 H200 L214 270 H106 Z"/>
-  <path d="M120 116 L70 250 M200 116 L250 250"/>
-  <path d="M120 270 L112 420 M200 270 L208 420"/>
- </g>
- <ellipse cx="160" cy="56" rx="24" ry="18" fill="var(--mint)" stroke="var(--g)" stroke-width="2.5"/>
- <rect x="155" y="96" width="10" height="170" rx="5" fill="var(--mint)" stroke="var(--g)" stroke-width="2.5"/>
- <path d="M196 140 L238 236" stroke="var(--g)" stroke-width="3" stroke-dasharray="7 5"/>
- <g stroke="var(--ink)" stroke-width="2.5" fill="var(--ink)">
-  <path d="M300 40 L190 54"/><path d="M190 54 l14 -9 l-2 15 z"/>
-  <path d="M40 200 L150 190"/><path d="M150 190 l-13 -7 l1 14 z"/>
-  <path d="M310 260 L226 210"/><path d="M226 210 l16 1 l-8 12 z"/>
- </g>
- <text x="306" y="48">A</text><text x="16" y="210">B</text><text x="316" y="272">C</text>
-</svg>
-<div>
-<p class="task"><span class="snr">1</span><span><b>Beschrifte</b> die Pfeile A, B und C in deinem Heft.</span></p>
-<div class="wort"><span>Ge-hirn</span><span>Rü-cken-mark</span><span>Nerv</span></div>
-<p class="tip" style="margin-top:20px">Du arbeitest allein und leise. Du darfst dir die Aufgabe vorlesen lassen.</p>
-<div style="margin-top:12px"><button class="b sec" data-zeige>Lösung prüfen</button></div>
-<div class="lsg-box" style="margin-top:12px"><div class="mint pad"><p>A Gehirn · B Rückenmark · C Nerv</p></div></div>
+<body class="pr-body pr-bio" data-speicher="praes-b9-ns-auftakt" data-root="../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Biologie, Klasse 9, Nervensystem</span></p><h1>Unser Nerven&shy;system</h1><p class="pr-lead">Auftakt der Reihe, Themenfeld 3.6</p></div><figure class="pr-titel-foto"><img src="../../../../../assets/garden/bilder/nervenzelle/ganz.webp" width="1920" height="1080" alt="Eine Nervenzelle mit violettem Zellkern und verzweigten Armen." loading="lazy" decoding="async"><figcaption>Eigenes 3D-Modell. Zellkörper nach einer echten Zelle aus dem menschlichen Gehirn (Daten: H01, Harvard und Google, CC BY 4.0). Axon stark verkürzt, Farben ausgedacht.</figcaption></figure></section>
+<section class="pr-folie" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, still, ins Heft</span></p><h2>Was kennst du schon?</h2><div class="pr-bild-raster"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Beschrifte</b> A, B und C in deinem Heft.</span></p><p class="pr-wort"><span>Ge-hirn</span><span>Rü-cken-mark</span><span>Nerv</span></p><p class="pr-tipp">Du arbeitest allein und leise. Du darfst dir die Aufgabe vorlesen lassen.</p><details class="pr-loesung"><summary>Lösung prüfen</summary><p>A Gehirn, B Rückenmark, C Nerv</p></details></div><figure class="pr-foto"><svg class="pr-grafik" viewBox="0 0 904 990" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Umriss eines Menschen mit Nervensystem. A zeigt in den Kopf, B auf die Mitte des Rückens, C auf den Arm."><image xlink:href="../../bilder/nervensystem.webp" href="../../bilder/nervensystem.webp" x="0" y="0" width="904" height="1504"/><path class="strich" d="M760 90 L520 130"/><circle cx="520" cy="130" r="5"/><circle class="nr" cx="760" cy="90" r="40"/><text class="nr-t" x="760" y="105.2" style="font-size:48.0px">A</text><path class="strich" d="M760 330 L462 470"/><circle cx="462" cy="470" r="5"/><circle class="nr" cx="760" cy="330" r="40"/><text class="nr-t" x="760" y="345.2" style="font-size:48.0px">B</text><path class="strich" d="M60 560 L226 760"/><circle cx="226" cy="760" r="5"/><circle class="nr" cx="60" cy="560" r="40"/><text class="nr-t" x="60" y="575.2" style="font-size:48.0px">C</text></svg><figcaption>Grafik: OpenStax, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:1201_Overview_of_Nervous_System.jpg" rel="noopener">Wikimedia Commons</a>, Beschriftung ersetzt</figcaption></figure></div></section>
+<section class="pr-folie pr-dunkel" aria-label="Impuls" data-film><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle, erst still schauen</span></p><h2>Elfmeter</h2><div class="el-raster"><div><svg class="pr-grafik" viewBox="0 0 994 559" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Foto: Elfmeter im Stadion, von hinter dem Tor gesehen. Der Schütze hat geschossen, der Ball fliegt, der Torwart springt schon."><g class="el-bild"><image xlink:href="../../bilder/elfmeter.webp" href="../../bilder/elfmeter.webp" x="0" y="0" width="994" height="559"/></g></svg></div><div><p class="pr-tipp">Das Foto zeigt einen Augenblick. Die Uhr läuft 10-mal langsamer.</p><p class="el-uhr"><span data-zaehler data-bis="0.4" data-stellen="2" data-dauer="4300">0,40</span> s</p><p class="pr-gross">Der Ball braucht etwa <b>0,4 Sekunden</b> bis ins Tor.</p><button type="button" class="knopf" data-film-neu>Noch einmal</button><p class="pr-nachweis" style="margin-top:16px">Foto: yoppy, CC BY 2.0, <a href="https://www.flickr.com/photos/spilt-milk/6042537118" rel="noopener">Flickr</a>, Gesichter unkenntlich gemacht</p></div></div></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was muss im Körper des Torwarts in dieser Zeit alles passieren?|Was davon merkt er bewusst, was nicht?|Was wollt ihr über euer Nervensystem herausfinden?">Was muss im Körper des Torwarts in dieser Zeit alles passieren?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie" aria-label="Erarbeitung 1"><p class="pr-phase"><span>Erarbeitung I</span><button type="button" class="pr-zeit" data-min="10" aria-label="10 Minuten. Antippen startet die Uhr.">10 Min.</button><span class="pr-form">zu viert, Placemat-Vorlage</span></p><h2>0,4 Sekunden im Tor</h2><div class="pr-bild-raster"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Notiere</b> in deinem Feld, was das Nervensystem des Torwarts in 0,4 Sekunden alles leistet.<span class="pr-niveau">●○○</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Formuliere</b> in deinem Feld eine Frage zum Nervensystem.<span class="pr-niveau">●●○</span></span></p><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Einigt euch</b> in der Mitte auf 5 Leistungen und 3 Fragen der Gruppe.</span></p><p class="pr-hilfe">Das Nervensystem sorgt dafür, dass … <br>Ich vermute, dass …, weil … (●●●)</p></div><div><svg class="pr-grafik" viewBox="0 0 420 300" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Placemat: vier Randfelder, eines für jede Person, und ein Feld in der Mitte für die Gruppe."><rect x="2" y="2" width="416" height="296" style="fill:#fff;stroke:var(--color-ink);stroke-width:3"/><path d="M2 2 L130 90 M418 2 L290 90 M2 298 L130 210 M418 298 L290 210" class="strich"/><rect x="130" y="90" width="160" height="120" style="fill:var(--color-paper-3);stroke:var(--color-ink);stroke-width:3"/><text x="210" y="145" text-anchor="middle" style="font-size:22px">Mitte:</text><text x="210" y="172" text-anchor="middle" style="font-size:22px">Gruppe</text><text x="210" y="52" text-anchor="middle" style="font-size:22px">Person 1</text><text x="356" y="157" text-anchor="middle" style="font-size:22px">Person 2</text><text x="210" y="264" text-anchor="middle" style="font-size:22px">Person 3</text><text x="65" y="157" text-anchor="middle" style="font-size:22px">Person 4</text></svg><p class="pr-hilfe" style="font-size:22px"><b>Hilfe:</b> Denke an Augen, Beine und Arme, Herz, Gehirn.</p></div></div></section>
+<section class="pr-folie" aria-label="Erarbeitung 2"><p class="pr-phase"><span>Erarbeitung II</span><button type="button" class="pr-zeit" data-min="10" aria-label="10 Minuten. Antippen startet die Uhr.">10 Min.</button><span class="pr-form">allein, dann alle, Begleitbogen 1 bis 3</span></p><h2>Stimmt das?</h2><p class="pr-auftrag pr-klein"><span class="pr-nr">1</span><span><b>Entscheide</b> bei jeder Aussage. <b>Begründe</b> eine Entscheidung.</span></p><div class="mythen"><p>1. „Wir nutzen nur 10 % unseres Gehirns.“</p><div class="pr-strich"><div class="pr-strich-feld"><button type="button" class="pr-strich-plus"><b>0</b><span>stimmt</span></button><button type="button" class="pr-strich-minus" aria-label="Einen Strich zurück bei stimmt">−</button></div><div class="pr-strich-feld"><button type="button" class="pr-strich-plus"><b>0</b><span>stimmt nicht</span></button><button type="button" class="pr-strich-minus" aria-label="Einen Strich zurück bei stimmt nicht">−</button></div><div class="pr-strich-feld"><button type="button" class="pr-strich-plus"><b>0</b><span>weiß nicht</span></button><button type="button" class="pr-strich-minus" aria-label="Einen Strich zurück bei weiß nicht">−</button></div></div><p>2. „Nerven sind dünne Röhren, durch die etwas fließt.“</p><div class="pr-strich"><div class="pr-strich-feld"><button type="button" class="pr-strich-plus"><b>0</b><span>stimmt</span></button><button type="button" class="pr-strich-minus" aria-label="Einen Strich zurück bei stimmt">−</button></div><div class="pr-strich-feld"><button type="button" class="pr-strich-plus"><b>0</b><span>stimmt nicht</span></button><button type="button" class="pr-strich-minus" aria-label="Einen Strich zurück bei stimmt nicht">−</button></div><div class="pr-strich-feld"><button type="button" class="pr-strich-plus"><b>0</b><span>weiß nicht</span></button><button type="button" class="pr-strich-minus" aria-label="Einen Strich zurück bei weiß nicht">−</button></div></div><p>3. „Bei einem Reflex ist das Gehirn nicht beteiligt.“</p><div class="pr-strich"><div class="pr-strich-feld"><button type="button" class="pr-strich-plus"><b>0</b><span>stimmt</span></button><button type="button" class="pr-strich-minus" aria-label="Einen Strich zurück bei stimmt">−</button></div><div class="pr-strich-feld"><button type="button" class="pr-strich-plus"><b>0</b><span>stimmt nicht</span></button><button type="button" class="pr-strich-minus" aria-label="Einen Strich zurück bei stimmt nicht">−</button></div><div class="pr-strich-feld"><button type="button" class="pr-strich-plus"><b>0</b><span>weiß nicht</span></button><button type="button" class="pr-strich-minus" aria-label="Einen Strich zurück bei weiß nicht">−</button></div></div><p>4. „Drogen verändern, wie Nervenzellen Signale weitergeben.“</p><div class="pr-strich"><div class="pr-strich-feld"><button type="button" class="pr-strich-plus"><b>0</b><span>stimmt</span></button><button type="button" class="pr-strich-minus" aria-label="Einen Strich zurück bei stimmt">−</button></div><div class="pr-strich-feld"><button type="button" class="pr-strich-plus"><b>0</b><span>stimmt nicht</span></button><button type="button" class="pr-strich-minus" aria-label="Einen Strich zurück bei stimmt nicht">−</button></div><div class="pr-strich-feld"><button type="button" class="pr-strich-plus"><b>0</b><span>weiß nicht</span></button><button type="button" class="pr-strich-minus" aria-label="Einen Strich zurück bei weiß nicht">−</button></div></div></div><p class="pr-tipp">Die Auflösung kommt später in der Reihe.</p></section>
+<section class="pr-folie" aria-label="Sicherung"><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="10" aria-label="10 Minuten. Antippen startet die Uhr.">10 Min.</button><span class="pr-form">Gruppe, dann alle</span></p><h2>Unsere Lernlandkarte</h2><ul class="stationen"><li><img src="../../bilder/iris.webp" width="909" height="768" alt="Iris und Pupille eines Auges, ganz nah" loading="lazy" decoding="async"><b>1 Sinne</b><span>Sinnesorgane, Reize</span></li><li><img src="../../../../../assets/garden/bilder/nervenzelle/ganz.webp" width="1920" height="1080" alt="Modell einer Nervenzelle" loading="lazy" decoding="async"><b>2 Nervenzelle</b><span>Bau, Mikroskopie, Synapse</span></li><li><svg class="pr-grafik" viewBox="0 780 904 520" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Nerven in Armen und Rumpf"><image xlink:href="../../bilder/nervensystem.webp" href="../../bilder/nervensystem.webp" x="0" y="0" width="904" height="1504"/></svg><b>3 Signalweg</b><span>Reiz, Reaktion, Reflex</span></li><li><svg class="pr-grafik" viewBox="300 30 330 190" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Gehirn im Kopf"><image xlink:href="../../bilder/nervensystem.webp" href="../../bilder/nervensystem.webp" x="0" y="0" width="904" height="1504"/></svg><b>4 Gehirn</b><span>Täuschungen, Lernen</span></li><li><img src="../../../../../assets/garden/bilder/synapse/modell.webp" width="1920" height="1080" alt="Modell einer Synapse" loading="lazy" decoding="async"><b>5 Sucht</b><span>Drogen, Vorbeugung</span></li></ul><div class="pr-qr-raster"><div><p class="pr-auftrag pr-klein"><span class="pr-nr">1</span><span><b>Ordne</b> eure drei Fragen und die vier Aussagen den Stationen zu.<span class="pr-niveau">●●○</span></span></p><p class="pr-auftrag pr-klein"><span class="pr-nr">2</span><span><b>Begründe</b> eine Zuordnung: An dieser Station beantworten wir die Frage, weil …<span class="pr-niveau">●●●</span></span></p><p class="pr-tipp">Fragen zu einem anderen Thema kommen in die Ecke „Später“. Tragt eure Fragen auf dem Begleitbogen in Aufgabe 4 ein.</p></div><div class="pr-qr-block"><div class="pr-qr" data-qr="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/lernlandkarte/" role="img" aria-label="QR-Code: Lernlandkarte"></div><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/lernlandkarte/" target="_blank" rel="noopener">Lernlandkarte</a></div></div></section>
+<section class="pr-folie" aria-label="Transfer"><p class="pr-phase"><span>Transfer</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">Blitzlicht</span></p><h2>Unter einer Sekunde</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Nenne</b> eine Situation aus deinem Alltag, in der dein Nervensystem in weniger als 1 Sekunde arbeitet.</span></p><p class="pr-wort"><span>Sport</span><span>Straße</span><span>Spiel</span><span>Küche</span></p><div style="width:500px"><figure class="pr-foto"><img src="../../bilder/herd.webp" width="964" height="660" alt="Ein Herd mit runden Kochplatten. Am Schalter leuchtet eine rote Lampe." loading="lazy" decoding="async"><figcaption>Foto: Jonas Smith, CC BY 2.0, <a href="https://www.flickr.com/photos/jonassmith/46178317" rel="noopener">Flickr</a></figcaption></figure></div></section>
+<section class="pr-folie" aria-label="Reflexion"><p class="pr-phase"><span>Reflexion</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">allein, Begleitbogen 5</span></p><h2>Was kann ich schon?</h2><p class="pr-leitfrage" data-leitfrage>Hier steht eure Frage aus dem Anfang der Stunde.</p><p class="pr-auftrag pr-klein"><span class="pr-nr">1</span><span><b>Schätze</b> dich bei jedem Satz ein: ●○○ noch nicht, ●●○ teilweise, ●●● sicher.</span></p><ol class="ich-kann"><li>Ich kann Sinnesorgane ihren Reizen <b>zuordnen</b>.</li><li>Ich kann den Bau einer Nervenzelle <b>erklären</b>.</li><li>Ich kann den Weg vom Reiz zur Reaktion <b>beschreiben</b>.</li><li>Ich kann Reflex und Reaktion <b>unterscheiden</b>.</li><li>Ich kann <b>erklären</b>, wie ein Signal von Zelle zu Zelle kommt.</li><li>Ich kann <b>erklären</b>, wie Drogen im Gehirn wirken.</li></ol><p class="pr-tipp">Hausaufgabe, freiwillig: Beobachte dich in einer schnellen Situation. Notiere eine neue Frage.</p></section>
 </div>
-</div>
-</section>
-
-<section class="slide dark" data-min="2">
-<p class="phase" data-ph="im">Impuls</p>
-<h1 class="k">Elfmeter</h1>
-<div class="split" data-film style="grid-template-columns:1.5fr 1fr;align-items:center">
-<svg class="tor" viewBox="0 0 700 390" role="img" aria-label="Animation in Zeitlupe: Der Ball fliegt vom Elfmeterpunkt in die linke obere Ecke des Tors. Der Torwart springt und lenkt den Ball im letzten Moment mit den Fingerspitzen über die Latte. Eine Stoppuhr zählt bis 0,40 Sekunden.">
- <g stroke="rgba(255,255,255,.25)" stroke-width="1.5">
-  <path d="M90 60 V280 M140 60 V280 M190 60 V280 M240 60 V280 M290 60 V280 M340 60 V280 M390 60 V280 M440 60 V280 M490 60 V280 M540 60 V280 M590 60 V280"/>
-  <path d="M60 100 H640 M60 140 H640 M60 180 H640 M60 220 H640 M60 260 H640"/>
- </g>
- <path d="M60 280 V60 H640 V280" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
- <path d="M0 290 H700" stroke="rgba(255,255,255,.6)" stroke-width="3"/>
- <ellipse cx="350" cy="372" rx="16" ry="4" fill="rgba(255,255,255,.5)"/>
- <g class="tw-steht" fill="none" stroke="var(--ad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
-  <circle cx="350" cy="150" r="20" fill="var(--ad)"/>
-  <path d="M350 172 V230 M350 186 L290 150 M350 186 L410 150 M350 230 L320 285 M350 230 L380 285"/>
- </g>
- <g class="tw-fliegt"><g fill="none" stroke="var(--ad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
-  <circle cx="226" cy="152" r="20" fill="var(--ad)"/>
-  <path d="M252 140 L178 106 M252 140 L186 94 M248 152 L318 162 M318 162 L380 150 M318 162 L372 186"/>
- </g></g>
- <g class="treffer" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M150 86 l-10 -14 M140 104 l-18 -2 M160 82 l4 -18"/></g>
- <g class="ball"><circle r="22" fill="#fff"/><path d="M-12 -10 l12 -6 l12 6 l-4 13 h-16 z" fill="var(--dk)"/></g>
-</svg>
-<div>
-<p class="tip" style="color:#fff;margin:0">Zeitlupe: 10-mal langsamer</p>
-<p class="uhr" aria-hidden="true"><span data-zaehler data-bis="0.4" data-stellen="2" data-start="600" data-dauer="4000">0,40</span> s</p>
-<p class="zahl">Der Ball braucht etwa <b>0,4 Sekunden</b> bis ins Tor.</p>
-<button class="b sec" data-film-neu style="margin-top:22px">Noch einmal ansehen</button>
-</div>
-</div>
-</section>
-
-<section class="slide" data-min="3">
-<p class="phase" data-ph="im">Fragenentwicklung</p>
-<h1 class="k">Welche Fragen stellen sich euch?</h1>
-<span class="badge">3 Min. · Plenum</span>
-<div data-fragenfeld data-impulse="Was muss im Körper des Torwarts in dieser Zeit alles passieren?|Was davon merkt er bewusst, was nicht?|Was wollt ihr über euer Nervensystem herausfinden?"></div>
-</section>
-
-<section class="slide" data-min="10">
-<p class="phase" data-ph="er">Erarbeitung I</p>
-<h1 class="k">0,4 Sekunden im Tor</h1>
-<span class="badge">10 Min. · Placemat-Vorlage · 4er-Gruppe</span>
-<div class="split" style="grid-template-columns:1.5fr 1fr">
-<div>
-<p class="task"><span class="snr">1</span><span><b>Notiere</b> in deinem Feld, was das Nervensystem des Torwarts in 0,4 Sekunden alles leistet.</span><i class="lvl">●○○</i></p>
-<p class="task"><span class="snr">2</span><span><b>Formuliere</b> in deinem Feld eine Frage zum Nervensystem.</span><i class="lvl">●●○</i></p>
-<p class="task"><span class="snr">3</span><span><b>Einigt euch</b> in der Mitte auf 5 Leistungen und 3 Fragen der Gruppe.</span></p>
-<div class="shilfe">Satzstarter: Das Nervensystem sorgt dafür, dass … · Ich vermute, dass …, weil … (●●●)</div>
-</div>
-<div>
-<svg class="placemat" viewBox="0 0 420 300" role="img" aria-label="Placemat: ein Rechteck mit vier Randfeldern für jede Person und einem Feld in der Mitte für die Gruppe.">
- <rect x="2" y="2" width="416" height="296" rx="10" fill="#fff" stroke="var(--g)" stroke-width="3"/>
- <path d="M2 2 L130 90 M418 2 L290 90 M2 298 L130 210 M418 298 L290 210" stroke="var(--g)" stroke-width="3"/>
- <rect x="130" y="90" width="160" height="120" fill="var(--mint)" stroke="var(--g)" stroke-width="3"/>
- <text x="210" y="145" text-anchor="middle">Mitte:</text><text x="210" y="172" text-anchor="middle">Gruppe</text>
- <text x="210" y="50" text-anchor="middle">Person 1</text><text x="375" y="156" text-anchor="middle">P 2</text>
- <text x="210" y="262" text-anchor="middle">Person 3</text><text x="45" y="156" text-anchor="middle">P 4</text>
-</svg>
-<div class="shilfe" style="margin-top:12px;font-size:20px"><b>Hilfe</b><br>Denke an: Augen, Beine und Arme, Herz, Gehirn.</div>
-</div>
-</div>
-</section>
-
-<section class="slide" data-min="10">
-<p class="phase" data-ph="er">Erarbeitung II</p>
-<h1 class="k">Stimmt das?</h1>
-<span class="badge">10 Min. · Begleitbogen 1–3 · allein, dann Plenum</span>
-<p class="task s"><span class="snr">1</span><span><b>Entscheide</b> bei jeder Aussage: stimmt, stimmt nicht oder weiß nicht. <b>Begründe</b> eine Entscheidung.</span></p>
-<div class="myth"><p>1. „Wir nutzen nur 10 % unseres Gehirns.“</p>
-<div class="tally" data-strich><div class="tc"><span class="tn">0</span><span>stimmt</span><button class="tm" aria-label="Strich zurück">−</button></div><div class="tc"><span class="tn">0</span><span>stimmt nicht</span><button class="tm" aria-label="Strich zurück">−</button></div><div class="tc"><span class="tn">0</span><span>weiß nicht</span><button class="tm" aria-label="Strich zurück">−</button></div></div></div>
-<div class="myth"><p>2. „Nerven sind dünne Röhren, durch die etwas fließt.“</p>
-<div class="tally" data-strich><div class="tc"><span class="tn">0</span><span>stimmt</span><button class="tm" aria-label="Strich zurück">−</button></div><div class="tc"><span class="tn">0</span><span>stimmt nicht</span><button class="tm" aria-label="Strich zurück">−</button></div><div class="tc"><span class="tn">0</span><span>weiß nicht</span><button class="tm" aria-label="Strich zurück">−</button></div></div></div>
-<div class="myth"><p>3. „Bei einem Reflex ist das Gehirn nicht beteiligt.“</p>
-<div class="tally" data-strich><div class="tc"><span class="tn">0</span><span>stimmt</span><button class="tm" aria-label="Strich zurück">−</button></div><div class="tc"><span class="tn">0</span><span>stimmt nicht</span><button class="tm" aria-label="Strich zurück">−</button></div><div class="tc"><span class="tn">0</span><span>weiß nicht</span><button class="tm" aria-label="Strich zurück">−</button></div></div></div>
-<div class="myth"><p>4. „Drogen verändern, wie Nervenzellen Signale weitergeben.“</p>
-<div class="tally" data-strich><div class="tc"><span class="tn">0</span><span>stimmt</span><button class="tm" aria-label="Strich zurück">−</button></div><div class="tc"><span class="tn">0</span><span>stimmt nicht</span><button class="tm" aria-label="Strich zurück">−</button></div><div class="tc"><span class="tn">0</span><span>weiß nicht</span><button class="tm" aria-label="Strich zurück">−</button></div></div></div>
-<p class="tip">Die Auflösung kommt später in der Reihe.</p>
-</section>
-
-<section class="slide" data-min="10">
-<p class="phase" data-ph="si">Sicherung</p>
-<h1 class="k">Unsere Lernlandkarte</h1>
-<span class="badge">10 Min. · Gruppe, dann Plenum</span>
-<div class="stationen">
- <div class="station"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 20 Q20 5 37 20 Q20 35 3 20 Z"/><circle cx="20" cy="20" r="6"/></svg><b>1 Sinne</b><span>Sinnesorgane, Reize</span></div>
- <div class="station"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="11" cy="20" r="6"/><path d="M17 20 H34 M34 20 L38 16 M34 20 L38 24 M7 15 L3 9 M7 25 L3 31 M11 14 L11 7"/></svg><b>2 Nervenzelle</b><span>Bau, Mikroskopie, Synapse</span></div>
- <div class="station"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="7" cy="30" r="3.5"/><circle cx="33" cy="10" r="3.5"/><path d="M10 28 C18 26 14 14 22 12 L29 11 M25 7 L29 11 L25 15"/></svg><b>3 Signalweg</b><span>Reiz, Reaktion, Reflex</span></div>
- <div class="station"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8 C13 4 5 9 6 16 C3 20 5 27 10 28 C12 33 18 33 20 30 C22 33 28 33 30 28 C35 27 37 20 34 16 C35 9 27 4 20 8 Z M20 8 V30"/></svg><b>4 Gehirn</b><span>Täuschungen, Lernen</span></div>
- <div class="station"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="14" width="30" height="12" rx="6" transform="rotate(-35 20 20)"/><path d="M16 26 L24 14"/></svg><b>5 Sucht</b><span>Drogen, Vorbeugung</span></div>
-</div>
-<div class="split" style="grid-template-columns:1.6fr 1fr;align-items:center">
-<div>
-<p class="task"><span class="snr">1</span><span><b>Ordne</b> eure drei Fragen und die vier Aussagen den Stationen zu.</span><i class="lvl">●●○</i></p>
-<p class="task"><span class="snr">2</span><span><b>Begründe</b> eine Zuordnung: An dieser Station beantworten wir die Frage, weil …</span><i class="lvl">●●●</i></p>
-<p class="tip">Fragen zu einem anderen Thema kommen in die Ecke „Später“. Tragt eure Fragen auf dem Begleitbogen in Aufgabe 4 ein.</p>
-<a class="b" style="display:inline-block;margin-top:14px" href="../../lernlandkarte/" target="_blank" rel="noopener">Lernlandkarte öffnen</a>
-</div>
-<div style="text-align:center">
-<div class="qrbox" id="qr-llk" role="img" aria-label="QR-Code zur Lernlandkarte im Portal"></div>
-<p class="tip" style="margin-top:6px">Lernlandkarte im Portal</p>
-</div>
-</div>
-</section>
-
-<section class="slide" data-min="3">
-<p class="phase" data-ph="er">Transfer</p>
-<h1 class="k">Unter einer Sekunde</h1>
-<span class="badge">3 Min. · Blitzlicht</span>
-<p class="task big"><span class="snr">1</span><span><b>Nenne</b> eine Situation aus deinem Alltag, in der dein Nervensystem in weniger als 1 Sekunde arbeitet.</span></p>
-<div class="wort"><span>Sport</span><span>Straße</span><span>Spiel</span><span>Küche</span></div>
-</section>
-
-<section class="slide" data-min="4">
-<p class="phase" data-ph="re">Reflexion</p>
-<h1 class="k">Was kann ich schon?</h1>
-<span class="badge">4 Min. · allein</span>
-<div class="mint pad"><p class="lf" data-leitfrage></p></div>
-<div class="split" style="grid-template-columns:1.6fr 1fr;align-items:start">
-<div>
-<p class="task s"><span class="snr">1</span><span><b>Schätze</b> dich bei jedem Satz ein: ●○○ noch nicht, ●●○ teilweise, ●●● sicher.</span></p>
-<ol class="ichkann">
-<li>Ich kann Sinnesorgane ihren Reizen zuordnen.</li>
-<li>Ich kann den Bau einer Nervenzelle erklären.</li>
-<li>Ich kann den Weg vom Reiz zur Reaktion beschreiben.</li>
-<li>Ich kann Reflex und Reaktion unterscheiden.</li>
-<li>Ich kann erklären, wie ein Signal von Zelle zu Zelle kommt.</li>
-<li>Ich kann erklären, wie Drogen im Gehirn wirken.</li>
-</ol>
-</div>
-<div class="shilfe" style="font-size:21px">Auf dem Begleitbogen (Aufgabe 5, Spalte „Vorher“) oder in der Lernlandkarte. Am Ende der Reihe schätzt du dich noch einmal ein.</div>
-</div>
-<p class="tip" style="margin-top:10px">Hausaufgabe (freiwillig): Beobachte dich in einer schnellen Situation. Notiere eine neue Frage.</p>
-</section>
-
-<div id="nummer"></div>
-<div id="nav"><i></i></div>
-<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
-</div>
-</div>
-
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../assets/garden/praes.js" defer></script>
 <script type="application/json" id="lp-spiel-daten">
 {
  "titel": "Unser Nervensystem",
@@ -261,18 +76,7 @@
  "spiele": ["memory", "quiz", "zuordnen"]
 }
 </script>
-<script src="../../../../../assets/js/qrcode.js"></script>
-<script>
-(function () {
-  var ziel = document.getElementById("qr-llk"); if (!ziel || typeof qrcode !== "function" || !/^https?:/.test(location.protocol)) return;
-  try {
-    var url = new URL("../../lernlandkarte/", location.href).href, q = qrcode(0, "M"); q.addData(url); q.make();
-    ziel.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
-  } catch (e) { /* ohne QR-Code bleibt der Knopf */ }
-})();
-</script>
-<script src="../../../../../assets/js/stunde.js" defer></script>
-<script src="../../../../../assets/js/impulsfilm.js" defer></script>
-<script src="../../../../../assets/js/praesentation.js" defer></script>
+<script src="../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../assets/garden/praes-extra.js" defer></script>
 </body>
 </html>

@@ -1,154 +1,61 @@
-<!doctype html>
-<!-- Gestaltung nach dem Skill "unslop" von Damir Sokolovsky (@heydamir), CC BY 4.0, https://github.com/heydamir/unslop -->
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../../../assets/favicon/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../../../../assets/favicon/apple-touch-icon.png">
-<title>Nervensystem – Sinnesleistungen auswerten</title>
-<meta name="description" content="Biologie Klasse 9, Themenfeld 3.6: Pflichtexperiment Sinnesleistungen auswerten. Do Now, Klassentabelle, Fragenentwicklung, Infokarten, Gruppenpuzzle, Braille, Daumen-Abfrage.">
-<link rel="stylesheet" href="../../../../../assets/css/material.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation-design.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation.css">
-<link rel="stylesheet" href="../../../../../assets/css/stunde.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinnesleistungen auswerten (Bio 9)</title>
+<meta name="description" content="Präsentation Biologie Klasse 9: Messwerte der drei Stationen erklären.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-werkzeuge.css">
 <link rel="stylesheet" href="../../../../../assets/css/messen.css">
-<script src="../../../../../assets/js/prefs.js"></script>
-<script src="../../../../../assets/js/material.js" defer></script>
+<link rel="stylesheet" href="../../../../../assets/garden/praes-lernen.css">
+<script src="../../../../../assets/garden/garden.js"></script>
 <style>
-.lf{font-size:30px;line-height:1.35;font-weight:500}
-.qrbox{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px;display:inline-block}
-.qrbox svg{display:block;width:190px;height:190px}
-.tab{width:100%;border-collapse:collapse;font-size:22px}
-.tab th,.tab td{border:1.5px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
-.abb{display:block;width:100%;height:auto}
-.abb text{font-family:inherit;fill:var(--ink)}
-.drei{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:8px 0 12px}
-.drei>div{border:1.5px solid var(--line);border-top:6px solid var(--g);border-radius:12px;padding:12px 14px;background:#fff}
-.drei b{display:block;font-size:24px;font-weight:500;color:var(--dk);margin-bottom:4px}
-.drei p{margin:6px 0 0;font-size:18px;line-height:1.3}
-#ktab .tab{font-size:20px;margin-bottom:10px}
-#ktab h3{font-size:20px;margin:6px 0 4px;font-weight:500}
-.ktab-wrap{max-height:430px;overflow:auto}
-/* Regler Zwei Spitzen: Felder der Tastsinneszellen, zwei Zirkelspitzen */
-.zp-feld{fill:#fff;stroke:var(--ink3);stroke-width:1.5}
-.zp-feld.an{fill:var(--mint);stroke:var(--g);stroke-width:3}
-.zp-zelle{fill:var(--ink3)}
+.sa-raster { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-gap: 36px; -webkit-align-items: start; align-items: start; }
+.sa-raster blockquote { margin: 0; padding: 28px; background: var(--color-paper-3); font-family: var(--font-display); font-weight: 600; font-size: 34px; line-height: 1.3; color: var(--color-ink); }
+.sa-tabelle { max-height: 480px; overflow: auto; font-size: 24px; line-height: 1.4; }
+.sa-tabelle h3 { margin: 6px 0 2px; font-size: 24px; }
+.sa-tabelle .pr-tab { margin-bottom: 12px; }
+.sa-drei { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 22px; margin-bottom: 18px; }
+.sa-drei > div { background: var(--color-paper-2); font-size: 21px; line-height: 1.35; }
+.sa-drei img, .sa-drei svg { display: block; width: 100%; height: 158px; object-fit: cover; background: #fff; }
+.sa-drei h3 { margin: 12px 16px 4px; font-size: 27px; }
+.sa-drei p { margin: 0 16px 14px; font-size: 21px; line-height: 1.35; }
+.sa-braille img { height: 190px; object-fit: cover; }
+.zp-haut { fill: #F0C4A8; }
+.zp-feld { fill: #F7DCC8; stroke: #9B6044; stroke-width: 1.5; }
+.zp-feld.an { fill: #F0B429; stroke: #8A4A1E; stroke-width: 3; }
+.zp-zelle { fill: #6B3A22; }
+.zp-spitzen path { fill: #54605C; stroke: #2E3936; stroke-width: 1.5; }
 </style>
 </head>
-<body class="lp-pres" data-root="../../../../../" data-title="Nervensystem – Sinnesleistungen auswerten" data-subject="Biologie" data-grade="Klasse 9">
-<noscript><p style="padding:1rem;font-size:1rem;background:#fff">Diese Präsentation braucht JavaScript. Bitte aktiviere es im Browser.</p></noscript>
-<div id="buehne">
-<div id="stage">
-<section class="slide">
-<p class="phase">Themenfeld 3.6 · Bau und Funktion des Nervensystems</p>
-<h1 class="k" style="font-size:60px;margin-top:140px">Sinnesleistungen auswerten</h1>
-<p class="lead">Biologie · Jahrgang 9 · Pflichtexperiment</p>
-</section>
-
-<section class="slide" data-min="3">
-<p class="phase" data-ph="dn">Do Now · Wiederholung</p>
-<h1 class="k">Nur eine Spitze?</h1>
-<span class="badge">3 Min. · allein · Heft</span>
-<p class="task big"><span class="snr">1</span><span><b>Erkläre</b> in einem Satz, warum an Station B manchmal nur eine Spitze aufgesetzt wurde.</span></p>
-<div class="wort"><span>Kon-trol-le</span><span>ra-ten</span><span>Ver-suchs-per-son</span></div>
-<p class="tip" style="margin-top:20px">Du arbeitest allein und leise. Du darfst dir die Aufgabe vorlesen lassen.</p>
-</section>
-<section class="slide" data-film data-folge data-min="3">
-<p class="phase" data-ph="im">Impuls</p>
-<h1 class="k">Unsere Messwerte</h1>
-<div class="split" style="grid-template-columns:1.5fr 1fr;align-items:start">
-<div class="ktab-wrap"><div id="ktab"><p class="lead s">Hier erscheint die Klassentabelle aus der letzten Stunde, wenn sie auf diesem Gerät gespeichert ist. Sonst: Tabelle an der Tafel oder <a href="../../sinnes-stationen/stationen/#klasse" target="_blank" rel="noopener">Klassentabelle öffnen</a>.</p></div></div>
-<div class="mint pad"><p style="font-size:30px;line-height:1.35;margin:0">„Ich höre den Ton bei 15.000 Hz nicht mehr.“</p></div>
+<body class="pr-body pr-bio" data-speicher="praes-b9-ns-sinnes-auswertung" data-root="../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Biologie, Klasse 9, Nervensystem</span></p><h1>Sinnes&shy;leistungen auswerten</h1><p class="pr-lead">Pflichtexperiment</p></div><figure class="pr-titel-foto"><img src="../../bilder/cochlea.webp" width="900" height="900" alt="Hörschnecke einer Maus im Mikroskop, grün leuchtend, mit Reihen von Hörsinneszellen." loading="lazy" decoding="async"><figcaption>Hörschnecke mit Reihen von Hörsinneszellen. Foto: eLife, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:Cochlea_showing_hair_cells_(18598699365).jpg" rel="noopener">Wikimedia Commons</a></figcaption></figure></section>
+<section class="pr-folie" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, still, ins Heft</span></p><h2>Nur eine Spitze?</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Erkläre</b> in einem Satz, warum an Station B manchmal nur eine Spitze aufgesetzt wurde.</span></p><p class="pr-wort"><span>Kon-trol-le</span><span>ra-ten</span><span>Ver-suchs-per-son</span></p><p class="pr-tipp">Du arbeitest allein und leise. Du darfst dir die Aufgabe vorlesen lassen.</p></section>
+<section class="pr-folie" aria-label="Impuls"><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle, erst still schauen</span></p><h2>Unsere Messwerte</h2><div class="sa-raster"><div class="sa-tabelle" id="ktab"><p>Hier erscheint die Klassentabelle aus der letzten Stunde, wenn sie auf diesem Gerät gespeichert ist.</p><p>Sonst: Tabelle an der Tafel oder <a href="../../sinnes-stationen/stationen/#klasse" target="_blank" rel="noopener">Klassentabelle öffnen</a>.</p></div><blockquote>„Ich höre den Ton bei 15.000 Hz nicht mehr.“</blockquote></div></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was fällt euch auf?|Welcher Wert passt nicht ins Bild?|Welche Frage stellt sich euch?">Was fällt euch auf?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie" aria-label="Erarbeitung 1"><p class="pr-phase"><span>Erarbeitung I</span><button type="button" class="pr-zeit" data-min="12" aria-label="12 Minuten. Antippen startet die Uhr.">12 Min.</button><span class="pr-form">Stationsgruppe, Infokarte</span></p><h2>Warum messen wir das?</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Lies</b> die Infokarte deiner Station. Markiere pro Satz höchstens ein bis zwei Schlüsselwörter.</span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Beschreibe</b> euer Ergebnis mit den Werten aus dem Planungsbogen.<span class="pr-niveau">●○○</span></span></p><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Erkläre</b> euer Ergebnis mit der Infokarte. Nutze das Wort Sinneszellen.<span class="pr-niveau">●●○</span></span></p><p class="pr-auftrag"><span class="pr-nr">4</span><span><b>Erläutere</b> einen Messfehler an eurer Station.<span class="pr-niveau">●●○</span></span></p><p class="pr-auftrag"><span class="pr-nr">5</span><span><b>Beurteile</b>, ob eure Hypothese bestätigt ist. Deute einen Ausreißer.<span class="pr-niveau">●●●</span></span></p><p class="pr-hilfe" style="font-size:23px">Ein Messfehler war … Dadurch ist der Wert zu hoch / zu niedrig, weil …<br>Ihr dürft euch die Infokarte vorlesen lassen.</p></section>
+<section class="pr-folie" aria-label="Erarbeitung 2"><p class="pr-phase"><span>Erarbeitung II</span><button type="button" class="pr-zeit" data-min="11" aria-label="11 Minuten. Antippen startet die Uhr.">11 Min.</button><span class="pr-form">gemischte Gruppen A, B, C</span></p><h2>Erklärt euch die Stationen</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Erkläre</b> den anderen dein Stationsergebnis in 2 Minuten: Ergebnis, Erklärung, Messfehler.</span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Notiere</b> die Ergebnisse der anderen Stationen im Notizraster.<span class="pr-niveau">●○○</span></span></p><p class="pr-hilfe">Reihenfolge: A, dann B, dann C. Wer zuhört, darf nachfragen.</p></section>
+<section class="pr-folie" aria-label="Sicherung" data-aufbau data-einfach><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="7" aria-label="7 Minuten. Antippen startet die Uhr.">7 Min.</button><span class="pr-form">alle</span></p><h2>Was erklärt unsere Messwerte?</h2><div class="sa-drei"><div class="pr-schritt" data-s="1"><img src="../../bilder/augenhintergrund.webp" width="900" height="900" alt="Netzhaut mit hellem Fleck, dort verlässt der Sehnerv das Auge" loading="lazy" decoding="async"><h3>A Blinder Fleck</h3><p>Wo der Sehnerv das Auge verlässt, liegen keine Lichtsinneszellen. Das Gehirn füllt die Lücke.</p></div><div class="pr-schritt" data-s="2"><svg class="pr-grafik" viewBox="0 0 400 200" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Hautschnitt: In der Fingerkuppe liegen fünf Tastsinneszellen dicht nebeneinander, im Nacken nur zwei weit auseinander."><rect x="6" y="44" width="184" height="146" style="fill:#F4D3BD"/><path d="M6 46 Q98 38 190 46 V104 L190 104 L182 104 Q170 78 158 104 L146 104 Q134 78 122 104 L110 104 Q98 78 86 104 L74 104 Q62 78 50 104 L38 104 Q26 78 14 104 H6Z" style="fill:#D99A78"/><path d="M26 114 Q26 150 98 184" style="fill:none;stroke:#D9A21B;stroke-width:3.5"/><ellipse cx="26" cy="106" rx="6" ry="10" style="fill:#A8452E"/><path d="M22 102 h9 M22 107 h9 M22 112 h9" style="stroke:#F2CDB5;stroke-width:1.5"/><path d="M62 114 Q62 150 98 184" style="fill:none;stroke:#D9A21B;stroke-width:3.5"/><ellipse cx="62" cy="106" rx="6" ry="10" style="fill:#A8452E"/><path d="M58 102 h9 M58 107 h9 M58 112 h9" style="stroke:#F2CDB5;stroke-width:1.5"/><path d="M98 114 Q98 150 98 184" style="fill:none;stroke:#D9A21B;stroke-width:3.5"/><ellipse cx="98" cy="106" rx="6" ry="10" style="fill:#A8452E"/><path d="M94 102 h9 M94 107 h9 M94 112 h9" style="stroke:#F2CDB5;stroke-width:1.5"/><path d="M134 114 Q134 150 98 184" style="fill:none;stroke:#D9A21B;stroke-width:3.5"/><ellipse cx="134" cy="106" rx="6" ry="10" style="fill:#A8452E"/><path d="M130 102 h9 M130 107 h9 M130 112 h9" style="stroke:#F2CDB5;stroke-width:1.5"/><path d="M170 114 Q170 150 98 184" style="fill:none;stroke:#D9A21B;stroke-width:3.5"/><ellipse cx="170" cy="106" rx="6" ry="10" style="fill:#A8452E"/><path d="M166 102 h9 M166 107 h9 M166 112 h9" style="stroke:#F2CDB5;stroke-width:1.5"/><rect x="210" y="44" width="184" height="146" style="fill:#F4D3BD"/><path d="M210 46 Q302 38 394 46 V104 L394 104 L386 104 Q374 78 362 104 L350 104 Q338 78 326 104 L314 104 Q302 78 290 104 L278 104 Q266 78 254 104 L242 104 Q230 78 218 104 H210Z" style="fill:#D99A78"/><path d="M230 114 Q230 150 302 184" style="fill:none;stroke:#D9A21B;stroke-width:3.5"/><ellipse cx="230" cy="106" rx="6" ry="10" style="fill:#A8452E"/><path d="M226 102 h9 M226 107 h9 M226 112 h9" style="stroke:#F2CDB5;stroke-width:1.5"/><path d="M374 114 Q374 150 302 184" style="fill:none;stroke:#D9A21B;stroke-width:3.5"/><ellipse cx="374" cy="106" rx="6" ry="10" style="fill:#A8452E"/><path d="M370 102 h9 M370 107 h9 M370 112 h9" style="stroke:#F2CDB5;stroke-width:1.5"/><text x="98" y="30" class="fett" text-anchor="middle" style="font-size:22px">Fingerkuppe</text><text x="302" y="30" class="fett" text-anchor="middle" style="font-size:22px">Nacken</text></svg><h3>B Zwei Spitzen</h3><p>In der Fingerkuppe liegen die Tastsinneszellen dicht, im Nacken weit auseinander.</p></div><div class="pr-schritt" data-s="3"><img src="../../bilder/cochlea.webp" width="900" height="900" alt="Reihen von Hörsinneszellen in der Hörschnecke" loading="lazy" decoding="async"><h3>C Hörbereich</h3><p>Hörsinneszellen für hohe Töne gehen mit dem Alter und durch Lärm kaputt. Sie wachsen nicht nach.</p></div></div><p class="pr-merk pr-schritt" data-s="4">Wie empfindlich ein Sinnesorgan ist, hängt davon ab, wie viele Sinneszellen dort liegen und ob sie funktionieren.</p><p class="pr-nachweis">A: Foto: Mikael Häggström, CC0, <a href="https://commons.wikimedia.org/wiki/File:Fundus_photograph_of_normal_left_eye.jpg" rel="noopener">Wikimedia Commons</a>. C: Foto: eLife, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:Cochlea_showing_hair_cells_(18598699365).jpg" rel="noopener">Wikimedia Commons</a>. B: eigene Zeichnung, vereinfacht.</p></section>
+<section class="pr-folie" aria-label="Transfer"><p class="pr-phase"><span>Transfer</span><button type="button" class="pr-zeit" data-min="5" aria-label="5 Minuten. Antippen startet die Uhr.">5 Min.</button><span class="pr-form">allein, dann zu zweit</span></p><h2>Lesen mit den Fingern</h2><div class="pr-halb"><div><p class="pr-lead pr-klein-lead">Blinde Menschen lesen Braille mit der Fingerkuppe, nicht mit dem Handrücken.</p><p class="pr-auftrag pr-klein"><span class="pr-nr">1</span><span><b>Erkläre</b> das mit der Lage der Tastsinneszellen.<span class="pr-niveau">●●○</span></span></p><p class="pr-auftrag pr-klein"><span class="pr-nr">2</span><span><b>Erläutere</b>, was laute Musik über Kopfhörer für Station C bedeutet.<span class="pr-niveau">●●●</span></span></p><figure class="pr-foto sa-braille"><img src="../../bilder/braille.webp" width="363" height="489" alt="Seite mit Braille-Schrift: erhabene Punkte auf Papier" loading="lazy" decoding="async"><figcaption>Foto: Christophe Moustier, Attribution (Namensnennung), <a href="https://commons.wikimedia.org/wiki/File:DSC_4050-MR-Braille.jpg" rel="noopener">Wikimedia Commons</a></figcaption></figure></div><div data-vermuten><p class="vm-frage"><b>Vermute</b>: Braille-Punkte liegen 2,5 mm auseinander. Wo spürst du zwei Punkte?</p><div class="vm-wahl"><button type="button">Fingerkuppe</button><button type="button">Handrücken</button><button type="button">an beiden</button></div><div class="vm-pruefen" data-zweipunkt><div class="rg-knoepfe zp-stellen" style="margin-bottom:8px"><button type="button" class="b sec" data-d="2" aria-pressed="true">Fingerkuppe</button> <button type="button" class="b sec" data-d="10" aria-pressed="false">Handfläche</button> <button type="button" class="b sec" data-d="25" aria-pressed="false">Handrücken</button> <button type="button" class="b sec" data-d="35" aria-pressed="false">Unterarm</button></div><div class="rg-zeile"><label for="zp-a" style="min-width:0">Abstand</label><input type="range" id="zp-a" min="1" max="50" value="2.5" step="0.5"><output for="zp-a" id="zp-aus" style="min-width:90px">2,5 mm</output></div><svg class="rg-bild zp-bild" viewBox="0 0 640 96" role="img" aria-label="Modell der Haut"><defs><clipPath id="zp-rand"><rect x="0" y="0" width="640" height="96"/></clipPath></defs><rect class="zp-haut" x="0" y="44" width="640" height="52"/><g class="zp-felder" clip-path="url(#zp-rand)"></g><g class="zp-spitzen"></g></svg><p class="rg-erg" id="zp-erg" aria-live="polite">1 Feld getroffen: Du spürst 1 Spitze.</p><p class="rg-hinweis">Jedes Kästchen ist das Feld einer Tastsinneszelle. Die Werte sind gerundete Richtwerte.</p></div></div></div></section>
+<section class="pr-folie" aria-label="Reflexion"><p class="pr-phase"><span>Reflexion</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle</span></p><h2>Daumen-Abfrage</h2><p class="pr-leitfrage" data-leitfrage>Hier steht eure Frage aus dem Anfang der Stunde.</p><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Beurteile</b> mit dem Daumen: War unsere Messung zuverlässig? Nenne einen Grund.</span></p><p class="pr-tipp">Hausaufgabe: Vervollständige dein Versuchsprotokoll (Erklärung, Messfehler).</p></section>
 </div>
-</section>
-<section class="slide" data-min="2">
-<p class="phase" data-ph="im">Fragenentwicklung</p>
-<h1 class="k">Welche Fragen stellen sich euch?</h1>
-<span class="badge">2 Min. · Plenum</span>
-<div data-fragenfeld data-impulse="Was fällt euch auf?|Welcher Wert passt nicht ins Bild?|Welche Frage stellt sich euch?"></div>
-</section>
-<section class="slide" data-min="12">
-<p class="phase" data-ph="er">Erarbeitung I · Stammgruppe</p>
-<h1 class="k">Warum messen wir das?</h1>
-<span class="badge">12 Min. · Stationsgruppe · Infokarte</span>
-<p class="task"><span class="snr">1</span><span><b>Lies</b> die Infokarte deiner Station. Markiere pro Satz höchstens ein bis zwei Schlüsselwörter.</span></p>
-<p class="task"><span class="snr">2</span><span><b>Beschreibe</b> euer Ergebnis mit den Werten aus dem Planungsbogen.</span><i class="lvl">●○○</i></p>
-<p class="task"><span class="snr">3</span><span><b>Erkläre</b> euer Ergebnis mit der Infokarte. Nutze das Wort Sinneszellen.</span><i class="lvl">●●○</i></p>
-<p class="task"><span class="snr">4</span><span><b>Erläutere</b> einen Messfehler an eurer Station.</span><i class="lvl">●●○</i></p>
-<p class="task"><span class="snr">5</span><span><b>Beurteile</b>, ob eure Hypothese bestätigt ist. Deute einen Ausreißer.</span><i class="lvl">●●●</i></p>
-<div class="shilfe" style="font-size:20px">Ein Messfehler war … Dadurch ist der Wert zu hoch / zu niedrig, weil … · Ihr dürft euch die Infokarte vorlesen lassen.</div>
-</section>
-<section class="slide" data-min="11">
-<p class="phase" data-ph="er">Erarbeitung II · Gruppenpuzzle</p>
-<h1 class="k">Erklärt euch die Stationen</h1>
-<span class="badge">11 Min. · gemischte Gruppen A, B, C</span>
-<p class="task big"><span class="snr">1</span><span><b>Erkläre</b> den anderen dein Stationsergebnis in 2 Minuten: Ergebnis, Erklärung, Messfehler.</span></p>
-<p class="task"><span class="snr">2</span><span><b>Notiere</b> die Ergebnisse der anderen Stationen im Notizraster.</span><i class="lvl">●○○</i></p>
-<p class="tip">Reihenfolge: A, dann B, dann C. Wer zuhört, darf nachfragen.</p>
-</section>
-<section class="slide" data-min="7">
-<p class="phase" data-ph="si">Sicherung</p>
-<h1 class="k">Was erklärt unsere Messwerte?</h1>
-<span class="badge">7 Min. · Plenum</span>
-<div data-aufbau>
-<div class="drei">
- <div data-s="1"><b>A Blinder Fleck</b><p>Wo der Sehnerv das Auge verlässt, liegen keine Lichtsinneszellen. Das Gehirn füllt die Lücke.</p></div>
- <div data-s="2"><b>B Zwei Spitzen</b><p>In der Fingerkuppe liegen die Tastsinneszellen dicht, im Nacken weit auseinander.</p></div>
- <div data-s="3"><b>C Hörbereich</b><p>Hörsinneszellen für hohe Töne gehen mit dem Alter und durch Lärm kaputt. Sie wachsen nicht nach.</p></div>
-</div>
-<div class="merk" data-s="4">Wie empfindlich ein Sinnesorgan ist, hängt davon ab, wie viele Sinneszellen dort liegen und ob sie funktionieren.</div>
-</div>
-<p class="tip" style="margin-top:10px">Messfehler sammeln wir an der Tafel.</p>
-</section>
-<section class="slide" data-min="5">
-<p class="phase" data-ph="er">Transfer</p>
-<h1 class="k">Lesen mit den Fingern</h1>
-<span class="badge">5 Min. · allein, dann Partner</span>
-<div class="split" style="grid-template-columns:1fr 1.25fr;gap:28px">
-<div>
-<p class="lead s" style="margin-bottom:12px">Blinde Menschen lesen Braille mit der Fingerkuppe, nicht mit dem Handrücken.</p>
-<p class="task"><span class="snr">1</span><span><b>Erkläre</b> das mit der Lage der Tastsinneszellen.</span><i class="lvl">●●○</i></p>
-<p class="task"><span class="snr">2</span><span><b>Erläutere</b>, was laute Musik über Kopfhörer für Station C bedeutet.</span><i class="lvl">●●●</i></p>
-<svg viewBox="0 0 300 100" style="display:block;width:100%;max-width:220px;height:auto;margin-top:12px" role="img" aria-label="Braille-Schrift: erhabene Punkte in Gruppen zu sechs Feldern">
- <g fill="var(--g)"><circle cx="20" cy="20" r="8"/><circle cx="20" cy="50" r="8"/><circle cx="44" cy="20" r="8"/><circle cx="120" cy="20" r="8"/><circle cx="144" cy="50" r="8"/><circle cx="120" cy="80" r="8"/><circle cx="220" cy="20" r="8"/><circle cx="244" cy="20" r="8"/><circle cx="244" cy="50" r="8"/><circle cx="220" cy="80" r="8"/></g>
- <g fill="none" stroke="var(--line)" stroke-width="2"><circle cx="44" cy="50" r="8"/><circle cx="20" cy="80" r="8"/><circle cx="44" cy="80" r="8"/><circle cx="144" cy="20" r="8"/><circle cx="120" cy="50" r="8"/><circle cx="144" cy="80" r="8"/><circle cx="220" cy="50" r="8"/><circle cx="244" cy="80" r="8"/></g>
-</svg>
-<p class="rg-hinweis" style="margin-top:12px">Zum Modell rechts: Jedes Kästchen ist das Feld einer Tastsinneszelle. Die Werte sind gerundete Richtwerte.</p>
-</div>
-<div data-vermuten>
-<p class="vm-frage"><b>Vermute</b>: Braille-Punkte liegen 2,5 mm auseinander. Wo spürst du zwei Punkte?</p>
-<div class="vm-wahl"><button>Fingerkuppe</button><button>Handrücken</button><button>an beiden</button></div>
-<div class="vm-pruefen" data-zweipunkt>
-<div class="rg-knoepfe zp-stellen" style="margin-bottom:4px"><button type="button" class="b sec s" data-d="2" aria-pressed="true">Fingerkuppe</button><button type="button" class="b sec s" data-d="10" aria-pressed="false">Handfläche</button><button type="button" class="b sec s" data-d="25" aria-pressed="false">Handrücken</button><button type="button" class="b sec s" data-d="35" aria-pressed="false">Unterarm</button></div>
-<div class="rg-zeile"><label for="zp-a" style="min-width:0">Abstand</label><input type="range" id="zp-a" min="1" max="50" value="2.5" step="0.5"><output for="zp-a" id="zp-aus" style="min-width:90px">2,5 mm</output></div>
-<svg class="rg-bild zp-bild" viewBox="0 0 640 96" role="img" aria-label="Modell der Haut">
- <defs><clipPath id="zp-rand"><rect x="0" y="0" width="640" height="96"/></clipPath></defs>
- <rect x="0" y="44" width="640" height="52" fill="var(--tint)"/>
- <g class="zp-felder" clip-path="url(#zp-rand)"></g>
- <g class="zp-spitzen" fill="var(--dk)"></g>
-</svg>
-<p class="rg-erg" id="zp-erg" aria-live="polite">1 Feld getroffen: Du spürst 1 Spitze.</p>
-</div>
-</div>
-</div>
-</section>
-<section class="slide" data-min="2">
-<p class="phase" data-ph="re">Reflexion</p>
-<h1 class="k">Daumen-Abfrage</h1>
-<span class="badge">2 Min. · Plenum</span>
-<div class="mint pad"><p class="lf" data-leitfrage></p></div>
-<p class="task big"><span class="snr">1</span><span><b>Beurteile</b> mit dem Daumen: War unsere Messung zuverlässig? Nenne einen Grund.</span></p>
-<p class="tip">Hausaufgabe: Vervollständige dein Versuchsprotokoll (Erklärung, Messfehler).</p>
-</section>
-<div id="nummer"></div>
-<div id="nav"><i></i></div>
-<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
-</div>
-</div>
-
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../assets/garden/praes.js" defer></script>
+<script src="../../../../../assets/js/messen.js" defer></script>
 <script type="application/json" id="lp-spiel-daten">
 {
  "titel": "Sinnesleistungen auswerten",
@@ -166,6 +73,8 @@
  "spiele": ["memory", "quiz", "zuordnen"]
 }
 </script>
+<script src="../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../assets/garden/praes-extra.js" defer></script>
 <script>
 (function () {
   var ziel = document.getElementById("ktab"); if (!ziel) return;
@@ -178,7 +87,7 @@
   ["A", "B", "C"].forEach(function (st) {
     if (!gruppen[st].length) return;
     var h = document.createElement("h3"); h.textContent = titel[st]; ziel.appendChild(h);
-    var t = document.createElement("table"); t.className = "tab";
+    var t = document.createElement("table"); t.className = "pr-tab";
     gruppen[st].forEach(function (g) { var tr = t.insertRow(); tr.insertCell().textContent = g[0]; tr.insertCell().textContent = g[1]; });
     ziel.appendChild(t);
   });
@@ -216,9 +125,5 @@
   setzen();
 })();
 </script>
-<script src="../../../../../assets/js/stunde.js" defer></script>
-<script src="../../../../../assets/js/impulsfilm.js" defer></script>
-<script src="../../../../../assets/js/messen.js" defer></script>
-<script src="../../../../../assets/js/praesentation.js" defer></script>
 </body>
 </html>

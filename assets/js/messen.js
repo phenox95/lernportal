@@ -48,8 +48,8 @@
   }
   /* Ruft fn(false), sobald die Folie des Elements nicht mehr gezeigt wird */
   function beiFolienwechsel(root, fn) {
-    var folie = root.closest(".slide"); if (!folie || !window.MutationObserver) return;
-    new MutationObserver(function () { if (!folie.classList.contains("on")) fn(false); }).observe(folie, { attributes: true, attributeFilter: ["class"] });
+    var folie = root.closest(".slide, .pr-folie"); if (!folie || !window.MutationObserver) return;
+    new MutationObserver(function () { if (!folie.classList.contains("on") && !folie.classList.contains("an")) fn(false); }).observe(folie, { attributes: true, attributeFilter: ["class"] });
   }
 
   /* ---------- 1) Vermuten, dann prüfen ---------- */

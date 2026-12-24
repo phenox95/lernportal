@@ -1,211 +1,67 @@
-<!doctype html>
-<!-- Gestaltung nach dem Skill "unslop" von Damir Sokolovsky (@heydamir), CC BY 4.0, https://github.com/heydamir/unslop -->
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../../../assets/favicon/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../../../../assets/favicon/apple-touch-icon.png">
-<title>Nervensystem – Sinnesorgane und Reizarten</title>
-<meta name="description" content="Biologie Klasse 9, Themenfeld 3.6: Sinnesorgane und Reizarten. Do Now, Dosen-Impuls, Fragenentwicklung, Zuordnen, Sinneszelle, Hundepfeife mit Regler (erst vermuten, dann prüfen), Exit-Ticket.">
-<link rel="stylesheet" href="../../../../../assets/css/material.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation-design.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation.css">
-<link rel="stylesheet" href="../../../../../assets/css/stunde.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinnesorgane und Reizarten (Bio 9)</title>
+<meta name="description" content="Präsentation Biologie Klasse 9: Sinnesorgane, Reizarten und Sinneszellen.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-werkzeuge.css">
 <link rel="stylesheet" href="../../../../../assets/css/messen.css">
-<script src="../../../../../assets/js/prefs.js"></script>
-<script src="../../../../../assets/js/material.js" defer></script>
+<link rel="stylesheet" href="../../../../../assets/garden/praes-lernen.css">
+<script src="../../../../../assets/garden/garden.js"></script>
 <style>
-.lf{font-size:30px;line-height:1.35;font-weight:500}
-.qrbox{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px;display:inline-block}
-.qrbox svg{display:block;width:190px;height:190px}
-.tab{width:100%;border-collapse:collapse;font-size:22px}
-.tab th,.tab td{border:1.5px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
-.abb{display:block;width:100%;height:auto}
-.abb text{font-family:inherit;fill:var(--ink)}
-
-/* Impulsfilm Dose: wackelt dreimal, dazu Klang-Bögen. Grundzustand = ruhige Dose mit Bögen */
-.abb .dose{transform-box:fill-box;transform-origin:50% 100%}
-[data-film].spielt .dose{animation:do-wackeln 3.6s ease-in-out both}
-[data-film].spielt .klang{animation:do-klang 3.6s linear both}
-@keyframes do-wackeln{0%,8%,30%,38%,60%,68%,90%,100%{transform:none}11%,41%,71%{transform:rotate(-7deg)}15%,45%,75%{transform:rotate(7deg)}19%,49%,79%{transform:rotate(-5deg)}23%,53%,83%{transform:rotate(4deg)}}
-/* Regler Hundepfeife: Signale laufen den Nerv entlang, ohne Bewegung stehen sie still */
-.hp-zelle{fill:var(--mint);stroke:var(--ink);stroke-width:2.5}
-.hp-an .hp-zelle{fill:var(--g)}
-.hp-puls{fill:var(--g);opacity:0}
-.hp-an .hp-puls{opacity:1;animation:hp-lauf .8s linear infinite}
-@keyframes hp-lauf{from{transform:translateX(0)}to{transform:translateX(90px)}}
-@media (prefers-reduced-motion:reduce){.hp-an .hp-puls{animation:none}}
-@keyframes do-klang{0%,8%{opacity:0}12%,24%{opacity:1}30%,38%{opacity:0}42%,54%{opacity:1}60%,68%{opacity:0}72%,100%{opacity:1}}
+/* Impulsfilm Dose, 3,6 s: wackelt dreimal, dazu Klang-Bögen. Grundzustand = ruhige Dose mit Bögen */
+.do-dose { -webkit-transform-origin: 380px 520px; transform-origin: 380px 520px; }
+.pr-film-an .do-dose { -webkit-animation: do-wackeln 3.6s ease-in-out both; animation: do-wackeln 3.6s ease-in-out both; }
+.pr-film-an .do-klang { -webkit-animation: do-klang 3.6s linear both; animation: do-klang 3.6s linear both; }
+@-webkit-keyframes do-wackeln { 0%, 8%, 30%, 38%, 60%, 68%, 90%, 100% { -webkit-transform: none; } 11%, 41%, 71% { -webkit-transform: rotate(-2.5deg); } 15%, 45%, 75% { -webkit-transform: rotate(2.5deg); } 19%, 49%, 79% { -webkit-transform: rotate(-2deg); } 23%, 53%, 83% { -webkit-transform: rotate(1.5deg); } }
+@keyframes do-wackeln { 0%, 8%, 30%, 38%, 60%, 68%, 90%, 100% { transform: none; } 11%, 41%, 71% { transform: rotate(-2.5deg); } 15%, 45%, 75% { transform: rotate(2.5deg); } 19%, 49%, 79% { transform: rotate(-2deg); } 23%, 53%, 83% { transform: rotate(1.5deg); } }
+@-webkit-keyframes do-klang { 0%, 8% { opacity: 0; } 12%, 24% { opacity: 1; } 30%, 38% { opacity: 0; } 42%, 54% { opacity: 1; } 60%, 68% { opacity: 0; } 72%, 100% { opacity: 1; } }
+@keyframes do-klang { 0%, 8% { opacity: 0; } 12%, 24% { opacity: 1; } 30%, 38% { opacity: 0; } 42%, 54% { opacity: 1; } 60%, 68% { opacity: 0; } 72%, 100% { opacity: 1; } }
+.do-raster { display: grid; grid-template-columns: 560px minmax(0, 1fr); grid-gap: 56px; -webkit-align-items: center; align-items: center; }
+.sz-puls { -webkit-animation: sz-lauf 2.4s linear infinite; animation: sz-lauf 2.4s linear infinite; }
+@-webkit-keyframes sz-lauf { from { -webkit-transform: none; } to { -webkit-transform: translateX(110px); } }
+@keyframes sz-lauf { from { transform: none; } to { transform: translateX(110px); } }
+.sinne-raster { display: grid; grid-template-columns: minmax(0, 1fr) 270px; grid-gap: 32px; -webkit-align-items: start; align-items: start; }
+.sinne-raster .pr-foto img { height: 178px; object-fit: cover; }
+.sinne-raster .pr-foto figcaption { font-size: 14px; margin-bottom: 10px; }
+.hp-zelle { fill: #F3DFA6; stroke: #5B4A1E; stroke-width: 2; -webkit-transition: fill 200ms; transition: fill 200ms; }
+.hp-an .hp-zelle { fill: #E8A317; }
+.hp-puls { fill: #A8452E; opacity: 0; }
+.hp-an .hp-puls { opacity: 1; -webkit-animation: hp-lauf .8s linear infinite; animation: hp-lauf .8s linear infinite; }
+@-webkit-keyframes hp-lauf { from { -webkit-transform: none; } to { -webkit-transform: translateX(62px); } }
+@keyframes hp-lauf { from { transform: none; } to { transform: translateX(62px); } }
+@media (prefers-reduced-motion: reduce) { .do-dose, .do-klang, .sz-puls, .hp-puls { -webkit-animation: none !important; animation: none !important; } }
 </style>
 </head>
-<body class="lp-pres" data-root="../../../../../" data-title="Nervensystem – Sinnesorgane und Reizarten" data-subject="Biologie" data-grade="Klasse 9">
-<noscript><p style="padding:1rem;font-size:1rem;background:#fff">Diese Präsentation braucht JavaScript. Bitte aktiviere es im Browser.</p></noscript>
-<div id="buehne">
-<div id="stage">
-<section class="slide">
-<p class="phase">Themenfeld 3.6 · Bau und Funktion des Nervensystems</p>
-<h1 class="k" style="font-size:60px;margin-top:140px">Sinnesorgane und Reizarten</h1>
-<p class="lead">Biologie · Jahrgang 9</p>
-</section>
-
-<section class="slide" data-min="3">
-<p class="phase" data-ph="dn">Do Now · Wiederholung</p>
-<h1 class="k">Die Kette</h1>
-<span class="badge">3 Min. · allein · Heft</span>
-<p class="task big"><span class="snr">1</span><span><b>Ordne</b> die Begriffe zur richtigen Kette vom Reiz bis zur Reaktion.</span></p>
-<div class="wort"><span>Mus-kel</span><span>Reiz</span><span>Ge-hirn</span><span>Sin-nes-or-gan</span><span>Re-ak-ti-on</span><span>Nerv</span><span>Nerv</span></div>
-<p class="tip" style="margin-top:20px">Du arbeitest allein und leise. Du darfst dir die Aufgabe vorlesen lassen.</p>
-<div style="margin-top:14px"><button class="b sec" data-zeige>Lösung prüfen</button></div>
-<div class="lsg-box" style="margin-top:12px"><div class="mint pad"><p>Reiz → Sinnesorgan → Nerv → Gehirn → Nerv → Muskel → Reaktion</p></div></div>
-</section>
-<section class="slide dark" data-min="3">
-<p class="phase" data-ph="im">Impuls</p>
-<h1 class="k">Was ist in der Dose?</h1>
-<div class="split" data-film style="grid-template-columns:1fr 1.3fr;align-items:center;margin-top:20px">
-<svg class="abb" viewBox="-20 0 340 300" role="img" aria-label="Eine geschlossene Dose wackelt hin und her, daneben Klang-Bögen. Rechts oben eine Augenbinde.">
- <g class="dose">
- <ellipse cx="120" cy="80" rx="80" ry="22" fill="none" stroke="#fff" stroke-width="5"/>
- <path d="M40 80 v150 a80 22 0 0 0 160 0 v-150" fill="none" stroke="#fff" stroke-width="5"/>
- <text x="104" y="170" font-size="72" style="fill:#fff">?</text>
- </g>
- <g class="klang" fill="none" stroke="var(--ad)" stroke-width="4" stroke-linecap="round">
-  <path d="M218 150 q10 20 0 40 M232 140 q16 30 0 60"/>
-  <path d="M22 150 q-10 20 0 40 M8 140 q-16 30 0 60"/>
- </g>
- <path d="M200 40 q60 -20 110 10 q-50 20 -110 -10z" fill="none" stroke="#fff" stroke-width="4"/>
- <path d="M220 36 l-20 -26 M290 46 l20 -24" stroke="#fff" stroke-width="3"/>
-</svg>
-<div>
-<p style="font-size:34px;line-height:1.35;color:#fff;margin:0">Eine Person trägt eine Augenbinde. Sie bekommt eine geschlossene Dose.</p>
-<p style="font-size:40px;line-height:1.3;color:#fff;margin:24px 0 0;font-weight:500">„Finde heraus, was drin ist.“</p>
-<p class="tip" style="color:#fff;margin-top:20px">Alle anderen beobachten still.</p>
+<body class="pr-body pr-bio" data-speicher="praes-b9-ns-sinnesorgane" data-root="../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Biologie, Klasse 9, Nervensystem</span></p><h1>Sinnes&shy;organe und Reizarten</h1><p class="pr-lead">Themenfeld 3.6</p></div><figure class="pr-titel-foto"><img src="../../bilder/netzhaut-rem.webp" width="577" height="648" alt="Lichtsinneszellen, stark vergrößert: dünne gelbe Stäbchen und dicke rote Zapfen stehen dicht nebeneinander." loading="lazy" decoding="async"><figcaption>Lichtsinneszellen im Auge, Elektronenmikroskop, Farben ergänzt. Foto: Helga Kolb, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Rods_and_cones_of_the_primate_retina.jpg" rel="noopener">Wikimedia Commons</a></figcaption></figure></section>
+<section class="pr-folie" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, still, ins Heft</span></p><h2>Die Kette</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Ordne</b> die Begriffe zur richtigen Kette vom Reiz bis zur Reaktion.</span></p><p class="pr-wort"><span>Mus-kel</span><span>Reiz</span><span>Ge-hirn</span><span>Sin-nes-or-gan</span><span>Re-ak-ti-on</span><span>Nerv</span><span>Nerv</span></p><p class="pr-tipp">Du arbeitest allein und leise. Du darfst dir die Aufgabe vorlesen lassen.</p><details class="pr-loesung"><summary>Lösung prüfen</summary><p>Reiz → Sinnesorgan → Nerv → Gehirn → Nerv → Muskel → Reaktion</p></details></section>
+<section class="pr-folie pr-dunkel" aria-label="Impuls" data-film><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">eine Person probiert, alle beobachten still</span></p><h2>Was ist in der Dose?</h2><div class="do-raster"><div><svg class="pr-grafik" viewBox="0 0 760 600" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Foto einer geschlossenen Blechdose. Das Bild wackelt hin und her. Klang-Bögen zeigen: Darin klappert etwas."><g class="do-dose"><image xlink:href="../../bilder/dose.webp" href="../../bilder/dose.webp" x="100" y="40" width="560" height="525"/></g><g class="do-klang" style="fill:none;stroke:var(--color-sonne);stroke-width:7;stroke-linecap:round"><path d="M690 210 q26 80 0 160 M726 170 q46 120 0 240"/><path d="M70 210 q-26 80 0 160 M34 170 q-46 120 0 240"/></g></svg><p class="pr-nachweis">Foto: Jornny Liu, CC BY 2.0, <a href="https://www.flickr.com/photos/49304189@N00/132261972" rel="noopener">Flickr</a>, Aufschrift entfernt</p></div><div><p class="pr-gross">Eine Person trägt eine Augenbinde. Sie bekommt eine geschlossene Dose.</p><p class="pr-gross pr-sonne"><b>„Finde heraus, was drin ist.“</b></p></div></div></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Wie hat sie es herausgefunden, ohne zu sehen?|Was genau hat ihre Nase aufgenommen, was ihr Ohr?|Was wollt ihr über unsere Sinne herausfinden?">Wie hat sie es herausgefunden, ohne zu sehen?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie" aria-label="Erarbeitung 1"><p class="pr-phase"><span>Erarbeitung I</span><button type="button" class="pr-zeit" data-min="12" aria-label="12 Minuten. Antippen startet die Uhr.">12 Min.</button><span class="pr-form">zu zweit, Vorlesen im Tandem</span></p><h2>Sieben Sinne</h2><div class="pr-qr-raster"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Lies</b> M1 auf dem Arbeitsblatt. Eine Person liest vor, die andere folgt mit dem Finger.</span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Ordne</b> danach jedem Sinnesorgan die Reizart zu. Fülle die Zeilen 1 bis 5.<span class="pr-niveau">●○○</span></span></p><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Ordne</b> alle sieben Sinne zu. Fülle auch die Spalte Sinneszellen.<span class="pr-niveau">●●○</span></span></p><p class="pr-hilfe">Ihr könnt auch im Portal zuordnen und selbst prüfen.</p></div><div class="pr-qr-block"><div class="pr-qr" data-qr="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/sinnesorgane/uebung/" role="img" aria-label="QR-Code: Übung im Portal"></div><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/sinnesorgane/uebung/" target="_blank" rel="noopener">Übung im Portal</a></div></div></section>
+<section class="pr-folie" aria-label="Erarbeitung 2"><p class="pr-phase"><span>Erarbeitung II</span><button type="button" class="pr-zeit" data-min="8" aria-label="8 Minuten. Antippen startet die Uhr.">8 Min.</button><span class="pr-form">allein</span></p><h2>Was macht eine Sinneszelle?</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Beschreibe</b> mit M2, was eine Sinneszelle mit dem Reiz macht. Zeichne ein Pfeildiagramm mit drei Kästchen.<span class="pr-niveau">●●○</span></span></p><svg class="pr-grafik" viewBox="0 0 1280 380" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Licht trifft auf Lichtsinneszellen. Von dort läuft ein Nervensignal über einen Nerv zum Gehirn."><g style="fill:none;stroke:#C98A0C;stroke-width:6;stroke-linecap:round;stroke-linejoin:round"><path d="M30 120 q14 -16 28 0 t28 0 t28 0 t28 0 l18 0 m-13 -9 l13 9 -13 9"/><path d="M30 170 q14 -16 28 0 t28 0 t28 0 t28 0 l18 0 m-13 -9 l13 9 -13 9"/><path d="M30 220 q14 -16 28 0 t28 0 t28 0 t28 0 l18 0 m-13 -9 l13 9 -13 9"/></g><clipPath id="sz-foto"><rect x="215" y="10" width="280" height="314"/></clipPath><g clip-path="url(#sz-foto)"><image xlink:href="../../bilder/netzhaut-rem.webp" href="../../bilder/netzhaut-rem.webp" x="215" y="10" width="280" height="314"/></g><path d="M495 171 H1010" style="stroke:#D98F5E;stroke-width:16"/><rect x="530" y="150" width="92" height="42" rx="18" style="fill:#F4EACB;stroke:#8A7A4C;stroke-width:2.5"/><rect x="640" y="150" width="92" height="42" rx="18" style="fill:#F4EACB;stroke:#8A7A4C;stroke-width:2.5"/><rect x="750" y="150" width="92" height="42" rx="18" style="fill:#F4EACB;stroke:#8A7A4C;stroke-width:2.5"/><rect x="860" y="150" width="92" height="42" rx="18" style="fill:#F4EACB;stroke:#8A7A4C;stroke-width:2.5"/><g class="sz-puls" style="fill:#A8452E"><circle cx="520" cy="171" r="11"/><circle cx="630" cy="171" r="11"/><circle cx="740" cy="171" r="11"/><circle cx="850" cy="171" r="11"/></g><svg x="985" y="30" width="290" height="290" viewBox="320 40 300 220"><image xlink:href="../../bilder/nervensystem.webp" href="../../bilder/nervensystem.webp" x="0" y="0" width="904" height="1504"/></svg><text class="fett" x="30" y="290" style="font-size:29px">Reiz: Licht</text><text class="fett" x="355" y="362" style="font-size:29px" text-anchor="middle">Sinneszellen</text><text class="fett" x="742" y="112" style="font-size:29px" text-anchor="middle">Nerv</text><text class="" x="742" y="252" style="font-size:29px" text-anchor="middle">Nervensignal</text><text class="fett" x="1140" y="362" style="font-size:29px" text-anchor="middle">Gehirn</text></svg><p class="pr-hilfe" style="font-size:23px;margin-top:6px">Die Sinneszellen im … nehmen … auf und wandeln den Reiz in ein … um.</p><p class="pr-nachweis" style="bottom:28px">Foto: Helga Kolb, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Rods_and_cones_of_the_primate_retina.jpg" rel="noopener">Wikimedia Commons</a>. Gehirn: OpenStax, CC BY 4.0. Nerv: eigene Zeichnung, vereinfacht.</p></section>
+<section class="pr-folie" aria-label="Sicherung" data-aufbau data-einfach><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="7" aria-label="7 Minuten. Antippen startet die Uhr.">7 Min.</button><span class="pr-form">alle, ins Heft</span></p><h2>Sinnesorgan, Reizart, Sinneszellen</h2><div class="sinne-raster"><table class="pr-tab"><thead><tr><th>Sinnesorgan</th><th>Reizart</th><th>Sinneszellen</th></tr></thead><tbody><tr class="pr-schritt" data-s="1"><td>Auge</td><td>Licht</td><td>Lichtsinneszellen</td></tr><tr class="pr-schritt" data-s="2"><td>Ohr</td><td>Schall</td><td>Hörsinneszellen</td></tr><tr class="pr-schritt" data-s="3"><td>Gleichgewichtsorgan im Ohr</td><td>Lage und Bewegung</td><td>Gleichgewichtssinneszellen</td></tr><tr class="pr-schritt" data-s="4"><td>Nase</td><td>Duftstoffe</td><td>Riechsinneszellen</td></tr><tr class="pr-schritt" data-s="5"><td>Zunge</td><td>Geschmacksstoffe</td><td>Geschmackssinneszellen</td></tr><tr class="pr-schritt" data-s="6"><td>Haut</td><td>Druck und Berührung</td><td>Tastsinneszellen</td></tr><tr class="pr-schritt" data-s="7"><td>Haut</td><td>Wärme und Kälte</td><td>Temperatursinneszellen</td></tr></tbody></table><div><figure class="pr-foto"><img src="../../bilder/augenhintergrund.webp" width="900" height="900" alt="Foto der Netzhaut: orangerote Fläche mit Adern und hellem Fleck." loading="lazy" decoding="async"><figcaption>Netzhaut im Auge. Foto: Mikael Häggström, CC0, <a href="https://commons.wikimedia.org/wiki/File:Fundus_photograph_of_normal_left_eye.jpg" rel="noopener">Wikimedia Commons</a></figcaption></figure><figure class="pr-foto"><img src="../../bilder/cochlea.webp" width="900" height="900" alt="Hörschnecke einer Maus im Mikroskop, grün leuchtend, mit Reihen von Hörsinneszellen." loading="lazy" decoding="async"><figcaption>Reihen von Hörsinneszellen in der Hörschnecke, leuchtend gefärbt. Foto: eLife, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:Cochlea_showing_hair_cells_(18598699365).jpg" rel="noopener">Wikimedia Commons</a></figcaption></figure></div></div><p class="pr-merk pr-schritt" data-s="8" style="max-width:830px;margin-top:-74px">Jede Sinneszelle meldet nur <b>ihre Reizart</b>. Sie wandelt den Reiz in ein <b>Nervensignal</b> um.</p></section>
+<section class="pr-folie" aria-label="Transfer"><p class="pr-phase"><span>Transfer</span><button type="button" class="pr-zeit" data-min="6" aria-label="6 Minuten. Antippen startet die Uhr.">6 Min.</button><span class="pr-form">allein, dann zu zweit</span></p><h2>Die Hundepfeife</h2><div class="pr-halb"><div><p class="pr-lead pr-klein-lead">Eine Hundepfeife pfeift. Der Hund reagiert. Wir hören nichts.</p><p class="pr-auftrag pr-klein"><span class="pr-nr">1</span><span><b>Erkläre</b> das mit dem Begriff Sinneszelle.<span class="pr-niveau">●●○</span></span></p><p class="pr-auftrag pr-klein"><span class="pr-nr">2</span><span><b>Erkläre</b>: Du reibst mit geschlossenen Augen vorsichtig über die Lider. Du siehst Lichtpunkte, obwohl kein Licht da ist.<span class="pr-niveau">●●●</span></span></p><p class="pr-hilfe" style="font-size:22px;margin-top:10px">Die Hörsinneszellen des Hundes …<br>Unsere Hörsinneszellen …<br>Die Lichtsinneszellen melden immer …</p></div><div data-vermuten><p class="vm-frage"><b>Vermute</b>: Die Hundepfeife pfeift mit 30.000 Hz. Wessen Hörsinneszellen melden ein Signal?</p><div class="vm-wahl"><button type="button">nur Mensch</button><button type="button">nur Hund</button><button type="button">beide</button></div><div class="vm-pruefen" data-hundepfeife><div class="rg-zeile"><label for="hp-hz" style="min-width:0">Tonhöhe</label><input type="range" id="hp-hz" min="1" max="50" value="5" step="1"><output for="hp-hz" id="hp-aus" style="min-width:140px">5.000 Hz</output></div><svg class="rg-bild hp-bild" viewBox="0 0 640 224" role="img" aria-label="Modell: Hörsinneszelle von Mensch und Hund, je mit Nerv zum Gehirn."><g font-size="17"><text x="96" y="16">Hörsinneszelle</text><text x="294" y="16">Nerv</text><text x="432" y="16">Gehirn</text></g><g class="hp-reihe" data-bis="20000" transform="translate(0 22)"><text class="hp-wer" x="0" y="62" font-size="24">Mensch</text><path d="M128 24 V4" style="stroke:#5B4A1E;stroke-width:3.5;stroke-linecap:round"/><path d="M135 24 V6" style="stroke:#5B4A1E;stroke-width:3.5;stroke-linecap:round"/><path d="M142 24 V9" style="stroke:#5B4A1E;stroke-width:3.5;stroke-linecap:round"/><path d="M149 24 V11" style="stroke:#5B4A1E;stroke-width:3.5;stroke-linecap:round"/><path d="M156 24 V14" style="stroke:#5B4A1E;stroke-width:3.5;stroke-linecap:round"/><path d="M163 24 V17" style="stroke:#5B4A1E;stroke-width:3.5;stroke-linecap:round"/><path class="hp-zelle" d="M124 24 H168 Q174 54 162 78 Q146 92 130 78 Q118 54 124 24Z"/><circle cx="146" cy="62" r="9" style="fill:#7B62A3"/><path d="M160 78 Q176 60 200 56 H424" style="fill:none;stroke:#D98F5E;stroke-width:7"/><rect x="212" y="46" width="44" height="20" rx="9" style="fill:#F4EACB;stroke:#8A7A4C;stroke-width:1.5"/><rect x="264" y="46" width="44" height="20" rx="9" style="fill:#F4EACB;stroke:#8A7A4C;stroke-width:1.5"/><rect x="316" y="46" width="44" height="20" rx="9" style="fill:#F4EACB;stroke:#8A7A4C;stroke-width:1.5"/><rect x="368" y="46" width="44" height="20" rx="9" style="fill:#F4EACB;stroke:#8A7A4C;stroke-width:1.5"/><circle class="hp-puls" cx="206" cy="56" r="7"/><circle class="hp-puls" cx="268" cy="56" r="7"/><circle class="hp-puls" cx="330" cy="56" r="7"/><path d="M424 52 q-2 -26 26 -30 q30 -8 46 14 q16 18 4 36 q-8 16 -30 14 q-26 6 -38 -10 q-10 -8 -8 -24Z" style="fill:#F5D88C;stroke:#B9791C;stroke-width:2.5"/><path d="M436 38 q14 -10 22 4 q12 -12 24 0 M430 58 q16 -8 26 4 q12 -10 30 -2 M446 74 q14 -8 30 0" style="fill:none;stroke:#B9791C;stroke-width:2.5;stroke-linecap:round"/><text class="hp-text" x="524" y="62" font-size="22">hört</text></g><g class="hp-reihe" data-bis="45000" transform="translate(0 124)"><text class="hp-wer" x="0" y="62" font-size="24">Hund</text><path d="M128 24 V4" style="stroke:#5B4A1E;stroke-width:3.5;stroke-linecap:round"/><path d="M135 24 V6" style="stroke:#5B4A1E;stroke-width:3.5;stroke-linecap:round"/><path d="M142 24 V9" style="stroke:#5B4A1E;stroke-width:3.5;stroke-linecap:round"/><path d="M149 24 V11" style="stroke:#5B4A1E;stroke-width:3.5;stroke-linecap:round"/><path d="M156 24 V14" style="stroke:#5B4A1E;stroke-width:3.5;stroke-linecap:round"/><path d="M163 24 V17" style="stroke:#5B4A1E;stroke-width:3.5;stroke-linecap:round"/><path class="hp-zelle" d="M124 24 H168 Q174 54 162 78 Q146 92 130 78 Q118 54 124 24Z"/><circle cx="146" cy="62" r="9" style="fill:#7B62A3"/><path d="M160 78 Q176 60 200 56 H424" style="fill:none;stroke:#D98F5E;stroke-width:7"/><rect x="212" y="46" width="44" height="20" rx="9" style="fill:#F4EACB;stroke:#8A7A4C;stroke-width:1.5"/><rect x="264" y="46" width="44" height="20" rx="9" style="fill:#F4EACB;stroke:#8A7A4C;stroke-width:1.5"/><rect x="316" y="46" width="44" height="20" rx="9" style="fill:#F4EACB;stroke:#8A7A4C;stroke-width:1.5"/><rect x="368" y="46" width="44" height="20" rx="9" style="fill:#F4EACB;stroke:#8A7A4C;stroke-width:1.5"/><circle class="hp-puls" cx="206" cy="56" r="7"/><circle class="hp-puls" cx="268" cy="56" r="7"/><circle class="hp-puls" cx="330" cy="56" r="7"/><path d="M424 52 q-2 -26 26 -30 q30 -8 46 14 q16 18 4 36 q-8 16 -30 14 q-26 6 -38 -10 q-10 -8 -8 -24Z" style="fill:#F5D88C;stroke:#B9791C;stroke-width:2.5"/><path d="M436 38 q14 -10 22 4 q12 -12 24 0 M430 58 q16 -8 26 4 q12 -10 30 -2 M446 74 q14 -8 30 0" style="fill:none;stroke:#B9791C;stroke-width:2.5;stroke-linecap:round"/><text class="hp-text" x="524" y="62" font-size="22">hört</text></g></svg><p class="rg-hinweis">Modell, Werte gerundet: junge Menschen bis etwa 20.000 Hz, Hunde bis etwa 45.000 Hz.</p></div></div></div></section>
+<section class="pr-folie" aria-label="Reflexion"><p class="pr-phase"><span>Reflexion</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">allein, Zettel</span></p><h2>Exit-Ticket</h2><p class="pr-leitfrage" data-leitfrage>Hier steht eure Frage aus dem Anfang der Stunde.</p><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Nenne</b> zu drei Reizen das Sinnesorgan: Duft, Kälte, Ton.</span></p><p class="pr-tipp">Neue Fragen kommen auf die Lernlandkarte.</p><p class="pr-tipp">Hausaufgabe, freiwillig: Beobachte eine Alltagssituation, zum Beispiel Kochen. Notiere, welche Reize du mit welchem Sinnesorgan aufnimmst.</p></section>
 </div>
-</div>
-</section>
-<section class="slide" data-min="2">
-<p class="phase" data-ph="im">Fragenentwicklung</p>
-<h1 class="k">Welche Fragen stellen sich euch?</h1>
-<span class="badge">2 Min. · Plenum</span>
-<div data-fragenfeld data-impulse="Wie hat sie es herausgefunden, ohne zu sehen?|Was genau hat ihre Nase aufgenommen, was ihr Ohr?|Was wollt ihr über unsere Sinne herausfinden?"></div>
-</section>
-<section class="slide" data-min="12">
-<p class="phase" data-ph="er">Erarbeitung I</p>
-<h1 class="k">Sieben Sinne</h1>
-<span class="badge">12 Min. · Partner · Vorlesen im Tandem</span>
-<div class="split" style="grid-template-columns:1.5fr 1fr;align-items:start">
-<div>
-<p class="task"><span class="snr">1</span><span><b>Lies</b> M1 auf dem Arbeitsblatt. Eine Person liest vor, die andere folgt mit dem Finger.</span></p>
-<p class="task"><span class="snr">2</span><span><b>Ordne</b> danach jedem Sinnesorgan die Reizart zu. Fülle die Zeilen 1 bis 5.</span><i class="lvl">●○○</i></p>
-<p class="task"><span class="snr">3</span><span><b>Ordne</b> alle sieben Sinne zu. Fülle auch die Spalte Sinneszellen.</span><i class="lvl">●●○</i></p>
-<div class="shilfe" style="font-size:21px">Ihr könnt auch im Portal zuordnen und selbst prüfen.</div>
-</div>
-<div style="text-align:center">
-<div class="qrbox" data-qr="../uebung/" role="img" aria-label="QR-Code zur Übung Sinnesorgane und Reizarten im Portal"></div>
-<p class="tip" style="margin-top:8px">Übung im Portal</p>
-</div>
-</div>
-</section>
-<section class="slide" data-min="8">
-<p class="phase" data-ph="er">Erarbeitung II</p>
-<h1 class="k">Was macht eine Sinneszelle?</h1>
-<span class="badge">8 Min. · allein</span>
-<p class="task"><span class="snr">1</span><span><b>Beschreibe</b> mit M2, was eine Sinneszelle mit dem Reiz macht. Zeichne ein Pfeildiagramm mit drei Kästchen.</span><i class="lvl">●●○</i></p>
-<div style="max-width:820px;margin:6px auto 0"><svg class="abb" viewBox="0 0 660 250" role="img" aria-label="Schema: Ein Reiz trifft auf eine Sinneszelle. Von der Sinneszelle läuft ein Nervensignal über einen Nerv zum Gehirn.">
- <g fill="none" stroke="var(--ink)" stroke-width="3">
-  <path d="M20 90 q14-14 28 0 t28 0 t28 0"/><path d="M20 125 q14-14 28 0 t28 0 t28 0"/><path d="M20 160 q14-14 28 0 t28 0 t28 0"/>
-  <path d="M110 125 h22 m-9-9 9 9-9 9"/>
-  <path d="M152 70 c-10 18-10 92 0 110 c18 22 72 22 90 0 c10-18 10-92 0-110 c-18-22-72-22-90 0z" fill="var(--mint)"/>
-  <circle cx="197" cy="125" r="16"/>
-  <path d="M250 125 h270" stroke-width="5"/>
-  <path d="M514 113 l14 12-14 12"/>
-  <path d="M552 70 c-18 0-26 26-18 55 c-8 30 0 55 26 55 h34 c26 0 40-22 34-55 c8-34-8-55-34-55z" fill="#fff"/>
- </g>
- <g fill="var(--g)"><circle cx="300" cy="125" r="8"/><circle cx="360" cy="125" r="8"/><circle cx="420" cy="125" r="8"/></g>
- <g font-size="24"><text x="14" y="214">Reiz</text><text x="14" y="242">z. B. Licht</text>
-  <text x="140" y="226">Sinneszelle</text>
-  <text x="300" y="170">Nervensignal</text><text x="330" y="104">Nerv</text>
-  <text x="556" y="216">Gehirn</text></g>
-</svg></div>
-<div class="shilfe" style="font-size:21px">Satzbaustein: Die Sinneszellen im … nehmen … auf und wandeln den Reiz in ein … um.</div>
-</section>
-<section class="slide" data-min="7">
-<p class="phase" data-ph="si">Sicherung</p>
-<h1 class="k">Sinnesorgan, Reizart, Sinneszellen</h1>
-<span class="badge">7 Min. · Plenum</span>
-<div data-aufbau>
-<table class="tab" style="font-size:21px">
-<thead><tr><th>Sinnesorgan</th><th>Reizart</th><th>Sinneszellen</th></tr></thead>
-<tbody>
-<tr data-s="1"><td>Auge</td><td>Licht</td><td>Lichtsinneszellen</td></tr>
-<tr data-s="2"><td>Ohr</td><td>Schall</td><td>Hörsinneszellen</td></tr>
-<tr data-s="3"><td>Gleichgewichtsorgan im Ohr</td><td>Lage und Bewegung</td><td>Gleichgewichtssinneszellen</td></tr>
-<tr data-s="4"><td>Nase</td><td>Duftstoffe</td><td>Riechsinneszellen</td></tr>
-<tr data-s="5"><td>Zunge</td><td>Geschmacksstoffe</td><td>Geschmackssinneszellen</td></tr>
-<tr data-s="6"><td>Haut</td><td>Druck und Berührung</td><td>Tastsinneszellen</td></tr>
-<tr data-s="7"><td>Haut</td><td>Wärme und Kälte</td><td>Temperatursinneszellen</td></tr>
-</tbody>
-</table>
-<div class="merk" data-s="8" style="margin-top:12px">Jede Sinneszelle meldet nur ihre Reizart. Sie wandelt den Reiz in ein Nervensignal um.</div>
-</div>
-</section>
-<section class="slide" data-min="6">
-<p class="phase" data-ph="er">Transfer</p>
-<h1 class="k">Die Hundepfeife</h1>
-<span class="badge">6 Min. · allein, dann Partner</span>
-<div class="split" style="grid-template-columns:1fr 1.2fr;gap:28px">
-<div>
-<p class="lead s" style="margin-bottom:12px">Eine Hundepfeife pfeift. Der Hund reagiert. Wir hören nichts.</p>
-<p class="task"><span class="snr">1</span><span><b>Erkläre</b> das mit dem Begriff Sinneszelle.</span><i class="lvl">●●○</i></p>
-<p class="task"><span class="snr">2</span><span><b>Erkläre</b>: Du reibst mit geschlossenen Augen vorsichtig über die Lider. Du siehst Lichtpunkte, obwohl kein Licht da ist.</span><i class="lvl">●●●</i></p>
-<div class="shilfe" style="font-size:20px">Satzbausteine: Die Hörsinneszellen des Hundes … · Unsere Hörsinneszellen … · Die Lichtsinneszellen melden immer …</div>
-</div>
-<div data-vermuten>
-<p class="vm-frage"><b>Vermute</b>: Die Hundepfeife pfeift mit 30.000 Hz. Wessen Hörsinneszellen melden ein Signal?</p>
-<div class="vm-wahl"><button>nur Mensch</button><button>nur Hund</button><button>beide</button></div>
-<div class="vm-pruefen" data-hundepfeife>
-<div class="rg-zeile"><label for="hp-hz" style="min-width:0">Tonhöhe</label><input type="range" id="hp-hz" min="1" max="50" value="5" step="1"><output for="hp-hz" id="hp-aus" style="min-width:140px">5.000 Hz</output></div>
-<svg class="rg-bild hp-bild" viewBox="0 0 640 190" role="img" aria-label="Modell: Hörsinneszelle von Mensch und Hund, je mit Nerv zum Gehirn.">
- <g class="hp-reihe" data-bis="20000">
-  <text x="0" y="62" font-size="24">Mensch</text>
-  <circle class="hp-zelle" cx="150" cy="54" r="20"/>
-  <path d="M172 54 H430" stroke="var(--ink)" stroke-width="4"/>
-  <circle class="hp-puls" cx="180" cy="54" r="8"/><circle class="hp-puls" cx="270" cy="54" r="8"/><circle class="hp-puls" cx="360" cy="54" r="8"/>
-  <ellipse cx="462" cy="54" rx="36" ry="26" fill="#fff" stroke="var(--ink)" stroke-width="2.5"/>
-  <text class="hp-text" x="508" y="62" font-size="22">hört</text>
- </g>
- <g class="hp-reihe" data-bis="45000" transform="translate(0 92)">
-  <text x="0" y="62" font-size="24">Hund</text>
-  <circle class="hp-zelle" cx="150" cy="54" r="20"/>
-  <path d="M172 54 H430" stroke="var(--ink)" stroke-width="4"/>
-  <circle class="hp-puls" cx="180" cy="54" r="8"/><circle class="hp-puls" cx="270" cy="54" r="8"/><circle class="hp-puls" cx="360" cy="54" r="8"/>
-  <ellipse cx="462" cy="54" rx="36" ry="26" fill="#fff" stroke="var(--ink)" stroke-width="2.5"/>
-  <text class="hp-text" x="508" y="62" font-size="22">hört</text>
- </g>
- <g font-size="16" fill="var(--ink3)"><text x="128" y="16">Hörsinneszelle</text><text x="282" y="16">Nerv</text><text x="436" y="16">Gehirn</text></g>
-</svg>
-<p class="rg-hinweis">Modell, Werte gerundet: junge Menschen bis etwa 20.000 Hz, Hunde bis etwa 45.000 Hz.</p>
-</div>
-</div>
-</div>
-</section>
-<section class="slide" data-min="4">
-<p class="phase" data-ph="re">Reflexion</p>
-<h1 class="k">Exit-Ticket</h1>
-<span class="badge">4 Min. · allein</span>
-<div class="mint pad"><p class="lf" data-leitfrage></p></div>
-<p class="task big"><span class="snr">1</span><span><b>Nenne</b> zu drei Reizen das Sinnesorgan: Duft, Kälte, Ton.</span></p>
-<p class="tip">Auf einen Zettel. Neue Fragen kommen auf die Lernlandkarte.</p>
-<p class="tip" style="margin-top:12px">Hausaufgabe (freiwillig): Beobachte eine Alltagssituation, zum Beispiel Kochen. Notiere, welche Reize du mit welchem Sinnesorgan aufnimmst.</p>
-</section>
-<div id="nummer"></div>
-<div id="nav"><i></i></div>
-<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
-</div>
-</div>
-
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../assets/garden/praes.js" defer></script>
+<script src="../../../../../assets/js/messen.js" defer></script>
 <script type="application/json" id="lp-spiel-daten">
 {
  "titel": "Sinnesorgane und Reizarten",
@@ -223,18 +79,8 @@
  "spiele": ["memory", "quiz", "zuordnen"]
 }
 </script>
-<script src="../../../../../assets/js/qrcode.js"></script>
-<script>
-(function () {
-  if (typeof qrcode !== "function" || !/^https?:/.test(location.protocol)) return;
-  [].forEach.call(document.querySelectorAll("[data-qr]"), function (ziel) {
-    try {
-      var url = new URL(ziel.getAttribute("data-qr"), location.href).href, q = qrcode(0, "M"); q.addData(url); q.make();
-      ziel.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
-    } catch (e) { /* ohne QR-Code bleibt der Knopf */ }
-  });
-})();
-</script>
+<script src="../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../assets/garden/praes-extra.js" defer></script>
 <script>
 /* Regler Hundepfeife: Eine Hörsinneszelle meldet nur Töne bis zu ihrer Grenze (data-bis in Hz) */
 (function () {
@@ -246,18 +92,14 @@
     aus.textContent = tausend(hz) + " Hz";
     reihen.forEach(function (g) {
       var an = hz <= +g.getAttribute("data-bis");
-      g.classList.toggle("hp-an", an);
+      g.setAttribute("class", "hp-reihe" + (an ? " hp-an" : ""));
       g.querySelector(".hp-text").textContent = an ? "hört" : "hört nichts";
-      teile.push(g.querySelector("text").textContent + (an ? ": Sinneszelle meldet ein Signal" : ": kein Signal"));
+      teile.push(g.querySelector(".hp-wer").textContent + (an ? ": Sinneszelle meldet ein Signal" : ": kein Signal"));
     });
     bild.setAttribute("aria-label", "Modell bei " + tausend(hz) + " Hertz. " + teile.join(". ") + ".");
   }
   r.addEventListener("input", setzen); setzen();
 })();
 </script>
-<script src="../../../../../assets/js/stunde.js" defer></script>
-<script src="../../../../../assets/js/messen.js" defer></script>
-<script src="../../../../../assets/js/impulsfilm.js" defer></script>
-<script src="../../../../../assets/js/praesentation.js" defer></script>
 </body>
 </html>

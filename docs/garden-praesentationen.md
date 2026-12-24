@@ -6,7 +6,7 @@ Auftrag von Felix, 24.12.2026: alle Präsentationen Stück für Stück umbauen. 
 
 - Adresse, Inhalt, Aufgaben, Zahlen, Minuten und `lp-spiel-daten` bleiben. Was didaktisch nicht zu den Vorgaben passt (Leitfrage steht vorab da, fehlende Niveau-Marke), wird dabei in Ordnung gebracht und im Pull Request genannt.
 - Interaktive Teile (Modelle, Zuordnen, Beschriften) müssen danach dasselbe können wie vorher.
-- Passende Bilder, wo sie helfen: eigene Zeichnungen oder klar lizenzierte Fotos mit Nachweis in der Bildzeile. Keine erkennbaren Personen, keine Abbildungen aus Schulbüchern neu aufnehmen.
+- Vorgabe von Felix, 24.12.2026: „suche immer passende bilder und erstelle grafiken so detailgetreu wie möglich“. Also echte, klar lizenzierte Fotos mit Nachweis in der Bildzeile, vorhandene Modellbilder aus `assets/garden/bilder/` oder Bilder aus echten Messdaten (Muster `tools/nervenzelle-modell/`). Gegenstände, Räume und Menschen nicht in 3D nachbauen, sondern freie Fotos nehmen (Felix, 24.12.2026: die Fotos sind gut, die gerenderten Modelle nicht). Wo man freie Fotos findet: `tools/nervensystem-bilder/README.md`. Bewegung entsteht dann durch Fahrten über das Foto oder freigestellte Teile. Keine Strichfiguren und Symbolskizzen. Keine erkennbaren Personen, keine Abbildungen aus Schulbüchern neu aufnehmen.
 - Prüfen: jede Folie bei 1280 × 720 mit allen Schritten und offenen Lösungen (kein Überstand, nichts überdeckt), Übungen einmal durchspielen, Handy 390 px, `python3 tools/check.py`.
 - Die verschlüsselte Lehrkraft-Ansicht zeigt noch die alten Folienbilder. Sie braucht das Passwort und wird getrennt nachgezogen.
 
@@ -18,7 +18,7 @@ Zuerst die Reihen, die nach den Ferien weitergehen.
 |---|---|---|
 | 0 | Energydrinks (Bio 10) | fertig, 21.12.2026 |
 | 1 | Allergie (Bio 9), Erneuerbare Energien (Geo 9) | umgebaut, 24.12.2026 |
-| 2 | Bio 9 Nervensystem (12): Auftakt, Reiz und Reaktion, Sinnesorgane, Auge, Kurzsichtigkeit, Sinnes-Stationen, Sinnes-Auswertung, Nervenzelle, Erregungsleitung, Synapse, Signalweg, Reflex | offen |
+| 2 | Bio 9 Nervensystem (12): Auftakt, Reiz und Reaktion, Sinnesorgane, Auge, Kurzsichtigkeit, Sinnes-Stationen, Sinnes-Auswertung, Nervenzelle, Erregungsleitung, Synapse, Signalweg, Reflex | umgebaut, 24.12.2026 |
 | 3 | Bio 10 Genetik (7): Mendel 2, Stammbaumanalyse, Autosomal/gonosomal, Laktose, Genmutation, Mutagene, LEK-Berichtigung | offen |
 | 4 | Geo 7 Risikoräume (8): Ätna, Tokio 1 und 2, Haiti und Chile, Monsun (3), Jangtse | offen |
 | 5 | Geo 8 Migration (4): Pyramiden, Folgen, Bevölkerungspolitik, Mystery | offen |
@@ -26,4 +26,4 @@ Zuerst die Reihen, die nach den Ferien weitergehen.
 | 7 | Bio 7 Zelle (13) | offen |
 | 8 | Bio 9 Gesundheit (7): Gesund oder krank, Impfen (3), LEK-Rückgabe, Gesund leben, Vernetzen | offen |
 
-Offen: 57 Präsentationen, dazu die Vorlage `vorlage/praesentation/`. `biologie/klasse-8/zelle/fotosynthese-1/praesentation/` ist nur eine Weiterleitung und bleibt.
+Offen: 45 Präsentationen, dazu die Vorlage `vorlage/praesentation/`. `biologie/klasse-8/zelle/fotosynthese-1/praesentation/` ist nur eine Weiterleitung und bleibt.
