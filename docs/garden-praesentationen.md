@@ -29,5 +29,11 @@ Zuerst die Reihen, die nach den Ferien weitergehen.
 | 6 | Geo 9 und 10 (6): Dunkelflaute, Mini-COP31, COP31, Globale Jacke, Baumwolle, Doku Fast Fashion | umgebaut, 24.12.2026 |
 | 7 | Bio 7 Zelle (13). Teil 1: Entdeckung der Zelle, Zellgröße und Form, Zellmodelle, Euglena, Einzeller, Zelle zum Organismus. Teil 2: Fotosynthese 1 bis 4, Zellatmung, Fotosynthese und Zellatmung, Weihnachtsbaum-Nadel | umgebaut, 24.12.2026 |
 | 8 | Bio 9 Gesundheit (7): Gesund oder krank, Impfen (3), LEK-Rückgabe, Gesund leben, Vernetzen. Gleiche Folien der drei Impfen-Präsentationen stehen nur einmal in `biologie/klasse-9/gesundheit/quelle/impfen.py` | umgebaut, 24.12.2026 |
+| 9 | Bio 9 Nervensystem, Teil 2 (4): Bild im Auge, Mikroskopie, Synapse im Modell, Macht Ablenkung langsamer | umgebaut, 24.12.2026 |
+| 10 | Bio 7 Zelle, ältere Stunden (6): Kennzeichen des Lebendigen, Mikroskopieren leicht gemacht, Mikroskopische Zeichnung, Zelldifferenzierung, Zellen bei Tieren, Zwiebelzellen mikroskopieren | offen |
+| 11 | Mendel 1 und Hundezuchtverein Teil 2 (Bio 10), Wald als Zeitzeuge (Bio 8) | offen |
+| 12 | Geografie, ältere Stunden (5): Globalisierung als Netz, Ätna-Tourismus, Vulkanausbruch, Escape Climate Change, Heizen und Verkehr | offen |
 
-Alle Pakete sind umgebaut. Offen ist nur noch die Vorlage `vorlage/praesentation/`. `biologie/klasse-8/zelle/fotosynthese-1/praesentation/` ist nur eine Weiterleitung und bleibt.
+Die Präsentationen der Pakete 9 bis 12 liegen nicht im Ordner `praesentation/`, sondern sind selbst die Seite der Stunde (`<stunde>/index.html`). Die Adresse bleibt, das Skript ruft dafür `seite(…, direkt=True)` auf. Alte Präsentationen findet man mit `grep -rl lp-pres --include=index.html .`.
+
+Danach fehlt noch die Vorlage `vorlage/praesentation/`. `biologie/klasse-8/zelle/fotosynthese-1/praesentation/` ist nur eine Weiterleitung und bleibt.
