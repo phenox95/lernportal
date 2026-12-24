@@ -56,6 +56,7 @@
 ## Alarm für Tokio (`werkzeuge/erdbeben/`, 23.12.2026)
 
 - `bilder/erdbeben/karte.webp` und `bilder/erdbeben/block.webp`: eigene Karte und eigenes Computermodell (Blender), Skripte in `tools/erdbeben-modell/`. Lichtquelle: `studio_small_09` von Poly Haven, CC0.
+- `bilder/erdbeben/film-tokio.mp4`, `film-start.webp`, `film-ende.webp`: eigener Film aus demselben Computermodell und denselben Höhendaten (`tools/erdbeben-modell/FILM.md`), 24.12.2026.
 - Höhen und Meerestiefen: Terrain Tiles (Mapzen/Tilezen, AWS Open Data), mit GMTED2010 und SRTM (courtesy of the U.S. Geological Survey) und ETOPO1 (U.S. National Oceanic and Atmospheric Administration). Küstenlinien: Natural Earth (gemeinfrei).
 
 ## Modelle Ätna, Monsun, Impfung, Zelle, Genmutation
