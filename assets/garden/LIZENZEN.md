@@ -110,3 +110,8 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 - Im Ordner `biologie/klasse-10/genetik/bilder/`: Fotos von Flickr (CC BY 2.0, über Open Images) und iNaturalist (CC BY 4.0), zugeschnitten mit `tools/genetik-bilder/`. Urheber, Lizenz und Adresse je Bild: `biologie/klasse-10/genetik/quelle/bilder.json`. `obst-rot-gruen.webp`: dasselbe Foto wie `obst.webp`, Farben umgerechnet nach Machado u. a. (2009).
 - `blut-rund`, `blut-sichel`, `dna-stueck`, `haemoglobin`: Ausschnitte aus den eigenen Bildern in `bilder/genmutation/`. DNA (1BNA) und Hämoglobin (2HBS) aus der Protein Data Bank (CC0), die Blutzellen sind nachgebaut.
 - `karte-laktose.webp`: eigene Karte, Umrisse und Relief aus Natural Earth (gemeinfrei), Klassen nach Schulbuch, schematisch. Rechenweg: `biologie/klasse-10/genetik/hundezuchtverein/quelle/karte-laktose.py`.
+
+## Herz und Blutkreislauf (`bilder/herz/`, 24.12.2026)
+
+- Herz, Klappen, Adern, Lunge, Gehirn, Leber, Darm, Nieren und Oberschenkelmuskel: 3D-Vorlagen aus der Human Reference Atlas 3D Reference Object Library (HuBMAP, Visible Human Male; Gehirn: Allen Institute; Dickdarm: SBU), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), https://github.com/hubmapconsortium/ccf-3d-reference-object-library. Verändert: aufgeschnitten, eingefärbt, Bewegung ergänzt, mit Blender gerechnet (`tools/herz-modell/`). Taschenklappen und Blutzellen: eigenes Computermodell.
+- Studiolicht: Poly Haven, CC0. Blutmengen im Modell: OpenStax, Anatomy and Physiology, Kapitel 20.4, CC BY 4.0.

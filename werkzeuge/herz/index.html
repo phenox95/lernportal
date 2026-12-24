@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Das Herz und der Blutkreislauf</title>
+<link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.json">
+<script src="../../assets/garden/offline.js" defer></script>
+<meta name="description" content="Schau in ein schlagendes Herz. Verfolge das Blut durch Lunge und Körper und sieh, was sich beim Rennen ändert.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/garden/garden.css">
+<script src="../../assets/garden/garden.js"></script>
+<link rel="stylesheet" href="../../assets/garden/modell.css">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="../../">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="../../">Start</a><a href="../../biologie/">Biologie</a><a href="../../geografie/">Geografie</a><a href="../../alle/">Material</a><a href="../../bne/">Nachhaltigkeit</a><a href="../../nachrichten/">Nachrichten</a><a href="../../begriffe/">Begriffe</a><a href="../../kalender/">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="../../">Start</a></li><li><a href="../../biologie/">Biologie</a></li><li><a href="../../geografie/">Geografie</a></li><li><a href="../../alle/">Material</a></li><li><a href="../../bne/">Nachhaltigkeit</a></li><li><a href="../../nachrichten/">Nachrichten</a></li><li><a href="../../begriffe/">Begriffe</a></li><li><a href="../../kalender/">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" data-werkzeug="herz">
+<section class="titel rahmen" aria-labelledby="h-wz">
+  <p class="klein neben"><a href="../../biologie/">Biologie</a>, Klasse 7 und 8, Stoffwechsel</p>
+  <h1 id="h-wz">Das Herz und der Blutkreislauf</h1>
+  <p class="lead">Dein Herz schlägt am Tag etwa 100.000 Mal. Schau hinein und finde heraus, wohin es das Blut drückt.</p>
+</section>
+<section class="abschnitt rahmen passt passt-modell" aria-labelledby="h-au1">
+  <h2 id="h-au1">Ins Herz schauen</h2>
+  <p class="mass">Links schlägt ein Herz, erst von außen, dann aufgeschnitten. Rechts siehst du den ganzen Weg des Blutes. <b class="he-rot">Rot</b> heißt: viel Sauerstoff. <b class="he-blau">Blau</b> heißt: wenig Sauerstoff.</p>
+  <div class="mb-paar he-paar">
+  <div class="mb-links">
+    <h3>Ein Herzschlag in Zeitlupe</h3><div class="mb-umschalt" role="group" aria-label="Film oder Bild zeigen" hidden><button type="button" class="knopf" data-zeigt="film" aria-pressed="true">Film</button><button type="button" class="knopf" data-zeigt="bild" aria-pressed="false">Bild mit Nummern</button></div><div data-teil="film"><figure class="bfilm hell" data-start="nein" data-ende="../../assets/garden/bilder/herz/film-ende.webp"><div class="bfilm-bild"><video muted playsinline preload="metadata" controls poster="../../assets/garden/bilder/herz/film-start.webp" width="1440" height="810" aria-label="Ein Herz schlägt, erst von außen, dann aufgeschnitten in Zeitlupe. Zuerst ziehen sich die Vorhöfe zusammen, dann die Kammern. Die Klappen öffnen und schließen sich. Blaue Blutzellen fließen durch die rechte Herzhälfte zur Lunge, rote durch die linke Herzhälfte in die Aorta."><source src="../../assets/garden/bilder/herz/film-herz.mp4" type="video/mp4"></video><span class="bfilm-name" data-von="0.40" data-bis="3.00" data-seite="mitte" data-rand="links" data-bahn="0.40,15,8;3.00,15,8" style="left:15%;top:8%" aria-hidden="true"><i></i><b>Ein Herz von vorn</b></span><span class="bfilm-name" data-von="5.12" data-bis="7.82" data-seite="links" data-rand="links" data-bahn="5.12,33.3,37.7;7.82,33.3,37.7" style="left:33.3%;top:37.7%" aria-hidden="true"><i></i><b>Vorhöfe pumpen</b></span><span class="bfilm-name" data-von="8.02" data-bis="10.22" data-seite="links" data-bahn="8.02,35.4,72.8;10.22,35.4,72.8" style="left:35.4%;top:72.8%" aria-hidden="true"><i></i><b>Segelklappen zu</b></span><span class="bfilm-name" data-von="10.52" data-bis="14.22" data-seite="rechts" data-bahn="10.52,69,71.6;14.22,69,71.6" style="left:69%;top:71.6%" aria-hidden="true"><i></i><b>Kammern pumpen</b></span><span class="bfilm-name" data-von="10.82" data-bis="14.22" data-seite="rechts" data-bahn="10.82,51.6,43.2;14.22,51.6,43.2" style="left:51.6%;top:43.2%" aria-hidden="true"><i></i><b>Taschenklappen auf</b></span><span class="bfilm-name" data-von="14.52" data-bis="16.42" data-seite="rechts" data-bahn="14.52,51.6,43.2;16.42,51.6,43.2" style="left:51.6%;top:43.2%" aria-hidden="true"><i></i><b>Taschenklappen zu</b></span><span class="bfilm-name" data-von="16.82" data-bis="19.72" data-seite="rechts" data-bahn="16.82,60,64;19.72,60,64" style="left:60%;top:64%" aria-hidden="true"><i></i><b>Pause: Das Herz füllt sich</b></span><span class="bfilm-name" data-von="20.12" data-bis="23.62" data-seite="links" data-bahn="20.12,34.4,14;23.62,34.4,14" style="left:34.4%;top:14%" aria-hidden="true"><i></i><b>Blut aus dem Körper</b></span><span class="bfilm-name" data-von="20.12" data-bis="23.62" data-seite="rechts" data-bahn="20.12,61.8,28;23.62,61.8,28" style="left:61.8%;top:28%" aria-hidden="true"><i></i><b>Blut aus der Lunge</b></span><span class="bfilm-name" data-von="23.92" data-bis="27.62" data-seite="rechts" data-bahn="23.92,67.6,14.8;27.62,67.6,14.8" style="left:67.6%;top:14.8%" aria-hidden="true"><i></i><b>zur Lunge</b></span><span class="bfilm-name" data-von="23.92" data-bis="27.62" data-seite="links" data-bahn="23.92,43.7,28.4;27.62,43.7,28.4" style="left:43.7%;top:28.4%" aria-hidden="true"><i></i><b>in den Körper</b></span><span class="bfilm-name" data-von="28.12" data-bis="32.02" data-seite="mitte" data-rand="links" data-bahn="28.12,15,8;32.02,15,8" style="left:15%;top:8%" aria-hidden="true"><i></i><b>echtes Tempo</b></span></div><div class="bfilm-steuer" hidden><button class="knopf voll" type="button">Film abspielen</button><label class="regler">Film selbst steuern<span class="bfilm-stand"></span><input type="range" min="0" max="1000" step="1" value="0"></label></div><div class="bfilm-stufen" role="group" aria-label="Zu einer Stelle springen" hidden><button type="button" class="knopf" data-sprung="4.9">aufgeschnitten</button><button type="button" class="knopf" data-sprung="6.4">Vorhöfe</button><button type="button" class="knopf" data-sprung="12">Kammern</button><button type="button" class="knopf" data-sprung="18">Pause</button><button type="button" class="knopf" data-sprung="22">Weg des Blutes</button><button type="button" class="knopf" data-sprung="28.6">echtes Tempo</button></div></figure></div><div data-teil="bild"><div class="au-bild"><img src="../../assets/garden/bilder/herz/herz-innen.webp" width="1440" height="810" alt="Ein aufgeschnittenes Herz von vorn. Links im Bild liegen rechter Vorhof und rechte Kammer mit blauen Blutzellen, rechts im Bild linker Vorhof und linke Kammer mit roten Blutzellen. Die Wand der linken Kammer ist viel dicker."><button type="button" class="au-punkt" style="left:36.8%;top:19.1%" data-n="Hohlvene" aria-label="Nummer 1: Namen zeigen" aria-pressed="false">1</button><button type="button" class="au-punkt" style="left:34.6%;top:42.5%" data-n="rechter Vorhof" aria-label="Nummer 2: Namen zeigen" aria-pressed="false">2</button><button type="button" class="au-punkt" style="left:39.6%;top:74.4%" data-n="Segelklappe" aria-label="Nummer 3: Namen zeigen" aria-pressed="false">3</button><button type="button" class="au-punkt" style="left:46.9%;top:82%" data-n="rechte Kammer" aria-label="Nummer 4: Namen zeigen" aria-pressed="false">4</button><button type="button" class="au-punkt" style="left:57.4%;top:16.6%" data-n="Lungenarterie" aria-label="Nummer 5: Namen zeigen" aria-pressed="false">5</button><button type="button" class="au-punkt" style="left:58.2%;top:37.2%" data-n="linker Vorhof" aria-label="Nummer 6: Namen zeigen" aria-pressed="false">6</button><button type="button" class="au-punkt" style="left:60.4%;top:60%" data-n="linke Kammer" aria-label="Nummer 7: Namen zeigen" aria-pressed="false">7</button><button type="button" class="au-punkt" style="left:44.2%;top:29.5%" data-n="Aorta" aria-label="Nummer 8: Namen zeigen" aria-pressed="false">8</button><button type="button" class="au-punkt" style="left:53.5%;top:78%" data-n="Herzscheidewand" aria-label="Nummer 9: Namen zeigen" aria-pressed="false">9</button></div>
+    <p class="au-geprueft" id="au-geprueft" aria-live="polite"></p><p class="klein">Rechts und links gelten aus der Sicht der Person, der das Herz gehört. Darum ist im Bild alles vertauscht.</p></div>
+    <div class="mb-neben he-werte"><table class="eb-werte"><tbody><tr><th scope="row">Herzschläge in 1 Minute</th><td id="he-puls"></td></tr><tr><th scope="row">Blut pro Herzschlag</th><td id="he-schlag"></td></tr><tr><th scope="row">Blut in 1 Minute</th><td id="he-min"></td></tr><tr><th scope="row">1 Runde durch den Körper</th><td id="he-runde"></td></tr></tbody></table>
+    <table class="eb-werte he-organe"><caption class="klein">So viel Blut fließt in 1 Minute durch:</caption><tbody><tr><th scope="row">Gehirn</th><td class="he-zelle"><span class="he-balken" id="he-b-gehirn"></span></td><td id="he-gehirn"></td></tr><tr><th scope="row">Leber und Darm</th><td class="he-zelle"><span class="he-balken" id="he-b-bauch"></span></td><td id="he-bauch"></td></tr><tr><th scope="row">Nieren</th><td class="he-zelle"><span class="he-balken" id="he-b-nieren"></span></td><td id="he-nieren"></td></tr><tr><th scope="row">Muskeln</th><td class="he-zelle"><span class="he-balken" id="he-b-muskel"></span></td><td id="he-muskel"></td></tr></tbody></table></div>
+  </div>
+  <div class="mb-rechts">
+    <h3>Ausprobieren: der Weg des Blutes</h3>
+    <canvas id="he-bild" class="he-bild" width="760" height="1000" role="img" aria-label="Der Blutkreislauf. Vom Herzen fließt blaues Blut zur Lunge und kommt rot zurück. Dann fließt es zu Gehirn, Leber und Darm, Nieren und Muskeln und kommt blau zum Herzen zurück."></canvas>
+    <div class="au-regler"><label for="he-k">Anstrengung: <output id="he-ko"></output></label><input type="range" id="he-k" min="0" max="100" step="1" value="0"></div>
+    <p class="he-text" id="he-text" aria-live="polite">Wähle, wie stark sich der Körper anstrengt. Oder begleite eine Blutzelle auf ihrem Weg.</p>
+    <p class="he-tun"><button type="button" class="knopf" id="he-weiter">Blutzelle begleiten</button><button type="button" class="knopf" id="he-ende" hidden>Beenden</button></p>
+  </div>
+  </div>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-au2">
+  <h2 id="h-au2">Aufgaben</h2>
+  <ol class="au-aufg">
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Ordne</b> jeder Nummer im Bild ein Wort zu. Schreib es auf. Tippe dann auf die Nummer und prüfe.<br><b>Wörter:</b> Aorta, Herzscheidewand, Hohlvene, linke Kammer, linker Vorhof, Lungenarterie, rechte Kammer, rechter Vorhof, Segelklappe</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Beschreibe</b> mit dem Film, was bei einem Herzschlag nacheinander passiert.</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Begleite</b> eine Blutzelle durch den Kreislauf. <b>Notiere</b> alle 10 Stationen in der richtigen Reihenfolge.</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Miss</b> deinen Puls 30 Sekunden lang in Ruhe und nach 20 Kniebeugen. Nimm die Werte mal 2. <b>Vergleiche</b> sie. Du kannst nicht mitmachen? Dann nutze die Werte im Modell für Ruhe und leichte Anstrengung.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Vergleiche</b> die linke und die rechte Herzkammer im Bild. <b>Erkläre</b>, warum der Muskel links dicker ist.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Erkläre</b>, warum die Klappen im Herzen wichtig sind. Nutze den Film.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Beschreibe</b>, wie sich die Blutmenge in den Muskeln, im Darm und im Gehirn bei Anstrengung ändert. <b>Erkläre</b> die Unterschiede.</li>
+    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span>Manche Babys haben ein Loch in der Herzscheidewand. <b>Erkläre</b>, welche Folgen das für den Sauerstoff im Körper haben kann.</li>
+    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Beurteile</b> die Aussage: „In Arterien fließt immer sauerstoffreiches Blut.“</li>
+  </ol>
+  <details class="au-hilfe"><summary>Wörter und Satzanfänge</summary><p class="mass"><b>Arterie:</b> eine Ader, in der Blut vom Herzen weg fließt.<br><b>Vene:</b> eine Ader, in der Blut zum Herzen hin fließt.<br><b>Haar-ader:</b> eine sehr dünne Ader. Durch ihre Wand gehen Sauerstoff und Kohlenstoffdioxid.<br><b>Kohlen-stoff-di-oxid:</b> ein Gas. Es entsteht in den Zellen, du atmest es aus.</p><p class="mass">Zuerst ziehen sich … zusammen. Dann …<br>Die Klappe schließt sich, damit …<br>Die linke Kammer muss das Blut … Deshalb …<br>Bei Anstrengung brauchen die Muskeln mehr … Deshalb …<br>Das Gehirn bekommt immer …, weil …<br>Die Aussage stimmt nicht ganz, denn in der Lungenarterie …</p></details>
+  <p class="klein neben mass"><b>Das ist ein Modell.</b> Form, Kammern, Klappen und Adern des Herzens und alle Organe stammen aus einem genauen 3D-Atlas des Menschen. Die Bewegung, die Farben und die Blutzellen haben wir ergänzt. Die Blutzellen sind viel zu groß gezeichnet, in echt sind es Milliarden. Blut ist auch nicht blau: Mit wenig Sauerstoff ist es dunkelrot. Die durchsichtigen Adern liegen vor dem Herzen. Im Kreislauf fehlen einige Organe, zum Beispiel die Haut. Der Muskel im Bild steht für alle Muskeln.</p>
+  <p class="klein neben mass">Die Zahlen sind gerundete Beispiele für gesunde junge Erwachsene. Bei dir können sie anders sein. „1 Runde“ ist ein Mittelwert für 5 Liter Blut. 3D-Vorlagen: Human Reference Atlas, 3D Reference Object Library (HuBMAP), CC BY 4.0, verändert. Blutmengen: OpenStax, Anatomy and Physiology, Kapitel 20.4, CC BY 4.0. Den Puls und das Blut pro Herzschlag haben wir dazu passend gewählt.</p>
+</section>
+<script src="../../assets/garden/modell.js"></script>
+<script src="../../assets/garden/film.js" defer></script>
+<script src="herz.js"></script>
+</main>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="../../stunden/">Alle Stunden</a></li><li><a href="../../alle/">Alle Materialien</a></li><li><a href="../../werkzeuge/karteikasten/">Karteikasten</a></li><li><a href="../../labor/begriffe-sprachen/">Begriffe in Familiensprachen</a></li><li><a href="../../suchsel/">Suchsel</a></li><li><a href="../../labor/">Labor</a></li></ul>
+    <ul class="klein"><li><a href="../../hilfe/">Hilfe</a></li><li><a href="../../fuer-lehrkraefte/">Für Lehrkräfte</a></li><li><a href="../../werkzeuge/quellenblatt/">Quellenblatt</a></li><li><a href="../../impressum/">Impressum</a></li><li><a href="../../datenschutz/">Datenschutz</a></li><li><a href="../../assets/garden/LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>
