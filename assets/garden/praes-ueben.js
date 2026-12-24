@@ -4,7 +4,17 @@
    [data-wahlfrage]  Eine Frage, mehrere Knöpfe button[data-fb], richtig ist data-richtig, Rückmeldung .ub-stand
    [data-jn]         Aussagen .ub-aussage[data-a="ja|nein"] mit zwei Knöpfen, nach dem Prüfen erscheint .ub-grund
    [data-aufdeck]    .ub-deck antippen zeigt oder versteckt die Lösung, Knöpfe .ub-alle und .ub-neu
-   [data-stammbaum]  Zeichnet window.HZ_SB[Name] mit assets/js/stammbaum.js; data-fragen="ja": Genotypen antippen, .ub-pruefen und .ub-neu im selben Abschnitt [data-stammbaum-box] */
+   [data-stammbaum]  Zeichnet window.HZ_SB[Name] mit assets/js/stammbaum.js; data-fragen="ja": Genotypen antippen, .ub-pruefen und .ub-neu im selben Abschnitt [data-stammbaum-box]
+   [data-treffer]    Stelle im Bild antippen. data-fragen: Liste {f: Auftrag, n: Name, z: [[x, y, Radius] in % der Bildbreite], t: Rückmeldung, b: Bild davor, d: Bild danach, m: [x, y] Marke im Bild danach}.
+                     data-einmal: nur ein Versuch, am Ende Punkte. Text zum Aufdecken: .ub-dann[data-nr]. Knöpfe .ub-weiter, .ub-loesen, .ub-neu
+   [data-linie="a"]  Positionslinie .ub-linie: Tippen setzt ein Kreuz. data-alt="b" zeigt die Kreuze der Linie b dazu. Knöpfe .ub-rueck, .ub-neu, .ub-alt, .ub-mittel
+   [data-saeulen]    Säulen rect[data-w][data-m] antippen zeigt den Wert. Mit data-fragen (Liste {t, ok: [Nummern]}) als Rätsel, Knöpfe .ub-weiter, .ub-verlauf, .ub-neu
+   [data-sammeln]    Spalten .ub-spalte mit Eingabe, .ub-plus, .ub-tipp und data-tipps (Liste): Stichpunkte der Klasse
+   [data-zaehlen]    Knöpfe .ub-zahl zählen beim Tippen. data-zaehlen="kreuz|strich|zahl". Knöpfe .ub-minus (im selben Feld), .ub-rueck, .ub-neu
+   [data-gleich="a"] Eingabefelder mit gleichem Namen zeigen denselben Text (Leitfrage auf zwei Folien)
+   [data-haken]      Knöpfe .ub-haken zum Abhaken; data-haken="eins": nur einer ist hervorgehoben
+   [data-reiter]     Knöpfe [data-r] schalten die Felder .ub-feld um
+   [data-schalter]   Knöpfe [data-k] zeigen Teile mit data-teil=k, .ub-alle schaltet alle; .ub-film spielt das Video im Abschnitt von vorn */
 (function () {
   "use strict";
   function alle(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
@@ -106,6 +116,146 @@
     d.forEach(function (e) { e.addEventListener("click", function () { auf(e, !e.classList.contains("offen")); }); });
     knopf(root, ".ub-alle", function () { d.forEach(function (e) { auf(e, true); }); });
     knopf(root, ".ub-neu", function () { d.forEach(function (e) { auf(e, false); }); });
+  });
+
+  function liste(el, name) { try { return JSON.parse(el.getAttribute(name) || "[]"); } catch (f) { return []; } }
+  function neuesEl(tag, klasse, text) { var e = document.createElement(tag); e.className = klasse; if (text) e.textContent = text; return e; }
+  function raus(e) { if (e.parentNode) e.parentNode.removeChild(e); }
+  function taste(el, f) { el.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target === el) { e.preventDefault(); e.stopPropagation(); f(e); } }); }
+  function anteil(e, el) { var r = el.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100, r.height / r.width]; }
+
+  alle("[data-treffer]").forEach(function (root) {
+    var F = liste(root, "data-fragen"), einmal = root.hasAttribute("data-einmal"), feld = root.querySelector(".ub-treffer"), bilder = alle("img", feld), auftrag = root.querySelector(".ub-frage"), wb = root.querySelector(".ub-weiter"), i = 0, ok = 0, zu = false;
+    function weg() { alle(".ub-ort", feld).forEach(raus); }
+    function ort(x, y, k, text) { var m = neuesEl("span", "ub-ort " + k); m.style.left = x + "%"; m.style.top = y + "%"; if (text) m.appendChild(neuesEl("b", x > 68 ? "links" : "", text)); feld.appendChild(m); }
+    function bild(n) { if (n === undefined) return; bilder.forEach(function (b, k) { kl(b, "an", k === n); }); }
+    function zeige() {
+      weg(); zu = false; stand(root, "");
+      if (i >= F.length) { auftrag.innerHTML = "Fertig."; zu = true; if (einmal) stand(root, ok + " von " + F.length + " richtig.", ok === F.length); if (wb) wb.disabled = true; return; }
+      auftrag.innerHTML = (F.length > 1 ? "<span class=\"ub-von\">" + (i + 1) + " von " + F.length + "</span> " : "") + F[i].f; bild(F[i].b); if (wb) wb.disabled = einmal;
+    }
+    function dann() { zu = true; bild(F[i].d); if (F[i].m) { weg(); ort(F[i].m[0], F[i].m[1], "richtig", F[i].n); } alle(".ub-dann", root).forEach(function (e) { if (+e.getAttribute("data-nr") === i) kl(e, "offen", true); }); if (wb) wb.disabled = i === F.length - 1 && !einmal; }
+    feld.addEventListener("click", function (e) {
+      if (zu || i >= F.length) return;
+      var p = anteil(e, feld), t = F[i], gut = t.z.some(function (z) { return Math.sqrt(Math.pow(p[0] - z[0], 2) + Math.pow((p[1] - z[1]) * p[2], 2)) <= z[2]; });
+      weg();
+      if (gut) { ok++; ort(p[0], p[1], "richtig", t.n); stand(root, t.t || "Richtig.", true); dann(); }
+      else if (einmal) { ort(p[0], p[1], "falsch"); ort(t.z[0][0], t.z[0][1], "richtig", t.n); stand(root, "Nicht richtig. Gesucht war: " + t.n + ".", false); dann(); }
+      else { ort(p[0], p[1], "falsch"); stand(root, "Noch nicht. Versuche es noch einmal.", false); }
+    });
+    knopf(root, ".ub-weiter", function () { i++; zeige(); });
+    knopf(root, ".ub-neu", function () { i = 0; ok = 0; alle(".ub-dann", root).forEach(function (e) { kl(e, "offen", false); }); zeige(); });
+    knopf(root, ".ub-loesen", function () {
+      if (einmal) { weg(); F.forEach(function (t) { ort(t.z[0][0], t.z[0][1], "richtig", t.n); }); return; }
+      if (i >= F.length || zu) return;
+      weg(); ort(F[i].z[0][0], F[i].z[0][1], "richtig", F[i].n); stand(root, F[i].t || "", true); dann();
+    });
+    zeige();
+  });
+
+  (function () {
+    var L = {}, alt = true, mittel = false, K = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4 L20 20 M20 4 L4 20"/></svg>', W = alle("[data-linie]");
+    if (!W.length) return;
+    W.forEach(function (w) { L[w.getAttribute("data-linie")] = []; });
+    function mal() {
+      W.forEach(function (w) {
+        var n = w.getAttribute("data-linie"), a = w.getAttribute("data-alt"), l = w.querySelector(".ub-linie"), z = w.querySelector(".ub-wieviel");
+        alle(".ub-kreuz, .ub-schnitt", l).forEach(raus);
+        function kreuz(x, k) { var e = neuesEl("span", "ub-kreuz" + k); e.innerHTML = K; e.style.left = x + "%"; l.appendChild(e); }
+        function durch(M, k, text) { if (!M.length) return; var e = neuesEl("span", "ub-schnitt" + k, text); e.style.left = M.reduce(function (s, v) { return s + v; }, 0) / M.length + "%"; l.appendChild(e); }
+        if (a && alt) L[a].forEach(function (x) { kreuz(x, " alt"); });
+        L[n].forEach(function (x) { kreuz(x, ""); });
+        if (a && mittel) { durch(L[a], " alt", "Mitte vorher"); durch(L[n], "", "Mitte jetzt"); }
+        if (z) z.textContent = L[n].length + (L[n].length === 1 ? " Kreuz" : " Kreuze");
+      });
+    }
+    W.forEach(function (w) {
+      var n = w.getAttribute("data-linie");
+      w.querySelector(".ub-linie").addEventListener("click", function (e) { L[n].push(Math.max(3, Math.min(97, anteil(e, this)[0]))); mal(); });
+      knopf(w, ".ub-rueck", function () { L[n].pop(); mal(); });
+      knopf(w, ".ub-neu", function () { L[n] = []; mal(); });
+      knopf(w, ".ub-alt", function () { alt = !alt; this.setAttribute("aria-pressed", alt ? "true" : "false"); mal(); });
+      knopf(w, ".ub-mittel", function () { mittel = !mittel; this.setAttribute("aria-pressed", mittel ? "true" : "false"); mal(); });
+    });
+    mal();
+  })();
+
+  alle("[data-saeulen]").forEach(function (root) {
+    var svg = root.querySelector("svg"), S = alle("rect[data-w]", svg), F = liste(root, "data-fragen"), auftrag = root.querySelector(".ub-frage"), i = 0, zu = false, NS = "http://www.w3.org/2000/svg";
+    function text(x, y, t, k) { var e = document.createElementNS(NS, "text"); e.setAttribute("x", x); e.setAttribute("y", y); e.setAttribute("text-anchor", "middle"); e.setAttribute("class", k); e.textContent = t; svg.appendChild(e); return e; }
+    function mitte(b) { return +b.getAttribute("x") + b.getAttribute("width") / 2; }
+    function wert(b, um) { var n = S.indexOf(b), da = svg.querySelector('.sa-wert[data-n="' + n + '"]'); if (da) { if (um) raus(da); return; } text(mitte(b), b.getAttribute("y") - 7, b.getAttribute("data-w"), "sa-wert").setAttribute("data-n", n); }
+    function frage() { zu = false; auftrag.innerHTML = F[i].t; stand(root, ""); S.forEach(function (b) { b.classList.remove("gut"); b.classList.remove("schlecht"); }); alle(".sa-wert", svg).forEach(raus); }
+    function tipp(b) {
+      if (!F.length) { wert(b, true); return; }
+      if (zu) return;
+      var n = S.indexOf(b), gut = F[i].ok.indexOf(n) >= 0; wert(b);
+      b.classList.add(gut ? "gut" : "schlecht"); if (gut) zu = true;
+      stand(root, gut ? "Richtig: " + b.getAttribute("data-m") + ", " + b.getAttribute("data-w") + " mm." : b.getAttribute("data-m") + ": " + b.getAttribute("data-w") + " mm. Versuche es noch einmal.", gut);
+    }
+    S.forEach(function (b) {
+      b.setAttribute("tabindex", "0"); b.setAttribute("role", "button"); b.setAttribute("aria-label", b.getAttribute("data-m") + ", Säule antippen");
+      b.addEventListener("click", function (e) { e.stopPropagation(); tipp(b); }); taste(b, function () { tipp(b); });
+    });
+    function ohne() { alle(".sa-kurve, .sa-wort", svg).forEach(raus); }
+    knopf(root, ".ub-weiter", function () { i = (i + 1) % F.length; frage(); });
+    knopf(root, ".ub-neu", function () { i = 0; ohne(); if (F.length) frage(); else alle(".sa-wert", svg).forEach(raus); });
+    knopf(root, ".ub-verlauf", function () {
+      ohne(); var p = document.createElementNS(NS, "path"), n;
+      p.setAttribute("d", S.map(function (b, k) { return (k ? "L" : "M") + mitte(b) + " " + b.getAttribute("y"); }).join(" ")); p.setAttribute("class", "sa-kurve"); svg.appendChild(p);
+      n = Math.ceil(p.getTotalLength()); p.style.strokeDasharray = n; p.style.strokeDashoffset = n; p.getBoundingClientRect(); p.style.strokeDashoffset = 0;
+      liste(root, "data-worte").forEach(function (w, k) { var e = text(w[1], w[2], w[0], "sa-wort"); e.style.webkitAnimationDelay = e.style.animationDelay = .5 + k * .6 + "s"; });
+    });
+    if (F.length) frage();
+  });
+
+  alle("[data-sammeln] .ub-spalte").forEach(function (sp) {
+    var ein = sp.querySelector("input"), kasten = sp.querySelector(".ub-punkte"), T = liste(sp, "data-tipps"), n = 0;
+    function punkt(text, k) { var e = neuesEl("p", "ub-punkt" + k), x; e.appendChild(neuesEl("span", "", text)); x = neuesEl("button", "", "×"); x.type = "button"; x.setAttribute("aria-label", "Stichpunkt entfernen"); x.addEventListener("click", function () { raus(e); }); e.appendChild(x); kasten.appendChild(e); kasten.scrollTop = kasten.scrollHeight; }
+    function plus() { var t = ein.value.replace(/^\s+|\s+$/g, ""); if (t) { punkt(t, ""); ein.value = ""; } }
+    ein.addEventListener("keydown", function (e) { e.stopPropagation(); if (e.key === "Enter") plus(); });
+    knopf(sp, ".ub-plus", plus);
+    knopf(sp, ".ub-tipp", function () { if (n < T.length) punkt(T[n++], " tipp"); if (n >= T.length) this.disabled = true; });
+  });
+
+  alle("[data-zaehlen]").forEach(function (root) {
+    var art = root.getAttribute("data-zaehlen"), Z = alle(".ub-zahl", root), N = Z.map(function () { return 0; }), folge = [];
+    function mal(k) {
+      var a = Z[k].querySelector(".ub-anz"), n = N[k], j, h = "";
+      if (art === "zahl") { a.textContent = n || ""; }
+      else { for (j = 1; j <= n; j++) h += art === "kreuz" ? "<i>×</i>" : (j % 5 ? "<i></i>" : '<i class="quer"></i>') + (j % 5 ? "" : "<s></s>"); a.innerHTML = h; }
+      Z[k].setAttribute("data-n", n); var s = Z[k].parentNode.querySelector(".ub-summe"); if (s) s.textContent = n;
+    }
+    Z.forEach(function (b, k) {
+      b.addEventListener("click", function () { N[k]++; folge.push(k); mal(k); });
+      var m = b.parentNode.querySelector(".ub-minus"); if (m) m.addEventListener("click", function () { if (N[k]) { N[k]--; mal(k); } });
+      mal(k);
+    });
+    knopf(root, ".ub-rueck", function () { var k = folge.pop(); if (k !== undefined && N[k]) { N[k]--; mal(k); } });
+    knopf(root, ".ub-neu", function () { folge = []; Z.forEach(function (b, k) { N[k] = 0; mal(k); }); });
+  });
+
+  alle("[data-haken]").forEach(function (root) {
+    var eins = root.getAttribute("data-haken") === "eins", K = alle(".ub-haken", root);
+    K.forEach(function (b) { b.setAttribute("aria-pressed", "false"); b.addEventListener("click", function () { var an = b.getAttribute("aria-pressed") !== "true"; if (eins) K.forEach(function (x) { x.setAttribute("aria-pressed", "false"); }); b.setAttribute("aria-pressed", an ? "true" : "false"); }); });
+  });
+
+  alle("[data-gleich]").forEach(function (a) {
+    a.addEventListener("input", function () { alle('[data-gleich="' + a.getAttribute("data-gleich") + '"]').forEach(function (b) { if (b !== a) b.textContent = a.textContent; }); });
+  });
+
+  alle("[data-reiter]").forEach(function (root) {
+    var K = alle("[data-r]", root), P = alle(".ub-feld", root);
+    function auf(n) { K.forEach(function (b, k) { b.setAttribute("aria-selected", k === n ? "true" : "false"); }); P.forEach(function (p, k) { kl(p, "an", k === n); }); }
+    K.forEach(function (b, k) { b.addEventListener("click", function () { auf(k); }); }); auf(0);
+  });
+
+  alle("[data-schalter]").forEach(function (root) {
+    var K = alle("[data-k]", root), v = root.querySelector("video");
+    function setze(b, an) { b.setAttribute("aria-pressed", an ? "true" : "false"); alle('[data-teil="' + b.getAttribute("data-k") + '"]', root).forEach(function (t) { kl(t, "an", an); }); }
+    K.forEach(function (b) { b.setAttribute("aria-pressed", "false"); b.addEventListener("click", function () { setze(b, b.getAttribute("aria-pressed") !== "true"); }); });
+    knopf(root, ".ub-alle", function () { var an = K.some(function (b) { return b.getAttribute("aria-pressed") !== "true"; }); K.forEach(function (b) { setze(b, an); }); });
+    knopf(root, ".ub-film", function () { if (v) { try { v.currentTime = 0; } catch (f) {} var p = v.play(); if (p && p["catch"]) p["catch"](function () {}); } });
   });
 
   if (window.LPStammbaum && window.HZ_SB) alle("[data-stammbaum]").forEach(function (h) {

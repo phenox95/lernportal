@@ -1,356 +1,108 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../../../assets/favicon/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../../../../assets/favicon/apple-touch-icon.png">
-<title>Monsun in Indien – Doppelstunde</title>
-<meta name="description" content="Geografie Klasse 7, Leben in Risikoräumen: Doppelstunde Monsun in Indien. Do Now, Impuls mit zwei Mumbai-Meldungen, Fragenentwicklung, Placemat, Text und Tabelle, Schnitt zum Antippen, Zuordnen, Merksatz, Klimadiagramm Mumbai, Reisbauern-Fall, Maßnahmen ordnen, Empfehlung und Abstimmung.">
-<link rel="stylesheet" href="../../../../../assets/css/material.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation-design.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation.css">
-<link rel="stylesheet" href="../../../../../assets/css/stunde.css">
-<script src="../../../../../assets/js/prefs.js"></script>
-<script src="../../../../../assets/js/material.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monsun in Indien, Doppelstunde (Geo 7)</title>
+<meta name="description" content="Präsentation Geografie Klasse 7: Den Monsun erklären und Maßnahmen für Reisbauern bei spätem Regen beurteilen.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-lernen.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-ueben.css">
+<script src="../../../../../assets/garden/garden.js"></script>
 <style>
-/* Aussehen steht in praesentation-design.css (Fach Geografie). Hier nur, was diese Stunde zusätzlich braucht. */
-.ct{font-weight:500;font-size:24px;color:var(--dk);margin:0 0 8px}
-.gross{font-size:44px;font-weight:500;line-height:1.2;margin:4px 0 10px}
-.meld{background:#fff;color:var(--ink);border-radius:18px;padding:24px 30px}
-.meld .ct{color:var(--g)}
-.meld p{font-size:27px;line-height:1.4;margin:0 0 10px}
-.meld .gross{color:var(--g)}
-.meld small{display:block;margin-top:12px}
-.satz{font-size:27px;line-height:1.6;margin:6px 0}
-.lueck.breit{min-width:200px}
-.m1{background:#fff;border:2px solid var(--g);border-radius:16px;padding:14px 20px}
-.m1 .ct{margin:0 0 6px}
-.m1 p{font-size:20px;line-height:1.35;margin:0 0 5px}
-.wort{background:var(--mint);border-radius:16px;padding:8px 16px;font-size:18px;line-height:1.4}
-.kd{display:block;width:100%;height:auto}
-.kd-g{stroke:var(--line);stroke-width:1}
-.kd-a{stroke:var(--ink);stroke-width:2}
-.kd-t{font-size:15px;fill:var(--ink2);font-family:inherit}
-.kd-b{fill:var(--g)}
-.pm-a{fill:#fff;stroke:var(--ink);stroke-width:4}.pm-m{fill:var(--mint);stroke:var(--ink);stroke-width:4}.pm-l{stroke:var(--ink);stroke-width:3}
-.pm-t{font-size:26px;font-weight:500;fill:var(--ink);font-family:inherit}
-.mo-auf{display:grid;grid-template-columns:700px 1fr;gap:20px;align-items:start}
-.mo-svg{display:block;width:100%;border:2px solid var(--g);border-radius:14px}
-.mo-himmel{fill:#fff}
-.mo-sonne circle{fill:var(--mint);stroke:var(--g);stroke-width:3}.mo-sonne path{stroke:var(--g);stroke-width:3;fill:none}
-.mo-land{fill:#b9a58f;stroke:var(--ink);stroke-width:2}
-.mo-meer{fill:#d9e6ef;stroke:var(--ink);stroke-width:2}
-.mo-tx{font-family:inherit;font-size:21px;fill:var(--ink)}.mo-tw{fill:var(--ink)}.mo-tt{font-weight:500}
-.mo-hitze{fill:none;stroke:var(--g);stroke-width:4;stroke-linecap:round}
-.mo-pfeil{fill:none;stroke:var(--dk);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
-.mo-winter{stroke:var(--ink3);stroke-dasharray:12 9}
-.mo-wolke circle{fill:#fff;stroke:var(--ink);stroke-width:3}
-.mo-regen{stroke:var(--dk);stroke-width:4;stroke-linecap:round}
-.mo-ab{display:grid;gap:8px}
-.mo-ab .karte{padding:8px 14px}.mo-ab .karte p{margin:0;font-size:19px;line-height:1.3}
-.mo-ab .tp-satz{font-size:21px}
-.bkd{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
-.hw{font-size:15px;color:var(--ink3);margin:6px 0 0}
-.meld img{display:block;width:100%;height:190px;object-fit:cover;object-position:center 60%;border-radius:12px;margin:0}
-.meld .foto-q{display:block;font-size:12px;color:var(--ink3);margin:3px 0 8px;line-height:1.3}.meld .foto-q a{color:inherit}
-.meld.foto{display:block;padding:14px 22px}.meld.foto .ct{margin:0 0 2px}.meld.foto .gross{font-size:38px;margin:0 0 4px}.meld.foto p{font-size:23px;line-height:1.3;margin:0 0 4px}.meld.foto small{margin-top:4px;font-size:16px}
-/* Do Now: Diagramm-Detektiv (Abgleich am Board) */
-[data-detektiv] svg{max-height:300px}
-.dd{margin-top:8px;display:grid;gap:6px}
-.dd-frage{margin:0;font-size:19px;line-height:1.3}
-.dd-zeile{display:flex;gap:8px;align-items:center}
-.dd-zeile .b{min-height:44px;padding:0 14px;font-size:17px}
-.dd-rm{margin:0 0 0 6px;font-size:18px;color:var(--ink2);line-height:1.25}
-[data-detektiv] .kd-b{cursor:pointer;outline:none;transition:opacity .2s}
-[data-detektiv] .kd-b:hover,[data-detektiv] .kd-b:focus-visible{opacity:.7}
-[data-detektiv] .kd-b.dd-ok{fill:var(--dk)}
-[data-detektiv] .kd-b.dd-nein{fill:var(--tint);stroke:var(--g);stroke-width:2;stroke-dasharray:5 4}
-.dd-wert{font-size:16px;font-weight:500;fill:var(--ink);font-family:inherit}
-.dd-wert.neu{animation:dd-auf .4s ease-out both}
-.dd-kurve{fill:none;stroke:var(--dk);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-.dd-kurve.an{animation:dd-zeichnen 2.4s ease-in-out both}
-.dd-etikett{font-size:15px;fill:var(--dk);font-family:inherit;font-weight:500}
-.dd-etikett.an{animation:dd-auf .5s ease-out var(--lp-d,0s) both}
-@keyframes dd-zeichnen{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
-@keyframes dd-auf{from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}
-@media (prefers-reduced-motion:reduce){.dd-kurve.an,.dd-etikett.an,.dd-wert.neu{animation:none}}
-.gr{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
-.kd-n{fill:var(--dk);cursor:pointer}.kd-s{fill:#fff;stroke:var(--dk);stroke-width:3;stroke-dasharray:5 4;cursor:pointer}
-.kd-w{font-size:15px;font-weight:500;fill:var(--ink);font-family:inherit}
+.ge-dicht h2 { font-size: 44px; margin: 2px 0 16px; }
+.ge-dicht .pr-auftrag { max-width: none; font-size: 22px; line-height: 1.32; margin-bottom: 10px; }
+.ge-dicht .pr-nr { width: auto; min-width: 32px; padding-right: 8px; font-size: 26px; }
+.ge-dicht .pr-niveau { margin-top: 1px; font-size: 17px; }
+.ge-dicht .pr-hilfe { max-width: none; margin-top: 10px; padding: 10px 16px; font-size: 20px; line-height: 1.35; }
+.ge-dicht .pr-tipp { font-size: 18px; margin-top: 8px; }
+.ge-zwei { display: grid; grid-gap: 32px; -webkit-align-items: start; align-items: start; }
+.ge-text { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.38; }
+.ge-text h3 { margin: 0 0 8px; font-size: 24px; }
+.ge-text p { margin: 0 0 8px; }
+.ge-text p:last-child { margin-bottom: 0; }
+.ge-kette { margin: 0; font-size: 20px; }
+.pr-nachweis.ge-fest { position: static; margin-top: 10px; }
+.pr-folie sup { font-size: .65em; line-height: 0; }
+.pr-dunkel .ge-text { background: rgba(255, 255, 255, .09); color: var(--color-tinte-ink); }
+.pr-dunkel .ge-text b, .pr-dunkel .ge-text h3 { color: var(--color-tinte-kopf); }
+.ri-foto img { display: block; width: 100%; height: auto; }
+.ri-bild { position: relative; }
+.ri-bild img { display: block; width: 100%; height: auto; }
+.ri-bild svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.ri-meldung { padding: 20px 26px; background: rgba(255, 255, 255, .09); }
+.ri-meldung p { margin: 0; font-size: 22px; line-height: 1.35; color: var(--color-tinte-ink); }
+.ri-meldung .ri-zahl { margin: 6px 0; font: 700 44px/1.15 Andika, sans-serif; color: var(--color-sonne); }
+.ri-meldung .ri-ort { font-weight: 700; color: var(--color-tinte-kopf); }
+.ri-meldung small { display: block; margin-top: 8px; font-size: 15px; line-height: 1.35; }
+.ri-meldung a { color: inherit; }
+.pr-dunkel h3 { margin: 0 0 8px; font-size: 26px; color: var(--color-tinte-kopf); }
+.ri-tab .pr-tab .ub-schreib { min-height: 50px; padding: 4px 10px; font-size: 19px; }
+.ri-tab .pr-tab thead th { font-size: 22px; }
+.ri-tab .pr-tab td { padding: 5px 8px; }
+
+.mo-m1 { font-size: 19px !important; line-height: 1.36 !important; }
+.mo-placemat text { font: 600 26px Andika, sans-serif; fill: #1d2e28; }
+.mo-karten { display: grid; grid-template-columns: 372px 372px minmax(0, 1fr); grid-gap: 20px; }
+.mo-karten img { display: block; width: 100%; height: auto; }
+.mo-karten h3 { margin: 0 0 6px; font-size: 24px; }
+.mo-leg { margin: 0; padding: 0; list-style: none; font-size: 20px; }
+.mo-leg li { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin: 0 0 8px; }
+.mo-leg i { width: 44px; height: 30px; margin-right: 12px; border: 1px solid var(--color-ink); }
+.mo-zu .ub-ziel { display: block; min-height: 46px; }
+.mo-zu .ub-vorrat { min-height: 54px; margin: 6px 0; }
+.mo-zu .ub-karte { min-height: 42px; margin-right: 8px; padding: 3px 12px; font-size: 19px; }
+.mo-zu .pr-tab td, .mo-zu .pr-tab th { padding: 4px 10px; }
+.mo-zu .ub-ziel .ub-karte { width: 100%; }
+.lp-lesen-schmal .mo-zu .pr-tab th { padding: 4px; font-size: 17px; }
+.mo-satz { margin: 0 0 14px; font-size: 27px; line-height: 1.65; color: var(--color-ink); }
+.ub-dann { margin: 8px 0 0; font-size: 19px; line-height: 1.32; }
+.mo-wetter .ri-foto { height: 270px; overflow: hidden; }
+.mo-wetter .ri-foto img { height: 270px; object-fit: cover; }
+
+.ms-felder { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 16px; margin: 0 0 14px; }
+.ms-felder h3 { margin: 0 0 6px; font-size: 24px; }
+.ms-felder .ub-ziel { display: block; min-height: 128px; padding: 8px; }
+.ms-felder .ub-ziel .ub-karte { display: block; width: 100%; margin: 0 0 6px; padding: 4px 12px; }
+.ms-felder .ub-karte small, .ub-vorrat .ub-karte small { display: block; font-size: 17px; }
+.ms-leg { margin: 6px 0 0; font-size: 18px; }
+.ms-leg i { display: inline-block; width: 26px; height: 18px; margin: 0 8px 0 0; box-sizing: border-box; background: #2f6f9e; vertical-align: middle; }
+.ms-leg i + i, .ms-leg i.zweit { margin-left: 18px; background: #fff; border: 3px dashed #2f6f9e; }
 </style>
 </head>
-<body class="lp-pres" data-root="../../../../../" data-title="Monsun in Indien – Doppelstunde" data-subject="Geografie" data-grade="Klasse 7">
-<noscript><p class="lp-noscript"><a href="../../../../../">Zurück zum Portal</a> · Diese Präsentation benötigt JavaScript für die vollständige Darstellung.</p></noscript>
-<div id="buehne">
-<div id="stage">
-
-<!-- 1 Do Now -->
-<section class="slide" data-min="3">
-<p class="phase">Einstieg · Do Now · Wiederholung</p>
-<h1 class="k">Do Now: Diagramm lesen</h1>
-<span class="badge">3 Min. · allein, schriftlich</span>
-<div class="split" style="grid-template-columns:1.1fr 1fr;gap:28px">
-<div>
-<div class="frame" data-detektiv><svg viewBox="0 0 520 300" class="kd" role="img" aria-label="Eigene Zeichnung, Säulendiagramm für einen erfundenen Beispielort A, Niederschlag je Monat: Januar 40 mm, Februar 30 mm, März 35 mm, April 45 mm, Mai 60 mm, Juni 80 mm, Juli 100 mm, August 90 mm, September 60 mm, Oktober 50 mm, November 50 mm, Dezember 45 mm."><line x1="64" x2="508" y1="262.0" y2="262.0" class="kd-g"/><text x="56" y="268.0" text-anchor="end" class="kd-t">0</text><line x1="64" x2="508" y1="221.0" y2="221.0" class="kd-g"/><text x="56" y="227.0" text-anchor="end" class="kd-t">20</text><line x1="64" x2="508" y1="180.0" y2="180.0" class="kd-g"/><text x="56" y="186.0" text-anchor="end" class="kd-t">40</text><line x1="64" x2="508" y1="139.0" y2="139.0" class="kd-g"/><text x="56" y="145.0" text-anchor="end" class="kd-t">60</text><line x1="64" x2="508" y1="98.0" y2="98.0" class="kd-g"/><text x="56" y="104.0" text-anchor="end" class="kd-t">80</text><line x1="64" x2="508" y1="57.0" y2="57.0" class="kd-g"/><text x="56" y="63.0" text-anchor="end" class="kd-t">100</text><line x1="64" x2="508" y1="16.0" y2="16.0" class="kd-g"/><text x="56" y="22.0" text-anchor="end" class="kd-t">120</text><text x="14" y="139" class="kd-t" transform="rotate(-90 14 139)" text-anchor="middle">Niederschlag in mm</text><rect x="70.7" y="180.0" width="23.7" height="82.0" class="kd-b"/><text x="82.5" y="286" text-anchor="middle" class="kd-t">J</text><rect x="107.7" y="200.5" width="23.7" height="61.5" class="kd-b"/><text x="119.5" y="286" text-anchor="middle" class="kd-t">F</text><rect x="144.7" y="190.2" width="23.7" height="71.8" class="kd-b"/><text x="156.5" y="286" text-anchor="middle" class="kd-t">M</text><rect x="181.7" y="169.8" width="23.7" height="92.2" class="kd-b"/><text x="193.5" y="286" text-anchor="middle" class="kd-t">A</text><rect x="218.7" y="139.0" width="23.7" height="123.0" class="kd-b"/><text x="230.5" y="286" text-anchor="middle" class="kd-t">M</text><rect x="255.7" y="98.0" width="23.7" height="164.0" class="kd-b"/><text x="267.5" y="286" text-anchor="middle" class="kd-t">J</text><rect x="292.7" y="57.0" width="23.7" height="205.0" class="kd-b"/><text x="304.5" y="286" text-anchor="middle" class="kd-t">J</text><rect x="329.7" y="77.5" width="23.7" height="184.5" class="kd-b"/><text x="341.5" y="286" text-anchor="middle" class="kd-t">A</text><rect x="366.7" y="139.0" width="23.7" height="123.0" class="kd-b"/><text x="378.5" y="286" text-anchor="middle" class="kd-t">S</text><rect x="403.7" y="159.5" width="23.7" height="102.5" class="kd-b"/><text x="415.5" y="286" text-anchor="middle" class="kd-t">O</text><rect x="440.7" y="159.5" width="23.7" height="102.5" class="kd-b"/><text x="452.5" y="286" text-anchor="middle" class="kd-t">N</text><rect x="477.7" y="169.8" width="23.7" height="92.2" class="kd-b"/><text x="489.5" y="286" text-anchor="middle" class="kd-t">D</text><line x1="64" x2="508" y1="262" y2="262" class="kd-a"/><line x1="64" x2="64" y1="16" y2="262" class="kd-a"/></svg><p class="hw">Übungsdiagramm, eigene Zeichnung, die Werte sind erfunden.</p></div>
-<div class="dd" data-detektiv-feld>
-<p class="dd-frage"><b>Detektiv</b> (Abgleich am Board): <span class="dd-auftrag"></span></p>
-<div class="dd-zeile"><button class="b sec" type="button" data-dd-weiter>Weiter</button><button class="b sec" type="button" data-dd-verlauf>Verlauf</button><button class="b sec" type="button" data-dd-neu>Neu</button><p class="dd-rm" role="status" aria-live="polite"></p></div>
+<body class="pr-body pr-geo" data-speicher="praes-g7-monsun-sicherung-transfer" data-root="../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Geografie, Klasse 7, Risikoräume</span></p><h1>Monsun in Indien</h1><p class="pr-lead">Dasselbe Land, zwei Gesichter</p></div><figure class="pr-titel-foto"><img src="../../bilder/indien-reis.webp" width="1024" height="708" alt="Grüne Reisfelder vor Bergen in Westindien. Der Himmel ist voller Wolken." loading="lazy" decoding="async"><figcaption>Foto: shankar s., CC BY 2.0, <a href="https://www.flickr.com/photos/shankaronline/7637917170" rel="noopener">Flickr</a>, Ausschnitt</figcaption></figure></section>
+<section class="pr-folie ge-dicht" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, schriftlich</span></p><h2>Diagramm lesen</h2><div data-saeulen data-fragen="[{&quot;t&quot;:&quot;&lt;b&gt;Tippe&lt;/b&gt; den Monat mit dem meisten Niederschlag an.&quot;,&quot;ok&quot;:[6]},{&quot;t&quot;:&quot;&lt;b&gt;Tippe&lt;/b&gt; den Monat mit dem wenigsten Niederschlag an.&quot;,&quot;ok&quot;:[1]},{&quot;t&quot;:&quot;&lt;b&gt;Tippe&lt;/b&gt; einen Monat an, in dem mehr als 60 mm fallen.&quot;,&quot;ok&quot;:[5,6,7]}]" data-worte="[[&quot;wenig&quot;,145,225],[&quot;steigt&quot;,262,145],[&quot;am meisten&quot;,368,44],[&quot;sinkt&quot;,515,150]]"><div class="ge-zwei" style="grid-template-columns:600px minmax(0,1fr)"><div><svg class="ub-diagramm" viewBox="0 0 600 380" role="group" aria-label="Säulendiagramm mit dem Niederschlag in zwölf Monaten. Säulen antippen."><text x="10" y="24">Niederschlag in mm</text><path class="sa-gitter" d="M78 340.0H588"/><text x="68" y="346.0" text-anchor="end">0</text><path class="sa-gitter" d="M78 291.0H588"/><text x="68" y="297.0" text-anchor="end">20</text><path class="sa-gitter" d="M78 242.0H588"/><text x="68" y="248.0" text-anchor="end">40</text><path class="sa-gitter" d="M78 193.0H588"/><text x="68" y="199.0" text-anchor="end">60</text><path class="sa-gitter" d="M78 144.0H588"/><text x="68" y="150.0" text-anchor="end">80</text><path class="sa-gitter" d="M78 95.0H588"/><text x="68" y="101.0" text-anchor="end">100</text><path class="sa-gitter" d="M78 46.0H588"/><text x="68" y="52.0" text-anchor="end">120</text><rect x="84.0" y="242.0" width="30.6" height="98.0" data-w="40" data-m="Januar"/><text x="99.2" y="368" text-anchor="middle">J</text><rect x="126.5" y="266.5" width="30.6" height="73.5" data-w="30" data-m="Februar"/><text x="141.8" y="368" text-anchor="middle">F</text><rect x="168.9" y="254.2" width="30.6" height="85.8" data-w="35" data-m="März"/><text x="184.2" y="368" text-anchor="middle">M</text><rect x="211.4" y="229.8" width="30.6" height="110.2" data-w="45" data-m="April"/><text x="226.8" y="368" text-anchor="middle">A</text><rect x="253.9" y="193.0" width="30.6" height="147.0" data-w="60" data-m="Mai"/><text x="269.2" y="368" text-anchor="middle">M</text><rect x="296.4" y="144.0" width="30.6" height="196.0" data-w="80" data-m="Juni"/><text x="311.8" y="368" text-anchor="middle">J</text><rect x="338.9" y="95.0" width="30.6" height="245.0" data-w="100" data-m="Juli"/><text x="354.2" y="368" text-anchor="middle">J</text><rect x="381.4" y="119.5" width="30.6" height="220.5" data-w="90" data-m="August"/><text x="396.8" y="368" text-anchor="middle">A</text><rect x="423.9" y="193.0" width="30.6" height="147.0" data-w="60" data-m="September"/><text x="439.2" y="368" text-anchor="middle">S</text><rect x="466.4" y="217.5" width="30.6" height="122.5" data-w="50" data-m="Oktober"/><text x="481.8" y="368" text-anchor="middle">O</text><rect x="508.9" y="217.5" width="30.6" height="122.5" data-w="50" data-m="November"/><text x="524.2" y="368" text-anchor="middle">N</text><rect x="551.5" y="229.8" width="30.6" height="110.2" data-w="45" data-m="Dezember"/><text x="566.8" y="368" text-anchor="middle">D</text><path d="M78 340H588" stroke="#1d2e28" stroke-width="2.5"/></svg><p class="pr-tipp">Übungsdiagramm, eigene Zeichnung, die Werte sind erfunden.</p><details class="pr-loesung ub-kurz"><summary>Lösung zeigen</summary><p>a) Juli (100 mm). b) Im Winter fällt wenig Niederschlag. Ab Mai steigt er, im Juli ist er am höchsten, danach sinkt er wieder.</p></details></div><div><p class="pr-auftrag"><span class="pr-nr">a</span><span><b>Nenne</b> den Monat mit dem meisten Niederschlag.<span class="pr-niveau">●○○ D</span></span></p><p class="pr-auftrag"><span class="pr-nr">b</span><span><b>Beschreibe</b>, wie sich der Niederschlag über das Jahr verändert.<span class="pr-niveau">●●○ E</span></span></p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Antwort" data-platzhalter="Antwort" style="min-height:60px"></div><div class="ge-text" style="margin-top:14px"><h3>Detektiv: Abgleich am Board</h3><p class="ub-frage" style="font-size:22px"></p><span class="ub-stand" role="status"></span><div class="ub-knoepfe"><button type="button" class="knopf voll ub-weiter">Weiter</button><button type="button" class="knopf ub-verlauf">Verlauf</button><button type="button" class="knopf ub-neu">Neu</button></div></div></div></div></div></section>
+<section class="pr-folie pr-dunkel ge-dicht" aria-label="Impuls" data-aufbau data-einfach><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle</span></p><h2>Dasselbe Land, zwei Gesichter</h2><div class="pr-halb"><div class="pr-schritt mo-wetter" data-s="1"><div class="ri-foto"><img src="../../bilder/indien-strasse.webp" width="1012" height="754" alt="Eine Straße in Neu-Delhi steht unter Wasser. Autos stehen im braunen Wasser." loading="lazy" decoding="async"></div><div class="ri-meldung"><p class="ri-ort">Mumbai, Indien · Juli</p><p class="ri-zahl">mehr als 600 mm</p><p>Regen in einem Monat. Straßen stehen unter Wasser.</p><small>Mittelwerte, gerundet. Zum Vergleich: In Berlin fallen im Juli etwa 70 mm.</small></div></div><div class="pr-schritt mo-wetter" data-s="2"><div class="ri-foto"><img src="../../bilder/indien-trocken.webp" width="1024" height="708" alt="Trockene Felder in Indien. Das Gras ist gelb, der Boden ist rissig und rot." loading="lazy" decoding="async"></div><div class="ri-meldung"><p class="ri-ort">Mumbai, Indien · Januar</p><p class="ri-zahl">weniger als 5 mm</p><p>Regen in einem Monat. Der Boden ist trocken.</p><small>Mittelwerte, gerundet.</small></div></div></div><p class="pr-nachweis ge-fest">Links: Straße in Neu-Delhi nach Monsunregen. Foto: NRDC pix, CC BY 2.0, <a href="https://www.flickr.com/photos/nrdcpix/6153537927" rel="noopener">Flickr</a>, Ausschnitt · Rechts: trockene Felder in Indien. Foto: Ben Sutherland, CC BY 2.0, <a href="https://www.flickr.com/photos/bensutherland/3536365794" rel="noopener">Flickr</a>, Ausschnitt</p></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="5" aria-label="5 Minuten. Antippen startet die Uhr.">5 Min.</button><span class="pr-form">zu zweit, dann alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was fällt euch auf?|Was überrascht euch?|Was wollt ihr herausfinden?|Welche Frage stellt sich euch?">Was fällt euch auf?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie ge-dicht mo-gross" aria-label="Placemat"><p class="pr-phase"><span>Erarbeitung 1, Vermuten</span><button type="button" class="pr-zeit" data-min="8" aria-label="8 Minuten. Antippen startet die Uhr.">8 Min.</button><span class="pr-form">Gruppen zu viert</span></p><h2>Placemat zu unserer Frage</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 460px"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Notiere</b> in deinem Feld, was dir zur Frage einfällt. Du darfst zeichnen. <small>(3 Min., still)</small><span class="pr-niveau">●○○ D</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Lies</b> die anderen Felder. <b>Kommentiere</b> die Ideen schriftlich. <small>(2 Min., still)</small><span class="pr-niveau">●●○ E</span></span></p><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Einigt</b> euch auf eine Antwort. <b>Schreibt</b> sie in die Mitte und hängt sie an die Tafel. <small>(3 Min., Gespräch)</small><span class="pr-niveau">●●○ E</span></span></p></div><div><svg class="mo-placemat" viewBox="0 0 460 420" width="460" height="420" role="img" aria-label="Placemat: vier Felder am Rand, in der Mitte ein Kasten für die gemeinsame Antwort"><rect x="3" y="3" width="454" height="414" fill="#fffef8" stroke="#1d2e28" stroke-width="4"/><path d="M3 3L140 130M457 3L320 130M3 417L140 290M457 417L320 290" stroke="#1d2e28" stroke-width="3"/><rect x="140" y="130" width="180" height="160" fill="#dbe3cf" stroke="#1d2e28" stroke-width="4"/><text x="230" y="75" text-anchor="middle">Feld 2</text><text x="230" y="362" text-anchor="middle">Feld 4</text><text x="70" y="219" text-anchor="middle">Feld 1</text><text x="390" y="219" text-anchor="middle">Feld 3</text><text x="230" y="202" text-anchor="middle">Unsere</text><text x="230" y="236" text-anchor="middle">Antwort</text></svg></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Text auswerten"><p class="pr-phase"><span>Erarbeitung 2, Text auswerten</span><button type="button" class="pr-zeit" data-min="8" aria-label="8 Minuten. Antippen startet die Uhr.">8 Min.</button><span class="pr-form">allein</span></p><h2>Zwei Winde im Vergleich</h2><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 560px"><div><div class="ge-text mo-m1"><h3>M1 Der Monsun</h3><p>Der Monsun ist ein Wind. Er wechselt im Jahr seine Richtung.</p><p><b>Im Sommer</b> heizt die Sonne das Land stark auf. Die Luft über dem Land steigt auf. Dort entsteht ein Tief. Vom Indischen Ozean strömt feuchte Luft zum Land. Das ist der Südwestmonsun. An den Gebirgen steigt die Luft auf und kühlt ab. Es bilden sich Wolken. Es regnet stark.</p><p><b>Im Winter</b> ist das Land kühler als das Meer. Über dem Land liegt ein Hoch. Die Luft strömt vom Land zum Meer. Das ist der Nordostmonsun. Die Luft ist trocken. Es regnet kaum.</p></div><p class="pr-tipp">Du darfst dir M1 vorlesen lassen.</p><p class="pr-hilfe"><b>Wortspeicher:</b> Süd-west-mon-sun · Nord-ost-mon-sun · Tief · Hoch</p></div><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Lies</b> M1. <b>Markiere</b> je Absatz zwei Schlüsselwörter. (AB 1)<span class="pr-niveau">●○○ D</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Vergleiche</b> Sommer- und Wintermonsun in der Tabelle (AB 2).<span class="pr-niveau">●●○ E</span></span></p><div class="ri-tab ub-voll"><table class="pr-tab"><thead><tr><th></th><th>Sommermonsun</th><th>Wintermonsun</th></tr></thead><tbody><tr><th>Richtung</th><td><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Richtung Sommer" data-platzhalter="" style="min-height:56px"></div></td><td><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Richtung Winter" data-platzhalter="" style="min-height:56px"></div></td></tr><tr><th>Niederschlag</th><td><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Niederschlag Sommer" data-platzhalter="" style="min-height:56px"></div></td><td><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Niederschlag Winter" data-platzhalter="" style="min-height:56px"></div></td></tr><tr><th>Folge</th><td><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Folge Sommer" data-platzhalter="" style="min-height:56px"></div></td><td><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Folge Winter" data-platzhalter="" style="min-height:56px"></div></td></tr></tbody></table></div></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Modell"><p class="pr-phase"><span>Erarbeitung 3, Modell erklären</span><button type="button" class="pr-zeit" data-min="6" aria-label="6 Minuten. Antippen startet die Uhr.">6 Min.</button><span class="pr-form">zu zweit, am Board tippen</span></p><h2>Wie entsteht der Regen?</h2><div data-treffer class="ub-neben" style="grid-template-columns:690px minmax(0,1fr)" data-fragen="[{&quot;f&quot;:&quot;Was heizt sich im Sommer stark auf? &lt;b&gt;Tippe&lt;/b&gt; die Stelle an.&quot;,&quot;n&quot;:&quot;heißes Land&quot;,&quot;z&quot;:[[43,40,11],[33,30,7],[55,34,6]],&quot;t&quot;:&quot;Richtig.&quot;,&quot;b&quot;:0,&quot;d&quot;:1,&quot;m&quot;:[42,35]},{&quot;f&quot;:&quot;Wo strömt die feuchte Luft entlang? &lt;b&gt;Tippe&lt;/b&gt; den Weg an.&quot;,&quot;n&quot;:&quot;feuchte Luft&quot;,&quot;z&quot;:[[27,58,11],[62,57,11],[24,45,6],[22,72,9],[57,74,7]],&quot;t&quot;:&quot;Richtig.&quot;,&quot;b&quot;:1},{&quot;f&quot;:&quot;Wo regnet es besonders stark? &lt;b&gt;Tippe&lt;/b&gt; die Stelle an.&quot;,&quot;n&quot;:&quot;Regen am Gebirge&quot;,&quot;z&quot;:[[41,62,6],[38,53,5],[44,70,5],[45,19,6],[53,22,6],[61,25,7],[70,26,7]],&quot;t&quot;:&quot;Richtig. Es regnet stark an den Westghats und am Himalaya.&quot;,&quot;b&quot;:1,&quot;d&quot;:2,&quot;m&quot;:[49,52]},{&quot;f&quot;:&quot;Welcher Pfeil gehört zum Winter? &lt;b&gt;Tippe&lt;/b&gt; ihn an.&quot;,&quot;n&quot;:&quot;Wind im Winter&quot;,&quot;z&quot;:[[64,45,6],[69,37,7],[58,54,6]],&quot;t&quot;:&quot;Richtig.&quot;,&quot;b&quot;:3,&quot;d&quot;:4,&quot;m&quot;:[72,66]}]"><div class="ub-treffer"><img data-b="0" class="an" src="../../bilder/schnitt-trocken.webp" width="1440" height="810" alt="Modell von Indien mit Meer, Land und Gebirge in der Trockenzeit" loading="lazy" decoding="async"><img data-b="1" src="../../bilder/schnitt-wind.webp" width="1440" height="810" alt="Im Sommer: heißes Land, Wind weht vom Meer zum Land" loading="lazy" decoding="async"><img data-b="2" src="../../bilder/schnitt-regen.webp" width="1440" height="810" alt="Im Sommer: Wolken und Regen am Gebirge" loading="lazy" decoding="async"><img data-b="3" src="../../bilder/schnitt-pfeile.webp" width="1440" height="810" alt="Modell mit zwei Pfeilen: A vom Meer zum Land, B vom Land zum Meer" loading="lazy" decoding="async"><img data-b="4" src="../../bilder/schnitt-winter.webp" width="1440" height="810" alt="Im Winter: kühles Land, Wind weht vom Land zum Meer" loading="lazy" decoding="async"></div><div><p class="ub-frage" aria-live="polite"></p><span class="ub-stand" role="status"></span><div class="ub-knoepfe"><button type="button" class="knopf voll ub-weiter">Weiter</button><button type="button" class="knopf ub-loesen">Lösung</button><button type="button" class="knopf ub-neu">Neu</button></div><p class="ub-dann" data-nr="0"><b>1 Land:</b> Die Sonne heizt das Land auf. Die Luft steigt auf. Es entsteht ein Tief.</p><p class="ub-dann" data-nr="1"><b>2 Südwestmonsun:</b> Feuchte Luft strömt vom Meer zum Land.</p><p class="ub-dann" data-nr="2"><b>3 Gebirge:</b> Die Luft steigt auf und kühlt ab. Wolken entstehen. Es regnet.</p><p class="ub-dann" data-nr="3"><b>4 Winter:</b> Die Richtung dreht sich um. Trockene Luft strömt zum Meer.</p></div></div><div style="height:12px"></div><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Erkläre</b> deinem Partner mit dem Bild, warum der Südwestmonsun Regen bringt und der Nordostmonsun nicht.<span class="pr-niveau">●●○ E</span></span></p><p class="pr-auftrag"><span class="pr-nr">+</span><span><b>Fertig?</b> <b>Erkläre</b>, warum es am Gebirgsrand besonders viel regnet.<span class="pr-niveau">●●● F</span></span></p><p class="pr-nachweis ge-fest">Bild: eigene Rechnung. Höhen: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a>, Wind und Regen: ERA5, Copernicus, Land: Sentinel-2, ESA WorldCover</p></section>
+<section class="pr-folie ge-dicht" aria-label="Vergleich"><p class="pr-phase"><span>Sicherung 1, Vergleich</span><button type="button" class="pr-zeit" data-min="6" aria-label="6 Minuten. Antippen startet die Uhr.">6 Min.</button><span class="pr-form">zu zweit, selbst prüfen</span></p><h2>Sommer- und Wintermonsun</h2><div data-ablegen class="mo-zu"><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Ordne</b> die Aussagen zu. <b>Verbessere</b> danach deine Tabelle auf dem AB.<span class="pr-niveau">●●○ E</span></span></p><div class="ub-vorrat"><button type="button" class="ub-karte" data-w="Tief">Tief</button><button type="button" class="ub-karte" data-w="vom Meer zum Land">vom Meer zum Land</button><button type="button" class="ub-karte" data-w="kaum Regen">kaum Regen</button><button type="button" class="ub-karte" data-w="feucht">feucht</button><button type="button" class="ub-karte" data-w="Hoch">Hoch</button><button type="button" class="ub-karte" data-w="vom Land zum Meer">vom Land zum Meer</button><button type="button" class="ub-karte" data-w="viel Regen">viel Regen</button><button type="button" class="ub-karte" data-w="trocken">trocken</button></div><table class="pr-tab"><thead><tr><th style="width:280px"></th><th>Sommermonsun</th><th>Wintermonsun</th></tr></thead><tbody><tr><th>Richtung</th><td><span class="ub-ziel" data-ok="vom Meer zum Land" tabindex="0" role="button" aria-label="Richtung Sommermonsun"></span></td><td><span class="ub-ziel" data-ok="vom Land zum Meer" tabindex="0" role="button" aria-label="Richtung Wintermonsun"></span></td></tr><tr><th>Luft</th><td><span class="ub-ziel" data-ok="feucht" tabindex="0" role="button" aria-label="Luft Sommermonsun"></span></td><td><span class="ub-ziel" data-ok="trocken" tabindex="0" role="button" aria-label="Luft Wintermonsun"></span></td></tr><tr><th>Luftdruck über dem Land</th><td><span class="ub-ziel" data-ok="Tief" tabindex="0" role="button" aria-label="Luftdruck über dem Land Sommermonsun"></span></td><td><span class="ub-ziel" data-ok="Hoch" tabindex="0" role="button" aria-label="Luftdruck über dem Land Wintermonsun"></span></td></tr><tr><th>Niederschlag</th><td><span class="ub-ziel" data-ok="viel Regen" tabindex="0" role="button" aria-label="Niederschlag Sommermonsun"></span></td><td><span class="ub-ziel" data-ok="kaum Regen" tabindex="0" role="button" aria-label="Niederschlag Wintermonsun"></span></td></tr></tbody></table><div class="ub-knoepfe"><button type="button" class="knopf voll ub-pruefen">Prüfen</button><button type="button" class="knopf ub-neu">Neu</button><button type="button" class="knopf ub-loesen">Lösung</button><span class="ub-stand" role="status"></span></div></div></section>
+<section class="pr-folie ge-dicht mo-gross" aria-label="Merksatz"><p class="pr-phase"><span>Sicherung 2, Merksatz</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">allein, dann zu zweit</span></p><h2>Unsere Frage beantworten</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><p class="pr-auftrag"><span class="pr-nr">→</span><span><b>Ergänze</b> den Merksatz. <b>Beantworte</b> danach mit ihm unsere Frage.<span class="pr-niveau">●●○ E</span></span></p><p class="mo-satz">Der Monsun ist ein <span class="ub-luecke" contenteditable="true" role="textbox" aria-label="Lücke 1" style="min-width:170px"></span>, der im Jahr seine <span class="ub-luecke" contenteditable="true" role="textbox" aria-label="Lücke 2" style="min-width:170px"></span> wechselt. Im Sommer weht er vom <span class="ub-luecke" contenteditable="true" role="textbox" aria-label="Lücke 3" style="min-width:170px"></span> zum Land und bringt <span class="ub-luecke" contenteditable="true" role="textbox" aria-label="Lücke 4" style="min-width:170px"></span>. Im Winter weht er vom Land zum Meer. Dann ist es <span class="ub-luecke" contenteditable="true" role="textbox" aria-label="Lücke 5" style="min-width:170px"></span>.</p><details class="pr-loesung ub-kurz"><summary>Merksatz zeigen</summary><p>Der Monsun ist ein <b>Wind</b>, der im Jahr seine <b>Richtung</b> wechselt. Im Sommer weht er vom <b>Meer</b> zum Land und bringt <b>Regen</b>. Im Winter weht er vom Land zum Meer. Dann ist es <b>trocken</b>.</p></details></section>
+<section class="pr-folie ge-dicht" aria-label="Diagramm"><p class="pr-phase"><span>Transfer, Klimadiagramm Mumbai</span><button type="button" class="pr-zeit" data-min="10" aria-label="10 Minuten. Antippen startet die Uhr.">10 Min.</button><span class="pr-form">allein, zu zweit, dann alle</span></p><h2>Der Monsun im Diagramm</h2><div data-saeulen><div class="ge-zwei" style="grid-template-columns:600px minmax(0,1fr)"><div><svg class="ub-diagramm" viewBox="0 0 600 400" role="group" aria-label="Säulendiagramm Mumbai: Niederschlag je Monat, von Juni bis September fällt fast der ganze Regen."><text x="10" y="24">Niederschlag in mm</text><path class="sa-gitter" d="M78 360.0H588"/><text x="68" y="366.0" text-anchor="end">0</text><path class="sa-gitter" d="M78 325.1H588"/><text x="68" y="331.1" text-anchor="end">100</text><path class="sa-gitter" d="M78 290.2H588"/><text x="68" y="296.2" text-anchor="end">200</text><path class="sa-gitter" d="M78 255.3H588"/><text x="68" y="261.3" text-anchor="end">300</text><path class="sa-gitter" d="M78 220.4H588"/><text x="68" y="226.4" text-anchor="end">400</text><path class="sa-gitter" d="M78 185.6H588"/><text x="68" y="191.6" text-anchor="end">500</text><path class="sa-gitter" d="M78 150.7H588"/><text x="68" y="156.7" text-anchor="end">600</text><path class="sa-gitter" d="M78 115.8H588"/><text x="68" y="121.8" text-anchor="end">700</text><path class="sa-gitter" d="M78 80.9H588"/><text x="68" y="86.9" text-anchor="end">800</text><path class="sa-gitter" d="M78 46.0H588"/><text x="68" y="52.0" text-anchor="end">900</text><rect x="84.0" y="359.0" width="30.6" height="1.5" data-w="3" data-m="Januar"/><text x="99.2" y="388" text-anchor="middle">J</text><rect x="126.5" y="359.3" width="30.6" height="1.5" data-w="2" data-m="Februar"/><text x="141.8" y="388" text-anchor="middle">F</text><rect x="168.9" y="359.7" width="30.6" height="1.5" data-w="1" data-m="März"/><text x="184.2" y="388" text-anchor="middle">M</text><rect x="211.4" y="359.3" width="30.6" height="1.5" data-w="2" data-m="April"/><text x="226.8" y="388" text-anchor="middle">A</text><rect x="253.9" y="355.8" width="30.6" height="4.2" data-w="12" data-m="Mai"/><text x="269.2" y="388" text-anchor="middle">M</text><rect x="296.4" y="178.6" width="30.6" height="181.4" data-w="520" data-m="Juni"/><text x="311.8" y="388" text-anchor="middle">J</text><rect x="338.9" y="70.4" width="30.6" height="289.6" data-w="830" data-m="Juli"/><text x="354.2" y="388" text-anchor="middle">J</text><rect x="381.4" y="178.6" width="30.6" height="181.4" data-w="520" data-m="August"/><text x="396.8" y="388" text-anchor="middle">A</text><rect x="423.9" y="241.4" width="30.6" height="118.6" data-w="340" data-m="September"/><text x="439.2" y="388" text-anchor="middle">S</text><rect x="466.4" y="330.3" width="30.6" height="29.7" data-w="85" data-m="Oktober"/><text x="481.8" y="388" text-anchor="middle">O</text><rect x="508.9" y="354.8" width="30.6" height="5.2" data-w="15" data-m="November"/><text x="524.2" y="388" text-anchor="middle">N</text><rect x="551.5" y="359.0" width="30.6" height="1.5" data-w="3" data-m="Dezember"/><text x="566.8" y="388" text-anchor="middle">D</text><path d="M78 360H588" stroke="#1d2e28" stroke-width="2.5"/></svg><p class="pr-tipp">Mumbai, Niederschlag je Monat. Tippe eine Säule an, dann steht ihr Wert dran. Eigene Zeichnung nach gerundeten Näherungswerten.</p></div><div><p class="pr-auftrag"><span class="pr-nr">a</span><span><b>Beschreibe</b>, in welchen Monaten es in Mumbai regnet.<span class="pr-niveau">●●○ E</span></span></p><p class="pr-auftrag"><span class="pr-nr">b</span><span><b>Erkläre</b> mit dem Monsun, warum es dann so viel regnet.<span class="pr-niveau">●●○ E</span></span></p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Antwort" data-platzhalter="Antwort" style="min-height:96px"></div><p class="pr-hilfe"><b>Satzbausteine:</b> Es regnet von … bis … · Im Sommer weht der … · Deshalb …</p><div style="height:12px"></div><p class="pr-auftrag"><span class="pr-nr">+</span><span><b>Fertig?</b> <b>Vergleiche</b> die Regenmenge im Juli in Mumbai mit Berlin (etwa 70 mm).<span class="pr-niveau">●●● F</span></span></p></div></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Neuer Fall"><p class="pr-phase"><span>Transfer 2, neuer Fall</span><button type="button" class="pr-zeit" data-min="12" aria-label="12 Minuten. Antippen startet die Uhr.">12 Min.</button><span class="pr-form">allein, zu zweit, dann alle</span></p><h2>Reisbauern warten auf den Regen</h2><div data-saeulen><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 560px"><div><div class="ge-text"><h3>M1 Ein Dorf im Westen Indiens (erfundener Fall)</h3><p>Die Bauern pflanzen Reis. Reis braucht viel Wasser. Das Wasser kommt fast nur als Regen im Sommer.</p><p>Normal beginnt der Regen im Juni. Dann säen die Bauern. In diesem Jahr kommt der Regen erst im Juli.</p></div><div style="height:12px"></div><p class="pr-auftrag"><span class="pr-nr">a</span><span><b>Beschreibe</b>, wie sich Juni und Juli im späten Jahr vom normalen Jahr unterscheiden.<span class="pr-niveau">●○○ D</span></span></p><p class="pr-auftrag"><span class="pr-nr">b</span><span><b>Erkläre</b> mit dem Südwestmonsun, warum die Bauern im Juni nicht säen können.<span class="pr-niveau">●●○ E</span></span></p><p class="pr-auftrag"><span class="pr-nr">+</span><span><b>Fertig?</b> <b>Beurteile</b>, ob das späte Jahr „gerettet“ ist. <b>Vergleiche</b> dazu die Summen von Juni bis September.<span class="pr-niveau">●●● F</span></span></p></div><div><svg class="ub-diagramm" viewBox="0 0 560 330" role="group" aria-label="Säulendiagramm: Niederschlag von Juni bis September in einem normalen und in einem späten Jahr"><text x="10" y="24">Niederschlag in mm</text><path class="sa-gitter" d="M78 290.0H548"/><text x="68" y="296.0" text-anchor="end">0</text><path class="sa-gitter" d="M78 241.2H548"/><text x="68" y="247.2" text-anchor="end">200</text><path class="sa-gitter" d="M78 192.4H548"/><text x="68" y="198.4" text-anchor="end">400</text><path class="sa-gitter" d="M78 143.6H548"/><text x="68" y="149.6" text-anchor="end">600</text><path class="sa-gitter" d="M78 94.8H548"/><text x="68" y="100.8" text-anchor="end">800</text><path class="sa-gitter" d="M78 46.0H548"/><text x="68" y="52.0" text-anchor="end">1 000</text><rect x="94.5" y="168.0" width="38.3" height="122.0" data-w="500" data-m="Juni, normales Jahr"/><rect class="zweit" x="136.8" y="265.6" width="38.3" height="24.4" data-w="100" data-m="Juni, spätes Jahr"/><text x="136.8" y="318" text-anchor="middle">Juni</text><rect x="211.9" y="94.8" width="38.3" height="195.2" data-w="800" data-m="Juli, normales Jahr"/><rect class="zweit" x="254.2" y="192.4" width="38.3" height="97.6" data-w="400" data-m="Juli, spätes Jahr"/><text x="254.2" y="318" text-anchor="middle">Juli</text><rect x="329.4" y="168.0" width="38.3" height="122.0" data-w="500" data-m="August, normales Jahr"/><rect class="zweit" x="371.8" y="168.0" width="38.3" height="122.0" data-w="500" data-m="August, spätes Jahr"/><text x="371.8" y="318" text-anchor="middle">August</text><rect x="446.9" y="204.6" width="38.3" height="85.4" data-w="350" data-m="September, normales Jahr"/><rect class="zweit" x="489.2" y="204.6" width="38.3" height="85.4" data-w="350" data-m="September, spätes Jahr"/><text x="489.2" y="318" text-anchor="middle">Sept.</text><path d="M78 290H548" stroke="#1d2e28" stroke-width="2.5"/></svg><p class="ms-leg"><i></i>normales Jahr<i class="zweit"></i>Jahr mit spätem Regen</p><p class="pr-tipp"><b>Tippe</b> eine Säule an, dann steht ihr Wert dran. Erfundene Werte, eigene Zeichnung.</p><p class="pr-hilfe"><b>Satzbausteine:</b> Im normalen Jahr fallen im Juni … Im späten Jahr nur … · Der Südwestmonsun bringt … Wenn er zu spät kommt, …</p></div></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Maßnahmen"><p class="pr-phase"><span>Transfer 3, Beurteilen</span><button type="button" class="pr-zeit" data-min="10" aria-label="10 Minuten. Antippen startet die Uhr.">10 Min.</button><span class="pr-form">Board, zu zweit, Blitzlicht</span></p><h2>Was können die Bauern tun?</h2><div data-ablegen><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Ordne</b> die Maßnahmen am Board in die Felder ein. Ziehe die Karte oder tippe sie an.<span class="pr-niveau">●○○ D</span></span></p><div class="ub-vorrat"><button type="button" class="ub-karte" data-w="A">A · Später säen<small>kostet nichts</small></button><button type="button" class="ub-karte" data-w="B">B · Brunnen nutzen<small>kostet Geld und Strom</small></button><button type="button" class="ub-karte" data-w="C">C · Wasser speichern<small>Becken bauen dauert</small></button><button type="button" class="ub-karte" data-w="D">D · Hirse statt Reis<small>braucht weniger Wasser</small></button></div><div class="ms-felder"><div><h3>hilft sofort</h3><span class="ub-ziel" data-ok="-" tabindex="0" role="button" aria-label="Feld: hilft sofort" data-viele></span></div><div><h3>hilft erst später</h3><span class="ub-ziel" data-ok="-" tabindex="0" role="button" aria-label="Feld: hilft erst später" data-viele></span></div><div><h3>hilft kaum</h3><span class="ub-ziel" data-ok="-" tabindex="0" role="button" aria-label="Feld: hilft kaum" data-viele></span></div></div><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Bewerte</b> A bis D mit den Kriterien Kosten, Wirkung und Zeit. <b>Beurteile</b>, welche am besten passt. <small>(Heft)</small><span class="pr-niveau">●●○ E</span></span></p><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Beurteile</b> die Maßnahmen für eine arme Familie und für das ganze Dorf. <b>Entscheide</b> und <b>begründe</b>. <small>(Heft)</small><span class="pr-niveau">●●● F</span></span></p><div class="ub-knoepfe"><button type="button" class="knopf ub-neu">Neu</button></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Produkt"><p class="pr-phase"><span>Transfer 4, Produkt</span><button type="button" class="pr-zeit" data-min="6" aria-label="6 Minuten. Antippen startet die Uhr.">6 Min.</button><span class="pr-form">Gruppen zu viert</span></p><h2>Unsere Empfehlung für das Dorf</h2><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 400px"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Wählt</b> eine Maßnahme aus A bis D. <small>(1 Min.)</small><span class="pr-niveau">●○○ D</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Empfehlt</b> sie dem Dorf in drei Sätzen. <b>Begründet</b> mit Kosten, Wirkung und Zeit. <small>(4 Min.)</small><span class="pr-niveau">●●○ E</span></span></p><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Prüft</b>, ob eure Begründung zum späten Regen passt. <small>(1 Min.)</small><span class="pr-niveau">●●○ E</span></span></p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Empfehlung" data-platzhalter="Unsere Empfehlung" style="min-height:110px"></div><p class="pr-hilfe"><b>Satzbausteine:</b> Wir empfehlen … weil … · Der Vorteil ist … Der Nachteil ist … · Das passt zum späten Regen, weil …</p><div style="height:12px"></div><p class="pr-auftrag"><span class="pr-nr">+</span><span><b>Fertig?</b> <b>Beurteilt</b> eure Empfehlung für eine arme Familie und für das ganze Dorf.<span class="pr-niveau">●●● F</span></span></p></div><div><div class="ri-foto"><img src="../../bilder/indien-brunnen.webp" width="1024" height="708" alt="Aus einem Rohr strömt Wasser aus einem Bohrbrunnen auf ein Feld in Indien." loading="lazy" decoding="async"></div><p class="pr-tipp">Ein Bohrbrunnen bewässert ein Feld in Indien.</p><p class="pr-nachweis ge-fest">Foto: Heather Cowper, CC BY 2.0, <a href="https://www.flickr.com/photos/heatheronhertravels/16588542496/" rel="noopener">Flickr</a>, Ausschnitt</p></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Abstimmung"><p class="pr-phase"><span>Sicherung, Abstimmung am Board</span><button type="button" class="pr-zeit" data-min="5" aria-label="5 Minuten. Antippen startet die Uhr.">5 Min.</button><span class="pr-form">Board, alle</span></p><h2>Was empfiehlt die Klasse?</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Tippt</b> am Board einen Strich für eure Maßnahme. <small>(1 Min.)</small><span class="pr-niveau">●○○ D</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Begründet</b> eure Wahl vor der Klasse. <small>(2 Min.)</small><span class="pr-niveau">●●○ E</span></span></p><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Nennt</b> ein Gegenargument zu einer anderen Maßnahme. <small>(2 Min.)</small><span class="pr-niveau">●●● F</span></span></p><p class="pr-tipp">Unsere Empfehlungen (antippen = Strich):</p><div data-zaehlen="strich"><div class="ub-strich"><button type="button" class="ub-zahl"><span>A · Später säen</span><span class="ub-anz"></span></button><span class="ub-summe"></span><button type="button" class="ub-minus" title="Strich zurück" aria-label="Strich zurück">−</button></div><div class="ub-strich"><button type="button" class="ub-zahl"><span>B · Brunnen nutzen</span><span class="ub-anz"></span></button><span class="ub-summe"></span><button type="button" class="ub-minus" title="Strich zurück" aria-label="Strich zurück">−</button></div><div class="ub-strich"><button type="button" class="ub-zahl"><span>C · Wasser speichern</span><span class="ub-anz"></span></button><span class="ub-summe"></span><button type="button" class="ub-minus" title="Strich zurück" aria-label="Strich zurück">−</button></div><div class="ub-strich"><button type="button" class="ub-zahl"><span>D · Hirse statt Reis</span><span class="ub-anz"></span></button><span class="ub-summe"></span><button type="button" class="ub-minus" title="Strich zurück" aria-label="Strich zurück">−</button></div></div><p class="pr-hilfe"><b>Satzbausteine:</b> Ich stimme für …, weil … · Dagegen spricht, dass … · Ich finde …, weil …</p></section>
+<section class="pr-folie ge-dicht" aria-label="Exit-Ticket"><p class="pr-phase"><span>Reflexion, Exit-Ticket</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">allein</span></p><h2>Was kann ich jetzt?</h2><div class="pr-selbst"><div class="pr-selbst-zeile"><p>Ich kann <b>beschreiben</b>, wie der Monsun im Sommer und im Winter weht.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div><div class="pr-selbst-zeile"><p>Ich kann <b>erklären</b>, warum der Südwestmonsun Regen bringt.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div><div class="pr-selbst-zeile"><p>Ich kann ein Klimadiagramm <b>auswerten</b> und die Regenzeit <b>erkennen</b>.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div></div><div style="height:18px"></div><p class="pr-auftrag"><span class="pr-nr">→</span><span><b>Schreibe</b> eine Frage auf, die für dich noch offen ist.<span class="pr-niveau">●○○ D</span></span></p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Offene Frage" data-platzhalter="Hier schreiben" style="min-height:90px"></div></section>
 </div>
-</div>
-<div data-zeige-wrap>
-<div class="mint pad">
-<p class="task"><span class="snr">a)</span><span><b>Nenne</b> den Monat mit dem meisten Niederschlag.</span><i class="lvl">●○○</i></p>
-<p class="task"><span class="snr">b)</span><span><b>Beschreibe</b>, wie sich der Niederschlag über das Jahr verändert.</span><i class="lvl">●●○</i></p>
-</div>
-<div class="kasten" contenteditable="true" aria-label="Antwort" style="margin-top:14px;min-height:120px"></div>
-<div style="margin-top:12px"><button class="b" data-zeige>Lösung zeigen</button></div>
-<div class="lsg-box mint" style="font-size:22px;margin-top:10px;padding:12px 18px">a) Juli (100 mm). b) Im Winter fällt wenig Niederschlag. Ab Mai steigt er, im Juli ist er am höchsten, danach sinkt er wieder.</div>
-</div>
-</div>
-</section>
-
-<!-- 2 Impuls -->
-<section class="slide dark" data-film data-folge data-min="3">
-<p class="phase">Einstieg · Impuls</p>
-<h1 class="k">Dasselbe Land, zwei Gesichter</h1>
-<span class="badge">3 Min. · Plenum</span>
-<div class="split" style="grid-template-columns:1fr 1fr;align-items:start">
-<div class="meld foto"><div class="ct">Mumbai, Indien · Juli</div><p class="gross">mehr als 600 mm</p><p>Regen in einem Monat. Straßen stehen unter Wasser.</p><small>Mittelwerte, gerundet. Zum Vergleich: In Berlin fallen im Juli etwa 70 mm.</small></div>
-<div class="meld foto"><div class="ct">Mumbai, Indien · Januar</div><p class="gross">weniger als 5 mm</p><p>Regen in einem Monat. Der Boden ist trocken.</p><small>Mittelwerte, gerundet.</small></div>
-</div>
-</section>
-
-<!-- 3 Fragenentwicklung -->
-<section class="slide" data-min="5">
-<p class="phase">Einstieg · Fragenentwicklung</p>
-<h1 class="k">Eure Fragen</h1>
-<span class="badge">5 Min. · Partner, Plenum</span>
-<div data-fragenfeld></div>
-</section>
-
-<!-- 4 Placemat -->
-<section class="slide" data-min="8">
-<p class="phase">Erarbeitung 1 · Vermuten</p>
-<h1 class="k">Placemat zu unserer Frage</h1>
-<span class="badge">8 Min. · 4er-Gruppen</span>
-<div class="split" style="grid-template-columns:1.2fr .9fr;align-items:center">
-<div class="mint pad">
-<p class="task"><span class="snr">1</span><span><b>Notiere</b> in deinem Feld, was dir zur Frage einfällt. Du darfst zeichnen. <small>3 Min. · still</small></span><i class="lvl">●○○</i></p>
-<p class="task"><span class="snr">2</span><span><b>Lies</b> die anderen Felder. <b>Kommentiere</b> die Ideen schriftlich. <small>2 Min. · still</small></span><i class="lvl">●●○</i></p>
-<p class="task"><span class="snr">3</span><span><b>Einigt</b> euch auf eine Antwort. <b>Schreibt</b> sie in die Mitte und hängt sie an die Tafel. <small>3 Min. · Gespräch</small></span><i class="lvl">●●○</i></p>
-</div>
-<div><svg viewBox="0 0 400 330" width="100%" role="img" aria-label="Placemat: vier Felder außen, Antwort in der Mitte"><rect x="5" y="5" width="390" height="320" class="pm-a"/><rect x="120" y="95" width="160" height="140" class="pm-m"/><line x1="5" y1="5" x2="120" y2="95" class="pm-l"/><line x1="395" y1="5" x2="280" y2="95" class="pm-l"/><line x1="5" y1="325" x2="120" y2="235" class="pm-l"/><line x1="395" y1="325" x2="280" y2="235" class="pm-l"/><g class="pm-t" text-anchor="middle"><text x="200" y="55">Feld 2</text><text x="60" y="170">Feld 1</text><text x="340" y="170">Feld 3</text><text x="200" y="295">Feld 4</text><text x="200" y="158" font-size="22">Unsere</text><text x="200" y="188" font-size="22">Antwort</text></g></svg></div>
-</div>
-</section>
-
-<!-- 5 Erarbeitung 2: Text und Tabelle -->
-<section class="slide" data-min="8">
-<p class="phase">Erarbeitung 2 · Text auswerten</p>
-<h1 class="k">Zwei Winde im Vergleich</h1>
-<span class="badge">8 Min. · allein</span>
-<div class="split" style="grid-template-columns:1fr 1.1fr;gap:24px">
-<div>
-<div class="m1"><div class="ct">M1 · Der Monsun</div>
-<p>Der Monsun ist ein Wind. Er wechselt im Jahr seine Richtung.</p>
-<p><b>Im Sommer</b> heizt die Sonne das Land stark auf. Die Luft über dem Land steigt auf. Dort entsteht ein Tief. Vom Indischen Ozean strömt feuchte Luft zum Land. Das ist der Südwestmonsun. An den Gebirgen steigt die Luft auf und kühlt ab. Es bilden sich Wolken. Es regnet stark.</p>
-<p><b>Im Winter</b> ist das Land kühler als das Meer. Über dem Land liegt ein Hoch. Die Luft strömt vom Land zum Meer. Das ist der Nordostmonsun. Die Luft ist trocken. Es regnet kaum.</p></div>
-</div>
-<div>
-<div class="mint pad">
-<p class="task"><span class="snr">1</span><span><b>Lies</b> M1. <b>Markiere</b> je Absatz zwei Schlüsselwörter. (AB 1)</span><i class="lvl">●○○</i></p>
-<p class="task"><span class="snr">2</span><span><b>Vergleiche</b> Sommer- und Wintermonsun in der Tabelle (AB 2).</span><i class="lvl">●●○</i></p>
-</div>
-<table class="tab" style="margin-top:12px"><tr><th></th><th>Sommermonsun</th><th>Wintermonsun</th></tr>
-<tr><th>Richtung</th><td contenteditable="true" aria-label="Richtung Sommer"></td><td contenteditable="true" aria-label="Richtung Winter"></td></tr>
-<tr><th>Niederschlag</th><td contenteditable="true" aria-label="Niederschlag Sommer"></td><td contenteditable="true" aria-label="Niederschlag Winter"></td></tr>
-<tr><th>Folge</th><td contenteditable="true" aria-label="Folge Sommer"></td><td contenteditable="true" aria-label="Folge Winter"></td></tr></table>
-<div class="wort" style="margin-top:12px"><b>Wortspeicher</b> · Süd-west-mon-sun · Nord-ost-mon-sun · Tief · Hoch</div>
-</div>
-</div>
-</section>
-
-<!-- 6 Erarbeitung 3: Schnitt zum Antippen -->
-<section class="slide" data-min="6">
-<p class="phase">Erarbeitung 3 · Modell erklären</p>
-<h1 class="k">Wie entsteht der Regen?</h1>
-<span class="badge">6 Min. · Partner, am Board tippen</span>
-<div data-aufbau data-tippen class="mo-auf"><div><svg class="mo-svg" viewBox="0 0 800 440" role="img" aria-label="Eigene Zeichnung: Schnitt durch Indien von links (Indischer Ozean) nach rechts (Himalaya). Die Sonne scheint auf das Land. Schritt für Schritt: Das Land heizt sich auf und über dem Land entsteht ein Tief, feuchte Luft strömt vom Meer zum Land, am Gebirge steigt sie auf und es regnet. Im Winter kehrt sich die Richtung um.">
-<rect width="800" height="440" class="mo-himmel"/>
-<g class="mo-sonne"><circle cx="400" cy="52" r="30"/><path d="M400 8v-8M400 96v8M356 52h-8M444 52h8M369 21l-6-6M431 83l6 6M431 21l6-6M369 83l-6 6"/></g>
-<path d="M110 440 L110 352 L170 336 L330 338 L560 322 L620 262 L700 160 L760 130 L800 136 L800 440Z" class="mo-land"/>
-<rect x="0" y="352" width="110" height="88" class="mo-meer"/>
-<text x="8" y="400" class="mo-tx mo-tw" font-size="18">Indischer</text><text x="8" y="422" class="mo-tx mo-tw" font-size="18">Ozean</text>
-<text x="230" y="404" class="mo-tx mo-tw">Land (Tiefland)</text>
-<text x="640" y="404" class="mo-tx mo-tw">Gebirge</text>
-<g data-s="1" class="mo-s1"><path d="M330 330 C335 300 325 285 332 262 M395 330 C400 300 390 285 397 262 M460 330 C465 300 455 285 462 262" class="mo-hitze" data-bewegung="puls"/><text x="338" y="250" class="mo-tx mo-tt">heißes Land</text></g>
-<g data-s="2" class="mo-s2"><g data-bewegung="wachsen"><path d="M30 292 C150 262 260 262 440 268" class="mo-pfeil"/><path d="M440 268 l-18 -10 m18 10 l-18 10" class="mo-pfeil"/></g><text x="40" y="262" class="mo-tx mo-tt">feuchte Luft</text></g>
-<g data-s="3" class="mo-s3"><g data-bewegung="wachsen"><path d="M440 268 C560 262 600 230 640 150" class="mo-pfeil"/><path d="M640 150 l-4 20 m4 -20 l-16 12" class="mo-pfeil"/></g><g class="mo-wolke" data-bewegung="auf" style="--lp-d:.8s"><circle cx="610" cy="120" r="30"/><circle cx="650" cy="108" r="26"/><circle cx="582" cy="132" r="22"/><circle cx="636" cy="140" r="24"/></g><path d="M598 168 l-6 22 M622 168 l-6 22 M646 168 l-6 22" class="mo-regen" data-bewegung="puls" style="--lp-d:1.4s"/></g>
-<g data-s="4" class="mo-s4"><g data-bewegung="rein"><path d="M520 190 C380 172 240 172 120 198" class="mo-pfeil mo-winter"/><path d="M120 198 l18 -10 m-18 10 l18 10" class="mo-pfeil mo-winter"/></g><text x="200" y="160" class="mo-tx mo-tt">Winter: trockene Luft zum Meer</text></g>
-<g class="tp-orte"><circle class="tp-ort" data-ort="land" data-name="Land" cx="395" cy="318" r="34"/><rect class="tp-ort" data-ort="pfeil" data-name="Pfeil der feuchten Luft" x="60" y="250" width="320" height="38"/><circle class="tp-ort" data-ort="gebirge" data-name="Gebirge mit Wolken und Regen" cx="625" cy="140" r="52"/><rect class="tp-ort" data-ort="winter" data-name="Pfeil im Winter" x="130" y="165" width="380" height="45"/></g>
-</svg><div class="shilfe" style="margin-top:10px;font-size:20px;padding:8px 14px;background:#fff;border:3px dashed var(--g)"><b>Fertig?</b> <b>Erkläre</b>, warum es am Gebirgsrand besonders viel regnet. <i class="lvl" style="margin-left:8px">●●●</i></div></div>
-<div><div class="mo-ab"><div class="tp-frage"></div>
-<div class="karte" data-s="1" data-frage="Was heizt sich im Sommer stark auf? Tippe die Stelle an." data-ort-ok="land"><p><b>① Land:</b> Die Sonne heizt das Land auf. Die Luft steigt auf. Es entsteht ein Tief.</p></div>
-<div class="karte" data-s="2" data-frage="Wo strömt die feuchte Luft entlang? Tippe den Weg an." data-ort-ok="pfeil"><p><b>② Südwestmonsun:</b> Feuchte Luft strömt vom Meer zum Land.</p></div>
-<div class="karte" data-s="3" data-frage="Wo regnet es besonders stark? Tippe die Stelle an." data-ort-ok="gebirge"><p><b>③ Gebirge:</b> Die Luft steigt auf und kühlt ab. Wolken entstehen. Es regnet.</p></div>
-<div class="karte" data-s="4" data-frage="Welcher Pfeil gehört zum Winter? Tippe ihn an." data-ort-ok="winter"><p><b>④ Winter:</b> Die Richtung dreht sich um. Trockene Luft strömt zum Meer.</p></div></div>
-<p class="task s" style="margin-top:14px"><span class="snr">3</span><span><b>Erkläre</b> deinem Partner mit dem Bild, warum der Südwestmonsun Regen bringt und der Nordostmonsun nicht.</span><i class="lvl">●●○</i></p>
-</div></div>
-</section>
-
-<!-- 7 Sicherung 1 -->
-<section class="slide" data-min="6">
-<p class="phase">Sicherung 1 · Vergleich</p>
-<h1 class="k">Sommer- und Wintermonsun</h1>
-<span class="badge">6 Min. · Partner, selbst prüfen</span>
-<div data-zuordnen>
-<p class="task s"><span class="snr">1</span><span><b>Ordne</b> die Aussagen zu. <b>Verbessere</b> danach deine Tabelle auf dem AB.</span><i class="lvl">●●○</i></p>
-<table class="tab"><tr><th></th><th>Sommermonsun</th><th>Wintermonsun</th></tr>
-<tr><th>Richtung</th><td><div class="dz" data-ans="vom Meer zum Land"></div></td><td><div class="dz" data-ans="vom Land zum Meer"></div></td></tr>
-<tr><th>Luft</th><td><div class="dz" data-ans="feucht"></div></td><td><div class="dz" data-ans="trocken"></div></td></tr>
-<tr><th>Luftdruck über dem Land</th><td><div class="dz" data-ans="Tief"></div></td><td><div class="dz" data-ans="Hoch"></div></td></tr>
-<tr><th>Niederschlag</th><td><div class="dz" data-ans="viel Regen"></div></td><td><div class="dz" data-ans="kaum Regen"></div></td></tr>
-</table>
-<div class="bank"><span class="dg">Tief</span><span class="dg">vom Meer zum Land</span><span class="dg">kaum Regen</span><span class="dg">feucht</span><span class="dg">Hoch</span><span class="dg">vom Land zum Meer</span><span class="dg">viel Regen</span><span class="dg">trocken</span></div>
-<div class="ctl"><button class="b chk">Prüfen</button><button class="b sec rst">Neu</button><button class="b lsg" style="background:var(--y);color:var(--ink)">Lösung</button><span class="fb"></span></div>
-</div>
-</section>
-
-<!-- 8 Sicherung 2 -->
-<section class="slide" data-min="4">
-<p class="phase">Sicherung 2 · Merksatz</p>
-<h1 class="k">Unsere Frage beantworten</h1>
-<span class="badge">4 Min. · allein, Partner</span>
-<div class="mint pad" style="margin-bottom:10px"><p class="lf" style="margin:0">Unsere Frage: <span data-leitfrage></span></p></div>
-<p class="lead s"><b>Ergänze</b> den Merksatz. <b>Beantworte</b> danach mit ihm unsere Frage.</p>
-<p class="satz">Der Monsun ist ein <span class="lueck breit" contenteditable="true" aria-label="Lücke 1"></span>, der im Jahr seine <span class="lueck breit" contenteditable="true" aria-label="Lücke 2"></span> wechselt. Im Sommer weht er vom <span class="lueck breit" contenteditable="true" aria-label="Lücke 3"></span> zum Land und bringt <span class="lueck breit" contenteditable="true" aria-label="Lücke 4"></span>. Im Winter weht er vom Land zum Meer. Dann ist es <span class="lueck breit" contenteditable="true" aria-label="Lücke 5"></span>.</p>
-<div style="margin-top:10px"><button class="b" data-zeige>Merksatz zeigen</button></div>
-<div class="lsg-box mint merk" style="font-size:24px;margin-top:10px;padding:14px 22px">Der Monsun ist ein <b>Wind</b>, der im Jahr seine <b>Richtung</b> wechselt. Im Sommer weht er vom <b>Meer</b> zum Land und bringt <b>Regen</b>. Im Winter weht er vom Land zum Meer. Dann ist es <b>trocken</b>.</div>
-</section>
-
-<!-- 9 Transfer -->
-<section class="slide" data-min="10">
-<p class="phase">Transfer · Klimadiagramm Mumbai</p>
-<h1 class="k">Der Monsun im Diagramm</h1>
-<span class="badge">10 Min. · allein, Partner, Plenum</span>
-<div class="bkd">
-<div><div class="frame"><svg viewBox="0 0 560 285" class="kd" role="img" aria-label="Eigene Zeichnung, Säulendiagramm für Mumbai, Niederschlag je Monat, gerundete Näherungswerte: Januar 3 mm, Februar 2 mm, März 1 mm, April 2 mm, Mai 12 mm, Juni 520 mm, Juli 830 mm, August 520 mm, September 340 mm, Oktober 85 mm, November 15 mm, Dezember 3 mm."><line x1="64" x2="548" y1="247.0" y2="247.0" class="kd-g"/><text x="56" y="253.0" text-anchor="end" class="kd-t">0</text><line x1="64" x2="548" y1="221.3" y2="221.3" class="kd-g"/><text x="56" y="227.3" text-anchor="end" class="kd-t">100</text><line x1="64" x2="548" y1="195.7" y2="195.7" class="kd-g"/><text x="56" y="201.7" text-anchor="end" class="kd-t">200</text><line x1="64" x2="548" y1="170.0" y2="170.0" class="kd-g"/><text x="56" y="176.0" text-anchor="end" class="kd-t">300</text><line x1="64" x2="548" y1="144.3" y2="144.3" class="kd-g"/><text x="56" y="150.3" text-anchor="end" class="kd-t">400</text><line x1="64" x2="548" y1="118.7" y2="118.7" class="kd-g"/><text x="56" y="124.7" text-anchor="end" class="kd-t">500</text><line x1="64" x2="548" y1="93.0" y2="93.0" class="kd-g"/><text x="56" y="99.0" text-anchor="end" class="kd-t">600</text><line x1="64" x2="548" y1="67.3" y2="67.3" class="kd-g"/><text x="56" y="73.3" text-anchor="end" class="kd-t">700</text><line x1="64" x2="548" y1="41.7" y2="41.7" class="kd-g"/><text x="56" y="47.7" text-anchor="end" class="kd-t">800</text><line x1="64" x2="548" y1="16.0" y2="16.0" class="kd-g"/><text x="56" y="22.0" text-anchor="end" class="kd-t">900</text><text x="14" y="132" class="kd-t" transform="rotate(-90 14 132)" text-anchor="middle">Niederschlag in mm</text><rect x="71.3" y="246.2" width="25.8" height="1.5" class="kd-b"/><text x="84.2" y="271" text-anchor="middle" class="kd-t">J</text><rect x="111.6" y="246.5" width="25.8" height="1.5" class="kd-b"/><text x="124.5" y="271" text-anchor="middle" class="kd-t">F</text><rect x="151.9" y="246.7" width="25.8" height="1.5" class="kd-b"/><text x="164.8" y="271" text-anchor="middle" class="kd-t">M</text><rect x="192.3" y="246.5" width="25.8" height="1.5" class="kd-b"/><text x="205.2" y="271" text-anchor="middle" class="kd-t">A</text><rect x="232.6" y="243.9" width="25.8" height="3.1" class="kd-b"/><text x="245.5" y="271" text-anchor="middle" class="kd-t">M</text><rect x="272.9" y="113.5" width="25.8" height="133.5" class="kd-b"/><text x="285.8" y="271" text-anchor="middle" class="kd-t">J</text><rect x="313.3" y="34.0" width="25.8" height="213.0" class="kd-b"/><text x="326.2" y="271" text-anchor="middle" class="kd-t">J</text><rect x="353.6" y="113.5" width="25.8" height="133.5" class="kd-b"/><text x="366.5" y="271" text-anchor="middle" class="kd-t">A</text><rect x="393.9" y="159.7" width="25.8" height="87.3" class="kd-b"/><text x="406.8" y="271" text-anchor="middle" class="kd-t">S</text><rect x="434.3" y="225.2" width="25.8" height="21.8" class="kd-b"/><text x="447.2" y="271" text-anchor="middle" class="kd-t">O</text><rect x="474.6" y="243.2" width="25.8" height="3.9" class="kd-b"/><text x="487.5" y="271" text-anchor="middle" class="kd-t">N</text><rect x="514.9" y="246.2" width="25.8" height="1.5" class="kd-b"/><text x="527.8" y="271" text-anchor="middle" class="kd-t">D</text><line x1="64" x2="548" y1="247" y2="247" class="kd-a"/><line x1="64" x2="64" y1="16" y2="247" class="kd-a"/></svg><p class="hw">Mumbai, Niederschlag je Monat. Eigene Zeichnung nach gerundeten Näherungswerten.</p></div>
-<div class="shilfe" style="margin-top:14px"><b>Satzbausteine</b><br>Es regnet von … bis … · Im Sommer weht der … · Deshalb …</div></div>
-<div>
-<div class="mint pad">
-<p class="task"><span class="snr">a)</span><span><b>Beschreibe</b>, in welchen Monaten es in Mumbai regnet.</span><i class="lvl">●●○</i></p>
-<p class="task"><span class="snr">b)</span><span><b>Erkläre</b> mit dem Monsun, warum es dann so viel regnet.</span><i class="lvl">●●○</i></p>
-</div>
-<div class="kasten" contenteditable="true" aria-label="Antwort" style="margin-top:12px;min-height:110px"></div>
-<div class="shilfe" style="margin-top:12px;background:#fff;border:3px dashed var(--g)"><b>Fertig?</b> <b>Vergleiche</b> die Regenmenge im Juli in Mumbai mit Berlin (etwa 70 mm). <i class="lvl" style="margin-left:8px">●●●</i></div>
-</div>
-</div>
-</section>
-
-<!-- 11 Transfer 2 -->
-<section class="slide" data-min="12">
-<p class="phase">Transfer 2 · Neuer Fall</p>
-<h1 class="k">Reisbauern warten auf den Regen</h1>
-<span class="badge">12 Min. · allein, Partner, Plenum</span>
-<div class="gr">
-<div>
-<div class="m1"><div class="ct">M1 · Ein Dorf im Westen Indiens (erfundener Fall)</div>
-<p>Die Bauern pflanzen Reis. Reis braucht viel Wasser. Das Wasser kommt fast nur als Regen im Sommer.</p>
-<p>Normal beginnt der Regen im Juni. Dann säen die Bauern. In diesem Jahr kommt der Regen erst im Juli.</p></div>
-<div class="mint pad" style="margin-top:10px">
-<p class="task"><span class="snr">a)</span><span><b>Beschreibe</b>, wie sich Juni und Juli im späten Jahr vom normalen Jahr unterscheiden.</span><i class="lvl">●○○</i></p>
-<p class="task"><span class="snr">b)</span><span><b>Erkläre</b> mit dem Südwestmonsun, warum die Bauern im Juni nicht säen können.</span><i class="lvl">●●○</i></p>
-</div>
-
-</div>
-<div>
-<div class="frame" data-tippwert><svg viewBox="0 0 520 280" class="kd" style="max-height:215px" role="img" aria-label="Eigene Zeichnung mit erfundenen Werten: Niederschlag in mm, normales Jahr gegen spätes Jahr. Juni: normal 500, spät 100. Juli: normal 800, spät 400. August: normal 500, spät 500. September: normal 350, spät 350."><line x1="64" x2="508" y1="230" y2="230" class="kd-g"/><text x="56" y="236" text-anchor="end" class="kd-t">0</text><line x1="64" x2="508" y1="173" y2="173" class="kd-g"/><text x="56" y="179" text-anchor="end" class="kd-t">200</text><line x1="64" x2="508" y1="116" y2="116" class="kd-g"/><text x="56" y="122" text-anchor="end" class="kd-t">400</text><line x1="64" x2="508" y1="59" y2="59" class="kd-g"/><text x="56" y="65" text-anchor="end" class="kd-t">600</text><line x1="64" x2="508" y1="2" y2="2" class="kd-g"/><text x="56" y="8" text-anchor="end" class="kd-t">800</text>
-<rect x="80" y="30" width="40" height="200" class="kd-n" data-w="500" data-m="Juni normal"/><rect x="124" y="205" width="40" height="25" class="kd-s" data-w="100" data-m="Juni spät"/><text x="122" y="256" text-anchor="middle" class="kd-t">Juni</text>
-<rect x="190" y="2" width="40" height="228" class="kd-n" data-w="800" data-m="Juli normal"/><rect x="234" y="116" width="40" height="114" class="kd-s" data-w="400" data-m="Juli spät"/><text x="232" y="256" text-anchor="middle" class="kd-t">Juli</text>
-<rect x="300" y="88" width="40" height="142" class="kd-n" data-w="500" data-m="August normal"/><rect x="344" y="88" width="40" height="142" class="kd-s" data-w="500" data-m="August spät"/><text x="342" y="256" text-anchor="middle" class="kd-t">August</text>
-<rect x="410" y="130" width="40" height="100" class="kd-n" data-w="350" data-m="September normal"/><rect x="454" y="130" width="40" height="100" class="kd-s" data-w="350" data-m="September spät"/><text x="452" y="256" text-anchor="middle" class="kd-t">Sept.</text>
-<line x1="64" x2="508" y1="230" y2="230" class="kd-a"/><line x1="64" x2="64" y1="2" y2="230" class="kd-a"/></svg><p class="hw">Niederschlag in mm. Ausgefüllt: normales Jahr. Gestrichelt: Jahr mit spätem Regen. Erfundene Werte, eigene Zeichnung. <b>Tippe</b> eine Säule an, dann steht ihr Wert dran.</p></div>
-<div class="shilfe" style="margin-top:10px;font-size:19px;padding:8px 14px"><b>Satzbausteine</b> · Im normalen Jahr fallen im Juni … Im späten Jahr nur … · Der Südwestmonsun bringt … Wenn er zu spät kommt, …</div>
-<div class="shilfe" style="margin-top:8px;background:#fff;border:3px dashed var(--g);font-size:19px;padding:8px 14px"><b>Fertig?</b> <b>Beurteile</b>, ob das späte Jahr „gerettet“ ist. <b>Vergleiche</b> dazu die Summen von Juni bis September. <i class="lvl">●●●</i></div>
-</div>
-</div>
-</section>
-
-<!-- 12 Transfer 3 -->
-<section class="slide" data-min="10">
-<p class="phase">Transfer 3 · Beurteilen</p>
-<h1 class="k">Was können die Bauern tun?</h1>
-<span class="badge">10 Min. · Board, Paar, Blitzlicht</span>
-<div data-sortieren>
-<p class="task s"><span class="snr">1</span><span><b>Ordne</b> die Maßnahmen am Board in die Felder ein. Ziehe die Karte oder tippe sie an.</span><i class="lvl">●○○</i></p>
-<div class="pool"><div class="ks"><span>A · Später säen</span><small>kostet nichts</small></div><div class="ks"><span>B · Brunnen nutzen</span><small>kostet Geld und Strom</small></div><div class="ks"><span>C · Wasser speichern</span><small>Becken bauen dauert</small></div><div class="ks"><span>D · Hirse statt Reis</span><small>braucht weniger Wasser</small></div></div>
-<div class="zonen" style="grid-template-columns:repeat(3,1fr);margin-top:8px"><div class="zone" data-z="a" style="min-height:64px"><h3 style="font-size:20px">hilft sofort</h3><div class="inh"></div></div><div class="zone" data-z="b" style="min-height:64px"><h3 style="font-size:20px">hilft erst später</h3><div class="inh"></div></div><div class="zone" data-z="c" style="min-height:64px"><h3 style="font-size:20px">hilft kaum</h3><div class="inh"></div></div></div>
-</div>
-<div class="mint pad" style="margin-top:6px;font-size:90%">
-<p class="task"><span class="snr">2</span><span><b>Bewerte</b> A bis D mit den Kriterien Kosten, Wirkung und Zeit. <b>Beurteile</b>, welche am besten passt. <small>Heft</small></span><i class="lvl">●●○</i></p>
-<p class="task"><span class="snr">3</span><span><b>Beurteile</b> die Maßnahmen für eine arme Familie und für das ganze Dorf. <b>Entscheide</b> und <b>begründe</b>. <small>Heft</small></span><i class="lvl">●●●</i></p>
-</div>
-</section>
-
-<!-- 8b Produkt -->
-<section class="slide" data-min="6">
-<p class="phase">Transfer 4 · Produkt</p>
-<h1 class="k">Unsere Empfehlung für das Dorf</h1>
-<span class="badge">6 Min. · 4er-Gruppen</span>
-<div class="gr">
-<div class="mint pad">
-<p class="task"><span class="snr">1</span><span><b>Wählt</b> eine Maßnahme aus A bis D. <small>1 Min.</small></span><i class="lvl">●○○</i></p>
-<p class="task"><span class="snr">2</span><span><b>Empfehlt</b> sie dem Dorf in drei Sätzen. <b>Begründet</b> mit Kosten, Wirkung und Zeit. <small>4 Min.</small></span><i class="lvl">●●○</i></p>
-<p class="task"><span class="snr">3</span><span><b>Prüft</b>, ob eure Begründung zum späten Regen passt. <small>1 Min.</small></span><i class="lvl">●●○</i></p>
-</div>
-<div>
-<div class="kasten" contenteditable="true" aria-label="Empfehlung" style="min-height:190px"></div>
-<div class="shilfe" style="margin-top:10px;font-size:20px;padding:8px 14px"><b>Satzbausteine</b><br>Wir empfehlen … weil … · Der Vorteil ist … Der Nachteil ist … · Das passt zum späten Regen, weil …</div>
-<div class="shilfe" style="margin-top:8px;background:#fff;border:3px dashed var(--g);font-size:20px;padding:8px 14px"><b>Fertig?</b> <b>Beurteilt</b> eure Empfehlung für eine arme Familie und für das ganze Dorf. <i class="lvl">●●●</i></div>
-</div>
-</div>
-</section>
-
-<!-- 8c Abstimmung -->
-<section class="slide" data-min="5">
-<p class="phase">Sicherung · Abstimmung am Board</p>
-<h1 class="k">Was empfiehlt die Klasse?</h1>
-<span class="badge">5 Min. · Board, Plenum</span>
-<div class="gr">
-<div class="mint pad">
-<p class="task"><span class="snr">1</span><span><b>Tippt</b> am Board einen Strich für eure Maßnahme. <small>1 Min.</small></span><i class="lvl">●○○</i></p>
-<p class="task"><span class="snr">2</span><span><b>Begründet</b> eure Wahl vor der Klasse. <small>2 Min.</small></span><i class="lvl">●●○</i></p>
-<p class="task"><span class="snr">3</span><span><b>Nennt</b> ein Gegenargument zu einer anderen Maßnahme. <small>2 Min.</small></span><i class="lvl">●●●</i></p>
-</div>
-<div><p class="tl">Unsere Empfehlungen (antippen = Strich):</p><div class="tally" data-strich style="grid-template-columns:repeat(2,1fr)"><div class="tc"><span class="tn">0</span><span>A · Später säen</span><button class="tm" title="Strich zurück" aria-label="Strich zurück">−</button></div><div class="tc"><span class="tn">0</span><span>B · Brunnen nutzen</span><button class="tm" title="Strich zurück" aria-label="Strich zurück">−</button></div><div class="tc"><span class="tn">0</span><span>C · Wasser speichern</span><button class="tm" title="Strich zurück" aria-label="Strich zurück">−</button></div><div class="tc"><span class="tn">0</span><span>D · Hirse statt Reis</span><button class="tm" title="Strich zurück" aria-label="Strich zurück">−</button></div></div>
-<div class="shilfe" style="margin-top:6px;font-size:18px;padding:6px 12px"><b>Satzbausteine</b> · Ich stimme für …, weil … · Dagegen spricht, dass … · Ich finde …, weil …</div></div>
-</div>
-</section>
-
-<!-- 10 Reflexion -->
-<section class="slide" data-min="4">
-<p class="phase">Reflexion · Exit-Ticket</p>
-<h1 class="k">Was kann ich jetzt?</h1>
-<span class="badge">4 Min. · allein</span>
-<div data-selbst>
-<div class="sb"><span class="t">Ich kann <b>beschreiben</b>, wie der Monsun im Sommer und im Winter weht.</span><span class="st"><button aria-pressed="false">kann ich</button><button aria-pressed="false">fast</button><button aria-pressed="false">noch nicht</button></span></div>
-<div class="sb"><span class="t">Ich kann <b>erklären</b>, warum der Südwestmonsun Regen bringt.</span><span class="st"><button aria-pressed="false">kann ich</button><button aria-pressed="false">fast</button><button aria-pressed="false">noch nicht</button></span></div>
-<div class="sb"><span class="t">Ich kann ein Klimadiagramm <b>auswerten</b> und die Regenzeit <b>erkennen</b>.</span><span class="st"><button aria-pressed="false">kann ich</button><button aria-pressed="false">fast</button><button aria-pressed="false">noch nicht</button></span></div>
-</div>
-<p class="lead s" style="margin-top:14px"><b>Schreibe</b> eine Frage auf, die für dich noch offen ist. <i class="lvl">●○○</i></p>
-<div class="kasten" contenteditable="true" aria-label="Offene Frage" style="min-height:80px"></div>
-</section>
-
-<div id="nummer"></div>
-<div id="nav"><i></i></div>
-<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
-</div>
-</div>
-
-<!-- Spielinhalte für die Belohnungsspiele. Nur Inhalte dieser Stunde.
-     ENTWURF: bitte fachlich gegenlesen. Erst mit "geprueft": true erscheinen die Begriffe auf der Seite begriffe/. -->
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../assets/garden/praes.js" defer></script>
 <script type="application/json" id="lp-spiel-daten">
 {
  "titel": "Monsun in Indien",
@@ -368,60 +120,8 @@
  "spiele": ["memory", "quiz", "zuordnen"]
 }
 </script>
-<script>/* Do Now: Diagramm-Detektiv. Säulen antippen, Rückmeldung mit Wert, Verlauf als Linie. Nichts wird gespeichert. */
-(function(){
-  var box=document.querySelector("[data-detektiv]"),feld=document.querySelector("[data-detektiv-feld]");if(!box||!feld)return;
-  var svg=box.querySelector("svg"),bars=[].slice.call(svg.querySelectorAll(".kd-b"));
-  var MON=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
-  var WERT=[40,30,35,45,60,80,100,90,60,50,50,45];
-  var FRAGEN=[
-    {t:"<b>Tippe</b> den Monat mit dem meisten Niederschlag an.",ok:[6]},
-    {t:"<b>Tippe</b> den Monat mit dem wenigsten Niederschlag an.",ok:[1]},
-    {t:"<b>Tippe</b> einen Monat an, in dem mehr als 60 mm fallen.",ok:[5,6,7]}];
-  var NS="http://www.w3.org/2000/svg",nr=0,fertig=false;
-  var auftrag=feld.querySelector(".dd-auftrag"),rm=feld.querySelector(".dd-rm");
-  function x(i){var b=bars[i];return +b.getAttribute("x")+ +b.getAttribute("width")/2}
-  function y(i){return +bars[i].getAttribute("y")}
-  function wert(i){
-    var alt=svg.querySelector('.dd-wert[data-i="'+i+'"]');if(alt)return;
-    var t=document.createElementNS(NS,"text");t.setAttribute("x",x(i));t.setAttribute("y",y(i)-6);t.setAttribute("text-anchor","middle");
-    t.setAttribute("class","dd-wert neu");t.setAttribute("data-i",i);t.textContent=WERT[i];svg.appendChild(t);
-  }
-  function frage(n){
-    nr=n;fertig=false;auftrag.innerHTML=FRAGEN[n].t;rm.textContent="";
-    bars.forEach(function(b){b.classList.remove("dd-ok","dd-nein")});
-    [].forEach.call(svg.querySelectorAll(".dd-wert"),function(t){t.remove()});
-  }
-  function tipp(i){
-    if(fertig)return;var f=FRAGEN[nr];wert(i);
-    if(f.ok.indexOf(i)>=0){bars[i].classList.add("dd-ok");fertig=true;rm.textContent="Richtig: "+MON[i]+", "+WERT[i]+" mm.";}
-    else{bars[i].classList.add("dd-nein");rm.textContent=MON[i]+": "+WERT[i]+" mm. Versuche es noch einmal.";}
-  }
-  bars.forEach(function(b,i){
-    b.setAttribute("tabindex","0");b.setAttribute("role","button");b.setAttribute("aria-label",MON[i]+", Säule antippen");
-    b.addEventListener("click",function(e){e.stopPropagation();tipp(i)});
-    b.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();tipp(i)}});
-  });
-  function verlauf(){
-    [].forEach.call(svg.querySelectorAll(".dd-kurve,.dd-etikett"),function(e){e.remove()});
-    var d=bars.map(function(b,i){return(i?"L":"M")+x(i).toFixed(1)+" "+y(i)}).join(" ");
-    var p=document.createElementNS(NS,"path");p.setAttribute("d",d);p.setAttribute("class","dd-kurve");svg.appendChild(p);
-    var len=Math.ceil(p.getTotalLength());p.style.strokeDasharray=len;p.style.setProperty("--len",len);void p.getBoundingClientRect();p.classList.add("an");
-    [["wenig",x(1)+18,165,"middle"],["steigt",x(4)+4,125,"end"],["am meisten",x(6),32,"middle"],["sinkt",x(8)+10,120,"start"]].forEach(function(e,k){
-      var t=document.createElementNS(NS,"text");
-      t.setAttribute("x",e[1]);t.setAttribute("y",e[2]);t.setAttribute("text-anchor",e[3]);t.setAttribute("class","dd-etikett an");
-      t.style.setProperty("--lp-d",(0.5+k*0.6)+"s");t.textContent=e[0];svg.appendChild(t);
-    });
-  }
-  feld.querySelector("[data-dd-weiter]").addEventListener("click",function(){frage((nr+1)%FRAGEN.length)});
-  feld.querySelector("[data-dd-verlauf]").addEventListener("click",verlauf);
-  feld.querySelector("[data-dd-neu]").addEventListener("click",function(){frage(0);[].forEach.call(svg.querySelectorAll(".dd-kurve,.dd-etikett"),function(e){e.remove()})});
-  frage(0);
-})();
-</script>
-<script>(function(){var b=document.querySelector("[data-tippwert]");if(!b)return;var svg=b.querySelector("svg"),NS="http://www.w3.org/2000/svg";[].forEach.call(svg.querySelectorAll("rect[data-w]"),function(r){r.setAttribute("tabindex","0");r.setAttribute("role","button");r.setAttribute("aria-label",r.getAttribute("data-m")+", Wert anzeigen");function z(e){e.stopPropagation();var id=r.getAttribute("data-m"),alt=svg.querySelector('text[data-i="'+id+'"]');if(alt){alt.remove();return}var t=document.createElementNS(NS,"text");t.setAttribute("x",+r.getAttribute("x")+20);t.setAttribute("y",+r.getAttribute("y")-4);t.setAttribute("text-anchor","middle");t.setAttribute("class","kd-w");t.setAttribute("data-i",id);t.textContent=r.getAttribute("data-w");svg.appendChild(t)}r.addEventListener("click",z);r.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();z(e)}})})})();</script>
-<script src="../../../../../assets/js/stunde.js" defer></script>
-<script src="../../../../../assets/js/impulsfilm.js" defer></script>
-<script src="../../../../../assets/js/praesentation.js" defer></script>
+<script src="../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../assets/garden/praes-extra.js" defer></script>
+<script src="../../../../../assets/garden/praes-ueben.js" defer></script>
 </body>
 </html>

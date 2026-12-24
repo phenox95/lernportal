@@ -1,0 +1,87 @@
+"""Übungen und dichte Folien für die Präsentationen im Garden-Stil. Gemeinsam für alle Reihen (Reihen-Datei: <reihe>/quelle/reihe.py).
+Verhalten: assets/garden/praes-ueben.js, Aussehen: assets/garden/praes-ueben.css. Bilder und Folien: praes_garden.py"""
+import json
+
+from praes_garden import e
+
+VORLESEN = '<p class="pr-tipp">Du arbeitest allein und leise. Du darfst dir die Aufgabe vorlesen lassen.</p>'
+FRAGE = '<p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p>'
+# Stil für dichte Folien (Klasse ge-dicht). Bewusst je Seite eingebunden, damit jede Reihe ihn ergänzen kann.
+DICHT = """.ge-dicht h2 { font-size: 44px; margin: 2px 0 16px; }
+.ge-dicht .pr-auftrag { max-width: none; font-size: 22px; line-height: 1.32; margin-bottom: 10px; }
+.ge-dicht .pr-nr { width: auto; min-width: 32px; padding-right: 8px; font-size: 26px; }
+.ge-dicht .pr-niveau { margin-top: 1px; font-size: 17px; }
+.ge-dicht .pr-hilfe { max-width: none; margin-top: 10px; padding: 10px 16px; font-size: 20px; line-height: 1.35; }
+.ge-dicht .pr-tipp { font-size: 18px; margin-top: 8px; }
+.ge-zwei { display: grid; grid-gap: 32px; -webkit-align-items: start; align-items: start; }
+.ge-text { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.38; }
+.ge-text h3 { margin: 0 0 8px; font-size: 24px; }
+.ge-text p { margin: 0 0 8px; }
+.ge-text p:last-child { margin-bottom: 0; }
+.ge-kette { margin: 0; font-size: 20px; }
+.pr-nachweis.ge-fest { position: static; margin-top: 10px; }
+.pr-folie sup { font-size: .65em; line-height: 0; }
+.pr-dunkel .ge-text { background: rgba(255, 255, 255, .09); color: var(--color-tinte-ink); }
+.pr-dunkel .ge-text b, .pr-dunkel .ge-text h3 { color: var(--color-tinte-kopf); }
+"""
+
+
+def zwei(links, rechts, spalten):
+    return '<div class="ge-zwei" style="grid-template-columns:%s"><div>%s</div><div>%s</div></div>' % (spalten, links, rechts)
+
+
+def knoepfe(loesen=False, neu=True):
+    return ('<div class="ub-knoepfe"><button type="button" class="knopf voll ub-pruefen">Prüfen</button>' + ('<button type="button" class="knopf ub-neu">Neu</button>' if neu else "") +
+            ('<button type="button" class="knopf ub-loesen">Lösung</button>' if loesen else "") + '<span class="ub-stand" role="status"></span></div>')
+
+
+def karte(text, wert=None):
+    return '<button type="button" class="ub-karte" data-w="%s">%s</button>' % (e(wert or text), text)
+
+
+def ziel(ok, name, stil="", viele=False, vorn=""):
+    return '<span class="ub-ziel" data-ok="%s" tabindex="0" role="button" aria-label="%s"%s%s>%s</span>' % (e(ok), e(name), " data-viele" if viele else "", ' style="%s"' % stil if stil else "", vorn)
+
+
+def wahl(antworten):
+    """antworten: (Text, richtig, Rückmeldung)"""
+    return '<div data-wahlfrage><div class="ub-wahl">' + "".join('<button type="button"%s data-fb="%s">%s</button>' % (" data-richtig" if r else "", e(fb), t) for t, r, fb in antworten) + '</div><p class="ub-stand" role="status"></p></div>'
+
+
+def aussagen(liste, loesen=True):
+    """liste: (Satz, True/False, Begründung)"""
+    return '<div data-jn>' + "".join('<div class="ub-aussage" data-a="%s"><p class="ub-satz">%s</p><p class="ub-jn"><button type="button" data-w="ja" aria-pressed="false">richtig</button><button type="button" data-w="nein" aria-pressed="false">falsch</button></p>%s</div>'
+                                     % ("ja" if r else "nein", s, '<p class="ub-grund">%s</p>' % g if g else "") for s, r, g in liste) + knoepfe(loesen) + '</div>'
+
+
+def schreib(name, platzhalter="", hoch=56):
+    return '<div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="%s" data-platzhalter="%s" style="min-height:%dpx"></div>' % (e(name), e(platzhalter), hoch)
+
+
+def luecke(name, breit=200):
+    return '<span class="ub-luecke" contenteditable="true" role="textbox" aria-label="%s" style="min-width:%dpx"></span>' % (e(name), breit)
+
+
+def kurz(html, knopf="Abgleich"):
+    return '<details class="pr-loesung ub-kurz"><summary>%s</summary><p>%s</p></details>' % (e(knopf), html)
+
+
+def daten(liste):
+    """Liste oder Wörterbuch als Wert für ein data-Attribut"""
+    return e(json.dumps(liste, ensure_ascii=False, separators=(",", ":")))
+
+
+def reiter(felder, stil=""):
+    """felder: (Name, HTML). Knöpfe oben schalten zwischen den Feldern um."""
+    return '<div data-reiter%s><p class="ub-reiter" role="group">%s</p>%s</div>' % (
+        ' style="%s"' % stil if stil else "", "".join('<button type="button" data-r="%d">%s</button>' % (i, n) for i, (n, _) in enumerate(felder)),
+        "".join('<div class="ub-feld">%s</div>' % h for _, h in felder))
+
+
+def treffer(bilder, fragen, einmal=False, drauf="", dazu="", weiter="Weiter", breit=700):
+    """Stelle im Bild antippen, Bild links (breit in Pixeln), Aufträge rechts. bilder: <img>-Tags übereinander, drauf: SVG über dem Bild, dazu: HTML unter den Knöpfen."""
+    if len(bilder) > 1:
+        bilder = [b.replace("<img", '<img data-b="%d"%s' % (i, ' class="an"' if not i else ""), 1) for i, b in enumerate(bilder)]
+    return ('<div data-treffer class="ub-neben" style="grid-template-columns:%dpx minmax(0,1fr)" data-fragen="%s"%s><div class="ub-treffer">%s%s</div><div><p class="ub-frage" aria-live="polite"></p>'
+            '<span class="ub-stand" role="status"></span><div class="ub-knoepfe"><button type="button" class="knopf voll ub-weiter">%s</button><button type="button" class="knopf ub-loesen">Lösung</button><button type="button" class="knopf ub-neu">Neu</button></div>%s</div></div>'
+            % (breit, daten(fragen), " data-einmal" if einmal else "", "".join(bilder), drauf, weiter, dazu))
