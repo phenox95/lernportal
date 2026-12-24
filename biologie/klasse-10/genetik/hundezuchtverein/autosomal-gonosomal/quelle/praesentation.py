@@ -12,7 +12,7 @@ STIL = """
 .ag-obst img { display: block; width: 100%; height: auto; }
 .ag-obst p { margin: 8px 0 0; font-size: 22px; }
 .ag-zahl { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 24px; margin: 16px 0 0; }
-.ag-zahl b { display: block; font: 500 44px/1.15 var(--font-display, serif); color: var(--color-tinte-kopf); }
+.ag-zahl b { display: block; font-size: 38px; line-height: 1.2; color: var(--color-tinte-kopf); }
 .ag-zahl p { margin: 0; font-size: 22px; }
 .ag-zahl i { display: block; height: 14px; margin-top: 8px; background: rgba(255, 255, 255, .18); }
 .ag-zahl i span { display: block; height: 14px; background: var(--color-tinte-kopf); }

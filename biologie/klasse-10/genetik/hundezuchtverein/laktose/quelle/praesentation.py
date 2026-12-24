@@ -13,7 +13,7 @@ STIL = """
 .la-schaetz .ub-wahl button b { width: 58px; font-size: 44px; line-height: 1.2; }
 .la-schaetz .ub-stand { font-size: 26px; min-height: 36px; }
 .la-land { margin: 0 0 14px; font-size: 24px; line-height: 1.3; }
-.la-land b.z { font: 500 46px/1 var(--font-display, serif); color: var(--color-tinte-kopf); }
+.la-land b.z { font-size: 40px; line-height: 1; color: var(--color-tinte-kopf); }
 .la-land svg { display: block; width: 100%; height: auto; margin-top: 6px; }
 .la-karte { position: relative; margin: 0 -24px 12px 0; }
 .la-karte img { display: block; width: 100%; height: auto; }
@@ -24,7 +24,7 @@ STIL = """
 .la-m { font-size: 20px; line-height: 1.36; padding: 12px 18px; }
 .la-reihe { display: grid; grid-template-columns: repeat(5, 1fr); grid-gap: 14px; }
 .la-reihe .ub-ziel { display: block; min-height: 158px; padding: 36px 8px 8px; }
-.la-reihe .ub-ziel > b { position: absolute; left: 12px; top: 2px; font: 500 30px var(--font-display, serif); color: var(--color-accent); }
+.la-reihe .ub-ziel > b { position: absolute; left: 12px; top: 2px; font-size: 26px; color: var(--color-accent); }
 .la-reihe .ub-karte { width: 100%; font-size: 19px; padding: 6px 10px; }
 .la-ueb .ub-vorrat { display: grid; grid-template-columns: repeat(3, 1fr); grid-gap: 10px 14px; min-height: 142px; }
 .la-ueb .ub-vorrat .ub-karte { margin: 0; font-size: 20px; }
@@ -35,7 +35,7 @@ STIL = """
 .la-kette li + li .pr-schritt::before { content: ""; position: absolute; left: -19px; top: 54px; border: 10px solid transparent; border-left: 15px solid var(--color-accent); border-right: 0; }
 .la-tab td { vertical-align: middle; }
 .la-tab td:first-child img { display: block; width: 104px; height: 62px; object-fit: cover; }
-.la-tab .z { text-align: right; font: 500 30px/1 var(--font-display, serif); white-space: nowrap; }
+.la-tab .z { text-align: right; font-size: 26px; line-height: 1; font-weight: 700; white-space: nowrap; }
 .la-tab thead th { font-size: 20px; }
 .la-b i { display: block; height: 14px; background: var(--color-accent); }
 .la-b { width: 120px; }
