@@ -1,0 +1,41 @@
+/* Lernportal – Übungen auf Folien (assets/garden/praes-ueben.js). Richtig und falsch tragen immer auch ✓ und ✗. */
+.ub-vorrat { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; min-height: 62px; margin: 12px 0 8px; }
+.ub-karte { position: relative; min-height: 48px; margin: 0 10px 10px 0; padding: 6px 16px; border: 2px solid var(--color-ink); border-radius: 0; background: var(--color-druck-papier); font: inherit; font-size: 21px; line-height: 1.3; text-align: left; color: var(--color-ink); cursor: pointer; -ms-touch-action: none; touch-action: none; -webkit-user-select: none; user-select: none; }
+.ub-karte[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
+.ub-karte.zieht { z-index: 9; box-shadow: 0 6px 18px rgba(7, 35, 17, .3); }
+.ub-ziel { position: relative; box-sizing: border-box; border: 2px dashed var(--color-rule-2); background: var(--color-druck-papier); cursor: pointer; }
+.ub-ziel .ub-karte { margin: 0; }
+.ub-ziel.richtig { border: 2px solid var(--color-accent); }
+.ub-ziel.falsch { border: 2px solid var(--color-reiz); }
+.ub-ziel.richtig::after, .ub-ziel.falsch::after { position: absolute; right: -8px; top: -12px; width: 26px; height: 26px; border-radius: 50%; color: #fff; font-size: 17px; font-weight: 700; line-height: 26px; text-align: center; }
+.ub-ziel.richtig::after { content: "✓"; background: var(--color-accent); }
+.ub-ziel.falsch::after { content: "✗"; background: var(--color-reiz); }
+.ub-karte.richtig::before { content: "✓ "; font-weight: 700; color: var(--color-accent); }
+.ub-karte.falsch::before { content: "✗ "; font-weight: 700; color: var(--color-reiz); }
+.ub-knoepfe { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin: 10px 0 0; }
+.ub-knoepfe .knopf { font-size: 21px; margin: 0 20px 0 0; }
+.ub-stand { display: block; margin: 0; font-size: 20px; line-height: 1.3; font-weight: 700; color: var(--color-ink); min-height: 26px; }
+.ub-stand.richtig { color: var(--color-accent); }
+.ub-stand.falsch { color: var(--color-reiz); }
+.ub-wahl { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: 6px 0 2px; }
+.ub-wahl button { min-height: 48px; margin: 0 10px 8px 0; padding: 4px 16px; border: 2px solid var(--color-ink); border-radius: 0; background: var(--color-paper); font: inherit; font-size: 21px; color: var(--color-ink); cursor: pointer; }
+.ub-wahl button[aria-pressed="true"], .ub-jn button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
+.ub-aussage { display: grid; grid-template-columns: minmax(0, 1fr) 250px; grid-gap: 0 20px; -webkit-align-items: center; align-items: center; padding: 10px 0; border-bottom: 2px solid var(--color-rule); }
+.ub-aussage p { margin: 0; }
+.ub-aussage .ub-satz { font-size: 26px; color: var(--color-ink); }
+.ub-aussage.richtig .ub-satz::before { content: "✓ "; font-weight: 700; color: var(--color-accent); }
+.ub-aussage.falsch .ub-satz::before { content: "✗ "; font-weight: 700; color: var(--color-reiz); }
+.ub-jn { text-align: right; }
+.ub-jn button { min-width: 112px; min-height: 48px; margin-left: 8px; border: 2px solid var(--color-ink); border-radius: 0; background: var(--color-paper); font: inherit; font-size: 21px; color: var(--color-ink); cursor: pointer; }
+.ub-aussage .ub-grund { grid-column: 1 / 3; font-size: 20px; line-height: 1.3; color: var(--color-muted); display: none; }
+.ub-aussage.richtig .ub-grund, .ub-aussage.falsch .ub-grund { display: block; }
+.ub-schreib { min-height: 56px; box-sizing: border-box; padding: 8px 14px; background: var(--color-druck-papier); border: 2px solid var(--color-rule-2); font-size: 21px; line-height: 1.35; color: var(--color-ink); }
+.ub-schreib:empty::before { content: attr(data-platzhalter); color: var(--color-muted); }
+.ub-luecke { display: inline-block; min-width: 180px; padding: 0 10px; border-bottom: 3px solid var(--color-ink); background: var(--color-druck-papier); color: var(--color-ink); font-weight: 700; }
+.ub-deck { border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.ub-deck .ub-darunter { visibility: hidden; }
+.ub-deck.offen .ub-darunter { visibility: visible; }
+.ub-stamm { padding: 6px; background: #fff; --g: var(--color-accent); }
+.ub-stamm svg { display: block; }
+.pr-folie .pr-loesung.ub-kurz { margin-top: 8px; font-size: 20px; }
+.pr-folie .pr-loesung.ub-kurz p { margin-top: 6px; padding: 10px 16px; line-height: 1.35; }

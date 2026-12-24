@@ -49,7 +49,7 @@ class Bilder:
         urheber = d["urheber"].replace(" (Diskussion)", "")
         if kurz:
             return "%s, %s" % (urheber, lizenz)
-        ort = "Flickr" if "flickr.com" in d["seite"] else "H01" if "h01-release" in d["seite"] else "Wikimedia Commons"
+        ort = "Flickr" if "flickr.com" in d["seite"] else "H01" if "h01-release" in d["seite"] else "iNaturalist" if "inaturalist.org" in d["seite"] else "Wikimedia Commons"
         return 'Foto: %s, %s, <a href="%s" rel="noopener">%s</a>%s' % (
             e(urheber), e(lizenz), e(d["seite"]), ort, (", " + e(d["bearbeitet"])) if d.get("bearbeitet") else "")
 
@@ -119,10 +119,11 @@ def bild(pfad, w, h, alt, cls=""):
     return '<img%s src="%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async">' % ((' class="%s"' % cls) if cls else "", pfad, w, h, e(alt))
 
 
-def seite(pfad, titel, beschreibung, folien, speicher, fach="bio", stil="", skript="", messen=False):
+def seite(pfad, titel, beschreibung, folien, speicher, fach="bio", stil="", skript="", messen=False, ueben=False):
     """Schreibt <pfad>/praesentation/index.html. pfad = Stundenordner ab Repo-Wurzel, speicher = Schlüssel für localStorage
     (Fragen, eure Frage). stil und skript: nur für Dinge, die allein diese Stunde braucht.
-    messen=True lädt assets/js/messen.js (Reaktionstest am Board, Klassenmessung, Vermuten und Prüfen, Gruppenwerte per QR-Code)."""
+    messen=True lädt assets/js/messen.js (Reaktionstest am Board, Klassenmessung, Vermuten und Prüfen, Gruppenwerte per QR-Code).
+    ueben=True lädt assets/garden/praes-ueben.js (Karten ablegen, Wahlfragen, richtig oder falsch, Stammbäume)."""
     pfad = pfad.strip("/")
     ziel = os.path.join(REPO, pfad, "praesentation", "index.html")
     root = "../" * (pfad.count("/") + 2)
@@ -142,7 +143,7 @@ def seite(pfad, titel, beschreibung, folien, speicher, fach="bio", stil="", skri
 <link rel="stylesheet" href="%(root)sassets/garden/garden.css">
 <link rel="stylesheet" href="%(root)sassets/garden/praes-werkzeuge.css">
 %(messen_css)s<link rel="stylesheet" href="%(root)sassets/garden/praes-lernen.css">
-<script src="%(root)sassets/garden/garden.js"></script>
+%(ueben_css)s<script src="%(root)sassets/garden/garden.js"></script>
 %(stil)s</head>
 <body class="pr-body pr-%(fach)s" data-speicher="%(speicher)s" data-root="%(root)s">
 <main class="pr-buehne" id="pr-buehne">
@@ -162,11 +163,13 @@ def seite(pfad, titel, beschreibung, folien, speicher, fach="bio", stil="", skri
 %(messen_js)s%(spiel)s
 <script src="%(root)sassets/garden/praes-werkzeuge.js" defer></script>
 <script src="%(root)sassets/garden/praes-extra.js" defer></script>
-%(skript)s</body>
+%(skript)s%(ueben_js)s</body>
 </html>
 """ % {"titel": e(titel), "beschreibung": e(beschreibung), "fach": fach, "speicher": e(speicher), "folien": "\n".join(folien), "root": root,
        "zur": PFEIL_ZUR, "vor": PFEIL_VOR, "stil": stil, "skript": skript,
        "messen_css": '<link rel="stylesheet" href="%sassets/css/messen.css">\n' % root if messen else "",
+       "ueben_css": '<link rel="stylesheet" href="%sassets/garden/praes-ueben.css">\n' % root if ueben else "",
+       "ueben_js": '<script src="%sassets/garden/praes-ueben.js" defer></script>\n' % root if ueben else "",
        "messen_js": '<script src="%sassets/js/messen.js" defer></script>\n' % root if messen else "", "spiel": m.group(0)}
     open(ziel, "w", encoding="utf-8").write(html)
     minuten = sum(int(x) for x in re.findall(r'class="pr-zeit" data-min="(\d+)"', html))

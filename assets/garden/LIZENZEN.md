@@ -104,3 +104,9 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 - Erde in `klimastreifen.json`: NASA GISS, GISTEMP v4, gemeinfrei, über github.com/datasets/global-temp.
 - `laender-co2.json`: Our World in Data, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), github.com/owid/co2-data. Ursprung: Global Carbon Budget; Bolt und van Zanden, Maddison Project Database 2023. Auswahl, Rundung, Umrechnung je Person. Kleine Weltkarte: Natural Earth, gemeinfrei, vereinfacht.
 - Farben der Klimastreifen: ColorBrewer (Cynthia Brewer, Apache 2.0), Idee der Klimastreifen: Ed Hawkins, University of Reading.
+
+## Präsentationen Genetik (`biologie/klasse-10/genetik/`, 24.12.2026)
+
+- Im Ordner `biologie/klasse-10/genetik/bilder/`: Fotos von Flickr (CC BY 2.0, über Open Images) und iNaturalist (CC BY 4.0), zugeschnitten mit `tools/genetik-bilder/`. Urheber, Lizenz und Adresse je Bild: `biologie/klasse-10/genetik/quelle/bilder.json`. `obst-rot-gruen.webp`: dasselbe Foto wie `obst.webp`, Farben umgerechnet nach Machado u. a. (2009).
+- `blut-rund`, `blut-sichel`, `dna-stueck`, `haemoglobin`: Ausschnitte aus den eigenen Bildern in `bilder/genmutation/`. DNA (1BNA) und Hämoglobin (2HBS) aus der Protein Data Bank (CC0), die Blutzellen sind nachgebaut.
+- `karte-laktose.webp`: eigene Karte, Umrisse und Relief aus Natural Earth (gemeinfrei), Klassen nach Schulbuch, schematisch. Rechenweg: `biologie/klasse-10/genetik/hundezuchtverein/quelle/karte-laktose.py`.

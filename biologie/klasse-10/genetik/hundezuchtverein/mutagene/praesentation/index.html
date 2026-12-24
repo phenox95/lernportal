@@ -1,197 +1,79 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warum merkt man die meisten Mutationen nicht? (Bio 10)</title>
+<meta name="description" content="Präsentation Biologie Klasse 10: Mutagene, Reparatur, Körperzelle oder Keimzelle, Sichelzellen und Malaria.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="../../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../../../../assets/favicon/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../../../../../assets/favicon/apple-touch-icon.png">
-<title>Der Hundezuchtverein – Stunde 9: Warum merkt man die meisten Mutationen nicht?</title>
-<meta name="description" content="Biologie Klasse 10, Themenfeld Genetik: Mutagene, Reparatur der DNA, Körper- und Keimzellen und warum das Sichelzell-Allel in Malariagebieten häufig ist.">
-<link rel="stylesheet" href="../../../../../../assets/css/material.css">
-<link rel="stylesheet" href="../../../../../../assets/css/praesentation-design.css">
-<link rel="stylesheet" href="../../../../../../assets/css/praesentation.css">
-<link rel="stylesheet" href="../../../../../../assets/css/stunde.css">
-<script src="../../../../../../assets/js/prefs.js"></script>
-<script src="../../../../../../assets/js/material.js" defer></script>
+<link rel="preload" href="../../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../../../assets/garden/praes-lernen.css">
+<link rel="stylesheet" href="../../../../../../assets/garden/praes-ueben.css">
+<script src="../../../../../../assets/garden/garden.js"></script>
 <style>
-/* Nur, was diese Stunde zusätzlich braucht. Farben über Variablen des Designs. */
-.slide{padding-right:132px}.slide .badge{right:132px}
-.gm-karte{border:2px solid var(--g);border-radius:16px;padding:16px 22px;font-size:25px;line-height:1.35;background:#fff;color:var(--ink)}
-.dark .gm-karte{background:rgba(255,255,255,.08);color:#fff;border-color:var(--ad)}
-.gm-zahl{display:block;font-size:46px;line-height:1.1;color:var(--y)}
-.gm-bild{display:flex;flex-direction:column;align-items:center;gap:4px}
-.gm-bild svg{width:100%;height:auto;max-height:190px}
-.gm-bild p{margin:0;font-size:22px}
-.gm-txt{background:#fff;border:2px solid var(--g);border-radius:16px;padding:8px 16px;font-size:18px;line-height:1.3}
-.gm-txt h3{font-size:20px;margin:2px 0 6px;font-weight:500;color:var(--dk)}
-.gm-txt p{margin:0 0 6px}
-.gm-dna{border-collapse:collapse;font-size:22px}
-.gm-dna th,.gm-dna td{border:2px solid var(--g);padding:4px 10px;text-align:center}
-.gm-dna th{background:var(--tint);font-weight:500;text-align:left}
-.gm-dna td.c{letter-spacing:2px;font-weight:500}
-.gm-dna td.hl{outline:4px solid var(--dk);outline-offset:-4px}
-.gm-code{border-collapse:collapse;font-size:18px}
-.gm-code th,.gm-code td{border:2px solid var(--g);padding:2px 8px;text-align:left}
-.gm-code th{background:var(--tint);font-weight:500}
-.gm-kette{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:8px}
-.gm-kette>div{border:2px solid var(--g);border-radius:14px;padding:10px 12px;font-size:19px;line-height:1.3;background:#fff;min-height:150px}
-.gm-kette>div small{display:block;font-size:15px;color:var(--ink3);margin-bottom:4px}
-.gm-kette>div.vg{background:var(--tint)}
-.gm-q{font-size:15px;color:var(--ink3);margin:6px 0 0}
-.dark .gm-q{color:#e8efe9}
-.gm-tab{width:100%;border-collapse:collapse;font-size:19px}
-.gm-tab th,.gm-tab td{border:2px solid var(--g);padding:3px 8px;text-align:left;vertical-align:top}
-.gm-tab th{background:var(--tint);font-weight:500}
+.ge-dicht h2 { font-size: 44px; margin: 2px 0 16px; }
+.ge-dicht .pr-auftrag { max-width: none; font-size: 22px; line-height: 1.32; margin-bottom: 10px; }
+.ge-dicht .pr-nr { width: auto; min-width: 32px; padding-right: 8px; font-size: 26px; }
+.ge-dicht .pr-niveau { margin-top: 1px; font-size: 17px; }
+.ge-dicht .pr-hilfe { max-width: none; margin-top: 10px; padding: 10px 16px; font-size: 20px; line-height: 1.35; }
+.ge-dicht .pr-tipp { font-size: 18px; margin-top: 8px; }
+.ge-zwei { display: grid; grid-gap: 32px; -webkit-align-items: start; align-items: start; }
+.ge-text { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.38; }
+.ge-text h3 { margin: 0 0 8px; font-size: 24px; }
+.ge-text p { margin: 0 0 8px; }
+.ge-text p:last-child { margin-bottom: 0; }
+.ge-kette { margin: 0; font-size: 20px; }
+.pr-nachweis.ge-fest { position: static; margin-top: 10px; }
+.pr-folie sup { font-size: .65em; line-height: 0; }
+.pr-dunkel .ge-text { background: rgba(255, 255, 255, .09); color: var(--color-tinte-ink); }
+.pr-dunkel .ge-text b, .pr-dunkel .ge-text h3 { color: var(--color-tinte-kopf); }
+
+.pr-titelfolie h1 { font-size: 72px; }
+.mu-foto img { display: block; width: 100%; height: auto; }
+.mu-zahl { margin: 0 0 14px; font-size: 28px; line-height: 1.35; }
+.mu-hoch img { height: 245px; object-fit: cover; }
+.mu-zahl b { font-size: 56px; line-height: 1; color: var(--color-tinte-kopf); }
+.mu-sort .ub-vorrat { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 8px 14px; min-height: 0; }
+.mu-sort .ub-vorrat .ub-karte { margin: 0; }
+.mu-sort .ub-karte { font-size: 20px; }
+.mu-ziele { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 14px; }
+.mu-ziele .ub-ziel { display: block; min-height: 162px; padding: 6px 10px; }
+.mu-ziele .ub-ziel > b { display: block; margin-bottom: 6px; font-size: 21px; color: var(--color-ink); }
+.mu-ziele .ub-ziel .ub-karte { display: block; width: 100%; margin: 0 0 6px; }
+.mu-drei { display: grid; grid-template-columns: repeat(3, 1fr); grid-gap: 18px; margin: 0 0 18px; }
+.mu-drei h3 { margin: 0 0 6px; font-size: 26px; }
+.mu-drei .pr-schritt { padding: 16px 20px; background: var(--color-paper-2); font-size: 23px; line-height: 1.38; }
+.mu-kette { margin: 0 0 14px; padding: 0; list-style: none; }
+.mu-kette li { display: -webkit-flex; display: flex; padding: 9px 0; border-bottom: 2px solid var(--color-rule); font-size: 26px; }
+.mu-kette b { width: 160px; }
 </style>
 </head>
-<body class="lp-pres" data-root="../../../../../../" data-title="Der Hundezuchtverein – Stunde 9: Warum merkt man die meisten Mutationen nicht?" data-subject="Biologie" data-grade="Klasse 10">
-<noscript><p class="lp-noscript"><a href="../../../../../../">Zurück zum Portal</a> · Diese Seite benötigt JavaScript für die vollständige Darstellung.</p></noscript>
-<div id="buehne">
-<div id="stage">
-
-<!-- 1 DO NOW (Wiederholung Stunde 8) -->
-<section class="slide" data-min="3">
-<p class="phase" data-ph="dn">Do Now</p>
-<h1 class="k">Do Now</h1>
-<span class="badge">3 Min. · allein</span>
-<div class="split" style="grid-template-columns:1.3fr 1fr">
-<div>
-<p class="task big" style="font-size:26px"><span class="snr">DN</span><span><b>Ergänze</b> die Wirkungskette zur Sichelzellenanämie auf deinem Zettel.</span><i class="lvl">●○○ E</i></p>
-<div class="gm-kette" style="grid-template-columns:repeat(4,1fr)">
-<div class="vg"><small>DNA</small>Eine Base ist ausgetauscht.</div>
-<div><small>Protein</small>?</div>
-<div><small>Zelle</small>?</div>
-<div><small>Körper</small>?</div>
+<body class="pr-body pr-bio" data-speicher="praes-b10-ge-mutagene" data-root="../../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Biologie, Klasse 10, Genetik</span></p><h1>Warum merkt man die meisten Mutationen nicht?</h1><p class="pr-lead">Der Hundezuchtverein, Stunde 9</p></div><figure class="pr-titel-foto"><img src="../../../bilder/strand.webp" width="1024" height="628" alt="Ein voller Strand in der Sonne." loading="lazy" decoding="async"><figcaption>Foto: Simon Shek, CC BY 2.0, <a href="https://www.flickr.com/photos/simon_shek/3824794408" rel="noopener">Flickr</a>, Ausschnitt</figcaption></figure></section>
+<section class="pr-folie" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, auf den Zettel</span></p><h2>Von der DNA zum Körper</h2><p class="pr-auftrag"><span class="pr-nr">→</span><span><b>Ergänze</b> die Wirkungskette zur Sichelzellenanämie auf deinem Zettel.<span class="pr-niveau">●○○ E</span></span></p><ul class="mu-kette"><li><b>DNA</b>Eine Base ist ausgetauscht.</li><li><b>Protein</b>?</li><li><b>Zelle</b>?</li><li><b>Körper</b>?</li></ul><p class="pr-tipp">Oben stehen Name und Datum. Du darfst dir die Aufgabe vorlesen lassen.</p><details class="pr-loesung"><summary>Abgleich</summary><p>Protein: Valin statt Glutaminsäure, Hämoglobin verklebt. Zelle: rote Blutzellen sichelförmig und starr. Körper: Gefäße verstopft, Blutarmut, Schmerzen, Organschäden.</p></details></section>
+<section class="pr-folie pr-dunkel ge-dicht" aria-label="Impuls" data-film><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle</span></p><h2>Mutationen überall</h2><div class="ge-zwei" style="grid-template-columns:1fr 1fr"><div><div class="mu-foto mu-hoch"><img src="../../../bilder/babyfuss.webp" width="992" height="570" alt="Der Fuß eines Babys" loading="lazy" decoding="async"></div><p class="mu-zahl" style="margin-top:14px">Jedes Baby hat etwa <b><span data-zaehler data-bis="60" data-stellen="0" data-start="600" data-dauer="1600">60</span></b> neue Mutationen, die seine Eltern nicht haben. Meistens merkt man davon nichts.</p></div><div><div class="mu-foto mu-hoch"><img src="../../../bilder/strand.webp" width="1024" height="628" alt="Viele Menschen liegen am Strand in der Sonne" loading="lazy" decoding="async"></div><p class="mu-zahl" style="margin-top:14px;font-size:25px">UV-Strahlung der Sonne verändert an jedem sonnigen Tag die DNA in deinen Hautzellen. Wer als Kind oft Sonnenbrand hatte, bekommt häufiger <b style="font:inherit;font-weight:700">Hautkrebs</b>.</p></div></div><p class="pr-impuls" style="margin:0;font-size:28px">Murmelt 1 Minute mit eurem Nachbarn: Was überrascht euch?</p><p class="pr-nachweis ge-fest">Foto: Ana_Cotta, CC BY 2.0, <a href="https://www.flickr.com/photos/ana_cotta/4500880568" rel="noopener">Flickr</a>, Ausschnitt · Foto: Simon Shek, CC BY 2.0, <a href="https://www.flickr.com/photos/simon_shek/3824794408" rel="noopener">Flickr</a>, Ausschnitt · Neue Mutationen: Jónsson u. a. (2017), Nature 549 · Sonnenbrand und Hautkrebs: Deutsche Krebshilfe, Ratgeber Hautkrebs</p></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was fällt euch auf?|Was passt hier nicht zusammen?|Was wollt ihr herausfinden?|Welche Frage stellt sich euch?">Was fällt euch auf?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie ge-dicht" aria-label="Erarbeitung"><p class="pr-phase"><span>Erarbeitung</span><button type="button" class="pr-zeit" data-min="12" aria-label="12 Minuten. Antippen startet die Uhr.">12 Min.</button><span class="pr-form">allein, dann zu zweit</span></p><h2>Wo passiert die Mutation?</h2><div class="ge-zwei" style="grid-template-columns:400px minmax(0,1fr)"><div><div class="ge-text" style="font-size:19px"><h3>M1 Was verändert die DNA?</h3><p>Beim Kopieren der DNA entstehen manchmal zufällig Fehler. <b>Mutagene</b> machen diese Fehler häufiger: UV-Strahlung, radioaktive Strahlung, Tabakrauch, Formalin.</p><p>Das <b>Reparatursystem</b> der Zelle erkennt die meisten Schäden und behebt sie. Deshalb mutieren nur wenige Zellen.</p><p>Eine <b>Körperzelle</b> betrifft nur diesen Menschen. Manchmal teilt sie sich dann ohne Kontrolle: Krebs. Eine <b>Keimzelle</b> (Eizelle, Spermium) gibt die Mutation an das Kind weiter. Sie wird vererbt.</p></div><p class="pr-tipp">Tandem: Eine Person liest laut, die andere zeigt mit.</p></div><div><p class="pr-auftrag"><span class="pr-nr">2</span><span>Erst Aufgabe 1 auf dem Arbeitsblatt. Dann <b>entscheide</b> für jeden Fall: Wird die Mutation vererbt? Danach <b>ordnet</b> eine Person am Board. Fertig? Aufgabe 2b.<span class="pr-niveau">●○○ E</span></span></p><div data-ablegen class="mu-sort"><div class="ub-vorrat"><button type="button" class="ub-karte" data-w="k">A · Sonnenbrand, später Hautkrebs</button><button type="button" class="ub-karte" data-w="v">B · Mutation im Spermium, ein Kind entsteht</button><button type="button" class="ub-karte" data-w="k">C · Raucherin, Tumor in der Lunge</button><button type="button" class="ub-karte" data-w="v">D · Mutation in Eizelle, Welpe mit neuem Fell</button></div><div class="mu-ziele"><span class="ub-ziel" data-ok="k" tabindex="0" role="button" aria-label="Körperzelle: nicht vererbt" data-viele><b>Körperzelle: nicht vererbt</b></span><span class="ub-ziel" data-ok="v" tabindex="0" role="button" aria-label="Keimzelle: wird vererbt" data-viele><b>Keimzelle: wird vererbt</b></span></div><div class="ub-knoepfe"><button type="button" class="knopf voll ub-pruefen">Prüfen</button><button type="button" class="knopf ub-neu">Neu</button><span class="ub-stand" role="status"></span></div></div></div></div></section>
+<section class="pr-folie" aria-label="Daumen"><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle</span></p><h2>Daumen hoch oder runter</h2><p class="pr-tipp" style="margin:0 0 10px;font-size:22px">Daumen hoch heißt richtig, Daumen runter heißt falsch. Wer anders abstimmt als die Mehrheit, <b>begründet</b>. Dann wird angetippt.</p><div data-jn><div class="ub-aussage" data-a="nein"><p class="ub-satz">Wer als Kind oft Sonnenbrand hatte, vererbt Hautkrebs an seine Kinder.</p><p class="ub-jn"><button type="button" data-w="ja" aria-pressed="false">richtig</button><button type="button" data-w="nein" aria-pressed="false">falsch</button></p></div><div class="ub-aussage" data-a="ja"><p class="ub-satz">Die meisten Schäden an der DNA repariert die Zelle selbst.</p><p class="ub-jn"><button type="button" data-w="ja" aria-pressed="false">richtig</button><button type="button" data-w="nein" aria-pressed="false">falsch</button></p></div><div class="ub-aussage" data-a="nein"><p class="ub-satz">Man kann vorhersagen, welches Gen durch Tabakrauch verändert wird.</p><p class="ub-jn"><button type="button" data-w="ja" aria-pressed="false">richtig</button><button type="button" data-w="nein" aria-pressed="false">falsch</button></p></div><div class="ub-knoepfe"><button type="button" class="knopf voll ub-pruefen">Prüfen</button><button type="button" class="knopf ub-neu">Neu</button><button type="button" class="knopf ub-loesen">Lösung</button><span class="ub-stand" role="status"></span></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Sicherung" data-aufbau data-einfach><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle, auf den Zettel</span></p><h2>Warum meistens nichts passiert</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div class="mu-drei"><div class="pr-schritt" data-s="1"><h3>Reparatur</h3>Die Zelle repariert die meisten Schäden an der DNA. Die Mutationsrate ist gering.</div><div class="pr-schritt" data-s="2"><h3>Ort im Gen</h3>Viele Mutationen treffen keine wichtige Stelle. Das Protein bleibt gleich oder arbeitet weiter.</div><div class="pr-schritt" data-s="3"><h3>Welche Zelle?</h3>Körperzelle: betrifft nur diesen Menschen, manchmal Krebs. Keimzelle: wird vererbt.</div></div><div class="pr-schritt pr-merk" data-s="4"><b>Merksatz:</b> Mutagene wie UV-Strahlung und Tabakrauch machen Mutationen häufiger. Die meisten Schäden repariert die Zelle. Nur Mutationen in Keimzellen werden vererbt.</div><div class="pr-schritt" data-s="5" style="margin-top:16px"><p class="pr-auftrag"><span class="pr-nr">→</span><span><b>Übertrage</b> den Merksatz auf deinen Zettel.</span></p></div></section>
+<section class="pr-folie ge-dicht" aria-label="Transfer"><p class="pr-phase"><span>Transfer</span><button type="button" class="pr-zeit" data-min="10" aria-label="10 Minuten. Antippen startet die Uhr.">10 Min.</button><span class="pr-form">allein, zu zweit, alle</span></p><h2>Sichelzellen und Malaria</h2><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 400px"><div><div class="ge-text" style="font-size:19px"><p><b>M3</b> <b>Malaria</b> ist eine gefährliche Krankheit. Mücken übertragen die Erreger. Sie vermehren sich in den roten Blutzellen.</p><p>Das Sichelzell-Allel ist rezessiv. Menschen mit zwei Sichelzell-Allelen (aa) sind krank. Menschen mit einem Sichelzell-Allel (Aa) sind fast immer gesund. Sie erkranken viel seltener schwer an Malaria.</p></div><table class="pr-tab" style="font-size:19px;margin-top:8px"><tr><th>Gebiet</th><th>Malaria</th><th>mit einem Sichelzell-Allel (von 100)</th></tr><tr><td>Teile Afrikas südlich der Sahara</td><td>sehr häufig</td><td>10 bis 40</td></tr><tr><td>Nordeuropa</td><td>keine</td><td>fast 0</td></tr></table></div><div><div class="mu-foto"><img src="../../../bilder/muecke.webp" width="964" height="650" alt="Eine Anopheles-Mücke sticht in die Haut und saugt Blut." loading="lazy" decoding="async"></div><p class="pr-tipp">Anopheles-Mücke beim Stechen</p></div></div><p class="pr-nachweis ge-fest">Foto: fuzzyspider, CC BY 4.0, <a href="https://www.inaturalist.org/observations/108961487" rel="noopener">iNaturalist</a>, Ausschnitt · Werte gerundet nach WHO (2006), Bericht A59/9; Taylor u. a. (2012), Lancet Infectious Diseases 12</p><div style="height:10px"></div><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Stelle</b> eine Vermutung <b>auf</b>, warum das Sichelzell-Allel in Malaria-Gebieten so häufig ist.<span class="pr-niveau">●●○ G</span></span></p><p class="pr-tipp" style="margin:-4px 0 8px 40px">Tipp: Denk an die Wirkungskette zur Milch aus Stunde 7. 4 Min. allein, 3 Min. zu zweit, 3 Min. alle.</p><p class="pr-auftrag"><span class="pr-nr">4</span><span><b>Beurteile</b> die Aussage: „Die Sichelzell-Mutation ist immer schädlich.“<span class="pr-niveau">●●● H</span></span></p></section>
+<section class="pr-folie" aria-label="Reflexion"><p class="pr-phase"><span>Reflexion</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, auf den Zettel</span></p><h2>Zurück zu unserer Frage</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><p class="pr-auftrag"><span class="pr-nr">E</span><span><b>Vervollständige</b> den Satz auf deinem Zettel:<span class="pr-niveau">●●○ F</span></span></p><p class="pr-impuls">Viele Mutationen bleiben ohne Folgen, weil …</p><p class="pr-tipp">Gib deinen Zettel ab.</p><p class="pr-hilfe"><b>Hausaufgabe:</b> Buch S. 138, A3. <b>Begründe</b>, dass der Mukoviszidose ein autosomal-rezessiver Erbgang zugrunde liegt (Buch S. 137).</p></section>
 </div>
-</div>
-<div>
-<p class="shilfe" style="font-size:21px">Schreibe auf deinen <b>Zettel</b>. Oben stehen Name und Datum.</p>
-<div class="row" style="margin-top:12px"><button class="b lz" data-zeige type="button">Abgleich</button></div>
-<div class="lsg-box" style="margin-top:10px"><div class="gm-karte" style="font-size:20px">Protein: Valin statt Glutaminsäure, Hämoglobin verklebt. Zelle: rote Blutzellen sichelförmig und starr. Körper: Gefäße verstopft, Blutarmut, Schmerzen, Organschäden.</div></div>
-</div>
-</div>
-</section>
-
-<!-- 2 IMPULS -->
-<section class="slide dark" data-film data-folge>
-<p class="phase" data-ph="im">Impuls</p>
-<h1 class="k">Mutationen überall</h1>
-<span class="badge">2 Min. · Plenum</span>
-<div class="grid2" style="gap:24px;margin-top:6px">
-<div class="gm-karte">Jedes Baby hat etwa
-<span class="gm-zahl"><span data-zaehler data-bis="60" data-stellen="0" data-start="600" data-dauer="1600">60</span> neue Mutationen,</span>
-die seine Eltern nicht haben. Meistens merkt man davon nichts.</div>
-<div class="gm-karte">UV-Strahlung der Sonne verändert an jedem sonnigen Tag die DNA in deinen Hautzellen.<br><br>Wer als Kind oft Sonnenbrand hatte, bekommt häufiger <b>Hautkrebs</b>.</div>
-</div>
-<p class="lead" style="font-size:28px;color:var(--y);margin-top:16px">Murmelt 1 Minute mit eurem Nachbarn: Was überrascht euch?</p>
-<p class="gm-q">Neue Mutationen: Jónsson u. a. (2017), Nature 549. Sonnenbrand und Hautkrebs: Deutsche Krebshilfe, Ratgeber Hautkrebs.</p>
-</section>
-
-<!-- 3 FRAGENENTWICKLUNG -->
-<section class="slide" data-min="3">
-<p class="phase" data-ph="im">Fragenentwicklung</p>
-<h1 class="k">Welche Frage stellt sich euch?</h1>
-<span class="badge">3 Min. · Plenum</span>
-<div data-fragenfeld data-impulse="Was fällt euch auf?|Was passt hier nicht zusammen?|Was wollt ihr herausfinden?|Welche Frage stellt sich euch?"></div>
-</section>
-
-<!-- 4 ERARBEITUNG: Mutagene, Körper- oder Keimzelle -->
-<section class="slide" data-min="12">
-<p class="phase" data-ph="er">Erarbeitung</p>
-<h1 class="k">Wo passiert die Mutation?</h1>
-<span class="badge">12 Min. · allein, dann zu zweit</span>
-<div class="split" style="grid-template-columns:1fr 1.15fr;gap:20px">
-<div class="gm-txt" style="font-size:17px"><h3>M1 Was verändert die DNA?</h3>
-<p>Beim Kopieren der DNA entstehen manchmal zufällig Fehler. <b>Mutagene</b> machen diese Fehler häufiger: UV-Strahlung, radioaktive Strahlung, Tabakrauch, Formalin.</p>
-<p>Das <b>Reparatursystem</b> der Zelle erkennt die meisten Schäden und behebt sie. Deshalb mutieren nur wenige Zellen.</p>
-<p>Eine <b>Körperzelle</b> betrifft nur diesen Menschen. Manchmal teilt sie sich dann ohne Kontrolle: Krebs. Eine <b>Keimzelle</b> (Eizelle, Spermium) gibt die Mutation an das Kind weiter. Sie wird vererbt.</p></div>
-<div data-sortieren>
-<p class="task s" style="font-size:18px;margin-bottom:4px"><span class="snr">2</span><span>Erst AB Aufgabe 1. Dann <b>entscheide</b> für jeden Fall: Wird die Mutation vererbt? Danach <b>ordnet</b> eine Person am Board. Fertig? AB 2b.</span><i class="lvl">●○○ E</i></p>
-<div class="pool" style="min-height:60px;display:grid;grid-template-columns:1fr 1fr;gap:6px">
-<div class="ks" data-ziel="k"><span>A · Sonnenbrand, später Hautkrebs</span></div>
-<div class="ks" data-ziel="v"><span>B · Mutation im Spermium, ein Kind entsteht</span></div>
-<div class="ks" data-ziel="k"><span>C · Raucherin, Tumor in der Lunge</span></div>
-<div class="ks" data-ziel="v"><span>D · Mutation in Eizelle, Welpe mit neuem Fell</span></div>
-</div>
-<div class="zonen" style="grid-template-columns:1fr 1fr;margin-top:8px">
-<div class="zone" data-z="k" style="min-height:70px"><h3 style="font-size:19px">Körperzelle: nicht vererbt</h3><div class="inh"></div></div>
-<div class="zone" data-z="v" style="min-height:70px"><h3 style="font-size:19px">Keimzelle: wird vererbt</h3><div class="inh"></div></div>
-</div>
-<div class="ctl"><button class="b chk" type="button">Prüfen</button><button class="b sec rst" type="button">Neu</button><span class="fb"></span></div>
-</div>
-</div>
-</section>
-
-<!-- 5 SICHERUNG: Daumen -->
-<section class="slide" data-min="2">
-<p class="phase" data-ph="si">Sicherung</p>
-<h1 class="k">Daumen hoch oder runter</h1>
-<span class="badge">2 Min. · Plenum</span>
-<p class="lead s">Daumen hoch heißt richtig, Daumen runter heißt falsch. Wer anders abstimmt als die Mehrheit, <b>begründet</b>. Dann tippt die Lehrkraft an.</p>
-<div data-jn class="tn tn2"><table class="tab hoch"><thead><tr><th>Aussage</th><th style="text-align:center">richtig?</th></tr></thead><tbody>
-<tr><td>Wer als Kind oft Sonnenbrand hatte, vererbt Hautkrebs an seine Kinder.</td><td class="jn" data-a="nein"></td></tr>
-<tr><td>Die meisten Schäden an der DNA repariert die Zelle selbst.</td><td class="jn" data-a="ja"></td></tr>
-<tr><td>Man kann vorhersagen, welches Gen durch Tabakrauch verändert wird.</td><td class="jn" data-a="nein"></td></tr>
-</tbody></table><div class="ctl"><button class="b chk" type="button">Prüfen</button><button class="b sec rst" type="button">Neu</button><button class="b lsg" type="button">Lösung</button><span class="fb"></span></div></div>
-</section>
-
-<!-- 6 SICHERUNG: Merksatz -->
-<section class="slide" data-min="3" data-aufbau>
-<p class="phase" data-ph="si">Sicherung</p>
-<h1 class="k">Warum meistens nichts passiert</h1>
-<span class="badge">3 Min. · Plenum</span>
-<p class="tip" style="margin:-4px 0 10px;font-size:22px">Unsere Frage für heute: <b data-leitfrage></b></p>
-<div class="gm-kette" style="grid-template-columns:repeat(3,1fr)">
-<div data-s="1"><small>Reparatur</small>Die Zelle repariert die meisten Schäden an der DNA. Die Mutationsrate ist gering.</div>
-<div data-s="2"><small>Ort im Gen</small>Viele Mutationen treffen keine wichtige Stelle. Das Protein bleibt gleich oder arbeitet weiter.</div>
-<div data-s="3"><small>Welche Zelle?</small>Körperzelle: betrifft nur diesen Menschen, manchmal Krebs. Keimzelle: wird vererbt.</div>
-</div>
-<div class="merk" data-s="4" style="font-size:24px;margin-top:14px"><b>Merksatz:</b> Mutagene wie UV-Strahlung und Tabakrauch machen Mutationen häufiger. Die meisten Schäden repariert die Zelle. Nur Mutationen in Keimzellen werden vererbt.</div>
-<p class="shilfe" data-s="5" style="font-size:19px;margin-top:10px"><b>Übertrage</b> den Merksatz auf deinen Zettel.</p>
-</section>
-
-<!-- 7 TRANSFER: Malaria -->
-<section class="slide" data-min="10">
-<p class="phase" data-ph="er">Transfer</p>
-<h1 class="k">Sichelzellen und Malaria</h1>
-<span class="badge">10 Min. · allein, zu zweit, Plenum</span>
-<div class="split" style="grid-template-columns:1.25fr 1fr;gap:20px">
-<div>
-<div class="gm-txt" style="font-size:18px"><h3>M3 Sichelzellen und Malaria</h3>
-<p><b>Malaria</b> ist eine gefährliche Krankheit. Mücken übertragen die Erreger. Sie vermehren sich in den roten Blutzellen.</p>
-<p>Das Sichelzell-Allel ist rezessiv. Menschen mit zwei Sichelzell-Allelen (aa) sind krank. Menschen mit einem Sichelzell-Allel (Aa) sind fast immer gesund. Sie erkranken viel seltener schwer an Malaria.</p></div>
-<table class="gm-tab" style="margin-top:10px"><tr><th>Gebiet</th><th>Malaria</th><th>mit einem Sichelzell-Allel (von 100)</th></tr>
-<tr><td>Teile Afrikas südlich der Sahara</td><td>sehr häufig</td><td>10 bis 40</td></tr>
-<tr><td>Nordeuropa</td><td>keine</td><td>fast 0</td></tr></table>
-<p class="gm-q">Werte gerundet nach WHO (2006), Bericht A59/9; Taylor u. a. (2012), Lancet Infectious Diseases 12.</p>
-</div>
-<div>
-<p class="task s" style="font-size:21px"><span class="snr">3</span><span><b>Stelle</b> eine Vermutung <b>auf</b>, warum das Sichelzell-Allel in Malaria-Gebieten so häufig ist.</span><i class="lvl">●●○ G</i></p>
-<p class="shilfe" style="font-size:18px">Tipp: Denk an die Wirkungskette zur Milch aus Stunde 7. Think 4 Min., Pair 3 Min., Share 3 Min.</p>
-<p class="task s" style="font-size:21px"><span class="snr">4</span><span><b>Beurteile</b> die Aussage: „Die Sichelzell-Mutation ist immer schädlich.“</span><i class="lvl">●●● H</i></p>
-</div>
-</div>
-</section>
-
-<!-- 8 REFLEXION -->
-<section class="slide" data-min="3">
-<p class="phase" data-ph="re">Reflexion</p>
-<h1 class="k">Zurück zu unserer Frage</h1>
-<span class="badge">3 Min. · allein</span>
-<div class="gm-karte" style="font-size:24px;margin-bottom:14px"><b>Unsere Frage:</b> <span data-leitfrage>…</span></div>
-<p class="task big" style="font-size:25px"><span class="snr">E</span><span><b>Vervollständige</b> den Satz auf deinem Zettel: Viele Mutationen bleiben ohne Folgen, weil …</span><i class="lvl">●●○ F</i></p>
-<p class="lead s" style="margin-top:12px">Gib deinen Zettel ab. Hausaufgabe: Buch S. 138, A3. <b>Begründe</b>, dass der Mukoviszidose ein autosomal-rezessiver Erbgang zugrunde liegt (Buch S. 137).</p>
-</section>
-
-<div id="nummer"></div>
-<div id="nav"><i></i></div>
-<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
-</div>
-</div>
-
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../../assets/garden/praes.js" defer></script>
 <script type="application/json" id="lp-spiel-daten">
 {
  "titel": "Mutagene, Körper- und Keimzellen",
@@ -244,8 +126,8 @@ die seine Eltern nicht haben. Meistens merkt man davon nichts.</div>
  ]
 }
 </script>
-<script src="../../../../../../assets/js/stunde.js" defer></script>
-<script src="../../../../../../assets/js/impulsfilm.js" defer></script>
-<script src="../../../../../../assets/js/praesentation.js" defer></script>
+<script src="../../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../../assets/garden/praes-extra.js" defer></script>
+<script src="../../../../../../assets/garden/praes-ueben.js" defer></script>
 </body>
 </html>
