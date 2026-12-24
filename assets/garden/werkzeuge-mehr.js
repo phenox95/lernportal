@@ -364,14 +364,17 @@
       var rand = dk > 0 ? 360 : 0;
       return "M0 " + rand + " L" + pkt.join(" L") + " L720 " + rand + " Z";
     }
-    var orte = $("wt-orte");
+    var orte = $("wt-orte"), RE = [13, 4, "start"], LI = [-13, 4, "end"], OB = [0, -13, "middle"], UN = [0, 22, "middle"];
+    var NAMEN = [OB, LI, LI, RE, RE, UN, RE, UN, OB, RE, LI, OB, RE, RE, UN]; // Lage der Namen, Reihenfolge wie O
     O.forEach(function (o, i) {
       var g = el("g", { "class": "wt-ort", transform: "translate(" + x(o[2]).toFixed(1) + " " + y(o[3]).toFixed(1) + ")" });
-      g.appendChild(el("circle", { r: 9 })); g.appendChild(el("text", { y: 4 }, String(i + 1))); g.appendChild(el("title", {}, o[0])); orte.appendChild(g);
+      g.appendChild(el("circle", { r: 9 })); g.appendChild(el("text", { y: 4, "text-anchor": "middle" }, String(i + 1))); g.appendChild(el("title", {}, o[0]));
+      var n = NAMEN[i]; g.appendChild(el("text", { "class": "wt-name", x: n[0], y: n[1], "text-anchor": n[2] }, o[0])); orte.appendChild(g);
     });
     function zeichnen() {
       var t = zeitpunkt(), s = sonne(t), h = "";
       $("wt-nacht").setAttribute("d", nacht(s));
+      $("wt-sonne").setAttribute("transform", "translate(" + x(((s.lon + 540) % 360) - 180).toFixed(1) + " " + y(s.dekl).toFixed(1) + ")");
       O.forEach(function (o, i) {
         var u = new Intl.DateTimeFormat("de-DE", { timeZone: o[1], hour: "2-digit", minute: "2-digit" }).format(new Date(t));
         var tag = new Intl.DateTimeFormat("de-DE", { timeZone: o[1], weekday: "short", day: "2-digit", month: "2-digit" }).format(new Date(t));

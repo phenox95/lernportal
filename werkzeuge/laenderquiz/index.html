@@ -20,7 +20,7 @@
 .lab-portal{--dk:#0B4F3C;--g:#0F6E56;--mint:#E8F3EC;--y:#F4B400;--b:#1F6BA5;--ink:#1A2B24;--grey:#5B6A63;--bg:#fff}.lab-portal *{box-sizing:border-box}.lab-portal{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Andika,Verdana,system-ui,sans-serif}.lab-portal{max-width:980px;margin:0 auto;padding:20px 16px 60px}.lab-portal h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:.3em 0 .4em;color:var(--dk)}.lab-portal h2{font-size:24px;margin:1.4em 0 .4em;color:var(--dk)}.lab-portal .zurueck{display:inline-block;min-height:44px;padding:10px 0;color:var(--g);font-weight:700}.lab-portal .kasten{background:var(--mint);border-radius:14px;padding:14px 18px;margin:12px 0}.lab-portal .kasten.warn{border-left:6px solid var(--y)}.lab-portal button,.lab-portal .b{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:12px;border:0;background:var(--g);color:#fff;cursor:pointer}.lab-portal button.sek{background:transparent;color:var(--g);border:2px solid var(--g)}.lab-portal button:focus-visible,.lab-portal a:focus-visible,.lab-portal input:focus-visible,.lab-portal select:focus-visible{outline:3px solid var(--y);outline-offset:2px}.lab-portal .material{border:2px solid var(--g);border-radius:14px;padding:14px 18px;margin:12px 0}.lab-portal .quelle{font-size:14px;color:var(--grey)}
 @media (prefers-reduced-motion:reduce){.lab-portal *{animation:none!important;transition:none!important}}
 
-.lab-portal #kf{border:2px solid var(--g);border-radius:14px;background:#cfe6f2;overflow:hidden}.lab-portal svg{display:block;width:100%;height:auto;max-height:62vh;touch-action:manipulation}.lab-portal path{fill:#e9e3d0;stroke:#6b6b5a;stroke-width:.12;vector-effect:non-scaling-stroke;cursor:pointer}.lab-portal path:hover{fill:#f4dd9a}.lab-portal path.ok{fill:#2a9d8f!important}.lab-portal path.bad{fill:#e76f51!important}.lab-portal path.ziel{fill:#F4B400!important;stroke:#000;stroke-width:2}.lab-portal .leiste{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.lab-portal select{font:inherit;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--g);background:var(--bg);color:var(--ink)}.lab-portal #frage{font-size:26px;font-weight:700;margin:10px 0}.lab-portal #opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}.lab-portal #opt button{background:transparent;color:var(--ink);border:2px solid var(--g)}.lab-portal .erg{font-size:22px}
+.lab-portal #kf{border:2px solid var(--g);border-radius:14px;background:#c3dae6;overflow:hidden}.lab-portal svg{display:block;width:100%;height:auto;max-height:62vh;touch-action:manipulation}.lab-portal path{fill:#f3ecd2;stroke:#77765f;stroke-width:.9;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer}.lab-portal path.fern{fill:#dfe3d8;stroke:#b4bbae;cursor:default}.lab-portal #sv circle{fill:#fdfdf8;fill-opacity:.55;stroke:#33413a;stroke-width:1.4;vector-effect:non-scaling-stroke;cursor:pointer}@media (hover:hover){.lab-portal path:not(.fern):hover,.lab-portal #sv circle:hover{fill:#f4dd9a}}.lab-portal path.ok,.lab-portal #sv circle.ok{fill:#2a9d8f!important;fill-opacity:1}.lab-portal path.bad,.lab-portal #sv circle.bad{fill:#e76f51!important;fill-opacity:1}.lab-portal path.ziel,.lab-portal #sv circle.ziel{fill:#F4B400!important;fill-opacity:1;stroke:#000;stroke-width:2}.lab-portal #sv text{font-family:Andika,Verdana,sans-serif;font-weight:700;text-anchor:middle;fill:#111;stroke:#fdfdf8;stroke-linejoin:round;paint-order:stroke;pointer-events:none}.lq-klein{display:flex;align-items:center;min-height:44px}.lq-klein input{width:22px;height:22px;margin-right:8px}.lab-portal .leiste{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.lab-portal select{font:inherit;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--g);background:var(--bg);color:var(--ink)}.lab-portal #frage{font-size:26px;font-weight:700;margin:10px 0}.lab-portal #opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}.lab-portal #opt button{background:transparent;color:var(--ink);border:2px solid var(--g)}.lab-portal .erg{font-size:22px}
 
 </style>
 <link rel="stylesheet" href="../../assets/garden/labor-haut.css">
@@ -46,11 +46,12 @@
 <div class="lab-rahmen rahmen passt passt-werkzeug"><div class="lab-portal" data-fach="geo">
 <div class="passt-tisch">
 <div class="passt-vor">
-<div class="kasten"><b>Sich orientieren, Stufe D bis E:</b> Länder finden und benennen. Die Karte liegt auf dem Gerät (keine Kartenkacheln aus dem Internet). Tipp für DaZ: Der gesuchte Name erscheint auch in der Familiensprache. Kleine Staaten fehlen in dieser Karte.</div>
+<div class="kasten"><b>Sich orientieren, Stufe D bis E:</b> Länder finden und benennen. Die Karte liegt auf dem Gerät (keine Kartenkacheln aus dem Internet). Tipp für DaZ: Der gesuchte Name erscheint auch in der Familiensprache. Sehr kleine Staaten haben einen Kreis, damit du sie antippen kannst.</div>
 <div class="leiste">
  <label for="reg"><b>Gebiet</b></label><select id="reg"><option value="eu">Europa</option><option value="af">Afrika</option><option value="as">Asien</option><option value="am">Amerika</option><option value="welt">Welt</option></select>
  <label for="mod"><b>Aufgabe</b></label><select id="mod"><option value="klick">Land auf der Karte anklicken</option><option value="wahl">Markiertes Land benennen</option></select>
  <label for="spr"><b>Zusätzlich in</b></label><select id="spr"><option value="">nur Deutsch</option><option value="ar">Arabisch</option><option value="tr">Türkisch</option><option value="uk">Ukrainisch</option><option value="ru">Russisch</option><option value="pl">Polnisch</option><option value="fa">Persisch</option><option value="en">Englisch</option></select>
+ <label class="lq-klein" for="kl"><input type="checkbox" id="kl"> <b>Auch Kleinstaaten</b></label>
  <button type="button" id="go">Neues Spiel (10 Fragen)</button>
 </div>
 <p id="frage" aria-live="polite">Wähle Gebiet und Aufgabe, dann „Neues Spiel“.</p>
@@ -65,26 +66,31 @@
 <script>
 (function(){
  var REG={eu:{k:['Europe'],b:[-25,34,45,72],c:.62},af:{k:['Africa'],b:[-20,-36,53,38],c:.95},as:{k:['Asia'],b:[25,-12,150,78],c:.7},am:{k:['North America','South America'],b:[-170,-57,-30,75],c:.8},welt:{k:null,b:[-180,-60,180,85],c:.8}};
- var L=null,sv=document.getElementById('sv'),NS='http://www.w3.org/2000/svg',pfade=[],fragen,qi,punkte,ziel,reg;
+ var L=null,sv=document.getElementById('sv'),NS='http://www.w3.org/2000/svg',pfade=[],fragen,qi,punkte,ziel,reg,kreise=[],ein=1,schild=null;
  function $(i){return document.getElementById(i)}
- function bau(r){var R=REG[r],x0=R.b[0]*R.c,y0=-R.b[3],w=(R.b[2]-R.b[0])*R.c,h=R.b[3]-R.b[1];sv.setAttribute('viewBox',x0+' '+y0+' '+w+' '+h);sv.textContent='';pfade=[];
+ function bau(r){var R=REG[r],x0=R.b[0]*R.c,y0=-R.b[3],w=(R.b[2]-R.b[0])*R.c,h=R.b[3]-R.b[1];sv.setAttribute('viewBox',x0+' '+y0+' '+w+' '+h);sv.textContent='';pfade=[];kreise=[];ein=w/100;
   L.forEach(function(l,i){var inn=R.k?R.k.indexOf(l.k)>=0:true;var d='';l.r.forEach(function(ring){ring.forEach(function(p,j){d+=(j?'L':'M')+(p[0]*R.c).toFixed(2)+' '+(-p[1]).toFixed(2)});d+='Z'});
-   var p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.dataset.i=i;p.dataset.in=inn?1:0;if(!inn)p.style.opacity='.45';sv.appendChild(p);pfade[i]=p})}
+   var p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.dataset.i=i;p.dataset.in=inn?1:0;if(!inn)p.setAttribute('class','fern');sv.appendChild(p);pfade[i]=p});
+  L.forEach(function(l,i){if(!l.s||pfade[i].dataset.in!=='1')return;var a=0;l.r.forEach(function(r){for(var j=1;j<r.length;j++)a+=(r[j-1][0]*r[j][1]-r[j][0]*r[j-1][1])/2});if(Math.abs(a)*R.c>ein*ein*(r==='welt'?1.5:1))return;
+   var k=document.createElementNS(NS,'circle');k.setAttribute('cx',l.m[0]*R.c);k.setAttribute('cy',-l.m[1]);k.setAttribute('r',ein*1.1);k.dataset.i=i;k.dataset.in=1;sv.appendChild(k);kreise[i]=k});schild=null}
+ function malen(i,k){pfade[i].classList.add(k);if(kreise[i])kreise[i].classList.add(k)}
+ function beschriften(i){var l=L[i],R=REG[reg],b=R.b,t=document.createElementNS(NS,'text'),n=name(l,'de'),f=ein*3,halb=n.length*f*.29,x=l.m[0]*R.c,lx=b[0]*R.c,rx=b[2]*R.c;t.setAttribute('x',Math.max(lx+halb+ein,Math.min(rx-halb-ein,x)));t.setAttribute('y',Math.max(-b[3]+f*1.3,Math.min(-b[1]-f,-l.m[1]+(kreise[i]?-ein*2:f*.35))));t.setAttribute('font-size',f);t.setAttribute('stroke-width',f*.22);t.textContent=n;sv.appendChild(t);schild=t}
  function name(l,s){return l.n[s]||l.n.de}
  function frageText(l){var s=$('spr').value,t=name(l,'de');if(s&&l.n[s])t+=' · '+(s==='ar'||s==='fa'?'\u2067'+l.n[s]+'\u2069':l.n[s]);return t}
- function frag(){ziel=fragen[qi];[].forEach.call(sv.querySelectorAll('path'),function(p){p.classList.remove('ok','bad','ziel')});$('opt').textContent='';
+ function frag(){ziel=fragen[qi];[].forEach.call(sv.querySelectorAll('path,circle'),function(p){p.classList.remove('ok','bad','ziel')});if(schild){sv.removeChild(schild);schild=null}$('opt').textContent='';
   if($('mod').value==='klick'){$('frage').textContent='Frage '+(qi+1)+' von 10: Finde '+frageText(L[ziel]);$('frage').lang='de'}
-  else{pfade[ziel].classList.add('ziel');$('frage').textContent='Frage '+(qi+1)+' von 10: Wie heißt das markierte Land?';
-   var pool=L.map(function(_,i){return i}).filter(function(i){return i!==ziel&&pfade[i].dataset.in==='1'}).sort(function(){return Math.random()-.5}).slice(0,3).concat(ziel).sort(function(){return Math.random()-.5});
+  else{malen(ziel,'ziel');$('frage').textContent='Frage '+(qi+1)+' von 10: Wie heißt das markierte Land?';
+   var pool=L.map(function(_,i){return i}).filter(function(i){return i!==ziel&&spielbar(i)}).sort(function(){return Math.random()-.5}).slice(0,3).concat(ziel).sort(function(){return Math.random()-.5});
    pool.forEach(function(i){var b=document.createElement('button');b.type='button';b.textContent=name(L[i],'de');b.onclick=function(){antwort(i)};$('opt').appendChild(b)})}}
- function antwort(i){if(i===undefined)return;if(i===ziel){punkte++;pfade[ziel].classList.add('ok')}else{if($('mod').value==='klick')pfade[i].classList.add('bad');pfade[ziel].classList.add('ok')}
+ function spielbar(i){return L[i].s&&pfade[i].dataset.in==='1'&&(L[i].e>1500000||$('kl').checked)}
+ function antwort(i){if(i===undefined)return;if(i===ziel){punkte++;malen(ziel,'ok')}else{if($('mod').value==='klick')malen(i,'bad');malen(ziel,'ok')}beschriften(ziel);
   [].forEach.call($('opt').children,function(b){b.disabled=true});$('frage').textContent=(i===ziel?'Richtig: ':'Gesucht war: ')+name(L[ziel],'de');
-  setTimeout(function(){qi++;if(qi<fragen.length)frag();else{$('frage').textContent='Fertig.';$('opt').textContent='';$('erg').textContent=punkte+' von '+fragen.length+' richtig.'}},1100)}
- sv.addEventListener('click',function(e){if($('mod').value!=='klick'||!fragen||qi>=fragen.length||sv.querySelector('path.ok'))return;var p=e.target.closest('path');if(p&&p.dataset.in==='1')antwort(+p.dataset.i)});
- $('go').onclick=function(){if(!L)return;reg=$('reg').value;bau(reg);var R=REG[reg];var pool=L.map(function(_,i){return i}).filter(function(i){return pfade[i].dataset.in==='1'&&(L[i].e||0)>1500000});
+  setTimeout(function(){qi++;if(qi<fragen.length)frag();else{$('frage').textContent='Fertig.';$('opt').textContent='';$('erg').textContent=punkte+' von '+fragen.length+' richtig.'}},1800)}
+ sv.addEventListener('click',function(e){if($('mod').value!=='klick'||!fragen||qi>=fragen.length||sv.querySelector('path.ok'))return;var p=e.target.closest('path,circle');if(p&&p.dataset.in==='1')antwort(+p.dataset.i)});
+ $('go').onclick=function(){if(!L)return;reg=$('reg').value;bau(reg);var pool=L.map(function(_,i){return i}).filter(spielbar);
   fragen=pool.sort(function(){return Math.random()-.5}).slice(0,10);qi=0;punkte=0;$('erg').textContent='';frag()};
- $('reg').onchange=function(){if(L){bau($('reg').value);fragen=null;$('frage').textContent='Wähle die Aufgabe und starte ein neues Spiel.'}};
- fetch('../../daten/laender.json').then(function(r){return r.json()}).then(function(d){L=d.laender;bau('eu');$('quelle').textContent='Quelle: '+d.quelle}).catch(function(){$('frage').textContent='Die Kartendaten konnten nicht geladen werden (über einen Server öffnen).'});
+ $('reg').onchange=function(){if(L){reg=$('reg').value;bau($('reg').value);fragen=null;$('frage').textContent='Wähle die Aufgabe und starte ein neues Spiel.'}};
+ fetch('../../daten/laender.json').then(function(r){return r.json()}).then(function(d){L=d.laender;reg='eu';bau('eu');$('quelle').textContent='Quelle: '+d.quelle}).catch(function(){$('frage').textContent='Die Kartendaten konnten nicht geladen werden (über einen Server öffnen).'});
 })();
 </script>
 </div></div>

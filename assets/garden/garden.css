@@ -1369,7 +1369,7 @@ a.kachel:active { background: var(--color-paper-3); }
 .wz-g-karte svg { display: block; width: 100%; height: auto; cursor: pointer; }
 .eb-meer { fill: var(--color-paper-2); }
 .eb-land { fill: var(--color-paper-3); stroke: var(--color-figur-rand); stroke-width: 0.6; display: none; }
-.eb-platten { fill: none; stroke: var(--color-ink); stroke-width: 1.2; stroke-dasharray: 4 3; display: none; }
+.eb-platten { fill: none; stroke: var(--color-ink); stroke-width: 1.7; stroke-dasharray: 4 3; display: none; }
 #eb-karte[data-stufe="1"] .eb-land, #eb-karte[data-stufe="2"] .eb-land, #eb-karte[data-stufe="2"] .eb-platten { display: inline; }
 .eb-punkt { fill: var(--color-geo); fill-opacity: 0.75; }
 .eb-punkt.flach { fill: var(--color-bluete-2); fill-opacity: 0.9; stroke: var(--color-pollen); stroke-width: 0.6; }
@@ -1441,7 +1441,7 @@ a.kachel:active { background: var(--color-paper-3); }
 .rt-gyri { fill: none; stroke: var(--color-lm-muskel-rand); stroke-width: 1.5; stroke-linecap: round; opacity: 0.6; }
 .rt-knopf { fill: var(--color-paper-3); }
 .rt-marke circle { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 1.5; }
-.rt-marke text { font-family: var(--font-body); font-size: 13px; font-weight: 700; text-anchor: middle; fill: var(--color-ink); }
+.rt-marke text { font-family: var(--font-body); font-size: 13px; font-weight: 700; fill: var(--color-ink); }
 #rt-weg.sieht .rt-iris { fill: var(--color-accent); }
 #rt-weg.sieht .rt-auge .rt-haut { stroke: var(--color-accent); stroke-width: 3; }
 #rt-weg.lauf .rt-nerv { stroke: var(--color-accent); -webkit-animation: rt-lauf 420ms ease-out both; animation: rt-lauf 420ms ease-out both; }
@@ -1466,7 +1466,6 @@ a.kachel:active { background: var(--color-paper-3); }
 #eb-karte[data-stufe="0"] .eb-meer { fill: var(--color-paper-2); }
 .eb-netz { fill: none; stroke: var(--color-druck-papier); stroke-width: 0.6; opacity: 0.7; }
 .eb-aequator { fill: none; stroke: var(--color-ink); stroke-width: 1; opacity: 0.45; }
-.eb-land { fill: var(--color-paper); stroke: var(--color-wiese-dunkel); stroke-width: 0.5; }
 .eb-ring { fill: none; stroke: var(--color-ink); stroke-width: 2; }
 .eb-gross { vertical-align: middle; margin: 0 var(--space-xs); }
 @media (prefers-reduced-motion: reduce) { #rt-weg.lauf .rt-nerv { -webkit-animation: none; animation: none; } }
@@ -1700,13 +1699,15 @@ kbd { display: inline-block; min-width: 2.2rem; padding: 0.1rem 0.5rem; border: 
 .ma-strecke { stroke: var(--color-geo); stroke-width: 6; stroke-linecap: butt; }
 .ma-ergebnis { margin: var(--space-md) 0 0; font-size: 1.3rem; }
 
-.wt-zone { fill: var(--color-paper-2); } .wt-zone.b { fill: var(--color-paper-3); opacity: 0.55; }
-.wt-land { fill: var(--color-rule); stroke: var(--color-figur-rand); stroke-width: 0.5; }
-.wt-nacht { fill: #0A1A2E; fill-opacity: 0.42; }
+.wt-zone { fill: none; } .wt-zone.b { fill: var(--color-druck-papier); opacity: 0.22; }
+#wt-sonne circle { fill: var(--color-pollen); stroke: var(--color-ink); stroke-width: 1.2; } #wt-sonne path { fill: none; stroke: var(--color-ink); stroke-width: 1.8; }
+.wt-nacht { fill: #0A1A2E; fill-opacity: 0.58; }
 .wt-ort circle { fill: var(--color-druck-papier); stroke: var(--color-geo); stroke-width: 2.5; }
-.wt-ort text { font-family: var(--font-body); font-size: 10px; font-weight: 700; text-anchor: middle; fill: var(--color-ink); }
+.wt-ort text { font-family: var(--font-body); font-size: 10px; font-weight: 700; fill: var(--color-ink); }
 .wt-ort.nacht circle { fill: var(--color-geo); stroke: var(--color-druck-papier); }
 .wt-ort.nacht text { fill: var(--color-druck-papier); }
+.wt-ort .wt-name, .wt-ort.nacht .wt-name { font-size: 12px; fill: var(--color-ink); stroke: var(--color-druck-papier); stroke-width: 3; stroke-linejoin: round; paint-order: stroke; }
+@media (max-width: 40em) { .wt-ort .wt-name { display: none; } }
 .wt-nr { display: inline-block; min-width: 1.6rem; margin-right: var(--space-xs); padding: 0 0.25rem; background: var(--color-paper-2); text-align: center; font-size: var(--text-sm); }
 .wt-heim { background: var(--color-paper-2); }
 .wt-l-nacht { display: inline-block; width: 1.2rem; height: 0.9rem; margin-right: var(--space-xs); vertical-align: middle; background: #0A1A2E; opacity: 0.55; }

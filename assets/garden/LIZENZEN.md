@@ -66,3 +66,5 @@
 - Fresszelle in `bilder/zelle` (`tier-*`, `mikro-tier-*`, `fresszelle`): Datensatz jrc_macrophage-2 von [OpenOrganelle](https://openorganelle.janelia.org/), HHMI Janelia, COSEM Project Team, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), über registry.opendata.aws/janelia-cosem (abgerufen am 23.12.2026). Zugeschnitten, eingefärbt, teils neu berechnet.
 - `bilder/zelle/chloroplast.webp`: Tabakblatt, Kirk Czymmek u. a., Danforth Plant Science Center, [EMPIAR-11831](https://doi.org/10.6019/EMPIAR-11831), CC0. Zugeschnitten.
 - Pflanzenzelle in `bilder/zelle` (`pflanze-*`, `mikro-pflanze-*`): eigene Berechnung (`tools/zelle-modell/pflanze.py`).
+
+- `bilder/weltkarte-relief.jpg`: eigene Karte (Skript `tools/weltkarte-relief.py`). Höhen und Meerestiefen: Tilezen/Mapzen Terrain Tiles (ETOPO1, NOAA; GMTED2010 und SRTM, courtesy of the U.S. Geological Survey; weitere Quellen: github.com/tilezen/joerd, docs/attribution.md). Küsten: Natural Earth, gemeinfrei.
