@@ -118,3 +118,4 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 - `regen-winter`, `regen-sommer`: eigene Karten. Niederschlag und Wind: ERA5, Mittel 1990 bis 2019. Enthält veränderte Informationen des Copernicus Climate Change Service; weder die Europäische Kommission noch ECMWF haften für die Nutzung. Höhen wie oben.
 - `schnitt-*`: Ausschnitte aus dem eigenen Monsun-Modell (`tools/monsun-modell/`), Landfarben Sentinel-2, ESA WorldCover, CC BY 4.0.
 - Diagramme Mumbai, Cherrapunji, Kalkutta: eigene Zeichnungen, Werte gerundet nach GHCN-Daily, NOAA National Centers for Environmental Information.
+- Buchbilder in `monsun-indien/praesentation/bilder/` und `jangtse-hochwasser/bilder/`: Diercke Geographie 7/8, Westermann. Keine freie Lizenz, auf Wunsch von Felix im Portal, Seite steht am Bild.

@@ -9,7 +9,7 @@ import sys
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HIER, *[".."] * 4, "tools"))
 from praes_garden import Bilder, auftrag, bild, e, folie, kopfzeile, seite  # noqa: E402,F401
-from praes_uebung import DICHT, FRAGE, VORLESEN, aussagen, daten, karte, knoepfe, kurz, luecke, reiter, schreib, treffer, wahl, ziel, zwei  # noqa: E402,F401
+from praes_uebung import DICHT, FRAGE, VORLESEN, aussagen, buch, daten, karte, knoepfe, kurz, luecke, reiter, schreib, treffer, wahl, ziel, zwei  # noqa: E402,F401
 
 ORDNER = "geografie/klasse-7/risikoraeume/"
 PHASE = "Geografie, Klasse 7, Risikoräume"

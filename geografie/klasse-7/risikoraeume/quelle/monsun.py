@@ -19,6 +19,7 @@ STIL = """
 .lp-lesen-schmal .mo-zu .pr-tab th { padding: 4px; font-size: 17px; }
 .mo-satz { margin: 0 0 14px; font-size: 27px; line-height: 1.65; color: var(--color-ink); }
 .ub-dann { margin: 8px 0 0; font-size: 19px; line-height: 1.32; }
+.mo-pruef img { height: 270px; object-fit: cover; }
 .mo-wetter .ri-foto { height: 270px; overflow: hidden; }
 .mo-wetter .ri-foto img { height: 270px; object-fit: cover; }
 """
@@ -29,6 +30,11 @@ CHERRAPUNJI = [20, 50, 190, 640, 1380, 2820, 2420, 1760, 1090, 450, 60, 10]
 # Kalkutta (Alipore) IN024140300, ebenfalls GHCN-Daily, gerundet. Temperatur: Tagesmittel der letzten 10 Jahre
 KALKUTTA_T, KALKUTTA_N = [19, 23, 28, 30, 31, 30, 30, 29, 29, 28, 25, 21], [10, 30, 30, 50, 120, 290, 320, 330, 280, 130, 20, 0]
 GHCN = '<a href="https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily">GHCN-Daily</a>, NOAA'
+
+
+def buchbild(knopf, datei, w, h, alt, seite, dazu=""):
+    """Diercke-Abbildungen der Stunde Monsun in Indien, von Felix für das Portal freigegeben (01.12.2026)"""
+    return R.buch(knopf, bild("bilder/diercke-%s.webp" % datei, w, h, alt), "Bild: Diercke Geographie 7/8, %s, Westermann" % seite, dazu)
 
 
 def klimadiagramm():
@@ -53,7 +59,8 @@ def klimadiagramm():
 
 KLIMATIPP = R.zwei(klimadiagramm(), '<ol style="margin:0;padding-left:30px;font-size:20px;line-height:1.4"><li><b>Name und Höhe</b> der Station über dem Meer</li><li><b>Lage</b> im Gradnetz</li><li><b>Temperaturkurve</b> in Rot</li><li><b>Niederschlagssäulen</b> in Blau</li>'
                    '<li><b>Skala links:</b> Temperatur in °C</li><li><b>Skala rechts:</b> Niederschlag in mm. Über 100 mm ist sie gestaucht.</li><li><b>Monate</b> von Januar bis Dezember</li><li><b>Null-Linie:</b> 0 °C und 0 mm</li></ol>'
-                   + R.nachweis("Eigene Zeichnung, Werte gerundet. Daten: " + GHCN), "600px minmax(0,1fr)")
+                   + R.nachweis("Eigene Zeichnung, Werte gerundet. Daten: " + GHCN) +
+                   buchbild("Abbildung im Buch", "s26-m1-klimadiagramm-lesen", 1500, 765, "Buchabbildung: Aufbau eines Klimadiagramms am Beispiel Kalkutta mit Temperaturkurve, Niederschlagssäulen und zwei Skalen", "S. 26, M1"), "600px minmax(0,1fr)")
 
 
 def tafel(aufgaben, svg, unter, rechts, fragen=None, worte=None):
@@ -69,8 +76,14 @@ def donow(tipp=False):
     return folie("Do Now", kopfzeile("Do Now", 3, "allein, schriftlich"), "Diagramm lesen", R.reiter((("Diagramm", inhalt), ("Tipp: Klimadiagramm lesen", KLIMATIPP))) if tipp else inhalt, "ge-dicht")
 
 
-def impuls(minuten):
-    k = lambda s, f, alt, ort, zahl, t, q: '<div class="pr-schritt mo-wetter" data-s="%d">%s<div class="ri-meldung"><p class="ri-ort">%s</p><p class="ri-zahl">%s</p><p>%s</p><small>%s</small></div></div>' % (s, R.foto(f, alt), ort, zahl, t, q)
+def impuls(minuten, buch=False):
+    k = lambda s, f, alt, ort, zahl, t, q: '<div class="pr-schritt mo-wetter" data-s="%d">%s<div class="ri-meldung"><p class="ri-ort">%s</p><p class="ri-zahl">%s</p><p>%s</p><small>%s</small></div></div>' % (s, f if "<" in f else R.foto(f, alt), ort, zahl, t, q)
+    if buch:
+        b = lambda datei, w, h, alt: '<div class="ri-foto">%s</div>' % bild("bilder/diercke-%s.webp" % datei, w, h, alt)
+        return folie("Impuls", kopfzeile("Impuls", minuten, "alle"), "Dasselbe Land, zwei Gesichter", '<div class="pr-halb">' +
+                     k(1, b("s28-m1", 1400, 976, "Eine Marktstraße in Indien steht unter Wasser. Menschen waten durch das Wasser."), "", "Mumbai, Indien · Juli", "mehr als 600 mm", "Regen in einem Monat. Straßen stehen unter Wasser.", "Mittelwerte, gerundet. Zum Vergleich: In Berlin fallen im Juli etwa 70 mm.") +
+                     k(2, b("s28-m3-trocken", 1400, 665, "Eine Landschaft in Indien in der Trockenzeit. Der Boden ist braun und trocken."), "", "Mumbai, Indien · Januar", "weniger als 5 mm", "Regen in einem Monat. Der Boden ist trocken.", "Mittelwerte, gerundet.") + '</div>' +
+                     R.nachweis("Links: Regenzeit in Indien. Rechts: Trockenzeit in Indien. Bilder: Diercke Geographie 7/8, S. 28, M1 und M3 (Ausschnitt), Westermann"), "pr-dunkel ge-dicht", "data-aufbau data-einfach")
     return folie("Impuls", kopfzeile("Impuls", minuten, "alle"), "Dasselbe Land, zwei Gesichter", '<div class="pr-halb">' +
                  k(1, "indien-strasse", "Eine Straße in Neu-Delhi steht unter Wasser. Autos stehen im braunen Wasser.", "Mumbai, Indien · Juli", "mehr als 600 mm", "Regen in einem Monat. Straßen stehen unter Wasser.", "Mittelwerte, gerundet. Zum Vergleich: In Berlin fallen im Juli etwa 70 mm.") +
                  k(2, "indien-trocken", "Trockene Felder in Indien. Das Gras ist gelb, der Boden ist rissig und rot.", "Mumbai, Indien · Januar", "weniger als 5 mm", "Regen in einem Monat. Der Boden ist trocken.", "Mittelwerte, gerundet.") + '</div>' +
@@ -99,7 +112,8 @@ def karten():
     return ('<div class="mo-karten">' + k("winter", "Winter (Dezember bis Februar)", "Karte von Indien im Winter: Fast überall fallen nur 0 bis 60 mm. Die Pfeile zeigen vom Land zum Meer.") +
             k("sommer", "Sommer (Juni bis August)", "Karte von Indien im Sommer: Große Teile sind dunkelblau mit über 600 mm. Die Pfeile zeigen vom Meer zum Land.") +
             '<div><h3>Regen in 3 Monaten</h3><ul class="mo-leg">' + "".join('<li><i style="background:%s"></i>%s</li>' % x for x in (("#deeef0", "0 bis 60 mm"), ("#9ecde2", "60 bis 200 mm"), ("#4a92c2", "200 bis 600 mm"), ("#164686", "über 600 mm"))) +
-            '<li><svg width="56" height="30" viewBox="0 0 56 30" aria-hidden="true"><path d="M2 15H40M34 5L52 15L34 25Z" fill="#bc4a1e" stroke="#bc4a1e" stroke-width="5"/></svg>&nbsp;&nbsp;Wind</li></ul>' + R.nachweis(R.ERA5) + '</div></div>')
+            '<li><svg width="56" height="30" viewBox="0 0 56 30" aria-hidden="true"><path d="M2 15H40M34 5L52 15L34 25Z" fill="#bc4a1e" stroke="#bc4a1e" stroke-width="5"/></svg>&nbsp;&nbsp;Wind</li></ul>' + R.nachweis(R.ERA5) +
+            buchbild("M2 im Buch", "s28-m2-niederschlag", 1384, 575, "Buchabbildung: zwei Karten von Indien. Im Winter fallen fast überall nur 0 bis 60 mm, die Pfeile zeigen vom Land zum Meer. Im Sommer fallen in großen Teilen über 600 mm, die Pfeile zeigen vom Meer zum Land.", "S. 28, M2") + '</div></div>')
 
 
 def text(minuten, phase, eins, zwei_, mit_karten=False):
@@ -128,10 +142,12 @@ def vergleich(minuten, phase, tabelle, schnitt_=False):
     inhalt = ('<div data-ablegen class="mo-zu">' + auftrag(1, "<b>Ordne</b> die Aussagen zu. <b>Verbessere</b> danach deine Tabelle %s." % tabelle, "●●○ E") + '<div class="ub-vorrat">' +
               "".join(R.karte(t) for t in ("Tief", "vom Meer zum Land", "kaum Regen", "feucht", "Hoch", "vom Land zum Meer", "viel Regen", "trocken")) + '</div><table class="pr-tab"><thead><tr><th style="width:280px"></th><th>Sommermonsun</th><th>Wintermonsun</th></tr></thead><tbody>' +
               "".join('<tr><th>%s</th><td>%s</td><td>%s</td></tr>' % (n, R.ziel(a, n + " Sommermonsun"), R.ziel(b, n + " Wintermonsun")) for n, a, b in paare) + '</tbody></table>' + R.knoepfe(True) + '</div>')
-    bilder = ('<div class="pr-halb">' + "".join('<div><h3 style="margin:0 0 8px;font-size:24px">%s</h3><div class="ri-foto">%s</div><p class="pr-tipp">%s</p></div>' % (t, bild(R.B + "schnitt-%s.webp" % n, 1440, 810, alt), u) for n, t, alt, u in (
-        ("regen", "Juni bis September", "Wind weht vom Meer zum Land, Wolken und Regen am Gebirge", "Der Wind weht vom Meer zum Land. Am Gebirge steigt die Luft auf."),
+    bilder = ('<div class="pr-halb">' + "".join('<div><h3 style="margin:0 0 8px;font-size:24px">%s</h3><div class="ri-foto mo-pruef">%s</div><p class="pr-tipp">%s</p></div>' % (t, bild(R.B + "schnitt-%s.webp" % n, 1440, 810, alt), u) for n, t, alt, u in (
+        ("regen", "Juni bis September", "Wind weht vom Meer zum Land, Wolken und Regen am Gebirge", "Der Wind weht vom Meer zum Land. Am Gebirge regnet es."),
         ("winter", "November bis Februar", "Wind weht vom Land zum Meer, fast keine Wolken", "Der Wind weht vom Land zum Meer. Es gibt kaum Wolken."))) + '</div>' +
-        auftrag(2, "<b>Überprüfe</b> deine Zuordnung mit den Bildern. Achte auf die Pfeile und die Wolken.", "●●○ E") + R.nachweis(R.MONSUNBILD))
+        auftrag(2, "<b>Überprüfe</b> deine Zuordnung mit den Bildern. Achte auf die Pfeile und die Wolken.", "●●○ E") + R.nachweis(R.MONSUNBILD) +
+        buchbild("Schnitt aus dem Buch", "s29-m4-schnitt", 1400, 766, "Buchabbildung: Schnitt durch Indien vom Indischen Ozean bis zum Himalaya. Oben Juni bis Oktober mit Pfeilen vom Meer zum Land, Wolken und Regen. Unten die Zeit des Wintermonsuns mit Pfeilen vom Land zum Meer.", "S. 29, M4",
+                 auftrag(2, "<b>Überprüfe</b> deine Zuordnung mit dem Schnitt. Achte auf die Pfeile und die Wolken.", "●●○ E")))
     return folie("Vergleich", kopfzeile(phase + ", Vergleich", minuten, "zu zweit, selbst prüfen"), "Sommer- und Wintermonsun", R.reiter((("Zuordnen", inhalt), ("Bilder zum Prüfen", bilder))) if schnitt_ else inhalt, "ge-dicht")
 
 
@@ -152,7 +168,8 @@ def diagramm(minuten, form, fertig=BAUER, extra=False):
     if extra:
         cherra = R.saeulen(CHERRAPUNJI, 3000, 500, "Säulendiagramm Cherrapunji: Von Mai bis September fallen jeden Monat über 1000 mm, im Juni und Juli über 2000 mm.", 600, 400)
         inhalt = R.reiter((("Mumbai", inhalt), ("M3 Cherrapunji", tafel(auftrag("c", "<b>Vergleiche</b> Cherrapunji mit Mumbai. <b>Erkläre</b> den Unterschied mit der Lage am Gebirge (Karte M2).", "●●● F") +
-            '<p class="ge-text">Cherrapunji liegt in Indien, 1313 m über dem Meer. Im Jahr fallen dort fast 11&nbsp;000&nbsp;mm Niederschlag.</p><p class="pr-tipp">Achte auf die Skala: Sie geht bis 3000 mm, in Mumbai nur bis 900 mm.</p>', cherra, R.nachweis("Eigene Zeichnung, Mittelwerte auf 10 mm gerundet. Daten: " + GHCN), "")), ("Tipp: Klimadiagramm lesen", KLIMATIPP)))
+            '<p class="ge-text">Cherrapunji liegt in Indien, 1313 m über dem Meer. Im Jahr fallen dort fast 11&nbsp;000&nbsp;mm Niederschlag.</p><p class="pr-tipp">Achte auf die Skala: Sie geht bis 3000 mm, in Mumbai nur bis 900 mm.</p>' +
+            buchbild("M3 im Buch", "s29-m5-cherrapunji", 447, 640, "Buchabbildung: Klimadiagramm Cherrapunji, Indien, 1313 m über dem Meer. Jahresniederschlag fast 11 000 mm.", "S. 29, M5"), cherra, R.nachweis("Eigene Zeichnung, Mittelwerte auf 10 mm gerundet. Daten: " + GHCN), "")), ("Tipp: Klimadiagramm lesen", KLIMATIPP)))
     return folie("Diagramm", kopfzeile("Transfer, Klimadiagramm Mumbai", minuten, form), "Der Monsun im Diagramm", inhalt, "ge-dicht")
 
 

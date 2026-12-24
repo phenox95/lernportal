@@ -119,6 +119,19 @@
 [data-teil] { opacity: 0; -webkit-transition: opacity .3s; transition: opacity .3s; }
 [data-teil].an { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .ub-diagramm .sa-kurve, .ub-treffer img[data-b], [data-teil] { -webkit-transition: none; transition: none; } .ub-diagramm .sa-wort { -webkit-animation: none; animation: none; } }
+/* Abbildung aus dem Schulbuch: Knopf, öffnet über der ganzen Folie */
+.ub-buch { margin: 10px 0 0; }
+.ub-buch summary { display: inline-block; padding: 8px 16px; border: 2px solid var(--color-ink); font-size: 20px; font-weight: 700; cursor: pointer; list-style: none; }
+.ub-buch summary::-webkit-details-marker { display: none; }
+.pr-dunkel .ub-buch summary { border-color: var(--color-tinte-ink); color: var(--color-tinte-kopf); }
+.ub-buch-flaeche { position: absolute; z-index: 6; left: 0; right: 0; top: 0; bottom: 0; box-sizing: border-box; padding: 26px 96px 20px 72px; background: var(--color-paper); color: var(--color-ink); }
+.ub-buch-kopf { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; -webkit-align-items: center; align-items: center; margin: 0 0 12px; font-size: 26px; }
+.ub-buch-kopf .knopf { font-size: 21px; }
+.ub-buch-bild { text-align: center; }
+.ub-buch-bild img { display: inline-block; max-width: 100%; max-height: 500px; width: auto; height: auto; background: #fff; }
+.ub-buch-flaeche .pr-auftrag { margin: 10px 0 0; }
+.ub-buch-quelle { margin: 8px 0 0; font-size: 15px; }
+html.lp-lesen .ub-buch-flaeche { position: static; padding: 14px 0; }
 /* Leseansicht am Handy: Lücken bleiben sichtbar, Knopfreihen brechen um, kleine Raster und Tabellen behalten ihre Spalten */
 html.lp-lesen-schmal .pr-folie .ub-luecke[contenteditable] { min-width: 120px !important; }
 html.lp-lesen-schmal .pr-folie .ub-knoepfe { -webkit-flex-wrap: wrap; flex-wrap: wrap; }

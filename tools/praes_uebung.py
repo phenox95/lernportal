@@ -66,6 +66,12 @@ def kurz(html, knopf="Abgleich"):
     return '<details class="pr-loesung ub-kurz"><summary>%s</summary><p>%s</p></details>' % (e(knopf), html)
 
 
+def buch(knopf, img, quelle, dazu=""):
+    """Abbildung aus dem Schulbuch als Knopf. Ein Tipp öffnet sie über der Folie. img: <img>-Tag, dazu: Auftrag unter dem Bild."""
+    return ('<details class="ub-buch"><summary>%s</summary><div class="ub-buch-flaeche" role="dialog" aria-label="%s"><div class="ub-buch-kopf"><b>%s</b><button type="button" class="knopf ub-buch-zu">Schließen</button></div>'
+            '<div class="ub-buch-bild">%s</div>%s<p class="ub-buch-quelle">%s</p></div></details>' % (e(knopf), e(knopf), e(knopf), img, dazu, quelle))
+
+
 def daten(liste):
     """Liste oder Wörterbuch als Wert für ein data-Attribut"""
     return e(json.dumps(liste, ensure_ascii=False, separators=(",", ":")))

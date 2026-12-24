@@ -10,7 +10,7 @@ from praes_garden import titel  # noqa: E402
 
 FOLIEN = [
     titel(R.PHASE, "Monsun in Indien", "Dasselbe Land, zwei Gesichter", R.FOTOS.figur("indien-reis", "Grüne Reisfelder vor Bergen in Westindien. Der Himmel ist voller Wolken.", "", "pr-titel-foto")),
-    M.donow(tipp=True), M.impuls(2), M.fragen(3), M.placemat(),
+    M.donow(tipp=True), M.impuls(2, buch=True), M.fragen(3), M.placemat(),
     M.text(6, "Erarbeitung 2", "<b>Lies</b> M1. <b>Markiere</b> je Absatz zwei Schlüsselwörter.", "<b>Vergleiche</b> Sommer- und Wintermonsun in der Tabelle. Nutze M1 und die Karten in M2.", True),
     M.schnitt(5, "Erarbeitung 3"), M.vergleich(5, "Sicherung 1", "von eben", True), M.merksatz(3, "Sicherung 2"), M.diagramm(6, "allein, dann zu zweit", extra=True), M.schluss(M.VERMUTE, "Exit-Ticket"),
 ]

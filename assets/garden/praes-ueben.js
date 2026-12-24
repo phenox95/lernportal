@@ -218,6 +218,18 @@
     knopf(sp, ".ub-tipp", function () { if (n < T.length) punkt(T[n++], " tipp"); if (n >= T.length) this.disabled = true; });
   });
 
+/* Abbildung aus dem Schulbuch: Schließen-Knopf, Esc und Folienwechsel schließen */
+  function buchZu(d) { d.open = false; d.querySelector("summary").focus(); }
+  alle(".ub-buch").forEach(function (d) {
+    d.querySelector(".ub-buch-zu").addEventListener("click", function () { buchZu(d); });
+    d.addEventListener("toggle", function () { if (d.open) d.querySelector(".ub-buch-zu").focus(); });
+  });
+  document.addEventListener("keydown", function (e) {
+    var d = document.querySelector(".ub-buch[open]"); if (!d) return;
+    if (e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); buchZu(d); }
+    else if (/^(Arrow|Page)/.test(e.key)) d.open = false;
+  }, true);
+
   alle("[data-zaehlen]").forEach(function (root) {
     var art = root.getAttribute("data-zaehlen"), Z = alle(".ub-zahl", root), N = Z.map(function () { return 0; }), folge = [];
     function mal(k) {

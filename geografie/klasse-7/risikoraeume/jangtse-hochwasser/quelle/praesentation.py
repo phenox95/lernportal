@@ -25,6 +25,7 @@ STIL = """
 .ja-stimmen .ri-foto img { height: 290px; object-fit: cover; object-position: 50% 100%; }
 .ri-tab .pr-tab { table-layout: fixed; }
 .ja-zitat { margin: 0; padding: 22px 26px; background: rgba(255, 255, 255, .09); font: 500 32px/1.3 var(--font-display, serif); color: var(--color-tinte-kopf); }
+.ja-strasse img { height: 450px; object-fit: cover; object-position: 50% 40%; }
 .ja-wirkung { margin: 0 0 22px; padding: 0; list-style: none; }
 .ja-wirkung .pr-schritt { margin: 0 0 30px !important; }
 .ja-wirkung .pr-schritt > div { position: relative; padding: 14px 20px; background: var(--color-paper-2); font-size: 25px; line-height: 1.3; }
@@ -41,6 +42,11 @@ STIL = """
 """
 
 ORTE = {"Chongqing": (106.55, 29.56, "end", -20, 54), "Drei-Schluchten-Damm": (111.0, 30.82, "end", 50, -28), "Wuhan": (114.3, 30.6, "start", -8, -26), "Nanjing": (118.8, 32.06, "end", -20, -18), "Shanghai": (121.47, 31.23, "start", 22, 14), "Nanchang": (115.88, 28.68, "start", 22, 26), "Changsha": (112.94, 28.23, "end", -20, 30)}
+
+
+def buchbild(datei, w, h, alt, cls=""):
+    """Diercke-Abbildungen der Stunde, von Felix für das Portal freigegeben"""
+    return '<div class="ri-foto %s">%s</div>' % (cls, R.bild("../bilder/%s.jpg" % datei, w, h, alt))
 
 
 def kartennamen():
@@ -82,13 +88,13 @@ FOLIEN = [
           '<p class="ja-kette">Sommer → Südwestmonsun → feuchte Luft vom %s → steigt am %s auf → %s</p>' % tuple(R.luecke("Lücke %d" % i, 190) for i in (1, 2, 3)) + '<p class="pr-hilfe"><b>Wortspeicher:</b> Meer · Gebirge · Regen</p>' +
           R.kurz("Sommer → Südwestmonsun → feuchte Luft vom <b>Meer</b> → steigt am <b>Gebirge</b> auf → <b>Regen</b>", "Lösung zeigen")),
 
-    folie("Impuls", kopfzeile("Teil 1, Impuls", 2, "alle"), "Eine Straße in China", R.zwei('<div class="pr-schritt" data-s="1">' + R.foto("china-altstadt", "Eine überflutete Straße in einer chinesischen Altstadt. Braunes Wasser steht zwischen den Häusern, eine Person schiebt ein Rad hindurch.") + R.nachweis("Straße in Linhai, August 2019. " + R.FOTOS.nachweis("china-altstadt")) + '</div>',
+    folie("Impuls", kopfzeile("Teil 1, Impuls", 2, "alle"), "Eine Straße in China", R.zwei('<div class="pr-schritt" data-s="1">' + buchbild("hochwasser-strasse", 1045, 1100, "Eine überflutete Straße in Südwestchina. Das braune Wasser steht hoch, kleine Boote fahren zwischen den Häusern.", "ja-strasse") + R.nachweis("Südwestchina. Foto: Diercke Geographie 7/8, S. 32, M1 (Ausschnitt), Westermann") + '</div>',
           '<div class="ri-meldung pr-schritt" data-s="2"><p class="ri-ort">China · Juni 2010</p><p class="ri-zahl">mehr als 10 Millionen</p><p>Menschen sind von einem Hochwasser betroffen. Viele Flüsse treten über die Ufer.</p><small>Nach Spiegel, 20.06.2010 (Schulbuch Diercke, S. 33).</small></div>', "600px minmax(0,1fr)"), "pr-dunkel ge-dicht", "data-aufbau data-einfach"),
 
     fragenfeld(3, R.IMPULSE),
 
     folie("Karte", kopfzeile("Teil 1, Orientierung", 6, "zu zweit"), "Wo liegt der Jangtse?", auftrag(1, "<b>Lokalisiere</b> die Orte in der Karte. <b>Tippe</b> auf die Stelle, die gefragt ist.", "●○○ D") +
-          R.treffer([R.kartenbild("jangtse", "Reliefkarte von China mit dem Jangtse vom Hochland von Tibet bis zum Pazifischen Ozean")], QUIZ, True, kartennamen(), R.nachweis(R.RELIEF), "Nächste Frage", breit=750), "ge-dicht"),
+          R.treffer([R.kartenbild("jangtse", "Reliefkarte von China mit dem Jangtse vom Hochland von Tibet bis zum Pazifischen Ozean")], QUIZ, True, kartennamen(), R.nachweis(R.RELIEF) + R.buch("Karte im Buch", R.bild("../bilder/karte-jangtse.jpg", 1100, 845, "Buchabbildung: Karte vom Jangtse mit Städten und Drei-Schluchten-Damm"), "Karte: Diercke Geographie 7/8, S. 32, M2, Westermann"), "Nächste Frage", breit=750), "ge-dicht"),
 
     folie("Diagramm", kopfzeile("Teil 1, Erarbeitung 1, Diagramm", 4, "allein"), "Wohin fließt der Regen?", '<div data-saeulen>' + R.zwei(ABFLUSS + '<p class="pr-tipp">Direkter Abfluss von 100 Litern Regenwasser in Bäche und Flüsse. Tippe eine Säule an, dann steht ihr Wert dran. Eigene Darstellung, Werte aus dem Schulbuch (Diercke, S. 33, M6) abgelesen und gerundet.</p>',
           auftrag(3, "<b>Vergleiche</b>, wie viel Regenwasser bei dichtem Wald und bei versiegelten Flächen direkt abfließt.", "●●○ E") + R.schreib("Antwort", "Antwort", 150) +
@@ -120,7 +126,7 @@ FOLIEN = [
 
     folie("Folgen", kopfzeile("Teil 2, Erarbeitung 1, Text auswerten", 10, "allein, dann zu zweit"), "Was richtet das Hochwasser an?", R.zwei(
           '<div class="ge-text"><h3>M4 Folgen</h3><p>Im Juni 2010 regnet es in China tagelang sehr stark. Dutzende Flüsse treten über die Ufer. Staudämme brechen. Es gibt Erdrutsche. Straßen werden beschädigt und der Strom fällt aus. Tausende Häuser werden zerstört.</p>'
-          '<p>Mehr als 10 Millionen Menschen sind betroffen. Über 500 000 Hektar Ackerland werden zerstört. Der Schaden beträgt mehr als 14 Milliarden Yuan (1,65 Milliarden Euro).</p></div><p class="pr-tipp">Nach Spiegel, 20.06.2010 (Schulbuch Diercke, S. 33, M5), vereinfacht. Du darfst dir M4 vorlesen lassen.</p>',
+          '<p>Mehr als 10 Millionen Menschen sind betroffen. Über 500 000 Hektar Ackerland werden zerstört. Der Schaden beträgt mehr als 14 Milliarden Yuan (1,65 Milliarden Euro).</p></div><p class="pr-tipp">Nach Spiegel, 20.06.2010 (Schulbuch Diercke, S. 33, M5), vereinfacht. Du darfst dir M4 vorlesen lassen.</p>' + R.buch("Foto im Buch", R.bild("../bilder/zerstoerte-haeuser.jpg", 1100, 1033, "Zerstörte Häuser an einem Flussufer, vor den Häusern liegen Steine und Geröll."), "Foto: Diercke Geographie 7/8, S. 33, M3, Westermann"),
           auftrag(6, "<b>Lies</b> M4 und <b>nenne</b> je zwei Folgen für Menschen, Landwirtschaft und Stadt.", "●○○ D") + felder(("Menschen", "Landwirtschaft", "Stadt"), 2) + '<p class="pr-hilfe"><b>Wortspeicher:</b> Ern-te-aus-fall · Not-un-ter-kunft · Über-schwem-mung</p>', "minmax(0,1fr) 600px"), "ge-dicht"),
 
     folie("Wirkungskette", kopfzeile("Teil 2, Erarbeitung 2, Wirkungskette", 10, "zu zweit"), "Von der Ursache zur Folge", '<div class="ja-wirkung">' + "".join('<div class="pr-schritt" data-s="%d"><div><b>%d</b> &nbsp;%s</div></div>' % (i + 1, i + 1, t) for i, t in enumerate(
