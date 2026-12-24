@@ -21,7 +21,7 @@ BEGRIFFE = (("Einzeller", "Lebewesen, das nur aus einer einzigen Zelle besteht")
 ZEIT = (("1665", "Hooke", R.FOTOS.img("kork-hooke", "Zeichnung von Kork unter dem Mikroskop, viele kleine Kammern"), "Er untersucht Korkrinde mit einem %s-fach vergrößernden Mikroskop. Er nennt die kastenförmigen Strukturen „cells“ („Zellen“)." % R.luecke("Vergrößerung", 50)),
         ("ab 1674", "Leeuwenhoek", R.FOTOS.img("pantoffeltier", "Pantoffeltierchen unter dem Mikroskop"), "Er baut ein Mikroskop mit 200-facher Vergrößerung. Er entdeckt winzige Lebewesen im Wassertropfen: Einzeller."),
         ("1838", "Schleiden", R.FOTOS.img("wasserpest", "Zellen der Wasserpest mit grünen Chloroplasten"), "Er findet heraus: Pflanzen bestehen aus Zellen."),
-        ("1839", "Schwann", bild(R.GARDEN + "zelle/mikro-tier-3.webp", 900, 900, "Eine Tierzelle im Elektronenmikroskop"), "Er findet heraus: Auch Tiere bestehen aus Zellen. Beide begründen die Zelltheorie."))
+        ("1839", "Schwann", bild("../../bilder/modell-tierzelle.webp", 900, 900, "Eine Tierzelle im Elektronenmikroskop"), "Er findet heraus: Auch Tiere bestehen aus Zellen. Beide begründen die Zelltheorie."))
 
 FOLIEN = [
     titel(R.PHASE, "Entdeckung der Zelle", "Ein Blick, den vorher niemand hatte", R.FOTOS.figur("mikroskop-hooke", "Alte Zeichnung eines Mikroskops mit Öllampe und Glaskugel", "Mikroskop, gezeichnet 1665.", "pr-titel-foto")).replace("Foto: Robert", "Zeichnung: Robert").replace("<h1>", '<h1 style="font-size:84px">'),
@@ -41,7 +41,7 @@ FOLIEN = [
 
     folie("Zellvergleich", kopfzeile("Erarbeitung, Zellvergleich", 0, "zu zweit, Arbeitsblatt"), "Pflanzenzellen und Tierzellen", R.zwei(auftrag(3, "<b>Vergleiche</b> mit M1 Pflanzenzellen und Tierzellen: Was ist ähnlich, was unterscheidet sich?", "●●○ E") + '<div class="ez-spalten ub-raster-2"><div><p class="pr-tipp"><b>Gemeinsamkeiten</b></p>%s</div><div><p class="pr-tipp"><b>Unterschiede</b></p>%s</div></div>' % (R.schreib("Gemeinsamkeiten", "hier eintippen", 150), R.schreib("Unterschiede", "hier eintippen", 150)) +
           '<div style="height:16px"></div>' + auftrag(4, "<b>Begründe</b>, warum Schleiden und Schwann die Zelle als „Grundbaustein aller Lebewesen“ bezeichneten.", "●●○ E–F"),
-          R.foto("wasserpest", "Zellen der Wasserpest: Kästchen mit Zellwänden und vielen grünen Chloroplasten", "Pflanzenzellen (Wasserpest)", "width:270px;margin-bottom:12px") + R.frei(bild(R.GARDEN + "zelle/mikro-tier-3.webp", 900, 900, "Eine Tierzelle im Elektronenmikroskop: unregelmäßige Form ohne Zellwand"), "Tierzelle", "width:180px") , "minmax(0,1fr) 300px") + R.nachweis("wasserpest", R.TIERZELLE), "ge-dicht"),
+          R.foto("wasserpest", "Zellen der Wasserpest: Kästchen mit Zellwänden und vielen grünen Chloroplasten", "Pflanzenzellen (Wasserpest)", "width:270px;margin-bottom:12px") + R.frei(bild("../../bilder/modell-tierzelle.webp", 900, 900, "Eine Tierzelle im Elektronenmikroskop: unregelmäßige Form ohne Zellwand"), "Tierzelle", "width:180px") , "minmax(0,1fr) 300px") + R.nachweis("wasserpest", R.TIERZELLE), "ge-dicht"),
 
     R.merksatz(4, "allein, dann am Board", "Die Zelle ist der {Grundbaustein} aller Lebewesen. Entdeckt wurde sie erst mit dem {Mikroskop}, zuerst von {Hooke}. {Schleiden} und {Schwann} stellten später die Zelltheorie auf.", ("Mikroskop", "Schwann", "Fernrohr", "Grundbaustein", "Hooke", "Mendel", "Schleiden"), vorn=R.FRAGE, niveau="●○○ D").replace('data-ok="Schleiden"', 'data-ok="Schleiden|Schwann"').replace('data-ok="Schwann"', 'data-ok="Schwann|Schleiden"'),
 

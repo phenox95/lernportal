@@ -25,7 +25,7 @@ FABRIK = R.FOTOS.img("fabrik", "Eine Fabrik mit Schornsteinen, Hallen, Leitungen
 WERKE = (("Die Steuerzentrale steuert alles.", "Zellkern"), ("Das Kraftwerk liefert Energie.", "Mitochondrium"), ("Das Lager speichert Vorräte.", "Vakuole"), ("Die Außenwand gibt Halt.", "Zellwand"), ("Das Tor lässt etwas herein oder nicht.", "Zellmembran"), ("Die Anlage stellt Zucker her.", "Chloroplast"))
 LAGEN = (("Du willst wissen, wie eine Zelle wirklich aussieht.", "1, das ist A: Mikroskopbild"), ("Du willst alle Bestandteile mit ihren Namen lernen.", "2, das ist B: Schema"), ("Du willst dir merken, wozu der Zellkern da ist.", "3, das ist C: Fabrik"), ("Du willst wissen, wie schnell die Zelle wächst.", "Faust: Keine Darstellung zeigt das."))
 TAB = (("Schema", "alle Bestandteile klar und beschriftet", "Größe, Farbe, Raum, Bewegung"), ("Mikroskopbild", "echte Form und Aufbau", "Aufgaben, viele Bestandteile schwer erkennbar, nur ein Schnitt"), ("Fabrik", "Aufgaben (Steuerung, Energie, Lager)", "Aussehen, Leben, Wachstum, Teilung"))
-KLEIN = '<div class="zm-klein ub-raster-3">' + R.frei(FOTO, "A Mikroskopbild") + R.frei(bild(R.GARDEN + "zelle/pflanze-3.webp", 1600, 900, "Schema einer aufgeschnittenen Pflanzenzelle"), "B Schema") + R.frei(FABRIK, "C Fabrik") + '</div>'
+KLEIN = '<div class="zm-klein ub-raster-3">' + R.frei(FOTO, "A Mikroskopbild") + R.frei(bild("../../bilder/modell-pflanzenzelle.webp", 1600, 900, "Schema einer aufgeschnittenen Pflanzenzelle"), "B Schema") + R.frei(FABRIK, "C Fabrik") + '</div>'
 QUELLEN = R.nachweis("wasserpest", "fabrik", R.MODELLBILD)
 
 FOLIEN = [

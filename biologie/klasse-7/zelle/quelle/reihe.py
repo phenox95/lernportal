@@ -71,8 +71,8 @@ def zellmodell(breit=560):
              ("Zellwand", 420, 760, 300, 890, "middle"), ("Zellmembran", 836, 659, 720, 890, "middle"), ("Vakuole", 1010, 470, 1290, 890, "middle"))
     svg = "".join('<path d="M%d %dL%d %d" stroke="#fff" stroke-width="9"/><path d="M%d %dL%d %d" stroke="#1b241d" stroke-width="4"/><circle cx="%d" cy="%d" r="8" fill="#1b241d" stroke="#fff" stroke-width="3"/><text x="%d" y="%d" text-anchor="%s">%s</text>'
                   % ((x, y, a, b + (14 if b < 400 else -44)) * 2 + (x, y, a, b, w, n)) for n, x, y, a, b, w in teile)
-    return ('<svg class="ze-modell" viewBox="60 20 1440 890" width="%d" height="%d" role="img" aria-label="Schema einer Pflanzenzelle, oben aufgeschnitten, mit Namen: %s"><image href="%szelle/pflanze-3.webp" x="0" y="0" width="1600" height="900"/><g font-family="Andika, sans-serif" font-size="50" font-weight="700" fill="#1b241d">%s</g></svg>'
-            % (breit, breit * 890 // 1440, ", ".join(t[0] for t in teile), GARDEN, svg))
+    return ('<svg class="ze-modell" viewBox="60 20 1440 890" width="%d" height="%d" role="img" aria-label="Schema einer Pflanzenzelle, oben aufgeschnitten, mit Namen: %s"><image href="../../bilder/modell-pflanzenzelle.webp" x="0" y="0" width="1600" height="900"/><g font-family="Andika, sans-serif" font-size="50" font-weight="700" fill="#1b241d">%s</g></svg>'
+            % (breit, breit * 890 // 1440, ", ".join(t[0] for t in teile), svg))
 
 
 def zeige(ordner, titel, beschreibung, folien, stil="", skript=""):
