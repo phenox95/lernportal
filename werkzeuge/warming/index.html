@@ -42,13 +42,19 @@
   <p class="klein neben"><a href="../../geografie/">Geografie</a>, Werkzeug, Darstellen</p>
   <div class="titel-text"><div><h1 id="h-wz">Warming-Stripes-Generator</h1><p class="lead" style="margin-top:1.25rem">Ein Streifen pro Jahr, blau für kalt, rot für warm. Mach aus Zahlen ein Bild und prüfe, wie die Farben wirken.</p></div><aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so">So arbeitest du</b></p><p class="klein">Lies zuerst die Aufgabe im Kasten. Vermute, dann probiere aus. Die Seite rechnet nur auf deinem Gerät und speichert nichts.</p></aside></div>
 </section>
-<div class="lab-rahmen rahmen"><div class="lab-portal" data-fach="geo">
+<div class="lab-rahmen rahmen passt passt-werkzeug"><div class="lab-portal" data-fach="geo">
+<div class="passt-tisch">
+<div class="passt-vor">
 <div class="kasten"><b>Methoden anwenden (Darstellen, Stufe E bis G):</b> Jeder Streifen ist ein Jahr, die Farbe zeigt die Abweichung vom Mittel der Reihe. <b>Beschreibe</b> das Farbmuster. <b>Vergleiche</b> zwei Farbskalen und <b>beurteile</b>, was die Wahl der Skala mit dem Eindruck macht (Blau–Rot gegen Violett–Gelb). <b>Erkläre</b>, was die Streifen nicht zeigen (Zahlenwerte, Ursachen).</div>
 <p class="kasten warn"><b>Beispieldaten:</b> Die Reihe unten ist <b>künstlich erzeugt</b> (Trend plus Zufall), keine Messung. Für echte Daten (zum Beispiel Jahresmittel einer DWD-Station) in das Feld einfügen: eine Zeile je Jahr, „Jahr;Wert“ oder „Jahr,Wert“. Quelle und Lizenz der Daten gehören auf die Seite, auf der die Streifen gezeigt werden.</p>
 <label for="d"><b>Daten</b> (Jahr;Wert)</label><textarea id="d" spellcheck="false"></textarea>
 <div class="leiste"><label for="pal"><b>Farbskala</b></label><select id="pal"><option value="br">Blau–Rot</option><option value="vg">Violett–Gelb (auch bei Rot-Grün-Schwäche gut)</option><option value="gr">Graustufen</option></select><button type="button" id="demo" class="sek">Beispieldaten laden</button></div>
+</div>
+<div class="passt-bild">
 <canvas id="cv" width="1200" height="240" role="img" aria-label="Farbstreifen, ein Streifen je Jahr"></canvas>
 <p class="quelle" id="info"></p><div class="lg" aria-hidden="true"><span>kälter als Mittel</span><i id="lgi"></i><span>wärmer</span></div>
+</div>
+</div>
 <details><summary>Zahlen als Tabelle</summary><div class="tw"><table><thead><tr><th>Jahr</th><th>Wert</th><th>Abweichung</th></tr></thead><tbody id="tb"></tbody></table></div></details>
 <script>
 (function(){

@@ -43,16 +43,22 @@
   <p class="klein neben"><a href="../../geografie/">Geografie</a>, Modell, Klimawandel</p>
   <div class="titel-text"><div><h1 id="h-wz">Klimaszenarien: Wie kommen wir zu 1,5 oder 2 Grad?</h1><p class="lead" style="margin-top:1.25rem">Weniger Kohle, mehr Bäume, weniger Fleisch: Was senkt die Erwärmung am stärksten? Probiere es mit Reglern aus.</p></div><aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so">So arbeitest du</b></p><p class="klein">Lies zuerst die Aufgabe im Kasten. Vermute, dann probiere aus. Die Seite rechnet nur auf deinem Gerät und speichert nichts.</p></aside></div>
 </section>
-<div class="lab-rahmen rahmen"><div class="lab-portal" data-fach="geo">
+<div class="lab-rahmen rahmen passt passt-werkzeug"><div class="lab-portal" data-fach="geo">
 <div class="kasten"><b>Systeme erschließen, Urteilen (Geo 3.6 Klimawandel, Stufe F bis H):</b> <b>Sage vorher</b>, welcher Regler die Erwärmung am stärksten senkt. <b>Verändere</b> Regler einzeln und dann kombiniert und <b>vergleiche</b> die Szenarien mit der Basislinie. <b>Erkläre</b> mit der Kaya-Gleichung (Bevölkerung mal Wohlstand mal Energieintensität mal Kohlenstoffintensität), warum Emissionen steigen oder sinken. <b>Beurteile</b> die Grenzen dieses Lehrmodells und vergleiche mit dem echten Simulator En-ROADS.</div>
 <p class="kasten warn"><b>Lehrmodell, kein En-ROADS und keine Vorhersage.</b> Aufbau und Größenordnungen folgen dem frei lizenzierten <a href="https://docs.climateinteractive.org/projects/en-roads/en/latest/guide/structure.html" rel="noopener noreferrer" target="_blank">En-ROADS User Guide</a> von Climate Interactive (CC BY 4.0): Energie-CO₂ (etwa 67 %), Landnutzung (etwa 7 %) und andere Gase (etwa 26 %), Energie-CO₂ nach der Kaya-Gleichung, Bevölkerung etwa 10,2 Milliarden am Ende des Jahrhunderts. Die Rechnung ist selbst gebaut und <b>viel einfacher</b>: keine Kosten, keine Trägheit, keine Rückkopplungen, die <b>Wirkung der Regler ist angenommen</b>. Die <b>Startwerte</b> (Emissionen 2024, Energie, Erwärmung) habe ich am 18.11.2026 an Quellen geprüft, siehe „Startwerte und Rechenweg“. Die Basislinie ist an den Verlauf von En-ROADS angelehnt, nicht an eine Prognose.</p>
+<div class="passt-tisch breit">
+<div class="passt-vor">
 <div class="leiste"><b>Szenarien:</b><button type="button" class="sek" data-p="basis">Basislinie</button><button type="button" class="sek" data-p="kohle">Kohleausstieg 2040</button><button type="button" class="sek" data-p="eff">Nur Effizienz</button><button type="button" class="sek" data-p="erneu">Schneller Umbau der Energie</button><button type="button" class="sek" data-p="alles">Alles zusammen</button><button type="button" id="vgl">Als Vergleich merken</button></div>
+</div>
+<div class="passt-bild">
 <div class="oben">
 <div><div class="temp" aria-live="polite"><span>Erwärmung bis 2100 gegenüber vorindustriell</span><b id="T">–</b><span id="Tb"></span></div>
 <p class="kasten" id="bud" aria-live="polite"></p></div>
 <div><svg class="d" id="s1" viewBox="0 0 520 340" role="img" aria-label="Energiequellen bis 2100"></svg><div class="lg" id="l1"></div></div>
 <div><svg class="d" id="s2" viewBox="0 0 520 340" role="img" aria-label="Treibhausgas-Emissionen bis 2100"></svg><div class="lg" id="l2"></div></div>
 </div>
+</div>
+<div class="passt-nach">
 <div class="gruppen">
 <div class="gr"><h3>Wachstum</h3>
 <div class="rg"><label for="pop">Bevölkerung 2100 <output id="popo"></output></label><input type="range" id="pop" min="7" max="12" step="0.1" value="10.2"></div>
@@ -67,6 +73,8 @@
 <div class="gr"><h3>CO₂ aus der Luft entfernen</h3>
 <div class="rg"><label for="nat">Natürlich (Wälder, Böden) bis 2075 <output id="nato"></output></label><input type="range" id="nat" min="0" max="5" step="0.25" value="0"></div>
 <div class="rg"><label for="tec">Technisch bis 2075 <output id="teco"></output></label><input type="range" id="tec" min="0" max="5" step="0.25" value="0"></div></div>
+</div>
+</div>
 </div>
 <details open><summary><b>Startwerte und Rechenweg</b> (am 18.11.2026 an Quellen geprüft)</summary>
 <div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;min-width:620px;font-size:15px"><thead><tr><th style="text-align:left">Wert im Modell</th><th style="text-align:left">Quelle und Befund</th><th style="text-align:left">Status</th></tr></thead><tbody>

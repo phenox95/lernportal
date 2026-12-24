@@ -42,13 +42,21 @@
   <p class="klein neben"><a href="../../geografie/">Geografie</a>, Werkzeug mit Sensor, Sich orientieren</p>
   <div class="titel-text"><div><h1 id="h-wz">Kompass und Himmelsrichtung</h1><p class="lead" style="margin-top:1.25rem">Dein Handy weiß, wo Norden ist. Prüfe, ob es recht hat, und finde die Richtung zu Orten in deiner Schule.</p></div><aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so">So arbeitest du</b></p><p class="klein">Das Werkzeug fragt erst nach dem Antippen nach dem Lagesensor. Es speichert nichts. Nichts geht ins Internet. Am besten geht es auf einem Handy oder Tablet.</p></aside></div>
 </section>
-<div class="lab-rahmen rahmen"><div class="lab-portal" data-fach="geo">
+<div class="lab-rahmen rahmen passt passt-werkzeug"><div class="lab-portal" data-fach="geo">
+<div class="passt-tisch">
+<div class="passt-vor">
 <div class="kasten"><b>Sich orientieren (Karten, Orientierungsraster, Stufe D bis E):</b> <b>Bestimme</b> mit dem Gerät die Himmelsrichtung, in die dein Handy zeigt. <b>Vergleiche</b> mit der Karte und <b>nenne</b> die Richtung zu drei Orten im Schulhaus oder auf dem Schulhof. <b>Beurteile</b>, wie genau der Kompass ist (Metall, Magnete, Gerät).</div>
+</div>
+<div class="passt-bild">
 <svg id="ro" viewBox="-110 -110 220 220" role="img" aria-label="Kompassrose"><circle r="100" fill="none" stroke="currentColor" stroke-width="3"/><g id="rose"><text y="-78" text-anchor="middle" font-size="22" font-weight="700" fill="#c0392b">N</text><text x="80" y="8" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">O</text><text y="94" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">S</text><text x="-80" y="8" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">W</text></g><path d="M0 -60 L8 0 L-8 0 Z" fill="#c0392b" opacity=".0"/><path d="M0 -95 L10 -75 L-10 -75 Z" fill="#F4B400" stroke="#000" stroke-width="2"/></svg>
 <p class="grad" id="gr" aria-live="polite">– °</p><p class="grad" style="font-size:28px" id="ri"></p>
+</div>
+<div class="passt-nach">
 <div class="leiste"><button type="button" id="an">Kompass starten</button></div>
 <label for="hand"><b>Ohne Sensor:</b> Richtung von Hand einstellen</label><input type="range" id="hand" min="0" max="359" value="0">
 <p id="st" class="kasten" aria-live="polite">Der Sensor wird erst nach Antippen gelesen. Nichts wird gespeichert oder gesendet. Der Kompass funktioniert nur auf Geräten mit Magnetsensor (meist Handy oder Tablet).</p>
+</div>
+</div>
 <script>
 (function(){
  function $(i){return document.getElementById(i)}
