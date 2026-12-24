@@ -51,6 +51,7 @@
 
 - `bilder/synapse/modell.webp`: eigenes Computermodell, mit Blender gerendert (`tools/synapse-modell/modell.py`). Studiolicht: `studio_small_09` von Poly Haven, CC0.
 - `bilder/synapse/schnitt.webp`: eigene Zeichnung (`tools/synapse-modell/schnitt.py`, als Bild gespeichert mit `shot.js`).
+- `bilder/synapse/signal-spalt.mp4`, `film-start.webp`, `film-ende.webp`: eigener Film aus demselben Computermodell (`tools/synapse-modell/FILM.md`), 24.12.2026.
 
 ## Alarm für Tokio (`werkzeuge/erdbeben/`, 23.12.2026)
 
