@@ -1369,7 +1369,7 @@ a.kachel:active { background: var(--color-paper-3); }
 .wz-g-karte svg { display: block; width: 100%; height: auto; cursor: pointer; }
 .eb-meer { fill: var(--color-paper-2); }
 .eb-land { fill: var(--color-paper-3); stroke: var(--color-figur-rand); stroke-width: 0.6; display: none; }
-.eb-platten { fill: none; stroke: var(--color-ink); stroke-width: 1.2; stroke-dasharray: 4 3; display: none; }
+.eb-platten { fill: none; stroke: var(--color-ink); stroke-width: 1.7; stroke-dasharray: 4 3; display: none; }
 #eb-karte[data-stufe="1"] .eb-land, #eb-karte[data-stufe="2"] .eb-land, #eb-karte[data-stufe="2"] .eb-platten { display: inline; }
 .eb-punkt { fill: var(--color-geo); fill-opacity: 0.75; }
 .eb-punkt.flach { fill: var(--color-bluete-2); fill-opacity: 0.9; stroke: var(--color-pollen); stroke-width: 0.6; }
@@ -1441,7 +1441,7 @@ a.kachel:active { background: var(--color-paper-3); }
 .rt-gyri { fill: none; stroke: var(--color-lm-muskel-rand); stroke-width: 1.5; stroke-linecap: round; opacity: 0.6; }
 .rt-knopf { fill: var(--color-paper-3); }
 .rt-marke circle { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 1.5; }
-.rt-marke text { font-family: var(--font-body); font-size: 13px; font-weight: 700; text-anchor: middle; fill: var(--color-ink); }
+.rt-marke text { font-family: var(--font-body); font-size: 13px; font-weight: 700; fill: var(--color-ink); }
 #rt-weg.sieht .rt-iris { fill: var(--color-accent); }
 #rt-weg.sieht .rt-auge .rt-haut { stroke: var(--color-accent); stroke-width: 3; }
 #rt-weg.lauf .rt-nerv { stroke: var(--color-accent); -webkit-animation: rt-lauf 420ms ease-out both; animation: rt-lauf 420ms ease-out both; }
@@ -1466,7 +1466,6 @@ a.kachel:active { background: var(--color-paper-3); }
 #eb-karte[data-stufe="0"] .eb-meer { fill: var(--color-paper-2); }
 .eb-netz { fill: none; stroke: var(--color-druck-papier); stroke-width: 0.6; opacity: 0.7; }
 .eb-aequator { fill: none; stroke: var(--color-ink); stroke-width: 1; opacity: 0.45; }
-.eb-land { fill: var(--color-paper); stroke: var(--color-wiese-dunkel); stroke-width: 0.5; }
 .eb-ring { fill: none; stroke: var(--color-ink); stroke-width: 2; }
 .eb-gross { vertical-align: middle; margin: 0 var(--space-xs); }
 @media (prefers-reduced-motion: reduce) { #rt-weg.lauf .rt-nerv { -webkit-animation: none; animation: none; } }
@@ -1700,13 +1699,15 @@ kbd { display: inline-block; min-width: 2.2rem; padding: 0.1rem 0.5rem; border: 
 .ma-strecke { stroke: var(--color-geo); stroke-width: 6; stroke-linecap: butt; }
 .ma-ergebnis { margin: var(--space-md) 0 0; font-size: 1.3rem; }
 
-.wt-zone { fill: var(--color-paper-2); } .wt-zone.b { fill: var(--color-paper-3); opacity: 0.55; }
-.wt-land { fill: var(--color-rule); stroke: var(--color-figur-rand); stroke-width: 0.5; }
-.wt-nacht { fill: #0A1A2E; fill-opacity: 0.42; }
+.wt-zone { fill: none; } .wt-zone.b { fill: var(--color-druck-papier); opacity: 0.22; }
+#wt-sonne circle { fill: var(--color-pollen); stroke: var(--color-ink); stroke-width: 1.2; } #wt-sonne path { fill: none; stroke: var(--color-ink); stroke-width: 1.8; }
+.wt-nacht { fill: #0A1A2E; fill-opacity: 0.58; }
 .wt-ort circle { fill: var(--color-druck-papier); stroke: var(--color-geo); stroke-width: 2.5; }
-.wt-ort text { font-family: var(--font-body); font-size: 10px; font-weight: 700; text-anchor: middle; fill: var(--color-ink); }
+.wt-ort text { font-family: var(--font-body); font-size: 10px; font-weight: 700; fill: var(--color-ink); }
 .wt-ort.nacht circle { fill: var(--color-geo); stroke: var(--color-druck-papier); }
 .wt-ort.nacht text { fill: var(--color-druck-papier); }
+.wt-ort .wt-name, .wt-ort.nacht .wt-name { font-size: 12px; fill: var(--color-ink); stroke: var(--color-druck-papier); stroke-width: 3; stroke-linejoin: round; paint-order: stroke; }
+@media (max-width: 40em) { .wt-ort .wt-name { display: none; } }
 .wt-nr { display: inline-block; min-width: 1.6rem; margin-right: var(--space-xs); padding: 0 0.25rem; background: var(--color-paper-2); text-align: center; font-size: var(--text-sm); }
 .wt-heim { background: var(--color-paper-2); }
 .wt-l-nacht { display: inline-block; width: 1.2rem; height: 0.9rem; margin-right: var(--space-xs); vertical-align: middle; background: #0A1A2E; opacity: 0.55; }
@@ -1883,7 +1884,10 @@ html { scroll-padding-top: 4rem; }
 /* 39  19.12.: Präsentationen Stück für Stück. Gemeinsame Teile (werkzeug/praes_teile.py) und Geo 9 „Erneuerbare Energien“:
    Fotos von Commons, Schätzen, Fünf Quellen, Sehauftrag, Pumpspeicher-Schnitt, Netz-Modell, Zuordnen, Aufdecken. */
 .pr-geo { --color-accent: #9A3B1E; }
-.pr-niveau { margin-left: 14px; font-size: 20px; color: var(--color-muted); white-space: nowrap; }
+.pr-niveau { display: inline; margin-left: 14px; font-size: 20px; color: var(--color-muted); white-space: nowrap; }
+/* Mehrere Niveaus in einer Aufgabe (Beschriften): eigene Zeilen */
+.pr-niveau-zeilen { display: block; margin: 4px 0 0; white-space: normal; }
+.pr-niveau-zeilen > span { display: block; }
 .pr-auftrag.pr-klein { font-size: 24px; margin-bottom: 12px; }
 .pr-auftrag.pr-klein .pr-nr { font-size: 28px; width: 42px; }
 .pr-nachweis { position: absolute; left: 72px; right: 72px; bottom: 58px; margin: 0; font-size: 14px; line-height: 1.35; color: var(--color-muted); }
@@ -2407,19 +2411,21 @@ html { scroll-padding-top: 4rem; }
 /* 47  Anwendungen passen auf den Bildschirm (Felix 24.12.: „so bauen, dass sie besser auf den Bildschirm passen“) ------
    Regel ab 62em Breite: Bild, Regler und Erklärung stehen zusammen auf einem Bildschirm. Das Bild richtet sich auch nach der
    Bildschirmhöhe. Links Bild und Regler, rechts Erklärung und Aufgaben. Ist rechts mehr Text, bleibt das Bild beim Scrollen stehen.
-   Klassen: .passt plus .passt-film (Film mit Nummernliste), .passt-insel (Karte mit Schnitt), .passt-modell (Modellseiten).
+   Klassen: .passt plus .passt-film (Film mit Nummernliste), .passt-insel (Karte mit Schnitt), .passt-modell (Modellseiten),
+   .passt-werkzeug mit .passt-tisch (Werkzeuge: .passt-bild links, .passt-vor und .passt-nach rechts, Reihenfolge am Handy wie im HTML).
    Handy und kleine Tablets hochkant bleiben unverändert. */
+.passt-tisch select { max-width: 100%; }
 @media (min-width: 62em) and (min-height: 36em) {
   .passt h2 { max-width: none; font-size: 2.25rem; }
   .passt .abschnitt-kopf { grid-column: 1 / -1; grid-template-columns: auto minmax(0, 1fr); margin-bottom: 0; align-items: baseline; }
   section.passt { padding-top: var(--space-xl); padding-bottom: var(--space-2xl); }
 
   .passt-film, .passt-insel { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-gap: var(--space-md) var(--space-xl); align-items: start; }
-  .passt-film > .bfilm { position: -webkit-sticky; position: sticky; top: 4.25rem; max-width: calc((100vh - 23rem) * 1.6); min-width: 60%; margin: 0; }
+  .passt-film > .bfilm, .passt-film > .erd-film { position: -webkit-sticky; position: sticky; top: 4.25rem; max-width: calc((100vh - 23rem) * 1.6); min-width: 60%; margin: 0; }
   .passt-film .bfilm-steuer .knopf.voll { margin-bottom: var(--space-sm); }
   .passt-film .bfilm-steuer .regler { margin-bottom: var(--space-xs); }
   .passt-film > .erd-raster { display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; max-width: none; }
-  .passt-film .bfilm-liste { -webkit-order: -1; order: -1; margin: 0 0 var(--space-md); }
+  .passt-film .bfilm-liste, .passt-film .erd-raster > div + div { -webkit-order: -1; order: -1; margin: 0 0 var(--space-md); }
   .passt-film .bfilm-liste li { padding: 0 0 var(--space-sm); }
   .passt-film .bfilm-liste p { margin-top: 0; }
   .passt-film .aufgabe { margin-top: 0; margin-bottom: var(--space-sm); }
@@ -2440,4 +2446,32 @@ html { scroll-padding-top: 4rem; }
   .passt-modell .au-wahl legend { float: left; margin-right: var(--space-md); line-height: 2.75rem; }
   .passt-modell .mb-werte .au-stand { min-height: 0; margin: var(--space-xs) 0 0; }
   .passt-modell [data-teil], .passt-modell .mb-links > .mb-neben { clear: both; }
+
+  .passt-modell .ge-dna { margin: var(--space-xs) 0 0; }
+  .passt-modell .ge-farben { margin-bottom: var(--space-xs); }
+  .passt-modell .ge-farben br { display: none; }
+  .passt-modell .ge-farben span + br + span { margin-left: var(--space-md); }
+  .passt-modell .ge-tun { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-items: center; align-items: center; margin-bottom: var(--space-xs); }
+  .passt-modell .ge-tun > * { margin: 0 var(--space-md) 0 0; }
+  /* Werkzeuge: oben kompakter Titel, darunter Bild links und Bedienung rechts */
+  main[data-werkzeug] > .titel { padding-top: var(--space-md); padding-bottom: var(--space-md); }
+  main[data-werkzeug] > .titel h1 { max-width: none; font-size: 2.5rem; }
+  main[data-werkzeug] > .titel .lead { margin-top: var(--space-xs) !important; }
+  .passt-werkzeug .lab-portal { max-width: none; }
+  .passt-tisch { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto 1fr; grid-column-gap: var(--space-xl); align-items: start; }
+  .passt-tisch.breit { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .passt-bild { grid-column: 1; grid-row: 1 / span 2; position: -webkit-sticky; position: sticky; top: 4.25rem; }
+  .passt-vor { grid-column: 2; grid-row: 1; }
+  .passt-nach { grid-column: 2; grid-row: 2; }
+  .passt-bild > svg, .passt-bild > canvas { max-width: 100%; }
+  .passt-nach .wz-g-aufgaben { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+  .passt-tisch input, .passt-tisch textarea { max-width: 100%; }
+  .passt-tisch .oben { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .passt-tisch .oben > div:first-child { grid-row: 1 / span 2; }
+  .passt-tisch .wz-g-kd { min-width: 0; padding: 0; }
+  .passt-tisch .wz-g-tabelle { width: 100%; min-width: 0; table-layout: fixed; }
+  .passt-tisch .gruppen { grid-template-columns: minmax(0, 1fr); }
+  .passt-tisch .wt-tabelle th, .passt-tisch .wt-tabelle td { padding-left: 0; padding-right: 0.5rem; font-size: var(--text-sm); }
+  [data-werkzeug="laenderquiz"] .passt-bild svg { max-height: calc(100vh - 10rem); }
+  .passt-werkzeug .wz-g-raster.breit-links > .wz-g-regler { position: -webkit-sticky; position: sticky; top: 4.25rem; }
 }

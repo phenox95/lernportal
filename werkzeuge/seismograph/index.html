@@ -42,12 +42,18 @@
   <p class="klein neben"><a href="../../geografie/">Geografie</a>, Werkzeug mit Sensor, Risikoräume</p>
   <div class="titel-text"><div><h1 id="h-wz">Handy als Seismograf</h1><p class="lead" style="margin-top:1.25rem">Ein Handy hat einen Sensor für Erschütterungen. Damit wird es zum Seismografen. Klopf auf den Tisch und sieh die Kurve.</p></div><aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so">So arbeitest du</b></p><p class="klein">Das Werkzeug fragt erst nach dem Antippen nach dem Bewegungssensor. Es speichert nichts. Nichts geht ins Internet. Am besten geht es auf einem Handy oder Tablet.</p></aside></div>
 </section>
-<div class="lab-rahmen rahmen"><div class="lab-portal" data-fach="geo">
+<div class="lab-rahmen rahmen passt passt-werkzeug"><div class="lab-portal" data-fach="geo">
+<div class="passt-tisch">
+<div class="passt-vor">
 <div class="kasten"><b>Aufgabe (Methoden anwenden, Stufe E):</b> Lege das Handy flach auf den Tisch. <b>Miss</b> die Ausschläge, wenn ein Partner leicht auf den Tisch klopft (1), fest klopft (2) oder in einer Armlänge Abstand stampft (3). <b>Vergleiche</b> die Kurven und <b>erkläre</b>, warum der Ausschlag mit dem Abstand kleiner wird.</div>
 <div class="leiste"><button type="button" id="start">Messung starten</button><button type="button" class="sek" id="sim">Ohne Sensor ausprobieren</button><button type="button" class="sek" id="halt" aria-pressed="false">Kurve anhalten</button>
 <span>Größter Ausschlag: <output id="max">0,00</output> m/s²</span></div>
+</div>
+<div class="passt-bild">
 <canvas id="c" width="1000" height="360" role="img" aria-label="Kurve der Erschütterung über der Zeit"></canvas>
 <p id="st" class="kasten" aria-live="polite">Der Sensor wird erst nach Antippen von „Messung starten“ gelesen. Es wird nichts gespeichert oder gesendet.</p>
+</div>
+</div>
 <script>
 (function(){
  var cv=document.getElementById('c'),g=cv.getContext('2d'),W=cv.width,H=cv.height,N=500,daten=new Array(N).fill(0),halt=false,mx=0,quelle=null,simT=null,letzte=null;

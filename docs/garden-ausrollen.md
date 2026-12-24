@@ -17,7 +17,7 @@ Werkzeug für alle Etappen: `tools/garden-uebernehmen.py` holt Seiten aus dem En
 | 7 | Fachseiten Biologie und Geografie, Materialübersicht | ja, Ja nötig | alle Materialien auffindbar, `check.py` |
 | 8 | Startseite, Kopf, Menü, Fußzeile, Hilfe, Impressum, Datenschutz, danach Offline-Speicher (`sw.js`) | ja, Ja nötig | Gerätetest Handy, Tablet, Board; Rechtstexte wörtlich |
 
-Ältere Präsentationen bleiben im bisherigen Stil, bis Felix sie einzeln umstellen will (siehe `docs/praesentationen.md`, „Präsentationen im Garden-Stil“).
+Ältere Präsentationen werden seit 24.12.2026 einzeln umgebaut, siehe `docs/garden-praesentationen.md`.
 
 ## Regeln bei jeder Etappe
 

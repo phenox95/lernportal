@@ -42,13 +42,19 @@
   <p class="klein neben"><a href="../../geografie/">Geografie</a>, Daten, Analysieren</p>
   <div class="titel-text"><div><h1 id="h-wz">Streudiagramm selbst deuten</h1><p class="lead" style="margin-top:1.25rem">Jeder Punkt ist ein Land. Haben reiche Länder mehr CO₂ pro Kopf? Lies das Diagramm selbst.</p></div><aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so">So arbeitest du</b></p><p class="klein">Lies zuerst die Aufgabe im Kasten. Vermute, dann probiere aus. Die Seite rechnet nur auf deinem Gerät und speichert nichts.</p></aside></div>
 </section>
-<div class="lab-rahmen rahmen"><div class="lab-portal" data-fach="geo">
+<div class="lab-rahmen rahmen passt passt-werkzeug"><div class="lab-portal" data-fach="geo">
+<div class="passt-tisch">
+<div class="passt-vor">
 <div class="kasten"><b>Systeme erschließen, Urteilen (Analysieren, Stufe F bis H):</b> Jeder Punkt ist ein Land. <b>Beschreibe</b> den Zusammenhang der beiden Größen. <b>Vergleiche</b> Gruppen. <b>Erkläre</b> Ausreißer mit möglichen Ursachen und <b>beurteile</b>, was ein Zusammenhang nicht beweist (Korrelation ist keine Ursache). Wechsle die logarithmische Achse und <b>beschreibe</b> den Unterschied.</div>
 <p class="kasten warn"><b>Beispieldaten:</b> Die Länder „Land A bis Land L“ und alle Zahlen sind <b>erfunden</b>. Für echte Daten (zum Beispiel Weltbank, Our World in Data) in das Feld einfügen: „Name;x;y;Größe;Gruppe“, eine Zeile je Land. Quelle und Lizenz nennen.</p>
 <label for="d"><b>Daten</b> (Name;x;y;Größe;Gruppe)</label><textarea id="d" spellcheck="false"></textarea>
 <div class="leiste"><label for="lx"><b>x-Achse</b></label><select id="lx"><option value="lin">linear</option><option value="log" selected>logarithmisch</option></select><label for="xn">Beschriftung x</label><input id="xn" value="Einkommen je Person (Beispiel)" style="font:inherit;min-height:44px;padding:6px 10px;border:2px solid var(--g);border-radius:10px;background:var(--bg);color:var(--ink)"><label for="yn">y</label><input id="yn" value="Lebenserwartung in Jahren (Beispiel)" style="font:inherit;min-height:44px;padding:6px 10px;border:2px solid var(--g);border-radius:10px;background:var(--bg);color:var(--ink)"></div>
+</div>
+<div class="passt-bild">
 <svg id="sv" viewBox="0 0 860 520" role="img" aria-label="Streudiagramm, Zahlen in der Tabelle darunter"></svg>
 <p id="info" class="kasten" aria-live="polite">Tippe einen Punkt an.</p>
+</div>
+</div>
 <details><summary>Zahlen als Tabelle</summary><div class="tw"><table><thead><tr><th>Name</th><th>x</th><th>y</th><th>Größe</th><th>Gruppe</th></tr></thead><tbody id="tb"></tbody></table></div></details>
 <script>
 (function(){

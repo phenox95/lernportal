@@ -43,7 +43,7 @@
   <p class="klein neben"><a href="../../geografie/">Geografie</a>, Modell, Klimawandel und Risikoräume</p>
   <div class="titel-text"><div><h1 id="h-wz">Meeresspiegelanstieg modellieren</h1><p class="lead" style="margin-top:1.25rem">Wie viele Häuser stehen unter Wasser, wenn das Meer 1 Meter steigt? Das hängt von der Küste ab.</p></div><aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so">So arbeitest du</b></p><p class="klein">Lies zuerst die Aufgabe im Kasten. Vermute, dann probiere aus. Die Seite rechnet nur auf deinem Gerät und speichert nichts.</p></aside></div>
 </section>
-<div class="lab-rahmen rahmen"><div class="lab-portal" data-fach="geo">
+<div class="lab-rahmen rahmen passt passt-werkzeug"><div class="lab-portal" data-fach="geo">
 <div class="kasten"><b>Systeme erschließen, Urteilen (Geo 3.6 Klimawandel, 3.1 Risikoräume, Stufe E bis G):</b> <b>Sage vorher</b>, wie viele Häuser bei einem Anstieg von 1 m überflutet werden. <b>Untersuche</b> vier Küstenformen. <b>Berechne</b>, wie viel Meeresspiegel aus Eis an Land entsteht und was schwimmendes Eis ausmacht. <b>Erkläre</b> die Unterschiede und <b>beurteile</b> Maßnahmen wie Deiche.</div>
 <p class="kasten warn"><b>Modell, keine Vorhersage:</b> Alle Küstenformen sind <b>gezeichnete Schnittbilder</b> (schematisch, nicht maßstäblich, keine echten Orte). Die Zahlen zu Eismassen, Wärmeausdehnung und Szenarien sind <b>gerundete Näherungen aus allgemeinem Wissen und nicht an der Quelle geprüft</b>. Vor dem Unterricht an einer Quelle prüfen (zum Beispiel IPCC-Bericht AR6, NASA, Alfred-Wegener-Institut). Karten mit echten Höhendaten gibt es auf der Seite „Meeresspiegel auf der Karte“. <b>Reiter 5 nutzt echte Messdaten</b> (Gezeitenpegel und Satelliten).</p>
 <p class="kasten"><b>Neu:</b> <a href="../../werkzeuge/meeresspiegel-karte/">Weltkarte und Ausschnitte mit überfluteten Küsten</a> (Satellitenbild oder gezeichnet, mit echtem Höhenmodell).</p>
@@ -53,13 +53,19 @@
 <div class="tabs" role="tablist"><button role="tab" id="t1" aria-selected="true">1. Küste</button><button role="tab" id="t2" aria-selected="false" class="sek">2. Woher das Wasser kommt</button><button role="tab" id="t3" aria-selected="false" class="sek">3. Eis im Glas</button><button role="tab" id="t4" aria-selected="false" class="sek">4. Im Internet nachsehen</button><button role="tab" id="t5" aria-selected="false" class="sek">5. Gemessen (Satelliten)</button></div>
 
 <section id="p1">
+<div class="passt-tisch">
+<div class="passt-vor">
 <div class="leiste"><label for="pro"><b>Küstenform</b></label><select id="pro"><option value="delta">Flache Küste, Flussdelta</option><option value="steil">Steilküste</option><option value="polder">Küste mit Deich, Land hinter dem Deich unter dem Meeresspiegel</option><option value="atoll">Flache Insel (Atoll)</option></select></div>
 <div class="leiste"><span><b>Beispiele:</b></span><button type="button" class="sek" data-sz="0">Heute: 0 m</button><button type="button" class="sek" data-sz="0.4">Szenario niedrig (um 2100): etwa 0,4 m</button><button type="button" class="sek" data-sz="0.8">Szenario hoch (um 2100): etwa 0,8 m</button><button type="button" class="sek" data-sz="3">Langfristig: 3 m (Beispiel)</button></div>
 <div class="regler"><div><label for="msp">Meeresspiegel steigt um: <output id="mo"></output></label><input type="range" id="msp" min="0" max="10" step="0.1" value="0"></div>
 <div><label for="sf">Sturmflut zusätzlich: <output id="so"></output></label><input type="range" id="sf" min="0" max="5" step="0.1" value="0"></div>
 <div><label for="dk">Deich- oder Dünenhöhe: <output id="do"></output></label><input type="range" id="dk" min="0" max="10" step="0.5" value="6"></div></div>
+</div>
+<div class="passt-bild">
 <svg id="sv" viewBox="0 0 900 440" role="img" aria-label="Küstenschnitt mit Wasserstand, Beschreibung darunter"></svg>
 <p id="auss" class="kasten" aria-live="polite"></p>
+</div>
+</div>
 </section>
 
 <section id="p2" hidden>

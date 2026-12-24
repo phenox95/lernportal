@@ -255,7 +255,7 @@
     }
     function richtung(x, plus, minus) { return komma(Math.abs(x), 1) + " °" + (x < 0 ? minus : plus); }
     svg.addEventListener("click", function (e) {
-      var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 720, y = (e.clientY - r.top) / r.height * 360, best = null, bd = 12 * 12;
+      var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 720, v = svg.viewBox.baseVal, y = v.y + (e.clientY - r.top) / r.height * v.height, best = null, bd = 12 * 12;
       beben.forEach(function (b, i) { if (b[2] < mag) return; var dx = X(b[0]) - x, dy = Y(b[1]) - y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = i; } });
       if (best === null) return;
       gewaehlt = best; var b = beben[best];

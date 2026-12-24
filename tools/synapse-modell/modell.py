@@ -1,7 +1,11 @@
-"""Synapse, aufgeschnitten. Aufruf: python3 modell.py SAMPLES BREITE AUSGABE"""
+"""Synapse, aufgeschnitten. Aufruf: python3 modell.py SAMPLES BREITE AUSGABE [MODUS]
+MODUS für den Film (siehe FILM.md): platte = Ruhe, ohne die 3 bewegten Bläschen und ohne Transmitter im Spalt;
+stufe:0 bis stufe:1 = 3 Bläschen an der Membran, geschlossen bis offen (nur Ausschnitt); paesse = Ort jeder Stelle (EXR);
+teile = ein Bläschen und ein Transmitter einzeln, durchsichtiger Grund."""
 import bpy, sys, math, numpy as np
 from mathutils import Vector
 S,B,AUS=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3]
+MODUS=sys.argv[4] if len(sys.argv)>4 else ''; FILM=bool(MODUS); AUF=float(MODUS[6:]) if MODUS.startswith('stufe') else -1
 bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; rng=np.random.default_rng(3); PI=math.pi
 def netz(name,v,f,mats,mi=None,weich=True):
     me=bpy.data.meshes.new(name); me.from_pydata(v,[],f); me.update()
@@ -81,12 +85,14 @@ def halb(name,r,x,z,mats,innen=0,stufen=26,n=64):
     if innen: P+=[(-innen*math.cos(t),innen*math.sin(t)) for t in ph[::-1]]
     o=dreh(name,P,mats,n=n); o.location=(x,0,z); return o
 def bool_(o,w,art):
-    m=o.modifiers.new('b','BOOLEAN'); m.operation=art; m.object=w; m.solver='EXACT'; bpy.context.view_layer.objects.active=o; bpy.ops.object.modifier_apply(modifier='b'); bpy.data.objects.remove(w)
-OFFEN=[(.33,.135),(-.30,.145)]
-for z,r in OFFEN:
+    m=o.modifiers.new('b','BOOLEAN'); m.operation=art; m.object=w; m.solver='EXACT'; m.material_mode='TRANSFER' if FILM else 'INDEX'; bpy.context.view_layer.objects.active=o; bpy.ops.object.modifier_apply(modifier='b'); bpy.data.objects.remove(w)
+OFFEN=[(.40,.125),(.035,.125),(-.40,.125)] if FILM else [(.33,.135),(-.30,.145)]
+START=[(.02,.47),(-.20,.03),(.0,-.44)]                       # Film: hier warten die 3 Bläschen
+for z,r in OFFEN if not FILM or AUF>=0 else []:
     w=halb('w',r,FL-r*.92,z,[M_blase,M_blaseS]); bool_(kn,w,'UNION')
     bpy.ops.mesh.primitive_uv_sphere_add(segments=48,ring_count=24,radius=r-.042,location=(FL-r*.92,0,z)); w=bpy.context.object; w.data.materials.append(M_blase); w.data.polygons.foreach_set('use_smooth',[True]*len(w.data.polygons)); bool_(kn,w,'DIFFERENCE')
-    bpy.ops.mesh.primitive_cylinder_add(vertices=40,radius=r*.50,depth=.34,location=(FL,0,z),rotation=(0,PI/2,0)); w=bpy.context.object; w.data.materials.append(M_blaseS); bool_(kn,w,'DIFFERENCE')
+    if FILM and AUF<.02: continue
+    bpy.ops.mesh.primitive_cylinder_add(vertices=40,radius=r*.50*(AUF if FILM else 1),depth=.34,location=(FL,0,z),rotation=(0,PI/2,0)); w=bpy.context.object; w.data.materials.append(M_blaseS); bool_(kn,w,'DIFFERENCE')
 # nächste Zelle
 NX=.90; naus=glatt([(NX,.0003),(NX,.4),(NX,.8),(NX+.04,1.02),(NX+.20,1.22),(NX+.55,1.42),(NX+1.1,1.62),(NX+1.9,1.80),(NX+3.4,1.95)]); ninn=versatz(naus,.066); ninn[0]=(NX+.066,.0003)
 def nw(i,x,r,p):
@@ -112,14 +118,21 @@ def in_mito(x,y,z,r):
 BL=[]
 def frei(x,y,z,r): return all((x-a)**2+(y-b)**2+(z-c)**2>(r+s+.008)**2 for a,b,c,s in BL)
 for z,r in OFFEN: BL.append((FL-r*.92,0,z,r+.01))
+def im_weg(x,z,r):                                           # Film: der Weg der 3 Bläschen bleibt vorn frei
+    for (sx,sz),(oz,o) in zip(START,OFFEN):
+        for q in np.linspace(0,1,12):
+            if math.hypot(x-(sx+(FL-o*.92-sx)*q),z-(sz+(oz-sz)*q))<r+o+.012: return True
+    return False
 ver=0
+NV=len(OFFEN)
 while len(BL)<150 and ver<60000:
     ver+=1; r=rng.uniform(.078,.104); x=.53-abs(rng.normal(0,.62)); y=0 if len(BL)<30 else rng.uniform(0,1.0); z=rng.uniform(-1,1); 
     if x<-1.5 or x+r>FL-.07: continue
+    if FILM and y==0 and im_weg(x,z,r): continue
     if 0<y<r*1.02: y=r*1.05
     if math.hypot(y,z)+r>float(wand(x))-.05 or in_mito(x,y,z,r) or not frei(x,y,z,r): continue
     BL.append((x,y,z,r))
-for x,y,z,r in BL[2:]:
+for x,y,z,r in BL[NV:]:
     if y==0:
         halb('BlaseOffen',r,x,z,[M_blase,M_blaseS],r-.022,20,48)
         for _ in range(9):
@@ -129,7 +142,7 @@ for x,y,z,r in BL[2:]:
             q=np.array(p)*(r-.045); kopie(BOTE,(x+q[0],.012+q[1]*.8,z+q[2]),(.0165,)*3)
     else: kopie(KUGEL,(x,y,z),(r,r*rng.uniform(.95,1.05),r*rng.uniform(.95,1.05)),tuple(rng.uniform(0,6,3)))
 # Transmitter: aus den Öffnungen in den Spalt
-for z,r in OFFEN:
+for z,r in [] if FILM else OFFEN:
     for _ in range(15): kopie(BOTE,(FL-r*.92+rng.uniform(-.06,.12),abs(rng.normal(0,.03))+.01,z+rng.normal(0,.035)),(.0175,)*3)
     for _ in range(62):
         t=rng.random()**.8; kopie(BOTE,(FL+.02+(NX-FL-.05)*t,abs(rng.normal(0,.03+.16*t)),z+rng.normal(0,.035+.13*t)),(.0175,)*3)
@@ -147,8 +160,8 @@ while len(R)<52 and v_<4000:
     if y*y+z*z<.62 and all((y-a)**2+(z-b)**2>.0165 for a,b in R): R.append((y,z))
 for i,(y,z) in enumerate(R):
     eiweiss(M_rez,NX-.005,y,z,1.12)
-    if rng.random()<.55 and min(abs(z-.33),abs(z+.30))<.26: kopie(BOTE,(NX-.085,max(0,y)+.012,z+.012),(.0175,)*3)
-for y,z in ((.02,.60),(.02,-.60),(.02,.02),(.30,.62),(.34,-.55)): eiweiss(M_tra,FL-.028,y,z,1.2,.062,3,.022)
+    if not FILM and rng.random()<.55 and min(abs(z-.33),abs(z+.30))<.26: kopie(BOTE,(NX-.085,max(0,y)+.012,z+.012),(.0175,)*3)
+for y,z in ((.02,.62),(.02,-.62),(.02,.22),(.02,-.18),(.30,.62),(.34,-.55)) if FILM else ((.02,.60),(.02,-.60),(.02,.02),(.30,.62),(.34,-.55)): eiweiss(M_tra,FL-.028,y,z,1.2,.062,3,.022)
 # Mitochondrien
 for a,c,L,Rm,w in MITO:
     par=bpy.data.objects.new('m',None); sc.collection.objects.link(par); par.location=(a,0,c); par.rotation_euler=(0,-w,0)
@@ -194,4 +207,14 @@ ziel=Vector((-.28,.2,0)); k.location=ziel+Vector((-1.9,-8.6,1.9)); k.rotation_eu
 ca.dof.use_dof=True; ca.dof.focus_distance=8.85; ca.dof.aperture_fstop=1.4
 sc.render.engine='CYCLES'; c=sc.cycles; c.device='CPU'; c.samples=S; c.use_adaptive_sampling=True; c.adaptive_threshold=.012; c.use_denoising=True; c.denoising_prefilter='ACCURATE'; c.max_bounces=12; c.transmission_bounces=10; c.transparent_max_bounces=16; c.sample_clamp_indirect=6
 sc.render.resolution_x=B; sc.render.resolution_y=B*9//16; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=.12
-sc.render.image_settings.file_format='PNG'; sc.render.filepath=AUS; bpy.ops.render.render(write_still=True)
+if AUF>=0:                                                    # nur die Wand mit den 3 Bläschen
+    sc.render.use_border=True; sc.render.use_crop_to_border=False; sc.render.border_min_x,sc.render.border_max_x,sc.render.border_min_y,sc.render.border_max_y=.63,.725,.22,.78
+if MODUS=='teile':
+    for o in sc.objects: o.hide_render=o.type!='LIGHT'
+    halb('T',.125,.1,0,[M_blase,M_blaseS],.103,40,96); kopie(BOTE,(.76,.12,0),(.10,)*3); sc.render.film_transparent=True; ca.dof.use_dof=False
+if MODUS=='platte': np.savez(AUS[:-4]+'.npz',R=np.array(R),OFFEN=np.array(OFFEN),START=np.array(START))
+if MODUS=='paesse':
+    ca.dof.use_dof=False; c.samples=1; c.use_denoising=False; c.max_bounces=0; bpy.context.view_layer.use_pass_position=True
+    sc.render.image_settings.media_type='MULTI_LAYER_IMAGE'; sc.render.image_settings.file_format='OPEN_EXR_MULTILAYER'; sc.render.image_settings.color_depth='32'
+else: sc.render.image_settings.file_format='PNG'
+sc.render.filepath=AUS; bpy.ops.render.render(write_still=True)

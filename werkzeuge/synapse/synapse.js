@@ -68,7 +68,7 @@
   }
 
   function zeichne() {
-    var t = +$("sy-zeit").value, zahl = $("sy-zahl"), F = FAELLE[fall], bleibt = fall === "kokain", n = fall === "nikotin" ? 0 : zahl ? +zahl.value : 6;
+    var t = +$("sy-zeit").value, zahl = $("sy-zahl"), F = FAELLE[fall], bleibt = fall === "kokain", n = fall === "nikotin" ? 0 : fall === "ohne" ? +zahl.value : 6;
     var neuesSignal = F.texte ? F.neu !== "nein" : n >= NOETIG;
     /* 1 Signal im Axon */
     var q = zw(t, 0, 18); licht.setAttribute("cx", mix(-140, 560, q)); licht.setAttribute("cy", 452); licht.setAttribute("rx", mix(170, 300, zw(t, 10, 18))); licht.setAttribute("ry", mix(84, 330, zw(t, 10, 18)));
@@ -110,7 +110,7 @@
     if (F.texte) { X = t < 1 ? X : ""; F.texte.forEach(function (z) { if (t >= z[0]) X = z[1]; }); }
     if ($("sy-text").textContent !== X) $("sy-text").textContent = X;
     $("sy-schritt").textContent = !s ? "Start" : F.texte ? "Mit " + fall.charAt(0).toUpperCase() + fall.slice(1) : "Schritt " + s + " von 6";
-    if (zahl) $("sy-o").textContent = n + " von 6"; $("sy-neu").textContent = t < 70 ? "noch nicht" : bleibt && t < 84 ? "ja" : F.neu || (neuesSignal ? "ja" : "nein");
+    $("sy-o").textContent = n + " von 6"; $("sy-neu").textContent = t < 70 ? "noch nicht" : bleibt && t < 84 ? "ja" : F.neu || (neuesSignal ? "ja" : "nein");
   }
 
   /* Schmaler Bildschirm: nur den Bereich um den Spalt zeigen, sonst sind die Transmitter zu klein */
@@ -136,17 +136,20 @@
     if (+$("sy-zeit").value >= 100) $("sy-zeit").value = 0;
     laeuft = true; vor = 0; this.textContent = "Anhalten"; requestAnimationFrame(bild);
   });
-  ["input", "change"].forEach(function (a) { $("sy-zeit").addEventListener(a, function () { stopp(); zeichne(); }); if ($("sy-zahl")) $("sy-zahl").addEventListener(a, zeichne); });
+  ["input", "change"].forEach(function (a) { $("sy-zeit").addEventListener(a, function () { stopp(); zeichne(); }); $("sy-zahl").addEventListener(a, zeichne); });
   zeichne();
   return function (neuerFall) { fall = neuerFall; stopp(); $("sy-zeit").value = 0; zeichne(); };
   }
 
-  /* Zweites Modell: Kopie des ersten, mit Stoffen statt mit dem Regler für die Bläschen */
-  var eins = document.getElementById("sy-1"), zwei = document.getElementById("sy-2");
-  zwei.innerHTML = eins.innerHTML.replace(/id="sy-zeit"/, 'id="sy-zeit2"').replace(/for="sy-zeit"/, 'for="sy-zeit2"').replace(/<defs>[\s\S]*?<\/defs>/, "").replace(/<label for="sy-zahl">[\s\S]*?<\/label>\s*<input[^>]*>/, '<p class="sy-legende"><span class="sy-quadrat"></span>der fremde Stoff</p>');
-  modell(eins);
-  var setze = modell(zwei), info = document.getElementById("sy-fallinfo"), wahl = [].slice.call(document.getElementsByName("sy-fall"));
-  function waehle() { wahl.forEach(function (w) { if (w.checked) { info.textContent = FAELLE[w.value].info; zwei.querySelector(".sy-legende").style.visibility = w.value === "ohne" ? "hidden" : ""; setze(w.value); } }); }
+  /* Fremder Stoff: Auswahl über dem Modell. Der Regler für die Bläschen gehört zum Fall ohne Stoff. */
+  var W1 = document.getElementById("sy-1"), setze = modell(W1), info = document.getElementById("sy-fallinfo"), wahl = [].slice.call(document.getElementsByName("sy-fall"));
+  function waehle() {
+    wahl.forEach(function (w) {
+      if (!w.checked) return;
+      var ohne = w.value === "ohne";
+      info.textContent = FAELLE[w.value].info; W1.querySelector(".sy-legende").hidden = ohne; W1.querySelector(".sy-menge").hidden = !ohne; setze(w.value);
+    });
+  }
   wahl.forEach(function (w) { w.addEventListener("change", waehle); });
   waehle();
 })();

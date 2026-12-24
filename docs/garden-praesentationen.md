@@ -1,0 +1,29 @@
+# Präsentationen ins Garden-Design umbauen
+
+Auftrag von Felix, 24.12.2026: alle Präsentationen Stück für Stück umbauen. Technik und Folienaufbau stehen in `docs/praesentationen.md`, Abschnitt „Präsentationen im Garden-Stil“.
+
+## Regeln beim Umbau
+
+- Adresse, Inhalt, Aufgaben, Zahlen, Minuten und `lp-spiel-daten` bleiben. Was didaktisch nicht zu den Vorgaben passt (Leitfrage steht vorab da, fehlende Niveau-Marke), wird dabei in Ordnung gebracht und im Pull Request genannt.
+- Interaktive Teile (Modelle, Zuordnen, Beschriften) müssen danach dasselbe können wie vorher.
+- Passende Bilder, wo sie helfen: eigene Zeichnungen oder klar lizenzierte Fotos mit Nachweis in der Bildzeile. Keine erkennbaren Personen, keine Abbildungen aus Schulbüchern neu aufnehmen.
+- Prüfen: jede Folie bei 1280 × 720 mit allen Schritten und offenen Lösungen (kein Überstand, nichts überdeckt), Übungen einmal durchspielen, Handy 390 px, `python3 tools/check.py`.
+- Die verschlüsselte Lehrkraft-Ansicht zeigt noch die alten Folienbilder. Sie braucht das Passwort und wird getrennt nachgezogen.
+
+## Reihenfolge und Stand
+
+Zuerst die Reihen, die nach den Ferien weitergehen.
+
+| Paket | Präsentationen | Stand |
+|---|---|---|
+| 0 | Energydrinks (Bio 10) | fertig, 21.12.2026 |
+| 1 | Allergie (Bio 9), Erneuerbare Energien (Geo 9) | umgebaut, 24.12.2026 |
+| 2 | Bio 9 Nervensystem (12): Auftakt, Reiz und Reaktion, Sinnesorgane, Auge, Kurzsichtigkeit, Sinnes-Stationen, Sinnes-Auswertung, Nervenzelle, Erregungsleitung, Synapse, Signalweg, Reflex | offen |
+| 3 | Bio 10 Genetik (7): Mendel 2, Stammbaumanalyse, Autosomal/gonosomal, Laktose, Genmutation, Mutagene, LEK-Berichtigung | offen |
+| 4 | Geo 7 Risikoräume (8): Ätna, Tokio 1 und 2, Haiti und Chile, Monsun (3), Jangtse | offen |
+| 5 | Geo 8 Migration (4): Pyramiden, Folgen, Bevölkerungspolitik, Mystery | offen |
+| 6 | Geo 9 und 10 (6): Dunkelflaute, Mini-COP31, COP31, Globale Jacke, Baumwolle, Doku Fast Fashion | offen |
+| 7 | Bio 7 Zelle (13) | offen |
+| 8 | Bio 9 Gesundheit (7): Gesund oder krank, Impfen (3), LEK-Rückgabe, Gesund leben, Vernetzen | offen |
+
+Offen: 57 Präsentationen, dazu die Vorlage `vorlage/praesentation/`. `biologie/klasse-8/zelle/fotosynthese-1/praesentation/` ist nur eine Weiterleitung und bleibt.
