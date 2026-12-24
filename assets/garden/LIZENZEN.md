@@ -51,6 +51,7 @@
 
 - `bilder/synapse/modell.webp`: eigenes Computermodell, mit Blender gerendert (`tools/synapse-modell/modell.py`). Studiolicht: `studio_small_09` von Poly Haven, CC0.
 - `bilder/synapse/schnitt.webp`: eigene Zeichnung (`tools/synapse-modell/schnitt.py`, als Bild gespeichert mit `shot.js`).
+- `bilder/synapse/signal-spalt.mp4`, `film-start.webp`, `film-ende.webp`: eigener Film aus demselben Computermodell (`tools/synapse-modell/FILM.md`), 24.12.2026.
 
 ## Alarm für Tokio (`werkzeuge/erdbeben/`, 23.12.2026)
 
@@ -68,3 +69,13 @@
 - Pflanzenzelle in `bilder/zelle` (`pflanze-*`, `mikro-pflanze-*`): eigene Berechnung (`tools/zelle-modell/pflanze.py`).
 
 - `bilder/weltkarte-relief.jpg`: eigene Karte (Skript `tools/weltkarte-relief.py`). Höhen und Meerestiefen: Tilezen/Mapzen Terrain Tiles (ETOPO1, NOAA; GMTED2010 und SRTM, courtesy of the U.S. Geological Survey; weitere Quellen: github.com/tilezen/joerd, docs/attribution.md). Küsten: Natural Earth, gemeinfrei.
+## Präsentation Allergie (`biologie/klasse-9/gesundheit/allergie/bilder/`, 24.12.2026)
+
+- `pollen-rem.webp`: „Misc pollen.jpg“, Dartmouth College Electron Microscope Facility, gemeinfrei. https://commons.wikimedia.org/wiki/File:Misc_pollen.jpg (verkleinert)
+- `katze.webp`: „Cat November 2010-1a.jpg“, Alvesgaspar, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Cat_November_2010-1a.jpg (verkleinert)
+- `wiese.webp`: „Blühende Blumenwiese.JPG“, 4028mdk09, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bl%C3%BChende_Blumenwiese.JPG (Ausschnitt, verkleinert)
+- Wiese mit Tarek und Linh, Mastzelle: eigene Zeichnungen.
+
+## Präsentation Erneuerbare Energien (`geografie/klasse-9/ressourcen/erneuerbare-energien/bilder/`, 24.12.2026)
+
+Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `quelle/bilder.json` im Stundenordner. Pumpspeicher-Schnitt und Netz-Diagramm: eigene Zeichnungen, Modellwerte gerundet.
