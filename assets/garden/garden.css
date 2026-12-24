@@ -2403,3 +2403,41 @@ html { scroll-padding-top: 4rem; }
   .sx-i-quelle { padding: var(--space-xs) 0 0; }
   .sx-impuls.ohne-bild { grid-template-columns: minmax(0, 46rem); }
 }
+
+/* 47  Anwendungen passen auf den Bildschirm (Felix 24.12.: „so bauen, dass sie besser auf den Bildschirm passen“) ------
+   Regel ab 62em Breite: Bild, Regler und Erklärung stehen zusammen auf einem Bildschirm. Das Bild richtet sich auch nach der
+   Bildschirmhöhe. Links Bild und Regler, rechts Erklärung und Aufgaben. Ist rechts mehr Text, bleibt das Bild beim Scrollen stehen.
+   Klassen: .passt plus .passt-film (Film mit Nummernliste), .passt-insel (Karte mit Schnitt), .passt-modell (Modellseiten).
+   Handy und kleine Tablets hochkant bleiben unverändert. */
+@media (min-width: 62em) and (min-height: 36em) {
+  .passt h2 { max-width: none; font-size: 2.25rem; }
+  .passt .abschnitt-kopf { grid-column: 1 / -1; grid-template-columns: auto minmax(0, 1fr); margin-bottom: 0; align-items: baseline; }
+  section.passt { padding-top: var(--space-xl); padding-bottom: var(--space-2xl); }
+
+  .passt-film, .passt-insel { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-gap: var(--space-md) var(--space-xl); align-items: start; }
+  .passt-film > .bfilm { position: -webkit-sticky; position: sticky; top: 4.25rem; max-width: calc((100vh - 23rem) * 1.6); min-width: 60%; margin: 0; }
+  .passt-film .bfilm-steuer .knopf.voll { margin-bottom: var(--space-sm); }
+  .passt-film .bfilm-steuer .regler { margin-bottom: var(--space-xs); }
+  .passt-film > .erd-raster { display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; max-width: none; }
+  .passt-film .bfilm-liste { -webkit-order: -1; order: -1; margin: 0 0 var(--space-md); }
+  .passt-film .bfilm-liste li { padding: 0 0 var(--space-sm); }
+  .passt-film .bfilm-liste p { margin-top: 0; }
+  .passt-film .aufgabe { margin-top: 0; margin-bottom: var(--space-sm); }
+
+  .passt-insel .insel { display: contents; }
+  .passt-insel .karte, .passt-insel .profil { max-width: calc((100vh - 17rem) * 1.08); margin: 0; }
+  .passt-insel .insel-rechts { grid-column: 2; }
+  .passt-insel .aufgabe { margin: 0; }
+
+  .passt-modell > h2 + .mass { max-width: none; margin-top: var(--space-xs); }
+  .passt-modell .mb-paar { margin-top: var(--space-xs); margin-bottom: 0; }
+  .passt-modell .mb-paar h3 { min-height: 2.75rem; margin: 0; line-height: 2.75rem; }
+  .passt-modell .mb-links h3 { float: left; margin-right: var(--space-md); }
+  .passt-modell .mb-umschalt { float: right; margin: 0; }
+  .passt-modell .bfilm-bild, .passt-modell .au-bild, .passt-modell .vu-feld { max-width: calc((100vh - 34rem) * 1.6); min-width: 70%; }
+  .passt-modell .bfilm, .passt-modell .au-regler { margin-bottom: 0; }
+  .passt-modell .au-wahl { margin-bottom: 0; }
+  .passt-modell .au-wahl legend { float: left; margin-right: var(--space-md); line-height: 2.75rem; }
+  .passt-modell .mb-werte .au-stand { min-height: 0; margin: var(--space-xs) 0 0; }
+  .passt-modell [data-teil], .passt-modell .mb-links > .mb-neben { clear: both; }
+}
