@@ -295,7 +295,7 @@
       $("ma-m-w").textContent = tausend(m); r.setAttribute("aria-valuetext", "1 : " + tausend(m));
       $("ma-erg").innerHTML = k > 0 ? "<b>" + komma(k, 1) + " cm</b> auf der Karte sind <b>" + text(k * m) + "</b> in Wirklichkeit." : "Gib eine Strecke ein.";
       var svg = $("ma-leiste"); leeren(svg);
-      var cm = 90, x0 = 20;
+      var F = window.gardenFlaeche(svg, 126), x0 = 14, cm = Math.min(90, (F.b - 50) / 5);
       for (var i = 0; i < 5; i++) {
         svg.appendChild(el("rect", { x: x0 + i * cm, y: 30, width: cm, height: 16, "class": i % 2 ? "ma-hell" : "ma-dunkel" }));
         svg.appendChild(el("text", { x: x0 + i * cm, y: 72, "class": "wz-g-achse stark", "text-anchor": "middle" }, i === 0 ? "0" : text(i * m)));
@@ -306,7 +306,7 @@
       if (k > 0 && k <= 5) svg.appendChild(el("path", { d: "M" + x0 + " 92 H" + (x0 + k * cm), "class": "ma-strecke" }));
       if (k > 0) svg.appendChild(el("text", { x: x0, y: 112, "class": "wz-g-achse" }, k <= 5 ? "Deine Strecke: " + komma(k, 1) + " cm" : "Deine Strecke ist länger als die Leiste."));
     }
-    r.addEventListener("input", rechnen); $("ma-k").addEventListener("input", rechnen); rechnen();
+    r.addEventListener("input", rechnen); $("ma-k").addEventListener("input", rechnen); rechnen(); window.gardenBreite($("ma-leiste"), rechnen);
     var A = null, st = $("ma-status");
     function hav(p, q) { var R = 6371000, d = Math.PI / 180, a = Math.sin((q.lat - p.lat) * d / 2), b = Math.sin((q.lon - p.lon) * d / 2), x = a * a + Math.cos(p.lat * d) * Math.cos(q.lat * d) * b * b; return 2 * R * Math.asin(Math.sqrt(x)); }
     function ort(cb) {
@@ -350,6 +350,7 @@
       var rand = dk > 0 ? 360 : 0;
       return "M0 " + rand + " L" + pkt.join(" L") + " L720 " + rand + " Z";
     }
+    var rahmen = $("wt-rahmen"); if (rahmen && rahmen.scrollWidth > rahmen.clientWidth) rahmen.scrollLeft = x(13) / 720 * rahmen.scrollWidth - rahmen.clientWidth / 2; /* Berlin in die Mitte */
     var orte = $("wt-orte"), RE = [13, 4, "start"], LI = [-13, 4, "end"], OB = [0, -13, "middle"], UN = [0, 22, "middle"];
     var NAMEN = [OB, LI, LI, RE, RE, UN, RE, UN, OB, RE, LI, OB, RE, RE, UN]; // Lage der Namen, Reihenfolge wie O
     O.forEach(function (o, i) {

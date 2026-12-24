@@ -61,8 +61,9 @@
 <script>
 (function(){
  var NS='http://www.w3.org/2000/svg',sv=document.getElementById('sv');function $(i){return document.getElementById(i)}
+ var SCHMAL=(sv.clientWidth||900)<560,BR=SCHMAL?480:900,HO=SCHMAL?600:520;sv.setAttribute('viewBox','0 0 '+BR+' '+HO); /* Handy: hochkant, damit die Schrift lesbar bleibt */
  var N=[],K=[],id=0,sel=null,modus=false,ziehe=null;
- function bsp(){N=[];K=[];id=0;var a=neu('Treibhausgase',120,260),b=neu('Temperatur',360,120),c=neu('Eisfläche',620,120),d=neu('Rückstrahlung',620,400);
+ function bsp(){N=[];K=[];id=0;var a=SCHMAL?neu('Treibhausgase',110,60):neu('Treibhausgase',120,260),b=SCHMAL?neu('Temperatur',150,240):neu('Temperatur',360,120),c=SCHMAL?neu('Eisfläche',385,370):neu('Eisfläche',620,120),d=SCHMAL?neu('Rückstrahlung',150,520):neu('Rückstrahlung',620,400);
   verb(a,b,1);verb(b,c,-1);verb(c,d,1);verb(d,b,-1);sel=null;zeichnen()}
  function neu(t,x,y){var n={id:++id,t:t,x:x,y:y};N.push(n);return n}
  function nid(i){return N.filter(function(n){return n.id===i})[0]}
@@ -83,8 +84,8 @@
     sel=n.id;ziehe={n:n,ox:0,oy:0};var p=pt(e);ziehe.ox=n.x-p.x;ziehe.oy=n.y-p.y;g.setPointerCapture(e.pointerId);zeichnen()});
    g.addEventListener('keydown',function(e){var S=20;if(e.key==='ArrowLeft')n.x-=S;else if(e.key==='ArrowRight')n.x+=S;else if(e.key==='ArrowUp')n.y-=S;else if(e.key==='ArrowDown')n.y+=S;else return;e.preventDefault();clamp(n);zeichnen();var r=sv.querySelectorAll('.kn')[N.indexOf(n)];if(r)r.focus()})});
   auswerten()}
- function clamp(n){n.x=Math.max(70,Math.min(830,n.x));n.y=Math.max(40,Math.min(480,n.y))}
- function pt(e){var r=sv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*900,y:(e.clientY-r.top)/r.height*520}}
+ function clamp(n){n.x=Math.max(70,Math.min(BR-70,n.x));n.y=Math.max(40,Math.min(HO-40,n.y))}
+ function pt(e){var r=sv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*BR,y:(e.clientY-r.top)/r.height*HO}}
  sv.addEventListener('pointermove',function(e){if(!ziehe)return;var p=pt(e);ziehe.n.x=p.x+ziehe.ox;ziehe.n.y=p.y+ziehe.oy;clamp(ziehe.n);zeichnen()});
  sv.addEventListener('pointerup',function(){ziehe=null});sv.addEventListener('pointercancel',function(){ziehe=null});
  /* Kreisläufe: alle einfachen Zyklen suchen (kleine Graphen) */
@@ -92,12 +93,12 @@
   N.forEach(function(n){dfs(n.id,n.id,[n.id],[])});return res}
  function auswerten(){$('liste').innerHTML=K.map(function(k){return '<li>'+nid(k.a).t+' → '+nid(k.b).t+': '+(k.s>0?'je mehr, desto mehr (+)':'je mehr, desto weniger (−)')+'</li>'}).join('')||'<li>Noch keine Wirkungen.</li>';
   var z=zyklen();$('kreis').innerHTML=z.map(function(c){var minus=c.k.filter(function(k){return k.s<0}).length,v=minus%2===0;return '<li><span class="tag '+(v?'v':'a')+'">'+(v?'verstärkend':'ausgleichend')+'</span> '+c.n.map(function(i){return nid(i).t}).join(' → ')+' → '+nid(c.n[0]).t+' <small>('+minus+' Minus-Zeichen)</small></li>'}).join('')||'<li>Kein Kreislauf gefunden. Schließe einen Pfeil zurück zu einem früheren Faktor.</li>'}
- $('add').onclick=function(){var t=$('nm').value.trim();if(!t)return;var n=neu(t,450+Math.random()*60-30,260+Math.random()*60-30);$('nm').value='';sel=n.id;zeichnen()};
+ $('add').onclick=function(){var t=$('nm').value.trim();if(!t)return;var n=neu(t,BR/2+Math.random()*60-30,HO/2+Math.random()*60-30);$('nm').value='';sel=n.id;zeichnen()};
  $('nm').addEventListener('keydown',function(e){if(e.key==='Enter')$('add').click()});
  $('ver').onclick=function(){modus=!modus;sel=null;$('ver').setAttribute('aria-pressed',String(modus));$('hin').textContent=modus?'Verbinden: erst den Ausgangs-Faktor antippen.':'Verbinden aus.';zeichnen()};
  $('del').onclick=function(){if(sel===null)return;K=K.filter(function(k){return k.a!==sel&&k.b!==sel});N=N.filter(function(n){return n.id!==sel});sel=null;zeichnen()};
  $('bsp').onclick=bsp;
- $('png').onclick=function(){var x=new XMLSerializer().serializeToString(sv);var img=new Image();img.onload=function(){var c=document.createElement('canvas');c.width=1800;c.height=1040;var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);c.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='wirkungsgefuege.png';document.body.appendChild(a);a.click();a.remove()})};
+ $('png').onclick=function(){var x=new XMLSerializer().serializeToString(sv);var img=new Image();img.onload=function(){var c=document.createElement('canvas');c.width=2*BR;c.height=2*HO;var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);c.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='wirkungsgefuege.png';document.body.appendChild(a);a.click();a.remove()})};
   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))};
  bsp();
 })();

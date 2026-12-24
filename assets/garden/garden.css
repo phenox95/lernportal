@@ -1323,7 +1323,7 @@ a.kachel:active { background: var(--color-paper-3); }
 .wz-g-bild svg { display: block; width: 100%; height: auto; }
 .wz-g-gitter { stroke: var(--color-paper-3); stroke-width: 1; }
 .wz-g-achslinie { stroke: var(--color-ink); stroke-width: 1.5; }
-.wz-g-achse { font-family: var(--font-body); font-size: 13px; fill: var(--color-muted); }
+.wz-g-achse { font-family: var(--font-body); font-size: 14px; fill: var(--color-muted); }
 .wz-g-achse.warm { fill: var(--color-warm); }
 .wz-g-achse.kalt { fill: var(--color-kalt); }
 .wz-g-achse.stark { font-weight: 700; font-size: 15px; }
@@ -1335,6 +1335,7 @@ a.kachel:active { background: var(--color-paper-3); }
 .wz-g-linie.rot-strich, .wz-g-kurve.rot-strich { stroke: var(--color-reiz); stroke-dasharray: 8 6; }
 .wz-g-kurve { fill: none; stroke-width: 3.5; stroke-linejoin: round; }
 .wz-g-saeule { fill: var(--color-kalt); }
+.wz-g-saeule.viel { fill: #123A5E; }
 .wz-g-temp { fill: none; stroke: var(--color-warm); stroke-width: 3.5; stroke-linejoin: round; }
 .wz-g-temp-punkt { fill: var(--color-warm); }
 .wz-g-leg { display: inline-block; margin: var(--space-xs) var(--space-md) 0 0; }
@@ -1708,7 +1709,9 @@ kbd { display: inline-block; min-width: 2.2rem; padding: 0.1rem 0.5rem; border: 
 .wt-ort.nacht circle { fill: var(--color-geo); stroke: var(--color-druck-papier); }
 .wt-ort.nacht text { fill: var(--color-druck-papier); }
 .wt-ort .wt-name, .wt-ort.nacht .wt-name { font-size: 12px; fill: var(--color-ink); stroke: var(--color-druck-papier); stroke-width: 3; stroke-linejoin: round; paint-order: stroke; }
-@media (max-width: 40em) { .wt-ort .wt-name { display: none; } }
+/* Handy: Karte in voller Größe zum Schieben, sonst sind Nummern und Namen zu klein */
+.wt-rahmen { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 40em) { .wt-rahmen #wt-karte { width: 45rem; max-width: none; } }
 .wt-nr { display: inline-block; min-width: 1.6rem; margin-right: var(--space-xs); padding: 0 0.25rem; background: var(--color-paper-2); text-align: center; font-size: var(--text-sm); }
 .wt-heim { background: var(--color-paper-2); }
 .wt-l-nacht { display: inline-block; width: 1.2rem; height: 0.9rem; margin-right: var(--space-xs); vertical-align: middle; background: #0A1A2E; opacity: 0.55; }

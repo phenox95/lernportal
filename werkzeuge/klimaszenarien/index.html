@@ -20,7 +20,7 @@
 .lab-portal{--dk:#0B4F3C;--g:#0F6E56;--mint:#E8F3EC;--y:#F4B400;--b:#1F6BA5;--ink:#1A2B24;--grey:#5B6A63;--bg:#fff}.lab-portal *{box-sizing:border-box}.lab-portal{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Andika,Verdana,system-ui,sans-serif}.lab-portal{max-width:980px;margin:0 auto;padding:20px 16px 60px}.lab-portal h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:.3em 0 .4em;color:var(--dk)}.lab-portal h2{font-size:24px;margin:1.4em 0 .4em;color:var(--dk)}.lab-portal .zurueck{display:inline-block;min-height:44px;padding:10px 0;color:var(--g);font-weight:700}.lab-portal .kasten{background:var(--mint);border-radius:14px;padding:14px 18px;margin:12px 0}.lab-portal .kasten.warn{border-left:6px solid var(--y)}.lab-portal button,.lab-portal .b{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:12px;border:0;background:var(--g);color:#fff;cursor:pointer}.lab-portal button.sek{background:transparent;color:var(--g);border:2px solid var(--g)}.lab-portal button:focus-visible,.lab-portal a:focus-visible,.lab-portal input:focus-visible,.lab-portal select:focus-visible{outline:3px solid var(--y);outline-offset:2px}.lab-portal .material{border:2px solid var(--g);border-radius:14px;padding:14px 18px;margin:12px 0}.lab-portal .quelle{font-size:14px;color:var(--grey)}
 @media (prefers-reduced-motion:reduce){.lab-portal *{animation:none!important;transition:none!important}}
 
-.lab-portal .gruppen{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:12px 0}.lab-portal .gr{border:2px solid var(--g);border-radius:14px;padding:10px 14px}.lab-portal .gr h3{margin:0 0 6px;font-size:18px;color:var(--dk)}.lab-portal .rg{margin:8px 0}.lab-portal .rg label{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:15px}.lab-portal .rg output{font-weight:400;white-space:nowrap}.lab-portal input[type=range]{width:100%}.lab-portal .oben{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;align-items:start}.lab-portal svg.d{width:100%;height:auto;display:block;border:2px solid var(--g);border-radius:14px;background:#fff}.lab-portal .temp{border:3px solid var(--g);border-radius:16px;padding:14px;text-align:center}.lab-portal .temp b{display:block;font-size:clamp(44px,9vw,76px);line-height:1;color:var(--dk)}.lab-portal .leiste{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.lab-portal .tag{display:inline-block;padding:1px 8px;border-radius:8px;background:#f6e3b8;color:#1A2B24;font-size:13px;font-weight:700}.lab-portal .lg{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:14px;margin:6px 0}.lab-portal .lg i{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid #0006;margin-right:5px;vertical-align:-2px}
+.lab-portal .gruppen{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:12px 0}.lab-portal .gr{border:2px solid var(--g);border-radius:14px;padding:10px 14px}.lab-portal .gr h3{margin:0 0 6px;font-size:18px;color:var(--dk)}.lab-portal .rg{margin:8px 0}.lab-portal .rg label{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:15px}.lab-portal .rg output{font-weight:400;white-space:nowrap}.lab-portal input[type=range]{width:100%}.lab-portal .oben{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;align-items:start}.lab-portal .dt{margin:0 0 4px;font-size:15px;font-weight:700;line-height:1.3}.lab-portal .oben>div+div+div .dt{margin-top:0}.lab-portal svg.d{width:100%;height:auto;display:block;border:2px solid var(--g);border-radius:14px;background:#fff}.lab-portal .temp{border:3px solid var(--g);border-radius:16px;padding:14px;text-align:center}.lab-portal .temp b{display:block;font-size:clamp(44px,9vw,76px);line-height:1;color:var(--dk)}.lab-portal .leiste{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.lab-portal .tag{display:inline-block;padding:1px 8px;border-radius:8px;background:#f6e3b8;color:#1A2B24;font-size:13px;font-weight:700}.lab-portal .lg{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:14px;margin:6px 0}.lab-portal .lg i{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid #0006;margin-right:5px;vertical-align:-2px}
 
 </style>
 <link rel="stylesheet" href="../../assets/garden/labor-haut.css">
@@ -54,8 +54,8 @@
 <div class="oben">
 <div><div class="temp" aria-live="polite"><span>Erwärmung bis 2100 gegenüber vorindustriell</span><b id="T">–</b><span id="Tb"></span></div>
 <p class="kasten" id="bud" aria-live="polite"></p></div>
-<div><svg class="d" id="s1" viewBox="0 0 520 340" role="img" aria-label="Energiequellen bis 2100"></svg><div class="lg" id="l1"></div></div>
-<div><svg class="d" id="s2" viewBox="0 0 520 340" role="img" aria-label="Treibhausgas-Emissionen bis 2100"></svg><div class="lg" id="l2"></div></div>
+<div><p class="dt">Energie in Exajoule pro Jahr</p><svg class="d" id="s1" viewBox="0 0 520 340" role="img" aria-label="Energiequellen bis 2100"></svg><div class="lg" id="l1"></div></div>
+<div><p class="dt">Netto-Ausstoß in Milliarden Tonnen CO₂-Äquivalent pro Jahr</p><svg class="d" id="s2" viewBox="0 0 520 340" role="img" aria-label="Treibhausgas-Emissionen bis 2100"></svg><div class="lg" id="l2"></div></div>
 </div>
 </div>
 <div class="passt-nach">
@@ -95,7 +95,7 @@
 <p class="quelle">Quellen: Climate Interactive, En-ROADS User Guide, <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="noopener noreferrer" target="_blank">CC BY 4.0</a>, Struktur und Größenordnungen übernommen und selbst vereinfacht (Bearbeitung durch dieses Portal). Der Guide wurde am 18.11.2026 gelesen. Startwerte: <a href="https://github.com/owid/co2-data" rel="noopener noreferrer" target="_blank">Our World in Data, CO₂-Datensatz</a> (CC BY 4.0; Daten des Global Carbon Project und des Energy Institute), Forster et al. 2025, „Indicators of Global Climate Change 2024“, Earth System Science Data 17, 2641 (CC BY 4.0, <a href="https://doi.org/10.5194/essd-17-2641-2025" rel="noopener noreferrer" target="_blank">doi 10.5194/essd-17-2641-2025</a>), Global Carbon Budget 2025 (Global Carbon Project), IPCC-Leitlinien 2006.</p>
 <script>
 (function(){
- function $(i){return document.getElementById(i)}var NS='http://www.w3.org/2000/svg';function z(x,n){return String(Math.round(x*Math.pow(10,n))/Math.pow(10,n)).replace('.',',')}
+ function $(i){return document.getElementById(i)}var UU=300,NS='http://www.w3.org/2000/svg';function z(x,n){return String(Math.round(x*Math.pow(10,n))/Math.pow(10,n)).replace('.',',')}
  var DEF={pop:10.2,gdp:2.2,eff:1.6,lc:0.3,ky:2105,ent:0,ag:0,nat:0,tec:0},VG=null;
  var P0=8.2,E0=636,S0=0.232,FK=0.340,FO=0.353,FG=0.307,EF={k:94.6,o:73.3,g:56.1},T0=1.4,TC=0.00045,L0=4.3,N0=13.9;
  function wert(){var w={};Object.keys(DEF).forEach(function(k){w[k]=+$(k).value});return w}
@@ -107,22 +107,22 @@
    R.j.push(t);R.K.push(k);R.O.push(o);R.G.push(g);R.C.push(lc);R.E.push(ec);R.L.push(L);R.N.push(N);R.D.push(D);R.net.push(net);R.T.push(T0+TC*cum)}
   R.cum=cum;return R}
  function el(s,t,a,txt){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;$(s).appendChild(e);return e}
- function achse(s,X,Y,x0,x1,y0,y1,ink,ytxt){for(var v=Math.ceil(y0/20)*20;v<=y1;v+=y1>200?100:20){el(s,'line',{x1:X(2025),x2:X(2100),y1:Y(v),y2:Y(v),stroke:ink,'stroke-opacity':.15});el(s,'text',{x:X(2025)-6,y:Y(v)+4,'text-anchor':'end','font-size':11,fill:ink},v)}
-  [2025,2050,2075,2100].forEach(function(y){el(s,'text',{x:X(y),y:318,'text-anchor':'middle','font-size':11,fill:ink},y)});el(s,'text',{x:14,y:170,'font-size':11,fill:ink,'text-anchor':'middle',transform:'rotate(-90 14 170)'},ytxt)}
+ function achse(s,X,Y,x0,x1,y0,y1,ink,ytxt){for(var v=Math.ceil(y0/20)*20;v<=y1;v+=y1>200?200:20){el(s,'line',{x1:X(2025),x2:X(2100),y1:Y(v),y2:Y(v),stroke:ink,'stroke-opacity':.15});el(s,'text',{x:X(2025)-6,y:Y(v)+5,'text-anchor':'end','font-size':14,fill:ink},v)}
+  [2025,2050,2075,2100].forEach(function(y){el(s,'text',{x:X(y),y:UU+25,'text-anchor':'middle','font-size':14,fill:ink},y)})}
  function zeichnen(){var w=wert();Object.keys(w).forEach(function(k){var o=$(k+'o');if(!o)return;var v=w[k];o.textContent={pop:z(v,1)+' Mrd.',gdp:z(v,1)+' % pro Jahr',eff:z(v,1)+' % pro Jahr',lc:z(v,2)+' Prozentpunkte pro Jahr',ky:v>2100?'nie':v,ent:z(v,0)+' %',ag:z(v,0)+' %',nat:z(v,2)+' Mrd. t pro Jahr',tec:z(v,2)+' Mrd. t pro Jahr'}[k]});
   var R=rechne(w),B=rechne(DEF),ink=getComputedStyle(document.body).color;
   $('T').textContent='+'+z(R.T[75],1)+' °C';$('Tb').textContent='Basislinie: +'+z(B.T[75],1)+' °C'+(VG?' · Vergleich: +'+z(VG.T[75],1)+' °C':'');
   function budg(R,g){var j=null;for(var i=0;i<=75;i++)if(R.T[i]>=g){j=R.j[i];break}return j}
   var b15=budg(R,1.5),b20=budg(R,2.0);$('bud').innerHTML='<b>1,5 Grad</b> werden '+(b15?'im Szenario <b>'+b15+'</b> überschritten':'bis 2100 <b>nicht</b> überschritten')+'. <b>2 Grad</b> '+(b20?'werden <b>'+b20+'</b> überschritten':'werden bis 2100 <b>nicht</b> überschritten')+'. Restbudget ab 2025 im Lehrmodell: für 1,5 Grad etwa '+Math.round((1.5-T0)/TC)+' Milliarden Tonnen CO₂-Äquivalent, für 2 Grad etwa '+Math.round((2-T0)/TC).toLocaleString('de-DE')+'. Fachliteratur für 1,5 Grad: 130 bis 170 Milliarden Tonnen CO₂ (siehe Rechenweg).';
   /* Energie */
-  $('s1').textContent='';var X=function(y){return 55+(y-2025)/75*445},mx=Math.max.apply(null,R.K.map(function(_,i){return R.K[i]+R.O[i]+R.G[i]+R.C[i]}).concat(B.K.map(function(_,i){return B.K[i]+B.O[i]+B.G[i]+B.C[i]})));mx=Math.ceil(mx/200)*200;var Y=function(v){return 300-v/mx*270};
+  $('s1').textContent='';var hoch=function(b){return Math.max(230,Math.min(340,b*.68))},F1=window.gardenFlaeche($('s1'),hoch);UU=F1.h-34;var X=function(y){return 46+(y-2025)/75*(F1.b-66)},mx=Math.max.apply(null,R.K.map(function(_,i){return R.K[i]+R.O[i]+R.G[i]+R.C[i]}).concat(B.K.map(function(_,i){return B.K[i]+B.O[i]+B.G[i]+B.C[i]})));mx=Math.ceil(mx/200)*200;var Y=function(v){return UU-v/mx*(UU-14)};
   achse('s1',X,Y,2025,2100,0,mx,ink,'Primärenergie in Exajoule pro Jahr');var st=[['K','#4a2f2a'],['O','#c4532a'],['G','#6f87b8'],['C','#2fa06b']],acc=R.j.map(function(){return 0});
   st.forEach(function(s){var lo=acc.slice(),hi=acc.map(function(a,i){return a+R[s[0]][i]});var d='M'+R.j.map(function(y,i){return X(y)+' '+Y(hi[i])}).join('L')+'L'+R.j.map(function(y,i){return X(R.j[75-i])+' '+Y(lo[75-i])}).join('L')+'Z';el('s1','path',{d:d,fill:s[1],'fill-opacity':.9});acc=hi});
   $('l1').innerHTML='<span><i style="background:#4a2f2a"></i>Kohle</span><span><i style="background:#c4532a"></i>Öl</span><span><i style="background:#6f87b8"></i>Gas</span><span><i style="background:#2fa06b"></i>emissionsfrei (Wind, Sonne, Wasser, Atom, Biomasse)</span>';
   /* Emissionen */
-  $('s2').textContent='';var mn=Math.min(-10,Math.min.apply(null,R.net)),mx2=Math.ceil(Math.max(70,Math.max.apply(null,B.net),Math.max.apply(null,R.net))/20)*20;mn=Math.floor(mn/20)*20;var Y2=function(v){return 300-(v-mn)/(mx2-mn)*270};
-  for(var v=mn;v<=mx2;v+=20){el('s2','line',{x1:X(2025),x2:X(2100),y1:Y2(v),y2:Y2(v),stroke:ink,'stroke-opacity':v===0?.6:.15});el('s2','text',{x:49,y:Y2(v)+4,'text-anchor':'end','font-size':11,fill:ink},v)}
-  [2025,2050,2075,2100].forEach(function(y){el('s2','text',{x:X(y),y:318,'text-anchor':'middle','font-size':11,fill:ink},y)});el('s2','text',{x:14,y:170,'font-size':11,fill:ink,'text-anchor':'middle',transform:'rotate(-90 14 170)'},'Milliarden Tonnen CO₂-Äquivalent pro Jahr (netto)');
+  $('s2').textContent='';window.gardenFlaeche($('s2'),hoch);var mn=Math.min(-10,Math.min.apply(null,R.net)),mx2=Math.ceil(Math.max(70,Math.max.apply(null,B.net),Math.max.apply(null,R.net))/20)*20;mn=Math.floor(mn/20)*20;var Y2=function(v){return UU-(v-mn)/(mx2-mn)*(UU-14)};
+  for(var v=mn;v<=mx2;v+=20){el('s2','line',{x1:X(2025),x2:X(2100),y1:Y2(v),y2:Y2(v),stroke:ink,'stroke-opacity':v===0?.6:.15});el('s2','text',{x:40,y:Y2(v)+5,'text-anchor':'end','font-size':14,fill:ink},v)}
+  [2025,2050,2075,2100].forEach(function(y){el('s2','text',{x:X(y),y:UU+25,'text-anchor':'middle','font-size':14,fill:ink},y)});
   function lin(Rr,c,wd,da){el('s2','polyline',{points:Rr.j.map(function(y,i){return X(y)+','+Y2(Rr.net[i])}).join(' '),fill:'none',stroke:c,'stroke-width':wd,'stroke-dasharray':da||''})}
   lin(B,'#777',3,'7 5');if(VG)lin(VG,'#e67e22',3,'3 3');lin(R,'#1f77d0',4);
   $('l2').innerHTML='<span><i style="background:#777"></i>Basislinie</span>'+(VG?'<span><i style="background:#e67e22"></i>Vergleich</span>':'')+'<span><i style="background:#1f77d0"></i>aktuelles Szenario</span>'}
@@ -130,7 +130,7 @@
  var P={basis:{},kohle:{ky:2040},eff:{eff:3.5},erneu:{lc:1.5,ky:2045},alles:{eff:3.2,lc:1.6,ky:2040,ent:100,ag:50,nat:3,tec:2,pop:9.5}};
  [].forEach.call(document.querySelectorAll('[data-p]'),function(b){b.onclick=function(){var s=Object.assign({},DEF,P[b.dataset.p]);Object.keys(s).forEach(function(k){$(k).value=s[k]});zeichnen()}});
  $('vgl').onclick=function(){VG=rechne(wert());zeichnen()};
- window.LPKlima={rechne:rechne,DEF:DEF};zeichnen();
+ window.LPKlima={rechne:rechne,DEF:DEF};zeichnen();window.gardenBreite($('s1'),zeichnen);
 })();
 </script>
 </div></div>
