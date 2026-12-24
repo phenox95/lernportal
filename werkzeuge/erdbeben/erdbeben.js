@@ -1,10 +1,11 @@
 /* Alarm für Tokio: Erdbebenwellen auf der Karte. Alles hängt nur von Ort und Sekunde ab,
-   darum lässt sich der Ablauf vor und zurück schieben (ES5, für ältere Boards). Karte: 2 Einheiten = 1 km. */
+   darum lässt sich der Ablauf vor und zurück schieben (ES5, für ältere Boards). Karte: 2 Einheiten = 1 km,
+   sichtbar ist der Ausschnitt von OBEN bis UNTEN. */
 (function () {
   "use strict";
   function $(i) { return document.getElementById(i); }
   var NS = "http://www.w3.org/2000/svg", K = $("eb-karte"), O = JSON.parse(K.getAttribute("data-orte"));
-  var VP = 7, VS = 4, TIEFE = 20, RECHNEN = 5, TOKIO = { x: O.tokio[0], y: O.tokio[1] }, ort = {}, w = {};
+  var VP = 7, VS = 4, TIEFE = 20, RECHNEN = 5, OBEN = 330, UNTEN = 1500, TOKIO = { x: O.tokio[0], y: O.tokio[1] }, ort = {}, w = {};
   function neu(eltern, art, a) { var e = document.createElementNS(NS, art), k; for (k in a) e.setAttribute(k, a[k]); eltern.appendChild(e); return e; }
 
   var INFO = {
@@ -82,13 +83,13 @@
 
   var wahl = [].slice.call(document.getElementsByName("eb-fall"));
   function setze(x, y, fall) {
-    ort.x = Math.max(20, Math.min(1780, Math.round(x))); ort.y = Math.max(20, Math.min(1600, Math.round(y)));
+    ort.x = Math.max(20, Math.min(1780, Math.round(x))); ort.y = Math.max(OBEN + 20, Math.min(UNTEN - 20, Math.round(y)));
     wahl.forEach(function (r) { r.checked = r.value === fall; });
     if ($("eb-info").textContent !== INFO[fall]) $("eb-info").textContent = INFO[fall];
     stopp(); rechne(); $("eb-t").value = 0; zeichne();
   }
   wahl.forEach(function (r) { r.addEventListener("change", function () { var o = O["b" + r.value]; if (o) setze(o[0], o[1], r.value); else setze(ort.x, ort.y, "selbst"); }); });
-  function stelle(e) { var b = K.getBoundingClientRect(), q = e.touches && e.touches[0] || e; return [(q.clientX - b.left) / b.width * 1800, (q.clientY - b.top) / b.height * 1620]; }
+  function stelle(e) { var b = K.getBoundingClientRect(), q = e.touches && e.touches[0] || e; return [(q.clientX - b.left) / b.width * 1800, OBEN + (q.clientY - b.top) / b.height * (UNTEN - OBEN)]; }
   var zieht = false;
   K.addEventListener("click", function (e) { var p = stelle(e); setze(p[0], p[1], "selbst"); });
   function an(e) { zieht = true; if (e.cancelable) e.preventDefault(); }
