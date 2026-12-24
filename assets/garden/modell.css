@@ -122,3 +122,12 @@ main .au-wahl{margin-top:var(--space-md)}
 .bz-wahl .knopf[aria-pressed="true"]{border-bottom:3px solid var(--color-accent);color:var(--color-accent)}
 .bz-text{margin:var(--space-xs) 0;min-height:3.4em;max-width:none}.bz-werte{margin-top:var(--space-xs)}
 .bz-zelle{width:52%;padding-left:.6rem}.bz-balken{display:block;height:1rem;background:#1F4A8C}
+
+/* Stadtklima */
+.sk-paar .mb-links h3{float:none}
+.sk-bild{display:block;width:100%;height:auto;aspect-ratio:1.667;background:#F3F5E9;cursor:crosshair}
+.sk-wahl{margin:0 0 var(--space-xs);max-width:none}.sk-wahl .knopf,.sk-tun .knopf{margin:0 var(--space-xs) var(--space-xs) 0}
+.sk-tun{margin:0;max-width:none}.sk-text{margin:var(--space-xs) 0;min-height:5em;max-width:none}
+.sk-legende{list-style:none;margin:var(--space-sm) 0 0;padding:0;max-width:none}.sk-legende li{margin:0 0 .35rem;font-size:.95em;line-height:1.4}
+.sk-ring{display:inline-block;width:.9rem;height:.9rem;border-radius:.2rem;vertical-align:-.1rem;margin-right:.4rem}
+.sk-wald{background:#3C6B2F}.sk-wiese{background:#A8BC6E}.sk-bau{background:#B4645A}.sk-wasser{background:#4878B4}
