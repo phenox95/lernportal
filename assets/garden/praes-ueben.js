@@ -14,6 +14,9 @@
    [data-gleich="a"] Eingabefelder mit gleichem Namen zeigen denselben Text (Leitfrage auf zwei Folien)
    [data-haken]      Knöpfe .ub-haken zum Abhaken; data-haken="eins": nur einer ist hervorgehoben
    [data-reiter]     Knöpfe [data-r] schalten die Felder .ub-feld um
+   [data-pyramide]   Bevölkerungspyramide (SVG mit rect[data-m], rect[data-f] aus geografie/klasse-8/migration/quelle/reihe.py). data-reihen: {Name: [{j: Jahr, n: Millionen, m: [21 Werte], f: [21 Werte]}]}, data-skala: Pixel je Prozent, data-mitte.
+                     Regler input[type=range] geht durch die Stände, Knöpfe [data-land] wechseln das Land, .ub-film spielt ab, .py-jahr und .py-mio zeigen die Werte
+   [data-rechner]    Zeilen .re-zeile mit zwei Eingaben (Geburtenrate, Sterberate): rechnet .re-wert und zeichnet .re-balken
    [data-schalter]   Knöpfe [data-k] zeigen Teile mit data-teil=k, .ub-alle schaltet alle; .ub-film spielt das Video im Abschnitt von vorn */
 (function () {
   "use strict";
@@ -227,6 +230,7 @@
   document.addEventListener("keydown", function (e) {
     var d = document.querySelector(".ub-buch[open]"); if (!d) return;
     if (e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); buchZu(d); }
+    else if (e.target && e.target.tagName === "INPUT") return;
     else if (/^(Arrow|Page)/.test(e.key)) d.open = false;
   }, true);
 
@@ -260,6 +264,45 @@
     var K = alle("[data-r]", root), P = alle(".ub-feld", root);
     function auf(n) { K.forEach(function (b, k) { b.setAttribute("aria-selected", k === n ? "true" : "false"); }); P.forEach(function (p, k) { kl(p, "an", k === n); }); }
     K.forEach(function (b, k) { b.addEventListener("click", function () { auf(k); }); }); auf(0);
+  });
+
+  alle("[data-pyramide]").forEach(function (root) {
+    var R = JSON.parse(root.getAttribute("data-reihen")), mitte = +root.getAttribute("data-mitte"), skala = +root.getAttribute("data-skala"), land, uhr = 0,
+      regler = root.querySelector("input[type=range]"), L = alle("[data-land]", root), M = alle("rect[data-m]", root), F = alle("rect[data-f]", root), jahr = root.querySelector(".py-jahr"), mio = root.querySelector(".py-mio");
+    for (land in R) break;
+    function mal() {
+      var S = R[land], t = regler.value / regler.max * (S.length - 1), i = Math.min(Math.floor(t), S.length - 2), r = t - i, a = S[i], b = S[i + 1], j;
+      function w(x, y) { return x + (y - x) * r; }
+      M.forEach(function (e, k) { var v = w(a.m[k], b.m[k]) * skala; e.setAttribute("width", v.toFixed(1)); e.setAttribute("x", (mitte - v).toFixed(1)); });
+      F.forEach(function (e, k) { e.setAttribute("width", (w(a.f[k], b.f[k]) * skala).toFixed(1)); });
+      if (jahr) { j = Math.round(w(a.j, b.j)); jahr.textContent = j + (j > 2023 ? " (Vorausberechnung)" : ""); }
+      if (mio) mio.textContent = Math.round(w(a.n, b.n)).toString().replace(/(\d)(?=\d{3}$)/, "$1.") + " Mio. Menschen";
+    }
+    function halt() { clearInterval(uhr); uhr = 0; }
+    regler.addEventListener("touchstart", function (e) { e.stopPropagation(); });
+    regler.addEventListener("input", function () { halt(); mal(); });
+    L.forEach(function (b) { b.addEventListener("click", function () { land = b.getAttribute("data-land"); L.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); mal(); }); });
+    knopf(root, ".ub-film", function () {
+      if (uhr) { halt(); return; }
+      if (+regler.value >= +regler.max) regler.value = 0;
+      uhr = setInterval(function () { regler.value = +regler.value + 1; mal(); if (+regler.value >= +regler.max) halt(); }, 6000 / regler.max);
+    });
+    mal();
+  });
+
+  alle("[data-rechner]").forEach(function (root) {
+    function zahl(f) { return f.value.replace(/\s/g, "").replace(",", "."); }
+    alle(".re-zeile", root).forEach(function (z) {
+      var E = alle("input", z), wert = z.querySelector(".re-wert"), bal = z.querySelector(".re-balken i");
+      function rechne() {
+        var a = zahl(E[0]), b = zahl(E[1]), d = a - b, gut = a !== "" && b !== "" && isFinite(d);
+        wert.textContent = gut ? (d > 0 ? "+" : d < 0 ? "−" : "") + Math.abs(d).toFixed(1).replace(".", ",") + " ‰" : "–";
+        bal.style.width = gut ? Math.min(50, Math.abs(d) * 2.2) + "%" : 0;
+        bal.style.left = gut && d < 0 ? 50 - Math.min(50, -d * 2.2) + "%" : "50%";
+        kl(bal, "minus", gut && d < 0);
+      }
+      E.forEach(function (f) { f.addEventListener("input", rechne); });
+    });
   });
 
   alle("[data-schalter]").forEach(function (root) {
