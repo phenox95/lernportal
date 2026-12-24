@@ -43,7 +43,9 @@
   <p class="klein neben"><a href="../../geografie/">Geografie</a>, Quiz, Sich orientieren</p>
   <div class="titel-text"><div><h1 id="h-wz">Länder-Quiz (Orientieren)</h1><p class="lead" style="margin-top:1.25rem">Wo liegt Polen, wo Syrien, wo Ghana? Finde die Länder auf der Karte.</p></div><aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so">So arbeitest du</b></p><p class="klein">Lies zuerst die Aufgabe im Kasten. Vermute, dann probiere aus. Die Seite rechnet nur auf deinem Gerät und speichert nichts.</p></aside></div>
 </section>
-<div class="lab-rahmen rahmen"><div class="lab-portal" data-fach="geo">
+<div class="lab-rahmen rahmen passt passt-werkzeug"><div class="lab-portal" data-fach="geo">
+<div class="passt-tisch">
+<div class="passt-vor">
 <div class="kasten"><b>Sich orientieren, Stufe D bis E:</b> Länder finden und benennen. Die Karte liegt auf dem Gerät (keine Kartenkacheln aus dem Internet). Tipp für DaZ: Der gesuchte Name erscheint auch in der Familiensprache. Kleine Staaten fehlen in dieser Karte.</div>
 <div class="leiste">
  <label for="reg"><b>Gebiet</b></label><select id="reg"><option value="eu">Europa</option><option value="af">Afrika</option><option value="as">Asien</option><option value="am">Amerika</option><option value="welt">Welt</option></select>
@@ -53,9 +55,13 @@
 </div>
 <p id="frage" aria-live="polite">Wähle Gebiet und Aufgabe, dann „Neues Spiel“.</p>
 <div id="opt"></div>
+</div>
+<div class="passt-bild">
 <div id="kf"><svg id="sv" role="img" aria-label="Karte"></svg></div>
 <p id="erg" class="erg" aria-live="polite"></p>
 <p class="quelle" id="quelle"></p>
+</div>
+</div>
 <script>
 (function(){
  var REG={eu:{k:['Europe'],b:[-25,34,45,72],c:.62},af:{k:['Africa'],b:[-20,-36,53,38],c:.95},as:{k:['Asia'],b:[25,-12,150,78],c:.7},am:{k:['North America','South America'],b:[-170,-57,-30,75],c:.8},welt:{k:null,b:[-180,-60,180,85],c:.8}};

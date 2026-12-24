@@ -2410,19 +2410,21 @@ html { scroll-padding-top: 4rem; }
 /* 47  Anwendungen passen auf den Bildschirm (Felix 24.12.: „so bauen, dass sie besser auf den Bildschirm passen“) ------
    Regel ab 62em Breite: Bild, Regler und Erklärung stehen zusammen auf einem Bildschirm. Das Bild richtet sich auch nach der
    Bildschirmhöhe. Links Bild und Regler, rechts Erklärung und Aufgaben. Ist rechts mehr Text, bleibt das Bild beim Scrollen stehen.
-   Klassen: .passt plus .passt-film (Film mit Nummernliste), .passt-insel (Karte mit Schnitt), .passt-modell (Modellseiten).
+   Klassen: .passt plus .passt-film (Film mit Nummernliste), .passt-insel (Karte mit Schnitt), .passt-modell (Modellseiten),
+   .passt-werkzeug mit .passt-tisch (Werkzeuge: .passt-bild links, .passt-vor und .passt-nach rechts, Reihenfolge am Handy wie im HTML).
    Handy und kleine Tablets hochkant bleiben unverändert. */
+.passt-tisch select { max-width: 100%; }
 @media (min-width: 62em) and (min-height: 36em) {
   .passt h2 { max-width: none; font-size: 2.25rem; }
   .passt .abschnitt-kopf { grid-column: 1 / -1; grid-template-columns: auto minmax(0, 1fr); margin-bottom: 0; align-items: baseline; }
   section.passt { padding-top: var(--space-xl); padding-bottom: var(--space-2xl); }
 
   .passt-film, .passt-insel { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-gap: var(--space-md) var(--space-xl); align-items: start; }
-  .passt-film > .bfilm { position: -webkit-sticky; position: sticky; top: 4.25rem; max-width: calc((100vh - 23rem) * 1.6); min-width: 60%; margin: 0; }
+  .passt-film > .bfilm, .passt-film > .erd-film { position: -webkit-sticky; position: sticky; top: 4.25rem; max-width: calc((100vh - 23rem) * 1.6); min-width: 60%; margin: 0; }
   .passt-film .bfilm-steuer .knopf.voll { margin-bottom: var(--space-sm); }
   .passt-film .bfilm-steuer .regler { margin-bottom: var(--space-xs); }
   .passt-film > .erd-raster { display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; max-width: none; }
-  .passt-film .bfilm-liste { -webkit-order: -1; order: -1; margin: 0 0 var(--space-md); }
+  .passt-film .bfilm-liste, .passt-film .erd-raster > div + div { -webkit-order: -1; order: -1; margin: 0 0 var(--space-md); }
   .passt-film .bfilm-liste li { padding: 0 0 var(--space-sm); }
   .passt-film .bfilm-liste p { margin-top: 0; }
   .passt-film .aufgabe { margin-top: 0; margin-bottom: var(--space-sm); }
@@ -2443,4 +2445,32 @@ html { scroll-padding-top: 4rem; }
   .passt-modell .au-wahl legend { float: left; margin-right: var(--space-md); line-height: 2.75rem; }
   .passt-modell .mb-werte .au-stand { min-height: 0; margin: var(--space-xs) 0 0; }
   .passt-modell [data-teil], .passt-modell .mb-links > .mb-neben { clear: both; }
+
+  .passt-modell .ge-dna { margin: var(--space-xs) 0 0; }
+  .passt-modell .ge-farben { margin-bottom: var(--space-xs); }
+  .passt-modell .ge-farben br { display: none; }
+  .passt-modell .ge-farben span + br + span { margin-left: var(--space-md); }
+  .passt-modell .ge-tun { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-items: center; align-items: center; margin-bottom: var(--space-xs); }
+  .passt-modell .ge-tun > * { margin: 0 var(--space-md) 0 0; }
+  /* Werkzeuge: oben kompakter Titel, darunter Bild links und Bedienung rechts */
+  main[data-werkzeug] > .titel { padding-top: var(--space-md); padding-bottom: var(--space-md); }
+  main[data-werkzeug] > .titel h1 { max-width: none; font-size: 2.5rem; }
+  main[data-werkzeug] > .titel .lead { margin-top: var(--space-xs) !important; }
+  .passt-werkzeug .lab-portal { max-width: none; }
+  .passt-tisch { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto 1fr; grid-column-gap: var(--space-xl); align-items: start; }
+  .passt-tisch.breit { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .passt-bild { grid-column: 1; grid-row: 1 / span 2; position: -webkit-sticky; position: sticky; top: 4.25rem; }
+  .passt-vor { grid-column: 2; grid-row: 1; }
+  .passt-nach { grid-column: 2; grid-row: 2; }
+  .passt-bild > svg, .passt-bild > canvas { max-width: 100%; }
+  .passt-nach .wz-g-aufgaben { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+  .passt-tisch input, .passt-tisch textarea { max-width: 100%; }
+  .passt-tisch .oben { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .passt-tisch .oben > div:first-child { grid-row: 1 / span 2; }
+  .passt-tisch .wz-g-kd { min-width: 0; padding: 0; }
+  .passt-tisch .wz-g-tabelle { width: 100%; min-width: 0; table-layout: fixed; }
+  .passt-tisch .gruppen { grid-template-columns: minmax(0, 1fr); }
+  .passt-tisch .wt-tabelle th, .passt-tisch .wt-tabelle td { padding-left: 0; padding-right: 0.5rem; font-size: var(--text-sm); }
+  [data-werkzeug="laenderquiz"] .passt-bild svg { max-height: calc(100vh - 10rem); }
+  .passt-werkzeug .wz-g-raster.breit-links > .wz-g-regler { position: -webkit-sticky; position: sticky; top: 4.25rem; }
 }
