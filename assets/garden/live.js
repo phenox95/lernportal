@@ -742,7 +742,7 @@
       if (imp.aktiv === true) {
         window.START_IMPULSE = (imp.wochen || []).filter(function (w) { return w && w.frage; }).sort(function (a, b) { return String(a.ab) < String(b.ab) ? -1 : 1; }).map(function (w) {
           return { ab: w.ab || "", k: w.klasse || "", q: w.frage, e: w.erklaerung || "", b: w.bild && sicher(String(w.bild).replace(/[^\/]*$/, "")) ? ROOT + w.bild : "",
-            alt: w.bildAlt || "", src: w.bildQuelle || "",
+            alt: w.bildAlt || "", src: w.bildQuelle || "", tf: w.tippfrage || "", ti: Array.isArray(w.tipps) ? w.tipps : [],
             m: (w.material || []).map(function (pf) { var p = proj[pf]; return p ? { t: titel(p.title), h: ziel(p) } : null; }).filter(Boolean),
             z: (w.bne || []).filter(function (n) { return bneZ[n]; }).map(function (n) { return { n: n, t: bneZ[n].kurz }; }) };
         });

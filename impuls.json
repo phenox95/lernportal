@@ -1,7 +1,7 @@
 {
   "aktiv": true,
   "label": "Impuls der Woche",
-  "hinweis": "Wochenplan: Es gilt der letzte Eintrag, dessen Datum ab erreicht ist. Felder je Woche: ab, klasse, bne, frage, erklaerung, material (Pfade aus projects.json), optional bild, bildAlt, bildQuelle, link. Vorschau: ?impuls=JJJJ-MM-TT. Statt wochen geht auch ein einzelner Impuls mit frage, bild und link direkt auf oberster Ebene.",
+  "hinweis": "Wochenplan: Es gilt der letzte Eintrag, dessen Datum ab erreicht ist. Felder je Woche: ab, klasse, bne, frage, erklaerung, material (Pfade aus projects.json), optional bild, bildAlt, bildQuelle, link, tippfrage und tipps (2 bis 3 kurze Antworten zum Antippen auf der Startseite). Vorschau: ?impuls=JJJJ-MM-TT. Statt wochen geht auch ein einzelner Impuls mit frage, bild und link direkt auf oberster Ebene.",
   "wochen": [
     {
       "ab": "2026-11-09",
@@ -16,6 +16,12 @@
       "erklaerung": "Ein Handy besteht aus vielen Rohstoffen, zum Beispiel Kupfer, Gold, Kobalt und Lithium. Sie kommen aus verschiedenen Ländern und werden in mehreren Schritten verarbeitet. Zusammengebaut wird es oft wieder woanders. So entsteht ein Netz über die ganze Welt.",
       "material": [
         "geografie/klasse-10/globalisierung/globalisierung-als-netz/"
+      ],
+      "tippfrage": "Was vermutest du?",
+      "tipps": [
+        "Gold",
+        "Kobalt",
+        "Beides"
       ]
     },
     {
@@ -31,6 +37,12 @@
       "erklaerung": "Wer sich impfen lässt, schützt sich selbst. Bei manchen Krankheiten schützt er auch andere, zum Beispiel Babys, die noch nicht geimpft werden können. Darum ist Impfen nicht nur Privatsache. Wir sammeln Gründe dafür und dagegen.",
       "material": [
         "biologie/klasse-9/gesundheit/impfen/"
+      ],
+      "tippfrage": "Was meinst du?",
+      "tipps": [
+        "Meine Entscheidung",
+        "Es geht alle an",
+        "Kommt darauf an"
       ]
     },
     {
@@ -43,6 +55,12 @@
       "erklaerung": "Windräder erzeugen Strom ohne Abgase. Manche Anwohner stört der Lärm oder der Blick auf die Landschaft. Beide Seiten haben Argumente. Wir prüfen sie und urteilen selbst.",
       "material": [
         "geografie/klasse-9/ressourcen/erneuerbare-energien/"
+      ],
+      "tippfrage": "Wie entscheidest du?",
+      "tipps": [
+        "Ja",
+        "Nein",
+        "Kommt darauf an"
       ]
     },
     {
@@ -58,6 +76,12 @@
       "erklaerung": "Zum Ätna kommen viele Touristen. Das bringt Arbeit und Geld. Gleichzeitig ist der Vulkan aktiv. Wer vor Ort wohnt, trägt das Risiko. Wir fragen: Für wen lohnt sich das?",
       "material": [
         "geografie/klasse-7/risikoraeume/aetna-tourismus/"
+      ],
+      "tippfrage": "Würdest du dort Urlaub machen?",
+      "tipps": [
+        "Ja, klar",
+        "Zu riskant",
+        "Kommt darauf an"
       ]
     },
     {
@@ -70,6 +94,12 @@
       "erklaerung": "Vulkanasche und Lava verwittern zu fruchtbarem Boden. Deshalb lohnt sich Landwirtschaft am Ätna, trotz des Risikos. Wir wägen Chancen und Risiken ab.",
       "material": [
         "geografie/klasse-7/risikoraeume/aetna-landwirtschaft/"
+      ],
+      "tippfrage": "Was vermutest du?",
+      "tipps": [
+        "Der Boden ist fruchtbar",
+        "Der Vulkan wärmt die Pflanzen",
+        "Dort regnet es mehr"
       ]
     },
     {
@@ -86,6 +116,12 @@
       "erklaerung": "Energie brauchen wir für Strom, Wärme und Verkehr. Nicht jeder kann alles selbst ändern: Mieter entscheiden zum Beispiel nicht über die Heizung des Hauses. Es geht um Möglichkeiten und Grenzen.",
       "material": [
         "geografie/klasse-9/ressourcen/erneuerbare-energien/"
+      ],
+      "tippfrage": "Wo kannst du selbst am meisten ändern?",
+      "tipps": [
+        "Beim Heizen",
+        "Beim Fahren",
+        "Beim Strom"
       ]
     },
     {
@@ -99,6 +135,12 @@
       "material": [
         "geografie/klasse-9/klimawandel/klima-info/",
         "geografie/klasse-9/klimawandel/quellen-pruefen/"
+      ],
+      "tippfrage": "Worauf achtest du zuerst?",
+      "tipps": [
+        "Wer schreibt das?",
+        "Wie viele Likes hat es?",
+        "Gibt es Belege?"
       ]
     },
     {
@@ -110,7 +152,13 @@
       "bild": "assets/img/impuls/2027-01-11-natur.webp",
       "bildAlt": "Blühende Wiese mit hohen Gräsern, lila Flockenblumen und gelben Blüten.",
       "bildQuelle": "Foto: 4028mdk09, CC BY-SA 3.0, Wikimedia Commons (Blühende Blumenwiese.JPG), Ausschnitt",
-      "erklaerung": "Natur liefert uns viel, zum Beispiel Holz, Nahrung und saubere Luft. Wir sammeln, was davon wir im Alltag nutzen, ohne es zu merken."
+      "erklaerung": "Natur liefert uns viel, zum Beispiel Holz, Nahrung und saubere Luft. Wir sammeln, was davon wir im Alltag nutzen, ohne es zu merken.",
+      "tippfrage": "Was würde dir zuerst fehlen?",
+      "tipps": [
+        "Holz",
+        "Nahrung",
+        "Saubere Luft"
+      ]
     },
     {
       "ab": "2027-01-18",
@@ -121,7 +169,13 @@
       "bild": "assets/img/impuls/2027-01-18-berlin.webp",
       "bildAlt": "Straße mit Radweg-Schild und jungen Bäumen am Rand, dahinter ein Feld. Im Vordergrund ein Gehweg mit Pollern.",
       "bildQuelle": "Foto: C.Suthorn, CC BY-SA 4.0, Wikimedia Commons (3661 Radweg Berlin.jpg), Ausschnitt",
-      "erklaerung": "Städte wachsen, und alle wollen Platz: zum Wohnen, Arbeiten und Fahren. Wir sammeln Wünsche und prüfen, welche sich vertragen und welche nicht."
+      "erklaerung": "Städte wachsen, und alle wollen Platz: zum Wohnen, Arbeiten und Fahren. Wir sammeln Wünsche und prüfen, welche sich vertragen und welche nicht.",
+      "tippfrage": "Wofür soll es mehr Platz geben?",
+      "tipps": [
+        "Wohnungen",
+        "Bäume und Parks",
+        "Straßen und Wege"
+      ]
     }
   ]
 }
