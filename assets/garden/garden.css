@@ -1450,12 +1450,9 @@ a.kachel:active { background: var(--color-paper-3); }
 @-webkit-keyframes rt-lauf { from { stroke-dashoffset: 260; } to { stroke-dashoffset: 0; } }
 @keyframes rt-lauf { from { stroke-dashoffset: 260; } to { stroke-dashoffset: 0; } }
 .rb-wiese-bild { margin-top: var(--space-md); }
-.rb-himmel { fill: var(--color-himmel-oben); }
-.rb-boden { fill: var(--color-wiese); }
-.rb-hase-f { fill: var(--color-lm-kern); }
-.rb-schwanz, .rb-weiss { fill: var(--color-weiss-bluete); }
-.rb-fuchs-f { fill: var(--color-reiz); }
-.rb-auge { fill: var(--color-ink); }
+.rb-tier { opacity: 0; -webkit-transition: opacity 0.7s; transition: opacity 0.7s; }
+.rb-tier.da { opacity: 1; }
+.rb-schatten { fill: #16240a; opacity: 0.38; }
 .wz-g-l.humid { height: 0.9rem; width: 1.4rem; border: 0; background: repeating-linear-gradient(90deg, var(--color-kalt) 0 2px, var(--color-paper) 2px 6px); }
 .wz-g-l.arid { height: 0.9rem; width: 1.4rem; border: 0; background-color: var(--color-paper); background-image: radial-gradient(var(--color-warm) 1.3px, transparent 1.6px); background-size: 6px 6px; }
 .kd-muster-grund { fill: var(--color-paper); }
@@ -1677,19 +1674,23 @@ kbd { display: inline-block; min-width: 2.2rem; padding: 0.1rem 0.5rem; border: 
 .kr-k, .kr-ecke { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; min-height: 3rem; font-family: var(--font-display); font-size: 1.6rem; }
 .kr-z { display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-align-items: center; align-items: center; padding: var(--space-sm) var(--space-xs); background: var(--color-druck-papier); border: 2px solid var(--color-ink); text-align: center; }
 .kr-z b { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; }
-.kr-hund { display: block; width: 2.4rem; height: 1.6rem; margin-bottom: 0.25rem; }
-.kr-z.braun .kr-hund { border-radius: 0.8rem; } /* Fellfarbe als Fläche, braun zusätzlich rund */
-.kr-z.schwarz .kr-hund, .kr-farbe.schwarz, .kr-welpe.schwarz { background: #1C1A17; }
-.kr-z.braun .kr-hund, .kr-farbe.braun, .kr-welpe.braun { background: #7A4A26; }
+.kr-hund { display: block; width: 100%; max-width: 8.5rem; height: 7.5rem; margin-bottom: 0.25rem; background: center bottom / contain no-repeat; }
+.kr-z.schwarz .kr-hund { background-image: url(bilder/labrador/schwarz.webp); }
+.kr-z.braun .kr-hund { background-image: url(bilder/labrador/braun.webp); }
+.kr-farbe.schwarz { background: #1C1A17; }
+.kr-farbe.braun { background: #5B3A31; border-radius: 30%; } /* Form zusätzlich zur Farbe */
 .kr-quadrat.zu .kr-z > * { visibility: hidden; }
 .kr-quadrat.zu .kr-z { background: var(--color-paper-3); border-style: dashed; }
 .kr-farbe { display: inline-block; width: 0.9rem; height: 0.9rem; margin-right: var(--space-xs); vertical-align: middle; }
 .kr-wurf-raster { margin-top: var(--space-xl); }
 .kr-welpen { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; min-height: 4rem; }
-.kr-welpe { display: inline-block; width: 1.6rem; height: 1.6rem; margin: 0 4px 4px 0; border-radius: 50%; }
-.kr-welpen.n4 .kr-welpe { width: 3.5rem; height: 3.5rem; }
-.kr-welpen.n100 .kr-welpe { width: 1.05rem; height: 1.05rem; margin: 0 3px 3px 0; }
-.kr-welpe.braun { border-radius: 30%; } /* Form zusätzlich zur Farbe */
+.kr-welpe { display: inline-block; width: 3.4rem; height: 3.4rem; margin: 0 6px 6px 0; background: center bottom / contain no-repeat; }
+.kr-welpe.schwarz { background-image: url(bilder/labrador/schwarz-klein.webp); }
+.kr-welpe.braun { background-image: url(bilder/labrador/braun-klein.webp); }
+.kr-welpen.n4 .kr-welpe { width: 6.5rem; height: 6.5rem; }
+.kr-welpen.n4 .kr-welpe.schwarz { background-image: url(bilder/labrador/schwarz.webp); }
+.kr-welpen.n4 .kr-welpe.braun { background-image: url(bilder/labrador/braun.webp); }
+.kr-welpen.n100 .kr-welpe { width: 2rem; height: 2rem; margin: 0 4px 4px 0; }
 
 .mi-steuer .knopf { margin: 0 var(--space-lg) var(--space-xs) 0; }
 .mi-bild canvas { display: block; width: 100%; height: auto; cursor: crosshair; -ms-touch-action: none; touch-action: none; }
