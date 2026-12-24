@@ -79,3 +79,5 @@
 ## Präsentation Erneuerbare Energien (`geografie/klasse-9/ressourcen/erneuerbare-energien/bilder/`, 24.12.2026)
 
 Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `quelle/bilder.json` im Stundenordner. Pumpspeicher-Schnitt und Netz-Diagramm: eigene Zeichnungen, Modellwerte gerundet.
+
+- Bilder in `bilder/vergleich`: Landsat 5 und 8, U.S. Geological Survey und NASA, gemeinfrei. Eigene Bearbeitung, Szenen und Rechenweg in `tools/satellitenpaare.py`.
