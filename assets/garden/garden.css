@@ -1450,12 +1450,9 @@ a.kachel:active { background: var(--color-paper-3); }
 @-webkit-keyframes rt-lauf { from { stroke-dashoffset: 260; } to { stroke-dashoffset: 0; } }
 @keyframes rt-lauf { from { stroke-dashoffset: 260; } to { stroke-dashoffset: 0; } }
 .rb-wiese-bild { margin-top: var(--space-md); }
-.rb-himmel { fill: var(--color-himmel-oben); }
-.rb-boden { fill: var(--color-wiese); }
-.rb-hase-f { fill: var(--color-lm-kern); }
-.rb-schwanz, .rb-weiss { fill: var(--color-weiss-bluete); }
-.rb-fuchs-f { fill: var(--color-reiz); }
-.rb-auge { fill: var(--color-ink); }
+.rb-tier { opacity: 0; -webkit-transition: opacity 0.7s; transition: opacity 0.7s; }
+.rb-tier.da { opacity: 1; }
+.rb-schatten { fill: #16240a; opacity: 0.38; }
 .wz-g-l.humid { height: 0.9rem; width: 1.4rem; border: 0; background: repeating-linear-gradient(90deg, var(--color-kalt) 0 2px, var(--color-paper) 2px 6px); }
 .wz-g-l.arid { height: 0.9rem; width: 1.4rem; border: 0; background-color: var(--color-paper); background-image: radial-gradient(var(--color-warm) 1.3px, transparent 1.6px); background-size: 6px 6px; }
 .kd-muster-grund { fill: var(--color-paper); }

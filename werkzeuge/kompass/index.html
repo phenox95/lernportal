@@ -48,7 +48,21 @@
 <div class="kasten"><b>Sich orientieren (Karten, Orientierungsraster, Stufe D bis E):</b> <b>Bestimme</b> mit dem Gerät die Himmelsrichtung, in die dein Handy zeigt. <b>Vergleiche</b> mit der Karte und <b>nenne</b> die Richtung zu drei Orten im Schulhaus oder auf dem Schulhof. <b>Beurteile</b>, wie genau der Kompass ist (Metall, Magnete, Gerät).</div>
 </div>
 <div class="passt-bild">
-<svg id="ro" viewBox="-110 -110 220 220" role="img" aria-label="Kompassrose"><circle r="100" fill="none" stroke="currentColor" stroke-width="3"/><g id="rose"><text y="-78" text-anchor="middle" font-size="22" font-weight="700" fill="#c0392b">N</text><text x="80" y="8" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">O</text><text y="94" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">S</text><text x="-80" y="8" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor">W</text></g><path d="M0 -60 L8 0 L-8 0 Z" fill="#c0392b" opacity=".0"/><path d="M0 -95 L10 -75 L-10 -75 Z" fill="#F4B400" stroke="#000" stroke-width="2"/></svg>
+<svg id="ro" viewBox="-120 -128 240 248" role="img" aria-label="Kompass von oben. Oben ist die Richtung, in die dein Gerät zeigt. Die rote Spitze der Nadel zeigt nach Norden.">
+<defs>
+<linearGradient id="ko-metall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6F1E2"/><stop offset=".22" stop-color="#B99B5E"/><stop offset=".45" stop-color="#F1E2B4"/><stop offset=".62" stop-color="#8E7138"/><stop offset=".82" stop-color="#D9BF85"/><stop offset="1" stop-color="#6F5728"/></linearGradient>
+<linearGradient id="ko-innen" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#EBD9A8"/><stop offset=".5" stop-color="#8E7138"/><stop offset="1" stop-color="#5E4A20"/></linearGradient>
+<radialGradient id="ko-blatt" cx=".42" cy=".36" r=".75"><stop offset="0" stop-color="#FFFDF4"/><stop offset=".7" stop-color="#F5EED9"/><stop offset="1" stop-color="#DCCFA9"/></radialGradient>
+<linearGradient id="ko-rot" x1="0" x2="1"><stop offset="0" stop-color="#E0483A"/><stop offset=".5" stop-color="#C22A1E"/><stop offset=".5" stop-color="#8E1810"/><stop offset="1" stop-color="#A5231A"/></linearGradient>
+<linearGradient id="ko-stahl" x1="0" x2="1"><stop offset="0" stop-color="#F4F6F7"/><stop offset=".5" stop-color="#C3CBD0"/><stop offset=".5" stop-color="#7E8A92"/><stop offset="1" stop-color="#98A4AB"/></linearGradient>
+<linearGradient id="ko-glas" x1=".1" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="ko-weich" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>
+<ellipse cx="3" cy="7" rx="110" ry="109" fill="#1a2b24" opacity=".28" filter="url(#ko-weich)"/>
+<circle r="110" fill="url(#ko-metall)"/><circle r="110" fill="none" stroke="#5E4A20" stroke-width="1"/><circle r="99.5" fill="url(#ko-innen)"/><circle r="96" fill="url(#ko-blatt)"/>
+<g id="rose"></g>
+<circle r="96" fill="none" stroke="#3a2c10" stroke-width="3" opacity=".35"/>
+<path d="M-70 -50 A86 86 0 0 1 40 -76 A110 110 0 0 0 -70 -50Z" fill="url(#ko-glas)"/>
+<path d="M0 -95 L9 -121 L0 -114 L-9 -121 Z" fill="#1A2B24" stroke="#FFFDF4" stroke-width="1.5" stroke-linejoin="round"/></svg>
 <p class="grad" id="gr" aria-live="polite">– °</p><p class="grad" style="font-size:28px" id="ri"></p>
 </div>
 <div class="passt-nach">
@@ -61,6 +75,18 @@
 (function(){
  function $(i){return document.getElementById(i)}
  var N=['Norden','Nordosten','Osten','Südosten','Süden','Südwesten','Westen','Nordwesten'];
+ /* Kompassblatt: Teilung alle 2 Grad, Zahlen alle 30 Grad, Rose mit 16 Spitzen, Nadel zeigt immer nach Norden */
+ (function(){
+  var t='',i,w,r;function P(g,q){var b=g*Math.PI/180;return (q*Math.sin(b)).toFixed(2)+' '+(-q*Math.cos(b)).toFixed(2)}
+  for(i=0;i<360;i+=2){r=i%30===0?85:i%10===0?87.5:91;t+='<path d="M'+P(i,94)+'L'+P(i,r)+'" stroke="#2B2412" stroke-width="'+(i%30===0?1.6:i%10===0?1:.5)+'"/>'}
+  for(i=0;i<360;i+=30)t+='<text transform="rotate('+i+')" y="-76.5" text-anchor="middle" font-size="8" fill="#2B2412">'+i+'</text>';
+  t+='<circle r="73" fill="none" stroke="#2B2412" stroke-width=".7"/><circle r="70.8" fill="none" stroke="#2B2412" stroke-width=".35"/><circle r="26" fill="none" stroke="#2B2412" stroke-width=".5"/>';
+  function spitze(g,l,b,o){return '<path d="M0 0L'+P(g,l)+'L'+P(g+o,b)+'Z" fill="#F8F2DF" stroke="#4A3C1C" stroke-width=".5"/><path d="M0 0L'+P(g,l)+'L'+P(g-o,b)+'Z" fill="#6B5A33" stroke="#4A3C1C" stroke-width=".5"/>'}
+  for(i=0;i<16;i++)if(i%2)t+=spitze(i*22.5,30,9,30);for(i=0;i<8;i++)if(i%2)t+=spitze(i*45,42,12,28);for(i=0;i<4;i++)t+=spitze(i*90,50,13,45);
+  [['N',0],['O',90],['S',180],['W',270]].forEach(function(q){t+='<text transform="rotate('+q[1]+')" y="-54.5" text-anchor="middle" font-size="18" font-weight="700" fill="'+(q[0]==='N'?'#B3261B':'#1F1A0C')+'">'+q[0]+'</text>'});
+  [['NO',45],['SO',135],['SW',225],['NW',315]].forEach(function(q){t+='<text transform="rotate('+q[1]+')" y="-47" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4A3C1C">'+q[0]+'</text>'});
+  t+='<path d="M2.5 -65L9 3L2.5 71L-4 3Z" fill="#1a1405" opacity=".22"/><path d="M0 -70L6.5 0L-6.5 0Z" fill="url(#ko-rot)" stroke="#6E130C" stroke-width=".4"/><path d="M0 66L6.5 0L-6.5 0Z" fill="url(#ko-stahl)" stroke="#59646B" stroke-width=".4"/><circle r="5.6" fill="url(#ko-metall)" stroke="#5E4A20" stroke-width=".6"/><circle r="2" fill="#5E4A20"/>';
+  $('rose').innerHTML=t})();
  function zeige(h){h=((h%360)+360)%360;$('gr').textContent=Math.round(h)+' °';$('ri').textContent=N[Math.round(h/45)%8];$('rose').setAttribute('transform','rotate('+(-h)+')')}
  function ev(e){var h=null;if(typeof e.webkitCompassHeading==='number')h=e.webkitCompassHeading;else if(e.absolute&&typeof e.alpha==='number')h=360-e.alpha;else if(typeof e.alpha==='number')h=360-e.alpha;if(h!==null){$('st').dataset.ok='1';zeige(h)}}
  $('an').onclick=function(){
