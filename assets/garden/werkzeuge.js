@@ -147,7 +147,7 @@
         var q = (1 / t.e - 1 / KAM[k][0]) / (1 / KAM[k + 1][0] - 1 / KAM[k][0]), y = (KAM[k][1] + (KAM[k + 1][1] - KAM[k][1]) * q) * WH, m = (KAM[k][2] + (KAM[k + 1][2] - KAM[k][2]) * q) * WH;
         var a = t.fuchs ? ART[3] : ART[n % 5 === 4 ? 2 : n % 2], h = m * a[2] * 1.25, w = h * a[1], x = Math.max(w / 2 + 2, Math.min(WB - w / 2 - 2, t.x));
         var g = el("g", { "class": "rb-tier", transform: "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ")" + (rnd() < 0.5 ? " scale(-1 1)" : "") });
-        g.appendChild(el("ellipse", { cx: 0, cy: -h * 0.02, rx: w * 0.42, ry: h * 0.07, "class": "rb-schatten" }));
+        g.appendChild(el("ellipse", { cx: 0, cy: -h * 0.05, rx: w * 0.36, ry: h * 0.06, "class": "rb-schatten" }));
         var b = el("image", { x: (-w / 2).toFixed(1), y: (-h).toFixed(1), width: w.toFixed(1), height: h.toFixed(1) }), u = BASIS + "bilder/wiese/" + a[0] + ".webp";
         b.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", u); b.setAttribute("href", u); g.appendChild(b); tierG.appendChild(g); (t.fuchs ? slotsF : slotsH).push(g);
       });

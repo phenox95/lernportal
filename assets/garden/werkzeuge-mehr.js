@@ -223,28 +223,13 @@
   (function () {
     var cv = $("mi-cv"); if (!cv || !cv.getContext) return;
     var g = cv.getContext("2d"), bild = null, modus = null, tmp = [], kal = null, mess = [], uebung = true;
-    var PX_100 = 150; /* Übungsbild: 100 µm sind 150 Pixel */
-    function zufall(s) { return function () { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+    var B = 960, H = 671; /* Zeichenmaß, unabhängig von der Auflösung des Canvas */
     function uebungsbild() {
-      /* Zwiebelhaut, gezeichnet: lange Zellen in versetzten Reihen. Länge 220 bis 360 µm, Breite 50 bis 80 µm (typische Werte, Schätzung). */
-      var c = document.createElement("canvas"); c.width = 960; c.height = 600; var x = c.getContext("2d"), r = zufall(11);
-      x.fillStyle = "#E9EEDD"; x.fillRect(0, 0, 960, 600);
-      var y = -20;
-      while (y < 600) {
-        var h = (50 + r() * 30) * PX_100 / 100, xx = -r() * 200;
-        while (xx < 960) {
-          var w = (220 + r() * 140) * PX_100 / 100;
-          x.fillStyle = r() < 0.5 ? "#D9E3C6" : "#DFE7CF"; x.fillRect(xx, y, w, h);
-          x.strokeStyle = "#5E7150"; x.lineWidth = 3; x.strokeRect(xx + 1.5, y + 1.5, w - 3, h - 3);
-          x.fillStyle = "#8C7C52"; x.beginPath(); x.ellipse ? x.ellipse(xx + w * (0.3 + r() * 0.4), y + h / 2, 11, 8, 0, 0, 6.3) : x.arc(xx + w / 2, y + h / 2, 9, 0, 6.3); x.fill();
-          xx += w;
-        }
-        y += h;
-      }
-      x.fillStyle = "rgba(243,245,233,0.92)"; x.fillRect(680, 540, 270, 44);
-      x.fillStyle = "#072311"; x.fillRect(700, 566, PX_100, 8);
-      x.font = "bold 20px Andika, sans-serif"; x.fillText("100 µm", 700 + PX_100 + 12, 577);
-      var i = new Image(); i.onload = function () { bild = i; zeichnen(); }; i.src = c.toDataURL("image/png");
+      /* Echte Aufnahme: Haut der roten Zwiebel, 100-fach. Der Balken im Foto ist 200 µm lang. */
+      var i = new Image();
+      i.onload = function () { if (uebung) { bild = i; zeichnen(); } };
+      i.onerror = function () { if (uebung) $("mi-status").textContent = "Das Foto lädt gerade nicht. Lade die Seite neu oder nimm ein eigenes Foto."; };
+      i.src = "../../assets/garden/bilder/zwiebelhaut-rot.webp";
     }
     function abst(a, b) { return Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y)); }
     function linie(a, b, f, nr) {
@@ -254,7 +239,8 @@
       if (nr) { var mx = (a.x + b.x) / 2 + 12, my = (a.y + b.y) / 2 - 12; g.fillStyle = "#FDFDF8"; g.beginPath(); g.arc(mx, my, 14, 0, 6.3); g.fill(); g.fillStyle = "#072311"; g.font = "bold 18px Andika, sans-serif"; g.textAlign = "center"; g.fillText(nr, mx, my + 6); g.textAlign = "start"; }
     }
     function zeichnen() {
-      g.fillStyle = "#222"; g.fillRect(0, 0, cv.width, cv.height); if (bild) g.drawImage(bild, 0, 0, cv.width, cv.height);
+      g.setTransform(cv.width / B, 0, 0, cv.width / B, 0, 0);
+      g.fillStyle = "#222"; g.fillRect(0, 0, B, H); if (bild) g.drawImage(bild, 0, 0, B, H);
       if (kal) linie(kal.a, kal.b, "#C2410C");
       mess.forEach(function (m, i) { linie(m.a, m.b, "#1F6A19", String(i + 1)); });
       tmp.forEach(function (p) { g.fillStyle = "#072311"; g.beginPath(); g.arc(p.x, p.y, 8, 0, 6.3); g.fill(); g.fillStyle = "#FDFDF8"; g.beginPath(); g.arc(p.x, p.y, 4, 0, 6.3); g.fill(); });
@@ -270,17 +256,17 @@
     function setzen(m) { modus = m; tmp = []; $("mi-kal").setAttribute("aria-pressed", String(m === "kal")); $("mi-mess").setAttribute("aria-pressed", String(m === "mess")); }
     var status = $("mi-status");
     $("mi-kal").addEventListener("click", function () { setzen("kal"); status.textContent = "Maßstab: Tippe auf das eine Ende des Balkens."; });
-    $("mi-mess").addEventListener("click", function () { if (!kal) { status.textContent = "Setze zuerst den Maßstab (Knopf 1)."; return; } setzen("mess"); status.textContent = "Messen: Tippe auf die Zellwand am linken Ende der Zelle."; });
+    $("mi-mess").addEventListener("click", function () { if (!kal) { status.textContent = "Setze zuerst den Maßstab (Knopf 1)."; return; } setzen("mess"); status.textContent = "Messen: Tippe auf die Zellwand an einem Ende der Zelle."; });
     $("mi-loeschen").addEventListener("click", function () { kal = null; mess = []; tmp = []; setzen(null); zeichnen(); tabelle(); status.textContent = "Alle Punkte gelöscht. Beginne mit „1 Maßstab setzen“."; });
     $("mi-laenge").addEventListener("input", function () { if (kal) { var L = parseFloat(String(this.value).replace(",", ".")); if (L > 0) { kal.f = L / abst(kal.a, kal.b); tabelle(); } } });
     $("mi-foto").addEventListener("click", function () { $("mi-datei").click(); });
     $("mi-datei").addEventListener("change", function () {
       var f = this.files[0]; if (!f) return; var u = URL.createObjectURL(f), i = new Image();
-      i.onload = function () { bild = i; uebung = false; cv.height = Math.round(cv.width * i.naturalHeight / i.naturalWidth); kal = null; mess = []; tmp = []; setzen(null); zeichnen(); tabelle();
+      i.onload = function () { bild = i; uebung = false; H = B * i.naturalHeight / i.naturalWidth; cv.height = Math.round(cv.width * H / B); kal = null; mess = []; tmp = []; setzen(null); zeichnen(); tabelle();
         $("mi-bildtext").textContent = "Dein Foto. Es bleibt auf diesem Gerät."; status.textContent = "Foto geladen. Tippe auf „1 Maßstab setzen“ und markiere eine Strecke, deren Länge du kennst."; };
       i.src = u;
     });
-    function pos(ev) { var r = cv.getBoundingClientRect(); return { x: (ev.clientX - r.left) / r.width * cv.width, y: (ev.clientY - r.top) / r.height * cv.height }; }
+    function pos(ev) { var r = cv.getBoundingClientRect(); return { x: (ev.clientX - r.left) / r.width * B, y: (ev.clientY - r.top) / r.height * H }; }
     cv.addEventListener("pointerdown", function (ev) {
       if (!modus || !bild) { status.textContent = "Wähle zuerst „1 Maßstab setzen“ oder „2 Zelle messen“."; return; }
       ev.preventDefault(); tmp.push(pos(ev));
@@ -290,7 +276,7 @@
           var L = parseFloat(String($("mi-laenge").value).replace(",", "."));
           if (!(L > 0)) { status.textContent = "Gib rechts eine Länge größer als 0 ein."; zeichnen(); return; }
           kal = { a: a, b: b, f: L / abst(a, b) }; setzen("mess");
-          status.textContent = "Maßstab gesetzt. Jetzt misst du: Tippe auf die Zellwand am linken Ende der Zelle.";
+          status.textContent = "Maßstab gesetzt. Jetzt misst du: Tippe auf die Zellwand an einem Ende der Zelle.";
         } else { mess.push({ a: a, b: b }); status.textContent = "Zelle " + mess.length + ": " + komma(abst(a, b) * kal.f, 0) + " µm. Tippe für die nächste Zelle."; }
         tabelle();
       } else status.textContent = "Jetzt das andere Ende.";
