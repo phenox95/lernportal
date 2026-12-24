@@ -115,3 +115,10 @@ main .au-wahl{margin-top:var(--space-md)}
 @media (min-width:62em){.passt-modell .eb-karte{max-width:calc((100vh - 36rem) * 1.54);min-width:70%}}
 /* Monsun: Karte passt mit auf den Bildschirm */
 @media (min-width:62em){.passt-modell .mo-feld{max-width:calc((100vh - 21rem) * .961);min-width:60%}.passt-modell .mb-neben .mo-stand{min-height:0}.passt-modell+section .mo-legende{margin-top:0}}
+
+/* Blutzucker */
+.bz-paar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bz-bild{display:block;width:100%;height:auto;aspect-ratio:1.61;background:#F3F5E9}
+.bz-wahl,.bz-tun{margin:var(--space-sm) 0 0;max-width:none}.bz-wahl .knopf,.bz-tun .knopf{margin:0 var(--space-sm) var(--space-xs) 0}
+.bz-wahl .knopf[aria-pressed="true"]{border-bottom:3px solid var(--color-accent);color:var(--color-accent)}
+.bz-text{margin:var(--space-xs) 0;min-height:3.4em;max-width:none}.bz-werte{margin-top:var(--space-xs)}
+.bz-zelle{width:52%;padding-left:.6rem}.bz-balken{display:block;height:1rem;background:#1F4A8C}
