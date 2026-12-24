@@ -417,7 +417,17 @@ body { caret-color: var(--color-ink); }
 .steuerung .knopf { margin-left: 0; margin-right: var(--space-lg); }
 .knopf.voll[disabled] { background: var(--color-muted); color: var(--color-accent-ink); }
 .themen .zeile { grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 52em) { .themen .zeile { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: center; } }
+/* Felix 24.12.: Themenfelder ab Tablet als Karten, hochkant 2, quer 4 nebeneinander. Am Handy bleibt die Liste. */
+@media (min-width: 40.01em) {
+  .themen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: var(--space-sm); }
+  .zeilen.themen li + li { margin-top: 0; }
+  .themen .zeile { display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; height: 100%; padding: var(--space-md); background: var(--color-paper-2); }
+  .themen .zeile-kopf { display: block; margin-bottom: var(--space-sm); }
+  .themen .zeile-kopf .sym { display: block; width: 2rem; height: 2rem; margin: 0 0 var(--space-sm); }
+  .themen .zeile-titel { display: block; font-size: 1.25rem; overflow-wrap: break-word; }
+  .themen .zeile-info { margin-top: auto; }
+}
+@media (min-width: 62em) { .themen { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .zeile-kopf { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
 .zeile-kopf .sym { -webkit-flex: none; flex: none; margin-right: var(--space-md); color: var(--fach); }
 
