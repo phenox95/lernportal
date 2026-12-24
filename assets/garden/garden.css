@@ -2421,7 +2421,8 @@ html { scroll-padding-top: 4rem; }
   section.passt { padding-top: var(--space-xl); padding-bottom: var(--space-2xl); }
 
   .passt-film, .passt-insel { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-gap: var(--space-md) var(--space-xl); align-items: start; }
-  .passt-film > .bfilm, .passt-film > .erd-film { position: -webkit-sticky; position: sticky; top: 4.25rem; max-width: calc((100vh - 23rem) * 1.6); min-width: 60%; margin: 0; }
+  /* Keine Prozent-Mindestbreite bei Rasterfeldern: Safari rechnet sie vom ganzen Raster aus, der Film ragt dann in die rechte Spalte. */
+  .passt-film > .bfilm, .passt-film > .erd-film { position: -webkit-sticky; position: sticky; top: 4.25rem; max-width: max(calc((100vh - 23rem) * 1.6), 26rem); margin: 0; }
   .passt-film .bfilm-steuer .knopf.voll { margin-bottom: var(--space-sm); }
   .passt-film .bfilm-steuer .regler { margin-bottom: var(--space-xs); }
   .passt-film > .erd-raster { display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; max-width: none; }
@@ -2440,7 +2441,7 @@ html { scroll-padding-top: 4rem; }
   .passt-modell .mb-paar h3 { min-height: 2.75rem; margin: 0; line-height: 2.75rem; }
   .passt-modell .mb-links h3 { float: left; margin-right: var(--space-md); }
   .passt-modell .mb-umschalt { float: right; margin: 0; }
-  .passt-modell .bfilm-bild, .passt-modell .au-bild, .passt-modell .vu-feld { max-width: calc((100vh - 34rem) * 1.6); min-width: 70%; }
+  .passt-modell .bfilm-bild, .passt-modell .au-bild, .passt-modell .vu-feld { max-width: max(calc((100vh - 34rem) * 1.6), 20rem); }
   .passt-modell .bfilm, .passt-modell .au-regler { margin-bottom: 0; }
   .passt-modell .au-wahl { margin-bottom: 0; }
   .passt-modell .au-wahl legend { float: left; margin-right: var(--space-md); line-height: 2.75rem; }
