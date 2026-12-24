@@ -87,7 +87,7 @@
     gl.linkProgram(pr); if (!ok || !gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
     gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     var o = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(o); gl.vertexAttribPointer(o, 2, gl.FLOAT, false, 0, 0);
-    var u = {}, tex = []; ['bild', 'hoehe', 'himmel', 'px', 'L', 'v0', 'v1', 'zeit', 'krone', 'eis', 'innen', 'ueber', 'dk'].forEach(function (n) { u[n] = gl.getUniformLocation(pr, n); });
+    var u = {}, tex = []; ['bild', 'hoehe', 'himmel', 'px', 'L', 'v0', 'v1', 'zeit', 'krone', 'eis', 'weiss', 'grenze', 'innen', 'ueber', 'dk'].forEach(function (n) { u[n] = gl.getUniformLocation(pr, n); });
     ['bild', 'hoehe', 'himmel', 'weiss', 'grenze'].forEach(function (n, i) { tex[i] = gl.createTexture(); gl.uniform1i(u[n], i); });
     gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
     function laden(i, b, genau) {
