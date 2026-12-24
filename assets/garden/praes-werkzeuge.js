@@ -1238,7 +1238,9 @@ var GARDEN_BASIS = (document.currentScript && document.currentScript.src || "").
   /* ---------- Datum: kleines Tagesdatum unten links auf jeder Folie (an Tafel und Board üblich), unten links; Schalter unter „Weitere Werkzeuge“ ---------- */
   const datumEl = neu("div", "lp-pr-datum");
   datumEl.setAttribute("aria-hidden", "true");
-  stage.appendChild(datumEl);
+  /* In der Leiste unter der Folie, damit es nie auf Text oder Karten liegt */
+  const leisteEl = document.querySelector(".pr-leiste"), nummerEl = document.getElementById("pr-nummer");
+  if (leisteEl && nummerEl) leisteEl.insertBefore(datumEl, nummerEl); else stage.appendChild(datumEl);
   let datumTaste = null;
   const datumText = () => { try { return new Intl.DateTimeFormat("de-DE", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date()); } catch (e) { return new Date().toLocaleDateString("de-DE"); } };
   function datumZeigen(an) {
@@ -1423,7 +1425,7 @@ var GARDEN_BASIS = (document.currentScript && document.currentScript.src || "").
     };
     blendeTaste = eintrag("Blende", "B", () => blendeSchalte(), "Blende: Teil der Folie verdecken");
     blendeTaste.setAttribute("aria-pressed", "false");
-    datumTaste = eintrag("Datum anzeigen", "", () => datumZeigen(datumEl.hidden), "Tagesdatum oben auf der Folie ein- oder ausblenden");
+    datumTaste = eintrag("Datum anzeigen", "", () => datumZeigen(datumEl.hidden), "Tagesdatum unter der Folie ein- oder ausblenden");
     datumTaste.classList.toggle("on", !datumEl.hidden); datumTaste.setAttribute("aria-pressed", String(!datumEl.hidden));
     eintrag("Wer ist dran?", "Z", () => schalte("zufall"), "Zufallsnummer");
     eintrag("Gruppen losen", "G", () => schalte("gruppen"), "Gruppen losen");
