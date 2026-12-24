@@ -121,3 +121,10 @@ main .au-wahl{margin-top:var(--space-md)}
 .he-organe caption{text-align:left;margin-bottom:.2rem}.he-zelle{width:42%}.eb-werte .he-zelle{padding-left:.6rem}.he-balken{display:block;height:1rem;background:#B3240F}
 @media (max-width:40em){.he-werte .he-organe{margin-top:var(--space-md)}}
 @media (min-width:62em){.passt-modell .he-paar{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.passt-modell .he-bild{width:auto;max-width:100%;height:max(calc(100vh - 26rem),24rem);margin:0 auto}.passt-modell .he-text{min-height:3.1em}.passt-modell .he-paar .bfilm-bild,.passt-modell .he-paar .au-bild{max-width:max(calc((100vh - 35rem) * 1.6),24rem)}}
+
+/* Blutzucker */
+.bz-paar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bz-bild{display:block;width:100%;height:auto;aspect-ratio:1.61;background:#F3F5E9}
+.bz-wahl,.bz-tun{margin:var(--space-sm) 0 0;max-width:none}.bz-wahl .knopf,.bz-tun .knopf{margin:0 var(--space-sm) var(--space-xs) 0}
+.bz-wahl .knopf[aria-pressed="true"]{border-bottom:3px solid var(--color-accent);color:var(--color-accent)}
+.bz-text{margin:var(--space-xs) 0;min-height:3.4em;max-width:none}.bz-werte{margin-top:var(--space-xs)}
+.bz-zelle{width:52%;padding-left:.6rem}.bz-balken{display:block;height:1rem;background:#1F4A8C}
