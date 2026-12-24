@@ -69,6 +69,8 @@ for i, p in enumerate(projekte):
                 err(f"{n}: Fach passt nicht zum Pfad „{pa}“")
             if m.group(2) not in re.findall(r"\d+", p.get("grade", "")):
                 err(f"{n}: Klasse passt nicht zum Pfad „{pa}“")
+        elif re.match(r"^(werkzeuge|filme|uebungen)/[^/]+/$", pa):
+            pass
         elif p.get("subject") in ("Biologie", "Geografie"):
             wrn(f"{n}: Pfad „{pa}“ folgt nicht <fach>/klasse-<n>/…")
         # Ordnerregel: <fach>/klasse-<n>/<themenfeld-slug>/…

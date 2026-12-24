@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Das Nahrungsnetz der Wiese am Waldrand</title>
+<link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.json">
+<script src="../../assets/garden/offline.js" defer></script>
+<meta name="description" content="Wer frisst wen? Tippe Tiere und Pflanzen an und lass eine Art verschwinden.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/garden/garden.css">
+<script src="../../assets/garden/garden.js"></script>
+<link rel="stylesheet" href="../../assets/garden/modell.css">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="../../">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="../../">Start</a><a href="../../biologie/">Biologie</a><a href="../../geografie/">Geografie</a><a href="../../alle/">Material</a><a href="../../bne/">Nachhaltigkeit</a><a href="../../nachrichten/">Nachrichten</a><a href="../../begriffe/">Begriffe</a><a href="../../kalender/">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="../../">Start</a></li><li><a href="../../biologie/">Biologie</a></li><li><a href="../../geografie/">Geografie</a></li><li><a href="../../alle/">Material</a></li><li><a href="../../bne/">Nachhaltigkeit</a></li><li><a href="../../nachrichten/">Nachrichten</a></li><li><a href="../../begriffe/">Begriffe</a></li><li><a href="../../kalender/">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" data-werkzeug="nahrungsnetz">
+<section class="titel rahmen" aria-labelledby="h-wz">
+  <p class="klein neben"><a href="../../biologie/">Biologie</a>, Klasse 7 bis 10, Ökologie</p>
+  <h1 id="h-wz">Wer frisst wen auf der Wiese am Waldrand?</h1>
+  <p class="lead">16 Arten, die bei uns wirklich zusammen vorkommen. Jeder Pfeil zeigt, wohin die Nahrung geht.</p>
+</section>
+<section class="abschnitt rahmen passt passt-modell" aria-labelledby="h-au1">
+  <h2 id="h-au1">Das Netz erkunden</h2>
+  <p class="mass">Tippe eine Art an. Dann siehst du, was sie frisst und wer sie frisst. Danach kannst du eine Art verschwinden lassen und 30 Jahre zuschauen.</p>
+  <div class="mb-paar nn-paar">
+  <div class="mb-links">
+    <canvas id="nn-bild" class="nn-bild" width="900" height="700" tabindex="0" role="img" aria-label="Nahrungsnetz mit 16 Arten. Unten die Pflanzen Gras, Brennnessel und Eiche, darüber Pflanzenfresser wie Heuschrecke, Reh, Raupe und Blattlaus, darüber Feldmaus, Kreuzspinne, Marienkäfer und Igel, ganz oben Rotfuchs, Blaumeise und Mäusebussard. Rechts die Zersetzer Regenwurm und Hallimasch."></canvas>
+  </div>
+  <div class="mb-rechts">
+    <h3>Was passiert, wenn eine Art verschwindet?</h3>
+    <p class="nn-text" id="nn-text" aria-live="polite"></p>
+    <p class="nn-tun"><button type="button" class="knopf" id="nn-weg" hidden>Art verschwinden lassen</button><button type="button" class="knopf" id="nn-neu" hidden>Von vorn</button></p>
+    <p class="klein neben">Die Balken unter den Bildern zeigen, ob eine Art mehr oder weniger geworden ist. Grün nach rechts heißt mehr, rot nach links heißt weniger.</p>
+    <ul class="nn-legende"><li><span class="nn-ring nn-pflanze"></span><b>Produzenten:</b> Pflanzen stellen aus Licht ihre Nahrung selbst her.</li><li><span class="nn-ring nn-tier"></span><b>Konsumenten:</b> Tiere fressen Pflanzen oder andere Tiere.</li><li><span class="nn-ring nn-zersetzer"></span><b>Zersetzer:</b> Sie bauen totes Material ab. So kommen die Stoffe zurück in den Boden.</li></ul>
+  </div>
+  </div>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-au2">
+  <h2 id="h-au2">Aufgaben</h2>
+  <ol class="au-aufg">
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Nenne</b> drei Arten, die nur Pflanzen fressen. Nutze das Netz.</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Zeichne</b> eine Nahrungskette aus dem Netz mit vier Gliedern. Beginne bei einer Pflanze.</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Beschreibe</b>, was der Regenwurm und der Hallimasch im Netz machen.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span>Lass den Marienkäfer verschwinden. <b>Beschreibe</b>, was mit den Blattläusen passiert. <b>Erkläre</b> warum.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span>Lass die Feldmaus verschwinden. <b>Erkläre</b>, warum der Mäusebussard weniger wird, der Igel aber mehr. Beide fressen keine Pflanzen.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Vergleiche</b>: Was passiert, wenn die Eiche verschwindet, und was, wenn der Rotfuchs verschwindet? <b>Erkläre</b> den Unterschied.</li>
+    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span>Lass nacheinander die Kreuzspinne und den Marienkäfer verschwinden. <b>Erkläre</b> am Netz, warum eine Art mit vielen Beutetieren einen Verlust besser aushält als eine Art mit nur einer Beute.</li>
+    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Beurteile</b> die Aussage: „Wenn eine einzige Art ausstirbt, ist das nicht so schlimm.“ Nutze mindestens zwei Beispiele aus dem Modell.</li>
+    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Entwickle</b> einen Vorschlag, wie man auf einer Wiese in Berlin mehr Arten dieses Netzes fördern kann. <b>Begründe</b> ihn mit dem Netz.</li>
+  </ol>
+  <details class="au-hilfe"><summary>Wörter und Satzanfänge</summary><p class="mass"><b>Produ-zent:</b> eine Pflanze. Sie stellt aus Licht, Wasser und Kohlenstoffdioxid Nahrung her.<br><b>Konsu-ment:</b> ein Tier. Es frisst Pflanzen oder andere Tiere.<br><b>Zer-setzer:</b> Lebewesen, die totes Material abbauen, zum Beispiel Regenwurm und Pilz.<br><b>Nahrungs-kette:</b> eine Reihe: Pflanze, Pflanzenfresser, Fleischfresser.<br><b>Nahrungs-netz:</b> viele Ketten, die zusammenhängen.</p><p class="mass">Ohne … gibt es mehr …, weil …<br>Das trifft auch …, obwohl … , denn beide fressen …<br>Die Art hält den Verlust besser aus, weil sie …</p></details>
+  <p class="klein neben mass"><b>Das ist ein Modell.</b> Alle 16 Arten leben wirklich zusammen an einem Waldrand in Brandenburg, und alle Pfeile gibt es auch in echt. Trotzdem fehlen viele Arten, zum Beispiel Bakterien, Fliegen und Käfer im Boden. Die Rechnung dahinter ist stark vereinfacht: Jede Art startet bei 100, und alle Arten fressen gleich stark. Echte Bestände hängen auch vom Wetter, von Krankheiten und vom Menschen ab. Die Zahlen sind also keine Vorhersage, sondern zeigen die Richtung.</p>
+  <p class="klein neben mass" id="nn-quellen"><b>Fotos:</b> alle von iNaturalist, aufgenommen in Deutschland, zugeschnitten. Stieleiche (Quercus robur): Alexis Tinker-Tsavalas, CC BY 4.0, Beobachtung 49814252 · Wiesen-Lieschgras (Phleum pratense): Alexis Tinker-Tsavalas, CC BY 4.0, Beobachtung 50644794 · Brennnessel (Urtica dioica): T. Pedro Hafermann, CC0 1.0, Beobachtung 35445856 · Reh (Capreolus capreolus): Stuart, CC0 1.0, Beobachtung 200422513 · Feldmaus (Microtus arvalis): Manuel Schwarz, CC BY 4.0, Beobachtung 52704519 · Raupe des Tagpfauenauges (Aglais io): Harald Schnöde (Schnde), CC0 1.0, Beobachtung 305782154 · Blattläuse (Aphididae): Alexis Tinker-Tsavalas, CC BY 4.0, Beobachtung 81401813 · Heuschrecke (Chorthippus): Holger Braun, CC BY 4.0, Beobachtung 317038158 · Regenwurm (Lumbricus terrestris): Jonas V., CC BY 4.0, Beobachtung 320521216 · Marienkäfer (Coccinella septempunctata): Alexis Tinker-Tsavalas, CC BY 4.0, Beobachtung 65335444 · Blaumeise (Cyanistes caeruleus): Leonard Wägele, CC0 1.0, Beobachtung 36865636 · Kreuzspinne (Araneus diadematus): Frank, CC BY 4.0, Beobachtung 180097686 · Igel (Erinaceus europaeus): Christoph Moning, CC BY 4.0, Beobachtung 37985862 · Rotfuchs (Vulpes vulpes): Kai Löhr, CC BY 4.0, Beobachtung 408993564 · Mäusebussard (Buteo buteo): Christoph Moning, CC BY 4.0, Beobachtung 192097624 · Hallimasch (Armillaria): ahabo, CC BY 4.0, Beobachtung 139248254.</p>
+</section>
+<script src="../../assets/garden/modell.js"></script>
+<script src="nahrungsnetz.js"></script>
+</main>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="../../stunden/">Alle Stunden</a></li><li><a href="../../alle/">Alle Materialien</a></li><li><a href="../../werkzeuge/karteikasten/">Karteikasten</a></li><li><a href="../../labor/begriffe-sprachen/">Begriffe in Familiensprachen</a></li><li><a href="../../suchsel/">Suchsel</a></li><li><a href="../../labor/">Labor</a></li></ul>
+    <ul class="klein"><li><a href="../../hilfe/">Hilfe</a></li><li><a href="../../fuer-lehrkraefte/">Für Lehrkräfte</a></li><li><a href="../../werkzeuge/quellenblatt/">Quellenblatt</a></li><li><a href="../../impressum/">Impressum</a></li><li><a href="../../datenschutz/">Datenschutz</a></li><li><a href="../../assets/garden/LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>

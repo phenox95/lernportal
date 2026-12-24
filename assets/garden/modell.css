@@ -122,3 +122,9 @@ main .au-wahl{margin-top:var(--space-md)}
 .bz-wahl .knopf[aria-pressed="true"]{border-bottom:3px solid var(--color-accent);color:var(--color-accent)}
 .bz-text{margin:var(--space-xs) 0;min-height:3.4em;max-width:none}.bz-werte{margin-top:var(--space-xs)}
 .bz-zelle{width:52%;padding-left:.6rem}.bz-balken{display:block;height:1rem;background:#1F4A8C}
+/* Nahrungsnetz */
+.nn-paar{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.nn-bild{display:block;width:100%;height:auto;aspect-ratio:1.28;background:#F3F5E9;cursor:pointer}
+.nn-text{margin:var(--space-xs) 0;min-height:7em;max-width:none}.nn-tun{margin:0;max-width:none}.nn-tun .knopf{margin:0 var(--space-sm) var(--space-xs) 0}
+.nn-legende{margin-top:var(--space-sm)}.nn-ring{display:inline-block;width:.9rem;height:.9rem;border-radius:50%;border:3px solid;vertical-align:-.1rem;margin-right:.3rem}
+.nn-pflanze{border-color:#3C6B2F}.nn-tier{border-color:#1F4A8C}.nn-zersetzer{border-color:#6B4A1F}
+.nn-legende{list-style:none;margin:var(--space-sm) 0 0;padding:0;max-width:none}.nn-legende li{margin:0 0 .35rem;padding:0;font-size:.95em;line-height:1.4}
