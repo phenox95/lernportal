@@ -102,5 +102,5 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 
 - `klimaorte.json` und Potsdam in `klimastreifen.json`: GHCN-Daily, NOAA National Centers for Environmental Information (Menne u. a. 2012, doi:10.7289/V5D21VHZ). Mittel aus Tageswerten, eigene Berechnung.
 - Erde in `klimastreifen.json`: NASA GISS, GISTEMP v4, gemeinfrei, über github.com/datasets/global-temp.
-- `laender-co2.json`: Our World in Data, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), github.com/owid/co2-data. Ursprung: Global Carbon Budget; Bolt und van Zanden, Maddison Project Database 2023. Auswahl, Rundung, Umrechnung je Person.
+- `laender-co2.json`: Our World in Data, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), github.com/owid/co2-data. Ursprung: Global Carbon Budget; Bolt und van Zanden, Maddison Project Database 2023. Auswahl, Rundung, Umrechnung je Person. Kleine Weltkarte: Natural Earth, gemeinfrei, vereinfacht.
 - Farben der Klimastreifen: ColorBrewer (Cynthia Brewer, Apache 2.0), Idee der Klimastreifen: Ed Hawkins, University of Reading.

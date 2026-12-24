@@ -364,3 +364,5 @@ window.gardenBreite = function (svg, fn) {
   function neu() { if (svg.clientWidth !== alt) { alt = svg.clientWidth; fn(); } }
   window.addEventListener("resize", neu); window.addEventListener("load", neu);
 };
+/* Säule mit runden oberen Ecken, unten gerade */
+window.gardenSaeule = function (x, y, b, h, r) { r = Math.max(0, Math.min(r == null ? 4 : r, h, b / 2)); return "M" + x + " " + (y + h) + "V" + (y + r) + "Q" + x + " " + y + " " + (x + r) + " " + y + "H" + (x + b - r) + "Q" + (x + b) + " " + y + " " + (x + b) + " " + (y + r) + "V" + (y + h) + "Z"; };

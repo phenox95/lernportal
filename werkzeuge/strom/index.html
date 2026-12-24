@@ -51,7 +51,8 @@
 <div class="leiste"><label for="tag"><b>Tag</b></label><select id="tag"></select><button type="button" class="sek" id="mx">Tag mit höchstem Anteil Erneuerbarer</button><button type="button" class="sek" id="mn">Tag mit niedrigstem Anteil</button></div>
 </div>
 <div class="passt-bild">
-<svg id="sv" viewBox="0 0 900 440" role="img" aria-label="Stromerzeugung über den Tag nach Quellen, Zahlen in der Tabelle darunter"></svg>
+<p class="dg-kopf" id="st">Strom in Deutschland</p><p class="dg-unter">Erzeugung und Verbrauch in Gigawatt (GW), Stunde für Stunde</p>
+<svg class="dg" id="sv" viewBox="0 0 900 440" role="img" aria-label="Stromerzeugung über den Tag nach Quellen, Zahlen in der Tabelle darunter"></svg>
 <p id="tip"></p>
 <div class="lg" id="lg" aria-hidden="true"></div>
 <p class="erg" id="ke" aria-live="polite"></p>
@@ -75,13 +76,20 @@
   return{n:idx.length,summe:summe,er:er,anteil:summe?er/summe:0,min:Math.min.apply(null,ern),max:Math.max.apply(null,ern),pv:pv,wi:wi,mxpv:mxpv,mxwi:mxwi,gas:gas,kohle:kohle}}
  function datum(t){var d=t.split('-');return d[2]+'.'+d[1]+'.'+d[0]}
  function zeichnen(){var sv=$('sv');sv.textContent='';var t=$('tag').value,idx=tagdaten(t),ink=getComputedStyle(document.body).color;if(!idx.length)return;
-  var F=window.gardenFlaeche(sv,function(b){return Math.max(330,Math.min(460,b*.5))}),eng=F.b<480,L=58,R=F.b-(eng?14:22),T=14,B=F.h-60,n=idx.length;var stapel=[],mx=0;idx.forEach(function(i){var a=0,row={};ORD.forEach(function(nm){var v=D.reihen[nm][i]||0;row[nm]=[a,a+v];a+=v});stapel.push(row);mx=Math.max(mx,a,D.reihen['Netzlast'][i]||0)});mx=Math.ceil(mx/10000)*10000;
+  var F=window.gardenFlaeche(sv,function(b){return Math.max(330,Math.min(460,b*.5))}),eng=F.b<480,L=34,R=F.b-(eng?14:22),T=40,B=F.h-60,n=idx.length;var stapel=[],mx=0;idx.forEach(function(i){var a=0,row={};ORD.forEach(function(nm){var v=D.reihen[nm][i]||0;row[nm]=[a,a+v];a+=v});stapel.push(row);mx=Math.max(mx,a,D.reihen['Netzlast'][i]||0)});mx=Math.ceil(mx/10000)*10000;
   var X=function(k){return L+k/(n-1)*(R-L)},Y=function(v){return B-v/mx*(B-T)};
-  for(var v=0;v<=mx;v+=10000){el('line',{x1:L,x2:R,y1:Y(v),y2:Y(v),stroke:ink,'stroke-opacity':.15});el('text',{x:L-8,y:Y(v)+5,'text-anchor':'end','font-size':14,fill:ink},(v/1000)+' GW')}
-  ORD.forEach(function(nm){var up='M'+X(0)+' '+Y(stapel[0][nm][1]),k;for(k=1;k<n;k++)up+='L'+X(k)+' '+Y(stapel[k][nm][1]);for(k=n-1;k>=0;k--)up+='L'+X(k)+' '+Y(stapel[k][nm][0]);el('path',{d:up+'Z',fill:FARBE[nm],stroke:'#00000030','stroke-width':.5})});
-  var np=idx.map(function(i,k){return X(k)+','+Y(D.reihen['Netzlast'][i]||0)}).join(' ');el('polyline',{points:np,fill:'none',stroke:ink,'stroke-width':3,'stroke-dasharray':'8 5'});
+  $('st').textContent='Strom am '+datum(t);
+  /* Leiste oben: dunkle Stunden (keine Photovoltaik) und helle Stunden */
+  var pvs=idx.map(function(i){return (D.reihen['Photovoltaik'][i]||0)>100}),a=0;while(a<n){var e=a;while(e<n-1&&pvs[e+1]===pvs[a])e++;var xa=a?X(a)-(X(1)-X(0))/2:L,xb=e<n-1?X(e)+(X(1)-X(0))/2:R;el('rect',{x:xa,y:6,width:xb-xa,height:24,fill:pvs[a]?'#F6E3A1':'#22314A'});if(xb-xa>58)el('text',{x:(xa+xb)/2,y:23,'text-anchor':'middle','font-size':14,'font-weight':700,fill:pvs[a]?'#072311':'#fff'},pvs[a]?'☀ hell':'☾ dunkel');a=e+1}
+  /* Namen in die Flächen schreiben, wo sie ganz hineinpassen */
+  function beschrifte(){ORD.forEach(function(nm){var b=nm.length*8.2+10,best=null;for(var x=L+b/2+4;x<R-b/2-4;x+=6){var o=-1e9,u=1e9;for(var k=0;k<n;k++){if(X(k)<x-b/2-(X(1)-X(0))||X(k)>x+b/2+(X(1)-X(0)))continue;o=Math.max(o,Y(stapel[k][nm][1]));u=Math.min(u,Y(stapel[k][nm][0]))}if(u-o>19&&(!best||u-o>best[2]))best=[x,(o+u)/2,u-o]}
+   if(best)el('text',{x:best[0],y:best[1]+5,'text-anchor':'middle','font-size':14,'font-weight':700,fill:/Braun|Stein|Biomasse|Wasser|Pump|Offshore/.test(nm)?'#fff':'#072311','pointer-events':'none'},nm)})}
+  for(var v=0;v<=mx;v+=eng?20000:10000){el('line',{x1:L,x2:R,y1:Y(v),y2:Y(v),stroke:ink,'stroke-opacity':.15});el('text',{x:L-8,y:Y(v)+5,'text-anchor':'end','font-size':14,fill:ink},v/1000)}
+  ORD.forEach(function(nm){var up='M'+X(0)+' '+Y(stapel[0][nm][1]),k;for(k=1;k<n;k++)up+='L'+X(k)+' '+Y(stapel[k][nm][1]);for(k=n-1;k>=0;k--)up+='L'+X(k)+' '+Y(stapel[k][nm][0]);el('path',{d:up+'Z',fill:FARBE[nm],stroke:'#FDFDF8','stroke-width':1.5,'stroke-linejoin':'round'})});
+  beschrifte();
+  var np=idx.map(function(i,k){return X(k)+','+Y(D.reihen['Netzlast'][i]||0)}).join(' ');el('polyline',{points:np,fill:'none',stroke:ink,'stroke-width':2.5,'stroke-dasharray':'7 4'});
   for(var h=0;h<n;h+=eng?6:3)el('text',{x:X(h),y:B+22,'text-anchor':'middle','font-size':14,fill:ink},D.zeit[idx[h]].slice(11));
-  el('text',{x:(L+R)/2,y:B+48,'text-anchor':'middle','font-size':15,fill:ink,'font-weight':700},(eng?'Uhrzeit am ':'Uhrzeit (Beginn der Stunde) am ')+datum(t));
+  el('text',{x:(L+R)/2,y:B+48,'text-anchor':'middle','font-size':14,fill:ink},'Uhrzeit (Beginn der Stunde)');
   var cur=el('line',{x1:0,x2:0,y1:T,y2:B,stroke:ink,'stroke-width':2,visibility:'hidden'});$('tip').textContent='Tippe ins Diagramm. Dann stehen hier die Werte dieser Stunde.';
   function zeige(ev){var rc=sv.getBoundingClientRect(),x=(ev.clientX-rc.left)/rc.width*F.b,k=Math.max(0,Math.min(n-1,Math.round((x-L)/(R-L)*(n-1))));cur.setAttribute('x1',X(k));cur.setAttribute('x2',X(k));cur.setAttribute('visibility','visible');var i=idx[k],pv=D.reihen['Photovoltaik'][i]||0,wi=(D.reihen['Wind Onshore'][i]||0)+(D.reihen['Wind Offshore'][i]||0),ge=0,er=0;ORD.forEach(function(nm){var vv=D.reihen[nm][i]||0;ge+=vv;if(D.gruppen[nm]==='erneuerbar')er+=vv});
    $('tip').innerHTML='<b>'+D.zeit[i].slice(11)+' Uhr:</b> Erneuerbare '+z(er/ge*100,0)+' %, Verbrauch '+z((D.reihen['Netzlast'][i]||0)/1000,1)+' GW, Photovoltaik '+z(pv/1000,1)+' GW, Wind '+z(wi/1000,1)+' GW'}

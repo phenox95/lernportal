@@ -1334,15 +1334,18 @@ a.kachel:active { background: var(--color-paper-3); }
 .wz-g-linie.gruen, .wz-g-kurve.gruen { stroke: var(--color-accent); }
 .wz-g-linie.rot-strich, .wz-g-kurve.rot-strich { stroke: var(--color-reiz); stroke-dasharray: 8 6; }
 .wz-g-kurve { fill: none; stroke-width: 3.5; stroke-linejoin: round; }
-.wz-g-saeule { fill: var(--color-kalt); }
-.wz-g-saeule.viel { fill: #123A5E; }
+.wz-g-saeule { fill: #5C9ACB; }
+.wz-g-saeule.viel { fill: #1F5F9E; }
 .wz-g-temp { fill: none; stroke: var(--color-warm); stroke-width: 3.5; stroke-linejoin: round; }
-.wz-g-temp-punkt { fill: var(--color-warm); }
+.wz-g-temp-punkt { fill: var(--color-warm); stroke: var(--color-druck-papier); stroke-width: 2; }
+.kd-hof { fill: none; stroke: var(--color-druck-papier); stroke-width: 7; stroke-linejoin: round; }
+.kd-lage.humid { fill: #CFE1EF; } .kd-lage.arid { fill: #F1DCA6; }
+.kd-lage-text { font-family: var(--font-body); font-size: 14px; font-weight: 700; fill: var(--color-ink); }
 .wz-g-leg { display: inline-block; margin: var(--space-xs) var(--space-md) 0 0; }
 .wz-g-l { display: inline-block; width: 1.75rem; height: 0; margin-right: var(--space-xs); vertical-align: middle; border-top: 3px solid var(--color-accent); }
 .wz-g-l.rot-strich { border-top: 3px dashed var(--color-reiz); }
 .wz-g-l.warm { border-top: 3px solid var(--color-warm); }
-.wz-g-l.kalt { height: 0.9rem; width: 0.9rem; border: 0; background: var(--color-kalt); }
+.wz-g-l.kalt { height: 0.9rem; width: 0.9rem; border: 0; background: #5C9ACB; }
 .wz-g-werte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: var(--space-sm); margin: var(--space-md) 0 0; }
 .wz-g-werte div { padding: var(--space-sm); border-top: 2px solid var(--color-ink); }
 .wz-g-werte dt { font-size: var(--text-sm); color: var(--color-muted); }
@@ -2480,3 +2483,16 @@ html { scroll-padding-top: 4rem; }
   [data-werkzeug="laenderquiz"] .passt-bild svg { max-height: calc(100vh - 10rem); }
   .passt-werkzeug .wz-g-raster.breit-links > .wz-g-regler { position: -webkit-sticky; position: sticky; top: 4.25rem; }
 }
+
+/* 48 Diagramme: Überschrift in Vollkorn, Einheit darunter, helle Fläche ohne Rahmen, zarte Gitterlinien */
+.dg-kopf { margin: 0 0 var(--space-xs); font-family: var(--font-display); font-size: 1.45rem; font-weight: 600; line-height: 1.15; font-variant-numeric: lining-nums; color: var(--color-ink); }
+.dg-unter { margin: 0 0 var(--space-xs); font-size: 1rem; line-height: 1.35; color: var(--color-muted); }
+.lab-portal svg.dg, svg.dg { display: block; width: 100%; height: auto; max-width: none; border: 0 !important; background: var(--color-druck-papier) !important; }
+.dg-atlas { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between; padding: 0 0 var(--space-sm); }
+.dg-atlas > div { min-width: 0; }
+.dg-karte { position: relative; -webkit-flex: none; flex: none; width: 11rem; height: 5.5rem; margin-left: var(--space-md); background: url(bilder/weltkarte-relief.jpg) 0 0 / 100% 100%; }
+.dg-karte i { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--color-warm); border: 2.5px solid #fff; }
+@media (max-width: 40em) { .dg-karte { width: 7.5rem; height: 3.75rem; } .dg-kopf { font-size: 1.25rem; } }
+.rt-saeule { fill: var(--color-accent); }
+.rt-wert { font-weight: 700; fill: var(--color-ink); stroke: var(--color-druck-papier); stroke-width: 4; stroke-linejoin: round; paint-order: stroke; }
+#rb-diagramm .wz-g-kurve { stroke-width: 2.75; }

@@ -66,13 +66,14 @@ def schreibe(name, d):
 erde = [[int(z["Year"]), round(float(z["Mean"]), 2)] for z in csv.DictReader(lade("https://raw.githubusercontent.com/datasets/global-temp/master/data/annual.csv", "erde.csv")) if z["Source"] == "GISTEMP" and int(z["Year"]) <= 2025]
 schreibe("klimastreifen.json", {"potsdam": jahresmittel(station("GM000003342")[0]), "erde": erde})
 
-ORTE = (("Berlin-Dahlem", "GM000003319"), ("Málaga (Spanien)", "SP000006155"), ("Jakutsk (Russland)", "RSM00024959"),
-        ("Alice Springs (Australien)", "ASN00015590"), ("Darwin (Australien)", "ASN00014015"), ("Hilo (Hawaii)", "USW00021504"))
-schreibe("klimaorte.json", {"zeitraum": f"{VON} bis {BIS}", "orte": [dict(zip(("ort", "t", "n"), (o, *normal(nr)))) for o, nr in ORTE]})
+# Name, Station, Breite, Länge, Höhe in m (aus ghcnd-stations.txt)
+ORTE = (("Berlin-Dahlem", "GM000003319", 52.46, 13.30, 51), ("Málaga (Spanien)", "SP000006155", 36.67, -4.49, 7), ("Jakutsk (Russland)", "RSM00024959", 62.02, 129.72, 98),
+        ("Alice Springs (Australien)", "ASN00015590", -23.80, 133.89, 546), ("Darwin (Australien)", "ASN00014015", -12.42, 130.89, 30), ("Hilo (Hawaii)", "USW00021504", 19.72, -155.05, 9))
+schreibe("klimaorte.json", {"zeitraum": f"{VON} bis {BIS}", "orte": [dict(zip(("ort", "t", "n"), (o, *normal(nr))), lage=[b, l, h]) for o, nr, b, l, h in ORTE]})
 
 JAHR = "2022"  # letztes Jahr mit Wirtschaftsdaten im Maddison-Datensatz
-EU = "Deutschland:DEU Frankreich:FRA Polen:POL Schweden:SWE Norwegen:NOR Schweiz:CHE Spanien:ESP Italien:ITA Vereinigtes_Königreich:GBR Ukraine:UKR Russland:RUS Türkei:TUR"
-AS = "China:CHN Indien:IND Japan:JPN Südkorea:KOR Indonesien:IDN Bangladesch:BGD Pakistan:PAK Vietnam:VNM Philippinen:PHL Iran:IRN Saudi-Arabien:SAU Katar:QAT Mongolei:MNG"
+EU = "Deutschland:DEU Frankreich:FRA Polen:POL Schweden:SWE Norwegen:NOR Schweiz:CHE Spanien:ESP Italien:ITA Vereinigtes_Königreich:GBR Ukraine:UKR Russland:RUS"
+AS = "China:CHN Indien:IND Japan:JPN Südkorea:KOR Indonesien:IDN Bangladesch:BGD Pakistan:PAK Vietnam:VNM Philippinen:PHL Iran:IRN Saudi-Arabien:SAU Katar:QAT Mongolei:MNG Türkei:TUR"
 AF = "Nigeria:NGA Äthiopien:ETH Ägypten:EGY Südafrika:ZAF Kenia:KEN DR_Kongo:COD Marokko:MAR Ghana:GHA Tschad:TCD Libyen:LBY"
 AM = "USA:USA Kanada:CAN Mexiko:MEX Brasilien:BRA Argentinien:ARG Kolumbien:COL Peru:PER Chile:CHL Kuba:CUB Haiti:HTI Costa_Rica:CRI"
 OZ = "Australien:AUS Neuseeland:NZL"
@@ -85,5 +86,25 @@ for kontinent, liste in (("Europa", EU), ("Asien", AS), ("Afrika", AF), ("Amerik
             print("  ohne Wert:", name); continue
         ew = float(z["population"])
         laender.append([name.replace("_", " "), round(float(z["gdp"]) / ew / 100) * 100, round(float(z["co2_per_capita"]), 2 if float(z["co2_per_capita"]) < 1 else 1), round(ew / 1e6, 1), kontinent])
-schreibe("laender-co2.json", {"jahr": int(JAHR), "laender": laender})
+
+
+def kontinente():
+    """Kleine Weltkarte als Legende: Umrisse je Kontinent aus daten/laender.json (Natural Earth), stark vereinfacht, 360 x 145 Einheiten."""
+    NAME = {"Europe": "Europa", "Asia": "Asien", "Africa": "Afrika", "North America": "Amerika", "South America": "Amerika", "Oceania": "Ozeanien"}
+    aus = collections.defaultdict(str)
+    for land in json.load(open(ZIEL / "laender.json", encoding="utf-8"))["laender"]:
+        if land["k"] not in NAME:
+            continue
+        for ring in land["r"]:
+            pkt, letzt = [], None
+            for lon, lat in ring:
+                if letzt is None or abs(lon - letzt[0]) + abs(lat - letzt[1]) > 1.6:
+                    pkt.append(f"{lon + 180:.0f} {85 - lat:.0f}"); letzt = lon, lat
+            if len(pkt) > 3:
+                aus[NAME[land["k"]]] += "M" + "L".join(pkt) + "Z"
+    return dict(aus)
+
+
+welt = next(z for z in csv.DictReader(lade("https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-data.csv", "co2.csv")) if z["country"] == "World" and z["year"] == JAHR)
+schreibe("laender-co2.json", {"jahr": int(JAHR), "welt": round(float(welt["co2_per_capita"]), 1), "karte": kontinente(), "laender": laender})
 for l in laender: print("  ", *l)

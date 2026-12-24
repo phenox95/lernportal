@@ -52,10 +52,10 @@
 </div>
 <div class="passt-bild">
 <div class="oben">
-<div><div class="temp" aria-live="polite"><span>Erwärmung bis 2100 gegenüber vorindustriell</span><b id="T">–</b><span id="Tb"></span></div>
+<div><div class="temp" aria-live="polite"><span>Erwärmung bis 2100 gegenüber vorindustriell</span><b id="T">–</b><span id="Tb"></span><svg class="dg" id="s0" viewBox="0 0 300 190" role="img" aria-label="Erwärmung bis 2100 als Kurve, mit den Marken 1,5 und 2 Grad"></svg></div>
 <p class="kasten" id="bud" aria-live="polite"></p></div>
-<div><p class="dt">Energie in Exajoule pro Jahr</p><svg class="d" id="s1" viewBox="0 0 520 340" role="img" aria-label="Energiequellen bis 2100"></svg><div class="lg" id="l1"></div></div>
-<div><p class="dt">Netto-Ausstoß in Milliarden Tonnen CO₂-Äquivalent pro Jahr</p><svg class="d" id="s2" viewBox="0 0 520 340" role="img" aria-label="Treibhausgas-Emissionen bis 2100"></svg><div class="lg" id="l2"></div></div>
+<div><p class="dt">Energie in Exajoule pro Jahr</p><svg class="d dg" id="s1" viewBox="0 0 520 340" role="img" aria-label="Energiequellen bis 2100"></svg><div class="lg" id="l1"></div></div>
+<div><p class="dt">Netto-Ausstoß in Milliarden Tonnen CO₂-Äquivalent pro Jahr</p><svg class="d dg" id="s2" viewBox="0 0 520 340" role="img" aria-label="Treibhausgas-Emissionen bis 2100"></svg><div class="lg" id="l2"></div></div>
 </div>
 </div>
 <div class="passt-nach">
@@ -114,18 +114,25 @@
   $('T').textContent='+'+z(R.T[75],1)+' °C';$('Tb').textContent='Basislinie: +'+z(B.T[75],1)+' °C'+(VG?' · Vergleich: +'+z(VG.T[75],1)+' °C':'');
   function budg(R,g){var j=null;for(var i=0;i<=75;i++)if(R.T[i]>=g){j=R.j[i];break}return j}
   var b15=budg(R,1.5),b20=budg(R,2.0);$('bud').innerHTML='<b>1,5 Grad</b> werden '+(b15?'im Szenario <b>'+b15+'</b> überschritten':'bis 2100 <b>nicht</b> überschritten')+'. <b>2 Grad</b> '+(b20?'werden <b>'+b20+'</b> überschritten':'werden bis 2100 <b>nicht</b> überschritten')+'. Restbudget ab 2025 im Lehrmodell: für 1,5 Grad etwa '+Math.round((1.5-T0)/TC)+' Milliarden Tonnen CO₂-Äquivalent, für 2 Grad etwa '+Math.round((2-T0)/TC).toLocaleString('de-DE')+'. Fachliteratur für 1,5 Grad: 130 bis 170 Milliarden Tonnen CO₂ (siehe Rechenweg).';
+  /* Erwärmung als Kurve mit den Marken 1,5 und 2 Grad */
+  function temperatur(){$('s0').textContent='';var F=window.gardenFlaeche($('s0'),function(b){return Math.max(180,Math.min(260,b*.6))}),b=F.h-28,mxT=Math.max(4,Math.ceil(Math.max(R.T[75],B.T[75],VG?VG.T[75]:0))),x=function(y){return 30+(y-2025)/75*(F.b-52)},y=function(v){return b-(v-1)/(mxT-1)*(b-14)};
+   for(var v=1;v<=mxT;v++){el('s0','line',{x1:x(2025),x2:x(2100),y1:y(v),y2:y(v),stroke:ink,'stroke-opacity':.13});el('s0','text',{x:22,y:y(v)+5,'text-anchor':'end','font-size':14,fill:ink},v+'°')}
+   [1.5,2].forEach(function(v){el('s0','line',{x1:x(2025),x2:x(2100),y1:y(v),y2:y(v),stroke:ink,'stroke-width':1.5,'stroke-dasharray':'6 4'})});el('s0','text',{x:x(2100),y:y(1.5)+17,'text-anchor':'end','font-size':14,fill:ink},'1,5°- und 2°-Marke');
+   [2025,2050,2100].forEach(function(j){el('s0','text',{x:x(j),y:F.h-7,'text-anchor':'middle','font-size':14,fill:ink},j)});
+   [[B,'#6B766A',2,'7 5'],[VG,'#C9861A',2.5,'3 3'],[R,'#9A3B1E',3,'']].forEach(function(q){if(q[0])el('s0','polyline',{points:q[0].j.map(function(j,i){return x(j)+','+y(q[0].T[i])}).join(' '),fill:'none',stroke:q[1],'stroke-width':q[2],'stroke-dasharray':q[3],'stroke-linejoin':'round'})});
+   el('s0','circle',{cx:x(2100),cy:y(R.T[75]),r:6,fill:'#9A3B1E',stroke:'#FDFDF8','stroke-width':2})}
   /* Energie */
   $('s1').textContent='';var hoch=function(b){return Math.max(230,Math.min(340,b*.68))},F1=window.gardenFlaeche($('s1'),hoch);UU=F1.h-34;var X=function(y){return 46+(y-2025)/75*(F1.b-66)},mx=Math.max.apply(null,R.K.map(function(_,i){return R.K[i]+R.O[i]+R.G[i]+R.C[i]}).concat(B.K.map(function(_,i){return B.K[i]+B.O[i]+B.G[i]+B.C[i]})));mx=Math.ceil(mx/200)*200;var Y=function(v){return UU-v/mx*(UU-14)};
-  achse('s1',X,Y,2025,2100,0,mx,ink,'Primärenergie in Exajoule pro Jahr');var st=[['K','#4a2f2a'],['O','#c4532a'],['G','#6f87b8'],['C','#2fa06b']],acc=R.j.map(function(){return 0});
-  st.forEach(function(s){var lo=acc.slice(),hi=acc.map(function(a,i){return a+R[s[0]][i]});var d='M'+R.j.map(function(y,i){return X(y)+' '+Y(hi[i])}).join('L')+'L'+R.j.map(function(y,i){return X(R.j[75-i])+' '+Y(lo[75-i])}).join('L')+'Z';el('s1','path',{d:d,fill:s[1],'fill-opacity':.9});acc=hi});
-  $('l1').innerHTML='<span><i style="background:#4a2f2a"></i>Kohle</span><span><i style="background:#c4532a"></i>Öl</span><span><i style="background:#6f87b8"></i>Gas</span><span><i style="background:#2fa06b"></i>emissionsfrei (Wind, Sonne, Wasser, Atom, Biomasse)</span>';
+  achse('s1',X,Y,2025,2100,0,mx,ink,'Primärenergie in Exajoule pro Jahr');var st=[['K','#4A3A34','#fff','Kohle'],['O','#B5532C','#fff','Öl'],['G','#9FB0C9','#072311','Gas'],['C','#5E9E54','#072311','emissionsfrei']],acc=R.j.map(function(){return 0});
+  st.forEach(function(s){var lo=acc.slice(),hi=acc.map(function(a,i){return a+R[s[0]][i]});var d='M'+R.j.map(function(y,i){return X(y)+' '+Y(hi[i])}).join('L')+'L'+R.j.map(function(y,i){return X(R.j[75-i])+' '+Y(lo[75-i])}).join('L')+'Z';el('s1','path',{d:d,fill:s[1],stroke:'#FDFDF8','stroke-width':2,'stroke-linejoin':'round'});acc=hi;/* Name in die Fläche, wenn sie am rechten Drittel hoch genug ist */var q=56,yo=Y(hi[q]),yu=Y(lo[q]);if(yu-yo>21)el('s1','text',{x:X(R.j[q]),y:(yo+yu)/2+5,'text-anchor':'middle','font-size':14,'font-weight':700,fill:s[2]},s[3])});
+  $('l1').innerHTML='<span><i style="background:#4A3A34"></i>Kohle</span><span><i style="background:#B5532C"></i>Öl</span><span><i style="background:#9FB0C9"></i>Gas</span><span><i style="background:#5E9E54"></i>emissionsfrei (Wind, Sonne, Wasser, Atom, Biomasse)</span>';
   /* Emissionen */
   $('s2').textContent='';window.gardenFlaeche($('s2'),hoch);var mn=Math.min(-10,Math.min.apply(null,R.net)),mx2=Math.ceil(Math.max(70,Math.max.apply(null,B.net),Math.max.apply(null,R.net))/20)*20;mn=Math.floor(mn/20)*20;var Y2=function(v){return UU-(v-mn)/(mx2-mn)*(UU-14)};
   for(var v=mn;v<=mx2;v+=20){el('s2','line',{x1:X(2025),x2:X(2100),y1:Y2(v),y2:Y2(v),stroke:ink,'stroke-opacity':v===0?.6:.15});el('s2','text',{x:40,y:Y2(v)+5,'text-anchor':'end','font-size':14,fill:ink},v)}
   [2025,2050,2075,2100].forEach(function(y){el('s2','text',{x:X(y),y:UU+25,'text-anchor':'middle','font-size':14,fill:ink},y)});
   function lin(Rr,c,wd,da){el('s2','polyline',{points:Rr.j.map(function(y,i){return X(y)+','+Y2(Rr.net[i])}).join(' '),fill:'none',stroke:c,'stroke-width':wd,'stroke-dasharray':da||''})}
-  lin(B,'#777',3,'7 5');if(VG)lin(VG,'#e67e22',3,'3 3');lin(R,'#1f77d0',4);
-  $('l2').innerHTML='<span><i style="background:#777"></i>Basislinie</span>'+(VG?'<span><i style="background:#e67e22"></i>Vergleich</span>':'')+'<span><i style="background:#1f77d0"></i>aktuelles Szenario</span>'}
+  lin(B,'#6B766A',2,'7 5');if(VG)lin(VG,'#C9861A',2.5,'3 3');lin(R,'#9A3B1E',3);temperatur();
+  $('l2').innerHTML='<span><i style="background:#6B766A"></i>Basislinie</span>'+(VG?'<span><i style="background:#C9861A"></i>Vergleich</span>':'')+'<span><i style="background:#9A3B1E"></i>aktuelles Szenario</span>'}
  Object.keys(DEF).forEach(function(k){$(k).oninput=zeichnen});
  var P={basis:{},kohle:{ky:2040},eff:{eff:3.5},erneu:{lc:1.5,ky:2045},alles:{eff:3.2,lc:1.6,ky:2040,ent:100,ag:50,nat:3,tec:2,pop:9.5}};
  [].forEach.call(document.querySelectorAll('[data-p]'),function(b){b.onclick=function(){var s=Object.assign({},DEF,P[b.dataset.p]);Object.keys(s).forEach(function(k){$(k).value=s[k]});zeichnen()}});

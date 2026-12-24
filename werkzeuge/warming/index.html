@@ -51,7 +51,7 @@
 <details id="eigen"><summary>Eigene Daten eintragen</summary><p>Eine Zeile je Jahr: „Jahr;Wert“. Schreibe Quelle und Lizenz dazu, wenn du dein Bild zeigst.</p><label for="d"><b>Daten</b> (Jahr;Wert)</label><textarea id="d" spellcheck="false"></textarea></details>
 </div>
 <div class="passt-bild">
-<p class="dt" id="dt">Temperatur in Potsdam</p>
+<p class="dg-kopf" id="dt">Temperatur in Potsdam</p><p class="dg-unter" id="du">1893 bis 2025, jeder Streifen ist ein Jahr</p>
 <canvas id="cv" width="1200" height="600" role="img" aria-label="Farbstreifen, ein Streifen je Jahr. Die Zahlen stehen in der Tabelle."></canvas>
 <div class="lg" aria-hidden="true"><span>kälter als das Mittel</span><i id="lgi"></i><span>wärmer</span></div>
 <p class="kasten" id="info" aria-live="polite">Tippe einen Streifen an.</p>
@@ -81,11 +81,14 @@
   var m=mittel(),mx=Math.max.apply(null,D.map(function(d){return Math.abs(d.v-m)}))||1,S=skala(),w=B/D.length,h=H-ACHSE,ink=getComputedStyle(document.body).color;
   D.forEach(function(d,i){var t=(d.v-m)/(2*mx)+.5;g.fillStyle=S[Math.max(0,Math.min(15,Math.floor(t*16)))];var x=Math.floor(i*w*dpr)/dpr;g.fillRect(x,0,Math.ceil(w*dpr)/dpr+.5,h)});
   g.font='15px Andika, Verdana, sans-serif';g.fillStyle=ink;g.textBaseline='alphabetic';
+  $('du').textContent=D[0].y+' bis '+D[D.length-1].y+', jeder Streifen ist ein Jahr';
   var weit=D[D.length-1].y-D[0].y,st=B<480?40:20;if(weit<=30)st=5;
   D.forEach(function(d,i){if(d.y%st)return;var x=(i+.5)*w;g.fillRect(x-.75,h,1.5,7);var b=g.measureText(d.y).width/2;g.textAlign='center';if(x>b&&x<B-b)g.fillText(d.y,x,h+24)});
   if(kurve){var lo=Math.min.apply(null,D.map(function(d){return d.v})),hi=Math.max.apply(null,D.map(function(d){return d.v})),Y=function(v){return h-22-(v-lo)/((hi-lo)||1)*(h-44)};
    var linie=function(f,b){g.beginPath();D.forEach(function(d,i){g[i?'lineTo':'moveTo']((i+.5)*w,Y(d.v))});g.strokeStyle=f;g.lineWidth=b;g.lineJoin='round';g.stroke()};linie('#072311',5.5);linie('#fff',2.8);
-   var marke=function(v){var s=(abw()&&v>0?'+':'')+k(v,1)+' °C',b=g.measureText(s).width;g.textAlign='left';g.fillStyle='rgba(253,253,248,.92)';g.fillRect(4,Y(v)-12,b+10,23);g.fillStyle='#072311';g.fillText(s,9,Y(v)+5)};g.font='bold 15px Andika, Verdana, sans-serif';marke(lo);marke(hi)}
+   /* kältestes und wärmstes Jahr direkt an der Kurve beschriften */
+   g.font='bold 15px Andika, Verdana, sans-serif';[lo,hi].forEach(function(v){var i=0;D.forEach(function(d,n){if(d.v===v)i=n});var x=(i+.5)*w,s=D[i].y+': '+(abw()&&v>0?'+':'')+k(v,1)+' °C',b=g.measureText(s).width+16,bx=Math.max(4,Math.min(B-b-4,x+(x>B/2?-b-14:14))),y=Math.max(4,Math.min(h-30,Y(v)-13));
+    g.beginPath();g.arc(x,Y(v),6,0,6.3);g.fillStyle='#072311';g.fill();g.lineWidth=2.5;g.strokeStyle='#fff';g.stroke();g.fillStyle='#072311';g.fillRect(bx,y,b,26);g.fillStyle='#fff';g.textAlign='left';g.fillText(s,bx+8,y+18)})}
   if(wahl>=0&&D[wahl]){var x=wahl*w;g.strokeStyle='#072311';g.lineWidth=5;g.strokeRect(x-1.5,2.5,w+3,h-5);g.strokeStyle='#fff';g.lineWidth=2;g.strokeRect(x-1.5,2.5,w+3,h-5)}
   $('lgi').style.background='linear-gradient(90deg,'+S.map(function(c,i){return c+' '+i*6.25+'%,'+c+' '+(i+1)*6.25+'%'}).join(',')+')';$('lgi').style.border='1px solid #888';
   if(wahl>=0&&D[wahl]){var a=D[wahl].v-m,rang=D.filter(function(d){return d.v>D[wahl].v}).length+1;$('info').innerHTML='<b>'+D[wahl].y+':</b> '+(abw()?k(Math.abs(D[wahl].v),1)+' °C '+(D[wahl].v<0?'kälter':'wärmer')+' als das Mittel der Jahre 1951 bis 1980. Platz ':k(D[wahl].v,1)+' °C. Das sind '+k(Math.abs(a),1)+' °C '+(a<0?'weniger':'mehr')+' als das Mittel aller Jahre. Platz ')+''+rang+' von '+D.length+' bei den wärmsten Jahren.'}
