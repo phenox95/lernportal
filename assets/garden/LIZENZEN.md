@@ -83,3 +83,4 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 
 - Bilder in `bilder/vergleich`: Landsat 5 und 8, U.S. Geological Survey und NASA, gemeinfrei. Eigene Bearbeitung, Szenen und Rechenweg in `tools/satellitenpaare.py`.
 - Bilder in `bilder/kueste` (vier Küsten, ab 24.12.2026): eigene Blender-Modelle, Skripte in `tools/kueste-modell/`. Bäume, Felsen, Oberflächen und Himmelsfoto von Poly Haven, CC0.
+- Bilder in `bilder/schatten` (ab 24.12.2026): eigenes Blender-Modell, Skript in `tools/schatten-modell/`. Oberflächen von Poly Haven, CC0.
