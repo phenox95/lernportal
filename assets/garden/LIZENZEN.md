@@ -68,6 +68,7 @@
 - `bilder/zelle/chloroplast.webp`: Tabakblatt, Kirk Czymmek u. a., Danforth Plant Science Center, [EMPIAR-11831](https://doi.org/10.6019/EMPIAR-11831), CC0. Zugeschnitten.
 - Pflanzenzelle in `bilder/zelle` (`pflanze-*`, `mikro-pflanze-*`): eigene Berechnung (`tools/zelle-modell/pflanze.py`).
 
+- `bilder/weltkarte-relief.jpg`: eigene Karte (Skript `tools/weltkarte-relief.py`). Höhen und Meerestiefen: Tilezen/Mapzen Terrain Tiles (ETOPO1, NOAA; GMTED2010 und SRTM, courtesy of the U.S. Geological Survey; weitere Quellen: github.com/tilezen/joerd, docs/attribution.md). Küsten: Natural Earth, gemeinfrei.
 ## Präsentation Allergie (`biologie/klasse-9/gesundheit/allergie/bilder/`, 24.12.2026)
 
 - `pollen-rem.webp`: „Misc pollen.jpg“, Dartmouth College Electron Microscope Facility, gemeinfrei. https://commons.wikimedia.org/wiki/File:Misc_pollen.jpg (verkleinert)
