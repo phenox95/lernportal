@@ -1,258 +1,77 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stammbaumanalyse (Bio 10)</title>
+<meta name="description" content="Präsentation Biologie Klasse 10: Stammbäume lesen, zwei Regeln für dominante und rezessive Erbgänge, Genotypen antippen und prüfen.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="../../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../../../../assets/favicon/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../../../../../assets/favicon/apple-touch-icon.png">
-<title>Der Hundezuchtverein – Stunde 5: Stammbaumanalyse</title>
-<meta name="description" content="Biologie Klasse 10, Themenfeld Genetik: Stammbäume lesen, Regeln für dominante und rezessive Erbgänge selbst ableiten, Genotypen eintragen, Wahrscheinlichkeit für das nächste Kind berechnen, X-chromosomale Vererbung beurteilen.">
-<link rel="stylesheet" href="../../../../../../assets/css/material.css">
-<link rel="stylesheet" href="../../../../../../assets/css/praesentation-design.css">
-<link rel="stylesheet" href="../../../../../../assets/css/praesentation.css">
-<link rel="stylesheet" href="../../../../../../assets/css/stunde.css">
-<script src="../../../../../../assets/js/prefs.js"></script>
-<script src="../../../../../../assets/js/material.js" defer></script>
+<link rel="preload" href="../../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../../../assets/garden/praes-lernen.css">
+<link rel="stylesheet" href="../../../../../../assets/garden/praes-ueben.css">
+<script src="../../../../../../assets/garden/garden.js"></script>
 <style>
-/* Nur, was diese Stunde zusätzlich braucht. Farben über Variablen des Designs. */
-.slide{padding-right:132px}.slide .badge{right:132px}
-.sb-cols{display:grid;grid-template-columns:600px 1fr;gap:26px;align-items:start}
-.sb-host{border:3px solid var(--g);border-radius:16px;background:#fff;padding:8px}
-.sb-host svg{display:block}
-.sb-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
-.sb-fb{font-size:20px;font-weight:700;margin:6px 0 0;min-height:1.4em}.sb-fb.good{color:#1e7e3c}.sb-fb.warn{color:#c0392b}
-.sb-t{font-size:22px;line-height:1.35;margin:0 0 8px;display:grid;grid-template-columns:36px 1fr auto;gap:8px;align-items:start}
-.sb-t .snr{font-weight:700;color:var(--g)}
-.sb-wahl{display:flex;gap:10px;flex-wrap:wrap;margin:2px 0 4px}.sb-wahl.kl .sb-ch{font-size:18px;padding:4px 12px}
-.dicht .sb-t{font-size:20px;margin-bottom:4px}.dicht .sb-k{min-height:48px;font-size:19px}.dicht .sb-fb{font-size:18px;margin:2px 0 0}.dicht .aufg{padding:6px 12px;margin-bottom:0}.dicht .sb-wahl{margin:0}
-.sb-ch{font:700 20px Andika,Verdana,sans-serif;min-height:48px;padding:6px 18px;border:3px solid #c9d3ce;border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;touch-action:manipulation}
-.sb-ch[aria-pressed=true]{border:5px double var(--ink);padding:4px 16px;background:repeating-linear-gradient(135deg,#fff 0 9px,rgba(var(--fach-rgb),.2) 9px 11px)}
-.sb-k{min-height:56px;background:#fff;border:3px dashed var(--g);border-radius:14px;padding:6px 12px;font-size:21px;line-height:1.35;outline:none}
-.sb-k:empty::before{content:attr(data-platzhalter);color:var(--grey)}
-.sb-k:focus-visible,.sb-in:focus-visible,.sb-ch:focus-visible{outline:3px solid var(--y);outline-offset:2px}
-.sb-h{display:none;margin-top:6px;background:var(--mint);border-radius:12px;padding:8px 14px;font-size:20px;line-height:1.35}.sb-h.on{display:block}
-.sb-kq{border-collapse:collapse;margin:4px 0}.sb-kq th,.sb-kq td{border:3px solid var(--ink);width:78px;height:54px;text-align:center;font-size:22px;font-weight:700}
-.sb-kq th{background:var(--mint)}.sb-in{width:64px;font:700 22px Andika,Verdana,sans-serif;text-align:center;border:0;background:transparent;color:var(--ink)}
-.sb-leg{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center;font-size:21px}
-.sb-leg svg{width:64px;height:48px}
-.sb-q{margin:0 0 10px}.sb-q p{margin:0 0 4px;font-size:21px}
-.sb-tab{width:100%;border-collapse:collapse;font-size:22px}.sb-tab td{border:3px solid var(--g);padding:10px 14px;vertical-align:top}.sb-tab td:first-child{width:46%;background:var(--mint);font-weight:700}
-.sb-tab .lueck{min-width:170px}
-.sb-card{background:var(--mint);border-radius:14px;padding:12px 18px;font-size:22px;line-height:1.35}
-.sb-aus{display:none}.zeigt .sb-aus{display:block}
-.sb-txt{background:#fff;border:3px solid var(--g);border-radius:16px;padding:8px 18px;font-size:22px;line-height:1.25}.sb-txt p{margin:0;display:grid;grid-template-columns:34px 1fr;gap:8px}.sb-txt p span{color:var(--grey);font-size:17px;text-align:right;padding-top:5px}
+.ge-dicht h2 { font-size: 44px; margin: 2px 0 16px; }
+.ge-dicht .pr-auftrag { max-width: none; font-size: 22px; line-height: 1.32; margin-bottom: 10px; }
+.ge-dicht .pr-nr { width: auto; min-width: 32px; padding-right: 8px; font-size: 26px; }
+.ge-dicht .pr-niveau { margin-top: 1px; font-size: 17px; }
+.ge-dicht .pr-hilfe { max-width: none; margin-top: 10px; padding: 10px 16px; font-size: 20px; line-height: 1.35; }
+.ge-dicht .pr-tipp { font-size: 18px; margin-top: 8px; }
+.ge-zwei { display: grid; grid-gap: 32px; -webkit-align-items: start; align-items: start; }
+.ge-text { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.38; }
+.ge-text h3 { margin: 0 0 8px; font-size: 24px; }
+.ge-text p { margin: 0 0 8px; }
+.ge-text p:last-child { margin-bottom: 0; }
+.ge-kette { margin: 0; font-size: 20px; }
+.pr-nachweis.ge-fest { position: static; margin-top: 10px; }
+.pr-folie sup { font-size: .65em; line-height: 0; }
+.pr-dunkel .ge-text { background: rgba(255, 255, 255, .09); color: var(--color-tinte-ink); }
+.pr-dunkel .ge-text b, .pr-dunkel .ge-text h3 { color: var(--color-tinte-kopf); }
+
+.pr-titelfolie h1 { font-size: 72px; }
+.sa-leg { display: grid; grid-template-columns: 74px minmax(0, 1fr); grid-gap: 6px 16px; -webkit-align-items: center; align-items: center; margin: 0; font-size: 22px; line-height: 1.25; }
+.sa-leg svg { display: block; width: 74px; height: 50px; }
+.sa-leg dd { margin: 0; }
+.sa-text { margin: 0 0 18px; padding: 14px 22px; list-style: none; background: var(--color-paper-2); }
+.sa-text li { display: -webkit-flex; display: flex; font-size: 25px; line-height: 1.45; }
+.sa-text i { width: 40px; font-style: normal; font-size: 18px; line-height: 2; color: var(--color-muted); }
+.sa-merk p { margin: 0 0 18px; font-size: 28px; line-height: 1.5; }
+.sa-weg { margin: 0; padding: 0; list-style: none; counter-reset: w; }
+.sa-weg li { position: relative; padding: 12px 0 12px 56px; border-top: 2px solid var(--color-rule); font-size: 25px; line-height: 1.35; counter-increment: w; }
+.sa-weg li::before { position: absolute; left: 0; top: 8px; content: counter(w); font: 500 34px var(--font-display, serif); color: var(--color-accent); }
 </style>
 </head>
-<body class="lp-pres" data-root="../../../../../../" data-title="Der Hundezuchtverein – Stunde 5: Stammbaumanalyse" data-subject="Biologie" data-grade="Klasse 10">
-<noscript><p class="lp-noscript"><a href="../../../../../../">Zurück zum Portal</a> · Diese Seite benötigt JavaScript für die vollständige Darstellung.</p></noscript>
-<div id="buehne">
-<div id="stage">
-
-<!-- 1 DO NOW -->
-<section class="slide" data-min="3">
-<p class="phase" data-ph="dn">Do Now</p>
-<h1 class="k">Do Now</h1>
-<span class="badge">3 Min. · allein</span>
-<p class="task big"><span class="snr">1</span><span><b>Erkläre</b>, warum bei Aa × Aa auch Kinder mit aa entstehen können. A = dominantes Allel, a = rezessives Allel.</span></p>
-<p class="shilfe">Logbuch, Feld „Do Now“. Allein und leise.</p>
-<div class="sb-row" style="margin-top:14px"><button class="b lz" data-zeige type="button">Abgleich</button></div>
-<div class="lsg-box" style="margin-top:14px"><div class="sb-card">Beide Eltern können a weitergeben. Von vier Kombinationen ist eine aa, die Wahrscheinlichkeit ist 25 %. Die 25 % gelten für jedes Kind neu, wie bei jedem Münzwurf. Von vier Kindern können also auch zwei oder keins aa haben.</div></div>
-</section>
-
-<!-- 2 IMPULS -->
-<section class="slide dark" data-film data-folge>
-<p class="phase" data-ph="im">Impuls</p>
-<h1 class="k">Ein Stammbaum</h1>
-<span class="badge">2 Min. · Plenum</span>
-<div class="sb-cols" style="grid-template-columns:640px 1fr">
-<div class="sb-host" id="sbImp"></div>
-<div><p class="lead" style="font-size:26px">Familie Weber.<br>Ausgefüllt = kann den Daumen im Winkel von 90° zurückbiegen.</p><p class="lead" style="font-size:40px;font-weight:700;color:var(--y);margin-top:30px">Was fällt euch auf?</p></div>
+<body class="pr-body pr-bio" data-speicher="praes-b10-ge-stammbaumanalyse" data-root="../../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Biologie, Klasse 10, Genetik</span></p><h1>Stammbaum&shy;analyse</h1><p class="pr-lead">Der Hundezuchtverein, Stunde 5</p></div><figure class="pr-titel-foto"><img src="../../../bilder/babyfuss.webp" width="992" height="570" alt="Der Fuß eines Babys liegt in der Hand eines Erwachsenen." loading="lazy" decoding="async"><figcaption>Foto: Ana_Cotta, CC BY 2.0, <a href="https://www.flickr.com/photos/ana_cotta/4500880568" rel="noopener">Flickr</a>, Ausschnitt</figcaption></figure></section>
+<section class="pr-folie" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, ins Logbuch</span></p><h2>Warum kann aa entstehen?</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Erkläre</b>, warum bei Aa × Aa auch Kinder mit aa entstehen können.<br>A = dominantes Allel, a = rezessives Allel.<span class="pr-niveau">●●○ F</span></span></p><p class="pr-tipp">Du arbeitest allein und leise. Du darfst dir die Aufgabe vorlesen lassen.</p><details class="pr-loesung"><summary>Abgleich</summary><p>Beide Eltern können a weitergeben. Von vier Kombinationen ist eine aa, die Wahrscheinlichkeit ist 25 %. Die 25 % gelten für jedes Kind neu, wie bei jedem Münzwurf. Von vier Kindern können also auch zwei oder keins aa haben.</p></details></section>
+<section class="pr-folie pr-dunkel ge-dicht" aria-label="Impuls"><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle</span></p><h2>Familie Weber</h2><div class="ge-zwei" style="grid-template-columns:600px minmax(0,1fr)"><div><div class="ub-stamm" data-stammbaum="A" style="width:600px"></div><p class="pr-tipp" style="font-size:22px;color:var(--color-tinte-ink)">Ausgefüllt = kann den Daumen im Winkel von 90° zurückbiegen.</p></div><div><img style="display:block;width:100%;height:auto" src="../../../bilder/daumen.webp" width="800" height="589" alt="Ein Daumen ist fast im rechten Winkel nach hinten gebogen." loading="lazy" decoding="async"><p class="pr-nachweis ge-fest">Foto: Sarah Reid, CC BY 2.0, <a href="https://www.flickr.com/photos/sarahreido/3120877348" rel="noopener">Flickr</a>, Ausschnitt</p><p class="pr-impuls" style="margin-top:22px">Was fällt euch auf?</p></div></div></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was fällt euch auf?|Was überrascht euch an dieser Familie?|Welche Frage stellt sich euch?">Was fällt euch auf?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie ge-dicht" aria-label="Erarbeitung 1"><p class="pr-phase"><span>Erarbeitung, Buch S. 130</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">zu zweit, Arbeitsblatt Aufgabe 1</span></p><h2>So liest man einen Stammbaum</h2><div class="ge-zwei" style="grid-template-columns:400px minmax(0,1fr)"><div><div class="ge-text"><dl class="sa-leg"><dt><svg viewBox="0 0 74 50" aria-hidden="true"><rect x="22" y="10" width="30" height="30" fill="none" stroke="#0B2A17" stroke-width="3"/></svg></dt><dd>Quadrat = Mann</dd><dt><svg viewBox="0 0 74 50" aria-hidden="true"><circle cx="37" cy="25" r="15" fill="none" stroke="#0B2A17" stroke-width="3"/></svg></dt><dd>Kreis = Frau</dd><dt><svg viewBox="0 0 74 50" aria-hidden="true"><rect x="5" y="10" width="30" height="30" fill="#1F6B1C" stroke="#0B2A17" stroke-width="3"/><circle cx="55" cy="25" r="15" fill="#1F6B1C" stroke="#0B2A17" stroke-width="3"/></svg></dt><dd>ausgefüllt = <b>Merkmalsträger</b></dd><dt><svg viewBox="0 0 74 50" aria-hidden="true"><rect x="2" y="13" width="24" height="24" fill="none" stroke="#0B2A17" stroke-width="3"/><circle cx="60" cy="25" r="12" fill="none" stroke="#0B2A17" stroke-width="3"/><path d="M26 25H48" fill="none" stroke="#0B2A17" stroke-width="3"/></svg></dt><dd>Linie = Elternpaar</dd><dt><svg viewBox="0 0 74 50" aria-hidden="true"><rect x="2" y="3" width="18" height="18" fill="none" stroke="#0B2A17" stroke-width="3"/><circle cx="63" cy="12" r="9" fill="none" stroke="#0B2A17" stroke-width="3"/><path d="M20 12H54M37 12V30M15 30H59M15 30V36M59 30V36" fill="none" stroke="#0B2A17" stroke-width="3"/><rect x="8" y="36" width="13" height="12" fill="none" stroke="#0B2A17" stroke-width="3"/><circle cx="59" cy="42" r="6" fill="none" stroke="#0B2A17" stroke-width="3"/></svg></dt><dd>nach unten = Kinder</dd><dt><svg viewBox="0 0 74 50" aria-hidden="true"><rect x="26" y="3" width="22" height="22" fill="none" stroke="#0B2A17" stroke-width="3"/><text x="37" y="44" font-size="17" text-anchor="middle" fill="#0B2A17" font-family="Andika, sans-serif">Jonas</text></svg></dt><dd>Name der Person</dd><dt><svg viewBox="0 0 74 50" aria-hidden="true"><text x="16" y="20" font-size="22" text-anchor="middle" fill="#0B2A17" font-family="Andika, sans-serif">I</text><text x="16" y="46" font-size="22" text-anchor="middle" fill="#0B2A17" font-family="Andika, sans-serif">II</text><path d="M32 12H70M32 38H70" fill="none" stroke="#0B2A17" stroke-width="3"/></svg></dt><dd>I, II = Generationen</dd></dl></div></div><div><div class="ub-stamm" data-stammbaum="A" style="width:480px"></div><div style="height:12px"></div><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Gib an</b>, wie viele Kinder Thomas und Sabine haben und wer den Daumen zurückbiegen kann.<span class="pr-niveau">●○○ D</span></span></p><div data-wahlfrage><div class="ub-wahl"><button type="button" data-fb="Noch nicht. Zähle noch einmal alle Symbole unter Thomas und Sabine.">3 Kinder: Laura</button><button type="button" data-richtig data-fb="">4 Kinder: Laura und Marie</button><button type="button" data-fb="Noch nicht. Ausgefüllt heißt: Die Person hat das Merkmal.">4 Kinder: Jonas und Ben</button></div><p class="ub-stand" role="status"></p></div></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Erarbeitung 2"><p class="pr-phase"><span>Erarbeitung</span><button type="button" class="pr-zeit" data-min="7" aria-label="7 Minuten. Antippen startet die Uhr.">7 Min.</button><span class="pr-form">zu zweit, Arbeitsblatt Aufgabe 2</span></p><h2>M2: Wie kann das sein?</h2><div class="ge-zwei" style="grid-template-columns:500px minmax(0,1fr)"><div><div class="ub-stamm" data-stammbaum="A" style="width:500px"></div><p class="pr-tipp" style="margin-top:6px">Familie Weber. Ausgefüllt = Daumen 90° zurück</p><div class="ge-text" style="margin-top:12px"><p><b>Aus der Do Now:</b> Aa × Aa kann ein Kind mit aa ergeben. Die Eltern zeigen das rezessive Merkmal nicht.</p></div></div><div><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Erkläre</b> mit der Do Now, wie Laura und Marie das Merkmal haben können, obwohl Thomas und Sabine es nicht zeigen.<span class="pr-niveau">●○○ E</span></span></p><p class="pr-auftrag"><span class="pr-nr">4</span><span><b>Begründe</b>, warum das Merkmal nicht dominant sein kann.<span class="pr-niveau">●●○ F</span></span></p><p class="pr-hilfe"><b>Satzbausteine:</b> Thomas und Sabine haben den Genotyp …, weil …<br>Wäre das Merkmal dominant, dann müsste …</p><details class="pr-loesung ub-kurz"><summary>Abgleich</summary><p><b>Regel 1: Zwei Eltern ohne Merkmal, Kind mit Merkmal → rezessiv.</b><br>Thomas und Sabine sind beide Aa. Jeder gibt ein a weiter, Laura und Marie sind aa. Wäre das Merkmal dominant, müsste ein Elternteil das dominante Allel tragen und das Merkmal selbst zeigen.</p></details></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Erarbeitung 3"><p class="pr-phase"><span>Erarbeitung, Buch S. 134</span><button type="button" class="pr-zeit" data-min="5" aria-label="5 Minuten. Antippen startet die Uhr.">5 Min.</button><span class="pr-form">zu zweit, Arbeitsblatt Aufgabe 3</span></p><h2>M3: Und umgekehrt?</h2><div class="ge-zwei" style="grid-template-columns:500px minmax(0,1fr)"><div><div class="ub-stamm" data-stammbaum="B" style="width:500px"></div><p class="pr-tipp" style="margin-top:6px">Familie Kern. Ausgefüllt = rhesuspositiv (Rh+), leer = rhesusnegativ (Rh−)</p></div><div><p class="pr-auftrag"><span class="pr-nr">5</span><span><b>Leite</b> aus M3 eine zweite Regel <b>ab</b>. Begründe sie mit einem Kreuzungsquadrat für Karl und Elke.<span class="pr-niveau">●●● F–G</span></span></p><p class="pr-hilfe"><b>Hilfe:</b> Rh+ = D, Rh− = d. Lisa ist dd. Von wem hat sie die beiden d?</p><details class="pr-loesung ub-kurz"><summary>Abgleich</summary><p><b>Regel 2: Zwei Eltern mit Merkmal, Kind ohne Merkmal → dominant.</b><br>Karl und Elke sind beide Dd, Lisa ist dd. Ein rezessiver Erbgang scheidet aus: Eltern mit einem rezessiven Merkmal hätten dd und könnten nur d weitergeben. Dann hätten alle Kinder das Merkmal.</p></details></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Üben 1"><p class="pr-phase"><span>Üben</span><button type="button" class="pr-zeit" data-min="6" aria-label="6 Minuten. Antippen startet die Uhr.">6 Min.</button><span class="pr-form">zu zweit, Arbeitsblatt Aufgabe 4</span></p><h2>M4: Dominant oder rezessiv?</h2><div class="ub-stammbox"><div class="ge-zwei" style="grid-template-columns:520px minmax(0,1fr)"><div><div class="ub-stamm" data-stammbaum="C" data-fragen="ja" style="width:520px"></div><p class="pr-tipp" style="margin-top:6px">Familie Hartmann. Ausgefüllt = rote Haare. Jens hat eingeheiratet.</p><div class="ub-sb"><div class="ub-knoepfe"><button type="button" class="knopf voll ub-sb-pruefen">Genotypen prüfen</button><button type="button" class="knopf ub-sb-neu">Neu</button></div><p class="ub-stand" role="status"></p></div></div><div><p class="pr-auftrag"><span class="pr-nr">6</span><span><b>Bestimme</b>, ob rote Haare dominant oder rezessiv vererbt werden. <b>Begründe</b> in einem Satz.<span class="pr-niveau">●●○ F</span></span></p><div data-wahlfrage><div class="ub-wahl"><button type="button" data-fb="Noch nicht. Suche ein Elternpaar ohne Merkmal mit einem Kind mit Merkmal.">dominant</button><button type="button" data-richtig data-fb="">rezessiv</button></div><p class="ub-stand" role="status"></p></div><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Begründung zu M4" data-platzhalter="Rote Haare werden … vererbt, weil …" style="min-height:56px"></div><div style="height:12px"></div><p class="pr-auftrag"><span class="pr-nr">7</span><span><b>Ermittle</b> die Genotypen. Tippe die Symbole an. Ute bleibt offen.<span class="pr-niveau">●●● G</span></span></p><p class="pr-auftrag"><span class="pr-nr">8</span><span><b>Berechne</b>, mit welcher Wahrscheinlichkeit ein weiteres Kind von Mia und Jens rote Haare hat.<span class="pr-niveau">●●● G–H</span></span></p><details class="pr-loesung ub-kurz"><summary>Lösung</summary><p>Mia Aa × Jens aa: Aa, Aa, aa, aa. Die Wahrscheinlichkeit ist 2 von 4 = 50 %.</p></details></div></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Üben 2"><p class="pr-phase"><span>Üben</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">zu zweit, Arbeitsblatt Aufgabe 5</span></p><h2>M5: Dominant oder rezessiv?</h2><div class="ge-zwei" style="grid-template-columns:520px minmax(0,1fr)"><div><div class="ub-stamm" data-stammbaum="F" style="width:520px"></div><p class="pr-tipp" style="margin-top:6px">Familie Brandt. Ausgefüllt = rhesuspositiv (Rh+). Uta hat eingeheiratet.</p></div><div><p class="pr-auftrag"><span class="pr-nr">9</span><span><b>Bestimme</b>, ob rhesuspositiv dominant oder rezessiv vererbt wird. <b>Begründe</b> in einem Satz.<span class="pr-niveau">●●○ F</span></span></p><div data-wahlfrage><div class="ub-wahl"><button type="button" data-richtig data-fb="">dominant</button><button type="button" data-fb="Noch nicht. Suche ein Elternpaar mit Merkmal mit einem Kind ohne Merkmal.">rezessiv</button></div><p class="ub-stand" role="status"></p></div><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Begründung zu M5" data-platzhalter="Rhesuspositiv wird … vererbt, weil …" style="min-height:56px"></div><div style="height:12px"></div><p class="pr-auftrag"><span class="pr-nr">10</span><span><b>Begründe</b>, warum Kurt und Pia allein noch keine Entscheidung erlauben.<span class="pr-niveau">●●● G</span></span></p><details class="pr-loesung ub-kurz"><summary>Lösung</summary><p>Bei Kurt und Pia greift keine Regel: Ein Elternteil hat das Merkmal, der andere nicht. Das passt zu dominant und zu rezessiv. Erst Sven und Uta (beide Rh+) mit Udo (Rh−) entscheiden: dominant.</p></details></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Erweiterung"><p class="pr-phase"><span>Erweiterung, Buch S. 130</span><span class="pr-form">wenn Zeit ist, Arbeitsblatt Aufgabe 6</span></p><h2>M6: Autosom oder X-Chromosom?</h2><div class="ge-zwei" style="grid-template-columns:480px minmax(0,1fr)"><div><div class="ub-stamm" data-stammbaum="E" style="width:480px"></div><p class="pr-tipp" style="margin-top:6px">Ausgefüllt = Rot-Grün-Sehschwäche</p><p class="pr-hilfe" style="font-size:18px">Frauen, die das Allel weitergeben, ohne das Merkmal zu zeigen, heißen <b>Konduktorinnen</b>. Auch Frauen können rot-grün-sehschwach sein, aber nur mit zwei betroffenen X-Chromosomen. Das ist selten.</p></div><div><p class="pr-auftrag"><span class="pr-nr">11</span><span><b>Beurteile</b>, welcher Erbgang in M6 am wahrscheinlichsten ist.<span class="pr-niveau">●●● G–H</span></span></p><div data-wahlfrage><div class="ub-wahl"><button type="button" data-fb="Ausgeschlossen: Arno und Berta haben das Merkmal nicht, ihr Sohn Carl schon.">autosomal-dominant</button><button type="button" data-fb="Möglich, aber unwahrscheinlicher: Dann müsste auch Franz zufällig Aa sein. Und es sind nur Männer betroffen.">autosomal-rezessiv</button><button type="button" data-richtig data-fb="Am wahrscheinlichsten: Nur Männer haben das Merkmal. Sie haben es von Müttern ohne Merkmal.">X-chromosomal-rezessiv</button></div><p class="ub-stand" role="status"></p></div><div style="height:12px"></div><p class="pr-auftrag"><span class="pr-nr">12</span><span><b>Gib an</b>, welche Frauen sicher Konduktorinnen sind und welche es nur sein können.<span class="pr-niveau">●●● G–H</span></span></p><details class="pr-loesung ub-kurz"><summary>Lösung</summary><p>Sicher: Berta und Elsa, denn sie haben Söhne mit Merkmal. Möglich (je 50 %): Dora und Hanna.</p></details></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Transfer"><p class="pr-phase"><span>Transfer</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, oder als Hausaufgabe</span></p><h2>Warum Stammbäume beim Menschen?</h2><p class="pr-tipp" style="margin:0 0 6px"><b>M1</b> Lest den Text zu zweit laut. Eine Person liest, die andere zeigt mit.</p><ul class="sa-text"><li><i>1</i>Bei Pflanzen und Hunden kann man gezielt kreuzen.</li><li><i>2</i>Beim Menschen ist das verboten. Es wäre ethisch falsch.</li><li><i>3</i>Menschen haben außerdem wenige Kinder.</li><li><i>4</i>Bis Kinder selbst Kinder haben, dauert es etwa 30 Jahre.</li><li><i>5</i>Deshalb sammelt man Daten über ein Merkmal in einer Familie.</li><li><i>6</i>Man zeichnet sie als Stammbaum über mehrere Generationen.</li></ul><p class="pr-auftrag"><span class="pr-nr">13</span><span><b>Erkläre</b> mit M1, warum man beim Menschen Stammbäume auswertet und keine Kreuzungsversuche macht.<span class="pr-niveau">●○○ E</span></span></p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Erklärung zu M1" data-platzhalter="Beim Menschen …, weil …" style="min-height:76px"></div></section>
+<section class="pr-folie" aria-label="Merksatz"><p class="pr-phase"><span>Merksatz</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle, ins Logbuch</span></p><h2>Zwei Regeln für jeden Stammbaum</h2><div class="sa-merk"><p>Zwei Eltern <b>ohne</b> Merkmal, Kind <b>mit</b> Merkmal: Das Merkmal ist <span class="ub-luecke" contenteditable="true" role="textbox" aria-label="Merksatz Lücke 1" style="min-width:200px"></span>.</p><p>Zwei Eltern <b>mit</b> Merkmal, Kind <b>ohne</b> Merkmal: Das Merkmal ist <span class="ub-luecke" contenteditable="true" role="textbox" aria-label="Merksatz Lücke 2" style="min-width:200px"></span>.</p><p>Greift keine der beiden Regeln, kann man den Erbgang mit diesem Stammbaum <span class="ub-luecke" contenteditable="true" role="textbox" aria-label="Merksatz Lücke 3" style="min-width:240px"></span> bestimmen.</p></div><p class="pr-auftrag"><span class="pr-nr">→</span><span><b>Schreibe</b> den Merksatz ins Logbuch.</span></p><details class="pr-loesung"><summary>Abgleich</summary><p>1 rezessiv · 2 dominant · 3 nicht sicher</p></details></section>
+<section class="pr-folie ge-dicht" aria-label="Abschluss"><p class="pr-phase"><span>Abschluss</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle</span></p><h2>So gehst du vor</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><ol class="sa-weg"><li>Lies den Stammbaum: Wer hat das Merkmal?</li><li>Suche zwei Eltern ohne Merkmal mit einem Kind mit Merkmal: <b>rezessiv</b>.</li><li>Suche zwei Eltern mit Merkmal mit einem Kind ohne Merkmal: <b>dominant</b>.</li><li>Greift keine Regel? Dann ist der Erbgang <b>nicht sicher bestimmbar</b>.</li><li>Fast nur Männer betroffen, über Mütter ohne Merkmal? Dann ist <b>X-chromosomal-rezessiv</b> wahrscheinlich.</li></ol><p class="pr-tipp">Zum Üben (freiwillig): Buch S. 131, Material A, A1 und A2.</p></section>
+<section class="pr-folie ge-dicht" aria-label="Exit-Ticket"><p class="pr-phase"><span>Exit-Ticket</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, Arbeitsblatt Aufgabe 7</span></p><h2>M7: Familie Wolf</h2><div class="ge-zwei" style="grid-template-columns:540px minmax(0,1fr)"><div><div class="ub-stamm" data-stammbaum="G" style="width:540px"></div><p class="pr-tipp" style="margin-top:6px">Ausgefüllt = Merkmal. Jan hat eingeheiratet.</p></div><div><p class="pr-auftrag"><span class="pr-nr">14</span><span><b>Bestimme</b> den Erbgang in M7. <b>Begründe</b> in einem Satz mit den Namen der Personen.<span class="pr-niveau">●●○ F</span></span></p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Exit-Ticket" data-platzhalter="Das Merkmal ist …, weil …" style="min-height:120px"></div><p class="pr-tipp">Tipp: Prüfe jedes Elternpaar einzeln.</p></div></div></section>
 </div>
-</section>
-
-<!-- 3 FRAGENENTWICKLUNG -->
-<section class="slide" data-min="3">
-<p class="phase" data-ph="im">Fragenentwicklung</p>
-<h1 class="k">Welche Frage stellt sich euch?</h1>
-<span class="badge">3 Min. · Plenum</span>
-<div data-fragenfeld></div>
-</section>
-
-<!-- 4 SO LIEST MAN EINEN STAMMBAUM -->
-<section class="slide" data-min="3">
-<p class="phase" data-ph="er">Erarbeitung · Buch S. 130</p>
-<h1 class="k">So liest man einen Stammbaum</h1>
-<span class="badge">3 Min. · Paare · AB 1</span>
-<div class="sb-cols" style="grid-template-columns:420px 1fr;gap:20px">
-<div class="hz-card" style="border:3px solid var(--g);border-radius:16px;padding:14px 18px">
-<div class="sb-leg">
-<svg viewBox="0 0 64 48" aria-hidden="true"><rect x="12" y="4" width="40" height="40" fill="#fff" stroke="#1A2B24" stroke-width="3"/></svg><span>Quadrat = Mann</span>
-<svg viewBox="0 0 64 48" aria-hidden="true"><circle cx="32" cy="24" r="20" fill="#fff" stroke="#1A2B24" stroke-width="3"/></svg><span>Kreis = Frau</span>
-<svg viewBox="0 0 64 48" aria-hidden="true"><circle cx="32" cy="24" r="20" style="fill:var(--g)" stroke="#1A2B24" stroke-width="3"/></svg><span>ausgefüllt = Merkmalsträger</span>
-<svg viewBox="0 0 64 48" aria-hidden="true"><line x1="0" y1="24" x2="64" y2="24" stroke="#1A2B24" stroke-width="3"/></svg><span>Linie = Elternpaar</span>
-<svg viewBox="0 0 64 48" aria-hidden="true"><path d="M32 0V20M8 20H56M8 20V48M56 20V48" fill="none" stroke="#1A2B24" stroke-width="3"/></svg><span>nach unten = Kinder</span>
-<svg viewBox="0 0 64 48" aria-hidden="true"><text x="32" y="34" text-anchor="middle" font-size="22" font-weight="700" font-family="Andika" fill="#1A2B24">Laura</text></svg><span>Name der Person</span>
-<svg viewBox="0 0 64 48" aria-hidden="true"><text x="32" y="34" text-anchor="middle" font-size="26" font-weight="700" font-family="Andika" fill="#5B6A63">II</text></svg><span>I, II = Generationen</span>
-</div></div>
-<div><div class="sb-host" id="sbA5" style="max-width:520px"></div>
-<p class="task" style="font-size:22px;margin:10px 0 4px"><span class="snr">2</span><span><b>Gib an</b>, wie viele Kinder Thomas und Sabine haben und wer den Daumen zurückbiegen kann.</span><i class="lvl">●○○ D</i></p>
-<div class="sb-wahl kl" data-wahl data-fbid="sbFb5"><button class="sb-ch" type="button" data-fb="Noch nicht. Zähle noch einmal alle Symbole unter Thomas und Sabine.">3 Kinder: Laura</button><button class="sb-ch" type="button" data-ok="1">4 Kinder: Laura und Marie</button><button class="sb-ch" type="button" data-fb="Noch nicht. Ausgefüllt heißt: Die Person hat das Merkmal.">4 Kinder: Jonas und Ben</button></div><p class="sb-fb" id="sbFb5"></p>
-</div></div>
-</section>
-
-<!-- 5 ERARBEITUNG REGEL 1 -->
-<section class="slide" data-min="7">
-<p class="phase" data-ph="er">Erarbeitung</p>
-<h1 class="k">M2: Wie kann das sein?</h1>
-<span class="badge">7 Min. · Paare · AB 2</span>
-<div class="sb-cols" style="grid-template-columns:520px 1fr">
-<div><div class="sb-host" id="sbR1"></div>
-<div class="sb-card" style="margin-top:10px;font-size:20px"><b>Aus der Do Now:</b> Aa × Aa kann ein Kind mit aa ergeben. Die Eltern zeigen das rezessive Merkmal nicht.</div></div>
-<div>
-<p class="task" style="font-size:22px;margin:0 0 6px"><span class="snr">3</span><span><b>Erkläre</b> mit der Do Now, wie Laura und Marie das Merkmal haben können, obwohl Thomas und Sabine es nicht zeigen.</span><i class="lvl">●○○ E</i></p>
-<p class="task" style="font-size:22px;margin:0 0 6px"><span class="snr">4</span><span><b>Begründe</b>, warum das Merkmal nicht dominant sein kann.</span><i class="lvl">●●○ F</i></p>
-<p class="shilfe" style="font-size:19px">Satzbausteine: Thomas und Sabine haben den Genotyp …, weil … · Wäre das Merkmal dominant, dann müsste …</p>
-<div class="sb-row"><button class="b lz" data-zeige type="button">Abgleich</button></div>
-<div class="lsg-box" style="margin-top:10px"><div class="sb-card" style="font-size:20px"><b>Regel 1: Zwei Eltern ohne Merkmal, Kind mit Merkmal → rezessiv.</b><br>Thomas und Sabine sind beide Aa. Jeder gibt ein a weiter, Laura und Marie sind aa. Wäre das Merkmal dominant, müsste ein Elternteil das dominante Allel tragen und das Merkmal selbst zeigen.</div></div>
-</div></div>
-</section>
-
-<!-- 6 ERARBEITUNG REGEL 2 -->
-<section class="slide" data-min="5">
-<p class="phase" data-ph="er">Erarbeitung · Buch S. 134</p>
-<h1 class="k">M3: Und umgekehrt?</h1>
-<span class="badge">5 Min. · Paare · AB 3</span>
-<div class="sb-cols" style="grid-template-columns:520px 1fr">
-<div><div class="sb-host" id="sbR2"></div><p class="tip" style="margin:6px 0 0;padding-left:0">Familie Kern. Ausgefüllt = rhesuspositiv (Rh+), leer = rhesusnegativ (Rh−).</p></div>
-<div>
-<p class="task" style="font-size:22px;margin:0 0 6px"><span class="snr">5</span><span><b>Leite</b> aus M3 eine zweite Regel <b>ab</b>. Begründe sie mit einem Kreuzungsquadrat für Karl und Elke.</span><i class="lvl">●●● F–G</i></p>
-<p class="shilfe" style="font-size:19px">Hilfe: Rh+ = D, Rh− = d. Lisa ist dd. Von wem hat sie die beiden d?</p>
-<div class="sb-row"><button class="b lz" data-zeige type="button">Abgleich</button></div>
-<div class="lsg-box" style="margin-top:10px"><div class="sb-card" style="font-size:20px"><b>Regel 2: Zwei Eltern mit Merkmal, Kind ohne Merkmal → dominant.</b><br>Karl und Elke sind beide Dd, Lisa ist dd. Ein rezessiver Erbgang scheidet aus: Eltern mit einem rezessiven Merkmal hätten dd und könnten nur d weitergeben. Dann hätten alle Kinder das Merkmal.</div></div>
-</div></div>
-</section>
-
-<!-- 7 ÜBEN M4 -->
-<section class="slide" data-min="6">
-<p class="phase" data-ph="si">Sicherung · Üben</p>
-<h1 class="k">M4: Dominant oder rezessiv?</h1>
-<span class="badge">6 Min. · Paare · AB 4</span>
-<div class="sb-cols dicht" style="grid-template-columns:480px 1fr">
-<div><div class="sb-host" id="sbP1"></div><p class="tip" style="margin:6px 0 0;padding-left:0">Familie Hartmann. Ausgefüllt = rote Haare. Jens hat eingeheiratet.</p></div>
-<div>
-<p class="sb-t"><span class="snr">6</span><span><b>Bestimme</b>, ob rote Haare dominant oder rezessiv vererbt werden. <b>Begründe</b> in einem Satz.</span><i class="lvl">●●○ F</i></p>
-<div class="sb-wahl" data-wahl data-fbid="sbP1a"><button class="sb-ch" type="button" data-fb="Noch nicht. Suche ein Elternpaar ohne Merkmal mit einem Kind mit Merkmal.">dominant</button><button class="sb-ch" type="button" data-ok="1">rezessiv</button></div><p class="sb-fb" id="sbP1a"></p>
-<div class="sb-k" contenteditable="true" aria-label="Begründung zu M4" data-platzhalter="Rote Haare werden … vererbt, weil …"></div>
-<div class="aufg" style="margin-top:8px">
-<p class="sb-t"><span class="snr">7</span><span><b>Ermittle</b> die Genotypen. Tippe die Symbole an. Ute bleibt offen.</span><i class="lvl">●●● G</i></p>
-<div class="sb-row"><button class="lz" type="button" id="sbP1chk">Prüfen</button><button class="lz" type="button" id="sbP1rst">Neu</button></div><p class="sb-fb" id="sbP1g" role="status"></p>
-<p class="sb-t"><span class="snr">8</span><span><b>Berechne</b>, mit welcher Wahrscheinlichkeit ein weiteres Kind von Mia und Jens rote Haare hat.</span><i class="lvl">●●● G–H</i></p>
-<button class="lz" data-lz type="button">Lösung</button><div class="lz-box">Mia Aa × Jens aa: Aa, Aa, aa, aa. Die Wahrscheinlichkeit ist 2 von 4 = 50 %.</div>
-</div>
-</div></div>
-</section>
-
-<!-- 8 ÜBEN M5 -->
-<section class="slide" data-min="4">
-<p class="phase" data-ph="si">Sicherung · Üben</p>
-<h1 class="k">M5: Dominant oder rezessiv?</h1>
-<span class="badge">4 Min. · Paare · AB 5</span>
-<div class="sb-cols" style="grid-template-columns:560px 1fr">
-<div><div class="sb-host" id="sbP2"></div><p class="tip" style="margin:6px 0 0;padding-left:0">Familie Brandt. Ausgefüllt = rhesuspositiv (Rh+). Uta hat eingeheiratet.</p></div>
-<div>
-<p class="sb-t"><span class="snr">9</span><span><b>Bestimme</b>, ob rhesuspositiv dominant oder rezessiv vererbt wird. <b>Begründe</b> in einem Satz.</span><i class="lvl">●●○ F</i></p>
-<div class="sb-wahl" data-wahl data-fbid="sbP2a"><button class="sb-ch" type="button" data-ok="1">dominant</button><button class="sb-ch" type="button" data-fb="Noch nicht. Suche ein Elternpaar mit Merkmal mit einem Kind ohne Merkmal.">rezessiv</button></div><p class="sb-fb" id="sbP2a"></p>
-<div class="sb-k" contenteditable="true" aria-label="Begründung zu M5" data-platzhalter="Rhesuspositiv wird … vererbt, weil …"></div>
-<div class="aufg" style="margin-top:8px">
-<p class="sb-t"><span class="snr">10</span><span><b>Begründe</b>, warum Kurt und Pia allein noch keine Entscheidung erlauben.</span><i class="lvl">●●● G</i></p>
-<button class="lz" data-lz type="button">Lösung</button><div class="lz-box">Bei Kurt und Pia greift keine Regel: Ein Elternteil hat das Merkmal, der andere nicht. Das passt zu dominant und zu rezessiv. Erst Sven und Uta (beide Rh+) mit Udo (Rh−) entscheiden: dominant.</div>
-</div>
-</div></div>
-</section>
-
-<!-- 9 ERWEITERUNG -->
-<section class="slide">
-<p class="phase" data-ph="er">Vertiefung · Erweiterung · Buch S. 130</p>
-<h1 class="k">M6: Autosom oder X-Chromosom?</h1>
-<span class="badge">Wenn Zeit · AB 6</span>
-<div class="sb-cols" style="grid-template-columns:560px 1fr">
-<div><div class="sb-host" id="sbE"></div><p class="tip" style="margin:6px 0 0;padding-left:0">Ausgefüllt = Rot-Grün-Sehschwäche.</p></div>
-<div>
-<p class="sb-t"><span class="snr">11</span><span><b>Beurteile</b>, welcher Erbgang in M6 am wahrscheinlichsten ist.</span><i class="lvl">●●● G–H</i></p>
-<div class="sb-wahl" data-wahl data-fbid="sbEv"><button class="sb-ch" type="button" data-fb="Ausgeschlossen: Arno und Berta haben das Merkmal nicht, ihr Sohn Carl schon.">autosomal-dominant</button><button class="sb-ch" type="button" data-fb="Möglich, aber unwahrscheinlicher: Dann müsste auch Franz zufällig Aa sein. Und es sind nur Männer betroffen.">autosomal-rezessiv</button><button class="sb-ch" type="button" data-ok="1" data-fb="Am wahrscheinlichsten: Nur Männer haben das Merkmal. Sie haben es von Müttern ohne Merkmal.">X-chromosomal-rezessiv</button></div><p class="sb-fb" id="sbEv"></p>
-<div class="aufg" style="margin-top:6px">
-<p class="sb-t"><span class="snr">12</span><span><b>Gib an</b>, welche Frauen sicher Konduktorinnen sind und welche es nur sein können.</span><i class="lvl">●●● G–H</i></p>
-<button class="lz" data-lz type="button">Lösung</button><div class="lz-box">Sicher: Berta und Elsa, denn sie haben Söhne mit Merkmal. Möglich (je 50 %): Dora und Hanna.</div>
-</div>
-<p class="tip" style="margin-top:6px;font-size:18px;line-height:1.35;padding-left:0">Hinweis: Frauen, die das Allel weitergeben, ohne das Merkmal zu zeigen, heißen <b>Konduktorinnen</b>. Auch Frauen können rot-grün-sehschwach sein, aber nur mit zwei betroffenen X-Chromosomen. Das ist selten.</p>
-</div></div>
-</section>
-
-<!-- 10 TRANSFER -->
-<section class="slide" data-min="3">
-<p class="phase" data-ph="er">Transfer</p>
-<h1 class="k">Warum Stammbäume beim Menschen?</h1>
-<span class="badge">3 Min. · allein · oder Hausaufgabe</span>
-<div class="sb-txt" aria-label="M1 Text">
-<p><span>1</span>Bei Pflanzen und Hunden kann man gezielt kreuzen.</p>
-<p><span>2</span>Beim Menschen ist das verboten. Es wäre ethisch falsch.</p>
-<p><span>3</span>Menschen haben außerdem wenige Kinder.</p>
-<p><span>4</span>Bis Kinder selbst Kinder haben, dauert es etwa 30 Jahre.</p>
-<p><span>5</span>Deshalb sammelt man Daten über ein Merkmal in einer Familie.</p>
-<p><span>6</span>Man zeichnet sie als Stammbaum über mehrere Generationen.</p>
-</div>
-<p class="task" style="font-size:24px;margin-top:12px"><span class="snr">13</span><span><b>Erkläre</b> mit M1, warum man beim Menschen Stammbäume auswertet und keine Kreuzungsversuche macht.</span><i class="lvl">●○○ E</i></p>
-<p class="shilfe" style="font-size:19px">Lest den Text zu zweit laut. Eine Person liest, die andere zeigt mit.</p>
-<div class="sb-k" contenteditable="true" aria-label="Erklärung zu M1"></div>
-</section>
-
-<!-- 11 MERKSATZ -->
-<section class="slide dark" data-min="3">
-<p class="phase" data-ph="si">Sicherung · Merksatz</p>
-<h1 class="k">Merksatz</h1>
-<span class="badge">3 Min. · Plenum</span>
-<div class="sb-card" style="background:#fff;color:var(--ink);font-size:26px;line-height:1.6">
-<b>Schreibe</b> den Merksatz ins Logbuch.<br>
-Zwei Eltern <b>ohne</b> Merkmal, Kind <b>mit</b> Merkmal: Das Merkmal ist <span class="lueck" contenteditable="true" aria-label="Merksatz Lücke 1" style="min-width:200px"></span>.<br>
-Zwei Eltern <b>mit</b> Merkmal, Kind <b>ohne</b> Merkmal: Das Merkmal ist <span class="lueck" contenteditable="true" aria-label="Merksatz Lücke 2" style="min-width:200px"></span>.<br>
-Greift keine der beiden Regeln, kann man den Erbgang mit diesem Stammbaum <span class="lueck" contenteditable="true" aria-label="Merksatz Lücke 3" style="min-width:200px"></span> bestimmen.</div>
-<div class="sb-row" style="margin-top:12px"><button class="b lz" data-zeige type="button">Abgleich</button></div>
-<div class="lsg-box" style="margin-top:10px"><div class="sb-card" style="background:#fff;color:var(--ink);font-size:22px">1 rezessiv · 2 dominant · 3 nicht sicher</div></div>
-</section>
-
-<!-- 12 ABSCHLUSS -->
-<section class="slide" data-min="2">
-<p class="phase" data-ph="si">Abschluss</p>
-<h1 class="k">Zurück zu unserer Frage</h1>
-<span class="badge">2 Min. · Plenum</span>
-<div class="sb-card" style="font-size:26px;margin-bottom:14px"><b>Unsere Frage:</b> <span data-leitfrage>…</span></div>
-<div class="hz-card" style="border:3px solid var(--g);border-radius:16px;padding:12px 18px;font-size:23px;line-height:1.45"><b style="color:var(--dk)">So gehst du vor</b><br>1 Lies den Stammbaum: Wer hat das Merkmal?<br>2 Suche zwei Eltern ohne Merkmal mit einem Kind mit Merkmal: <b>rezessiv</b>.<br>3 Suche zwei Eltern mit Merkmal mit einem Kind ohne Merkmal: <b>dominant</b>.<br>4 Greift keine Regel? Dann ist der Erbgang <b>nicht sicher bestimmbar</b>.<br>5 Fast nur Männer betroffen, über Mütter ohne Merkmal? Dann ist <b>X-chromosomal-rezessiv</b> wahrscheinlich.</div>
-<p class="tip" style="padding-left:0;margin-top:10px">Zum Üben (freiwillig): Buch S. 131, Material A, A1 und A2.</p>
-</section>
-
-<!-- 13 EXIT-TICKET -->
-<section class="slide" data-min="3">
-<p class="phase" data-ph="re">Exit-Ticket</p>
-<h1 class="k">Exit-Ticket: M7</h1>
-<span class="badge">3 Min. · allein · AB 7</span>
-<div class="sb-cols" style="grid-template-columns:560px 1fr">
-<div><div class="sb-host" id="sbX"></div><p class="tip" style="margin:6px 0 0;padding-left:0">Familie Wolf. Ausgefüllt = Merkmal. Jan hat eingeheiratet.</p></div>
-<div>
-<p class="task" style="font-size:22px;margin:0 0 6px"><span class="snr">14</span><span><b>Bestimme</b> den Erbgang in M7. <b>Begründe</b> in einem Satz mit den Namen der Personen.</span><i class="lvl">●●○ F</i></p>
-<div class="sb-k" contenteditable="true" aria-label="Exit-Ticket" style="min-height:120px"></div>
-<p class="shilfe" style="font-size:19px">Tipp: Prüfe jedes Elternpaar einzeln.</p>
-</div></div>
-</section>
-
-<div id="nummer"></div>
-<div id="nav"><i></i></div>
-<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
-</div>
-</div>
-
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../../assets/garden/praes.js" defer></script>
 <script type="application/json" id="lp-spiel-daten">
 {
  "titel": "Stammbaumanalyse",
@@ -271,26 +90,10 @@ Greift keine der beiden Regeln, kann man den Erbgang mit diesem Stammbaum <span 
  "spiele": ["memory", "quiz"]
 }
 </script>
+<script src="../../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../../assets/garden/praes-extra.js" defer></script>
 <script src="../../../../../../assets/js/stammbaum.js"></script>
-<script src="../stammbaeume.js"></script>
-<script>
-(function(){
-"use strict";
-var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
-[["sbImp","A"],["sbA5","A"],["sbR1","A"],["sbR2","B"],["sbP2","F"],["sbE","E"],["sbX","G"]].forEach(function(x){LPStammbaum.render($("#"+x[0]),window.HZ_SB[x[1]],{ask:false})});
-/* M4: Genotypen antippen und prüfen */
-var gt=LPStammbaum.render($("#sbP1"),window.HZ_SB.C,{ask:true}),gfb=$("#sbP1g");
-$("#sbP1chk").onclick=function(){var r=gt.check();gfb.textContent=r.ok===r.total?"Alles richtig.":r.ok+" von "+r.total+" richtig. Gestrichelte Symbole noch einmal prüfen.";gfb.className="sb-fb "+(r.ok===r.total?"good":"warn")};
-$("#sbP1rst").onclick=function(){gt.reset();gfb.textContent="";gfb.className="sb-fb"};
-/* Wahl-Knöpfe: data-ok = richtig, data-fb = eigene Rückmeldung */
-$$("[data-wahl]").forEach(function(g){var fb=g.dataset.fbid?$("#"+g.dataset.fbid):null;
-  $$(".sb-ch",g).forEach(function(b){b.onclick=function(){$$(".sb-ch",g).forEach(function(o){o.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");
-    var ok=b.hasAttribute("data-ok"),t=b.getAttribute("data-fb");
-    if(fb){fb.textContent=ok?("Richtig."+(t?" "+t:"")):(t||"Noch nicht. Lies noch einmal die Regeln.");fb.className="sb-fb "+(ok?"good":"warn");fb.setAttribute("role","status")}}})});
-})();
-</script>
-<script src="../../../../../../assets/js/stunde.js" defer></script>
-<script src="../../../../../../assets/js/impulsfilm.js" defer></script>
-<script src="../../../../../../assets/js/praesentation.js" defer></script>
+<script src="../../stammbaumanalyse/stammbaeume.js"></script>
+<script src="../../../../../../assets/garden/praes-ueben.js" defer></script>
 </body>
 </html>

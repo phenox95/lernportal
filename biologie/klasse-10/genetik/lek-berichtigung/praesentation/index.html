@@ -1,105 +1,65 @@
-<!doctype html>
-<!-- Gestaltung nach dem Skill "unslop" von Damir Sokolovsky (@heydamir), CC BY 4.0, https://github.com/heydamir/unslop -->
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEK 1: Berichtigung (Bio 10)</title>
+<meta name="description" content="Präsentation Biologie Klasse 10: Kopiergenauigkeit der DNA beurteilen, sich selbst prüfen und die LEK berichtigen.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../../../assets/favicon/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../../../../assets/favicon/apple-touch-icon.png">
-<title>LEK 1 Berichtigung: Kopiergenauigkeit der DNA</title>
-<meta name="description" content="Biologie Klasse 10, Themenfeld Genetik: Berichtigung zur LEK 1. Impuls, Baustein B (Kopiergenauigkeit beurteilen), Rückgabe der LEK und Hausaufgabe.">
-<link rel="stylesheet" href="../../../../../assets/css/material.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation-design.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation.css">
-<link rel="stylesheet" href="../../../../../assets/css/stunde.css">
-<script src="../../../../../assets/js/prefs.js"></script>
-<script src="../../../../../assets/js/material.js" defer></script>
+<link rel="preload" href="../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-lernen.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-ueben.css">
+<script src="../../../../../assets/garden/garden.js"></script>
 <style>
-/* Nur, was diese Stunde zusätzlich braucht. */
-.slide{padding-right:132px}.slide .badge{right:132px}
-.lb-zwei{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:12px}
-.lb-zwei .lb-karte{border:2px solid var(--ad);color:#fff;background:transparent;border-radius:14px;padding:32px 28px;font-size:34px;line-height:1.3;text-align:center}
-.lb-k{display:inline-block;min-width:200px;font-weight:500;color:var(--g)}
-.lb-schritt{border:2px solid var(--line);border-radius:14px;padding:12px 20px;margin:10px 0;font-size:26px;line-height:1.35;background:#fff}
+.ge-dicht h2 { font-size: 44px; margin: 2px 0 16px; }
+.ge-dicht .pr-auftrag { max-width: none; font-size: 22px; line-height: 1.32; margin-bottom: 10px; }
+.ge-dicht .pr-nr { width: auto; min-width: 32px; padding-right: 8px; font-size: 26px; }
+.ge-dicht .pr-niveau { margin-top: 1px; font-size: 17px; }
+.ge-dicht .pr-hilfe { max-width: none; margin-top: 10px; padding: 10px 16px; font-size: 20px; line-height: 1.35; }
+.ge-dicht .pr-tipp { font-size: 18px; margin-top: 8px; }
+.ge-zwei { display: grid; grid-gap: 32px; -webkit-align-items: start; align-items: start; }
+.ge-text { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.38; }
+.ge-text h3 { margin: 0 0 8px; font-size: 24px; }
+.ge-text p { margin: 0 0 8px; }
+.ge-text p:last-child { margin-bottom: 0; }
+.ge-kette { margin: 0; font-size: 20px; }
+.pr-nachweis.ge-fest { position: static; margin-top: 10px; }
+.pr-folie sup { font-size: .65em; line-height: 0; }
+.pr-dunkel .ge-text { background: rgba(255, 255, 255, .09); color: var(--color-tinte-ink); }
+.pr-dunkel .ge-text b, .pr-dunkel .ge-text h3 { color: var(--color-tinte-kopf); }
+
+.le-foto img { display: block; width: 100%; height: auto; }
+.le-zitat { margin: 0 0 24px; padding: 26px 30px; background: rgba(255, 255, 255, .09); font: 500 36px/1.3 var(--font-display, serif); color: var(--color-tinte-kopf); }
+.le-pruef { margin: 0 0 18px; }
+.le-pruef .pr-schritt { display: -webkit-flex; display: flex; padding: 13px 0; border-bottom: 2px solid var(--color-rule); font-size: 26px; line-height: 1.35; }
+.le-pruef .pr-schritt.an { display: -webkit-flex; display: flex; }
+.le-pruef b { -webkit-flex: none; flex: none; width: 230px; color: var(--color-ink); }
 </style>
 </head>
-<body class="lp-pres" data-root="../../../../../" data-title="LEK 1 Berichtigung: Kopiergenauigkeit der DNA" data-subject="Biologie" data-grade="Klasse 10">
-<noscript><p class="lp-noscript"><a href="../../../../../">Zurück zum Portal</a> · Diese Seite benötigt JavaScript für die vollständige Darstellung.</p></noscript>
-<div id="buehne">
-<div id="stage">
-
-<section class="slide" data-min="3">
-<p class="phase" data-ph="dn">Do Now · Wiederholung der letzten Stunde</p>
-<h1 class="k">Phasen der Mitose</h1>
-<span class="badge">3 Min. · allein, ins Heft</span>
-<p class="lead"><b>Nenne</b> die vier Phasen der Mitose in der richtigen Reihenfolge.</p>
-<div class="shilfe">Schreibe ins Heft. Vorlesen lassen ist erlaubt.</div>
-</section>
-
-<section class="slide dark" data-film data-folge data-min="3">
-<p class="phase" data-ph="im">Impuls</p>
-<h1 class="k">Was fällt euch auf</h1>
-<span class="badge">3 Min. · Plenum</span>
-<div class="lb-zwei">
-<div class="lb-karte">„Beim Kopieren der DNA passieren <b>keine</b> Fehler.“</div>
-<div class="lb-karte">„Beim Kopieren der DNA passieren <b>ständig</b> Fehler.“</div>
+<body class="pr-body pr-bio" data-speicher="praes-b10-ge-lek-berichtigung" data-root="../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Biologie, Klasse 10, Genetik</span></p><h1>LEK 1: Berichtigung</h1><p class="pr-lead">Kopiergenauigkeit der DNA</p></div><figure class="pr-titel-foto"><img src="../../bilder/kopierer.webp" width="960" height="640" alt="Ein Kopierer mit offener Klappe." loading="lazy" decoding="async"><figcaption>Foto: Vernon Chan, CC BY 2.0, <a href="https://www.flickr.com/photos/vernieman/7424900044" rel="noopener">Flickr</a>, Ausschnitt</figcaption></figure></section>
+<section class="pr-folie" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, ins Heft</span></p><h2>Phasen der Mitose</h2><p class="pr-auftrag"><span class="pr-nr">→</span><span><b>Nenne</b> die vier Phasen der Mitose in der richtigen Reihenfolge.</span></p><p class="pr-tipp">Du arbeitest allein und leise. Du darfst dir die Aufgabe vorlesen lassen.</p><figure style="margin:22px 0 0"><img src="../../../../../assets/garden/bilder/mitose-zwiebelwurzel.webp" alt="Zellen einer Zwiebelwurzel unter dem Mikroskop. Einige teilen sich gerade." style="display:block;width:560px;height:300px;object-fit:cover" width="1280" height="819"></figure><p class="pr-tipp">Zellen in der Wurzelspitze einer Zwiebel. Einige teilen sich gerade.</p><p class="pr-nachweis ge-fest">Foto: Josef Reischig, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Mitosis_(261_13)_Pressed;_root_meristem_of_onion_(cells_in_prophase,_metaphase,_anaphase,_telophase).jpg">Wikimedia Commons</a>, bearbeitet</p></section>
+<section class="pr-folie pr-dunkel" aria-label="Impuls"><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle</span></p><h2>Was fällt euch auf?</h2><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 420px"><div><p class="le-zitat">„Beim Kopieren der DNA passieren keine Fehler.“</p><p class="le-zitat">„Beim Kopieren der DNA passieren ständig Fehler.“</p></div><div><div class="le-foto"><img src="../../bilder/kopierer.webp" width="960" height="640" alt="Ein Kopierer" loading="lazy" decoding="async"></div><p class="pr-nachweis ge-fest">Foto: Vernon Chan, CC BY 2.0, <a href="https://www.flickr.com/photos/vernieman/7424900044" rel="noopener">Flickr</a>, Ausschnitt</p></div></div></section>
+<section class="pr-folie" aria-label="Erarbeitung"><p class="pr-phase"><span>Erarbeitung, Baustein B für alle</span><button type="button" class="pr-zeit" data-min="10" aria-label="10 Minuten. Antippen startet die Uhr.">10 Min.</button><span class="pr-form">allein, ins Heft</span></p><h2>Kopiergenauigkeit beurteilen</h2><p class="pr-impuls" style="margin:0 0 18px"><b>Beurteile:</b> „Die Zelle kopiert ihre DNA sehr genau, aber nicht fehlerfrei.“</p><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Beschreibe</b>, wie ein Kopierfehler entstehen kann.<span class="pr-niveau">●●○ F–G</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Nenne</b>, was die Zelle gegen den Fehler tut.<span class="pr-niveau">●○○ E–F</span></span></p><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Erkläre</b>, was passiert, wenn ein Fehler bleibt.<span class="pr-niveau">●●○ F–G</span></span></p><p class="pr-auftrag"><span class="pr-nr">4</span><span><b>Beurteile</b>: Stimmt die Aussage? Begründe mit 1 bis 3.<span class="pr-niveau">●●● G–H</span></span></p><p class="pr-hilfe"><b>Wortspeicher:</b> Ko-pier-feh-ler · Re-pa-ra-tur · Mu-ta-ti-on · En-zym · Toch-ter-zel-le<br><b>Satzbausteine:</b> Ein Fehler entsteht, wenn … · Die Zelle repariert … · Bleibt ein Fehler, heißt das … · Die Folge ist …</p></section>
+<section class="pr-folie" aria-label="Sicherung" data-aufbau data-einfach><p class="pr-phase"><span>Sicherung, Baustein B</span><button type="button" class="pr-zeit" data-min="5" aria-label="5 Minuten. Antippen startet die Uhr.">5 Min.</button><span class="pr-form">alle</span></p><h2>Prüfe dich</h2><p class="pr-tipp" style="margin:0 0 8px;font-size:22px">Hast du alle vier Stichwörter genannt? Vergleiche Schritt für Schritt.</p><div class="le-pruef"><div class="pr-schritt" data-s="1"><b>1 Schaden</b><span>Beim Kopieren entsteht ein Fehler.</span></div><div class="pr-schritt" data-s="2"><b>2 Reparatur</b><span>Die Zelle erkennt den Fehler und repariert ihn meistens.</span></div><div class="pr-schritt" data-s="3"><b>3 Restfehler</b><span>Bleibt ein Fehler, heißt das Mutation.</span></div><div class="pr-schritt" data-s="4"><b>4 Folgen</b><span>Meist folgt nichts. Selten schadet die Mutation.</span></div></div><div class="pr-schritt pr-merk" data-s="5"><b>Urteil:</b> Die Aussage stimmt. Die Zelle kopiert sehr genau, aber nicht fehlerfrei.</div></section>
+<section class="pr-folie" aria-label="Rückgabe"><p class="pr-phase"><span>Rückgabe</span><button type="button" class="pr-zeit" data-min="10" aria-label="10 Minuten. Antippen startet die Uhr.">10 Min.</button><span class="pr-form">allein</span></p><h2>Deine LEK 1</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Lies</b> Korrektur und Punkte in Ruhe.<span class="pr-niveau">●○○ D</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Markiere</b> mit Bleistift 2 Stellen, die du nicht verstanden hast.<span class="pr-niveau">●●○ E</span></span></p><p class="pr-tipp">Fragen stellst du nach der Stunde oder in der nächsten Stunde.</p></section>
+<section class="pr-folie" aria-label="Hausaufgabe"><p class="pr-phase"><span>Hausaufgabe</span><button type="button" class="pr-zeit" data-min="5" aria-label="5 Minuten. Antippen startet die Uhr.">5 Min.</button><span class="pr-form">alle</span></p><h2>Dein Kernbaustein</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Markiere</b> auf Seite 2 des Blattes deinen Kernbaustein.<span class="pr-niveau">●○○ D</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Löse</b> ihn ins Heft und <b>prüfe</b> dich mit den Stichwörtern.<span class="pr-niveau">●●○ F</span></span></p><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Wähle</b> einen zweiten Baustein oder V1 oder V2.<span class="pr-niveau">●●● G</span></span></p><p class="pr-auftrag"><span class="pr-nr">4</span><span><b>Schreibe</b> auf deiner LEK eine Aufgabe neu, in der du viele Punkte verloren hast.<span class="pr-niveau">●●● G</span></span></p></section>
 </div>
-</section>
-
-<section class="slide" data-min="10">
-<p class="phase" data-ph="er">Erarbeitung · Baustein B für alle</p>
-<h1 class="k">Kopiergenauigkeit beurteilen</h1>
-<span class="badge">10 Min. · allein, ins Heft</span>
-<p class="lead"><b>Beurteile:</b> „Die Zelle kopiert ihre DNA sehr genau, aber nicht fehlerfrei.“</p>
-<div class="task"><span class="snr">1</span><span><b>Beschreibe</b>, wie ein Kopierfehler entstehen kann.</span><i class="lvl">●●○ F–G</i></div>
-<div class="task"><span class="snr">2</span><span><b>Nenne</b>, was die Zelle gegen den Fehler tut.</span><i class="lvl">●○○ E–F</i></div>
-<div class="task"><span class="snr">3</span><span><b>Erkläre</b>, was passiert, wenn ein Fehler bleibt.</span><i class="lvl">●●○ F–G</i></div>
-<div class="task"><span class="snr">4</span><span><b>Beurteile</b>: Stimmt die Aussage? Begründe mit 1 bis 3.</span><i class="lvl">●●● G–H</i></div>
-<div class="shilfe"><b>Wortspeicher</b><br>Kopier&shy;fehler · Re&shy;pa&shy;ra&shy;tur · Mu&shy;ta&shy;tion · En&shy;zym · Toch&shy;ter&shy;zel&shy;le<br><b>Satzbausteine</b><br>Ein Fehler entsteht, wenn … · Die Zelle repariert … · Bleibt ein Fehler, heißt das … · Die Folge ist …</div>
-</section>
-
-<section class="slide" data-min="5">
-<p class="phase" data-ph="si">Sicherung · Baustein B</p>
-<h1 class="k">Prüfe dich</h1>
-<span class="badge">5 Min. · Plenum</span>
-<p class="lead">Hast du alle vier Stichwörter genannt? Vergleiche Schritt für Schritt.</p>
-<div data-aufbau>
-<div class="lb-schritt" data-s="1"><span class="lb-k">1 Schaden</span> Beim Kopieren entsteht ein Fehler.</div>
-<div class="lb-schritt" data-s="2"><span class="lb-k">2 Reparatur</span> Die Zelle erkennt den Fehler und repariert ihn meistens.</div>
-<div class="lb-schritt" data-s="3"><span class="lb-k">3 Restfehler</span> Bleibt ein Fehler, heißt das Mutation.</div>
-<div class="lb-schritt" data-s="4"><span class="lb-k">4 Folgen</span> Meist folgt nichts. Selten schadet die Mutation.</div>
-<div class="merk" data-s="5">Urteil: Die Aussage stimmt. Die Zelle kopiert sehr genau, aber nicht fehlerfrei.</div>
-</div>
-</section>
-
-<section class="slide" data-min="10">
-<p class="phase" data-ph="re">Rückgabe</p>
-<h1 class="k">Deine LEK 1</h1>
-<span class="badge">10 Min. · allein</span>
-<div class="task"><span class="snr">1</span><span><b>Lies</b> Korrektur und Punkte in Ruhe.</span><i class="lvl">●○○ D</i></div>
-<div class="task"><span class="snr">2</span><span><b>Markiere</b> mit Bleistift 2 Stellen, die du nicht verstanden hast.</span><i class="lvl">●●○ E</i></div>
-<div class="shilfe">Fragen stellst du nach der Stunde oder in der nächsten Stunde.</div>
-</section>
-
-<section class="slide" data-min="5">
-<p class="phase" data-ph="re">Hausaufgabe</p>
-<h1 class="k">Dein Kernbaustein</h1>
-<span class="badge">5 Min. · Plenum</span>
-<div class="task"><span class="snr">1</span><span><b>Markiere</b> auf Seite 2 des Blattes deinen Kernbaustein.</span><i class="lvl">●○○ D</i></div>
-<div class="task"><span class="snr">2</span><span><b>Löse</b> ihn ins Heft und <b>prüfe</b> dich mit den Stichwörtern.</span><i class="lvl">●●○ F</i></div>
-<div class="task"><span class="snr">3</span><span><b>Wähle</b> einen zweiten Baustein oder V1 oder V2.</span><i class="lvl">●●● G</i></div>
-<div class="task"><span class="snr">4</span><span><b>Schreibe</b> auf deiner LEK eine Aufgabe neu, in der du viele Punkte verloren hast.</span><i class="lvl">●●● G</i></div>
-</section>
-
-<div id="nummer"></div>
-<div id="nav"><i></i></div>
-<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
-</div>
-</div>
-<!-- Spielinhalte für die Belohnungsspiele. Fachlich geprüft. -->
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../assets/garden/praes.js" defer></script>
 <script type="application/json" id="lp-spiel-daten">
 {
  "titel": "Kopiergenauigkeit der DNA",
@@ -116,8 +76,8 @@
  ]
 }
 </script>
-<script src="../../../../../assets/js/stunde.js" defer></script>
-<script src="../../../../../assets/js/impulsfilm.js" defer></script>
-<script src="../../../../../assets/js/praesentation.js" defer></script>
+<script src="../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../assets/garden/praes-extra.js" defer></script>
+<script src="../../../../../assets/garden/praes-ueben.js" defer></script>
 </body>
 </html>
