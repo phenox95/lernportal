@@ -21,14 +21,15 @@
         var d = el('defs', {}), v = el('linearGradient', { id: 'eb-h', x1: 0, y1: 0, x2: 0, y2: 1 }, d);
         [[0, '#ff9d5c', 0], [0.5, '#ff8a4c', 1], [1, '#ff9d5c', 0]].forEach(function (s) { el('stop', { offset: s[0], 'stop-color': s[1], 'stop-opacity': s[2] }, v); });
         el('rect', { x: 0, y: 150, width: B, height: 110, fill: 'url(#eb-h)', 'fill-opacity': 0.12 + (w.rueckhalt - 0.5) / 0.45 * 0.6 });
+        var klein = (sv.clientWidth || 900) < 560; /* Handy: größere Schrift */
         var gelb = '#F2B705', hell = '#FBE38A', rot = '#C8372D', y = 510;
         pfeil(96, 0, 196, y - 40, w.sonne, gelb, 1, 0.42);
         pfeil(222, y - 40, 318, 0, w.zurueck, hell, 2, 0.5);
         pfeil(430, y - 60, 430, 215, w.boden, rot, 3, 0.42);
         pfeil(560, 200, 560, y - 70, w.gegen, rot, 4, 0.42);
         pfeil(430, 178, 430, 0, w.durch + w.gegen, rot, 5, 0.5);
-        el('text', { x: 886, y: 212, 'text-anchor': 'end', 'font-size': 21, 'font-weight': 700, fill: '#fff', stroke: '#1a2b24', 'stroke-width': 4, 'paint-order': 'stroke' }).textContent = 'Treibhausgase in der Luft';
-        el('text', { x: 886, y: 34, 'text-anchor': 'end', 'font-size': 21, 'font-weight': 700, fill: '#fff' }).textContent = 'Weltall';
+        el('text', { x: 886, y: 212, 'text-anchor': 'end', 'font-size': klein ? 32 : 21, 'font-weight': 700, fill: '#fff', stroke: '#1a2b24', 'stroke-width': 4, 'paint-order': 'stroke' }).textContent = klein ? 'Treibhausgase' : 'Treibhausgase in der Luft';
+        el('text', { x: 886, y: 34, 'text-anchor': 'end', 'font-size': klein ? 32 : 21, 'font-weight': 700, fill: '#fff' }).textContent = 'Weltall';
       }
     };
   };

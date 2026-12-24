@@ -20,7 +20,7 @@
 .lab-portal{--dk:#0B4F3C;--g:#0F6E56;--mint:#E8F3EC;--y:#F4B400;--b:#1F6BA5;--ink:#1A2B24;--grey:#5B6A63;--bg:#fff}.lab-portal *{box-sizing:border-box}.lab-portal{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Andika,Verdana,system-ui,sans-serif}.lab-portal{max-width:980px;margin:0 auto;padding:20px 16px 60px}.lab-portal h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:.3em 0 .4em;color:var(--dk)}.lab-portal h2{font-size:24px;margin:1.4em 0 .4em;color:var(--dk)}.lab-portal .zurueck{display:inline-block;min-height:44px;padding:10px 0;color:var(--g);font-weight:700}.lab-portal .kasten{background:var(--mint);border-radius:14px;padding:14px 18px;margin:12px 0}.lab-portal .kasten.warn{border-left:6px solid var(--y)}.lab-portal button,.lab-portal .b{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:12px;border:0;background:var(--g);color:#fff;cursor:pointer}.lab-portal button.sek{background:transparent;color:var(--g);border:2px solid var(--g)}.lab-portal button:focus-visible,.lab-portal a:focus-visible,.lab-portal input:focus-visible,.lab-portal select:focus-visible{outline:3px solid var(--y);outline-offset:2px}.lab-portal .material{border:2px solid var(--g);border-radius:14px;padding:14px 18px;margin:12px 0}.lab-portal .quelle{font-size:14px;color:var(--grey)}
 @media (prefers-reduced-motion:reduce){.lab-portal *{animation:none!important;transition:none!important}}
 
-.lab-portal textarea{width:100%;min-height:150px;font:14px/1.4 ui-monospace,monospace;padding:10px;border:2px solid var(--g);border-radius:10px;background:var(--bg);color:var(--ink)}.lab-portal #sv{width:100%;height:auto;max-width:860px;display:block;background:#fff;border:2px solid var(--g);border-radius:12px;touch-action:manipulation}.lab-portal .leiste{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.lab-portal select{font:inherit;min-height:44px;padding:6px 10px;border:2px solid var(--g);border-radius:10px;background:var(--bg);color:var(--ink)}.lab-portal .tw{overflow-x:auto}.lab-portal table{border-collapse:collapse;width:100%;max-width:640px}.lab-portal th,.lab-portal td{padding:4px 10px;border-bottom:1px solid #8aa59a55;text-align:left}
+.lab-portal textarea{width:100%;min-height:150px;font:14px/1.4 ui-monospace,monospace;padding:10px;border:2px solid var(--g);border-radius:10px;background:var(--bg);color:var(--ink)}.lab-portal #sv{width:100%;height:auto;display:block;background:#fff;border:2px solid var(--g);border-radius:12px;touch-action:manipulation}.lab-portal .dt{margin:0 0 6px;font-weight:700;color:var(--ink)}.lab-portal .quelle{font-size:14px;color:var(--grey)}.lab-portal #eigen input{font:inherit;width:100%;min-height:44px;padding:6px 10px;border:2px solid var(--g);background:var(--bg);color:var(--ink)}.lab-portal .lg{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.lab-portal .lg button{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;background:transparent;color:var(--ink);font-weight:400}.lab-portal .lg button:hover:not(:disabled){background:var(--mint)}.lab-portal .lg button[aria-pressed=true]{background:var(--mint);font-weight:700;box-shadow:inset 0 0 0 2px var(--ink)!important}.lab-portal .lg svg{width:16px;height:16px;border:0}.lab-portal .leiste{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.lab-portal select{font:inherit;min-height:44px;padding:6px 10px;border:2px solid var(--g);border-radius:10px;background:var(--bg);color:var(--ink)}.lab-portal .tw{overflow-x:auto}.lab-portal table{border-collapse:collapse;width:100%;max-width:640px}.lab-portal th,.lab-portal td{padding:4px 10px;border-bottom:1px solid #8aa59a55;text-align:left}
 </style>
 <link rel="stylesheet" href="../../assets/garden/labor-haut.css">
 </head>
@@ -45,40 +45,80 @@
 <div class="lab-rahmen rahmen passt passt-werkzeug"><div class="lab-portal" data-fach="geo">
 <div class="passt-tisch">
 <div class="passt-vor">
-<div class="kasten"><b>Systeme erschließen, Urteilen (Analysieren, Stufe F bis H):</b> Jeder Punkt ist ein Land. <b>Beschreibe</b> den Zusammenhang der beiden Größen. <b>Vergleiche</b> Gruppen. <b>Erkläre</b> Ausreißer mit möglichen Ursachen und <b>beurteile</b>, was ein Zusammenhang nicht beweist (Korrelation ist keine Ursache). Wechsle die logarithmische Achse und <b>beschreibe</b> den Unterschied.</div>
-<p class="kasten warn"><b>Beispieldaten:</b> Die Länder „Land A bis Land L“ und alle Zahlen sind <b>erfunden</b>. Für echte Daten (zum Beispiel Weltbank, Our World in Data) in das Feld einfügen: „Name;x;y;Größe;Gruppe“, eine Zeile je Land. Quelle und Lizenz nennen.</p>
-<label for="d"><b>Daten</b> (Name;x;y;Größe;Gruppe)</label><textarea id="d" spellcheck="false"></textarea>
-<div class="leiste"><label for="lx"><b>x-Achse</b></label><select id="lx"><option value="lin">linear</option><option value="log" selected>logarithmisch</option></select><label for="xn">Beschriftung x</label><input id="xn" value="Einkommen je Person (Beispiel)" style="font:inherit;min-height:44px;padding:6px 10px;border:2px solid var(--g);border-radius:10px;background:var(--bg);color:var(--ink)"><label for="yn">y</label><input id="yn" value="Lebenserwartung in Jahren (Beispiel)" style="font:inherit;min-height:44px;padding:6px 10px;border:2px solid var(--g);border-radius:10px;background:var(--bg);color:var(--ink)"></div>
+<div class="kasten"><b>Systeme erschließen, Urteilen (Analysieren, Stufe F bis H):</b> Jeder Punkt ist ein Land. Je größer der Punkt, desto mehr Menschen leben dort. Die kleine Karte zeigt die Farben der Kontinente. <b>Beschreibe</b> den Zusammenhang von Wirtschaftsleistung und CO₂. <b>Vergleiche</b> zwei Kontinente. <b>Erkläre</b> einen Ausreißer mit möglichen Ursachen. <b>Beurteile</b>, was das Diagramm nicht beweist: Ein Zusammenhang ist noch keine Ursache.</div>
+<div class="leiste"><label for="land"><b>Land suchen</b></label><select id="land"></select></div>
+<div class="leiste"><label for="lx"><b>Untere Achse</b></label><select id="lx"><option value="log" selected>logarithmisch (jeder Schritt mal 10)</option><option value="lin">linear (gleiche Schritte)</option></select></div>
+<details id="eigen"><summary>Eigene Daten eintragen</summary><p>Eine Zeile je Punkt: „Name;x;y;Größe;Gruppe“. Schreibe Quelle und Lizenz dazu, wenn du dein Diagramm zeigst.</p><label for="d"><b>Daten</b></label><textarea id="d" spellcheck="false"></textarea><p><label for="xn">Name der unteren Achse</label> <input id="xn" value="Wirtschaftsleistung je Person in Dollar"></p><p><label for="yn">Name der linken Achse</label> <input id="yn" value="CO₂ je Person in Tonnen"></p><button type="button" class="sek" id="echt">Echte Daten laden</button></details>
 </div>
 <div class="passt-bild">
-<svg id="sv" viewBox="0 0 860 520" role="img" aria-label="Streudiagramm, Zahlen in der Tabelle darunter"></svg>
-<p id="info" class="kasten" aria-live="polite">Tippe einen Punkt an.</p>
+<p class="dg-kopf" id="kopf">48 Länder: Wirtschaft und CO₂</p><p class="dg-unter" id="ytitel">CO₂ je Person in Tonnen</p>
+<svg class="dg" id="sv" viewBox="0 0 860 560" role="group" aria-label="Streudiagramm. Die Zahlen stehen in der Tabelle darunter."></svg>
+<div class="lg" id="lg" role="group" aria-label="Gruppe hervorheben"></div>
+<p id="info" class="kasten" aria-live="polite">Tippe einen Punkt an. Tippe auf einen Kontinent, um ihn hervorzuheben.</p>
+<p class="quelle" id="quelle">Echte Daten für 2022 (neueste Zahlen zur Wirtschaftsleistung). CO₂ aus Kohle, Öl, Gas und Zement, ohne Waldrodung. Die Dollar sind angeglichen: 1 Dollar kauft in jedem Land etwa gleich viel (Preise von 2011). Quelle: <a href="https://github.com/owid/co2-data">Our World in Data</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>) nach Global Carbon Budget und Maddison Project Database 2023, Auswahl und Rundung: Lernportal.</p>
 </div>
 </div>
-<details><summary>Zahlen als Tabelle</summary><div class="tw"><table><thead><tr><th>Name</th><th>x</th><th>y</th><th>Größe</th><th>Gruppe</th></tr></thead><tbody id="tb"></tbody></table></div></details>
+<details><summary>Zahlen als Tabelle</summary><div class="tw"><table><thead><tr><th>Land</th><th>Dollar je Person</th><th>Tonnen CO₂ je Person</th><th>Millionen Menschen</th><th>Kontinent</th></tr></thead><tbody id="tb"></tbody></table></div></details>
 <script>
 (function(){
  function $(i){return document.getElementById(i)}var NS='http://www.w3.org/2000/svg';
- var DEMO='Land A;800;54;12;Gruppe 1\nLand B;1500;60;30;Gruppe 1\nLand C;2500;63;8;Gruppe 1\nLand D;4000;68;45;Gruppe 2\nLand E;6500;72;20;Gruppe 2\nLand F;9000;70;60;Gruppe 2\nLand G;15000;75;25;Gruppe 3\nLand H;25000;79;10;Gruppe 3\nLand I;40000;81;38;Gruppe 3\nLand J;60000;82;6;Gruppe 3\nLand K;30000;74;18;Gruppe 2\nLand L;1200;68;5;Gruppe 1';
- var farben={};var PAL=['#1f6ba5','#e67e22','#2a9d8f','#b03f69','#7b3fa0','#555'];var P=[],sel=-1;
+ var PAL=['#2166AC','#D1495B','#D9A400','#28701F','#35A79F','#666'],KARTE=null,WELT=0;var P=[],sel=-1,hell='',ECHT=null,XN='Wirtschaftsleistung je Person in Dollar',YN='CO₂ je Person in Tonnen';
+ var FEST=['Deutschland','USA','China','Indien','Katar','Nigeria','Schweden','Australien','Brasilien','Norwegen','Südafrika','Mongolei','DR Kongo','Saudi-Arabien','Türkei','Äthiopien','Russland'];
  function lies(){return $('d').value.split('\n').map(function(l){var s=l.split(';');if(s.length<3)return null;var x=parseFloat(s[1].replace(',','.')),y=parseFloat(s[2].replace(',','.'));if(!isFinite(x)||!isFinite(y))return null;var gr=parseFloat((s[3]||'').replace(',','.'));return{n:s[0].trim(),x:x,y:y,s:isFinite(gr)?gr:10,g:(s[4]||'').trim()}}).filter(Boolean)}
- function z(x){return String(Math.round(x*10)/10).replace('.',',')}
- function el(t,a,txt){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;$('sv').appendChild(e);return e}
- function zeichnen(){P=lies();var sv=$('sv');sv.textContent='';if(!P.length)return;var ink=getComputedStyle(document.body).color,log=$('lx').value==='log';
-  var xs=P.map(function(p){return log?Math.log10(Math.max(p.x,1e-9)):p.x}),ys=P.map(function(p){return p.y});var x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.floor(Math.min.apply(null,ys)/5)*5,y1=Math.ceil(Math.max.apply(null,ys)/5)*5;if(x0===x1){x0-=1;x1+=1}if(y0===y1)y1+=5;
-  var L=80,R=830,T=20,B=450;function X(v){return L+(v-x0)/(x1-x0)*(R-L)}function Y(v){return B-(v-y0)/(y1-y0)*(B-T)}
-  for(var y=y0;y<=y1;y+=5){el('line',{x1:L,x2:R,y1:Y(y),y2:Y(y),stroke:ink,'stroke-opacity':.15});el('text',{x:L-8,y:Y(y)+5,'text-anchor':'end','font-size':14,fill:ink},y)}
-  if(log){for(var e=Math.ceil(x0);e<=Math.floor(x1);e++){el('line',{x1:X(e),x2:X(e),y1:T,y2:B,stroke:ink,'stroke-opacity':.15});el('text',{x:X(e),y:B+20,'text-anchor':'middle','font-size':14,fill:ink},Math.pow(10,e).toLocaleString('de-DE'))}}
-  else{var st=(x1-x0)/6;for(var i=0;i<=6;i++){var v=x0+st*i;el('text',{x:X(v),y:B+20,'text-anchor':'middle','font-size':14,fill:ink},Math.round(v).toLocaleString('de-DE'))}}
-  el('line',{x1:L,x2:R,y1:B,y2:B,stroke:ink,'stroke-width':1.5});el('line',{x1:L,x2:L,y1:T,y2:B,stroke:ink,'stroke-width':1.5});
-  el('text',{x:(L+R)/2,y:490,'text-anchor':'middle','font-size':16,'font-weight':700,fill:ink},$('xn').value+(log?' (logarithmisch)':''));var yt=el('text',{x:18,y:(T+B)/2,'text-anchor':'middle','font-size':16,'font-weight':700,fill:ink,transform:'rotate(-90 18 '+(T+B)/2+')'},$('yn').value);
-  var gs=[];P.forEach(function(p){if(gs.indexOf(p.g)<0)gs.push(p.g)});var mxs=Math.max.apply(null,P.map(function(p){return p.s}));
-  P.forEach(function(p,i){var c=PAL[gs.indexOf(p.g)%PAL.length],r=6+Math.sqrt(p.s/mxs)*16;var cir=el('circle',{cx:X(log?Math.log10(Math.max(p.x,1e-9)):p.x),cy:Y(p.y),r:r,fill:c,'fill-opacity':.65,stroke:i===sel?ink:c,'stroke-width':i===sel?4:1.5,tabindex:0,role:'button','aria-label':p.n+': x '+p.x+', y '+p.y});
-   function pick(){sel=i;$('info').textContent=p.n+': x = '+z(p.x)+', y = '+z(p.y)+', Größe = '+z(p.s)+(p.g?', '+p.g:'');zeichnen()}cir.addEventListener('click',pick);cir.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}})});
-  gs.forEach(function(g,i){if(!g)return;el('rect',{x:L+i*150,y:500,width:12,height:12,fill:PAL[i%PAL.length]});el('text',{x:L+i*150+18,y:511,'font-size':13,fill:ink},g)});
-  $('tb').innerHTML=P.map(function(p){return '<tr><td>'+esc(p.n)+'</td><td>'+z(p.x)+'</td><td>'+z(p.y)+'</td><td>'+z(p.s)+'</td><td>'+esc(p.g)+'</td></tr>'}).join('')}
+ function z(x){return x.toLocaleString('de-DE',{maximumFractionDigits:2})}
  function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
- $('d').value=DEMO;['d','lx','xn','yn'].forEach(function(i){$(i).oninput=$(i).onchange=function(){sel=-1;zeichnen()}});zeichnen();
+ function el(t,a,txt,wo){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(txt!==undefined&&txt!==null)e.textContent=txt;(wo||$('sv')).appendChild(e);return e}
+ function form(x,y,r){return 'M'+(x-r)+' '+y+'a'+r+' '+r+' 0 1 0 '+2*r+' 0a'+r+' '+r+' 0 1 0 '+-2*r+' 0Z'}
+ function schritt(w,n){var r=w/n,p=Math.pow(10,Math.floor(Math.log(r)/Math.LN10)),q=r/p;return (q<=1?1:q<=2?2:q<=5?5:10)*p}
+ function gruppen(){var gs=[];P.forEach(function(p){if(gs.indexOf(p.g)<0)gs.push(p.g)});return gs}
+ function zeichnen(){var sv=$('sv');sv.textContent='';if(!P.length){$('info').textContent='Noch keine Punkte.';return}
+  var F=window.gardenFlaeche(sv,function(b){return Math.max(400,Math.min(540,b*.74))}),eng=F.b<480,ink=getComputedStyle(document.body).color,log=$('lx').value==='log'&&P.every(function(p){return p.x>0}),l10=function(v){return Math.log(v)/Math.LN10};
+  var xs=P.map(function(p){return p.x}),ys=P.map(function(p){return p.y}),L=eng?40:46,R=F.b-14,T=16,B=F.h-58,xmin=Math.min.apply(null,xs),xmax=Math.max.apply(null,xs),ymin=Math.min(0,Math.min.apply(null,ys)),ymax=Math.max.apply(null,ys);
+  if(ymin===0&&Math.min.apply(null,ys)>ymax*.4){ymin=Math.min.apply(null,ys)}
+  var ys1=schritt((ymax-ymin)||1,6);ymin=Math.floor(ymin/ys1)*ys1;ymax=Math.ceil(ymax*1.02/ys1)*ys1;if(ymax===ymin)ymax+=ys1;
+  var x0,x1;if(log){x0=l10(xmin)-.12;x1=l10(xmax)+.12}else{x0=Math.min(0,xmin);x1=xmax*1.04}if(x0===x1)x1+=1;
+  function X(v){return L+((log?l10(v):v)-x0)/(x1-x0)*(R-L)}function Y(v){return B-(v-ymin)/(ymax-ymin)*(B-T)}
+  function tx(a,s,w){a['font-size']=a['font-size']||14;a.fill=a.fill||ink;return el('text',a,s,w)}
+  for(var y=ymin;y<=ymax+ys1/1e6;y+=ys1){el('line',{x1:L,x2:R,y1:Y(y),y2:Y(y),stroke:ink,'stroke-opacity':.15});tx({x:L-7,y:Y(y)+5,'text-anchor':'end'},z(y))}
+  var tk=[];if(log){for(var e=Math.floor(x0);e<=x1;e++)(eng?[1,3]:[1,2,5]).forEach(function(f){var v=f*Math.pow(10,e);if(l10(v)>=x0&&l10(v)<=x1)tk.push(v)})}else{var s=schritt(x1-x0,eng?3:6);for(var v=Math.ceil(x0/s)*s;v<=x1;v+=s)tk.push(v)}
+  tk.forEach(function(v){el('line',{x1:X(v),x2:X(v),y1:T,y2:B,stroke:ink,'stroke-opacity':.12});tx({x:Math.min(X(v),R-18),y:B+21,'text-anchor':'middle'},z(v))});
+  el('line',{x1:L,x2:R,y1:B,y2:B,stroke:ink,'stroke-width':1.5});el('line',{x1:L,x2:L,y1:T,y2:B,stroke:ink,'stroke-width':1.5});
+  tx({x:(L+R)/2,y:F.h-12,'text-anchor':'middle','font-size':15,'font-weight':700},$('xn').value);$('ytitel').textContent=$('yn').value;
+  /* Welt-Durchschnitt */
+  if(ECHT&&WELT&&$('yn').value===YN){el('line',{x1:L,x2:R,y1:Y(WELT),y2:Y(WELT),stroke:ink,'stroke-width':1.5,'stroke-dasharray':'6 4'});}
+  /* kleine Weltkarte als Legende in der freien Ecke oben links */
+  if(KARTE&&gruppen().every(function(g){return KARTE[g]})){var kb=Math.min(270,(R-L)*.54),ks=kb/360,kg=el('g',{transform:'translate('+(L+14)+' '+(T+8)+') scale('+ks+')'});
+   el('rect',{x:-6,y:-4,width:372,height:152,fill:'#FDFDF8'},null,kg);
+   gruppen().forEach(function(g,i){var q=el('path',{d:KARTE[g],fill:PAL[i],stroke:PAL[i],'stroke-width':1,'fill-opacity':hell&&hell!==g?.2:1,'stroke-opacity':hell&&hell!==g?.2:1,style:'cursor:pointer'},null,kg);el('title',{},g,q);q.addEventListener('click',function(){gruppe(g)})})}
+  var gs=gruppen(),mxs=Math.max.apply(null,P.map(function(p){return p.s})),rmax=eng?22:34,belegt=[],reihe=P.map(function(p,i){return i}).sort(function(a,b){return P[b].s-P[a].s});
+  P.forEach(function(p){p.px=X(p.x);p.py=Y(p.y);p.r=(eng?5:6)+Math.sqrt(p.s/mxs)*(rmax-5)});
+  var pg=el('g',{}),tg=el('g',{'pointer-events':'none'});
+  if(sel>=0)reihe=reihe.filter(function(i){return i!==sel}).concat(sel);
+  reihe.forEach(function(i){var p=P[i],k=gs.indexOf(p.g),blass=hell&&p.g!==hell&&i!==sel;
+   var c=el('path',{d:form(p.px,p.py,p.r),fill:PAL[k%PAL.length],'fill-opacity':blass?.14:.88,stroke:i===sel?ink:'#FDFDF8','stroke-width':i===sel?3.5:1.75,tabindex:0,role:'button','aria-label':p.n+': '+z(p.x)+', '+z(p.y),style:'cursor:pointer'},null,pg);
+   function pick(){sel=i;$('land').value=String(i);zeichnen()}c.addEventListener('click',pick);c.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick();var q=$('sv').querySelector('[data-sel]');if(q)q.focus()}});if(i===sel)c.setAttribute('data-sel','')});
+  /* Namen: ausgewähltes Land immer, sonst nur, wo Platz ist */
+  function frei(a){return a[0]>=L&&a[2]<=F.b-2&&a[1]>=0&&a[3]<=B&&!belegt.some(function(b){return a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]})}
+  function name(i,muss){var p=P[i],w=p.n.length*7.6+4,o=p.r+4,O=[[p.px+o,p.py+5,'start'],[p.px-o,p.py+5,'end'],[p.px,p.py-o-2,'middle'],[p.px,p.py+o+13,'middle'],[p.px-p.r*.72-2,p.py-p.r*.72-3,'end'],[p.px+p.r*.72+2,p.py-p.r*.72-3,'start'],[p.px-p.r*.72-2,p.py+p.r*.72+12,'end'],[p.px+p.r*.72+2,p.py+p.r*.72+12,'start']],k,q,a;
+   for(k=0;k<8;k++){q=O[k];var l=q[2]==='start'?q[0]:q[2]==='end'?q[0]-w:q[0]-w/2;a=[l,q[1]-13,l+w,q[1]+4];if(frei(a)&&!P.some(function(b,j){return j!==i&&a[0]<b.px+b.r*.8&&a[2]>b.px-b.r*.8&&a[1]<b.py+b.r*.8&&a[3]>b.py-b.r*.8}))break}
+   if(k===8){if(!muss)return;q=p.px>F.b*.6?O[1]:O[0];a=[q[0]-(q[2]==='end'?w:0),q[1]-13,q[0]+(q[2]==='end'?0:w),q[1]+4]}
+   belegt.push(a);tx({x:q[0],y:q[1],'text-anchor':q[2],'font-weight':i===sel?700:400,stroke:'#FDFDF8','stroke-width':4,'stroke-linejoin':'round','paint-order':'stroke'},p.n,tg)}
+  if(sel>=0)name(sel,true);if(ECHT&&WELT&&$('yn').value===YN){var wt='Welt: '+z(WELT)+' t',wb=wt.length*7.6;belegt.push([L+4,Y(WELT)-20,L+8+wb,Y(WELT)-2]);tx({x:L+6,y:Y(WELT)-7,'font-weight':700,stroke:'#FDFDF8','stroke-width':4,'paint-order':'stroke'},wt,tg)}
+  if(hell)P.forEach(function(p,i){if(p.g===hell&&i!==sel)name(i)});
+  else FEST.forEach(function(n){P.forEach(function(p,i){if(p.n===n&&i!==sel)name(i,!eng&&n==='Deutschland')})});
+  if(!ECHT&&P.length<=20)P.forEach(function(p,i){if(i!==sel&&FEST.indexOf(p.n)<0)name(i)});
+  if(sel>=0){var p=P[sel];$('info').innerHTML='<b>'+esc(p.n)+(p.g?' ('+esc(p.g)+')':'')+':</b> '+($('xn').value===XN?z(p.x)+' Dollar je Person, '+z(p.y)+' Tonnen CO₂ je Person, '+z(p.s)+' Millionen Menschen.':'x = '+z(p.x)+', y = '+z(p.y)+', Größe = '+z(p.s)+'.')}
+  else $('info').textContent='Tippe einen Punkt an. Tippe auf eine Gruppe, um sie hervorzuheben.'}
+ function gruppe(g){hell=hell===g?'':g;[].forEach.call($('lg').children,function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-g')===hell))});zeichnen()}
+ function neu(){P=lies();sel=-1;hell='';var gs=gruppen();
+  $('land').innerHTML='<option value="-1">auswählen …</option>'+P.map(function(p,i){return [p.n,i]}).sort(function(a,b){return a[0].localeCompare(b[0],'de')}).map(function(a){return '<option value="'+a[1]+'">'+esc(a[0])+'</option>'}).join('');
+  $('lg').textContent='';gs.forEach(function(g,i){if(!g)return;var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 16 16');s.setAttribute('aria-hidden','true');el('path',{d:form(8,8,6.5),fill:PAL[i%PAL.length]},null,s);b.appendChild(s);b.appendChild(document.createTextNode(g));
+   b.setAttribute('data-g',g);b.onclick=function(){gruppe(g)};$('lg').appendChild(b)});
+  $('tb').innerHTML=P.map(function(p){return '<tr><td>'+esc(p.n)+'</td><td>'+z(p.x)+'</td><td>'+z(p.y)+'</td><td>'+z(p.s)+'</td><td>'+esc(p.g)+'</td></tr>'}).join('');zeichnen()}
+ function echt(){if(!ECHT)return;$('xn').value=XN;$('yn').value=YN;$('quelle').hidden=false;$('kopf').textContent=ECHT.length+' Länder: Wirtschaft und CO₂';$('d').value=ECHT.map(function(l){return [l[0],l[1],String(l[2]).replace('.',','),String(l[3]).replace('.',','),l[4]].join(';')}).join('\n');neu()}
+ $('d').oninput=function(){$('quelle').hidden=true;$('kopf').textContent='Eigene Daten';neu()};['xn','yn'].forEach(function(i){$(i).oninput=function(){$('quelle').hidden=true;zeichnen()}});$('lx').onchange=zeichnen;$('land').onchange=function(){sel=+this.value;zeichnen()};$('echt').onclick=echt;
+ fetch('../../daten/laender-co2.json').then(function(r){return r.json()}).then(function(d){ECHT=d.laender;KARTE=d.karte;WELT=d.welt;echt()}).catch(function(){$('info').textContent='Die Daten laden gerade nicht. Lade die Seite neu oder trage eigene Daten ein.'});
+ window.gardenBreite($('sv'),zeichnen);
 })();
 </script>
 </div></div>

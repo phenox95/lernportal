@@ -351,3 +351,18 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bauen);
   else bauen();
 })();
+
+/* Diagramme in echten Bildschirmpunkten: 1 Einheit im SVG = 1 Punkt. So bleibt die Schrift am Handy genauso groß wie am Laptop.
+   gardenFlaeche(svg, hoehe) setzt den viewBox auf die sichtbare Breite, hoehe ist eine Zahl oder eine Funktion der Breite. gardenBreite(svg, fn) zeichnet neu, wenn sich die Breite ändert. */
+window.gardenFlaeche = function (svg, hoehe) {
+  var b = svg.clientWidth || Math.round(svg.getBoundingClientRect().width) || 640, h = Math.round(typeof hoehe === "function" ? hoehe(b) : hoehe);
+  svg.setAttribute("viewBox", "0 0 " + b + " " + h);
+  return { b: b, h: h };
+};
+window.gardenBreite = function (svg, fn) {
+  var alt = svg.clientWidth;
+  function neu() { if (svg.clientWidth !== alt) { alt = svg.clientWidth; fn(); } }
+  window.addEventListener("resize", neu); window.addEventListener("load", neu);
+};
+/* Säule mit runden oberen Ecken, unten gerade */
+window.gardenSaeule = function (x, y, b, h, r) { r = Math.max(0, Math.min(r == null ? 4 : r, h, b / 2)); return "M" + x + " " + (y + h) + "V" + (y + r) + "Q" + x + " " + y + " " + (x + r) + " " + y + "H" + (x + b - r) + "Q" + (x + b) + " " + y + " " + (x + b) + " " + (y + r) + "V" + (y + h) + "Z"; };

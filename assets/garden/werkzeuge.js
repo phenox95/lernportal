@@ -37,7 +37,7 @@
       werte.forEach(function (w) { if (w > oben) oben = w; });
       if (v > oben) oben = v;
       oben = Math.ceil(oben / 100) * 100;
-      var L = 48, R = 410, T = 12, B = 206, bw = (R - L) / MAX, schritt = oben > 1000 ? 500 : 100;
+      var F = window.gardenFlaeche(svg, function (b) { return Math.max(250, Math.min(360, b * 0.57)); }), L = 48, R = F.b - 8, T = 12, B = F.h - 46, bw = (R - L) / MAX, schritt = oben > 1000 ? 500 : 100;
       function y(ms) { return B - ms / oben * (B - T); }
       for (var g = 0; g <= oben; g += schritt) {
         svg.appendChild(el("line", { x1: L, x2: R, y1: y(g), y2: y(g), "class": "wz-g-gitter" }));
@@ -45,11 +45,12 @@
       }
       for (var i = 0; i < MAX; i++) {
         svg.appendChild(el("text", { x: L + bw * i + bw / 2, y: B + 18, "text-anchor": "middle", "class": "wz-g-achse" }, String(i + 1)));
-        if (i < werte.length) svg.appendChild(el("rect", { x: L + bw * i + 5, y: y(werte[i]), width: bw - 10, height: B - y(werte[i]), "class": "wz-g-balken" }));
+        if (i < werte.length) { var sb = Math.min(28, bw - 8), sx = L + bw * i + (bw - sb) / 2; svg.appendChild(el("path", { d: window.gardenSaeule(sx, y(werte[i]), sb, B - y(werte[i])), "class": "rt-saeule" })); }
       }
-      svg.appendChild(el("text", { x: R, y: 238, "text-anchor": "end", "class": "wz-g-achse" }, "Versuch"));
+      svg.appendChild(el("text", { x: R, y: B + 38, "text-anchor": "end", "class": "wz-g-achse" }, "Versuch"));
       if (werte.length) svg.appendChild(el("line", { x1: L, x2: R, y1: y(mittel()), y2: y(mittel()), "class": "wz-g-linie gruen" }));
       if (v > 0) svg.appendChild(el("line", { x1: L, x2: R, y1: y(v), y2: y(v), "class": "wz-g-linie rot-strich" }));
+      werte.forEach(function (w, i) { svg.appendChild(el("text", { x: L + bw * i + bw / 2, y: y(w) - 6, "text-anchor": "middle", "class": "wz-g-achse rt-wert" }, String(Math.round(w)))); });
     }
     function zahlen() {
       var n = werte.length;
@@ -88,7 +89,7 @@
       else status.textContent = "Deine Werte: " + tx;
     });
     vermutung.addEventListener("input", zeichnen);
-    zahlen();
+    zahlen(); window.gardenBreite(svg, zeichnen);
   })();
 
   /* 2 Räuber und Beute: vereinfachtes Lotka-Volterra-Modell, gleiche Gleichungen wie im Portal */
@@ -111,11 +112,12 @@
     }
     function zeichnen() {
       leeren(svg);
-      var L = 40, Rr = 620, T = 14, U = 262, mx = 3;
+      var F = window.gardenFlaeche(svg, function (b) { return Math.max(230, Math.min(320, b * 0.46)); }), L = 14, Rr = F.b - 62, T = 26, U = F.h - 30, mx = 3;
       svg.appendChild(el("line", { x1: L, x2: Rr, y1: U, y2: U, "class": "wz-g-achslinie" }));
       svg.appendChild(el("line", { x1: L, x2: L, y1: T, y2: U, "class": "wz-g-achslinie" }));
       svg.appendChild(el("text", { x: Rr, y: U + 22, "text-anchor": "end", "class": "wz-g-achse" }, "Zeit"));
-      svg.appendChild(el("text", { x: L + 6, y: T + 10, "class": "wz-g-achse" }, "Anzahl"));
+      svg.appendChild(el("text", { x: L, y: 17, "class": "wz-g-achse" }, "Anzahl der Tiere"));
+      for (var gy = 1; gy <= 3; gy++) svg.appendChild(el("line", { x1: L, x2: Rr, y1: U - gy / 3 * (U - T), y2: U - gy / 3 * (U - T), "class": "wz-g-gitter" }));
       [0, 1].forEach(function (k) {
         var pkt = hist.map(function (h, i) {
           return (L + i / (LAENGE - 1) * (Rr - L)).toFixed(1) + "," + (U - Math.min(h[k], mx) / mx * (U - T)).toFixed(1);
@@ -123,10 +125,15 @@
         svg.appendChild(el("polyline", { points: pkt, "class": "wz-g-kurve " + (k ? "rot-strich" : "gruen") }));
       });
       var letzt = hist[hist.length - 1], xe = L + (hist.length - 1) / (LAENGE - 1) * (Rr - L);
-      if (hist.length > 1) {
-        svg.appendChild(el("text", { x: Math.min(xe + 6, Rr - 50), y: U - Math.min(letzt[0], mx) / mx * (U - T) - 8, "class": "wz-g-name" }, "Hasen"));
-        svg.appendChild(el("text", { x: Math.min(xe + 6, Rr - 50), y: U - Math.min(letzt[1], mx) / mx * (U - T) + 18, "class": "wz-g-name" }, "Füchse"));
-      }
+      /* Am Ende jeder Kurve steht das Tier, Abstand mindestens eine Bildhöhe */
+      var yH = U - Math.min(letzt[0], mx) / mx * (U - T), yF = U - Math.min(letzt[1], mx) / mx * (U - T), zH = yH, zF = yF, m = (yH + yF) / 2;
+      if (Math.abs(yH - yF) < 40) { zH = yH <= yF ? m - 20 : m + 20; zF = yH <= yF ? m + 20 : m - 20; }
+      var tief = Math.max(zH, zF) - (U - 14); if (tief > 0) { zH -= tief; zF -= tief; }
+      [["hase-1", yH, zH, 26, 34, "#1F6A19"], ["fuchs", yF, zF, 50, 25, "#A8452E"]].forEach(function (q) {
+        svg.appendChild(el("circle", { cx: xe, cy: q[1], r: 5, fill: q[5], stroke: "#FDFDF8", "stroke-width": 2 }));
+        var b = el("image", { x: xe + 9, y: q[2] - q[4] / 2, width: q[3], height: q[4] }), u = BASIS + "bilder/wiese/" + q[0] + ".webp";
+        b.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", u); b.setAttribute("href", u); svg.appendChild(b);
+      });
     }
     /* Tierfotos auf der Wiese (tools/wiese/): Größe und Ort folgen der Kamera des Bildes. e = Entfernung in m, darunter Bodenlinie und Höhe von 1 m als Anteil der Bildhöhe. */
     var tierG = $("rb-tiere"), slotsH = [], slotsF = [], zufall = 7, WB = 640, WH = 260;
@@ -172,14 +179,16 @@
     });
     $("rb-zurueck").addEventListener("click", zurueck);
     ["a", "f", "s"].forEach(function (k) { $("rb-" + k).addEventListener("input", ausgeben); });
-    ausgeben(); zurueck();
+    ausgeben(); zurueck(); window.gardenBreite(svg, zeichnen);
   })();
 
   /* 3 Klimadiagramm: Regel 10 °C entsprechen 20 mm */
   (function () {
     var svg = $("kd-diagramm"); if (!svg) return;
     var M = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
-    var BT = [0.9, 1.7, 4.9, 9.8, 14.2, 17.7, 20.0, 19.6, 15.0, 9.9, 5.0, 2.0], BN = [42, 36, 38, 32, 54, 64, 60, 56, 46, 36, 41, 43];
+    /* Mittel 1991 bis 2020 aus daten/klimaorte.json (tools/klimadaten.py), Berlin fest, damit das Diagramm sofort da ist */
+    var BO = "Berlin-Dahlem", BT = [0.9, 2.0, 5.1, 10.0, 14.1, 17.3, 19.5, 19.1, 14.8, 9.9, 5.1, 1.9], BN = [47, 36, 41, 29, 54, 59, 77, 62, 46, 45, 42, 46];
+    var ORTE = [{ ort: BO, t: BT, n: BN, lage: [52.46, 13.3, 51] }];
     var felder = document.querySelectorAll(".wz-g-kd"), ort = $("kd-ort"), ausw = $("kd-ausw"), kn = $("kd-kennwerte");
     function lies(k) {
       var r = [];
@@ -202,48 +211,70 @@
       var T = lies("t"), N = lies("n"), alle = T.concat(N).every(function (x) { return x !== null && x !== undefined; });
       var tw = T.filter(function (x) { return x != null; }), nw = N.filter(function (x) { return x != null; });
       var tmax = Math.max(30, Math.ceil(Math.max.apply(null, tw.concat([0])) / 10) * 10);
-      var pmax = Math.max(2 * tmax, Math.ceil(Math.max.apply(null, nw.concat([0])) / 20) * 20); tmax = pmax / 2;
+      var nmax = Math.max.apply(null, nw.concat([0]));
+      /* über 100 mm gestauchte Skala wie im Atlas: ein Kästchen sind dann 100 mm statt 20 mm */
+      function hoch(n) { return n <= 100 ? n / 2 : 50 + (n - 100) / 10; }
+      tmax = Math.max(tmax, Math.ceil(hoch(nmax) / 10) * 10);
       var tmin = Math.min(0, Math.floor(Math.min.apply(null, tw.concat([0])) / 10) * 10);
-      var X0 = 70, X1 = 690, Y0 = 30, Y1 = 360;
+      var F = window.gardenFlaeche(svg, function (b) { return Math.max(360, Math.min(560, b * 0.52)); }), eng = F.b < 480, X0 = 38, X1 = F.b - 40, Y0 = 38, Y1 = F.h - 66;
       function Y(t) { return Y1 - (t - tmin) / (tmax - tmin) * (Y1 - Y0); }
       function Xm(i) { return X0 + (i + 0.5) * (X1 - X0) / 12; }
       for (var t = tmin; t <= tmax; t += 10) {
         svg.appendChild(el("line", { x1: X0, x2: X1, y1: Y(t), y2: Y(t), "class": "wz-g-gitter" }));
-        svg.appendChild(el("text", { x: X0 - 8, y: Y(t) + 5, "text-anchor": "end", "class": "wz-g-achse warm" }, String(t)));
-        if (t >= 0) svg.appendChild(el("text", { x: X1 + 8, y: Y(t) + 5, "class": "wz-g-achse kalt" }, String(t * 2)));
+        svg.appendChild(el("text", { x: X0 - 8, y: Y(t) + 5, "text-anchor": "end", "class": "wz-g-achse warm" }, String(t).replace("-", "−")));
+        if (t >= 0) svg.appendChild(el("text", { x: X1 + 8, y: Y(t) + 5, "class": "wz-g-achse kalt" }, String(t <= 50 ? t * 2 : 100 + (t - 50) * 10)));
       }
-      svg.appendChild(el("text", { x: X0 - 8, y: 18, "text-anchor": "end", "class": "wz-g-achse warm stark" }, "°C"));
-      svg.appendChild(el("text", { x: X1 + 8, y: 18, "class": "wz-g-achse kalt stark" }, "mm"));
-      N.forEach(function (n, i) { if (n == null) return; var h = n / 2 / (tmax - tmin) * (Y1 - Y0); svg.appendChild(el("rect", { x: Xm(i) - 17, y: Y(0) - h, width: 34, height: h, "class": "wz-g-saeule" })); });
+      svg.appendChild(el("text", { x: X0 - 8, y: 20, "text-anchor": "end", "class": "wz-g-achse warm stark" }, "°C"));
+      svg.appendChild(el("text", { x: X1 + 8, y: 20, "class": "wz-g-achse kalt stark" }, "mm"));
+      var bs = Math.min(40, (X1 - X0) / 12 * 0.68);
+      N.forEach(function (n, i) {
+        if (n == null || n <= 0) return;
+        var x = Xm(i) - bs / 2, g = Math.min(n, 100) / 2;
+        svg.appendChild(el("path", { d: window.gardenSaeule(x, Y(g), bs, Y(0) - Y(g), n > 100 ? 0 : 4), "class": "wz-g-saeule" }));
+        if (n > 100) svg.appendChild(el("path", { d: window.gardenSaeule(x, Y(hoch(n)), bs, Math.max(1, Y(50) - Y(hoch(n)) - 2), 4), "class": "wz-g-saeule viel" }));
+      });
+      svg.appendChild(el("line", { x1: X0, x2: X1, y1: Y(0), y2: Y(0), "class": "wz-g-achslinie" }));
       var pkt = [];
       T.forEach(function (v, i) { if (v != null) pkt.push(Xm(i).toFixed(1) + "," + Y(v).toFixed(1)); });
-      if (pkt.length > 1) svg.appendChild(el("polyline", { points: pkt.join(" "), "class": "wz-g-temp" }));
-      T.forEach(function (v, i) { if (v != null) svg.appendChild(el("circle", { cx: Xm(i), cy: Y(v), r: 4.5, "class": "wz-g-temp-punkt" })); });
-      M.forEach(function (m, i) { svg.appendChild(el("text", { x: Xm(i), y: Y1 + 22, "text-anchor": "middle", "class": "wz-g-achse" }, m)); });
-      var defs = el("defs", {});
-      var ph = el("pattern", { id: "kd-humid", width: 6, height: 6, patternUnits: "userSpaceOnUse" }); ph.appendChild(el("rect", { width: 6, height: 6, "class": "kd-muster-grund" })); ph.appendChild(el("line", { x1: 0, y1: 0, x2: 0, y2: 6, "class": "kd-strich-kalt" })); defs.appendChild(ph);
-      var pa = el("pattern", { id: "kd-arid", width: 6, height: 6, patternUnits: "userSpaceOnUse" }); pa.appendChild(el("rect", { width: 6, height: 6, "class": "kd-muster-grund" })); pa.appendChild(el("circle", { cx: 3, cy: 3, r: 1.3, "class": "kd-punkt-warm" })); defs.appendChild(pa);
-      svg.insertBefore(defs, svg.firstChild);
-      N.forEach(function (n, i) {
-        var tt = T[i]; if (n == null || tt == null) return;
-        var feucht = n / 2 >= tt, w = (X1 - X0) / 12;
-        svg.appendChild(el("rect", { x: X0 + i * w + 1, y: Y1 + 32, width: w - 2, height: 14, fill: "url(#kd-" + (feucht ? "humid" : "arid") + ")", "class": "kd-band" }));
-      });
-
-      svg.appendChild(el("line", { x1: X0, x2: X1, y1: Y(0), y2: Y(0), "class": "wz-g-achslinie" }));
-      svg.appendChild(el("text", { x: 380, y: 440, "text-anchor": "middle", "class": "wz-g-titel-svg" }, ort.value || "Ort"));
+      if (pkt.length > 1) { svg.appendChild(el("polyline", { points: pkt.join(" "), "class": "kd-hof" })); svg.appendChild(el("polyline", { points: pkt.join(" "), "class": "wz-g-temp" })); }
+      T.forEach(function (v, i) { if (v != null) svg.appendChild(el("circle", { cx: Xm(i), cy: Y(v), r: 5, "class": "wz-g-temp-punkt" })); });
+      M.forEach(function (m, i) { svg.appendChild(el("text", { x: Xm(i), y: Y1 + 22, "text-anchor": "middle", "class": "wz-g-achse" }, eng ? m.charAt(0) : m)); });
+      /* humid und arid: gleiche Monate zu einem Balken mit Namen zusammenfassen */
+      var w = (X1 - X0) / 12, a = 0;
+      function art(i) { return N[i] == null || T[i] == null ? "" : N[i] / 2 >= T[i] ? "humid" : "arid"; }
+      while (a < 12) {
+        var k = art(a), e = a; while (e < 11 && art(e + 1) === k) e++;
+        if (k) {
+          var bx = X0 + a * w + 1, bw = (e - a + 1) * w - 2;
+          svg.appendChild(el("rect", { x: bx, y: Y1 + 34, width: bw, height: 24, rx: 4, "class": "kd-lage " + k }));
+          if (bw > 48) svg.appendChild(el("text", { x: bx + bw / 2, y: Y1 + 51, "text-anchor": "middle", "class": "kd-lage-text " + k }, k));
+        }
+        a = e + 1;
+      }
+      $("kd-titel").textContent = ort.value || "Dein Ort";
+      var platz = null, zeile = []; ORTE.forEach(function (o) { if (o.ort === ort.value) platz = o.lage; });
+      if (platz) zeile.push(komma(Math.abs(platz[0])) + "° " + (platz[0] < 0 ? "Süd" : "Nord"), platz[2] + " m über dem Meer");
+      if (alle) { var mt = 0, sn = 0; T.forEach(function (x) { mt += x; }); N.forEach(function (x) { sn += x; }); zeile.push("im Jahr " + (mt / 12).toFixed(1).replace(".", ",").replace("-", "−") + " °C und " + Math.round(sn).toLocaleString("de-DE") + " mm"); }
+      $("kd-lage").textContent = zeile.join(" · ");
+      $("kd-karte").style.visibility = platz ? "visible" : "hidden";
+      if (platz) { $("kd-punkt").style.left = (platz[1] + 180) / 3.6 + "%"; $("kd-punkt").style.top = (90 - platz[0]) / 1.8 + "%"; }
       if (!ausw.hidden) ausw.textContent = alle ? kennwerte(T, N) : "Trage zuerst alle 24 Werte ein.";
     }
     [].forEach.call(felder, function (f) { f.addEventListener("input", function () { merken(); zeichnen(); }); });
     ort.addEventListener("input", function () { merken(); zeichnen(); });
-    $("kd-berlin").addEventListener("click", function () { setze(BT, BN, "Berlin (Beispielwerte)"); });
-    $("kd-leer").addEventListener("click", function () { var l = [null, null, null, null, null, null, null, null, null, null, null, null]; setze(l, l, ""); ort.focus(); });
+    var wahl = $("kd-wahl");
+    function liste() { leeren(wahl); wahl.appendChild(new Option("Ort wählen …", "")); ORTE.forEach(function (o, i) { wahl.appendChild(new Option(o.ort, String(i))); }); }
+    liste();
+    wahl.addEventListener("change", function () { var o = ORTE[+wahl.value]; if (wahl.value !== "" && o) setze(o.t, o.n, o.ort); });
+    if (window.fetch) fetch(BASIS + "../../daten/klimaorte.json").then(function (r) { return r.json(); }).then(function (d) { ORTE = d.orte; liste(); zeichnen(); }).catch(function () {});
+    $("kd-leer").addEventListener("click", function () { var l = [null, null, null, null, null, null, null, null, null, null, null, null]; setze(l, l, ""); wahl.value = ""; ort.focus(); });
     kn.addEventListener("click", function () {
       var auf = ausw.hidden; ausw.hidden = !auf; kn.setAttribute("aria-expanded", auf ? "true" : "false");
       kn.textContent = auf ? "Kennwerte verbergen" : "Kennwerte prüfen"; zeichnen();
     });
     var kd = lesen().kd;
-    if (kd) setze(kd.t, kd.n, kd.ort); else setze(BT, BN, "Berlin (Beispielwerte)");
+    if (kd && kd.ort !== "Berlin (Beispielwerte)") setze(kd.t, kd.n, kd.ort); else setze(BT, BN, BO);
+    window.gardenBreite(svg, zeichnen);
   })();
 
   /* 4 Karte ohne Karte: Stufen 1 bis 3, Mindeststärke, Tiefe; Punkt antippen zeigt Daten */

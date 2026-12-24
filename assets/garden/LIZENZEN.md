@@ -98,6 +98,13 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 - Im Ordner `biologie/klasse-9/nervensystem/bilder/`: Fotos von Flickr (CC BY 2.0, über Open Images), aufbereitet mit `tools/nervensystem-bilder/`: Elfmeter, Hand, Herd, Dose, Kamera, Klassenraum, Domino, Auge, Iris. `synapse-em` und `nervenfasern-em`: Elektronenmikroskop, H01, Harvard University und Google, CC BY 4.0, Ausschnitt und Kontrast bearbeitet. `lineal`: eigene Zeichnung mit Holzoberfläche `ash_veneer` von Poly Haven, CC0.
 - Fotos und Grafiken von Wikimedia Commons im selben Ordner, verkleinert. Urheber, Lizenz und Adresse je Bild: `biologie/klasse-9/nervensystem/quelle/bilder.json`. `nervensystem.webp` (OpenStax, CC BY 4.0): Beschriftung entfernt, gespiegelt.
 
+## Daten der Diagramme (`daten/`, 24.12.2026, Rechenweg `tools/klimadaten.py`)
+
+- `klimaorte.json` und Potsdam in `klimastreifen.json`: GHCN-Daily, NOAA National Centers for Environmental Information (Menne u. a. 2012, doi:10.7289/V5D21VHZ). Mittel aus Tageswerten, eigene Berechnung.
+- Erde in `klimastreifen.json`: NASA GISS, GISTEMP v4, gemeinfrei, über github.com/datasets/global-temp.
+- `laender-co2.json`: Our World in Data, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), github.com/owid/co2-data. Ursprung: Global Carbon Budget; Bolt und van Zanden, Maddison Project Database 2023. Auswahl, Rundung, Umrechnung je Person. Kleine Weltkarte: Natural Earth, gemeinfrei, vereinfacht.
+- Farben der Klimastreifen: ColorBrewer (Cynthia Brewer, Apache 2.0), Idee der Klimastreifen: Ed Hawkins, University of Reading.
+
 ## Präsentationen Genetik (`biologie/klasse-10/genetik/`, 24.12.2026)
 
 - Im Ordner `biologie/klasse-10/genetik/bilder/`: Fotos von Flickr (CC BY 2.0, über Open Images) und iNaturalist (CC BY 4.0), zugeschnitten mit `tools/genetik-bilder/`. Urheber, Lizenz und Adresse je Bild: `biologie/klasse-10/genetik/quelle/bilder.json`. `obst-rot-gruen.webp`: dasselbe Foto wie `obst.webp`, Farben umgerechnet nach Machado u. a. (2009).
