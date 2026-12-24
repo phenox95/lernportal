@@ -122,3 +122,10 @@ main .au-wahl{margin-top:var(--space-md)}
 .bz-wahl .knopf[aria-pressed="true"]{border-bottom:3px solid var(--color-accent);color:var(--color-accent)}
 .bz-text{margin:var(--space-xs) 0;min-height:3.4em;max-width:none}.bz-werte{margin-top:var(--space-xs)}
 .bz-zelle{width:52%;padding-left:.6rem}.bz-balken{display:block;height:1rem;background:#1F4A8C}
+
+/* Vererbung */
+.vb-paar .mb-links h3{float:none}.vb-paar .bfilm-bild{width:100%}
+.vb-bild{display:block;width:100%;height:auto;aspect-ratio:1.61;background:#F3F5E9}
+.vb-tun{margin:var(--space-xs) 0 0;max-width:none}.vb-tun .knopf{margin:0 var(--space-sm) var(--space-xs) 0}
+.vb-text{margin:var(--space-xs) 0 0;min-height:5em;max-width:none}
+.vb-m{color:#A3240F;font-weight:700}.vb-v{color:#1F4A8C;font-weight:700}
