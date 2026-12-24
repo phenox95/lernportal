@@ -1,7 +1,7 @@
-"""Südasien als Block, aus echten Höhendaten. Aufruf: python3 block.py SAMPLES BREITE AUSGABE (vorher holen.py und karte.py)"""
+"""Südasien als Block, aus echten Höhendaten. Aufruf: python3 block.py SAMPLES BREITE AUSGABE [trocken|gruen|paesse] (vorher holen.py und karte.py)"""
 import bpy, sys, math, numpy as np
 from mathutils import Vector
-S,B,AUS=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3]
+S,B,AUS=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3]; MODUS=sys.argv[4] if len(sys.argv)>4 else ''
 bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; rng=np.random.default_rng(3); PI=math.pi
 def netz(name,v,f,mats,mi=None,weich=True):
     me=bpy.data.meshes.new(name); me.from_pydata(v,[],f); me.update()
@@ -63,8 +63,8 @@ def bildmat(name,datei,rau_,b1,b2,sk):
     m,n,l,b=mat(name,(.5,.5,.5),rau_,spec=.25); t=n.new('ShaderNodeTexImage'); t.image=bpy.data.images.load(__import__('os').path.abspath(datei)); t.interpolation='Cubic'; l.new(t.outputs[0],b.inputs['Base Color'])
     beule(n,l,b,rausch(n,l,ort(n),sk,8),b1,b2); return m
 # Oberfläche
-nx,ny=1500,1380; X,Y=np.meshgrid(np.linspace(XA,XE,nx),np.linspace(YV,YH,ny)); Zz=z_(X,Y,.9)
-gitter('Land',X,Y,Zz,(X*E-KM[0])/(KM[1]-KM[0]),(Y*E-KM[2])/(KM[3]-KM[2]),bildmat('Land','farbe.png',.92,.3,.008,40))
+nx,ny=(2300,2116) if MODUS else (1500,1380); X,Y=np.meshgrid(np.linspace(XA,XE,nx),np.linspace(YV,YH,ny)); Zz=z_(X,Y,.9)
+gitter('Land',X,Y,Zz,(X*E-KM[0])/(KM[1]-KM[0]),(Y*E-KM[2])/(KM[3]-KM[2]),bildmat('Land',{'trocken':'farbe-trocken.png','gruen':'farbe-gruen.png'}.get(MODUS,'farbe.png'),.92,.3,.008,40))
 def wand(name,a,quer):
     aa=np.linspace(a[0],a[-1],3000); streifen(aa,np.interp(aa,a,quer),name+'.png'); m0=bildmat(name,name+'.png',.8,.35,.012,30); k=40; q=np.linspace(0,1,k)[:,None]; Zw=ZB+(quer[None]-ZB)*q; A=np.broadcast_to(a,Zw.shape); U=(A-a[0])/(a[-1]-a[0]); V=(Zw-ZB)/(.7-ZB)
     return gitter(name,A,np.full_like(Zw,YV),Zw,U,V,m0) if name=='vorn' else gitter(name,np.full_like(Zw,XE),A,Zw,U,V,m0)
@@ -83,7 +83,7 @@ for a,prof,fest in ((X[0],Zz[0],0),(Y[:,-1],Zz[:,-1],1)):
     netz('Seite',v,f,[ws],weich=False)
 # Boden, Licht, Kamera
 bg,n,l,b=mat('Grund',(.60,.61,.56),.95,spec=.05); netz('Boden',[(-60,-40,ZB-.01),(60,-40,ZB-.01),(60,60,ZB-.01),(-60,60,ZB-.01)],[(0,1,2,3)],[bg])
-wo=bpy.data.worlds.new('W'); sc.world=wo; wo.use_nodes=True; n=wo.node_tree.nodes; l=wo.node_tree.links; e=n.new('ShaderNodeTexEnvironment'); e.image=bpy.data.images.load('/tmp/w/auge/studio.hdr'); g=n.get('Background') or n.new('ShaderNodeBackground'); l.new(e.outputs[0],g.inputs[0]); g.inputs[1].default_value=.5
+wo=bpy.data.worlds.new('W'); sc.world=wo; wo.use_nodes=True; n=wo.node_tree.nodes; l=wo.node_tree.links; e=n.new('ShaderNodeTexEnvironment'); e.image=bpy.data.images.load('/tmp/auge/studio.hdr'); g=n.get('Background') or n.new('ShaderNodeBackground'); l.new(e.outputs[0],g.inputs[0]); g.inputs[1].default_value=.5
 if not n.get('World Output'): wout=n.new('ShaderNodeOutputWorld'); l.new(g.outputs[0],wout.inputs[0])
 def licht(o_,ziel,gr,en,farbe=(1,1,1)):
     d=bpy.data.lights.new('L','AREA'); d.size=gr; d.energy=en; d.color=farbe; o=bpy.data.objects.new('L',d); sc.collection.objects.link(o); o.location=o_; o.rotation_euler=(Vector(ziel)-Vector(o_)).to_track_quat('-Z','Y').to_euler()
@@ -92,7 +92,14 @@ ca=bpy.data.cameras.new('K'); k=bpy.data.objects.new('K',ca); sc.collection.obje
 ziel=Vector((-.1,-.45,-.2)); k.location=ziel+Vector((-1.0,-14.4,11.2)); k.rotation_euler=(ziel-k.location).to_track_quat('-Z','Y').to_euler(); ca.lens=50
 sc.render.engine='CYCLES'; c=sc.cycles; c.device='CPU'; c.samples=S; c.use_adaptive_sampling=True; c.adaptive_threshold=.012; c.use_denoising=True; c.denoising_prefilter='ACCURATE'; c.max_bounces=8; c.transparent_max_bounces=12; c.sample_clamp_indirect=6
 sc.render.resolution_x=B; sc.render.resolution_y=B*9//16; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=.25
-sc.render.image_settings.file_format='PNG'; sc.render.filepath=AUS; bpy.ops.render.render(write_still=True)
+sc.render.image_settings.file_format='PNG'; sc.render.filepath=AUS
+if MODUS=='paesse':
+    for o in sc.objects:
+        if o.name in ('Meer','Seite','Seite.001'): o.hide_render=True
+    c.samples=1; c.use_denoising=False; c.use_adaptive_sampling=False; sc.view_layers[0].use_pass_position=True; sc.render.filter_size=.01
+    sc.render.image_settings.media_type='MULTI_LAYER_IMAGE'; sc.render.image_settings.file_format='OPEN_EXR_MULTILAYER'; sc.render.image_settings.color_depth='32'
+    bpy.context.view_layer.update(); pm=k.calc_matrix_camera(bpy.context.evaluated_depsgraph_get(),x=B,y=B*9//16)@k.matrix_world.inverted(); np.savez(AUS[:-4]+'.npz',PM=np.array(pm),KO=np.array(k.location),YV=YV,ZB=ZB,XA=XA,XE=XE,YH=YH,E=E,Z=Zz)
+bpy.ops.render.render(write_still=True)
 from bpy_extras.object_utils import world_to_camera_view as wk
 bpy.context.view_layer.update()
 for nm,lo,la in (('Himalaya',86.9,27.9),('Tibet',86.5,32.0),('Westghats',75.4,14.6),('Arabisch',66.5,15),('Bengalen',88.5,15.5),('Mumbai',72.88,19.07),('Ganges',81.5,26.3),('Dekkan',77.6,17.2)):
