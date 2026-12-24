@@ -109,6 +109,30 @@ def schieber(links, rechts, jahr_links, jahr_rechts, name):
             % (rechts, links, jahr_links, jahr_rechts, e(name)))
 
 
+def lupe(bilder, texte, name, stil=""):
+    """Hineinzoomen mit Regler. bilder: (<img>-Tag, Zielpunkt "x% y%") von grob nach fein, texte: Zeile unter dem Bild je Stufe"""
+    return ('<div data-lupe data-texte="%s"><div class="ub-lupe" style="%s">%s</div><input class="ub-regler" type="range" min="0" max="100" value="0" aria-label="%s"><p class="ub-lupe-text"></p></div>'
+            % (daten(texte), stil, "".join(b.replace("<img", '<img data-o="%s"' % o, 1).replace(' loading="lazy"', "") for b, o in bilder), e(name)))
+
+
+def deck(html):
+    """Feld zum Aufdecken, im Abschnitt data-aufdeck"""
+    return '<button type="button" class="ub-deck" aria-label="Antwort zeigen"><span class="ub-darunter">%s</span></button>' % html
+
+
+def haken(liste):
+    """Liste zum Abhaken"""
+    return '<div data-haken>' + "".join('<button type="button" class="ub-haken" aria-pressed="false">%s</button>' % x for x in liste) + '</div>'
+
+
+def janein(kopf, zeilen, spalten="minmax(0,1fr) 190px 190px", loesen=True):
+    """Tabelle, in jedem Feld ja oder nein. kopf: Überschriften, zeilen: (Text, True, False …)"""
+    r = '<div class="ub-jz%s" style="grid-template-columns:' + spalten + '">%s</div>'
+    return ('<div data-jn>' + r % (" kopf", "".join("<span>%s</span>" % k for k in kopf)) + "".join(r % ("", "<span>%s</span>" % z[0] + "".join(
+        '<span class="ub-aussage" data-a="%s" role="group" aria-label="%s, %s">%s</span>' % ("ja" if w else "nein", e(re.sub("<.*?>", "", z[0])), e(kopf[i + 1]), "".join('<button type="button" data-w="%s" aria-pressed="false">%s</button>' % (x, x) for x in ("ja", "nein")))
+        for i, w in enumerate(z[1:]))) for z in zeilen) + knoepfe(loesen) + '</div>')
+
+
 def silben(html):
     """Wortspeicher: getrennt geschriebene Wörter brechen nicht um"""
     return re.sub(r"(<b>Wortspeicher:?</b>(?: |<br>))(.*?)</p>", lambda m: m.group(1) + " · ".join('<span class="mi-wort">%s</span>' % w for w in m.group(2).split(" · ")) + "</p>", html)

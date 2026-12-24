@@ -18,6 +18,7 @@
                      Regler input[type=range] geht durch die Stände, Knöpfe [data-land] wechseln das Land, .ub-film spielt ab, .py-jahr und .py-mio zeigen die Werte
    [data-rechner]    Zeilen .re-zeile mit zwei Eingaben (Geburtenrate, Sterberate): rechnet .re-wert und zeichnet .re-balken
    [data-schieber]   Zwei gleich große Bilder übereinander, .ub-oben liegt auf dem unteren Bild. Der Regler input[type=range] (0 bis 100) zeigt links das obere Bild
+   [data-lupe]       Bilder img übereinander in .ub-lupe, von grob nach fein. data-o="x% y%": dorthin zoomt das Bild. Der Regler zoomt hinein und blendet zum nächsten Bild. data-texte (Liste) schreibt .ub-lupe-text
    [data-schalter]   Knöpfe [data-k] zeigen Teile mit data-teil=k, .ub-alle schaltet alle; .ub-film spielt das Video im Abschnitt von vorn */
 (function () {
   "use strict";
@@ -309,6 +310,22 @@
   alle("[data-schieber]").forEach(function (root) {
     var regler = root.querySelector("input[type=range]"), oben = root.querySelector(".ub-oben"), bild = oben.querySelector("img"), kante = root.querySelector(".ub-kante");
     function mal() { oben.style.width = kante.style.left = regler.value + "%"; bild.style.width = 10000 / Math.max(1, regler.value) + "%"; oben.style.visibility = +regler.value ? "visible" : "hidden"; }
+    regler.addEventListener("touchstart", function (e) { e.stopPropagation(); });
+    regler.addEventListener("input", mal);
+    mal();
+  });
+
+  alle("[data-lupe]").forEach(function (root) {
+    var B = alle(".ub-lupe img", root), regler = root.querySelector("input[type=range]"), text = root.querySelector(".ub-lupe-text"), T = JSON.parse(root.getAttribute("data-texte") || "[]");
+    B.forEach(function (b) { var o = b.getAttribute("data-o") || "50% 50%"; b.style.webkitTransformOrigin = o; b.style.transformOrigin = o; });
+    function mal() {
+      var t = regler.value / regler.max * (B.length - 1), i = Math.min(Math.floor(t), B.length - 2), f = t - i, da = Math.max(0, Math.min(1, (f - .55) / .35));
+      B.forEach(function (b, k) {
+        b.style.opacity = k === i ? 1 : k === i + 1 ? da : 0;
+        tf(b, "scale(" + (k === i ? 1 + 5 * f * f : k === i + 1 ? .7 + .3 * f : 1) + ")");
+      });
+      if (text) text.textContent = T[Math.round(t)] || "";
+    }
     regler.addEventListener("touchstart", function (e) { e.stopPropagation(); });
     regler.addEventListener("input", mal);
     mal();

@@ -167,3 +167,31 @@ html.lp-lesen-schmal .pr-folie .ub-raster-2.ub-raster-2.ub-raster-2 { grid-templ
 html.lp-lesen-schmal .pr-folie .re-zeile input { width: 62px; padding: 0 6px; font-size: 18px; }
 html.lp-lesen-schmal .pr-folie .re-wert { font-size: 17px; }
 html.lp-lesen-schmal .pr-folie [data-rechner] th:last-child, html.lp-lesen-schmal .pr-folie [data-rechner] td:last-child { display: none; }
+.ub-lupe { position: relative; overflow: hidden; background: #fff; }
+.ub-lupe img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ub-lupe img + img { position: absolute; left: 0; top: 0; }
+.ub-lupe-text { margin: 6px 0 0; font-size: 20px; font-weight: 700; }
+/* Tabelle mit ja und nein je Feld (janein) */
+.ub-jz { display: grid; -webkit-align-items: center; align-items: center; border-bottom: 2px solid var(--color-rule); font-size: 22px; }
+.ub-jz.kopf { font-weight: 700; font-size: 20px; }
+.ub-jz .ub-aussage { display: block; padding: 5px 0; border: 0; white-space: nowrap; }
+.ub-jz .ub-aussage button { min-width: 66px; min-height: 44px; margin: 0 6px 0 0; border: 2px solid var(--color-ink); border-radius: 0; background: var(--color-paper); font: inherit; font-size: 20px; color: var(--color-ink); cursor: pointer; }
+.ub-jz .ub-aussage button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
+.ub-jz .ub-aussage.richtig::after { content: "✓"; font-weight: 700; color: #1F6A19; }
+.ub-jz .ub-aussage.falsch::after { content: "✗"; font-weight: 700; color: var(--color-reiz); }
+html.lp-lesen-schmal .pr-folie .ub-jz.ub-jz.ub-jz { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; font-size: 17px; }
+html.lp-lesen-schmal .pr-folie .ub-jz .ub-aussage button { min-width: 44px; font-size: 17px; }
+
+/* Reiter auf dunklen Folien */
+.pr-dunkel .ub-reiter { border-bottom-color: #fff; }
+.pr-dunkel .ub-reiter button { color: #fff; }
+.pr-dunkel .ub-reiter button[aria-selected="true"] { background: #fff; color: #072311; }
+
+/* Aufgeklappte Lösung auf dunklen Folien */
+.pr-dunkel .pr-loesung p { color: #072311; }
+
+/* Handy: lange Wörter in Tabellen und Bildzeilen trennen */
+html.lp-lesen-schmal .pr-folie .ub-voll th, html.lp-lesen-schmal .pr-folie .ub-voll td { -webkit-hyphens: auto; hyphens: auto; }
+html.lp-lesen-schmal .pr-folie .ub-voll th { font-size: 15px !important; }
+html.lp-lesen-schmal .pr-folie .ub-raster-3 .ze-foto p { padding-left: 4px; padding-right: 4px; font-size: 14px !important; -webkit-hyphens: auto; hyphens: auto; }
+html.lp-lesen-schmal .pr-folie .ub-lupe img { height: 100% !important; }
