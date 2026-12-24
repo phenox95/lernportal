@@ -59,14 +59,24 @@
     if (!w) w = W[0];
     var jetzt = ziel.querySelector(".sx-frage");
     if (w && (!jetzt || jetzt.textContent !== w.q)) {
+      var mit = w.ti.length > 1 && (w.e || w.m.length);
+      ziel.className = "rahmen sx-impuls" + (w.b ? "" : " ohne-bild");
       ziel.innerHTML =
-        '<div class="sx-impuls-bild">' + (w.b ? '<img src="' + esc(w.b) + '" width="1000" height="563" alt="' + esc(w.alt) + '"><p class="bildzeile">' + esc(w.src) + "</p>" : '<div class="sx-impuls-ohne"><span>?</span></div>') + "</div>" +
-        '<div class="sx-impuls-text"><p class="sx-label">Impuls der Woche' + (w.k ? " · " + esc(w.k) : "") + '</p><h2 id="h-impuls" class="sx-frage">' + esc(w.q) + "</h2>" +
-        '<p class="sx-ziele">' + w.z.map(function (z) { return '<a class="sx-ziel" href="bne/#ziel-' + z.n + '">Ziel ' + z.n + " " + esc(z.t) + "</a>"; }).join("") + "</p>" +
-        (w.e ? '<div class="sx-kurz"><p class="sx-label">Kurz erklärt</p><p>' + esc(w.e) + "</p></div>" : "") +
-        (w.m.length ? '<div class="sx-mat"><p class="sx-label">Dazu im Unterricht</p><ul>' + w.m.map(function (m) { return '<li><a href="' + esc(m.h) + '">' + esc(m.t) + "</a></li>"; }).join("") + "</ul></div>" : "") +
-        "</div>";
-      if (window.gardenLang) window.gardenLang(ziel.querySelectorAll(".sx-kurz p:last-child"));
+        (w.b ? '<figure class="sx-i-bild"><img src="' + esc(w.b) + '" width="1000" height="563" alt="' + esc(w.alt) + '"><figcaption class="sx-i-quelle">' + esc(w.src) + "</figcaption></figure>" : "") +
+        '<div class="sx-i-text"><p class="sx-label">Frage der Woche' + (w.k ? ", " + esc(w.k) : "") + '</p><h2 id="h-impuls" class="sx-frage">' + esc(w.q) + "</h2>" +
+        (mit ? '<div role="group" aria-labelledby="sx-tf"><p class="sx-i-tf" id="sx-tf">' + esc(w.tf || "Was vermutest du?") + '</p><ul class="sx-i-tipps">' + w.ti.map(function (t) {
+          return '<li><button type="button" class="sx-i-tipp" aria-pressed="false" aria-controls="sx-i-auf"><span>' + esc(t) + '</span></button></li>'; }).join("") + "</ul></div>" : "") +
+        '<div class="sx-i-auf" id="sx-i-auf" tabindex="-1"' + (mit ? " hidden" : "") + '>' + (w.e ? "<p>" + esc(w.e) + "</p>" : "") +
+        w.m.map(function (m) { return '<p><a class="sx-i-weiter" href="' + esc(m.h) + '">Zur Stunde: ' + esc(m.t) + "</a></p>"; }).join("") +
+        "</div></div>";
+      /* Antippen: Wahl markieren und die Erklärung zeigen. Nichts wird gespeichert oder gesendet. */
+      var tipps = ziel.querySelectorAll(".sx-i-tipp"), auf = $("sx-i-auf");
+      Array.prototype.forEach.call(tipps, function (b) {
+        b.addEventListener("click", function () {
+          Array.prototype.forEach.call(tipps, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+          auf.hidden = false;
+        });
+      });
     }
   }
 })();
