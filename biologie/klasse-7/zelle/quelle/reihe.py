@@ -128,5 +128,10 @@ def zellmodell(breit=560):
             % (breit, breit * 890 // 1440, ", ".join(t[0] for t in teile), svg))
 
 
+def zellschema(name, drauf="", rand=560):
+    """Pflanzenzelle aus dem Modell mit Platz links und rechts, drauf: SVG in den Bildpunkten 0..1600 x 0..900"""
+    return '<svg class="ze-schema" viewBox="%d 40 %d 850" role="img" aria-label="%s"><rect x="%d" y="40" width="%d" height="850" fill="#EFF1E3"/><image href="../../bilder/modell-pflanzenzelle.webp" x="0" y="0" width="1600" height="900"/>%s</svg>' % (-rand, 1600 + 2 * rand, e(name), -rand, 1600 + 2 * rand, drauf)
+
+
 def zeige(ordner, titel, beschreibung, folien, stil="", skript=""):
     seite(ORDNER + ordner, titel, beschreibung, [silben(f) for f in folien], "praes-b7-ze-" + ordner, stil="<style>\n" + DICHT + SATZ + STIL + stil + "</style>\n", skript=skript, ueben=True)
