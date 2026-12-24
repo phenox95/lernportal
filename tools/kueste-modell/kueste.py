@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rendert die vier Küsten für werkzeuge/meeresspiegel/ (Blender als Python-Paket bpy).
 
-Aufruf: python3 kueste.py <delta|steil|polder|atoll> <Ordner mit Poly-Haven-Texturen> <Ausgabeordner> [Breite] [Samples] [Deichhöhe in m]
+Aufruf: python3 kueste.py <delta|steil|polder|atoll|klima> <Ordner mit Poly-Haven-Texturen> <Ausgabeordner> [Breite] [Samples] [Deichhöhe in m]
 Ausgabe je Küste: <name>.png (Bild ohne Wasser, durchsichtiger Hintergrund) und <name>-h.npy (Höhe in m je Bildpunkt).
 Das Wasser malt die Seite selbst: Ein Bildpunkt liegt unter Wasser, wenn seine Höhe unter dem Wasserstand liegt.
 
@@ -17,20 +17,23 @@ name, PH, AUS = sys.argv[1], pathlib.Path(sys.argv[2]), pathlib.Path(sys.argv[3]
 BREITE = int(sys.argv[4]) if len(sys.argv) > 4 else 1600
 SAMPLES = int(sys.argv[5]) if len(sys.argv) > 5 else 48
 DEICH = float(sys.argv[6]) if len(sys.argv) > 6 else 6.0
+WEISS = name == "klima" and DEICH == 1  # Landschaft für werkzeuge/energiebilanz: 0 grün, 1 verschneit
 M, TIEFE, WINKEL = .086, 2.7, math.radians(28)
 rng = np.random.default_rng(7)
 
 PROFIL = {"delta": [[0, -12], [150, -6], [260, 0], [900, 9]],
           "steil": [[0, -12], [250, -2], [306, 0], [314, 1.6], [350, 2.4], [374, 23], [420, 26], [900, 32]],
           "polder": [[0, -12], [200, -3], [270, 0], [300, DEICH], [330, DEICH], [360, -3], [420, -3], [500, -2.5], [900, -1.5]],
+          "klima": [[0, -5], [230, -1.5], [290, 0], [420, 1.6], [900, 4]],
           "atoll": [[0, -20], [250, -4], [330, .4], [360, 1.4], [540, 1.6], [570, .4], [650, -4], [900, -20]]}[name]
 HAUS = {"delta": [(320, .95), (420, 1.75), (520, .75), (640, 1.65), (760, .95)],
         "steil": [(332, .95), (402, 1.75), (430, .75), (490, 1.75), (560, .85)],
         "polder": [(420, .95), (500, 1.8), (580, .8), (660, 1.75), (760, .95)],
+        "klima": [(400, .8), (490, 1.25), (590, .7)],
         "atoll": [(380, .42), (430, 1.0), (480, .45), (520, .85)]}[name]
-BODEN = {"atoll": -22}.get(name, -13.5)
-VMIN = {"atoll": -1.80}.get(name, -1.12)
-VMAX = {"delta": 2.75, "steil": 4.25, "polder": 2.65, "atoll": 1.95}[name]
+BODEN = {"atoll": -22, "klima": -6.5}.get(name, -13.5)
+VMIN = {"atoll": -1.80, "klima": -.5}.get(name, -1.12)
+VMAX = {"delta": 2.75, "steil": 4.25, "polder": 2.65, "atoll": 1.95, "klima": 3.0}[name]
 px, ph = np.array(PROFIL, float).T
 profil = lambda x: np.interp(x, px, ph)
 
@@ -49,7 +52,10 @@ else:
     welle = ndimage.gaussian_filter(np.random.default_rng(3).standard_normal(NY), 26); welle = welle/np.abs(welle).max()
     welle = (welle-welle[0])*np.clip(Y[:, 0]/60, 0, 1)
     ufer = np.exp(-((X-(300 if name != "polder" else 240))/150)**2)
-    H = profil(X+welle[:, None]*{"delta": 34, "steil": 22, "polder": 10}[name]*ufer)
+    H = profil(X+welle[:, None]*{"delta": 34, "steil": 22, "polder": 10, "klima": 30}[name]*ufer)
+if name == "klima":  # Gebirge hinten rechts
+    berg = sum(h*np.clip(1-np.hypot((X-x)/b, (Y-y)/(b*.62)), 0, 1)**1.15 for x, y, h, b in ((725, 212, 17, 215), (600, 238, 8, 135), (872, 200, 14, 170), (800, 150, 5, 130)))
+    H += berg*(1+rausch((NY, NX), 8, 5)*.05+rausch((NY, NX), 20, 6)*.16+rausch((NY, NX), 4, 8)*.015)
 land = np.clip((H-.4)/1.5, 0, 1)
 fein = rausch((NY, NX), 9, 1)*.12+rausch((NY, NX), 28, 2)*.2
 if name == "steil":
@@ -117,7 +123,9 @@ if name == "polder":
 if name == "steil":
     acker(box(640, 780, 8, 90), "#C9A94A", "#B08F36", 7); acker(box(790, 893, 8, 120), "#5E7F2C", "#7FA042", 9)
     acker(box(600, 760, 130, 250), "#7A5B3A", "#93714A", 8)
-grenze = {"delta": 1.0, "steil": 2.0, "polder": 1.6, "atoll": .95}[name]
+if name == "klima":
+    acker(box(520, 640, 6, 48), "#C9A94A", "#B08F36", 7); acker(box(655, 780, 6, 44), "#5E7F2C", "#7FA042", 9); acker(box(790, 893, 6, 40), "#7A5B3A", "#93714A", 6)
+grenze = {"klima": .9, "delta": 1.0, "steil": 2.0, "polder": 1.6, "atoll": .95}[name]
 s = np.clip((grenze+.35*n1*.6+.2*n3*.4-Hh)/.35, 0, 1)
 if name == "polder": s = s*(xx < 300)
 farbe = mix(farbe, sand, s)
@@ -126,11 +134,12 @@ farbe = mix(farbe, grund, np.clip((-.1-Hh)/.5, 0, 1)*((xx < 320) | (name != "pol
 farbe = mix(farbe, f("#5C8FA3")*np.ones(form+(3,)), np.clip((Fh-.35)/.2, 0, 1)*(Hh > -.6))
 farbe = mix(farbe, f("#4E7F8E")*np.ones(form+(3,)), np.clip((Gh-.45)/.2, 0, 1))
 if name != "atoll":  # Weg zu den Häusern
-    wy = {"delta": 122, "steil": 125, "polder": 116}[name]+(8*np.sin(xx/60) if name != "polder" else 0)
-    weg = np.clip(1.6-np.abs(yy-wy)/3.2, 0, 1)*(xx > {"delta": 330, "steil": 385, "polder": 372}[name])
+    wy = {"klima": 100, "delta": 122, "steil": 125, "polder": 116}[name]+(8*np.sin(xx/60) if name != "polder" else 0)
+    weg = np.clip(1.6-np.abs(yy-wy)/3.2, 0, 1)*(xx > {"klima": 345, "delta": 330, "steil": 385, "polder": 372}[name])
     for hx, hy in HAUS: weg = np.maximum(weg, np.clip(1.5-np.abs(xx-hx-6)/2.2, 0, 1)*(np.abs(yy-(hy*100+wy)/2) < abs(hy*100-wy)/2))
     farbe = mix(farbe, f("#B9AF9A")*tex("coral_mud_01", 150, form)**.4, np.clip(weg, 0, 1)*(Fh < .3))
 
+if WEISS: farbe = mix(farbe, f("#D9E3EC")*(1+n1[..., None]*.02)*tex("coast_sand_01", 300, form)**.25, np.clip((Hh+.25)/.3, 0, 1)*(1-.12*feld))
 # Schnittfläche vorn: Schichten folgen dem Gelände
 FZ = 420; tz = np.linspace(BODEN, 34, FZ*3); fx = np.linspace(0, 900, form[1])
 ob = np.interp(fx, np.arange(NX), H[0]); T = ob[None, :]-tz[:, None]
@@ -142,7 +151,7 @@ elif name == "atoll":
     lagen = [(0, "#DCC795"), (1.6, "#D3C6A4"), (4, "#C9BFA6"), (8, "#B7AE99"), (13, "#A59C8A")]
 else:
     lagen = [(0, "#4B3A26"), (.9, "#7C6040"), (2.4, "#C0A468"), (5, "#9A8B70"), (7.5, "#B8995F"), (11, "#80735F"), (16, "#A48C5E")]
-ruhig = {"steil": 26-fx*0+(fx-900)*.006, "polder": np.full(len(fx), 0.)-fx*.0022, "atoll": ob, "delta": ob*.55+1}[name]  # tiefe Schichten liegen ruhiger als die Oberfläche
+ruhig = {"steil": 26-fx*0+(fx-900)*.006, "polder": np.full(len(fx), 0.)-fx*.0022, "atoll": ob, "delta": ob*.55+1, "klima": ob*.4+1}[name]  # tiefe Schichten liegen ruhiger als die Oberfläche
 Tr = ruhig[None, :]-tz[:, None]
 for t0, c in lagen:
     tief = T if t0 < 2.3 or name == "atoll" else np.minimum(Tr, T*3)
@@ -184,13 +193,13 @@ def gitter(ny, nx):
 
 ober = stoff("oben", bild(farbe, "oben"), rau=.95)
 t = ober.node_tree; b = next(x for x in t.nodes if x.type == "BSDF_PRINCIPLED"); alt = b.inputs["Base Color"].links[0].from_socket  # Steilwand: Fels
-if name == "steil":
+if name in ("steil", "klima"):
     fels = stoff("fels", datei("marble_cliff_01"), box=.55); k = t.nodes.new("ShaderNodeTexImage"); k.image = datei("cliff_side"); k.projection = "BOX"; k.projection_blend = .3
     c = t.nodes.new("ShaderNodeTexCoord"); mp = t.nodes.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (.7, .7, .7)
     t.links.new(c.outputs["Object"], mp.inputs[0]); t.links.new(mp.outputs[0], k.inputs[0])
-    hs = t.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = .55; hs.inputs["Value"].default_value = 1.9; t.links.new(k.outputs[0], hs.inputs["Color"])
+    hs = t.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = .55 if name == "steil" else .2; hs.inputs["Value"].default_value = 1.9; t.links.new(k.outputs[0], hs.inputs["Color"])
     g = t.nodes.new("ShaderNodeNewGeometry"); sp = t.nodes.new("ShaderNodeSeparateXYZ"); t.links.new(g.outputs["Normal"], sp.inputs[0])
-    r = t.nodes.new("ShaderNodeMapRange"); r.inputs["From Min"].default_value = .72; r.inputs["From Max"].default_value = .5; t.links.new(sp.outputs["Z"], r.inputs["Value"])
+    r = t.nodes.new("ShaderNodeMapRange"); r.inputs["From Min"].default_value = .72 if not WEISS else .36; r.inputs["From Max"].default_value = .5 if not WEISS else .22; t.links.new(sp.outputs["Z"], r.inputs["Value"])
     mx = t.nodes.new("ShaderNodeMixRGB"); t.links.new(r.outputs[0], mx.inputs[0]); t.links.new(alt, mx.inputs[1]); t.links.new(hs.outputs[0], mx.inputs[2]); t.links.new(mx.outputs[0], b.inputs["Base Color"])
 V = np.stack([X/100, Y/100, H*M], -1).reshape(-1, 3)
 netz("gelaende", V, gitter(NY, NX), ober, np.stack([X/900, Y/270], -1).reshape(-1, 2), True)
@@ -209,6 +218,7 @@ def heller(m, v, s=1):
     h = t.nodes.new("ShaderNodeHueSaturation"); h.inputs["Value"].default_value = v; h.inputs["Saturation"].default_value = s; t.links.new(q, h.inputs["Color"]); t.links.new(h.outputs[0], b.inputs["Base Color"])
 heller(S["putz"], 2.0); heller(S["schilf"], 2.1); S["rahmen"] = stoff("rahmen", farbton="#F4F1E8", rau=.6); S["glas"] = stoff("glas", farbton="#2B3A44", rau=.12); S["tuer"] = stoff("tuer", farbton="#2F5D50", rau=.5); S["holz"] = stoff("holz", farbton="#8A6B48", rau=.8)
 for k, n in (("dachrot", "clay_roof_tiles_02"), ("dachgrau", "grey_roof_tiles_02")): S[k] = stoff(k, datei(n), rau=.7)
+if WEISS: S["dachrot"] = S["dachgrau"] = stoff("schnee", farbton="#EEF3F7")
 def quader(x0, x1, y0, y1, z0, z1, m):
     v = [(x, y, z) for z in (z0, z1) for y in (y0, y1) for x in (x0, x1)]
     return netz("q", v, [(0, 1, 5, 4), (1, 3, 7, 5), (3, 2, 6, 7), (2, 0, 4, 6), (4, 5, 7, 6), (0, 2, 3, 1)], m)
@@ -240,18 +250,20 @@ for (hx, hy), a in zip(HAUS, arten): haus(hx/100, hy, a)
 def blaetter(p, gr, saat):
     r = np.random.default_rng(saat); n = len(p); a = r.normal(size=(n, 3)); a /= np.linalg.norm(a, axis=1)[:, None]; b = np.cross(a, r.normal(size=(n, 3))); b /= np.linalg.norm(b, axis=1)[:, None]
     g = (gr*r.uniform(.6, 1.3, n))[:, None]; v = np.stack([p-a*g, p+b*g*.6, p+a*g, p-b*g*.6], 1).reshape(-1, 3); return v, np.arange(4*n).reshape(-1, 4)
-gruen = [stoff(f"laub{i}", farbton=c, rau=.75) for i, c in enumerate(("#4C6236", "#66793F", "#40552F", "#808A4A"))]
+gruen = [stoff(f"laub{i}", farbton=c, rau=.75) for i, c in enumerate(("#4C6236", "#66793F", "#40552F", "#808A4A") if not WEISS else ("#D9E1E4", "#E9EFF2", "#A9B8B4", "#DDE5E8"))]
 stamm = stoff("stamm", farbton="#5E4A35")
 def rohr(p, r, m, k=7):
     p = np.asarray(p, float); w = np.linspace(0, 2*np.pi, k, endpoint=False); v = np.concatenate([q+np.stack([np.cos(w)*s, np.sin(w)*s, 0*w], -1) for q, s in zip(p, r)])
     fl = [(i*k+j, i*k+(j+1) % k, (i+1)*k+(j+1) % k, (i+1)*k+j) for i in range(len(p)-1) for j in range(k)]; return netz("rohr", v, fl, m, glatt=True)
 def baum(x, y, g, i):
+    if name == "klima" and boden(x, y) > 6.5*M: return  # Baumgrenze
     z = boden(x, y); r = np.random.default_rng(100+i); rohr([(x, y, z-.03), (x+.01, y, z+g*.35), (x, y, z+g*.7)], [g*.035, g*.025, g*.012], stamm)
     p = []
     for _ in range(9):
         c = np.array([r.normal()*.19, r.normal()*.19, .62+r.normal()*.15]); q = r.normal(size=(420, 3)); q /= np.linalg.norm(q, axis=1)[:, None]; p.append(c+q*r.uniform(.12, .22)*r.uniform(.75, 1, (420, 1)))
     v, fl = blaetter(np.concatenate(p)*g+[x, y, z], g*.034, i); netz("krone", v, fl, gruen[i % 4])
 def busch(x, y, g, i):
+    if name == "klima" and boden(x, y) > 9*M: return
     q = np.random.default_rng(300+i).normal(size=(220, 3)); q /= np.linalg.norm(q, axis=1)[:, None]; q[:, 2] = np.abs(q[:, 2])*.8
     v, fl = blaetter(q*g+[x, y, boden(x, y)], g*.17, i); netz("busch", v, fl, gruen[(i+1) % 4])
 def palme(x, y, g, i):
@@ -275,10 +287,11 @@ def streuen(n, x0, x1, y0, y1, hmin, saat, f, a=34):
 if name == "atoll":
     streuen(8, 335, 565, 62, 125, 1.0, 1, lambda x, y, r, i: palme(x, y, r.uniform(.6, .8), i), 24); streuen(3, 345, 555, 10, 40, 1.0, 4, lambda x, y, r, i: palme(x, y, r.uniform(.5, .62), i+20), 26); streuen(26, 340, 560, 8, 120, 1.0, 2, lambda x, y, r, i: busch(x, y, r.uniform(.03, .06), i), 25)
 else:
-    x0, h0 = {"delta": (350, 1.4), "steil": (400, 18), "polder": (375, -9)}[name]
+    x0, h0 = {"delta": (350, 1.4), "steil": (400, 18), "polder": (375, -9), "klima": (370, 1)}[name]
     streuen(9, x0, 890, 225, 262, h0, 1, lambda x, y, r, i: baum(x, y, r.uniform(.42, .6), i)); streuen(9, x0+20, 890, 66, 104, h0, 2, lambda x, y, r, i: baum(x, y, r.uniform(.3, .42), i+20))
     streuen(8, x0+20, 890, 128, 215, h0, 5, lambda x, y, r, i: baum(x, y, r.uniform(.34, .48), i+40))
     streuen(45, x0, 895, 8, 262, h0, 3, lambda x, y, r, i: busch(x, y, r.uniform(.03, .06), i))
+if name == "klima": streuen(26, 430, 890, 20, 250, 2.2, 7, lambda x, y, r, i: baum(x, y, r.uniform(.22, .34), i+70) if boden(x, y) < 9*M else None, 26)
 if name == "delta": streuen(60, 285, 400, 5, 262, .5, 9, lambda x, y, r, i: busch(x, y, r.uniform(.02, .04), i+60), 30)
 # Gras: einzelne Halme
 r = np.random.default_rng(5); n = 90000; gx, gy = r.uniform(1, 899, n), r.uniform(1, 268, n); ix, iy = (gy*R).astype(int).clip(0, form[0]-1), (gx*R).astype(int).clip(0, form[1]-1); c = farbe[ix, iy]
