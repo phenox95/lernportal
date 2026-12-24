@@ -114,4 +114,5 @@ main .au-wahl{margin-top:var(--space-md)}
 @media (min-width:60em){.mb-rechts .eb-info{min-height:3.1em}.mb-rechts .eb-legende{display:flex;flex-wrap:wrap}.mb-rechts .eb-legende li{margin-right:var(--space-md)}.passt-modell .eb-taten{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-column-gap:var(--space-lg);max-width:none}}
 @media (min-width:62em){.passt-modell .eb-karte{max-width:calc((100vh - 36rem) * 1.54);min-width:70%}}
 /* Monsun: Karte passt mit auf den Bildschirm */
+@media (min-width:62em){.passt-modell .ze-paar .au-bild{max-width:max(calc((100vh - 26rem) * 1.778),24rem)}.passt-modell .ze-rund{max-width:min(32rem,calc(100vh - 28rem))}.passt-modell .ze-paar .au-stand{margin-top:var(--space-sm);min-height:0}}
 @media (min-width:62em){.passt-modell .mo-feld{max-width:calc((100vh - 21rem) * .961);min-width:60%}.passt-modell .mb-neben .mo-stand{min-height:0}.passt-modell+section .mo-legende{margin-top:0}}
