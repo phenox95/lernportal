@@ -122,3 +122,11 @@ main .au-wahl{margin-top:var(--space-md)}
 .bz-wahl .knopf[aria-pressed="true"]{border-bottom:3px solid var(--color-accent);color:var(--color-accent)}
 .bz-text{margin:var(--space-xs) 0;min-height:3.4em;max-width:none}.bz-werte{margin-top:var(--space-xs)}
 .bz-zelle{width:52%;padding-left:.6rem}.bz-balken{display:block;height:1rem;background:#1F4A8C}
+
+/* Enzyme */
+.ez-bild{display:block;width:100%;height:auto;aspect-ratio:1.39;background:#F3F5E9}
+.ez-wahl{margin:0 0 var(--space-xs);max-width:none}.ez-wahl .knopf{margin:0 var(--space-xs) var(--space-xs) 0}
+.ez-regler{display:flex;align-items:center;gap:.6rem;margin:.2rem 0;max-width:none}.ez-regler label{min-width:8.5rem}.ez-regler input{flex:1 1 auto;min-width:0}.ez-regler output{min-width:4.2rem;text-align:right;font-variant-numeric:tabular-nums}
+.ez-tun{margin:var(--space-xs) 0 0;max-width:none}.ez-tun .knopf{margin:0 var(--space-sm) 0 0}
+.ez-text{margin:var(--space-xs) 0 0;min-height:5.5em;max-width:none}
+.ez-paar .mb-links h3{float:none}.ez-paar .bfilm-bild{width:100%}

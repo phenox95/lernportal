@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blutzucker: Wie bleibt er im Gleichgewicht?</title>
+<link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.json">
+<script src="../../assets/garden/offline.js" defer></script>
+<meta name="description" content="Film aus gemessenen Strukturen: Amylase schneidet Stärke. Dazu ein Modell mit Temperatur und pH-Wert für Amylase, Pepsin und Waschmittel-Protease.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/garden/garden.css">
+<script src="../../assets/garden/garden.js"></script>
+<link rel="stylesheet" href="../../assets/garden/modell.css">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="../../">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="../../">Start</a><a href="../../biologie/">Biologie</a><a href="../../geografie/">Geografie</a><a href="../../alle/">Material</a><a href="../../bne/">Nachhaltigkeit</a><a href="../../nachrichten/">Nachrichten</a><a href="../../begriffe/">Begriffe</a><a href="../../kalender/">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="../../">Start</a></li><li><a href="../../biologie/">Biologie</a></li><li><a href="../../geografie/">Geografie</a></li><li><a href="../../alle/">Material</a></li><li><a href="../../bne/">Nachhaltigkeit</a></li><li><a href="../../nachrichten/">Nachrichten</a></li><li><a href="../../begriffe/">Begriffe</a></li><li><a href="../../kalender/">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" data-werkzeug="enzyme">
+<section class="titel rahmen" aria-labelledby="h-wz">
+  <p class="klein neben"><a href="../../biologie/">Biologie</a>, Klasse 7 bis 10, Verdauung und Stoffwechsel</p>
+  <h1 id="h-wz">Warum arbeitet ein Enzym nur bei der richtigen Temperatur?</h1>
+  <p class="lead">Links siehst du, wie eine Amylase eine Stärkekette zerschneidet. Rechts stellst du Temperatur und pH-Wert selbst ein.</p>
+</section>
+<section class="abschnitt rahmen passt passt-modell" aria-labelledby="h-au1">
+  <h2 id="h-au1">Film und Modell</h2>
+  <div class="mb-paar ez-paar">
+  <div class="mb-links">
+    <h3>Die Amylase schneidet Stärke</h3>
+    <figure class="bfilm hell" data-start="nein" data-ende="../../assets/garden/bilder/enzym/film-ende.webp"><div class="bfilm-bild"><video muted playsinline preload="metadata" controls poster="../../assets/garden/bilder/enzym/film-start.webp" width="1440" height="810" aria-label="Film ohne Ton: Eine Amylase, Atom für Atom. Eine Stärkekette kommt als Schraube angeschwommen und legt sich in die Spalte des Enzyms. Im aktiven Zentrum leuchtet es auf, ein kurzes Stück wird abgeschnitten und treibt weg. Die Kette rutscht nach und wird noch zweimal geschnitten. Das Enzym bleibt dabei gleich. Dann wird es heiß: Das Enzym zittert und entfaltet sich zu einem langen Faden. Jetzt passt die Stärke nicht mehr hinein und treibt vorbei."><source src="../../assets/garden/bilder/enzym/film-enzym.mp4" type="video/mp4"></video><span class="bfilm-name" data-von="1.0" data-bis="3.6" data-seite="oben" data-bahn="1.00,45.9,20.9;1.29,45.8,20.4;1.58,45.6,19.8;1.87,45.5,19.2;2.16,45.3,18.7;2.44,45.2,18.1;2.73,45.1,17.7;3.02,45.0,17.4;3.31,45.0,17.2;3.60,44.9,17.1" style="left:45.9%;top:20.9%" aria-hidden="true"><i></i><b><span class="bfilm-nr">1</span>Enzym: Amylase</b></span><span class="bfilm-name" data-von="4.8" data-bis="7.0" data-seite="rechts" data-rand="rechts" data-bahn="4.80,95.0,24.3;5.04,95.0,29.4;5.29,95.0,35.2;5.53,95.0,41.7;5.78,95.0,48.6;6.02,93.0,55.9;6.27,89.1,63.0;6.51,85.5,69.5;6.76,82.7,75.0;7.00,80.6,79.1" style="left:95.0%;top:24.3%" aria-hidden="true"><i></i><b><span class="bfilm-nr">2</span>Stärke</b></span><span class="bfilm-name" data-von="6.6" data-bis="9.0" data-seite="unten" data-bahn="6.60,50.8,57.8;6.87,50.7,57.7;7.13,50.6,57.5;7.40,50.4,57.2;7.67,50.3,56.9;7.93,50.1,56.7;8.20,50.0,56.4;8.47,49.8,56.2;8.73,49.8,56.1;9.00,49.7,56.0" style="left:50.8%;top:57.8%" aria-hidden="true"><i></i><b><span class="bfilm-nr">3</span>aktives Zentrum</b></span><span class="bfilm-name" data-von="7.6" data-bis="9.2" data-seite="oben" data-bahn="7.60,68.0,74.0;7.78,68.2,73.8;7.96,68.3,73.7;8.13,68.4,73.6;8.31,68.5,73.4;8.49,68.6,73.3;8.67,68.6,73.3;8.84,68.7,73.2;9.02,68.7,73.2;9.20,68.7,73.2" style="left:68.0%;top:74.0%" aria-hidden="true"><i></i><b><span class="bfilm-nr">4</span>Stärke passt in die Spalte</b></span><span class="bfilm-name" data-von="9.4" data-bis="11.2" data-seite="oben" data-bahn="9.40,67.7,79.4;9.60,67.8,79.6;9.80,68.0,79.4;10.00,68.8,79.0;10.20,68.9,79.4;10.40,68.9,78.9;10.60,69.4,78.6;10.80,70.2,78.4;11.00,70.2,78.6;11.20,70.9,78.7" style="left:67.7%;top:79.4%" aria-hidden="true"><i></i><b><span class="bfilm-nr">5</span>Enzym schneidet</b></span><span class="bfilm-name" data-von="10.4" data-bis="12.8" data-seite="rechts" data-bahn="10.40,72.8,70.1;10.67,73.3,69.7;10.93,73.5,70.4;11.20,74.4,70.1;11.47,74.7,70.3;11.73,75.1,70.3;12.00,75.8,70.6;12.27,75.9,71.6;12.53,76.5,71.3;12.80,77.3,72.6" style="left:72.8%;top:70.1%" aria-hidden="true"><i></i><b><span class="bfilm-nr">6</span>Malzzucker wird frei</b></span><span class="bfilm-name" data-von="13.0" data-bis="15.0" data-seite="oben" data-bahn="13.00,40.6,31.2;13.22,40.6,31.3;13.44,40.6,31.2;13.67,40.5,31.1;13.89,40.4,30.9;14.11,40.3,30.6;14.33,40.2,30.2;14.56,40.1,29.9;14.78,39.9,29.5;15.00,39.8,29.1" style="left:40.6%;top:31.2%" aria-hidden="true"><i></i><b><span class="bfilm-nr">7</span>Das Enzym bleibt gleich</b></span><span class="bfilm-name" data-von="16.2" data-bis="18.6" data-seite="rechts" data-bahn="16.20,71.5,80.7;16.47,72.7,80.8;16.73,73.3,80.1;17.00,73.4,79.9;17.27,73.8,79.6;17.53,73.3,79.6;17.80,73.6,79.9;18.07,73.9,78.5;18.33,73.9,79.5;18.60,74.0,77.9" style="left:71.5%;top:80.7%" aria-hidden="true"><i></i><b><span class="bfilm-nr">8</span>und schneidet weiter</b></span><span class="bfilm-name" data-von="19.6" data-bis="21.4" data-seite="oben" data-bahn="19.60,49.1,15.6;19.80,49.2,16.2;20.00,49.2,17.1;20.20,49.3,18.2;20.40,49.4,19.5;20.60,49.5,20.8;20.80,49.6,22.2;21.00,49.7,23.5;21.20,49.7,24.8;21.40,49.8,26.0" style="left:49.1%;top:15.6%" aria-hidden="true"><i></i><b><span class="bfilm-nr">9</span>Hitze: das Enzym zittert</b></span><span class="bfilm-name" data-von="22.2" data-bis="24.4" data-seite="oben" data-bahn="22.20,50.0,21.9;22.44,50.0,22.3;22.69,50.0,22.3;22.93,50.0,22.3;23.18,50.0,22.2;23.42,49.9,22.1;23.67,49.9,21.9;23.91,49.9,21.8;24.16,49.8,21.6;24.40,49.8,21.4" style="left:50.0%;top:21.9%" aria-hidden="true"><i></i><b><span class="bfilm-nr">10</span>Die Form geht verloren</b></span><span class="bfilm-name" data-von="25.4" data-bis="27.6" data-seite="rechts" data-rand="rechts" data-bahn="25.40,85.1,36.9;25.64,81.0,42.4;25.89,76.4,48.7;26.13,71.7,55.1;26.38,67.3,61.0;26.62,63.8,65.8;26.87,62.9,70.6;27.11,65.3,75.7;27.36,68.8,81.8;27.60,72.5,88.2" style="left:85.1%;top:36.9%" aria-hidden="true"><i></i><b><span class="bfilm-nr">11</span>Stärke passt nicht mehr</b></span></div><div class="bfilm-steuer" hidden><button class="knopf voll" type="button">Film abspielen</button><label class="regler">Film selbst steuern<span class="bfilm-stand"></span><input type="range" min="0" max="1000" step="1" value="0"></label></div><div class="bfilm-stufen" role="group" aria-label="Zu einer Stelle springen" hidden><button type="button" class="knopf" data-sprung="4.4">Stärke kommt an</button><button type="button" class="knopf" data-sprung="9.0">erster Schnitt</button><button type="button" class="knopf" data-sprung="13.2">weiter schneiden</button><button type="button" class="knopf" data-sprung="19.8">Hitze</button><button type="button" class="knopf" data-sprung="25.2">passt nicht mehr</button></div><figcaption class="bildzeile">Eigener Film, selbst berechnet, ohne Ton, 30 Sekunden. Jede Kugel im Enzym ist ein Atom an der gemessenen Stelle (Proteindatenbank, 3OLD). Die Zeit ist stark gerafft.</figcaption></figure>
+  </div>
+  <div class="mb-rechts">
+    <h3>Stelle Temperatur und pH-Wert ein</h3>
+    <p class="ez-wahl" role="group" aria-label="Enzym wählen"><button type="button" class="knopf" data-enzym="amylase" aria-pressed="true">Amylase (Mund)</button><button type="button" class="knopf" data-enzym="pepsin" aria-pressed="false">Pepsin (Magen)</button><button type="button" class="knopf" data-enzym="protease" aria-pressed="false">Protease (Waschmittel)</button></p>
+    <p class="ez-regler"><label for="ez-t">Temperatur</label> <input type="range" id="ez-t" min="0" max="80" step="1" value="37"> <output id="ez-tz">37 °C</output></p>
+    <p class="ez-regler"><label for="ez-p">pH-Wert</label> <input type="range" id="ez-p" min="10" max="110" step="5" value="70"> <output id="ez-pz">7</output></p>
+    <canvas id="ez-bild" class="ez-bild" width="760" height="548" role="img" aria-label="Oben eine Kurve: Tempo des Enzyms über der Temperatur. Unten ein Balken: wie viel Stoff noch im Glas ist."></canvas>
+    <p class="ez-tun"><button type="button" class="knopf" id="ez-start">Start</button><button type="button" class="knopf" id="ez-neu">Von vorn</button></p>
+    <p class="ez-text" id="ez-text" aria-live="polite"></p>
+  </div>
+  </div>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-au2">
+  <h2 id="h-au2">Aufgaben</h2>
+  <ol class="au-aufg">
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Beschreibe</b> mit dem Film in drei Sätzen, was mit der Stärkekette passiert. Nutze die Wörter aus dem Wortspeicher.</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Nenne</b> die Temperatur, bei der die Amylase am schnellsten arbeitet. Lies sie an der Kurve ab.</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Beschreibe</b>, was mit dem Balken passiert, wenn du bei 37 Grad und pH 7 auf Start drückst.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span>Stelle 70 Grad ein und drücke Start. <b>Beschreibe</b>, was mit den heilen Enzymen passiert. Stelle danach wieder 37 Grad ein. <b>Erkläre</b>, warum das Tempo trotzdem niedrig bleibt.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Vergleiche</b> Amylase und Pepsin bei pH 2 und bei pH 7. <b>Erkläre</b> den Unterschied mit dem Ort im Körper.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Erkläre</b> mit dem Film, warum ein Enzym immer weiter schneiden kann und dabei selbst gleich bleibt.</li>
+    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Erkläre</b> am Modell, warum Fieber über 42 Grad für den Körper gefährlich ist.</li>
+    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span>Die Protease im Waschmittel hält 72 Grad aus. <b>Beurteile</b>, bei welcher Temperatur man damit waschen sollte. Nutze die Kurve und denke an den Strom.</li>
+    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Entwickle</b> einen Versuch, mit dem man im Unterricht zeigen kann, dass gekochter Speichel keine Stärke mehr abbaut. <b>Begründe</b> jeden Schritt.</li>
+  </ol>
+  <details class="au-hilfe"><summary>Wörter und Satzanfänge</summary><p class="mass"><b>En-zym:</b> ein Eiweiß, das eine Reaktion schneller macht und dabei selbst gleich bleibt.<br><b>ak-ti-ves Zen-trum:</b> die Stelle, an der der Stoff hineinpasst.<br><b>Sub-strat:</b> der Stoff, den das Enzym verändert, hier die Stärke.<br><b>de-na-tu-rie-ren:</b> die Form des Eiweißes geht durch Hitze oder Säure kaputt. Das geht nicht zurück.<br><b>pH-Wert:</b> Zahl von 1 (sauer) bis 14 (basisch). 7 ist neutral.</p><p class="mass">Bei … Grad arbeitet das Enzym am schnellsten, weil …<br>Über … Grad wird das Enzym langsamer, weil …<br>Das Enzym und das Substrat passen zusammen wie …</p></details>
+  <p class="klein neben mass"><b>Das ist ein Modell.</b> Das Enzym im Film ist die menschliche Alpha-Amylase. Jede Kugel ist ein Atom an der gemessenen Stelle (PDB 3OLD). Die Stärkekette ist aus gemessenen Traubenzucker-Ringen so verlängert, wie der gemessene Abstand es vorgibt. Bewegung, Farben und das Entfalten bei Hitze haben wir ergänzt, so schnell und so geordnet läuft das in echt nicht ab. Die Kurve rechts rechnet mit einfachen Regeln (Tempo verdoppelt sich etwa je 10 Grad, Glockenkurve für den pH-Wert, kaputte Enzyme kommen nicht zurück). Die Zahlen sind gerundete Werte aus Schulbüchern, keine Messwerte.</p>
+</section>
+<script src="../../assets/garden/modell.js"></script>
+<script src="../../assets/garden/film.js"></script>
+<script src="enzyme.js"></script>
+</main>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="../../stunden/">Alle Stunden</a></li><li><a href="../../alle/">Alle Materialien</a></li><li><a href="../../werkzeuge/karteikasten/">Karteikasten</a></li><li><a href="../../labor/begriffe-sprachen/">Begriffe in Familiensprachen</a></li><li><a href="../../suchsel/">Suchsel</a></li><li><a href="../../labor/">Labor</a></li></ul>
+    <ul class="klein"><li><a href="../../hilfe/">Hilfe</a></li><li><a href="../../fuer-lehrkraefte/">Für Lehrkräfte</a></li><li><a href="../../werkzeuge/quellenblatt/">Quellenblatt</a></li><li><a href="../../impressum/">Impressum</a></li><li><a href="../../datenschutz/">Datenschutz</a></li><li><a href="../../assets/garden/LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>
