@@ -1,139 +1,55 @@
-<!doctype html>
-<!-- Gestaltung nach dem Skill "unslop" von Damir Sokolovsky (@heydamir), CC BY 4.0, https://github.com/heydamir/unslop -->
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../../../assets/favicon/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../../../../assets/favicon/apple-touch-icon.png">
-<title>Nervensystem – Sinnesleistungen: Experimente mit Kontrolle</title>
-<meta name="description" content="Biologie Klasse 9, Themenfeld 3.6: Pflichtexperiment Sinnesleistungen. Do Now, blinder Fleck, Fragenentwicklung, drei Stationen mit Kontrolle, Gruppenwerte, Blitzlicht.">
-<link rel="stylesheet" href="../../../../../assets/css/material.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation-design.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation.css">
-<link rel="stylesheet" href="../../../../../assets/css/stunde.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinnesleistungen: Experimente mit Kontrolle (Bio 9)</title>
+<meta name="description" content="Präsentation Biologie Klasse 9: Drei Stationen zu Sehen, Tasten und Hören.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-werkzeuge.css">
 <link rel="stylesheet" href="../../../../../assets/css/messen.css">
-<script src="../../../../../assets/js/prefs.js"></script>
-<script src="../../../../../assets/js/material.js" defer></script>
+<link rel="stylesheet" href="../../../../../assets/garden/praes-lernen.css">
+<script src="../../../../../assets/garden/garden.js"></script>
 <style>
-.lf{font-size:30px;line-height:1.35;font-weight:500}
-.qrbox{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px;display:inline-block}
-.qrbox svg{display:block;width:190px;height:190px}
-.qrbox.klein svg{width:150px;height:150px}
-.tab{width:100%;border-collapse:collapse;font-size:22px}
-.tab th,.tab td{border:1.5px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
-.abb{display:block;width:100%;height:auto}
-.abb text{font-family:inherit;fill:var(--ink)}
-.bf{background:#fff;border:2px solid var(--line);border-radius:16px;height:300px;display:flex;align-items:center;justify-content:space-between;padding:0 150px 0 130px;margin:10px 0}
-.bf .kreuz{font-size:110px;font-weight:700;color:#111;line-height:1}
-.bf .punkt{width:48px;height:48px;border-radius:50%;background:#111}
-.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:8px 0 14px}
-.stat>div{border:1.5px solid var(--line);border-top:6px solid var(--g);border-radius:12px;padding:12px 14px;background:#fff}
-.stat b{display:block;font-size:26px;font-weight:500;color:var(--dk)}
-.stat p{margin:6px 0 0;font-size:19px;line-height:1.3;color:var(--ink2)}
+.st-fleck { position: relative; height: 330px; margin: 0 0 20px; background: #fff; }
+.st-kreuz { position: absolute; left: 150px; top: 50%; width: 92px; height: 92px; margin-top: -46px; }
+.st-punkt { position: absolute; right: 150px; top: 50%; width: 52px; height: 52px; margin-top: -26px; border-radius: 50%; background: #111; }
+.st-drei { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 22px; margin-bottom: 18px; }
+.st-drei > div { background: var(--color-paper-2); font-size: 20px; line-height: 1.35; }
+.st-drei img, .st-drei svg { display: block; width: 100%; height: 150px; object-fit: cover; background: #fff; }
+.st-drei h3 { margin: 12px 16px 4px; font-size: 27px; }
+.st-drei p { margin: 0 16px 8px; }
+.st-sammeln { display: grid; grid-template-columns: 330px minmax(0, 1fr); grid-gap: 36px; }
+.st-sammeln .pr-qr-block { margin: 0 auto; }
 </style>
 </head>
-<body class="lp-pres" data-root="../../../../../" data-title="Nervensystem – Sinnesleistungen: Experimente mit Kontrolle" data-subject="Biologie" data-grade="Klasse 9">
-<noscript><p style="padding:1rem;font-size:1rem;background:#fff">Diese Präsentation braucht JavaScript. Bitte aktiviere es im Browser.</p></noscript>
-<div id="buehne">
-<div id="stage">
-<section class="slide">
-<p class="phase">Themenfeld 3.6 · Bau und Funktion des Nervensystems</p>
-<h1 class="k" style="font-size:60px;margin-top:140px">Sinnesleistungen: Experimente mit Kontrolle</h1>
-<p class="lead">Biologie · Jahrgang 9 · Pflichtexperiment</p>
-</section>
-
-<section class="slide" data-min="3">
-<p class="phase" data-ph="dn">Do Now · Wiederholung</p>
-<h1 class="k">Sinnesorgan und Reizart</h1>
-<span class="badge">3 Min. · allein · Heft</span>
-<p class="task big"><span class="snr">1</span><span><b>Ergänze</b> die Tabelle in deinem Heft.</span></p>
-<table class="tab" style="max-width:760px;margin-top:8px">
-<thead><tr><th>Sinnesorgan</th><th>Reizart</th></tr></thead>
-<tbody><tr><td>Auge</td><td>…</td></tr><tr><td>…</td><td>Schall</td></tr><tr><td>Nase</td><td>…</td></tr><tr><td>…</td><td>Druck und Berührung</td></tr></tbody>
-</table>
-<div style="margin-top:14px"><button class="b sec" data-zeige>Lösung prüfen</button></div>
-<div class="lsg-box" style="margin-top:12px"><div class="mint pad"><p>Auge: Licht · Ohr: Schall · Nase: Duftstoffe · Haut: Druck und Berührung</p></div></div>
-</section>
-<section class="slide" data-film data-folge data-min="3">
-<p class="phase" data-ph="im">Impuls</p>
-<h1 class="k">Probiert es aus</h1>
-<span class="badge">3 Min. · alle</span>
-<div class="bf" role="img" aria-label="Großes Kreuz links, schwarzer Punkt rechts"><span class="kreuz">+</span><span class="punkt"></span></div>
-<p class="lead s">Schließt das linke Auge. Schaut mit dem rechten Auge nur auf das Kreuz. Geht langsam näher an die Wand.</p>
-</section>
-<section class="slide" data-min="2">
-<p class="phase" data-ph="im">Fragenentwicklung</p>
-<h1 class="k">Welche Fragen stellen sich euch?</h1>
-<span class="badge">2 Min. · Plenum</span>
-<div data-fragenfeld data-impulse="Was ist passiert?|Wer hat es auch erlebt?|Warum merken wir das im Alltag nicht?|Was wollt ihr über eure Sinne herausfinden?"></div>
-</section>
-<section class="slide">
-<p class="phase" data-ph="er">Überblick</p>
-<h1 class="k">Drei Stationen</h1>
-<div class="stat">
- <div><b>A Blinder Fleck</b><p>Messung: Abstand Auge–Karte, bei dem der Punkt verschwindet.</p><p><b style="display:inline;font-size:19px">Kontrolle:</b> beide Augen offen.</p></div>
- <div><b>B Zwei Spitzen</b><p>Messung: kleinster Abstand, bei dem du noch zwei Spitzen spürst.</p><p><b style="display:inline;font-size:19px">Kontrolle:</b> manchmal nur eine Spitze.</p></div>
- <div><b>C Hörbereich</b><p>Messung: höchster Ton, den du sicher hörst.</p><p><b style="display:inline;font-size:19px">Kontrolle:</b> manchmal kein Ton.</p></div>
+<body class="pr-body pr-bio" data-speicher="praes-b9-ns-sinnes-stationen" data-root="../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Biologie, Klasse 9, Nervensystem</span></p><h1>Sinnes&shy;leistungen</h1><p class="pr-lead">Experimente mit Kontrolle, Pflichtexperiment</p></div><figure class="pr-titel-foto"><img src="../../bilder/augenhintergrund.webp" width="900" height="900" alt="Foto der Netzhaut: orangerote Fläche mit Adern. Links ein heller Fleck, dort verlässt der Sehnerv das Auge." loading="lazy" decoding="async"><figcaption>Blick auf die Netzhaut im Auge. Foto: Mikael Häggström, CC0, <a href="https://commons.wikimedia.org/wiki/File:Fundus_photograph_of_normal_left_eye.jpg" rel="noopener">Wikimedia Commons</a></figcaption></figure></section>
+<section class="pr-folie" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, still, ins Heft</span></p><h2>Sinnesorgan und Reizart</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Ergänze</b> die Tabelle in deinem Heft.</span></p><table class="pr-tab" style="max-width:700px;font-size:24px"><thead><tr><th>Sinnesorgan</th><th>Reizart</th></tr></thead><tbody><tr><td>Auge</td><td>…</td></tr><tr><td>…</td><td>Schall</td></tr><tr><td>Nase</td><td>…</td></tr><tr><td>…</td><td>Druck und Berührung</td></tr></tbody></table><p class="pr-tipp">Du arbeitest allein und leise. Du darfst dir die Aufgabe vorlesen lassen.</p><details class="pr-loesung"><summary>Lösung prüfen</summary><p>Auge: Licht. Ohr: Schall. Nase: Duftstoffe. Haut: Druck und Berührung.</p></details></section>
+<section class="pr-folie" aria-label="Impuls"><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle stehen auf</span></p><h2>Probiert es aus</h2><div class="st-fleck" role="img" aria-label="Großes Kreuz links, schwarzer Punkt rechts"><svg class="st-kreuz" viewBox="0 0 92 92" aria-hidden="true"><path d="M46 4 V88 M4 46 H88" stroke="#111" stroke-width="16"/></svg><span class="st-punkt"></span></div><p class="pr-gross">Schließt das linke Auge. Schaut mit dem rechten Auge nur auf das Kreuz. Geht langsam näher an die Wand.</p></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was ist passiert?|Wer hat es auch erlebt?|Warum merken wir das im Alltag nicht?|Was wollt ihr über eure Sinne herausfinden?">Was ist passiert?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie" aria-label="Überblick"><p class="pr-phase"><span>Überblick</span><span class="pr-form">alle</span></p><h2>Drei Stationen</h2><div class="st-drei"><div><img src="../../bilder/augenhintergrund.webp" width="900" height="900" alt="Netzhaut mit hellem Fleck" loading="lazy" decoding="async"><h3>A Blinder Fleck</h3><p>Messung: Abstand Auge und Karte, bei dem der Punkt verschwindet.</p><p><b>Kontrolle:</b> beide Augen offen.</p></div><div><svg class="pr-grafik" viewBox="0 0 360 150" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Zwei Zirkelspitzen berühren die Haut eines Fingers."><rect width="360" height="150" style="fill:#F7F3EA"/><path d="M0 104 Q90 88 180 92 Q290 96 360 86 V150 H0Z" style="fill:#E5AE8E;stroke:#9B6044;stroke-width:2"/><g style="fill:none;stroke:#C98A6A;stroke-width:1.6"><path d="M10 118 Q100 100 190 106 T360 100 M10 131 Q110 112 200 119 T360 113 M20 144 Q120 125 210 132 T360 127"/></g><g style="stroke:#54605C;stroke-width:1.5"><path d="M176 -10 L140 66 L146 91 L153 70 L190 -6Z" style="fill:#C9D0CC"/><path d="M190 -10 L224 66 L219 91 L211 70 L176 -6Z" style="fill:#AEB8B3"/><path d="M140 66 L146 91 L153 70Z M224 66 L219 91 L211 70Z" style="fill:#2E3936"/></g></svg><h3>B Zwei Spitzen</h3><p>Messung: kleinster Abstand, bei dem du noch zwei Spitzen spürst.</p><p><b>Kontrolle:</b> manchmal nur eine Spitze.</p></div><div><img src="../../bilder/cochlea.webp" width="900" height="900" alt="Hörschnecke im Mikroskop" loading="lazy" decoding="async"><h3>C Hörbereich</h3><p>Messung: höchster Ton, den du sicher hörst.</p><p><b>Kontrolle:</b> manchmal kein Ton.</p></div></div><div class="pr-halb"><p style="margin:0;font-size:23px"><b>Rollen:</b> Versuchsperson, Messperson, Protokoll. Wechselt nach jeder Versuchsperson.</p><p style="margin:0;font-size:23px">Zufallsplan, Hörtest und Gruppenwert: <a href="../stationen/" target="_blank" rel="noopener">Sinnes-Stationen öffnen</a></p></div><p class="pr-nachweis">A: Foto: Mikael Häggström, CC0, <a href="https://commons.wikimedia.org/wiki/File:Fundus_photograph_of_normal_left_eye.jpg" rel="noopener">Wikimedia Commons</a>. C: Foto: eLife, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:Cochlea_showing_hair_cells_(18598699365).jpg" rel="noopener">Wikimedia Commons</a>. B: eigene Zeichnung.</p></section>
+<section class="pr-folie" aria-label="Erarbeitung 1"><p class="pr-phase"><span>Erarbeitung I</span><button type="button" class="pr-zeit" data-min="10" aria-label="10 Minuten. Antippen startet die Uhr.">10 Min.</button><span class="pr-form">zu viert, Planungsbogen</span></p><h2>Plant euer Experiment</h2><div class="pr-qr-raster"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Formuliere</b> eine Hypothese für eure Station. ●○○: Kreuze eine Vermutung an.<span class="pr-niveau">●●○</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Erkläre</b>, wozu die Kontrolle auf der Stationskarte dient.<span class="pr-niveau">●●○</span></span></p><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Beurteile</b>, ob die Kontrolle reicht, um Raten zu erkennen. Plane eine Verbesserung.<span class="pr-niveau">●●●</span></span></p><p class="pr-auftrag"><span class="pr-nr">4</span><span><b>Verteilt</b> die Rollen: Versuchsperson, Messperson, Protokoll.</span></p><p class="pr-hilfe">Ich vermute: Je …, desto …<br>Die Kontrolle zeigt, ob …</p><p class="pr-wort"><span>Hy-po-the-se</span><span>Kon-trol-le</span><span>Mess-wert</span><span>Ver-suchs-per-son</span></p></div><div class="pr-qr-block"><div class="pr-qr" data-qr="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/sinnes-stationen/stationen/" role="img" aria-label="QR-Code: Sinnes-Stationen"></div><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/sinnes-stationen/stationen/" target="_blank" rel="noopener">Sinnes-Stationen</a></div></div></section>
+<section class="pr-folie" aria-label="Erarbeitung 2"><p class="pr-phase"><span>Erarbeitung II</span><button type="button" class="pr-zeit" data-min="18" aria-label="18 Minuten. Antippen startet die Uhr.">18 Min.</button><span class="pr-form">zu viert</span></p><h2>Messt mit Kontrolle</h2><div class="pr-qr-raster"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Führe</b> das Experiment mit 2 Versuchspersonen <b>durch</b>. Trage jeden Wert ein, auch die Kontrolle.<span class="pr-niveau">●○○</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Berechne</b> den Mittelwert eurer Gruppe.<span class="pr-niveau">●●○</span></span></p><p class="pr-hilfe"><b>Sicherheit:</b> Zirkelspitzen nur leicht aufsetzen, nie ins Gesicht. Hörtest immer leise beginnen. Bei Unwohlsein aufhören.</p></div><div class="pr-qr-block"><div class="pr-qr" data-qr="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/sinnes-stationen/stationen/" role="img" aria-label="QR-Code: Sinnes-Stationen"></div><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/sinnes-stationen/stationen/" target="_blank" rel="noopener">Sinnes-Stationen</a></div></div></section>
+<section class="pr-folie" aria-label="Sicherung"><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="5" aria-label="5 Minuten. Antippen startet die Uhr.">5 Min.</button><span class="pr-form">Gruppe</span></p><h2>Unsere Klassentabelle</h2><div class="st-sammeln"><div><p class="pr-auftrag pr-klein"><span class="pr-nr">1</span><span><b>Sende</b> euren Gruppenwert: Portalseite, Abschnitt „Gruppenwert senden“. Haltet den QR-Code vor die Kamera.</span></p><div class="pr-qr-block"><div class="pr-qr" data-qr="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/sinnes-stationen/stationen/#senden" role="img" aria-label="QR-Code: Gruppenwert senden"></div><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/sinnes-stationen/stationen/#senden" target="_blank" rel="noopener">Gruppenwert senden</a></div><p class="pr-tipp">Ohne Gerät: Ruft euren Wert.</p></div><div data-qr-sammeln data-key="lp-sinnes-stationen-tabelle" data-namen="A=Blinder Fleck|B=Zwei Spitzen|C=Hörbereich"></div></div></section>
+<section class="pr-folie" aria-label="Reflexion"><p class="pr-phase"><span>Reflexion</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">alle</span></p><h2>Blitzlicht</h2><p class="pr-leitfrage" data-leitfrage>Hier steht eure Frage aus dem Anfang der Stunde.</p><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Nenne</b> ein Ergebnis, das dich überrascht hat, und ein Problem beim Messen.</span></p><p class="pr-tipp">Danach: Material aufräumen. Planungsbogen in die Gruppenmappe.</p><p class="pr-tipp">Hausaufgabe, freiwillig: Miss die Zweipunktschwelle an deinem Handrücken mit zwei Zahnstochern.</p></section>
 </div>
-<div class="split" style="grid-template-columns:1.6fr 1fr;align-items:center">
-<div>
-<p class="lead s" style="margin:0">Rollen: Versuchsperson · Messperson · Protokoll. Wechselt nach jeder Versuchsperson.</p>
-<p class="tip" style="margin-top:10px">Zufallsplan, Hörtest und Gruppenwert: Portalseite „Sinnes-Stationen“.</p>
-<a class="b" style="display:inline-block;margin-top:12px" href="../stationen/" target="_blank" rel="noopener">Sinnes-Stationen öffnen</a>
-</div>
-<div style="text-align:center"><div class="qrbox" data-qr="../stationen/" role="img" aria-label="QR-Code zur Portalseite Sinnes-Stationen"></div></div>
-</div>
-</section>
-<section class="slide" data-min="10">
-<p class="phase" data-ph="er">Erarbeitung I · Planung</p>
-<h1 class="k">Plant euer Experiment</h1>
-<span class="badge">10 Min. · 4er-Gruppe · Planungsbogen</span>
-<p class="task"><span class="snr">1</span><span><b>Formuliere</b> eine Hypothese für eure Station. ●○○: Kreuze eine Vermutung an.</span><i class="lvl">●●○</i></p>
-<p class="task"><span class="snr">2</span><span><b>Erkläre</b>, wozu die Kontrolle auf der Stationskarte dient.</span><i class="lvl">●●○</i></p>
-<p class="task"><span class="snr">3</span><span><b>Beurteile</b>, ob die Kontrolle reicht, um Raten zu erkennen. Plane eine Verbesserung.</span><i class="lvl">●●●</i></p>
-<p class="task"><span class="snr">4</span><span><b>Verteilt</b> die Rollen: Versuchsperson, Messperson, Protokoll.</span></p>
-<div class="shilfe" style="font-size:21px">Satzbausteine: Ich vermute: Je …, desto … · Die Kontrolle zeigt, ob …</div>
-<div class="wort"><span>Hy-po-the-se</span><span>Kon-trol-le</span><span>Mess-wert</span><span>Ver-suchs-per-son</span></div>
-</section>
-<section class="slide" data-min="18">
-<p class="phase" data-ph="er">Erarbeitung II · Durchführung</p>
-<h1 class="k">Messt mit Kontrolle</h1>
-<span class="badge">18 Min. · 4er-Gruppe</span>
-<p class="task big"><span class="snr">1</span><span><b>Führe</b> das Experiment mit 2 Versuchspersonen <b>durch</b>. Trage jeden Wert ein, auch die Kontrolle.</span><i class="lvl">●○○</i></p>
-<p class="task"><span class="snr">2</span><span><b>Berechne</b> den Mittelwert eurer Gruppe.</span><i class="lvl">●●○</i></p>
-<div class="shilfe" style="font-size:21px"><b>Sicherheit:</b> Zirkelspitzen nur leicht aufsetzen, nie ins Gesicht. Hörtest immer leise beginnen. Bei Unwohlsein aufhören.</div>
-</section>
-<section class="slide" data-min="5">
-<p class="phase" data-ph="si">Sicherung</p>
-<h1 class="k">Unsere Klassentabelle</h1>
-<span class="badge">5 Min. · Gruppe</span>
-<div class="split" style="grid-template-columns:1fr 1.7fr;gap:28px">
-<div>
-<p class="task"><span class="snr">1</span><span><b>Sende</b> euren Gruppenwert: Portalseite, Abschnitt „Gruppenwert senden“. Haltet den QR-Code vor die Kamera.</span></p>
-<div style="text-align:center;margin:8px 0"><div class="qrbox klein" data-qr="../stationen/#senden" role="img" aria-label="QR-Code: Gruppenwert senden"></div></div>
-<p class="tip">Ohne Gerät: Ruft euren Wert.</p>
-</div>
-<div data-qr-sammeln data-key="lp-sinnes-stationen-tabelle" data-namen="A=Blinder Fleck|B=Zwei Spitzen|C=Hörbereich"></div>
-</div>
-</section>
-<section class="slide" data-min="4">
-<p class="phase" data-ph="re">Reflexion</p>
-<h1 class="k">Blitzlicht</h1>
-<span class="badge">4 Min. · Plenum</span>
-<div class="mint pad"><p class="lf" data-leitfrage></p></div>
-<p class="task big"><span class="snr">1</span><span><b>Nenne</b> ein Ergebnis, das dich überrascht hat, und ein Problem beim Messen.</span></p>
-<p class="tip">Danach: Material aufräumen. Planungsbogen in die Gruppenmappe.</p>
-<p class="tip" style="margin-top:12px">Hausaufgabe (freiwillig): Miss die Zweipunktschwelle an deinem Handrücken mit zwei Zahnstochern.</p>
-</section>
-<div id="nummer"></div>
-<div id="nav"><i></i></div>
-<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
-</div>
-</div>
-
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../assets/garden/praes.js" defer></script>
+<script src="../../../../../assets/js/messen.js" defer></script>
 <script type="application/json" id="lp-spiel-daten">
 {
  "titel": "Sinnesleistungen: Experimente mit Kontrolle",
@@ -151,21 +67,7 @@
  "spiele": ["memory", "quiz", "zuordnen"]
 }
 </script>
-<script src="../../../../../assets/js/qrcode.js"></script>
-<script>
-(function () {
-  if (typeof qrcode !== "function" || !/^https?:/.test(location.protocol)) return;
-  [].forEach.call(document.querySelectorAll("[data-qr]"), function (ziel) {
-    try {
-      var url = new URL(ziel.getAttribute("data-qr"), location.href).href, q = qrcode(0, "M"); q.addData(url); q.make();
-      ziel.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
-    } catch (e) { /* ohne QR-Code bleibt der Knopf */ }
-  });
-})();
-</script>
-<script src="../../../../../assets/js/stunde.js" defer></script>
-<script src="../../../../../assets/js/impulsfilm.js" defer></script>
-<script src="../../../../../assets/js/messen.js" defer></script>
-<script src="../../../../../assets/js/praesentation.js" defer></script>
+<script src="../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../assets/garden/praes-extra.js" defer></script>
 </body>
 </html>

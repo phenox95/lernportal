@@ -1,0 +1,50 @@
+<script>
+(function () {
+  var ziel = document.getElementById("ktab"); if (!ziel) return;
+  var text = ""; try { text = localStorage.getItem("lp-sinnes-stationen-tabelle") || ""; } catch (e) { /* ohne Speicher */ }
+  var zeilen = text.split(/\n/).map(function (z) { return z.replace(/^\s*-\s*/, "").trim(); }).filter(Boolean);
+  if (!zeilen.length) return;
+  var titel = { A: "A Blinder Fleck (cm)", B: "B Zwei Spitzen (mm)", C: "C Hörbereich (Hz)" }, gruppen = { A: [], B: [], C: [] };
+  zeilen.forEach(function (z) { var m = z.match(/^(.*?)[\s:·-]*\b([ABC])\s*:\s*(.+)$/); if (m) gruppen[m[2]].push([m[1].replace(/[\s:·-]+$/, "") || "Gruppe", m[3]]); });
+  ziel.textContent = "";
+  ["A", "B", "C"].forEach(function (st) {
+    if (!gruppen[st].length) return;
+    var h = document.createElement("h3"); h.textContent = titel[st]; ziel.appendChild(h);
+    var t = document.createElement("table"); t.className = "pr-tab";
+    gruppen[st].forEach(function (g) { var tr = t.insertRow(); tr.insertCell().textContent = g[0]; tr.insertCell().textContent = g[1]; });
+    ziel.appendChild(t);
+  });
+})();
+</script>
+<script>
+/* Regler Zwei Spitzen: Felder mit Durchmesser D (mm) liegen nebeneinander, eine Feldmitte in der Bildmitte.
+   Zwei Spitzen im Abstand a liegen in verschiedenen Feldern, sobald a >= D. Skala 12 px je mm. */
+(function () {
+  var box = document.querySelector("[data-zweipunkt]"); if (!box) return;
+  var NS = "http://www.w3.org/2000/svg", PX = 12, MX = 320, Y = 70;
+  var r = box.querySelector("#zp-a"), aus = box.querySelector("#zp-aus"), erg = box.querySelector("#zp-erg"), bild = box.querySelector(".zp-bild");
+  var felder = box.querySelector(".zp-felder"), spitzen = box.querySelector(".zp-spitzen"), stellen = [].slice.call(box.querySelectorAll("[data-d]"));
+  var D = 2, ort = "Fingerkuppe";
+  function k(x) { return String(x).replace(".", ","); }
+  function sv(t, at) { var e = document.createElementNS(NS, t); for (var n in at) e.setAttribute(n, at[n]); return e; }
+  function setzen() {
+    var a = +r.value, rad = D * PX / 2, links = MX - a * PX / 2, rechts = MX + a * PX / 2;
+    function feld(x) { return Math.round((x - MX) / (D * PX)); }
+    var fl = feld(links), fr = feld(rechts), zwei = fl !== fr;
+    aus.textContent = k(a) + " mm";
+    felder.textContent = ""; spitzen.textContent = "";
+    var n = Math.ceil(MX / (D * PX)) + 1;
+    for (var i = -n; i <= n; i++) {
+      var cx = MX + i * D * PX;
+      felder.appendChild(sv("rect", { x: cx - rad + 1, y: Y - 20, width: Math.max(2 * rad - 2, 2), height: 40, rx: Math.min(6, rad), "class": "zp-feld" + (i === fl || i === fr ? " an" : "") }));
+      felder.appendChild(sv("circle", { cx: cx, cy: Y, r: 3, "class": "zp-zelle" }));
+    }
+    [links, rechts].forEach(function (x) { spitzen.appendChild(sv("path", { d: "M" + x + " " + (Y - 22) + " l-8 -46 h16 z" })); });
+    erg.textContent = zwei ? "2 Felder getroffen: Du spürst 2 Spitzen." : "1 Feld getroffen: Du spürst 1 Spitze.";
+    bild.setAttribute("aria-label", "Modell der Haut, " + ort + ", Abstand " + k(a) + " Millimeter. Felder der Tastsinneszellen mit " + D + " Millimetern Breite. " + erg.textContent);
+  }
+  r.addEventListener("input", setzen);
+  stellen.forEach(function (b) { b.addEventListener("click", function () { D = +b.getAttribute("data-d"); ort = b.textContent; stellen.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); setzen(); }); });
+  setzen();
+})();
+</script>

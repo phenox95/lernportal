@@ -1,118 +1,50 @@
-<!doctype html>
-<!-- Gestaltung nach dem Skill "unslop" von Damir Sokolovsky (@heydamir), CC BY 4.0, https://github.com/heydamir/unslop -->
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../../../assets/favicon/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../../../../assets/favicon/apple-touch-icon.png">
-<title>Kniesehnenreflex und Reaktionszeit</title>
-<meta name="description" content="Biologie Klasse 9, Themenfeld 3.6, Nr. 10 Teil 1: Kniesehnenreflex und Reaktionszeit. Fall Herr K. mit einer Zeichnung von 1886, Lernmodul zum Reflexbogen, Vergleich mit dem Linealfangen, Exit-Ticket.">
-<link rel="stylesheet" href="../../../../../assets/css/material.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation-design.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation.css">
-<link rel="stylesheet" href="../../../../../assets/css/stunde.css">
-<link rel="stylesheet" href="../../../../../assets/css/schlicht.css">
-<script src="../../../../../assets/js/prefs.js"></script>
-<script src="../../../../../assets/js/material.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reflex und Reaktion (Bio 9)</title>
+<meta name="description" content="Präsentation Biologie Klasse 9: Kniesehnenreflex und Reaktionszeit im Vergleich.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-lernen.css">
+<script src="../../../../../assets/garden/garden.js"></script>
 <style>
-.qrbox{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px;display:inline-block}
-.qrbox svg{display:block;width:200px;height:200px}
+.pr-titel-foto img { object-position: 92% 50%; }
+.rf-raster { display: grid; grid-template-columns: 480px minmax(0, 1fr); grid-gap: 48px; -webkit-align-items: center; align-items: center; }
+.rf-raster img { display: block; width: 100%; height: auto; background: #fff; }
+.rf-balken { margin: 0 0 22px; }
+.rf-balken div { height: 46px; margin: 4px 0 14px; background: var(--color-accent); }
+.rf-balken .kurz { width: 15%; background: #A8452E; }
+.rf-balken span { font-size: 24px; }
+.rf-balken b { font-size: 28px; }
 </style>
 </head>
-<body class="lp-pres schlicht" data-root="../../../../../" data-title="Kniesehnenreflex und Reaktionszeit" data-subject="Biologie" data-grade="Klasse 9">
-<noscript><p style="padding:1rem;font-size:1rem;background:#fff">Diese Präsentation braucht JavaScript. Bitte aktiviere es im Browser.</p></noscript>
-<div id="buehne">
-<div id="stage">
-<section class="slide" data-min="3">
-<p class="phase" data-ph="dn">Do Now</p>
-<h1 class="k">Do Now</h1>
-<p class="task big"><span class="snr">1</span><span><b>Ordne</b> die Stationen beim Reflex an der heißen Herdplatte. Schreibe sie in der richtigen Reihenfolge ins Heft:</span></p>
-<div class="wort" style="margin-left:44px"><span>Muskel</span><span>Rückenmark</span><span>sensorischer Nerv</span><span>Sinneszellen in der Haut</span><span>motorischer Nerv</span></div>
-<p class="tip" style="margin:22px 0 0 44px">sen-so-ri-scher Nerv, mo-to-ri-scher Nerv, Rü-cken-mark</p>
-<div style="margin:26px 0 0 44px"><button class="b sec" data-zeige>Lösung zeigen</button></div>
-<div class="lsg-box" style="margin:18px 0 0 44px"><p style="font-size:30px;margin:0">Sinneszellen in der Haut, sensorischer Nerv, Rückenmark, motorischer Nerv, Muskel</p></div>
-<span class="badge">Allein ins Heft, 3 Minuten</span>
-</section>
-
-<section class="slide" data-film data-folge data-min="3">
-<p class="phase" data-ph="im">Impuls</p>
-<div class="split" style="grid-template-columns:600px 1fr;gap:60px;align-items:center;margin-top:10px">
-<figure class="abb">
-<img src="bilder/kniesehnenreflex-gowers-1886.webp" width="800" height="737" alt="Zeichnung von 1886: Ein Mann sitzt mit übergeschlagenem Bein. Ein Arzt klopft unter seine Kniescheibe. Eine gepunktete Linie zeigt, wie der Unterschenkel nach vorn schnellt.">
-<span class="quelle">W. R. Gowers, Lehrbuch für Ärzte, 1886. Gemeinfrei (Wikimedia Commons).</span>
-</figure>
-<div class="fall">
-<p>Der Arzt klopft unter die Kniescheibe von Herrn K.</p>
-<p>Das Bein zuckt nicht.</p>
-<p>Herr K. kann sein Bein aber ganz normal strecken.</p>
+<body class="pr-body pr-bio" data-speicher="praes-b9-ns-reflex-stunde" data-root="../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Biologie, Klasse 9, Nervensystem</span></p><h1>Reflex und Reaktion</h1><p class="pr-lead">Themenfeld 3.6</p></div><figure class="pr-titel-foto"><img src="../../bilder/reflexhammer.webp" width="1200" height="534" alt="Ein Reflexhammer mit rotem, dreieckigem Kopf." loading="lazy" decoding="async"><figcaption>Reflexhammer. Foto: Samir, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Reflex_hammer.jpg" rel="noopener">Wikimedia Commons</a></figcaption></figure></section>
+<section class="pr-folie" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, still, ins Heft</span></p><h2>Die heiße Herdplatte</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Ordne</b> die Stationen beim Reflex an der heißen Herdplatte. Schreibe sie in der richtigen Reihenfolge ins Heft.</span></p><p class="pr-wort"><span>Mus-kel</span><span>Rü-cken-mark</span><span>sen-so-ri-scher Nerv</span><span>Sin-nes-zel-len in der Haut</span><span>mo-to-ri-scher Nerv</span></p><p class="pr-tipp">Du arbeitest allein und leise. Du darfst dir die Aufgabe vorlesen lassen.</p><details class="pr-loesung"><summary>Lösung prüfen</summary><p>Sinneszellen in der Haut → sensorischer Nerv → Rückenmark → motorischer Nerv → Muskel</p></details></section>
+<section class="pr-folie pr-dunkel" aria-label="Impuls"><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle, erst still schauen</span></p><h2>Beim Arzt</h2><div class="rf-raster"><div><img src="bilder/kniesehnenreflex-gowers-1886.webp" width="800" height="737" alt="Zeichnung von 1886: Ein Mann sitzt mit übergeschlagenem Bein. Ein Arzt klopft unter seine Kniescheibe. Eine gepunktete Linie zeigt, wie der Unterschenkel nach vorn schnellt." loading="lazy" decoding="async"></div><div><p class="pr-gross">Der Arzt klopft unter die Kniescheibe von Herrn K.</p><p class="pr-gross pr-sonne"><b>Das Bein zuckt nicht.</b></p><p class="pr-gross">Herr K. kann sein Bein aber ganz normal strecken.</p><p class="pr-tipp">Die gepunktete Linie zeigt, was sonst passiert.</p></div></div><p class="pr-nachweis">Zeichnung: W. R. Gowers, Lehrbuch für Ärzte, 1886. Gemeinfrei, Wikimedia Commons.</p></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was überrascht euch?|Was wollt ihr über Herrn K. herausfinden?">Was überrascht euch?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie" aria-label="Erarbeitung"><p class="pr-phase"><span>Erarbeitung</span><button type="button" class="pr-zeit" data-min="15" aria-label="15 Minuten. Antippen startet die Uhr.">15 Min.</button><span class="pr-form">zu zweit</span></p><h2>Der Weg des Signals beim Klopfen</h2><p class="pr-unsere">Unsere Frage: <b data-leitfrage></b></p><div class="pr-qr-raster"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Führt</b> den Kniesehnenreflex zu zweit durch.<span class="pr-niveau">●○○</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Ordne</b> die Stationen im Lernmodul (Aufgabe 1).<span class="pr-niveau">●○○</span></span></p><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Erkläre</b>, warum man das Bein kaum festhalten kann.<span class="pr-niveau">●●○</span></span></p><p class="pr-auftrag"><span class="pr-nr">4</span><span><b>Erkläre</b>, was bei Herrn K. gestört sein kann.<span class="pr-niveau">●●●</span></span></p></div><div class="pr-qr-block"><div class="pr-qr" data-qr="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/kniereflex/" role="img" aria-label="QR-Code: Lernmodul im Portal"></div><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/kniereflex/" target="_blank" rel="noopener">Lernmodul im Portal</a></div></div></section>
+<section class="pr-folie" aria-label="Vergleich"><p class="pr-phase"><span>Vergleich</span><button type="button" class="pr-zeit" data-min="8" aria-label="8 Minuten. Antippen startet die Uhr.">8 Min.</button><span class="pr-form">zu dritt, ins Heft</span></p><h2>Zwei Zeiten</h2><div class="rf-balken"><span>Linealfangen (Nr. 1): <b>etwa 0,2 Sekunden</b></span><div></div><span>Kniesehnenreflex: <b>etwa 0,03 Sekunden</b></span><div class="kurz"></div></div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Berechne</b>, wie viel Mal schneller der Reflex ist.<span class="pr-niveau">●○○</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Erkläre</b> den Unterschied mit dem Weg des Signals.<span class="pr-niveau">●●○</span></span></p><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Beurteile</b>: „Beim Linealfangen entscheide ich, ob ich zugreife.“<span class="pr-niveau">●●●</span></span></p><p class="pr-hilfe">Beim Reflex wird das Signal im … umgeschaltet.</p></section>
+<section class="pr-folie" aria-label="Sicherung" data-aufbau data-einfach><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="5" aria-label="5 Minuten. Antippen startet die Uhr.">5 Min.</button><span class="pr-form">alle, ins Heft</span></p><h2>Reflex und Reaktion</h2><table class="pr-tab" style="font-size:27px"><thead><tr><th style="width:22%"></th><th>Reflex</th><th>Reaktion</th></tr></thead><tbody><tr><td>Weg</td><td><span class="pr-s" data-s="1">im Rückenmark umgeschaltet, ohne Gehirn</span></td><td><span class="pr-s" data-s="2">bis ins Gehirn und zurück</span></td></tr><tr><td>Dauer</td><td><span class="pr-s" data-s="3">etwa 0,03 Sekunden</span></td><td><span class="pr-s" data-s="4">etwa 0,2 Sekunden</span></td></tr><tr><td>beeinflussbar?</td><td><span class="pr-s" data-s="5">nein, immer gleich</span></td><td><span class="pr-s" data-s="6">ja, durch Übung oder Ablenkung</span></td></tr></tbody></table></section>
+<section class="pr-folie" aria-label="Reflexion"><p class="pr-phase"><span>Reflexion</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">allein, Zettel</span></p><h2>Exit-Ticket</h2><div class="pr-bild-raster"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span>Frau M. ist das Rückenmark in Höhe der Brust verletzt. Sie kann ihre Beine nicht mehr bewegen. Beim Klopfen zuckt ihr Bein trotzdem. <b>Erkläre</b>, warum.<span class="pr-niveau">●●○</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Notiere</b>: Was könnte deine Reaktionszeit beim Linealfangen länger machen?<span class="pr-niveau">●○○</span></span></p></div><figure class="pr-foto" style="width:340px;margin-left:auto"><svg class="pr-grafik" viewBox="60 0 800 1180" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Umriss eines Menschen mit Nervensystem. Zwei rote Striche zeigen eine Verletzung des Rückenmarks in Höhe der Brust."><image xlink:href="../../bilder/nervensystem.webp" href="../../bilder/nervensystem.webp" x="0" y="0" width="904" height="1504"/><path d="M404 548 L508 520 M404 584 L508 556" style="stroke:#C2331C;stroke-width:16;stroke-linecap:round"/><path class="strich " d="M690 346 L510 540"/><circle cx="510" cy="540" r="5"/><text class="fett " x="700" y="330" text-anchor="middle" style="font-size:58px">Verletzung</text></svg><figcaption>Grafik: OpenStax, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:1201_Overview_of_Nervous_System.jpg" rel="noopener">Wikimedia Commons</a>, Verletzung ergänzt</figcaption></figure></div></section>
 </div>
-</div>
-</section>
-
-<section class="slide" data-min="2">
-<p class="phase" data-ph="im">Fragenentwicklung</p>
-<h1 class="k">Eure Frage</h1>
-<div data-fragenfeld data-impulse="Was überrascht euch?|Was wollt ihr über Herrn K. herausfinden?"></div>
-</section>
-
-<section class="slide" data-min="15">
-<p class="phase" data-ph="er">Erarbeitung</p>
-<h1 class="k">Der Weg des Signals beim Klopfen</h1>
-<p class="unsere-frage">Unsere Frage: <b data-leitfrage></b></p>
-<div class="split" style="grid-template-columns:1fr 200px;gap:40px;align-items:start">
-<div>
-<p class="task"><span class="snr">1</span><span><b>Führt</b> den Kniesehnenreflex zu zweit durch.</span><i class="lvl">●○○</i></p>
-<p class="task"><span class="snr">2</span><span><b>Ordne</b> die Stationen im Lernmodul (Aufgabe 1).</span><i class="lvl">●○○</i></p>
-<p class="task"><span class="snr">3</span><span><b>Erkläre</b>, warum man das Bein kaum festhalten kann.</span><i class="lvl">●●○</i></p>
-<p class="task"><span class="snr">4</span><span><b>Erkläre</b>, was bei Herrn K. gestört sein kann.</span><i class="lvl">●●●</i></p>
-</div>
-<div class="qrbox" data-qr="../../kniereflex/" role="img" aria-label="QR-Code: Lernmodul Kniesehnenreflex"></div>
-</div>
-<!-- Buchverweis ergänzen, sobald die Seite feststeht: "Reflexbogen im Buch auf S. …" -->
-<span class="badge">Zu zweit, 15 Minuten</span>
-</section>
-
-<section class="slide" data-min="8">
-<p class="phase" data-ph="er">Vergleich</p>
-<h1 class="k">Reflex und Reaktion</h1>
-<p class="fall" style="font-size:30px;margin:0 0 30px">Linealfangen (Nr. 1): etwa 0,2 Sekunden.<br>Kniesehnenreflex: etwa 0,03 Sekunden.</p>
-<p class="task"><span class="snr">1</span><span><b>Berechne</b>, wie viel Mal schneller der Reflex ist.</span><i class="lvl">●○○</i></p>
-<p class="task"><span class="snr">2</span><span><b>Erkläre</b> den Unterschied mit dem Weg des Signals.</span><i class="lvl">●●○</i></p>
-<p class="task"><span class="snr">3</span><span><b>Beurteile</b>: „Beim Linealfangen entscheide ich, ob ich zugreife.“</span><i class="lvl">●●●</i></p>
-<span class="badge">Zu dritt ins Heft, 8 Minuten. Hilfe: Beim Reflex wird das Signal im … umgeschaltet.</span>
-</section>
-
-<section class="slide" data-min="5">
-<p class="phase" data-ph="si">Sicherung</p>
-<h1 class="k">Reflex und Reaktion</h1>
-<table class="tab">
-<thead><tr><th>&nbsp;</th><th>Reflex</th><th>Reaktion</th></tr></thead>
-<tbody>
-<tr><td>Weg</td><td class="lsg"><span>im Rückenmark umgeschaltet, ohne Gehirn</span></td><td class="lsg"><span>bis ins Gehirn und zurück</span></td></tr>
-<tr><td>Dauer</td><td class="lsg"><span>etwa 0,03 Sekunden</span></td><td class="lsg"><span>etwa 0,2 Sekunden</span></td></tr>
-<tr><td>beeinflussbar?</td><td class="lsg"><span>nein, immer gleich</span></td><td class="lsg"><span>ja, durch Übung oder Ablenkung</span></td></tr>
-</tbody>
-</table>
-<div style="margin-top:24px"><button class="b sec" data-zeige>Lösung zeigen</button></div>
-<span class="badge">Ins Heft übernehmen, 5 Minuten</span>
-</section>
-
-<section class="slide" data-min="4">
-<p class="phase" data-ph="re">Exit-Ticket</p>
-<h1 class="k">Exit-Ticket</h1>
-<p class="task"><span class="snr">1</span><span>Frau M. ist das Rückenmark in Höhe der Brust verletzt. Sie kann ihre Beine nicht mehr bewegen. Beim Klopfen zuckt ihr Bein trotzdem. <b>Erkläre</b>, warum.</span><i class="lvl">●●○</i></p>
-<p class="task"><span class="snr">2</span><span><b>Notiere</b>: Was könnte deine Reaktionszeit beim Linealfangen länger machen?</span><i class="lvl">●○○</i></p>
-<span class="badge">Allein auf den Zettel, 4 Minuten</span>
-</section>
-<div id="nummer"></div>
-<div id="nav"><i></i></div>
-<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
-</div>
-</div>
-
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../assets/garden/praes.js" defer></script>
 <script type="application/json" id="lp-spiel-daten">
 {
  "titel": "Kniesehnenreflex und Reaktionszeit",
@@ -130,20 +62,7 @@
  "spiele": ["memory", "quiz", "zuordnen"]
 }
 </script>
-<script src="../../../../../assets/js/qrcode.js"></script>
-<script>
-(function () {
-  if (typeof qrcode !== "function" || !/^https?:/.test(location.protocol)) return;
-  [].forEach.call(document.querySelectorAll("[data-qr]"), function (ziel) {
-    try {
-      var url = new URL(ziel.getAttribute("data-qr"), location.href).href, q = qrcode(0, "M"); q.addData(url); q.make();
-      ziel.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
-    } catch (e) { /* ohne QR-Code bleibt der Hinweis */ }
-  });
-})();
-</script>
-<script src="../../../../../assets/js/stunde.js" defer></script>
-<script src="../../../../../assets/js/impulsfilm.js" defer></script>
-<script src="../../../../../assets/js/praesentation.js" defer></script>
+<script src="../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../assets/garden/praes-extra.js" defer></script>
 </body>
 </html>

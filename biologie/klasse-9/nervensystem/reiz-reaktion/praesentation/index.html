@@ -1,235 +1,82 @@
-<!doctype html>
-<!-- Gestaltung nach dem Skill "unslop" von Damir Sokolovsky (@heydamir), CC BY 4.0, https://github.com/heydamir/unslop -->
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../../../assets/favicon/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../../../../assets/favicon/apple-touch-icon.png">
-<title>Nervensystem – Reiz und Reaktion</title>
-<meta name="description" content="Biologie Klasse 9, Themenfeld 3.6: Reiz und Reaktion. Do Now, Reaktionstest am Board, Fragenentwicklung, Lineal-Fall-Test, Reaktionszeit messen, Klassenwerte als Punktdiagramm, Reiz-Reaktions-Kette, Reaktionsweg mit Regler, Exit-Ticket.">
-<link rel="stylesheet" href="../../../../../assets/css/material.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation-design.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation.css">
-<link rel="stylesheet" href="../../../../../assets/css/stunde.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reiz und Reaktion (Bio 9)</title>
+<meta name="description" content="Präsentation Biologie Klasse 9: Reaktionszeit messen und die Kette vom Reiz zur Reaktion.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-werkzeuge.css">
 <link rel="stylesheet" href="../../../../../assets/css/messen.css">
-<script src="../../../../../assets/js/prefs.js"></script>
-<script src="../../../../../assets/js/material.js" defer></script>
+<link rel="stylesheet" href="../../../../../assets/garden/praes-lernen.css">
+<script src="../../../../../assets/garden/garden.js"></script>
 <style>
-.lineal{display:block;width:100%;max-width:250px;height:auto;margin:0 auto}
-/* Impulsfilm Lineal: Grundzustand = gefangen (Leseansicht, Druck, Bewegung reduzieren), .spielt startet den Fall (3,2 s, Zeitlupe) */
-.lineal .daumen{transform:translateX(10px)}
-.lineal .finger{transform:translateX(-10px)}
-[data-film].spielt .lin{animation:li-fall 3.2s both}
-[data-film].spielt .daumen{animation:li-daumen 3.2s both}
-[data-film].spielt .finger{animation:li-finger 3.2s both}
-[data-film].spielt .marke,[data-film].spielt .fang{animation:li-zeigen 3.2s both}
-@keyframes li-fall{0%,15.6%{transform:translateY(-216px);animation-timing-function:cubic-bezier(.33,0,.67,.33)}75%,100%{transform:none}}
-@keyframes li-daumen{0%,68%{transform:none}75%,100%{transform:translateX(10px)}}
-@keyframes li-finger{0%,68%{transform:none}75%,100%{transform:translateX(-10px)}}
-@keyframes li-zeigen{0%,76%{opacity:0}86%,100%{opacity:1}}
-.gross{font-size:64px;line-height:1.15;color:#fff;margin:0}
-.umr{width:100%;border-collapse:collapse;font-size:24px}
-.umr th,.umr td{border:1.5px solid var(--line);padding:8px 10px;text-align:center}
-.umr th{background:var(--mint);font-weight:500}
-.mess td{height:44px}
-.kette{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:stretch;margin:12px 0 18px}
-.kette .karte{padding:12px 10px;text-align:center;position:relative}
-.kette .karte p{margin:0;font-size:20px;line-height:1.3}
-.kette .karte b{display:block;font-size:21px;font-weight:500;color:var(--dk);margin-bottom:4px}
-.kette .karte+.karte::before{content:"";position:absolute;left:-10px;top:50%;width:10px;height:2px;background:var(--g)}
-.lf{font-size:30px;line-height:1.35;font-weight:500}
+/* Film Lineal, 3,2 s: Grundzustand = gefangen */
+.li-h0, .li-h1 { opacity: 0; }
+.pr-film-an .li-fall { -webkit-animation: li-fall 3.2s both; animation: li-fall 3.2s both; }
+.pr-film-an .li-h0 { -webkit-animation: li-h0 3.2s both; animation: li-h0 3.2s both; }
+.pr-film-an .li-h1 { -webkit-animation: li-h1 3.2s both; animation: li-h1 3.2s both; }
+.pr-film-an .li-h2 { -webkit-animation: li-h2 3.2s both; animation: li-h2 3.2s both; }
+.pr-film-an .li-marke, .pr-film-an .li-text { -webkit-animation: li-auf 3.2s both; animation: li-auf 3.2s both; }
+@-webkit-keyframes li-fall { 0%, 15% { -webkit-transform: translateY(-660px); -webkit-animation-timing-function: cubic-bezier(.33, 0, .67, .33); } 75%, 100% { -webkit-transform: none; } }
+@keyframes li-fall { 0%, 15% { transform: translateY(-660px); animation-timing-function: cubic-bezier(.33, 0, .67, .33); } 75%, 100% { transform: none; } }
+@-webkit-keyframes li-h0 { 0%, 69% { opacity: 1; } 69.1%, 100% { opacity: 0; } }
+@keyframes li-h0 { 0%, 69% { opacity: 1; } 69.1%, 100% { opacity: 0; } }
+@-webkit-keyframes li-h1 { 0%, 69% { opacity: 0; } 69.1%, 73% { opacity: 1; } 73.1%, 100% { opacity: 0; } }
+@keyframes li-h1 { 0%, 69% { opacity: 0; } 69.1%, 73% { opacity: 1; } 73.1%, 100% { opacity: 0; } }
+@-webkit-keyframes li-h2 { 0%, 73% { opacity: 0; } 73.1%, 100% { opacity: 1; } }
+@keyframes li-h2 { 0%, 73% { opacity: 0; } 73.1%, 100% { opacity: 1; } }
+@-webkit-keyframes li-auf { 0%, 76% { opacity: 0; } 86%, 100% { opacity: 1; } }
+@keyframes li-auf { 0%, 76% { opacity: 0; } 86%, 100% { opacity: 1; } }
+.li-raster { display: grid; grid-template-columns: 330px minmax(0, 1fr); grid-gap: 64px; -webkit-align-items: center; align-items: center; }
+.drei-auftraege { display: grid; grid-template-columns: 1fr 1fr 1.3fr; grid-gap: 24px; }
+.drei-auftraege .pr-auftrag { font-size: 22px; margin-bottom: 10px; }
+.reiz-tab td, .reiz-tab th { padding: 9px 14px; }
+@media (prefers-reduced-motion: reduce) { .li-fall, .li-h0, .li-h1, .li-h2, .li-marke, .li-text { -webkit-animation: none !important; animation: none !important; } }
 </style>
 </head>
-<body class="lp-pres" data-root="../../../../../" data-title="Nervensystem – Reiz und Reaktion" data-subject="Biologie" data-grade="Klasse 9">
-<noscript><p style="padding:1rem;font-size:1rem;background:#fff">Diese Präsentation braucht JavaScript. Bitte aktiviere es im Browser.</p></noscript>
-<div id="buehne">
-<div id="stage">
-
-<section class="slide">
-<p class="phase">Themenfeld 3.6 · Bau und Funktion des Nervensystems</p>
-<h1 class="k" style="font-size:60px;margin-top:140px">Reiz und Reaktion</h1>
-<p class="lead">Biologie · Jahrgang 9</p>
-</section>
-
-<section class="slide" data-min="3">
-<p class="phase" data-ph="dn">Do Now · Wiederholung</p>
-<h1 class="k">Der Torwart</h1>
-<span class="badge">3 Min. · allein · Heft</span>
-<p class="task big"><span class="snr">1</span><span><b>Nenne</b> drei Leistungen des Nervensystems, die wir beim Torwart gesammelt haben.</span></p>
-<div class="wort"><span>sehen</span><span>ent-schei-den</span><span>sprin-gen</span><span>Gleich-ge-wicht</span></div>
-<p class="tip" style="margin-top:20px">Du arbeitest allein und leise. Du darfst dir die Aufgabe vorlesen lassen. Danach vergleichen wir mit der Lernlandkarte.</p>
-</section>
-
-<section class="slide" data-film data-folge data-min="3">
-<p class="phase" data-ph="im">Impuls</p>
-<h1 class="k">Wie schnell bist du?</h1>
-<span class="badge">3 Min. · nacheinander am Board</span>
-<div data-boardtest data-key="lp-reiz-reaktion-klasse" data-ziel="0.4" data-ja="schneller als der Ball" data-nein="langsamer als der Ball"></div>
-<p class="tip" style="margin-top:10px">Der Ball beim Elfmeter brauchte 0,40 s. Drei bis vier Personen tippen nacheinander.</p>
-</section>
-
-<section class="slide" data-min="2">
-<p class="phase" data-ph="im">Fragenentwicklung</p>
-<h1 class="k">Welche Fragen stellen sich euch?</h1>
-<span class="badge">2 Min. · Murmeln, dann Plenum</span>
-<div data-fragenfeld data-impulse="Was fällt euch auf?|Warum tippt niemand sofort?|Was muss alles passieren, bevor der Finger tippt?|Welche Frage stellt sich euch?"></div>
-</section>
-
-<section class="slide dark" data-min="1">
-<p class="phase" data-ph="er">Erarbeitung I · So geht der Test</p>
-<h1 class="k">Fang das Lineal</h1>
-<div class="split" data-aufbau data-film style="grid-template-columns:1fr 1.4fr;align-items:center">
-<svg class="lineal" viewBox="0 0 300 460" role="img" aria-label="Animation in Zeitlupe: Ein Lineal hängt senkrecht zwischen Daumen und Zeigefinger. Es fällt ohne Ansage nach unten. Die Finger schließen sich und halten das Lineal bei 18 Zentimetern fest.">
- <defs><clipPath id="lineal-rahmen"><rect x="0" y="0" width="300" height="460"/></clipPath></defs>
- <g clip-path="url(#lineal-rahmen)">
- <g class="lin">
-  <rect x="120" y="236" width="60" height="360" rx="6" fill="#fff"/>
-  <path d="M120 596 h22 M120 584 h12 M120 572 h12 M120 560 h12 M120 548 h12 M120 536 h22 M120 524 h12 M120 512 h12 M120 500 h12 M120 488 h12 M120 476 h22 M120 464 h12 M120 452 h12 M120 440 h12 M120 428 h12 M120 416 h22 M120 404 h12 M120 392 h12 M120 380 h12 M120 368 h12 M120 356 h22 M120 344 h12 M120 332 h12 M120 320 h12 M120 308 h12 M120 296 h22 M120 284 h12 M120 272 h12 M120 260 h12 M120 248 h12 M120 236 h22" stroke="var(--dk)" stroke-width="2"/>
-  <g font-size="18" fill="var(--dk)" font-family="inherit"><text x="147" y="542">5</text><text x="145" y="482">10</text><text x="145" y="422">15</text><text x="145" y="362">20</text><text x="145" y="302">25</text></g>
- </g>
- </g>
- <path d="M96 380 H204" class="marke" stroke="var(--ad)" stroke-width="3" stroke-dasharray="6 5"/>
- <g class="daumen"><path d="M30 440 C40 410 70 392 106 384" fill="none" stroke="var(--ad)" stroke-width="14" stroke-linecap="round"/></g>
- <g class="finger"><path d="M270 440 C262 410 232 390 194 380" fill="none" stroke="var(--ad)" stroke-width="14" stroke-linecap="round"/></g>
-</svg>
-<div>
-<p class="tip" style="color:#fff;margin:0 0 8px">Zeitlupe: 10-mal langsamer</p>
-<p class="gross fang">Gefangen bei <b>18 cm</b></p>
-<p class="gross" data-s="1" style="margin-top:28px">18 cm = <b>0,19 Sekunden</b></p>
-<button class="b sec" data-film-neu style="margin-top:28px">Noch einmal fallen lassen</button>
+<body class="pr-body pr-bio" data-speicher="praes-b9-ns-reiz-reaktion" data-root="../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Biologie, Klasse 9, Nervensystem</span></p><h1>Reiz und Reaktion</h1><p class="pr-lead">Themenfeld 3.6</p></div><figure class="pr-titel-foto"><img src="../../bilder/elfmeter-nah.webp" width="1120" height="880" alt="Ein Torwart springt im Tor zur Seite, der Ball ist in der Luft." loading="lazy" decoding="async"><figcaption>Foto: yoppy, CC BY 2.0, <a href="https://www.flickr.com/photos/spilt-milk/6042537118" rel="noopener">Flickr</a>, Gesichter unkenntlich gemacht</figcaption></figure></section>
+<section class="pr-folie" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, still, ins Heft</span></p><h2>Der Torwart</h2><div class="pr-bild-raster"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Nenne</b> drei Leistungen des Nervensystems, die wir beim Torwart gesammelt haben.</span></p><p class="pr-wort"><span>se-hen</span><span>ent-schei-den</span><span>sprin-gen</span><span>Gleich-ge-wicht</span></p><p class="pr-tipp">Du arbeitest allein und leise. Du darfst dir die Aufgabe vorlesen lassen.</p><p class="pr-tipp">Danach vergleichen wir mit der Lernlandkarte.</p></div><figure class="pr-foto"><img src="../../bilder/elfmeter-nah.webp" width="1120" height="880" alt="Ein Torwart springt im Tor zur Seite, der Ball ist in der Luft." loading="lazy" decoding="async"><figcaption>Foto: yoppy, CC BY 2.0, <a href="https://www.flickr.com/photos/spilt-milk/6042537118" rel="noopener">Flickr</a>, Gesichter unkenntlich gemacht</figcaption></figure></div></section>
+<section class="pr-folie" aria-label="Impuls"><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">nacheinander am Board</span></p><h2>Wie schnell bist du?</h2><div data-boardtest data-key="lp-reiz-reaktion-klasse" data-ziel="0.4" data-ja="schneller als der Ball" data-nein="langsamer als der Ball"></div><p class="pr-tipp">Der Ball beim Elfmeter brauchte 0,40 s. Drei bis vier Personen tippen nacheinander.</p></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was fällt euch auf?|Warum tippt niemand sofort?|Was muss alles passieren, bevor der Finger tippt?|Welche Frage stellt sich euch?">Was fällt euch auf?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie pr-dunkel" aria-label="So geht der Test" data-film data-aufbau data-einfach><p class="pr-phase"><span>Erarbeitung I</span><button type="button" class="pr-zeit" data-min="1" aria-label="1 Minuten. Antippen startet die Uhr.">1 Min.</button><span class="pr-form">alle schauen zu</span></p><h2>Fang das Lineal</h2><div class="li-raster"><div><svg class="pr-grafik" viewBox="110 -130 780 1190" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Zeitlupe: Ein Lineal fällt senkrecht zwischen Daumen und Zeigefinger einer Hand. Die Hand greift zu und hält es bei 18 Zentimetern fest." style="max-height:490px"><g class="li-h0"><image xlink:href="../../bilder/hand-0.webp" href="../../bilder/hand-0.webp" x="150" y="100" width="700" height="970"/></g><g class="li-h1"><image xlink:href="../../bilder/hand-1.webp" href="../../bilder/hand-1.webp" x="150" y="100" width="700" height="970"/></g><g class="li-h2"><image xlink:href="../../bilder/hand-2.webp" href="../../bilder/hand-2.webp" x="150" y="100" width="700" height="970"/></g><defs><linearGradient id="li-sch"><stop offset="0" stop-color="#1e0c08" stop-opacity=".5"/><stop offset="1" stop-color="#1e0c08" stop-opacity="0"/></linearGradient></defs><g class="li-fall"><rect x="426" y="-160" width="24" height="1080" fill="url(#li-sch)"/></g><g class="li-fall"><image xlink:href="../../bilder/lineal.webp" href="../../bilder/lineal.webp" x="338" y="-169" width="88" height="1094"/></g><g class="li-h0"><image xlink:href="../../bilder/daumen-0.webp" href="../../bilder/daumen-0.webp" x="150" y="200" width="300" height="500"/></g><g class="li-h1"><image xlink:href="../../bilder/daumen-1.webp" href="../../bilder/daumen-1.webp" x="150" y="200" width="300" height="500"/></g><g class="li-h2"><image xlink:href="../../bilder/daumen-2.webp" href="../../bilder/daumen-2.webp" x="150" y="200" width="300" height="500"/></g><g class="li-marke"><path d="M196 268 H334" class="strich-hell"/><text x="120" y="244" class="hell fett" style="font-size:58px">18 cm</text></g></svg></div><div><p class="pr-tipp">Zeitlupe: 10-mal langsamer</p><p class="pr-gross li-text">Gefangen bei <b>18 cm</b></p><p class="pr-gross pr-sonne pr-schritt" data-s="1">18 cm = <b>0,19 Sekunden</b></p><button type="button" class="knopf" data-film-neu>Noch einmal</button><p class="pr-tipp">Weiter zeigt die Umrechnung. Gleich messt ihr zu zweit.</p><p class="pr-nachweis" style="position:static;margin-top:14px">Foto: Seán A. O&#x27;Hara, CC BY 2.0, <a href="https://www.flickr.com/photos/hortulus_aptus/2213493360" rel="noopener">Flickr</a>, freigestellt, Lineal ergänzt</p></div></div></section>
+<section class="pr-folie" aria-label="Erarbeitung 1"><p class="pr-phase"><span>Erarbeitung I</span><button type="button" class="pr-zeit" data-min="9" aria-label="9 Minuten. Antippen startet die Uhr.">9 Min.</button><span class="pr-form">zu zweit</span></p><h2>Miss deine Reaktionszeit</h2><div class="pr-bild-raster"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Miss</b> fünfmal deine Reaktionszeit mit dem Lineal. <b>Trage</b> die cm-Werte in die Tabelle ein.<span class="pr-niveau">●○○</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Lies</b> die Zeit in der Umrechnung ab.<span class="pr-niveau">●●○</span></span></p><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Berechne</b> den Mittelwert deiner 5 Messungen.<span class="pr-niveau">●●●</span></span></p><p class="pr-hilfe" style="font-size:23px"><b>Fallregel:</b> Halte das Lineal mit zwei Fingern. Warte jedes Mal unterschiedlich lang. Die fangende Hand ist offen. Die 0 ist auf Höhe der Finger.</p></div><div><table class="pr-tab reiz-tab" aria-label="Umrechnung von Zentimetern in Sekunden"><thead><tr><th scope="col">gefangen bei</th><th scope="col">Zeit</th></tr></thead><tbody><tr><td>5 cm</td><td>0,10 s</td></tr><tr><td>10 cm</td><td>0,14 s</td></tr><tr><td>15 cm</td><td>0,17 s</td></tr><tr><td>20 cm</td><td>0,20 s</td></tr><tr><td>25 cm</td><td>0,23 s</td></tr><tr><td>30 cm</td><td>0,25 s</td></tr></tbody></table><p class="pr-tipp">Berechnet aus dem freien Fall des Lineals.</p></div></div></section>
+<section class="pr-folie" aria-label="Zwischensicherung"><p class="pr-phase"><span>Zwischensicherung</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle</span></p><h2>Unsere Klasse misst</h2><div class="drei-auftraege"><p class="pr-auftrag pr-klein"><span class="pr-nr">1</span><span><b>Nenne</b> deinen Mittelwert in cm.<span class="pr-niveau">●○○</span></span></p><p class="pr-auftrag pr-klein"><span class="pr-nr">2</span><span><b>Erkläre</b>, warum die Werte streuen.<span class="pr-niveau">●●○</span></span></p><p class="pr-auftrag pr-klein"><span class="pr-nr">3</span><span><b>Erkläre</b>, warum die Zeiten am Board (Ringe) meist länger sind.<span class="pr-niveau">●●●</span></span></p></div><div data-klassenmessung data-max="50" data-key="lp-reiz-reaktion-klasse"></div></section>
+<section class="pr-folie" aria-label="Erarbeitung 2"><p class="pr-phase"><span>Erarbeitung II</span><button type="button" class="pr-zeit" data-min="8" aria-label="8 Minuten. Antippen startet die Uhr.">8 Min.</button><span class="pr-form">allein, dann zu zweit</span></p><h2>Was passiert zwischen Fallen und Fangen?</h2><div class="pr-bild-raster"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Beschreibe</b> in einer Kette, was zwischen Fallen und Fangen in deinem Körper passiert.<span class="pr-niveau">●●○</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Vergleiche</b> deine Kette mit deinem Partner oder deiner Partnerin. <b>Ergänze</b>, was fehlt.</span></p><p class="pr-wort"><span>Reiz</span><span>Re-ak-ti-on</span><span>Sin-nes-or-gan</span><span>Nerv</span><span>Ge-hirn</span><span>Mus-kel</span></p><p class="pr-hilfe" style="font-size:23px">Zuerst nimmt … den Reiz auf. Dann leitet … das Signal zum … Danach …<br>●○○ Lege die Bildkarten in die richtige Reihenfolge.</p></div><figure class="pr-foto"><svg class="pr-grafik" viewBox="0 0 904 990" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Umriss eines Menschen mit Gehirn, Rückenmark und Nerven."><image xlink:href="../../bilder/nervensystem.webp" href="../../bilder/nervensystem.webp" x="0" y="0" width="904" height="1504"/></svg><figcaption>Grafik: OpenStax, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:1201_Overview_of_Nervous_System.jpg" rel="noopener">Wikimedia Commons</a>, Beschriftung entfernt</figcaption></figure></div></section>
+<section class="pr-folie" aria-label="Sicherung" data-aufbau data-einfach><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="7" aria-label="7 Minuten. Antippen startet die Uhr.">7 Min.</button><span class="pr-form">alle, ins Heft</span></p><h2>Vom Reiz zur Reaktion</h2><p class="pr-auftrag pr-klein"><span class="pr-nr">1</span><span><b>Vergleiche</b> die Kette Schritt für Schritt mit deiner Kette. <b>Ergänze</b> sie in deinem Heft.</span></p><ol class="pr-kette"><li class="pr-schritt " data-s="1"><svg class="pr-grafik" viewBox="232 180 300 200" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Lineal"><g class=""><image xlink:href="../../bilder/lineal.webp" href="../../bilder/lineal.webp" x="338" y="-169" width="88" height="1094"/></g></svg><b>Reiz</b><p>Das Lineal fällt.</p></li><li class="pr-schritt " data-s="2"><img src="../../../../../assets/garden/bilder/auge/modell.webp" width="1920" height="1080" alt="Modell eines Auges" loading="lazy" decoding="async"><b>Sinnes&shy;organ</b><p>Das Auge sieht die Bewegung.</p></li><li class="pr-schritt " data-s="3"><img src="../../../../../assets/garden/bilder/nervenzelle/nah.webp" width="1600" height="700" alt="Faser eines Nervs mit heller Hülle" loading="lazy" decoding="async"><b>Nerv</b><p>Er leitet das Signal zum Gehirn.</p></li><li class="pr-schritt " data-s="4"><svg class="pr-grafik" viewBox="310 30 310 210" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Gehirn im Kopf"><image xlink:href="../../bilder/nervensystem.webp" href="../../bilder/nervensystem.webp" x="0" y="0" width="904" height="1504"/></svg><b>Gehirn</b><p>Es verarbeitet das Signal und entscheidet.</p></li><li class="pr-schritt " data-s="5"><svg class="pr-grafik" viewBox="70 560 330 560" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Nerven im Arm"><image xlink:href="../../bilder/nervensystem.webp" href="../../bilder/nervensystem.webp" x="0" y="0" width="904" height="1504"/></svg><b>Nerv</b><p>Er leitet das Signal zum Muskel.</p></li><li class="pr-schritt " data-s="6"><svg class="pr-grafik" viewBox="0 1080 220 290" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Nerven in der Hand"><image xlink:href="../../bilder/nervensystem.webp" href="../../bilder/nervensystem.webp" x="0" y="0" width="904" height="1504"/></svg><b>Muskel</b><p>Die Muskeln der Hand ziehen sich zusammen.</p></li><li class="pr-schritt " data-s="7"><svg class="pr-grafik" viewBox="170 170 480 320" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Die Hand hält das Lineal"><image xlink:href="../../bilder/hand-2.webp" href="../../bilder/hand-2.webp" x="150" y="100" width="700" height="970"/><g class=""><image xlink:href="../../bilder/lineal.webp" href="../../bilder/lineal.webp" x="338" y="-169" width="88" height="1094"/></g><image xlink:href="../../bilder/daumen-2.webp" href="../../bilder/daumen-2.webp" x="150" y="200" width="300" height="500"/></svg><b>Reaktion</b><p>Die Hand greift zu.</p></li></ol><p class="pr-merk pr-schritt" data-s="8">Reaktionszeit: Zeit zwischen Reiz und Reaktion, hier etwa <b>0,2 Sekunden</b>.</p><p class="pr-tipp">Neue Fragen kommen auf die Lernlandkarte.</p><p class="pr-nachweis">Eigene 3D-Bilder. Gehirn und Nerven: OpenStax, CC BY 4.0, Ausschnitte.</p></section>
+<section class="pr-folie" aria-label="Transfer"><p class="pr-phase"><span>Transfer</span><button type="button" class="pr-zeit" data-min="5" aria-label="5 Minuten. Antippen startet die Uhr.">5 Min.</button><span class="pr-form">allein, dann zu zweit</span></p><h2>Reaktionszeit im Straßenverkehr</h2><div class="pr-halb"><div><p class="pr-lead pr-klein-lead">Ein Auto fährt 50 km/h. Das sind 14 Meter pro Sekunde.</p><p class="pr-auftrag pr-klein"><span class="pr-nr">1</span><span><b>Berechne</b>, wie weit das Auto fährt, bevor eine Fahrerin mit 0,2 Sekunden Reaktionszeit bremst.<span class="pr-niveau">●●○</span></span></p><p class="pr-auftrag pr-klein"><span class="pr-nr">2</span><span><b>Erläutere</b>, was ein Blick aufs Handy daran ändert.<span class="pr-niveau">●●●</span></span></p><p class="pr-hilfe" style="font-size:23px">Weg = Meter pro Sekunde · Sekunden</p></div><div data-vermuten><p class="vm-frage"><b>Vermute</b>: Die Fahrerin schaut 1 Sekunde aufs Handy. Wie weit fährt das Auto, bevor sie bremst?</p><div class="vm-wahl"><button type="button">etwa 3 m</button><button type="button">etwa 14 m</button><button type="button">etwa 40 m</button></div><div class="vm-pruefen" data-reaktionsweg><svg class="rg-bild rw-bild" viewBox="0 0 640 150" role="img" aria-label="Straße von oben mit Meter-Skala von 0 bis 30 Metern, Zebrastreifen bei 12 Metern.">
+<defs><linearGradient id="rw-asphalt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c6260"/><stop offset=".5" stop-color="#6d7371"/><stop offset="1" stop-color="#5c6260"/></linearGradient></defs>
+<rect x="0" y="16" width="640" height="88" fill="#8DB59E"/><rect x="0" y="22" width="640" height="76" fill="#C9CCC4"/><rect x="0" y="28" width="640" height="64" fill="url(#rw-asphalt)"/>
+<path d="M0 60 H640" stroke="#fff" stroke-width="2.5" stroke-dasharray="22 16"/>
+<g fill="#fff"><rect x="246" y="30" width="28" height="7"/><rect x="246" y="42" width="28" height="7"/><rect x="246" y="54" width="28" height="7"/><rect x="246" y="66" width="28" height="7"/><rect x="246" y="78" width="28" height="7"/></g>
+<rect class="rw-weg" x="20" y="73" width="600" height="7" fill="#E8A317"/>
+<g class="rw-auto"><g transform="translate(20 76)"><ellipse cx="-44" cy="2" rx="46" ry="14" fill="#000" opacity=".28"/>
+<g fill="#1a1a1a"><rect x="-76" y="-15" width="14" height="4" rx="1"/><rect x="-28" y="-15" width="14" height="4" rx="1"/><rect x="-76" y="11" width="14" height="4" rx="1"/><rect x="-28" y="11" width="14" height="4" rx="1"/></g>
+<path d="M-88 -8 Q-89 -13 -80 -13.5 H-14 Q-2 -12 0 -5 V5 Q-2 12 -14 13.5 H-80 Q-89 13 -88 8Z" fill="#A8452E" stroke="#5f2215" stroke-width="1.2"/>
+<path d="M-32 -11 Q-24 -9 -23 0 Q-24 9 -32 11 L-40 8.5 V-8.5Z" fill="#22343c"/><path d="M-76 -8 L-68 -9.5 V9.5 L-76 8 Q-78 0 -76 -8Z" fill="#22343c"/><rect x="-66" y="-9" width="25" height="18" rx="4" fill="#c25a41"/>
+<path d="M-64 -11.8 H-42 L-40 -9.8 H-66Z M-64 11.8 H-42 L-40 9.8 H-66Z" fill="#22343c"/><path d="M-4 -9.5 q3 1.5 3 4 M-4 9.5 q3 -1.5 3 -4" stroke="#fff3c4" stroke-width="2.4" fill="none"/><path d="M-86.500 -10 v5 M-86.500 10 v-5" stroke="#ff5a3c" stroke-width="2.4"/></g></g>
+<g stroke="var(--color-ink)" stroke-width="2"><path d="M20 112 H620"/><path d="M20 112 v8 M120 112 v8 M220 112 v8 M320 112 v8 M420 112 v8 M520 112 v8 M620 112 v8"/></g>
+<g font-size="18" text-anchor="middle"><text x="20" y="142">0</text><text x="120" y="142">5</text><text x="220" y="142">10</text><text x="320" y="142">15</text><text x="420" y="142">20</text><text x="520" y="142">25</text><text x="608" y="142">30 m</text><text x="260" y="13">Zebrastreifen</text></g></svg><div class="rg-zeile"><label for="rw-t" style="min-width:0">Reaktionszeit</label><input type="range" id="rw-t" min="2" max="20" value="2" step="1"><output for="rw-t" id="rw-t-aus" style="min-width:80px">0,2 s</output></div><div class="rg-zeile"><button type="button" class="b" id="rw-los">Fahrt zeigen</button><p class="rg-erg" id="rw-erg" aria-live="polite" style="flex:1;margin:0">Weg bis zum Bremsen: 2,8 m</p></div></div></div></div></section>
+<section class="pr-folie" aria-label="Vertiefung"><p class="pr-phase"><span>Vertiefung, bei Zeit</span><button type="button" class="pr-zeit" data-min="5" aria-label="5 Minuten. Antippen startet die Uhr.">5 Min.</button><span class="pr-form">nacheinander am Board</span></p><h2>Tippen oder nicht tippen?</h2><div class="drei-auftraege"><p class="pr-auftrag pr-klein"><span class="pr-nr">1</span><span><b>Miss</b> je drei Personen in Runde 1 und in Runde 2.<span class="pr-niveau">●○○</span></span></p><p class="pr-auftrag pr-klein"><span class="pr-nr">2</span><span><b>Vergleiche</b> die Mittelwerte der beiden Runden.<span class="pr-niveau">●●○</span></span></p><p class="pr-auftrag pr-klein"><span class="pr-nr">3</span><span><b>Erkläre</b> den Unterschied mit der Kette vom Reiz zur Reaktion.<span class="pr-niveau">●●●</span></span></p></div><div data-boardtest data-wahl data-key="lp-reiz-reaktion-klasse"></div></section>
+<section class="pr-folie" aria-label="Reflexion"><p class="pr-phase"><span>Reflexion</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">allein, Zettel</span></p><h2>Exit-Ticket</h2><p class="pr-leitfrage" data-leitfrage>Hier steht eure Frage aus dem Anfang der Stunde.</p><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Notiere</b> eine Station der Kette, die du noch nicht verstehst, als Frage.</span></p><p class="pr-tipp">Auf einen Zettel oder per Rückkanal. Die Frage kommt auf unsere Lernlandkarte.</p><p class="pr-tipp">Hausaufgabe, freiwillig: Teste eine Person zweimal, einmal in Ruhe und einmal, während sie spricht. Notiere beide Werte.</p></section>
 </div>
-</div>
-<p class="tip" style="color:#fff;margin-top:14px">Pfeil nach rechts zeigt die Umrechnung. Gleich messt ihr zu zweit.</p>
-</section>
-
-<section class="slide" data-min="9">
-<p class="phase" data-ph="er">Erarbeitung I</p>
-<h1 class="k">Miss deine Reaktionszeit</h1>
-<span class="badge">9 Min. · Partner</span>
-<div class="split" style="grid-template-columns:1.3fr 1fr">
-<div>
-<p class="task"><span class="snr">1</span><span><b>Miss</b> fünfmal deine Reaktionszeit mit dem Lineal. <b>Trage</b> die cm-Werte in die Tabelle ein.</span><i class="lvl">●○○</i></p>
-<p class="task"><span class="snr">2</span><span><b>Lies</b> die Zeit in der Umrechnung ab.</span><i class="lvl">●●○</i></p>
-<p class="task"><span class="snr">3</span><span><b>Berechne</b> den Mittelwert deiner 5 Messungen.</span><i class="lvl">●●●</i></p>
-<div class="shilfe" style="font-size:21px"><b>Fallregel:</b> Halte das Lineal mit zwei Fingern. Warte jedes Mal unterschiedlich lang. Die fangende Hand ist offen, die 0 ist auf Höhe der Finger.</div>
-</div>
-<div>
-<table class="umr" aria-label="Umrechnung von Zentimetern in Sekunden">
-<thead><tr><th scope="col">gefangen bei</th><th scope="col">Zeit</th></tr></thead>
-<tbody>
-<tr><td>5 cm</td><td>0,10 s</td></tr><tr><td>10 cm</td><td>0,14 s</td></tr><tr><td>15 cm</td><td>0,17 s</td></tr>
-<tr><td>20 cm</td><td>0,20 s</td></tr><tr><td>25 cm</td><td>0,23 s</td></tr><tr><td>30 cm</td><td>0,25 s</td></tr>
-</tbody>
-</table>
-<p class="tip" style="margin-top:6px">Berechnet aus dem freien Fall des Lineals.</p>
-</div>
-</div>
-</section>
-
-<section class="slide" data-min="3">
-<p class="phase" data-ph="si">Zwischensicherung</p>
-<h1 class="k">Unsere Klasse misst</h1>
-<span class="badge">3 Min. · Plenum</span>
-<div class="split" style="grid-template-columns:1fr 1fr 1.4fr;gap:20px;margin-bottom:8px">
-<p class="task s" style="margin:0"><span class="snr">1</span><span><b>Nenne</b> deinen Mittelwert in cm.</span><i class="lvl">●○○</i></p>
-<p class="task s" style="margin:0"><span class="snr">2</span><span><b>Erkläre</b>, warum die Werte streuen.</span><i class="lvl">●●○</i></p>
-<p class="task s" style="margin:0"><span class="snr">3</span><span><b>Erkläre</b>, warum die Zeiten am Board (Ringe) meist länger sind.</span><i class="lvl">●●●</i></p>
-</div>
-<div data-klassenmessung data-max="50" data-key="lp-reiz-reaktion-klasse"></div>
-</section>
-
-<section class="slide" data-min="8">
-<p class="phase" data-ph="er">Erarbeitung II</p>
-<h1 class="k">Was passiert zwischen Fallen und Fangen?</h1>
-<span class="badge">8 Min. · allein, dann Partner</span>
-<p class="task"><span class="snr">1</span><span><b>Beschreibe</b> in einer Kette, was zwischen Fallen und Fangen in deinem Körper passiert.</span><i class="lvl">●●○</i></p>
-<p class="task"><span class="snr">2</span><span><b>Vergleiche</b> deine Kette mit deinem Partner oder deiner Partnerin. Ergänze, was fehlt.</span></p>
-<div class="wort"><span>Reiz</span><span>Re-ak-ti-on</span><span>Sin-nes-or-gan</span><span>Nerv</span><span>Ge-hirn</span><span>Mus-kel</span></div>
-<div class="shilfe" style="margin-top:16px">Satzbausteine: Zuerst nimmt … den Reiz auf. Dann leitet … das Signal zum … Danach …<br>●○○ Lege die Bildkarten in die richtige Reihenfolge.</div>
-</section>
-
-<section class="slide" data-min="7">
-<p class="phase" data-ph="si">Sicherung</p>
-<h1 class="k">Vom Reiz zur Reaktion</h1>
-<span class="badge">7 Min. · Plenum</span>
-<p class="task s"><span class="snr">1</span><span><b>Vergleiche</b> die Kette Schritt für Schritt mit deiner Kette. Ergänze sie in deinem Heft.</span></p>
-<div data-aufbau>
-<div class="kette">
- <div class="karte" data-s="1"><b>Reiz</b><p>Das Lineal fällt.</p></div>
- <div class="karte" data-s="2"><b>Sinnesorgan</b><p>Das Auge sieht die Bewegung.</p></div>
- <div class="karte" data-s="3"><b>Nerv</b><p>Er leitet das Signal zum Gehirn.</p></div>
- <div class="karte" data-s="4"><b>Gehirn</b><p>Es verarbeitet das Signal und entscheidet.</p></div>
- <div class="karte" data-s="5"><b>Nerv</b><p>Er leitet das Signal zum Muskel.</p></div>
- <div class="karte" data-s="6"><b>Muskel</b><p>Die Muskeln der Hand ziehen sich zusammen.</p></div>
- <div class="karte" data-s="7"><b>Reaktion</b><p>Die Hand greift zu.</p></div>
-</div>
-<div class="merk" data-s="8">Reaktionszeit: etwa 0,2 Sekunden.</div>
-</div>
-<p class="tip">Pfeil nach rechts zeigt den nächsten Schritt. Neue Fragen kommen auf die Lernlandkarte.</p>
-</section>
-
-<section class="slide" data-min="5">
-<p class="phase" data-ph="er">Transfer</p>
-<h1 class="k">Reaktionszeit im Straßenverkehr</h1>
-<span class="badge">5 Min. · allein, dann Partner</span>
-<div class="split" style="grid-template-columns:1fr 1.25fr;gap:28px">
-<div>
-<p class="lead s" style="margin-bottom:12px">Ein Auto fährt 50 km/h. Das sind 14 Meter pro Sekunde.</p>
-<p class="task"><span class="snr">1</span><span><b>Berechne</b>, wie weit das Auto fährt, bevor eine Fahrerin mit 0,2 Sekunden Reaktionszeit bremst.</span><i class="lvl">●●○</i></p>
-<p class="task"><span class="snr">2</span><span><b>Erläutere</b>, was ein Blick aufs Handy daran ändert.</span><i class="lvl">●●●</i></p>
-<div class="shilfe" style="font-size:21px">Hilfe: Weg = Meter pro Sekunde · Sekunden</div>
-</div>
-<div data-vermuten>
-<p class="vm-frage"><b>Vermute</b>: Die Fahrerin schaut 1 Sekunde aufs Handy. Wie weit fährt das Auto, bevor sie bremst?</p>
-<div class="vm-wahl"><button>etwa 3 m</button><button>etwa 14 m</button><button>etwa 40 m</button></div>
-<div class="vm-pruefen" data-reaktionsweg>
-<svg class="rg-bild rw-bild" viewBox="0 0 640 128" role="img" aria-label="Straße von oben mit Meter-Skala von 0 bis 30 Metern, Zebrastreifen bei 12 Metern. Ein Auto steht an der Stelle, an der die Fahrerin zu bremsen beginnt.">
- <rect x="0" y="20" width="640" height="64" fill="var(--tint)"/>
- <path d="M0 52 H640" stroke="var(--line)" stroke-width="3" stroke-dasharray="20 16"/>
- <g fill="var(--ink)"><rect x="248" y="22" width="24" height="8"/><rect x="248" y="38" width="24" height="8"/><rect x="248" y="54" width="24" height="8"/><rect x="248" y="70" width="24" height="8"/></g>
- <rect class="rw-weg" x="20" y="60" width="600" height="10" fill="var(--g)"/>
- <g class="rw-auto"><g transform="translate(20 0)"><rect x="-48" y="26" width="48" height="26" rx="6" fill="var(--dk)"/><rect x="-18" y="30" width="10" height="18" rx="2" fill="#fff" opacity=".8"/></g></g>
- <g stroke="var(--ink)" stroke-width="2"><path d="M20 92 H620"/><path d="M20 92 v8 M120 92 v8 M220 92 v8 M320 92 v8 M420 92 v8 M520 92 v8 M620 92 v8"/></g>
- <g font-size="18" text-anchor="middle"><text x="20" y="122">0</text><text x="120" y="122">5</text><text x="220" y="122">10</text><text x="320" y="122">15</text><text x="420" y="122">20</text><text x="520" y="122">25</text><text x="608" y="122">30 m</text><text x="260" y="15">Zebrastreifen</text></g>
-</svg>
-<div class="rg-zeile"><label for="rw-t" style="min-width:0">Reaktionszeit</label><input type="range" id="rw-t" min="2" max="20" value="2" step="1"><output for="rw-t" id="rw-t-aus" style="min-width:80px">0,2 s</output></div>
-<div class="rg-zeile"><button type="button" class="b" id="rw-los">Fahrt zeigen</button><p class="rg-erg" id="rw-erg" aria-live="polite" style="flex:1;margin:0">Weg bis zum Bremsen: 2,8 m</p></div>
-</div>
-</div>
-</div>
-</section>
-
-<section class="slide" data-min="5">
-<p class="phase" data-ph="er">Vertiefung · bei Zeit oder in der Doppelstunde</p>
-<h1 class="k">Tippen oder nicht tippen?</h1>
-<span class="badge">5 Min. · nacheinander am Board</span>
-<div class="split" style="grid-template-columns:1fr 1fr 1.3fr;gap:20px;margin-bottom:8px">
-<p class="task s" style="margin:0"><span class="snr">1</span><span><b>Miss</b> je drei Personen in Runde 1 und in Runde 2.</span><i class="lvl">●○○</i></p>
-<p class="task s" style="margin:0"><span class="snr">2</span><span><b>Vergleiche</b> die Mittelwerte der beiden Runden.</span><i class="lvl">●●○</i></p>
-<p class="task s" style="margin:0"><span class="snr">3</span><span><b>Erkläre</b> den Unterschied mit der Kette vom Reiz zur Reaktion.</span><i class="lvl">●●●</i></p>
-</div>
-<div data-boardtest data-wahl data-key="lp-reiz-reaktion-klasse"></div>
-</section>
-
-<section class="slide" data-min="4">
-<p class="phase" data-ph="re">Reflexion</p>
-<h1 class="k">Exit-Ticket</h1>
-<span class="badge">4 Min. · allein</span>
-<div class="mint pad"><p class="lf" data-leitfrage></p></div>
-<p class="task big"><span class="snr">1</span><span><b>Notiere</b> eine Station der Kette, die du noch nicht verstehst, als Frage.</span></p>
-<p class="tip">Auf einen Zettel oder per Rückkanal. Die Frage kommt auf unsere Lernlandkarte.</p>
-<p class="tip" style="margin-top:12px">Hausaufgabe (freiwillig): Teste eine Person zweimal, einmal in Ruhe und einmal, während sie spricht. Notiere beide Werte.</p>
-</section>
-
-<div id="nummer"></div>
-<div id="nav"><i></i></div>
-<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
-</div>
-</div>
-
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../assets/garden/praes.js" defer></script>
+<script src="../../../../../assets/js/messen.js" defer></script>
 <script type="application/json" id="lp-spiel-daten">
 {
  "titel": "Reiz und Reaktion",
@@ -247,24 +94,24 @@
  "spiele": ["memory", "quiz", "zuordnen"]
 }
 </script>
+<script src="../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../assets/garden/praes-extra.js" defer></script>
 <script>
-/* Regler Reaktionsweg bei 50 km/h: Weg = Geschwindigkeit · Reaktionszeit, Zebrastreifen bei 12 m, Skala 20 px je Meter */
+/* Regler Reaktionsweg bei 50 km/h: Weg = Geschwindigkeit · Reaktionszeit, Zebrastreifen bei 12 m, Skala 20 Einheiten je Meter */
 (function () {
   var box = document.querySelector("[data-reaktionsweg]"); if (!box) return;
   var t = box.querySelector("#rw-t"), aus = box.querySelector("#rw-t-aus"), erg = box.querySelector("#rw-erg"), los = box.querySelector("#rw-los");
-  var auto = box.querySelector(".rw-auto"), weg = box.querySelector(".rw-weg");
-  var kmh = 50, PX = 20, ZEBRA = 12, ruhig = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var auto = box.querySelector(".rw-auto"), weg = box.querySelector(".rw-weg"), lauf = null;
+  var ruhig = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function k(x) { return x.toFixed(1).replace(".", ","); }
+  function stelle(m) { var px = Math.min(m, 30) * 20; auto.setAttribute("transform", "translate(" + px + " 0)"); weg.setAttribute("width", px); }
   function setzen(fahrt) {
-    var s = t.value / 10, m = kmh / 3.6 * s, px = Math.min(m, 30) * PX;
-    aus.textContent = k(s) + " s";
-    var dauer = fahrt && !ruhig ? s : 0;
-    auto.style.transition = weg.style.transition = dauer ? "transform " + dauer + "s linear" : "none";
-    if (fahrt && !ruhig) { auto.style.transform = "translateX(0px)"; weg.style.transform = "scaleX(0)"; void auto.getBoundingClientRect(); }
-    auto.style.transform = "translateX(" + px + "px)";
-    weg.style.transformOrigin = "20px 0"; weg.style.transformBox = "view-box"; weg.style.transform = "scaleX(" + (px / 600) + ")";
-    erg.textContent = "Weg bis zum Bremsen: " + k(m) + " m";
-    box.querySelector(".rw-bild").setAttribute("aria-label", "Straße mit Meter-Skala. Das Auto fährt " + k(m) + " Meter, bis die Fahrerin bremst. Der Bremsbeginn liegt " + (m < ZEBRA ? "vor" : "hinter") + " dem Zebrastreifen bei 12 Metern.");
+    var s = t.value / 10, m = 50 / 3.6 * s, t0 = null;
+    if (lauf) cancelAnimationFrame(lauf);
+    aus.textContent = k(s) + " s"; erg.textContent = "Weg bis zum Bremsen: " + k(m) + " m";
+    box.querySelector(".rw-bild").setAttribute("aria-label", "Straße mit Meter-Skala. Das Auto fährt " + k(m) + " Meter, bis die Fahrerin bremst. Der Bremsbeginn liegt " + (m < 12 ? "vor" : "hinter") + " dem Zebrastreifen bei 12 Metern.");
+    if (!fahrt || ruhig) { stelle(m); return; }
+    lauf = requestAnimationFrame(function zug(z) { if (t0 === null) t0 = z; var p = Math.min(1, (z - t0) / (s * 1000)); stelle(m * p); lauf = p < 1 ? requestAnimationFrame(zug) : null; });
   }
   t.addEventListener("input", function () { setzen(false); });
   los.addEventListener("click", function () { setzen(true); });
@@ -272,9 +119,5 @@
   setzen(false);
 })();
 </script>
-<script src="../../../../../assets/js/stunde.js" defer></script>
-<script src="../../../../../assets/js/messen.js" defer></script>
-<script src="../../../../../assets/js/impulsfilm.js" defer></script>
-<script src="../../../../../assets/js/praesentation.js" defer></script>
 </body>
 </html>
