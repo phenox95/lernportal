@@ -485,6 +485,8 @@ html:not(.lp-touch) .lp-pr-klein:not(.on):hover:not(:disabled) { background: var
 .lp-pr-mini { left: auto; right: 64px; top: 14px; bottom: auto; background: var(--color-tinte); border: 0; box-shadow: 0 4px 16px rgba(7, 35, 17, .35); }
 .lp-pr-mini-zeit { font-family: var(--font-display); font-weight: 600; }
 .lp-pr-datum { background: transparent; color: var(--color-muted); left: 72px; bottom: 20px; }
+.pr-leiste .lp-pr-datum { position: static; margin: 0 var(--space-md) 0 0; padding: 0; font-weight: 400; font-size: var(--text-sm); }
+@media (max-width: 40em) { .pr-leiste .lp-pr-datum { display: none; } }
 .lp-pr-toast { background: var(--color-tinte); border: 0; }
 
 /* Minutenangabe auf der Folie (Garden: .pr-zeit) läuft als Timer */

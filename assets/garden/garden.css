@@ -1883,7 +1883,10 @@ html { scroll-padding-top: 4rem; }
 /* 39  19.12.: Präsentationen Stück für Stück. Gemeinsame Teile (werkzeug/praes_teile.py) und Geo 9 „Erneuerbare Energien“:
    Fotos von Commons, Schätzen, Fünf Quellen, Sehauftrag, Pumpspeicher-Schnitt, Netz-Modell, Zuordnen, Aufdecken. */
 .pr-geo { --color-accent: #9A3B1E; }
-.pr-niveau { margin-left: 14px; font-size: 20px; color: var(--color-muted); white-space: nowrap; }
+.pr-niveau { display: inline; margin-left: 14px; font-size: 20px; color: var(--color-muted); white-space: nowrap; }
+/* Mehrere Niveaus in einer Aufgabe (Beschriften): eigene Zeilen */
+.pr-niveau-zeilen { display: block; margin: 4px 0 0; white-space: normal; }
+.pr-niveau-zeilen > span { display: block; }
 .pr-auftrag.pr-klein { font-size: 24px; margin-bottom: 12px; }
 .pr-auftrag.pr-klein .pr-nr { font-size: 28px; width: 42px; }
 .pr-nachweis { position: absolute; left: 72px; right: 72px; bottom: 58px; margin: 0; font-size: 14px; line-height: 1.35; color: var(--color-muted); }
