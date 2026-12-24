@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
 <link rel="manifest" href="../../manifest.json">
 <script src="../../assets/garden/offline.js" defer></script>
-<meta name="description" content="Schau in ein aufgeschnittenes Auge, mach den Augapfel länger und finde die passende Brille.">
+<meta name="description" content="Sieh im Film, wie das Auge scharf stellt, mach den Augapfel länger und finde die passende Brille.">
 <meta name="robots" content="noindex">
 <link rel="preload" href="../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -34,27 +34,18 @@
 <section class="titel rahmen" aria-labelledby="h-wz">
   <p class="klein neben"><a href="../../biologie/">Biologie</a>, Klasse 9, Nervensystem und Sinne</p>
   <h1 id="h-wz">Das Auge</h1>
-  <p class="lead">Schau in ein aufgeschnittenes Auge. Finde dann heraus, warum Mia die Tafel unscharf sieht.</p>
+  <p class="lead">Du schaust zur Tafel, dann ins Buch. Beides ist scharf. Mia sieht die Tafel aber unscharf. Finde heraus, warum.</p>
 </section>
 <section class="abschnitt rahmen" aria-labelledby="h-au1">
-  <h2 id="h-au1">1. Schau hinein</h2>
-  <p class="mass"><b>Ordne</b> jeder Nummer ein Wort zu. Schreib es auf. Tippe dann auf die Nummer und prüfe.</p>
-  <p class="mass au-woerter"><b>Wörter:</b> Augenmuskel, Blinder Fleck, Hornhaut, Iris, Lederhaut, Linse, Netzhaut, Sehnerv</p>
-  <div class="au-bild"><img src="../../assets/garden/bilder/auge/modell.webp" width="1920" height="1080" alt="Modell eines Auges, waagerecht durchgeschnitten. Links ist vorne, rechts geht der Sehnerv ab."><button type="button" class="au-punkt" style="left:21.6%;top:60%" data-n="Hornhaut" aria-label="Nummer 1: Namen zeigen" aria-pressed="false">1</button><button type="button" class="au-punkt" style="left:27.2%;top:53%" data-n="Iris" aria-label="Nummer 2: Namen zeigen" aria-pressed="false">2</button><button type="button" class="au-punkt" style="left:34.5%;top:52%" data-n="Linse" aria-label="Nummer 3: Namen zeigen" aria-pressed="false">3</button><button type="button" class="au-punkt" style="left:52%;top:29%" data-n="Netzhaut" aria-label="Nummer 4: Namen zeigen" aria-pressed="false">4</button><button type="button" class="au-punkt" style="left:63%;top:57%" data-n="Blinder Fleck" aria-label="Nummer 5: Namen zeigen" aria-pressed="false">5</button><button type="button" class="au-punkt" style="left:71.5%;top:60.5%" data-n="Sehnerv" aria-label="Nummer 6: Namen zeigen" aria-pressed="false">6</button><button type="button" class="au-punkt" style="left:64.5%;top:29%" data-n="Lederhaut" aria-label="Nummer 7: Namen zeigen" aria-pressed="false">7</button><button type="button" class="au-punkt" style="left:55%;top:5.2%" data-n="Augenmuskel" aria-label="Nummer 8: Namen zeigen" aria-pressed="false">8</button></div>
-  <p class="au-geprueft" id="au-geprueft" aria-live="polite"></p>
-  <p class="klein neben mass">Computermodell, für das Lernportal gebaut. Links ist vorne. Die Schichten sind dicker als in echt, damit du sie siehst.</p>
-</section>
-<section class="abschnitt rahmen" aria-labelledby="h-au2">
-  <h2 id="h-au2">2. Mach das Auge länger</h2>
-  <p class="mass">Alle Lichtstrahlen im Bild kommen von <b>einem</b> Punkt. Der <b>Bündelpunkt</b> ist die Stelle, an der sie sich wieder treffen. Liegt er auf der Netzhaut, siehst du scharf.</p>
-  <ol class="au-aufg">
-    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Beschreibe</b>, wo der Bündelpunkt im normal langen Auge liegt.</li>
-    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Untersuche</b>, was mit Bündelpunkt und Tafel passiert, wenn das Auge länger wird.</li>
-    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Untersuche</b>, welche Brille beim längsten Auge hilft. <b>Begründe</b> mit den Lichtstrahlen.</li>
-    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Erkläre</b>, warum ein kurzsichtiges Auge ein Buch ohne Brille scharf sieht.</li>
-  </ol>
-  <div class="au-tisch">
-  <svg class="au-modell" id="au-svg" viewBox="0 0 1780 1000" role="img" aria-labelledby="au-text">
+  <h2 id="h-au1">Licht im Auge</h2>
+  <p class="mass">Alle Lichtstrahlen kommen von <b>einem</b> Punkt. Der <b>Bündelpunkt</b> ist die Stelle, an der sie sich wieder treffen. Liegt er auf der Netzhaut, siehst du scharf.</p>
+  <div class="mb-paar">
+  <div class="mb-links">
+    <h3>Ein Auge schaut zur Tafel und ins Buch</h3><div class="mb-umschalt" role="group" aria-label="Film oder Bild zeigen" hidden><button type="button" class="knopf" data-zeigt="film" aria-pressed="true">Film</button><button type="button" class="knopf" data-zeigt="bild" aria-pressed="false">Bild mit Nummern</button></div><div data-teil="film"><figure class="bfilm hell" data-start="nein" data-ende="../../assets/garden/bilder/auge/film-ende.webp"><div class="bfilm-bild"><video muted playsinline preload="metadata" controls poster="../../assets/garden/bilder/auge/film-start.webp" width="1440" height="810" aria-label="Ein aufgeschnittenes Auge. Licht von der Tafel trifft sich in einem Punkt auf der Netzhaut, die Schrift ist scharf. Danach kommt Licht von einem Buch. Es trifft sich nicht auf der Netzhaut, die Schrift ist unscharf. Der Ziliarmuskel zieht sich zusammen, die Linse wird runder, die Schrift wird scharf."><source src="../../assets/garden/bilder/auge/tafel-buch.mp4" type="video/mp4"></video><span class="bfilm-name" data-von="1.6" data-bis="3.4" data-rand="links" data-seite="rechts" style="left:2%;top:54%" aria-hidden="true"><i></i><b>Licht von der Tafel</b></span><span class="bfilm-name" data-von="2.5" data-bis="4.2" data-seite="oben" style="left:34.7%;top:39.5%" aria-hidden="true"><i></i><b>Linse</b></span><span class="bfilm-name" data-von="3.4" data-bis="5.2" data-seite="links" style="left:63.8%;top:46.8%" aria-hidden="true"><i></i><b>Bündelpunkt</b></span><span class="bfilm-name" data-von="4.8" data-bis="6.9" data-seite="unten" style="left:75.0%;top:62.3%" aria-hidden="true"><i></i><b>Signale zum Gehirn</b></span><span class="bfilm-name" data-von="8.4" data-bis="10.3" data-rand="links" data-seite="rechts" style="left:5.2%;top:58.9%" aria-hidden="true"><i></i><b>Licht vom Buch</b></span><span class="bfilm-name" data-von="9.6" data-bis="10.7" data-seite="links" style="left:63.3%;top:47.5%" aria-hidden="true"><i></i><b>Lichtfleck, kein Punkt</b></span><span class="bfilm-name" data-von="10.9" data-bis="13.2" data-seite="rechts" style="left:33.1%;top:28.1%" aria-hidden="true"><i></i><b>Ziliarmuskel zieht sich zusammen</b></span><span class="bfilm-name" data-von="11.8" data-bis="14" data-seite="rechts" style="left:38.9%;top:49.4%" aria-hidden="true"><i></i><b>Linse wird runder</b></span><span class="bfilm-name" data-von="13.9" data-bis="15.8" data-seite="links" style="left:63.8%;top:46.8%" aria-hidden="true"><i></i><b>Bündelpunkt</b></span><span class="bfilm-name" data-von="15.2" data-bis="18.9" data-seite="unten" style="left:75.0%;top:62.3%" aria-hidden="true"><i></i><b>Signale zum Gehirn</b></span></div><div class="bfilm-steuer" hidden><button class="knopf voll" type="button">Film abspielen</button><label class="regler">Film selbst steuern<span class="bfilm-stand"></span><input type="range" min="0" max="1000" step="1" value="0"></label></div><div class="bfilm-stufen" role="group" aria-label="Zu einer Stelle springen" hidden><button type="button" class="knopf" data-sprung="4.4">Tafel</button><button type="button" class="knopf" data-sprung="10.2">Buch, noch unscharf</button><button type="button" class="knopf" data-sprung="12.6">Linse ändert sich</button><button type="button" class="knopf" data-sprung="15.5">Buch, scharf</button></div></figure></div><div data-teil="bild"><div class="au-bild"><img src="../../assets/garden/bilder/auge/modell.webp" width="1920" height="1080" alt="Modell eines Auges, waagerecht durchgeschnitten. Links ist vorne, rechts geht der Sehnerv ab."><button type="button" class="au-punkt" style="left:21.6%;top:60%" data-n="Hornhaut" aria-label="Nummer 1: Namen zeigen" aria-pressed="false">1</button><button type="button" class="au-punkt" style="left:27.2%;top:53%" data-n="Iris" aria-label="Nummer 2: Namen zeigen" aria-pressed="false">2</button><button type="button" class="au-punkt" style="left:34.5%;top:52%" data-n="Linse" aria-label="Nummer 3: Namen zeigen" aria-pressed="false">3</button><button type="button" class="au-punkt" style="left:52%;top:29%" data-n="Netzhaut" aria-label="Nummer 4: Namen zeigen" aria-pressed="false">4</button><button type="button" class="au-punkt" style="left:63%;top:57%" data-n="Blinder Fleck" aria-label="Nummer 5: Namen zeigen" aria-pressed="false">5</button><button type="button" class="au-punkt" style="left:71.5%;top:60.5%" data-n="Sehnerv" aria-label="Nummer 6: Namen zeigen" aria-pressed="false">6</button><button type="button" class="au-punkt" style="left:64.5%;top:29%" data-n="Lederhaut" aria-label="Nummer 7: Namen zeigen" aria-pressed="false">7</button><button type="button" class="au-punkt" style="left:55%;top:5.2%" data-n="Augenmuskel" aria-label="Nummer 8: Namen zeigen" aria-pressed="false">8</button></div><p class="au-geprueft" id="au-geprueft" aria-live="polite"></p></div>
+  </div>
+  <div class="mb-rechts">
+    <h3>Ausprobieren: Mach Mias Auge länger</h3>
+    <svg class="au-modell" id="au-svg" viewBox="0 0 1780 1000" role="img" aria-labelledby="au-text">
     <defs><clipPath id="au-vorn"><rect x="0" y="0" width="470" height="1000"/></clipPath><clipPath id="au-hinten"><rect x="469" y="0" width="691" height="1000"/></clipPath></defs>
     <g transform="translate(440 0)">
       <g id="au-dehn"><image href="../../assets/garden/bilder/auge/schnitt.webp" xlink:href="../../assets/garden/bilder/auge/schnitt.webp" width="1160" height="1000" clip-path="url(#au-hinten)"/></g>
@@ -69,20 +60,34 @@
     <text id="au-t-von" x="12" y="395"></text>
     <text id="au-t-brille" x="240" y="268" text-anchor="middle">Brille</text>
   </svg>
-  <div class="au-neben">
-    <div class="au-stand" aria-live="polite"><p id="au-text"></p></div>
-    <div class="au-regler">
+    <div class="mb-neben">
+      <div class="au-regler">
       <label for="au-lang">Länge des Auges: <output id="au-o1"></output></label><input type="range" id="au-lang" min="24" max="25.5" step="0.1" value="24">
       <label for="au-dpt">Brille: <output id="au-o2"></output></label><input type="range" id="au-dpt" min="-4" max="4" step="0.5" value="0">
       <fieldset class="au-wahl"><legend>Mia schaut auf</legend><label><input type="radio" name="au-ziel" value="fern" checked> die Tafel (fern)</label><label><input type="radio" name="au-ziel" value="nah"> ihr Buch (30 cm)</label></fieldset>
     </div>
-    <p class="au-wer"><b>So sieht Mia</b></p><div class="au-sicht" id="au-sicht"><div id="au-schrift"></div></div>
+      <div><div class="au-stand" aria-live="polite"><p id="au-text"></p></div>
+      <p class="au-wer"><b>So sieht Mia</b></p><div class="au-sicht" id="au-sicht"><div id="au-schrift"></div></div></div>
+    </div>
   </div>
   </div>
-  <details class="au-hilfe"><summary>Satzanfänge</summary><p class="mass">Der Bündelpunkt liegt vor …<br>Die Lichtstrahlen treffen sich zu früh, weil …<br>Die Brille lenkt die Lichtstrahlen …<br>Dadurch rückt der Bündelpunkt …</p></details>
-  <p class="klein neben mass"><b>Das ist ein Modell.</b> Ein normales Auge ist etwa 24 mm lang. Die Verlängerung ist im Bild größer gezeichnet als in echt. Die Seite rechnet mit einem vereinfachten Auge. Die Linse im Auge kann sich stärker wölben. Das zeigt das Bild nicht. Für echte Brillen misst eine Fachperson jedes Auge.</p>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-au2">
+  <h2 id="h-au2">Aufgaben</h2>
+  <ol class="au-aufg">
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Ordne</b> jeder Nummer im Bild ein Wort zu. Schreib es auf. Tippe dann auf die Nummer und prüfe.<br><b>Wörter:</b> Augenmuskel, Blinder Fleck, Hornhaut, Iris, Lederhaut, Linse, Netzhaut, Sehnerv</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Beschreibe</b> mit dem Film, was sich im Auge ändert, wenn du von der Tafel ins Buch schaust.</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Untersuche</b> mit dem Regler, was mit dem Bündelpunkt passiert, wenn das Auge länger wird.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Erkläre</b>, warum Mia mit dem längsten Auge die Tafel unscharf sieht.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Begründe</b> mit den Lichtstrahlen, welche Brille Mia beim längsten Auge hilft.</li>
+    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Erkläre</b>, warum ein kurzsichtiges Auge ein Buch ohne Brille scharf sieht.</li>
+  </ol>
+  <details class="au-hilfe"><summary>Wörter und Satzanfänge</summary><p class="mass"><b>Ziliarmuskel:</b> Muskel rund um die Linse<br><b>Dioptrien:</b> So stark lenkt eine Brille das Licht.</p><p class="mass">Schaue ich ins Buch, dann wird die Linse …<br>Der Bündelpunkt liegt vor …<br>Die Lichtstrahlen treffen sich zu früh, weil …<br>Die Brille lenkt die Lichtstrahlen …<br>Dadurch rückt der Bündelpunkt …</p></details>
+  <p class="klein neben mass">Bild und Film: Computermodell, für das Lernportal gebaut. Links ist vorne. Die Schichten sind dicker als in echt, damit du sie siehst. Licht im Auge ist in echt nicht als gelber Strahl zu sehen. Das kleine Bild unten links im Film zeigt, was die Person sieht. Die Änderung der Linse ist etwas übertrieben.</p>
+  <p class="klein neben mass"><b>Das ist ein Modell.</b> Ein normales Auge ist etwa 24 mm lang. Die Verlängerung ist in der Zeichnung größer als in echt. Die Seite rechnet mit einem vereinfachten Auge. In der Zeichnung ändert die Linse ihre Form nicht, das zeigt nur der Film. Für echte Brillen misst eine Fachperson jedes Auge.</p>
 </section>
 <script src="../../assets/garden/modell.js"></script>
+<script src="../../assets/garden/film.js" defer></script>
 <script src="auge.js"></script>
 </main>
 <footer class="fuss">
