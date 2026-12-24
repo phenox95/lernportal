@@ -36,7 +36,7 @@
     el.appendChild(reg); el.appendChild(griff); el.appendChild(tl); el.appendChild(tr);
     function setzen() {
       var p = +reg.value;
-      nachher.style.clipPath = "inset(0 0 0 " + p + "%)";
+      nachher.style.webkitClipPath = nachher.style.clipPath = "inset(0 0 0 " + p + "%)";
       griff.style.left = p + "%";
       reg.setAttribute("aria-valuetext", p + " Prozent vorher sichtbar");
     }

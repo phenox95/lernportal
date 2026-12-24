@@ -20,7 +20,11 @@
 .lab-portal{--dk:#0B4F3C;--g:#0F6E56;--mint:#E8F3EC;--y:#F4B400;--b:#1F6BA5;--ink:#1A2B24;--grey:#5B6A63;--bg:#fff}.lab-portal *{box-sizing:border-box}.lab-portal{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Andika,Verdana,system-ui,sans-serif}.lab-portal{max-width:980px;margin:0 auto;padding:20px 16px 60px}.lab-portal h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:.3em 0 .4em;color:var(--dk)}.lab-portal h2{font-size:24px;margin:1.4em 0 .4em;color:var(--dk)}.lab-portal .zurueck{display:inline-block;min-height:44px;padding:10px 0;color:var(--g);font-weight:700}.lab-portal .kasten{background:var(--mint);border-radius:14px;padding:14px 18px;margin:12px 0}.lab-portal .kasten.warn{border-left:6px solid var(--y)}.lab-portal button,.lab-portal .b{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:12px;border:0;background:var(--g);color:#fff;cursor:pointer}.lab-portal button.sek{background:transparent;color:var(--g);border:2px solid var(--g)}.lab-portal button:focus-visible,.lab-portal a:focus-visible,.lab-portal input:focus-visible,.lab-portal select:focus-visible{outline:3px solid var(--y);outline-offset:2px}.lab-portal .material{border:2px solid var(--g);border-radius:14px;padding:14px 18px;margin:12px 0}.lab-portal .quelle{font-size:14px;color:var(--grey)}
 @media (prefers-reduced-motion:reduce){.lab-portal *{animation:none!important;transition:none!important}}
 
-
+.vg-orte{margin:0 0 10px}.vg-orte button{margin:0 6px 6px 0}.vg-orte button.on{background:#0B2412!important;color:#fdfdf8!important}
+.lab-portal .vg-fuss{display:flex;flex-wrap:wrap;align-items:center;margin:8px 0 0}.vg-massstab{flex:1 1 100%;font-size:16px}.vg-massstab i{display:block;height:7px;border:2px solid #111;border-top:0}.vg-namen{display:flex;align-items:center;min-height:44px}.vg-namen input{width:22px;height:22px;margin-right:8px}
+.vg-name{display:none;position:absolute;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);padding:3px 8px;background:rgba(253,253,248,.92);color:#111;font:700 15px/1.25 Andika,Verdana,sans-serif;white-space:nowrap;pointer-events:none}.mit-namen .vg-name{display:block}
+.lab-portal .kasten h2{margin:0 0 4px}.lab-portal .kasten p{margin:0}.vg-hilfe summary{min-height:44px;padding:8px 0;font-weight:700;text-decoration:underline;cursor:pointer}
+@media (max-width:40em){.vg-name{font-size:13px;padding:2px 5px}}
 </style>
 <link rel="stylesheet" href="../../assets/garden/labor-haut.css">
 </head>
@@ -40,22 +44,58 @@
 <main id="inhalt" class="lab-w" data-werkzeug="vergleich">
 <section class="titel rahmen" aria-labelledby="h-wz">
   <p class="klein neben"><a href="../../geografie/">Geografie</a>, Baustein, Bilder vergleichen</p>
-  <div class="titel-text"><div><h1 id="h-wz">Vorher/Nachher-Schieber</h1><p class="lead" style="margin-top:1.25rem">Zwei Bilder vom gleichen Ort, ein Regler dazwischen. Was hat sich verändert?</p></div><aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so">So arbeitest du</b></p><p class="klein">Lies zuerst die Aufgabe im Kasten. Vermute, dann probiere aus. Die Seite rechnet nur auf deinem Gerät und speichert nichts.</p></aside></div>
+  <div class="titel-text"><div><h1 id="h-wz">Vorher/Nachher-Schieber</h1><p class="lead" style="margin-top:1.25rem">Vier Orte auf der Erde, jeweils zwei Satellitenbilder. Zieh den Regler. Was fällt dir auf?</p></div><aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so">So arbeitest du</b></p><p class="klein">Lies zuerst die Aufgabe im Kasten. Vermute, dann probiere aus. Die Seite rechnet nur auf deinem Gerät und speichert nichts.</p></aside></div>
 </section>
 <div class="lab-rahmen rahmen passt passt-werkzeug"><div class="lab-portal" data-fach="geo">
-<div class="passt-tisch">
-<div class="passt-vor">
-<div class="kasten"><b>Methoden anwenden, Systeme erschließen:</b> <b>Beschreibe</b> zuerst, was sich zwischen den Bildern verändert. <b>Vergleiche</b> dann Ausschnitt für Ausschnitt mit dem Regler. <b>Erkläre</b> die Veränderung mit zwei Ursachen. <b>Beurteile</b>, was das Bildpaar nicht zeigt (Jahreszeit, Aufnahmewinkel, Auswahl).</div>
-<p class="kasten warn"><b>Beispielbilder:</b> Die zwei Bilder unten sind <b>gezeichnete Platzhalter</b> (See und Ufer), keine echten Satellitenbilder. Für den Einsatz echte Bilder mit Quelle und Lizenz (zum Beispiel Copernicus Sentinel, Vermerk „Contains modified Copernicus Sentinel data“) einsetzen.</p>
-</div>
+<div class="passt-tisch breit">
 <div class="passt-bild">
-<div data-vergleich data-vorher-text="Jahr A" data-nachher-text="Jahr B">
-<svg viewBox="0 0 800 450" role="img" aria-label="Vorher: großer See mit breitem Ufergrün"><rect width="800" height="450" fill="#7fb069"/><ellipse cx="400" cy="230" rx="330" ry="170" fill="#2f7fc1"/><ellipse cx="400" cy="230" rx="330" ry="170" fill="none" stroke="#d9c58a" stroke-width="10"/><text x="30" y="430" fill="#fff" font-size="22" font-family="sans-serif">gezeichnetes Beispiel</text></svg>
-<svg viewBox="0 0 800 450" role="img" aria-label="Nachher: kleinerer See, Ufer trocken und braun"><rect width="800" height="450" fill="#c9b27c"/><ellipse cx="400" cy="230" rx="330" ry="170" fill="#7fb069" opacity=".35"/><ellipse cx="400" cy="235" rx="170" ry="80" fill="#2f7fc1"/><ellipse cx="400" cy="235" rx="170" ry="80" fill="none" stroke="#d9c58a" stroke-width="8"/><text x="30" y="430" fill="#fff" font-size="22" font-family="sans-serif">gezeichnetes Beispiel</text></svg>
+<div class="vg-orte" role="group" aria-label="Ort wählen"><button type="button" class="sek" data-ort="aralsee">Aralsee</button> <button type="button" class="sek" data-ort="regenwald">Regenwald</button> <button type="button" class="sek" data-ort="dubai">Dubai</button> <button type="button" class="sek" data-ort="tagebau">Rheinland</button></div>
+<div id="vg-rahmen"><div data-vergleich data-vorher-text="1989" data-nachher-text="2021">
+<img src="../../assets/garden/bilder/vergleich/aralsee-alt.webp" width="1400" height="1050" alt="Satellitenbild 1989: Ein großer blauer See füllt die Bildmitte, darin eine helle Insel.">
+<img src="../../assets/garden/bilder/vergleich/aralsee-neu.webp" width="1400" height="1050" alt="Satellitenbild 2021: Fast der ganze See ist trocken und hell. Links ist noch ein schmaler Streifen Wasser.">
+</div></div>
+<p class="vg-fuss"><span class="vg-massstab"><i id="vg-balken"></i><span id="vg-km"></span></span> <label class="vg-namen"><input type="checkbox" id="vg-namen"> <b>Namen zeigen</b></label></p>
+<p class="quelle" id="vg-daten"></p>
+</div>
+<div class="passt-nach">
+<div class="kasten"><h2 id="vg-titel">Aralsee</h2><p id="vg-lage"></p></div>
+<p><b>Aufgabe 1</b> ●○○<br><b>Beschreibe</b> drei Veränderungen. Schiebe dazu den Regler langsam hin und her.</p>
+<div class="kasten"><b>Satzbausteine</b><br>Früher war dort …, heute ist dort …<br>Die Fläche von … ist größer / kleiner geworden.</div>
+<p><b>Aufgabe 2</b> ●●○<br><b>Erkläre</b> die Veränderung mit zwei Ursachen.</p>
+<details class="vg-hilfe"><summary>Hilfe zeigen</summary><p id="vg-hilfe"></p></details>
+<p><b>Aufgabe 3</b> ●●●<br><b>Beurteile</b>, wem die Veränderung nützt und wem sie schadet. <b>Nenne</b> auch, was die Bilder nicht zeigen.</p>
 </div>
 </div>
-</div>
-<script src="../../assets/js/vergleich.js" defer></script>
+<p class="quelle">Satellitenbilder: Landsat 5 und Landsat 8, U.S. Geological Survey und NASA, gemeinfrei. Eigene Bearbeitung: Szenen zusammengesetzt, Farben für beide Jahre gleich eingestellt. Ein Bildpunkt der Aufnahme ist 30 m groß.</p>
+<script src="../../assets/js/vergleich.js"></script>
+<script>
+(function(){
+ var B='../../assets/garden/bilder/vergleich/',O={
+ aralsee:{t:'Aralsee',v:'1989',n:'2021',km:345,b:50,l:'Kasachstan und Usbekistan, Zentralasien. Der Aralsee war einmal der viertgrößte See der Erde.',d:'Aufnahmen: Juli bis September 1989 (ein Streifen am rechten Rand 1987) und August 2021.',
+  h:'Der See bekam sein Wasser aus zwei Flüssen: Amudarja und Syrdarja. Überlege: Wohin fließt das Wasser heute? In der Gegend wächst viel Baumwolle. Und: Was macht die Hitze mit dem Wasser im See?',
+  a:'Satellitenbild 1989: Ein großer blauer See füllt die Bildmitte, darin eine helle Insel.',z:'Satellitenbild 2021: Fast der ganze See ist trocken und hell. Links ist noch ein schmaler Streifen Wasser.',m:[['früher Insel',37,42],['Nördlicher Aralsee',74,14]]},
+ regenwald:{t:'Regenwald in Rondônia',v:'1986',n:'2020',km:100,b:20,l:'Bundesstaat Rondônia im Westen Brasiliens. Dunkel ist Wald. Hell und rötlich sind Weiden, Felder, Straßen und Orte.',d:'Aufnahmen: 16. Juli 1986 und 29. Juli 2020 (Trockenzeit).',
+  h:'Suche im alten Bild die Straßen. Achte auf das Muster: Es sieht aus wie Gräten von einem Fisch. Was wird möglich, wenn eine Straße in den Wald führt? Wofür braucht man die Flächen? Denke an Rinder und Holz.',
+  a:'Satellitenbild 1986: Fast überall dunkler Wald. Rechts verläuft eine helle Straße mit kurzen Seitenstraßen.',z:'Satellitenbild 2020: Der größte Teil des Waldes ist weg. Nur unten sind große dunkle Waldflächen übrig.',m:[['Buritis',27,29.4],['Campo Novo',50,83],['Schutzgebiet',86,83]]},
+ dubai:{t:'Dubai',v:'1987',n:'2020',km:62,b:10,l:'Stadt am Persischen Golf in den Vereinigten Arabischen Emiraten. Hell ist Wüste, dunkel ist Meer.',d:'Aufnahmen: Mai und August 1987 sowie Mai und September 2020.',
+  h:'Schau auf die Küste und auf die Wüste. Woher kam das Geld für den Bau? Denke an Erdöl, Handel, Flughafen und Urlaub. Warum baut man Inseln, die wie Palmen aussehen? Denke an die Länge vom Strand.',
+  a:'Satellitenbild 1987: Eine gerade Küste mit viel leerer Wüste und einer kleinen Stadt oben rechts.',z:'Satellitenbild 2020: Die Stadt zieht sich über die ganze Küste. Im Meer liegen künstliche Inseln, zwei davon in Form einer Palme.',m:[['Palme Jumeirah',52.2,52],['Palme Jebel Ali',28.3,81],['The World',57.6,10],['Flughafen',89,14.2]]},
+ tagebau:{t:'Braunkohle im Rheinland',v:'1984',n:'2020',km:44,b:10,l:'Nordrhein-Westfalen, westlich von Köln. Die großen hellen Flächen sind Tagebaue. Dort holen Bagger Braunkohle aus der Erde.',d:'Aufnahmen: 19. Juni 1984 und 21. Mai 2020.',
+  h:'Vergleiche die Lage der hellen Flächen: Sie wandern. Wofür braucht man Braunkohle? Was passiert mit Dörfern und Wald vor den Baggern? Was entsteht dort, wo die Bagger fertig sind?',
+  a:'Satellitenbild 1984: Felder, Orte und mehrere mittelgroße helle Tagebaue.',z:'Satellitenbild 2020: Drei große helle Tagebaue. Wo früher andere Gruben waren, sind jetzt wieder Felder und Wald.',m:[['Garzweiler',49,23],['Hambach',58,58],['Inden',33,87]]}};
+ function $(i){return document.getElementById(i)}
+ function bild(k,j,alt){var i=document.createElement('img');i.src=B+k+'-'+j+'.webp';i.width=1400;i.height=1050;i.alt=alt;return i}
+ function zeigen(k){var o=O[k],r=$('vg-rahmen'),e=document.createElement('div');r.textContent='';e.setAttribute('data-vergleich','');e.setAttribute('data-vorher-text',o.v);e.setAttribute('data-nachher-text',o.n);
+  e.appendChild(bild(k,'alt',o.a));e.appendChild(bild(k,'neu',o.z));r.appendChild(e);LPVergleich.bauen(e);
+  o.m.forEach(function(m){var s=document.createElement('span');s.className='vg-name';s.textContent=m[0];s.style.left=m[1]+'%';s.style.top=m[2]+'%';e.appendChild(s)});
+  $('vg-titel').textContent=o.t;$('vg-lage').textContent=o.l;$('vg-hilfe').textContent=o.h;$('vg-daten').textContent=o.d;$('vg-km').textContent=o.b+' km';$('vg-balken').style.width=(o.b/o.km*100)+'%';
+  document.querySelector('.vg-hilfe').open=false;
+  [].forEach.call(document.querySelectorAll('[data-ort]'),function(b){var an=b.getAttribute('data-ort')===k;b.setAttribute('aria-pressed',String(an));b.classList.toggle('on',an)})}
+ [].forEach.call(document.querySelectorAll('[data-ort]'),function(b){b.onclick=function(){zeigen(b.getAttribute('data-ort'))}});
+ $('vg-namen').onchange=function(){$('vg-rahmen').classList.toggle('mit-namen',this.checked)};
+ var start=(location.hash||'').slice(1);zeigen(O[start]?start:'aralsee');
+})();
+</script>
 </div></div>
 </main>
 <footer class="fuss">
