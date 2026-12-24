@@ -20,7 +20,7 @@ for f in json.load(open('land.json'))['features']:
             if r[:,0].max()<55 or r[:,0].min()>105 or r[:,1].max()<-2 or r[:,1].min()>42: continue
             if len(r)>60000: r=kappen(r)
             p=P(r[:,0],r[:,1]); d.polygon(p,fill=255 if i==0 else 0); ringe.append(p)
-la=np.asarray(land)>127
+land.save('land-maske.png'); la=np.asarray(land)>127
 def stufen(v,ks,fs): return np.stack([np.interp(v,ks,[f[i] for f in fs]) for i in range(3)],-1).astype(np.float32)
 hl=gaussian_filter(h,1.6); gy,gx=np.gradient(hl); q=1/np.sqrt(1+(gx*.0045)**2+(gy*.0045)**2); schatt=np.clip((.62+.55*(-gx*.0045*-1*-.6-gy*.0045*-.75))*q+.18,0.25,1.25)
 gy2,gx2=np.gradient(gaussian_filter(h,3)); sm=np.clip(1+(gx2*.0004+gy2*.0005)*1.6,.80,1.14)

@@ -62,6 +62,7 @@
 ## Modelle Ätna, Monsun, Impfung, Zelle, Genmutation
 
 - Bilder in `bilder/vulkan`, `bilder/monsun`: eigene Berechnung (Blender, numpy). Höhen und Meerestiefen: Terrain Tiles (AWS Open Data; SRTM, GMTED2010, EU-DEM, ETOPO1). EU-DEM: Produced using Copernicus data and information funded by the European Union, EU-DEM layers. Studiolicht: `studio_small_09` von Poly Haven, CC0. Küsten: Natural Earth (gemeinfrei).
+- `bilder/monsun/film-monsun.mp4`, `film-start.webp`, `film-ende.webp`, `block.webp`: eigener Film und eigenes Bild (`tools/monsun-modell/FILM.md`), 24.12.2026. Farben des Landes nach Satellitenbildern: ESA WorldCover 2021, Sentinel-2-Mosaike, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), enthält veränderte Copernicus-Sentinel-Daten. Wind und Regen: ERA5 (siehe unten).
 - Gesteinsschnitte in `bilder/vulkan`: gemalt mit Strukturen aus Gesteinsfotos von Poly Haven (cliff_side, marble_cliff_01, marble_cliff_03, rock_face_03, gravel_floor_02, burned_ground_01), CC0.
 - Wind und Regen in `werkzeuge/monsun/wetter.js`: ERA5, Mittel 1990 bis 2019, aufbereitet von WeatherBench 2. Enthält veränderte Informationen des Copernicus Climate Change Service. Weder die Europäische Kommission noch das ECMWF haften für die Nutzung dieser Informationen.
 - Bilder in `bilder/impfung`, `bilder/genmutation`: eigene Berechnung, Moleküle aus Strukturen der Protein Data Bank (CC0): 1IGT, 2RKC, 5YXW, 1BNA, 2HBS.
@@ -82,6 +83,9 @@
 Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `quelle/bilder.json` im Stundenordner. Pumpspeicher-Schnitt und Netz-Diagramm: eigene Zeichnungen, Modellwerte gerundet.
 
 - Bilder in `bilder/vergleich`: Landsat 5 und 8, U.S. Geological Survey und NASA, gemeinfrei. Eigene Bearbeitung, Szenen und Rechenweg in `tools/satellitenpaare.py`.
+- Bilder in `bilder/kueste` (vier Küsten, ab 24.12.2026): eigene Blender-Modelle, Skripte in `tools/kueste-modell/`. Bäume, Felsen, Oberflächen und Himmelsfoto von Poly Haven, CC0.
+- Bilder in `bilder/schatten` (ab 24.12.2026): eigenes Blender-Modell, Skript in `tools/schatten-modell/`. Oberflächen von Poly Haven, CC0.
+
 
 ## Präsentationen Nervensystem (`biologie/klasse-9/nervensystem/`, 24.12.2026)
 
