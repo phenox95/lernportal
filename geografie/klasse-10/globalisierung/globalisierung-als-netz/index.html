@@ -51,6 +51,9 @@ button.pill{cursor:pointer;touch-action:manipulation}
 #gcanvas{position:relative;width:100%;height:410px;background:#fff;border:3px solid var(--g);border-radius:16px;overflow:hidden;touch-action:none}
 #gsvg{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;color:var(--g);z-index:1;pointer-events:none}
 .gcard{position:absolute;z-index:2;transform:translate(-50%,-50%);background:#fff;border:3px solid var(--dk);border-radius:12px;padding:6px 10px;font-weight:700;font-size:20px;text-align:center;user-select:none;-webkit-user-select:none;cursor:grab;touch-action:none;width:176px;color:var(--ink);line-height:1.2}
+/* Handy: 3 Karten nebeneinander, höhere Legefläche */
+html.lp-lesen-schmal #gcanvas#gcanvas{height:560px!important}
+html.lp-lesen-schmal #gcanvas .gcard{width:31%!important;padding:5px 2px;border-width:2px;font-size:13px!important;overflow-wrap:break-word}
 .gcard.drag{cursor:grabbing;box-shadow:0 6px 16px rgba(0,0,0,.25);z-index:5}
 .gcard.zentrum{background:var(--y);border-color:var(--ink)}
 .gcard.pending{outline:5px solid var(--g)}
@@ -287,7 +290,9 @@ var CARDS=["Container","Kostensenkung","Welthandel","Handelsströme","Triade","m
 var VERBS=["ermöglicht","senkt","steuert","verlagert","verbindet","führt zu","dominiert","fördert","lenkt","zieht an"];
 var canvas=$("#gcanvas"),lines=$("#glines"),svg=$("#gsvg");
 var pos={},arrows=[],mode="move",pending=null,zentrum=null,els={},labelEls=[],menuEl=null;
-function initPos(){pos={};CARDS.forEach(function(c,i){pos[c]={x:((i%6)+0.5)/6,y:i<6?0.66:0.86}})}
+function schmal(){return canvas.clientWidth>0&&canvas.clientWidth<600}
+var angefasst=false,warSchmal=false;
+function initPos(){pos={};angefasst=false;warSchmal=schmal();CARDS.forEach(function(c,i){pos[c]=warSchmal?{x:((i%3)+0.5)/3,y:0.56+Math.floor(i/3)*0.125}:{x:((i%6)+0.5)/6,y:i<6?0.66:0.86}})}
 /* Die Bühne wird skaliert: Zeigerpositionen auf Layoutmaße umrechnen. */
 function maß(){var r=canvas.getBoundingClientRect(),W=canvas.clientWidth,H=canvas.clientHeight;return {r:r,W:W,H:H,k:W?r.width/W:1}}
 CARDS.forEach(function(c){
@@ -304,7 +309,7 @@ function attachDrag(d,c){
   });
   d.addEventListener("pointermove",function(e){
     if(!active)return;if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>6)moved=true;
-    if(!moved)return;var m=maß();
+    if(!moved)return;angefasst=true;var m=maß();
     var hw=d.offsetWidth/2/m.W,hh=d.offsetHeight/2/m.H;
     pos[c].x=Math.min(1-hw,Math.max(hw,((e.clientX-m.r.left)/m.k-ox)/m.W));
     pos[c].y=Math.min(1-hh,Math.max(hh,((e.clientY-m.r.top)/m.k-oy)/m.H));
@@ -323,6 +328,7 @@ function tap(c){
 }
 layoutG=function(){
   var W=canvas.clientWidth,H=canvas.clientHeight;if(!W)return;
+  if(!angefasst&&!arrows.length&&schmal()!==warSchmal)initPos();
   svg.setAttribute("viewBox","0 0 "+W+" "+H);
   CARDS.forEach(function(c){
     var e=els[c];e.style.left=(pos[c].x*W)+"px";e.style.top=(pos[c].y*H)+"px";
@@ -372,7 +378,8 @@ $("#g-hint").addEventListener("click",function(){
   [["Container","Kostensenkung"],["Kostensenkung","Welthandel"]].forEach(function(p){
     if(!arrows.some(function(a){return a.a===p[0]&&a.b===p[1]}))arrows.push({a:p[0],b:p[1],label:""});
   });
-  pos["Container"]={x:0.14,y:0.16};pos["Kostensenkung"]={x:0.42,y:0.16};pos["Welthandel"]={x:0.7,y:0.16};
+  if(schmal()){pos["Container"]={x:0.17,y:0.08};pos["Kostensenkung"]={x:0.8,y:0.08};pos["Welthandel"]={x:0.8,y:0.36}}
+  else{pos["Container"]={x:0.14,y:0.16};pos["Kostensenkung"]={x:0.42,y:0.16};pos["Welthandel"]={x:0.7,y:0.16}}
   layoutG();
 });
 
