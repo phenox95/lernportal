@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monsun: Ein Jahr Wind und Regen</title>
+<link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.json">
+<script src="../../assets/garden/offline.js" defer></script>
+<meta name="description" content="Schiebe den Regler durch das Jahr und sieh, wie sich über Indien der Wind dreht und der Regen kommt.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/garden/garden.css">
+<script src="../../assets/garden/garden.js"></script>
+<link rel="stylesheet" href="../../assets/garden/modell.css">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="../../">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="../../">Start</a><a href="../../biologie/">Biologie</a><a href="../../geografie/">Geografie</a><a href="../../alle/">Material</a><a href="../../bne/">Nachhaltigkeit</a><a href="../../nachrichten/">Nachrichten</a><a href="../../begriffe/">Begriffe</a><a href="../../kalender/">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="../../">Start</a></li><li><a href="../../biologie/">Biologie</a></li><li><a href="../../geografie/">Geografie</a></li><li><a href="../../alle/">Material</a></li><li><a href="../../bne/">Nachhaltigkeit</a></li><li><a href="../../nachrichten/">Nachrichten</a></li><li><a href="../../begriffe/">Begriffe</a></li><li><a href="../../kalender/">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" data-werkzeug="monsun">
+<section class="titel rahmen" aria-labelledby="h-wz">
+  <p class="klein neben"><a href="../../geografie/">Geografie</a>, Klasse 7, Risikoräume</p>
+  <h1 id="h-wz">Der Monsun</h1>
+  <p class="lead">Im Januar ist Mumbai trocken, im Juli steht die Stadt unter Wasser. Finde heraus, was sich dazwischen ändert.</p>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-au1">
+  <h2 id="h-au1">Ein Jahr mit dem Monsun</h2>
+  <p class="mass">Schiebe den Regler durch das Jahr. Achte auf 3 Dinge: die Pfeile für den <b>Wind</b>, die Wolken für den <b>Regen</b> und die <b>Temperaturen</b>.</p>
+  <div class="mb-paar">
+  <div class="mb-links">
+    <h3>Modell: Land und Meer</h3>
+    <div class="au-bild"><img src="../../assets/garden/bilder/monsun/block.webp" width="1920" height="1080" alt="Südasien als Block mit hohem Relief. Indien ragt wie ein Dreieck ins Meer. Im Norden steht eine Mauer aus hohen Bergen."><button type="button" class="au-punkt" style="left:61.1%;top:22.8%" data-n="Himalaya" aria-label="Nummer 1: Namen zeigen" aria-pressed="false">1</button><button type="button" class="au-punkt" style="left:70%;top:14.5%" data-n="Hochland von Tibet" aria-label="Nummer 2: Namen zeigen" aria-pressed="false">2</button><button type="button" class="au-punkt" style="left:40.0%;top:56.3%" data-n="Westghats" aria-label="Nummer 3: Namen zeigen" aria-pressed="false">3</button><button type="button" class="au-punkt" style="left:22.2%;top:56.9%" data-n="Arabisches Meer" aria-label="Nummer 4: Namen zeigen" aria-pressed="false">4</button><button type="button" class="au-punkt" style="left:69.0%;top:52.8%" data-n="Golf von Bengalen" aria-label="Nummer 5: Namen zeigen" aria-pressed="false">5</button><button type="button" class="au-punkt" style="left:36.4%;top:46.8%" data-n="Mumbai" aria-label="Nummer 6: Namen zeigen" aria-pressed="false">6</button><button type="button" class="au-punkt" style="left:52.2%;top:30.7%" data-n="Gangesebene" aria-label="Nummer 7: Namen zeigen" aria-pressed="false">7</button></div>
+    <p class="au-geprueft" id="au-geprueft" aria-live="polite"></p>
+    <div class="mb-neben"><p class="eb-zeit"><b id="mo-monat"></b></p>
+    <div class="au-stand mo-stand" aria-live="polite"><p id="mo-text"></p></div>
+    
+    <table class="eb-werte"><tbody><tr><th scope="row">Land (Neu-Delhi)</th><td id="mo-land"></td></tr><tr><th scope="row">Meer (Arabisches Meer)</th><td id="mo-meer"></td></tr><tr><th scope="row">Regen in Mumbai</th><td id="mo-mm"></td></tr></tbody></table>
+    <svg class="mo-klima" viewBox="0 0 600 305" role="img" aria-label="Regen in Mumbai in jedem Monat: Juni 506, Juli 769, August 472, September 356, Oktober 82 Millimeter. In den anderen Monaten fast nichts."><text x="0" y="24">Regen in Mumbai in mm</text><path d="M58 262H592M58 172H592M58 82H592" stroke="#1d2420" stroke-width="1.5" stroke-opacity=".5"/><text x="50" y="270" text-anchor="end">0</text><text x="50" y="180" text-anchor="end">300</text><text x="50" y="90" text-anchor="end">600</text><g id="mo-balken"></g></svg></div>
+  </div>
+  <div class="mb-rechts">
+    <h3>Animation: Wind und Regen</h3>
+    <div class="mo-feld">
+  <img src="../../assets/garden/bilder/monsun/trocken.webp" width="1600" height="1665" alt=""><img id="mo-gruen" src="../../assets/garden/bilder/monsun/gruen.webp" width="1600" height="1665" alt="">
+  <canvas id="mo-himmel" width="900" height="937"></canvas><canvas id="mo-wetter" width="1600" height="1665"></canvas>
+  <svg class="au-modell eb-karte mo-karte" id="mo-karte" viewBox="0 0 1600 1665" role="img" aria-label="Karte von Südasien. Pfeile zeigen den Wind, Wolken den Regen im gewählten Monat.">
+    <g><circle cx="520" cy="860" r="11" fill="#fff" stroke="#1d2420" stroke-width="5"/><text x="494" y="874" text-anchor="end">Mumbai</text><circle cx="725" cy="406" r="11" fill="#fff" stroke="#1d2420" stroke-width="5"/><text x="751" y="388" text-anchor="start">Neu-Delhi</text></g>
+    <g class="mo-meer"><text x="250" y="1120" text-anchor="middle">Arabisches Meer</text><text x="1150" y="1010" text-anchor="middle">Golf von Bengalen</text><text x="800" y="1600" text-anchor="middle">Indischer Ozean</text></g>
+    <g id="mo-sw" opacity="0"><g><circle cx="520" cy="560" r="50" fill="#B3240F" stroke="#fff" stroke-width="7"/><text x="520" y="584" text-anchor="middle" class="mo-ht">T</text></g><g><circle cx="330" cy="1530" r="50" fill="#123F73" stroke="#fff" stroke-width="7"/><text x="330" y="1554" text-anchor="middle" class="mo-ht">H</text></g></g><g id="mo-wi" opacity="0"><g><circle cx="860" cy="190" r="50" fill="#123F73" stroke="#fff" stroke-width="7"/><text x="860" y="214" text-anchor="middle" class="mo-ht">H</text></g><g><circle cx="1130" cy="1530" r="50" fill="#B3240F" stroke="#fff" stroke-width="7"/><text x="1130" y="1554" text-anchor="middle" class="mo-ht">T</text></g></g>
+  </svg>
+  </div>
+    <div class="au-regler">
+      <label for="mo-t">Monat: <output id="mo-to"></output></label>
+      <div class="au-lauf"><button type="button" class="knopf" id="mo-los">Abspielen</button><input type="range" id="mo-t" min="0" max="12" step="0.05" value="0.5"></div>
+    </div>
+  </div>
+  </div>
+  <p class="mass mo-legende"><b>Wolken:</b> Je dichter die Wolken, desto mehr Regen fällt dort. <b>Pfeile:</b> Je länger der Pfeil, desto stärker weht der Wind.</p>
+  <p class="mass mo-legende"><span class="mo-t">T</span> Tief: warme Luft steigt auf. <span class="mo-h">H</span> Hoch: kühle Luft sinkt ab. Der Wind weht vom Hoch zum Tief.</p>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-au2">
+  <h2 id="h-au2">Aufgaben</h2>
+  <ol class="au-aufg">
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Ordne</b> jeder Nummer im Modell ein Wort zu. Schreib es auf. Tippe dann auf die Nummer und prüfe.<br><b>Wörter:</b> Arabisches Meer, Gangesebene, Golf von Bengalen, Himalaya, Hochland von Tibet, Mumbai, Westghats</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Beschreibe</b>, woher der Wind in Indien im Januar und im Juli kommt.</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Ermittle</b> die Monate, in denen in Mumbai mehr als 100 mm Regen fallen.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Erkläre</b>, warum der Wind im Sommer vom Meer zum Land weht. Nutze die Temperaturen und die Wörter Hoch und Tief.</li>
+    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Beurteile</b> die Aussage: „Der Monsun ist ein Unglück für Indien.“</li>
+  
+  </ol>
+  <details class="au-hilfe"><summary>Satzanfänge</summary><p class="mass">Im Januar weht der Wind von … nach …<br>Im Sommer ist das Land … als das Meer. Deshalb …<br>Über dem Land entsteht ein …<br>Der Monsun ist wichtig für … Er ist gefährlich, wenn …</p></details>
+  <p class="klein neben mass">Land und Meeresboden sind aus echten Messdaten gebaut. Die Höhen sind stark vergrößert, sonst wären die Berge auf dieser Karte kaum zu sehen. Höhendaten: Terrain Tiles (SRTM, GMTED2010, ETOPO1). Küsten: Natural Earth.</p>
+  <p class="klein neben mass"><b>Das ist ein Modell.</b> Wind und Regen auf der Karte sind Mittelwerte aus 30 Jahren (1990 bis 2019). Die Wolken sind daraus berechnet, es sind keine Fotos. In echt ist kein Tag genau so, und der Monsun kommt in jedem Jahr etwas früher oder später. Auch die Drehung der Erde lenkt den Wind ab, darum weht er schräg. Der Südosten Indiens bekommt viel Regen erst im Oktober und November. Karte: ERA5, enthält veränderte Informationen des Copernicus Climate Change Service. Balken: Mittelwerte für Mumbai-Colaba 1991 bis 2020 (IMD). Temperaturen: gerundete Mittelwerte.</p>
+</section>
+<script src="../../assets/garden/modell.js"></script>
+<script src="wetter.js"></script>
+<script src="monsun.js"></script>
+</main>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="../../stunden/">Alle Stunden</a></li><li><a href="../../alle/">Alle Materialien</a></li><li><a href="../../werkzeuge/karteikasten/">Karteikasten</a></li><li><a href="../../labor/begriffe-sprachen/">Begriffe in Familiensprachen</a></li><li><a href="../../suchsel/">Suchsel</a></li><li><a href="../../labor/">Labor</a></li></ul>
+    <ul class="klein"><li><a href="../../hilfe/">Hilfe</a></li><li><a href="../../fuer-lehrkraefte/">Für Lehrkräfte</a></li><li><a href="../../werkzeuge/quellenblatt/">Quellenblatt</a></li><li><a href="../../impressum/">Impressum</a></li><li><a href="../../datenschutz/">Datenschutz</a></li><li><a href="../../assets/garden/LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>

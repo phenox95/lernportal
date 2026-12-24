@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Zelle aufschneiden</title>
+<link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.json">
+<script src="../../assets/garden/offline.js" defer></script>
+<meta name="description" content="Schneide eine Tierzelle und eine Pflanzenzelle auf und sieh, wie der Schnitt im Mikroskop aussieht.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/garden/garden.css">
+<script src="../../assets/garden/garden.js"></script>
+<link rel="stylesheet" href="../../assets/garden/modell.css">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="../../">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="../../">Start</a><a href="../../biologie/" aria-current="page">Biologie</a><a href="../../geografie/">Geografie</a><a href="../../alle/">Material</a><a href="../../bne/">Nachhaltigkeit</a><a href="../../nachrichten/">Nachrichten</a><a href="../../begriffe/">Begriffe</a><a href="../../kalender/">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="../../">Start</a></li><li><a href="../../biologie/">Biologie</a></li><li><a href="../../geografie/">Geografie</a></li><li><a href="../../alle/">Material</a></li><li><a href="../../bne/">Nachhaltigkeit</a></li><li><a href="../../nachrichten/">Nachrichten</a></li><li><a href="../../begriffe/">Begriffe</a></li><li><a href="../../kalender/">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" data-werkzeug="zelle">
+<section class="titel rahmen" aria-labelledby="h-wz">
+  <p class="klein neben"><a href="../../biologie/">Biologie</a>, Klasse 7, Zelle</p>
+  <h1 id="h-wz">Schneide eine Zelle auf</h1>
+  <p class="lead">Die Tierzelle hier gab es wirklich: Es ist eine Fresszelle, Schicht für Schicht mit dem Mikroskop aufgenommen. Schneide sie auf und vergleiche sie mit einer Pflanzenzelle.</p>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-au1">
+  <h2 id="h-au1">Modell und Mikroskop</h2>
+  <p class="mass">Schiebe den Regler: Der Schnitt wandert von oben nach unten durch die Zelle. Neben dem Modell siehst du, wie genau dieser Schnitt im <b>Elektronenmikroskop</b> aussieht.</p>
+  <fieldset class="au-wahl"><legend>Wähle eine Zelle</legend><label><input type="radio" name="ze-a" value="tier" checked> Tierzelle</label><label><input type="radio" name="ze-a" value="pflanze"> Pflanzenzelle</label></fieldset>
+  <div class="au-regler im-lauf"><label for="ze-t">Schnitt: <output id="ze-to"></output></label><input type="range" id="ze-t" min="0" max="6" step="1" value="4"></div>
+  <div class="mb-paar ze-paar">
+  <div class="mb-links">
+    <h3>Modell</h3>
+    <div class="au-bild"><img id="ze-modell" src="../../assets/garden/bilder/zelle/tier-4.webp" width="1600" height="900" alt=""><div class="ze-punkte" data-zelle="tier"><button type="button" class="au-punkt" style="left:81%;top:55%" data-n="Zellmembran" aria-label="Nummer 1: Namen zeigen" aria-pressed="false">1</button><button type="button" class="au-punkt" style="left:36%;top:66%" data-n="Zellkern" aria-label="Nummer 2: Namen zeigen" aria-pressed="false">2</button><button type="button" class="au-punkt" style="left:70.6%;top:55.5%" data-n="Zellplasma" aria-label="Nummer 3: Namen zeigen" aria-pressed="false">3</button><button type="button" class="au-punkt" style="left:50%;top:34%" data-n="Mitochondrium" aria-label="Nummer 4: Namen zeigen" aria-pressed="false">4</button></div><div class="ze-punkte" data-zelle="pflanze" style="display:none"><button type="button" class="au-punkt" style="left:41%;top:84%" data-n="Zellwand" aria-label="Nummer 1: Namen zeigen" aria-pressed="false">1</button><button type="button" class="au-punkt" style="left:87.4%;top:56%" data-n="Zellmembran" aria-label="Nummer 2: Namen zeigen" aria-pressed="false">2</button><button type="button" class="au-punkt" style="left:17%;top:53%" data-n="Zellkern" aria-label="Nummer 3: Namen zeigen" aria-pressed="false">3</button><button type="button" class="au-punkt" style="left:59.4%;top:24.6%" data-n="Zellplasma" aria-label="Nummer 4: Namen zeigen" aria-pressed="false">4</button><button type="button" class="au-punkt" style="left:37%;top:38.3%" data-n="Vakuole" aria-label="Nummer 5: Namen zeigen" aria-pressed="false">5</button><button type="button" class="au-punkt" style="left:85.3%;top:37%" data-n="Chloroplast" aria-label="Nummer 6: Namen zeigen" aria-pressed="false">6</button><button type="button" class="au-punkt" style="left:70.2%;top:25.6%" data-n="Mitochondrium" aria-label="Nummer 7: Namen zeigen" aria-pressed="false">7</button></div></div>
+    <p class="au-geprueft" id="au-geprueft" aria-live="polite"></p>
+  </div>
+  <div class="mb-rechts">
+    <h3>Derselbe Schnitt im Elektronenmikroskop</h3>
+    <div class="ze-kreis"><div class="ze-rund"><img id="ze-mikro" src="../../assets/garden/bilder/zelle/mikro-tier-4.webp" width="900" height="900" alt=""></div><p class="ze-leer" id="ze-leer">Noch kein Schnitt</p></div>
+  </div>
+  </div>
+  <div class="au-stand" aria-live="polite"><p id="ze-text"></p></div>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-au2">
+  <h2 id="h-au2">Aufgaben</h2>
+  <ol class="au-aufg">
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Ordne</b> jeder Nummer im Modell ein Wort zu. Schreib es auf. Tippe dann auf die Nummer und prüfe. Die Nummern siehst du beim Schnitt „Mitte“.<span data-zelle="tier"><br><b>Wörter:</b> Mitochondrium, Zellkern, Zellmembran, Zellplasma</span><span data-zelle="pflanze" style="display:none"><br><b>Wörter:</b> Chloroplast, Mitochondrium, Vakuole, Zellkern, Zellmembran, Zellplasma, Zellwand</span></li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Beschreibe</b>, welche Zellbestandteile du bei der Pflanzenzelle nacheinander siehst.</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Vergleiche</b> Tierzelle und Pflanzenzelle in einer Tabelle: Was haben beide? Was hat nur die Pflanzenzelle?</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Erkläre</b>, warum man im Mikroskop bei manchen Zellen keinen Zellkern sieht, obwohl die Zelle einen hat.</li>
+    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Beurteile</b> das Modell: Was zeigt es gut? Was ist in einer echten Zelle anders?</li>
+  
+  </ol>
+  <details class="au-hilfe"><summary>Satzanfänge</summary><p class="mass">Zuerst sehe ich … Dann trifft der Schnitt …<br>Beide Zellen haben … Nur die Pflanzenzelle hat …<br>Man sieht keinen Zellkern, wenn der Schnitt …<br>Das Modell zeigt gut, dass … In einer echten Zelle …</p></details>
+  <p class="klein neben mass"><b>Das ist ein Modell.</b> Die Farben sind ausgedacht. Die Tierzelle ist aus echten Aufnahmen gebaut, auch das graue Bild ist echt. Die Pflanzenzelle ist nach echten Aufnahmen nachgebaut, ihr graues Bild ist berechnet. Zellwand und Zellmembran sind bei ihr dicker als in echt. Nicht jede Pflanzenzelle hat Chloroplasten.</p>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-au3">
+  <h2 id="h-au3">Schau genauer hin</h2>
+  <div class="ze-echt">
+    <figure><img src="../../assets/garden/bilder/zelle/fresszelle.webp" width="1600" height="1000" loading="lazy" alt="Aufgeschnittene Fresszelle: Zellkern violett, viele rote Mitochondrien, dazwischen gelbe, grüne und rosa Körper."><figcaption><b>So voll ist die Fresszelle.</b> Violett ist der Zellkern, rot sind die Mitochondrien. Alle anderen Farben zeigen weitere Bestandteile. Du lernst sie später kennen.</figcaption></figure>
+    <figure><img src="../../assets/garden/bilder/zelle/chloroplast.webp" width="1000" height="1250" loading="lazy" alt="Echte Aufnahme eines Chloroplasten in Grau: dunkle Stapel aus Häutchen und zwei große helle Stärkekörner."><figcaption><b>Ein echter Chloroplast</b> aus einem Tabakblatt, etwa 5 Tausendstel Millimeter lang. Die dunklen Streifen fangen das Licht ein. Die 2 großen Körper sind Stärke, der Vorrat der Pflanze.</figcaption></figure>
+  </div>
+  <ol class="au-aufg">
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Erkläre</b>, warum eine Fresszelle so viele Mitochondrien braucht. Tipp: Sie kriecht durch den Körper und frisst Krankheitserreger.</li>
+    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Begründe</b>, warum im Chloroplasten Stärke liegt, in der Fresszelle aber nicht.</li>
+  </ol>
+  <p class="klein neben mass">Aufnahmen: Fresszelle von OpenOrganelle, HHMI Janelia (CC BY 4.0), eingefärbt. Chloroplast von Kirk Czymmek, Danforth Plant Science Center, EMPIAR-11831 (CC0).</p>
+</section>
+<script src="../../assets/garden/modell.js"></script>
+<script src="zelle.js"></script>
+</main>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="../../stunden/">Alle Stunden</a></li><li><a href="../../alle/">Alle Materialien</a></li><li><a href="../../werkzeuge/karteikasten/">Karteikasten</a></li><li><a href="../../labor/begriffe-sprachen/">Begriffe in Familiensprachen</a></li><li><a href="../../suchsel/">Suchsel</a></li><li><a href="../../labor/">Labor</a></li></ul>
+    <ul class="klein"><li><a href="../../hilfe/">Hilfe</a></li><li><a href="../../fuer-lehrkraefte/">Für Lehrkräfte</a></li><li><a href="../../werkzeuge/quellenblatt/">Quellenblatt</a></li><li><a href="../../impressum/">Impressum</a></li><li><a href="../../datenschutz/">Datenschutz</a></li><li><a href="../../assets/garden/LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>

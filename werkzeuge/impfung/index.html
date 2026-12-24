@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impfung: Was Gedächtniszellen ändern</title>
+<link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.json">
+<script src="../../assets/garden/offline.js" defer></script>
+<meta name="description" content="Vergleiche zwei Menschen, die sich mit Masern anstecken: einer ist geimpft, einer nicht.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/garden/garden.css">
+<script src="../../assets/garden/garden.js"></script>
+<link rel="stylesheet" href="../../assets/garden/modell.css">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="../../">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="../../">Start</a><a href="../../biologie/" aria-current="page">Biologie</a><a href="../../geografie/">Geografie</a><a href="../../alle/">Material</a><a href="../../bne/">Nachhaltigkeit</a><a href="../../nachrichten/">Nachrichten</a><a href="../../begriffe/">Begriffe</a><a href="../../kalender/">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="../../">Start</a></li><li><a href="../../biologie/">Biologie</a></li><li><a href="../../geografie/">Geografie</a></li><li><a href="../../alle/">Material</a></li><li><a href="../../bne/">Nachhaltigkeit</a></li><li><a href="../../nachrichten/">Nachrichten</a></li><li><a href="../../begriffe/">Begriffe</a></li><li><a href="../../kalender/">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" data-werkzeug="impfung">
+<section class="titel rahmen" aria-labelledby="h-wz">
+  <p class="klein neben"><a href="../../biologie/">Biologie</a>, Klasse 9, Gesundheit</p>
+  <h1 id="h-wz">Der Körper erinnert sich</h1>
+  <p class="lead">Zwei Menschen stecken sich mit Masern an. Einer wird krank, der andere merkt nichts. Finde heraus, warum.</p>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-au1">
+  <h2 id="h-au1">Zwei Menschen, dasselbe Virus</h2>
+  <p class="mass">Beide Personen stecken sich am gleichen Tag mit <b>Masern</b> an. Schiebe den Regler und vergleiche.</p>
+  <div class="au-regler im-lauf">
+    <label for="im-t">Tage nach der Ansteckung: <output id="im-to"></output></label>
+    <div class="au-lauf"><button type="button" class="knopf" id="im-los">Abspielen</button><input type="range" id="im-t" min="0" max="28" step="0.1" value="0"></div>
+  </div>
+  <div class="mb-paar mb-drei im-paar">
+  <div>
+    <h3>Ganz nah am Virus</h3><p class="im-wer">So hilft ein Antikörper.</p><div class="mb-umschalt" role="group" aria-label="Film oder Bild zeigen" hidden><button type="button" class="knopf" data-zeigt="film" aria-pressed="true">Film</button><button type="button" class="knopf" data-zeigt="bild" aria-pressed="false">Bild mit Nummern</button></div><div data-teil="film"><figure class="bfilm hell" data-start="nein" data-ende="../../assets/garden/bilder/impfung/fresszelle-ende.webp"><div class="bfilm-bild"><video muted playsinline preload="metadata" controls poster="../../assets/garden/bilder/impfung/fresszelle-start.webp" width="1440" height="900" aria-label="Ein Masernvirus schwebt im Blut. Blaue Antikörper haften an seinen roten Stacheln. Eine Fresszelle umschließt das Virus und nimmt es auf."><source src="../../assets/garden/bilder/impfung/fresszelle.mp4" type="video/mp4"></video><span class="bfilm-name" data-von="0.50" data-bis="2.50" data-seite="links" data-bahn="0.50,39.0,9.3;0.83,39.0,8.4;1.17,38.9,7.9;1.50,38.5,8.0;1.83,38.1,8.7;2.17,37.7,9.9;2.50,37.5,11.5" style="left:39.0%;top:9.3%" aria-hidden="true"><i></i><b>Virus</b></span><span class="bfilm-name" data-von="5.33" data-bis="7.33" data-seite="unten" data-bahn="5.33,55.8,69.8;5.67,55.6,69.6;6.00,55.8,69.3;6.33,56.3,68.9;6.67,57.1,68.6;7.00,58.0,68.3;7.33,58.9,68.1" style="left:55.8%;top:69.8%" aria-hidden="true"><i></i><b>Antikörper</b></span><span class="bfilm-name" data-von="7.00" data-bis="10.00" data-seite="unten" data-bahn="7.00,86.5,22.1;7.33,85.6,22.2;7.67,85.0,22.2;8.00,84.6,22.2;8.33,84.6,22.2;8.67,84.4,22.2;9.00,84.0,22.2;9.33,83.6,22.2;9.67,83.0,22.2;10.00,82.4,22.2" style="left:86.5%;top:22.1%" aria-hidden="true"><i></i><b>Fresszelle</b></span><span class="bfilm-name" data-von="13.17" data-bis="15.00" data-seite="unten" data-bahn="13.17,57.3,52.6;13.50,59.1,52.7;13.83,60.8,52.7;14.17,62.2,52.8;14.50,63.2,52.8;14.83,63.3,52.8;15.00,63.3,52.8" style="left:57.3%;top:52.6%" aria-hidden="true"><i></i><b>Virus in der Fresszelle</b></span></div><div class="bfilm-steuer" hidden><button class="knopf voll" type="button">Film abspielen</button><label class="regler">Film selbst steuern<span class="bfilm-stand"></span><input type="range" min="0" max="1000" step="1" value="0"></label></div><div class="bfilm-stufen" role="group" aria-label="Zu einer Stelle springen" hidden><button type="button" class="knopf" data-sprung="0.6">Virus</button><button type="button" class="knopf" data-sprung="5.8">Antikörper haften</button><button type="button" class="knopf" data-sprung="9.6">Fresszelle greift zu</button><button type="button" class="knopf" data-sprung="14.9">Aufgenommen</button></div></figure></div><div data-teil="bild"><div class="au-bild"><img src="../../assets/garden/bilder/impfung/abwehr.webp" width="1920" height="1080" alt="Links eine große Kugel mit vielen roten und orangen Stacheln. Blaue Teilchen in Form eines Y haften daran. Rechts der Rand einer viel größeren Zelle mit blauen Teilchen auf der Haut."><button type="button" class="au-punkt" style="left:30%;top:53.5%" data-n="Masernvirus" aria-label="Nummer 1: Namen zeigen" aria-pressed="false">1</button><button type="button" class="au-punkt" style="left:9.6%;top:28.8%" data-n="Antigen" aria-label="Nummer 2: Namen zeigen" aria-pressed="false">2</button><button type="button" class="au-punkt" style="left:65.0%;top:76%" data-n="Antikörper" aria-label="Nummer 3: Namen zeigen" aria-pressed="false">3</button><button type="button" class="au-punkt" style="left:94%;top:50%" data-n="Gedächtniszelle" aria-label="Nummer 4: Namen zeigen" aria-pressed="false">4</button><button type="button" class="au-punkt" style="left:86.0%;top:42.5%" data-n="Rezeptor der Gedächtniszelle" aria-label="Nummer 5: Namen zeigen" aria-pressed="false">5</button></div><p class="au-geprueft" id="au-geprueft" aria-live="polite"></p></div>
+    <ul class="im-legende"><li><img src="../../assets/garden/bilder/impfung/leg-virus.webp" width="44" height="44" alt="">Virus</li><li><img src="../../assets/garden/bilder/impfung/leg-antikoerper.webp" width="44" height="44" alt="">Antikörper</li><li><img src="../../assets/garden/bilder/impfung/leg-fresszelle-klein.webp" width="44" height="44" alt="">Fresszelle</li><li><img src="../../assets/garden/bilder/impfung/leg-abwehrzelle.webp" width="44" height="44" alt="">Abwehrzelle, passt nicht zum Virus</li><li><img src="../../assets/garden/bilder/impfung/leg-abwehrzelle-passt.webp" width="44" height="44" alt="">Abwehrzelle, passt zum Virus</li><li><img src="../../assets/garden/bilder/impfung/leg-gedaechtniszelle.webp" width="44" height="44" alt="">Gedächtniszelle, mit vielen Rezeptoren</li></ul>
+    <p class="mass">Rote Strichlinie: Viren. Blaue Linie: Antikörper. Orange Fläche: Zeit, in der die Person krank ist.</p>
+  </div>
+  <div>
+    <h3>Person A: nicht geimpft</h3><p class="im-wer">Der Körper kennt das Virus nicht.</p>
+    <canvas class="im-blut" id="im-blut-1" width="560" height="440" role="img" aria-label="Blut von Person A: Zellen, Viren und Antikörper in Bewegung. Was passiert, steht im Text darunter."></canvas>
+    <svg class="au-modell" id="im-bild-1" viewBox="0 495 760 280" role="img" aria-label="Blut von Person A mit Viren, Abwehrzellen und Antikörpern. Darunter zwei Kurven: Viren steigen bis Tag 12, Antikörper erst ab Tag 9."></svg>
+    <div class="au-stand" aria-live="polite"><p id="im-1-text"></p><p><b id="im-1-kr"></b></p></div>
+  </div>
+  <div>
+    <h3>Person B: geimpft</h3><p class="im-wer">Der Körper kennt das Virus schon.</p>
+    <canvas class="im-blut" id="im-blut-2" width="560" height="440" role="img" aria-label="Blut von Person B: Zellen, Viren und Antikörper in Bewegung. Was passiert, steht im Text darunter."></canvas>
+    <svg class="au-modell" id="im-bild-2" viewBox="0 495 760 280" role="img" aria-label="Blut von Person B mit Viren, Gedächtniszellen und Antikörpern. Darunter zwei Kurven: Antikörper steigen schon ab Tag 3, Viren bleiben wenige."></svg>
+    <div class="au-stand" aria-live="polite"><p id="im-2-text"></p><p><b id="im-2-kr"></b></p></div>
+  </div>
+  </div>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-au2">
+  <h2 id="h-au2">Aufgaben</h2>
+  <ol class="au-aufg">
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Ordne</b> jeder Nummer im Bild ein Wort zu. Schreib es auf. Tippe dann auf die Nummer und prüfe.<br><b>Wörter:</b> Antigen, Antikörper, Gedächtniszelle, Masernvirus, Rezeptor der Gedächtniszelle</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Beschreibe</b>, was bei Person A von Tag 0 bis Tag 28 passiert.</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Vergleiche</b> die blauen Kurven: Ab welchem Tag gibt es bei Person A und bei Person B viele Antikörper?</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Erkläre</b> mit dem Film, wie Antikörper und Fresszelle zusammenarbeiten.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Erkläre</b>, warum Person B nicht krank wird. Nutze das Wort Gedächtniszellen.</li>
+    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Beurteile</b> die Aussage: „Ich brauche keine Impfung. Nach der Krankheit bin ich auch geschützt.“</li>
+  
+  </ol>
+  <details class="au-hilfe"><summary>Satzanfänge</summary><p class="mass">Zuerst … Ab Tag … Am Ende …<br>Bei Person A steigt …, bei Person B steigt …<br>Gedächtniszellen erkennen …, deshalb …<br>Die Aussage ist richtig / falsch, weil … Masern können …</p></details>
+  <p class="klein neben mass">So klein ist das: Auf 1 Millimeter passen mehrere Tausend Masernviren nebeneinander. Die Form von Stacheln und Antikörpern ist gemessen, ihr Platz ist nachgebaut. Im Film ist die Fresszelle aufgeschnitten, ihre Haut und ihr Inneres sind nachgebaut. Die Farben sind ausgedacht. Strukturen: Protein Data Bank, 1IGT, 2RKC und 5YXW (CC0).</p>
+  <p class="klein neben mass"><b>Das ist ein Modell.</b> Die Zellen sind nach dem Vorbild von Bildern aus dem Elektronenmikroskop nachgebaut, die Farben sind ausgedacht. Die Form der Antikörper ist gemessen. Viren und Antikörper sind in echt viel kleiner als die Zellen. Die Kurven zeigen den typischen Verlauf, keine Messwerte. Bei Masern vergehen meist 10 bis 12 Tage bis zum Fieber und etwa 14 Tage bis zum Ausschlag. Masern können Lunge und Gehirn schädigen. Nach 2 Impfungen sind fast alle Menschen geschützt. Im Körper arbeiten noch mehr Abwehrzellen mit, zum Beispiel Zellen, die befallene Zellen zerstören. Zahlen zu Masern: CDC, Pink Book.</p>
+</section>
+<script src="../../assets/garden/modell.js"></script>
+<script src="../../assets/garden/film.js" defer></script>
+<script src="impfung.js"></script>
+</main>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="../../stunden/">Alle Stunden</a></li><li><a href="../../alle/">Alle Materialien</a></li><li><a href="../../werkzeuge/karteikasten/">Karteikasten</a></li><li><a href="../../labor/begriffe-sprachen/">Begriffe in Familiensprachen</a></li><li><a href="../../suchsel/">Suchsel</a></li><li><a href="../../labor/">Labor</a></li></ul>
+    <ul class="klein"><li><a href="../../hilfe/">Hilfe</a></li><li><a href="../../fuer-lehrkraefte/">Für Lehrkräfte</a></li><li><a href="../../werkzeuge/quellenblatt/">Quellenblatt</a></li><li><a href="../../impressum/">Impressum</a></li><li><a href="../../datenschutz/">Datenschutz</a></li><li><a href="../../assets/garden/LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>

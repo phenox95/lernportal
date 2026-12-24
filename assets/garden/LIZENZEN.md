@@ -21,6 +21,8 @@
 
 - `bilder/erde-0.webp` bis `erde-5.webp`, `bilder/erde-film.*`, `bilder/filme/jahreszeiten.*`, `platten.*`, `synapse.*` (WebM, MP4, Start- und Endbild): eigene Filme und Bilder, mit Blender 5.3 (GPL, Ausgabe frei nutzbar) gerendert. Skripte auf dem Entwurfs-Branch unter `entwuerfe/konzept-5-garden/werkzeug/blender/` (`erde-film.py`, `jahreszeiten-film.py`, `platten-film.py`, `synapse-film.py`, `film_post.py`), mit ffmpeg kodiert. Keine Personen.
 - Erdoberfläche (Erdfilm, Jahreszeiten): NASA Visible Earth, Blue Marble „Whole world - land and oceans 12000.jpg“, gemeinfrei (NASA Goddard Space Flight Center), https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans_12000.jpg. Relief und Glanz: Natural Earth ne_50m_land, gemeinfrei.
+- `bilder/filme/fotosynthese.*` (23.12.2026): eigener Film, gezeichnet und berechnet, Teilchen mit Blender 5.3 gerendert, keine Fotos. Ton vollständig berechnet (`ton.py`), keine fremden Aufnahmen. Skripte: `tools/film-fotosynthese/`.
+- `bilder/filme/wald-atom.*` (23.12.2026): eigener Film, steht unter CC BY-SA 4.0. Fotos, zugeschnitten und als Kamerafahrt bearbeitet: Wald von Gianluca Congi (iNaturalist, Beobachtung 291016921, CC BY-SA 4.0), Rotbuche von jamie-aa (iNaturalist, Beobachtung 302399720, CC BY 4.0), Blatt von Gerd Eichmann (Wikimedia Commons, „Baden-Baden-Fagus sylvatica-34-Rot-Buche-Blatt-2012-gje.jpg“, CC BY-SA 4.0). Tiefe der Fotos geschätzt mit Depth Anything V2 small (Apache 2.0). Zelle mit Blender 5.3, Chloroplast, Molekül und Atom mit numpy selbst gezeichnet, keine fremden Mikroskopbilder. Eiweiße, Farbstoffe und Fette der Membran aus der Protein Data Bank (CC0 1.0): 5XNL (Fotosystem II mit Lichtsammlern, Erbse), 5L8R (Fotosystem I, Erbse), 6RQF (Cytochrom b6f, Spinat), 6FKF (ATP-Synthase, Spinat), 1RCX (Rubisco, Spinat), 1AG6 (Plastocyanin, Spinat). Das gezeigte Chlorophyll a stammt aus 5XNL, die Wasserstoff-Atome sind ergänzt. Ton vollständig berechnet (`ton.py`). Skripte: `tools/film-wald-atom/`.
 
 ### Etappe 4: Übungen (`uebungen/`, 21.12.2026)
 
@@ -38,3 +40,28 @@
 
 - Klimastreifen der Geografie-Seite: Daten NASA GISTEMP v4 (gemeinfrei), im Entwurf in die Seite gezeichnet.
 - Art-Symbole der Materialliste: Lucide, ISC-Lizenz. Keine erkennbaren Personen in den Bildern.
+
+## Das Auge (`werkzeuge/auge/`, 23.12.2026)
+
+- `bilder/auge/modell.webp`: eigenes Computermodell, mit Blender gerendert (`tools/auge-modell/modell.py`, `fundus.py`). Studiolicht: `studio_small_09` von Poly Haven, CC0.
+- `bilder/auge/schnitt.webp`: eigene Zeichnung (`tools/auge-modell/schnitt.py`).
+
+## Die Synapse (`werkzeuge/synapse/`, 23.12.2026)
+
+- `bilder/synapse/modell.webp`: eigenes Computermodell, mit Blender gerendert (`tools/synapse-modell/modell.py`). Studiolicht: `studio_small_09` von Poly Haven, CC0.
+- `bilder/synapse/schnitt.webp`: eigene Zeichnung (`tools/synapse-modell/schnitt.py`, als Bild gespeichert mit `shot.js`).
+
+## Alarm für Tokio (`werkzeuge/erdbeben/`, 23.12.2026)
+
+- `bilder/erdbeben/karte.webp` und `bilder/erdbeben/block.webp`: eigene Karte und eigenes Computermodell (Blender), Skripte in `tools/erdbeben-modell/`. Lichtquelle: `studio_small_09` von Poly Haven, CC0.
+- Höhen und Meerestiefen: Terrain Tiles (Mapzen/Tilezen, AWS Open Data), mit GMTED2010 und SRTM (courtesy of the U.S. Geological Survey) und ETOPO1 (U.S. National Oceanic and Atmospheric Administration). Küstenlinien: Natural Earth (gemeinfrei).
+
+## Modelle Ätna, Monsun, Impfung, Zelle, Genmutation
+
+- Bilder in `bilder/vulkan`, `bilder/monsun`: eigene Berechnung (Blender, numpy). Höhen und Meerestiefen: Terrain Tiles (AWS Open Data; SRTM, GMTED2010, EU-DEM, ETOPO1). EU-DEM: Produced using Copernicus data and information funded by the European Union, EU-DEM layers. Studiolicht: `studio_small_09` von Poly Haven, CC0. Küsten: Natural Earth (gemeinfrei).
+- Gesteinsschnitte in `bilder/vulkan`: gemalt mit Strukturen aus Gesteinsfotos von Poly Haven (cliff_side, marble_cliff_01, marble_cliff_03, rock_face_03, gravel_floor_02, burned_ground_01), CC0.
+- Wind und Regen in `werkzeuge/monsun/wetter.js`: ERA5, Mittel 1990 bis 2019, aufbereitet von WeatherBench 2. Enthält veränderte Informationen des Copernicus Climate Change Service. Weder die Europäische Kommission noch das ECMWF haften für die Nutzung dieser Informationen.
+- Bilder in `bilder/impfung`, `bilder/genmutation`: eigene Berechnung, Moleküle aus Strukturen der Protein Data Bank (CC0): 1IGT, 2RKC, 5YXW, 1BNA, 2HBS.
+- Fresszelle in `bilder/zelle` (`tier-*`, `mikro-tier-*`, `fresszelle`): Datensatz jrc_macrophage-2 von [OpenOrganelle](https://openorganelle.janelia.org/), HHMI Janelia, COSEM Project Team, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), über registry.opendata.aws/janelia-cosem (abgerufen am 23.12.2026). Zugeschnitten, eingefärbt, teils neu berechnet.
+- `bilder/zelle/chloroplast.webp`: Tabakblatt, Kirk Czymmek u. a., Danforth Plant Science Center, [EMPIAR-11831](https://doi.org/10.6019/EMPIAR-11831), CC0. Zugeschnitten.
+- Pflanzenzelle in `bilder/zelle` (`pflanze-*`, `mikro-pflanze-*`): eigene Berechnung (`tools/zelle-modell/pflanze.py`).

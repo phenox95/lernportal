@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Ätna: Schau in den Vulkan</title>
+<link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.json">
+<script src="../../assets/garden/offline.js" defer></script>
+<meta name="description" content="Schau in den Ätna und baue selbst einen Schichtvulkan und einen Schildvulkan.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/garden/garden.css">
+<script src="../../assets/garden/garden.js"></script>
+<link rel="stylesheet" href="../../assets/garden/modell.css">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="../../">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="../../">Start</a><a href="../../biologie/">Biologie</a><a href="../../geografie/">Geografie</a><a href="../../alle/">Material</a><a href="../../bne/">Nachhaltigkeit</a><a href="../../nachrichten/">Nachrichten</a><a href="../../begriffe/">Begriffe</a><a href="../../kalender/">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="../../">Start</a></li><li><a href="../../biologie/">Biologie</a></li><li><a href="../../geografie/">Geografie</a></li><li><a href="../../alle/">Material</a></li><li><a href="../../bne/">Nachhaltigkeit</a></li><li><a href="../../nachrichten/">Nachrichten</a></li><li><a href="../../begriffe/">Begriffe</a></li><li><a href="../../kalender/">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" data-werkzeug="vulkan">
+<section class="titel rahmen" aria-labelledby="h-wz">
+  <p class="klein neben"><a href="../../geografie/">Geografie</a>, Klasse 7, Risikoräume</p>
+  <h1 id="h-wz">Der Ätna</h1>
+  <p class="lead">Schau in den höchsten Vulkan Europas. Baue danach selbst einen Vulkan und finde heraus, was ihn steil oder flach macht.</p>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-au1">
+  <h2 id="h-au1">Der Ätna und dein Vulkan</h2>
+  <p class="mass">Magma ist nicht immer gleich. Manches fließt wie Honig, es ist <b>zähflüssig</b>. Manches fließt fast wie Öl, es ist <b>dünnflüssig</b>. Wähle dein Magma und lass den Vulkan 10-mal ausbrechen.</p>
+  <div class="mb-paar">
+  <div class="mb-links">
+    <h3>Der Ätna: innen und beim Ausbruch</h3><div class="mb-umschalt" role="group" aria-label="Film oder Bild zeigen" hidden><button type="button" class="knopf" data-zeigt="film" aria-pressed="true">Film</button><button type="button" class="knopf" data-zeigt="bild" aria-pressed="false">Bild mit Nummern</button></div><div data-teil="film"><figure class="bfilm hell" data-start="nein" data-ende="../../assets/garden/bilder/vulkan/aetna-ende.webp"><div class="bfilm-bild"><video muted playsinline preload="metadata" controls poster="../../assets/garden/bilder/vulkan/aetna-start.webp" width="1440" height="900" aria-label="Der Ätna als aufgeschnittener Block. Magma steigt aus der Kammer durch den Schlot. Am Gipfel steigen Asche und Gas auf, glühende Brocken fliegen. Lava fließt den Hang hinunter und wird fest."><source src="../../assets/garden/bilder/vulkan/aetna.mp4" type="video/mp4"></video><span class="bfilm-name" data-von="2.92" data-bis="4.00" data-seite="links" data-bahn="2.92,47.9,39.4;3.25,46.9,59.7;3.58,45.5,84.9;3.92,43.9,109.5;4.00,43.5,114.6" style="left:47.9%;top:39.4%" aria-hidden="true"><i></i><b>Magma steigt</b></span><span class="bfilm-name" data-von="6.25" data-bis="8.54" data-seite="links" data-bahn="6.25,36.5,44.6;6.58,35.9,45.2;6.92,35.5,45.8;7.25,35.0,46.3;7.58,34.7,46.8;7.92,34.4,47.3;8.25,34.2,47.7;8.54,34.0,48.0" style="left:36.5%;top:44.6%" aria-hidden="true"><i></i><b>Asche und Gas</b></span><span class="bfilm-name" data-von="7.92" data-bis="10.25" data-seite="rechts" data-bahn="7.92,59.4,84.4;8.25,58.9,84.4;8.58,58.3,84.2;8.92,57.8,83.9;9.25,57.2,83.5;9.58,56.5,82.9;9.92,55.9,82.3;10.25,54.9,77.7" style="left:59.4%;top:84.4%" aria-hidden="true"><i></i><b>Lava</b></span><span class="bfilm-name" data-von="14.00" data-bis="15.96" data-seite="rechts" data-bahn="14.00,50.9,40.5;14.33,50.9,40.4;14.67,50.9,40.3;15.00,50.9,40.3;15.33,50.9,40.2;15.67,50.9,40.2;15.96,50.9,40.2" style="left:50.9%;top:40.5%" aria-hidden="true"><i></i><b>Lava wird fest</b></span></div><div class="bfilm-steuer" hidden><button class="knopf voll" type="button">Film abspielen</button><label class="regler">Film selbst steuern<span class="bfilm-stand"></span><input type="range" min="0" max="1000" step="1" value="0"></label></div><div class="bfilm-stufen" role="group" aria-label="Zu einer Stelle springen" hidden><button type="button" class="knopf" data-sprung="3">Magma steigt</button><button type="button" class="knopf" data-sprung="6.6">Ausbruch</button><button type="button" class="knopf" data-sprung="9.8">Lava fließt</button><button type="button" class="knopf" data-sprung="15.5">Lava wird fest</button></div></figure></div><div data-teil="bild"><div class="au-bild"><img src="../../assets/garden/bilder/vulkan/block.webp" width="1920" height="1080" alt="Der Ätna als Block, vorne aufgeschnitten. Tief unten liegt eine glühende Kammer. Von ihr führt ein Gang bis zum Gipfel, ein zweiter zu einer Stelle am Hang."><button type="button" class="au-punkt" style="left:41.2%;top:20.2%" data-n="Krater" aria-label="Nummer 1: Namen zeigen" aria-pressed="false">1</button><button type="button" class="au-punkt" style="left:41.6%;top:36.6%" data-n="Schlot" aria-label="Nummer 2: Namen zeigen" aria-pressed="false">2</button><button type="button" class="au-punkt" style="left:42.6%;top:70.6%" data-n="Magmakammer" aria-label="Nummer 3: Namen zeigen" aria-pressed="false">3</button><button type="button" class="au-punkt" style="left:55.6%;top:33.2%" data-n="Nebenkrater" aria-label="Nummer 4: Namen zeigen" aria-pressed="false">4</button><button type="button" class="au-punkt" style="left:29.6%;top:38%" data-n="Schichten aus Lava und Asche" aria-label="Nummer 5: Namen zeigen" aria-pressed="false">5</button><button type="button" class="au-punkt" style="left:62.6%;top:31%" data-n="alter Lavastrom" aria-label="Nummer 6: Namen zeigen" aria-pressed="false">6</button><button type="button" class="au-punkt" style="left:90.3%;top:43%" data-n="Meer" aria-label="Nummer 7: Namen zeigen" aria-pressed="false">7</button></div><p class="au-geprueft" id="au-geprueft" aria-live="polite"></p></div>
+  </div>
+  <div class="mb-rechts">
+    <h3>Ausprobieren: Baue einen Vulkan</h3>
+    <div class="vu-feld">
+  <svg class="au-modell" id="vu-bild" viewBox="0 0 1600 900" role="img" aria-label="Schnitt durch den Boden mit Magmakammer und Schlot. Darüber wächst mit jedem Ausbruch ein Vulkan.">
+    <defs>
+      <clipPath id="vu-schere"></clipPath><clipPath id="vu-kammer"></clipPath>
+      <pattern id="vu-magma" width="190" height="380" patternUnits="userSpaceOnUse"><svg width="190" height="190"><image href="../../assets/garden/bilder/vulkan/magma.webp" xlink:href="../../assets/garden/bilder/vulkan/magma.webp" x="-260" y="-75" width="710" height="340" preserveAspectRatio="none"/></svg><g transform="translate(0 380) scale(1 -1)"><svg width="190" height="190"><image href="../../assets/garden/bilder/vulkan/magma.webp" xlink:href="../../assets/garden/bilder/vulkan/magma.webp" x="-260" y="-75" width="710" height="340" preserveAspectRatio="none"/></svg></g></pattern>
+    </defs>
+    <image href="../../assets/garden/bilder/vulkan/grund.webp" xlink:href="../../assets/garden/bilder/vulkan/grund.webp" x="0" y="560" width="1600" height="340" preserveAspectRatio="none"/>
+    <path d="M0 560H1600" stroke="#1d2420" stroke-width="3.5"/>
+    <g id="vu-teile"></g>
+    <text x="800" y="890" text-anchor="middle" class="vu-n">Magmakammer</text><text x="832" y="640" class="vu-n">Schlot</text>
+  </svg>
+  <canvas id="vu-feuer" width="1600" height="900" aria-hidden="true"></canvas>
+  </div>
+    <div class="au-regler">
+      <label for="vu-t">Fertige Ausbrüche: <output id="vu-to"></output></label>
+      <div class="au-lauf"><button type="button" class="knopf" id="vu-los">Abspielen</button><input type="range" id="vu-t" min="0" max="10" step="0.01" value="0"></div>
+      <label class="eb-echt"><input type="checkbox" id="vu-vgl"> anderen Vulkan dazu zeigen</label>
+    </div>
+    <fieldset class="au-wahl"><legend>Wähle dein Magma</legend><label><input type="radio" name="vu-art" value="zaeh" checked> zähflüssig, viel Gas</label><label><input type="radio" name="vu-art" value="duenn"> dünnflüssig, wenig Gas</label></fieldset>
+  </div>
+  </div>
+  <div class="mb-werte"><div class="au-stand" aria-live="polite"><span class="au-schritt" id="vu-kopf"></span><p id="vu-text"></p></div><table class="eb-werte"><tbody><tr><th scope="row">Neigung</th><td id="vu-h"></td></tr><tr><th scope="row">Form</th><td id="vu-b"></td></tr><tr><th scope="row">Material</th><td id="vu-aus"></td></tr></tbody></table></div>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-au2">
+  <h2 id="h-au2">Aufgaben</h2>
+  <ol class="au-aufg">
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Ordne</b> jeder Nummer im Bild ein Wort zu. Schreib es auf. Tippe dann auf die Nummer und prüfe.<br><b>Wörter:</b> alter Lavastrom, Krater, Magmakammer, Meer, Nebenkrater, Schichten aus Lava und Asche, Schlot</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Beschreibe</b> mit dem Film den Weg des Magmas bei einem Ausbruch.</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Vergleiche</b> die beiden Vulkane nach 10 Ausbrüchen: Hang, Form, Material.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Erkläre</b>, warum aus zähflüssigem Magma ein steiler Vulkan entsteht.</li>
+    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Beurteile</b> die Aussage: „Ein Schildvulkan ist ungefährlich.“</li>
+  
+  </ol>
+  <details class="au-hilfe"><summary>Satzanfänge</summary><p class="mass">Zuerst … Danach … Am Krater …<br>Der Schichtvulkan ist …, der Schildvulkan ist …<br>Zähflüssige Lava fließt nur …, deshalb …<br>Ein Schildvulkan ist gefährlich / weniger gefährlich, weil …</p></details>
+  <p class="klein neben mass">Die Oberfläche ist aus echten Messdaten gebaut, die Höhe ist fast doppelt so groß gezeichnet. Im Schnitt siehst du 3 Vulkane übereinander: Der Ätna ist auf den Resten von älteren Vulkanen gewachsen. Darunter liegen gefaltete Schichten aus einem alten Meer. Das Innere ist vereinfacht: Der echte Ätna hat viel mehr Schichten, mehrere Gipfelkrater und über 300 Nebenkrater. Im Film ist die Zeit stark gerafft, die Wege der Lava sind nachgebaut. Höhendaten: Terrain Tiles (SRTM, EU-DEM, ETOPO1).</p>
+  <p class="klein neben mass"><b>Das ist ein Modell.</b> In echt braucht ein Vulkan sehr viele Ausbrüche und oft Hunderttausende Jahre. Der Ätna ist ein Schichtvulkan. Seine Lava ist aber oft recht dünnflüssig, darum hat er auch breite, flache Hänge. Ein bekannter Schildvulkan ist der Mauna Loa auf Hawaii.</p>
+</section>
+<script src="../../assets/garden/modell.js"></script>
+<script src="../../assets/garden/film.js" defer></script>
+<script src="vulkan.js"></script>
+</main>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="../../stunden/">Alle Stunden</a></li><li><a href="../../alle/">Alle Materialien</a></li><li><a href="../../werkzeuge/karteikasten/">Karteikasten</a></li><li><a href="../../labor/begriffe-sprachen/">Begriffe in Familiensprachen</a></li><li><a href="../../suchsel/">Suchsel</a></li><li><a href="../../labor/">Labor</a></li></ul>
+    <ul class="klein"><li><a href="../../hilfe/">Hilfe</a></li><li><a href="../../fuer-lehrkraefte/">Für Lehrkräfte</a></li><li><a href="../../werkzeuge/quellenblatt/">Quellenblatt</a></li><li><a href="../../impressum/">Impressum</a></li><li><a href="../../datenschutz/">Datenschutz</a></li><li><a href="../../assets/garden/LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>

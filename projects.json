@@ -218,6 +218,11 @@
         "titel": "Lernmodul: Das Auge entdecken",
         "pfad": "biologie/klasse-9/nervensystem/auge-bau/",
         "art": "Übung"
+      },
+      {
+        "titel": "Modell: Das Auge aufgeschnitten",
+        "pfad": "werkzeuge/auge/",
+        "art": "Übung"
       }
     ],
     "verweise": [
@@ -264,6 +269,11 @@
       {
         "titel": "Simulation: Kurzsichtigkeit und Brille",
         "pfad": "biologie/klasse-9/nervensystem/kurzsichtigkeit/",
+        "art": "Übung"
+      },
+      {
+        "titel": "Modell: Das Auge aufgeschnitten",
+        "pfad": "werkzeuge/auge/",
         "art": "Übung"
       }
     ],
@@ -584,6 +594,16 @@
         "titel": "Lernmodul: Synapsen-Baukasten",
         "pfad": "biologie/klasse-9/nervensystem/synapse/",
         "art": "Übung"
+      },
+      {
+        "titel": "Film: Wie kommt ein Signal über den Spalt?",
+        "pfad": "filme/synapse/",
+        "art": "Übung"
+      },
+      {
+        "titel": "Modell: Die Synapse aufgeschnitten",
+        "pfad": "werkzeuge/synapse/",
+        "art": "Übung"
       }
     ],
     "verweise": [
@@ -657,7 +677,14 @@
         "grund": "Gleiche Reihe, gleicher Raum: Tourismus und Landwirtschaft nutzen den Ätna auf unterschiedliche Weise."
       }
     ],
-    "begriffe": true
+    "begriffe": true,
+    "dateien": [
+      {
+        "titel": "Modell: Der Ätna",
+        "pfad": "werkzeuge/vulkan/",
+        "art": "Übung"
+      }
+    ]
   },
   {
     "title": "Beispiel: Materialseite mit Dateien",
@@ -851,7 +878,14 @@
       15
     ],
     "begriffe": true,
-    "folge": 7
+    "folge": 7,
+    "dateien": [
+      {
+        "titel": "Modell: Schneide eine Zelle auf",
+        "pfad": "werkzeuge/zelle/",
+        "art": "Übung"
+      }
+    ]
   },
   {
     "title": "Die Zelle – Stunde 8: Zelldifferenzierung",
@@ -894,6 +928,11 @@
         "titel": "Arbeitsblatt Zelle, Gewebe, Organ, Organismus (Fassung 2)",
         "pfad": "biologie/klasse-7/zelle/zelle-zum-organismus/arbeitsblatt-2.pdf",
         "art": "Arbeitsblatt"
+      },
+      {
+        "titel": "Film: Was steckt alles in einem Wald?",
+        "pfad": "filme/wald-atom/",
+        "art": "Übung"
       }
     ],
     "begriffe": true,
@@ -1202,6 +1241,11 @@
         "pfad": "biologie/klasse-7/zelle/zellmodelle/arbeitsblatt-zellmodelle.pdf",
         "art": "Arbeitsblatt",
         "stufe": 2
+      },
+      {
+        "titel": "Modell: Schneide eine Zelle auf",
+        "pfad": "werkzeuge/zelle/",
+        "art": "Übung"
       }
     ],
     "verweise": [
@@ -1344,7 +1388,14 @@
         "grund": "Gleiche Reihe: Vulkanische Böden bringen am Ätna Chancen und Risiken für die Landwirtschaft."
       }
     ],
-    "begriffe": true
+    "begriffe": true,
+    "dateien": [
+      {
+        "titel": "Modell: Der Ätna",
+        "pfad": "werkzeuge/vulkan/",
+        "art": "Übung"
+      }
+    ]
   },
   {
     "title": "Erneuerbare Energien – Strom, Wärme, Verkehr",
@@ -1554,6 +1605,11 @@
         "pfad": "biologie/klasse-9/gesundheit/impfen/arbeitsblatt.pdf",
         "art": "Arbeitsblatt",
         "stufe": 2
+      },
+      {
+        "titel": "Modell: Der Körper erinnert sich",
+        "pfad": "werkzeuge/impfung/",
+        "art": "Übung"
       }
     ]
   },
@@ -1637,6 +1693,11 @@
         "pfad": "biologie/klasse-9/gesundheit/impfen-usa/arbeitsblatt.pdf",
         "art": "Arbeitsblatt",
         "stufe": 2
+      },
+      {
+        "titel": "Modell: Der Körper erinnert sich",
+        "pfad": "werkzeuge/impfung/",
+        "art": "Übung"
       }
     ],
     "folge": 2
@@ -1683,6 +1744,11 @@
         "titel": "Arbeitsblatt Chancen und Risiken für die Landwirtschaft",
         "pfad": "geografie/klasse-7/risikoraeume/aetna-landwirtschaft/arbeitsblatt-1.pdf",
         "art": "Arbeitsblatt"
+      },
+      {
+        "titel": "Modell: Der Ätna",
+        "pfad": "werkzeuge/vulkan/",
+        "art": "Übung"
       }
     ],
     "bne": [
@@ -2008,6 +2074,11 @@
         "pfad": "biologie/klasse-10/genetik/hundezuchtverein/genmutation/arbeitsblatt-genmutation.pdf",
         "art": "Arbeitsblatt",
         "stufe": 2
+      },
+      {
+        "titel": "Modell: Ein Buchstabe ändert alles",
+        "pfad": "werkzeuge/genmutation/",
+        "art": "Übung"
       }
     ],
     "verweise": [
@@ -2109,6 +2180,16 @@
         "titel": "Präsentation zur Stunde",
         "pfad": "geografie/klasse-7/risikoraeume/erdbeben-tokio-1/praesentation/",
         "art": "Präsentation"
+      },
+      {
+        "titel": "Film: Wo entstehen Vulkane und Erdbeben?",
+        "pfad": "filme/platten/",
+        "art": "Übung"
+      },
+      {
+        "titel": "Modell: Alarm für Tokio",
+        "pfad": "werkzeuge/erdbeben/",
+        "art": "Übung"
       }
     ],
     "bne": [
@@ -2155,6 +2236,11 @@
         "titel": "Maßnahmenkarten und Namensschilder",
         "pfad": "geografie/klasse-7/risikoraeume/erdbeben-tokio-2/massnahmenkarten-namensschilder.pdf",
         "art": "Arbeitsblatt"
+      },
+      {
+        "titel": "Modell: Alarm für Tokio",
+        "pfad": "werkzeuge/erdbeben/",
+        "art": "Übung"
       }
     ],
     "bne": [
@@ -2295,6 +2381,11 @@
         "pfad": "biologie/klasse-9/gesundheit/allergie/arbeitsblatt.pdf",
         "art": "Arbeitsblatt",
         "stufe": 2
+      },
+      {
+        "titel": "Modell: Der Körper erinnert sich",
+        "pfad": "werkzeuge/impfung/",
+        "art": "Übung"
       }
     ],
     "bne": [
@@ -2629,6 +2720,11 @@
         "titel": "Arbeitsblatt Haiti und Chile 2010",
         "pfad": "geografie/klasse-7/risikoraeume/erdbeben-haiti-chile/arbeitsblatt-1.pdf",
         "art": "Arbeitsblatt"
+      },
+      {
+        "titel": "Film: Wo entstehen Vulkane und Erdbeben?",
+        "pfad": "filme/platten/",
+        "art": "Übung"
       }
     ],
     "bne": [
@@ -2699,6 +2795,11 @@
         "pfad": "geografie/klasse-7/risikoraeume/monsun-indien/arbeitsblatt-2.pdf",
         "art": "Arbeitsblatt",
         "stufe": 2
+      },
+      {
+        "titel": "Modell: Der Monsun",
+        "pfad": "werkzeuge/monsun/",
+        "art": "Übung"
       }
     ],
     "verweise": [
@@ -2738,6 +2839,11 @@
         "art": "Arbeitsblatt",
         "titel": "Arbeitsblatt: Zwei Winde, zwei Jahreszeiten (mit Sprinteraufgabe)",
         "stufe": 2
+      },
+      {
+        "titel": "Modell: Der Monsun",
+        "pfad": "werkzeuge/monsun/",
+        "art": "Übung"
       }
     ]
   },
@@ -2771,6 +2877,11 @@
         "art": "Arbeitsblatt",
         "titel": "Arbeitsblatt: Zwei Winde, zwei Jahreszeiten (mit Sprinteraufgabe, optional)",
         "stufe": 2
+      },
+      {
+        "titel": "Modell: Der Monsun",
+        "pfad": "werkzeuge/monsun/",
+        "art": "Übung"
       }
     ],
     "verweise": [
@@ -3586,6 +3697,11 @@
         "pfad": "geografie/klasse-7/risikoraeume/lerncheck/arbeitsblatt-1.pdf",
         "art": "Arbeitsblatt",
         "stufe": 2
+      },
+      {
+        "titel": "Film: Wo entstehen Vulkane und Erdbeben?",
+        "pfad": "filme/platten/",
+        "art": "Übung"
       }
     ]
   }
