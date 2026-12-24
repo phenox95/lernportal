@@ -19,6 +19,7 @@
    [data-rechner]    Zeilen .re-zeile mit zwei Eingaben (Geburtenrate, Sterberate): rechnet .re-wert und zeichnet .re-balken
    [data-schieber]   Zwei gleich große Bilder übereinander, .ub-oben liegt auf dem unteren Bild. Der Regler input[type=range] (0 bis 100) zeigt links das obere Bild
    [data-lupe]       Bilder img übereinander in .ub-lupe, von grob nach fein. data-o="x% y%": dorthin zoomt das Bild. Der Regler zoomt hinein und blendet zum nächsten Bild. data-texte (Liste) schreibt .ub-lupe-text
+   [data-einzeln]    Von mehreren Lösungen (details) ist immer nur eine offen
    [data-liest-vor]   Knopf liest die Absätze aus .ub-lesetext derselben Folie vor (Sprachausgabe des Geräts, nichts wird gesendet)
    [data-schalter]   Knöpfe [data-k] zeigen Teile mit data-teil=k, .ub-alle schaltet alle; .ub-film spielt das Video im Abschnitt von vorn */
 (function () {
@@ -346,6 +347,11 @@
     if (!box) return;
     knopf(box, ".ub-sb-pruefen", function () { var r = s.check(); stand(box.querySelector(".ub-sb"), r.ok === r.total ? "Alles richtig." : r.ok + " von " + r.total + " richtig. Prüfe die gestrichelten Symbole.", r.ok === r.total); });
     knopf(box, ".ub-sb-neu", function () { s.reset(); stand(box.querySelector(".ub-sb"), ""); });
+  });
+
+  alle("[data-einzeln]").forEach(function (root) {
+    var D = alle("details", root);
+    D.forEach(function (d) { d.addEventListener("toggle", function () { if (d.open) D.forEach(function (x) { if (x !== d) x.open = false; }); }); });
   });
 
   alle("[data-liest-vor]").forEach(function (b) {

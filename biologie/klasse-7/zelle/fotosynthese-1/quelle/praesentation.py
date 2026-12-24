@@ -41,7 +41,7 @@ M2 = bild(IMG + "m2.webp", 900, 512, "M2: Schema der Fotosynthese. Pfeile führe
 M3 = bild(IMG + "m3.webp", 1000, 560, "M3: Schema einer Blattzelle mit Chloroplasten, Zellwand, Zellkern und Vakuole")
 VH = bild(IMG + "vh.webp", 856, 582, "Versuch von van Helmont: Weidenzweig im Kübel, nach fünf Jahren ein kleiner Baum")
 BUCHE = (("A", R.FOTOS.img("wasserpest", "Viele gleiche Zellen dicht nebeneinander unter dem Mikroskop"), "Gewebe"), ("B", R.FOTOS.img("weide", "Eine große Weide an einem Teich"), "Organismus"),
-         ("C", bild(R.GARDEN + "zelle/pflanze-3.webp", 1600, 900, "Eine einzelne Pflanzenzelle als Modell"), "Zelle"), ("D", R.FOTOS.img("blatt", "Ein großes grünes Blatt"), "Organ"))
+         ("C", bild("../../bilder/modell-pflanzenzelle.webp", 1600, 900, "Eine einzelne Pflanzenzelle als Modell"), "Zelle"), ("D", R.FOTOS.img("blatt", "Ein großes grünes Blatt"), "Organ"))
 
 
 def seite_(x, jahr, weide, erde):

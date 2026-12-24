@@ -38,7 +38,7 @@ FOTOS = {
     "kerze": ("90d48ce9c79361cc", (60, 100, 700, 1024), "Candle Flame Behind Glass", "Indi Samarajiva", BY2, F + "indi/4210536818"),
     "maus": ("frei-maus.png", None, "Wood Mouse (Apodemus sylvaticus)", "Spencer Wright", BY2, F + "spencer77/6153586825"),
     "minze": ("frei-minze.png", None, "spearmint", "Stacy Spensley", BY2, F + "notahipster/3477075655"),
-    "priestley-buch": ("J._Priestley,_Experiments_and_Observations_Wellcome_L0033944.jpg", (30, 20, 950, 1510), "J. Priestley, Experiments and Observations", "Wellcome Collection", BY4, W + "J._Priestley,_Experiments_and_Observations_Wellcome_L0033944.jpg"),
+    "priestley-buch": ("J._Priestley,_Experiments_and_Observations_Wellcome_L0033944.jpg", (47, 30, 899, 1485), "J. Priestley, Experiments and Observations", "Wellcome Collection", BY4, W + "J._Priestley,_Experiments_and_Observations_Wellcome_L0033944.jpg"),
     "blattquerschnitt": ("Bifacial_leaf_cross_section.jpg", (0, 40, 960, 1090), "Bifacial leaf cross section", "Mnolf", "CC BY-SA 3.0", W + "Bifacial_leaf_cross_section.jpg"),
     "seerose": ("2ebfab38745e15eb", None, "Water lily", "David Spender", BY2, F + "dspender/2564236129"),
     "seerose-querschnitt": ("Angiosperm_Leaf_Mesophyll_Arrangement_in_Leaf_Blade_of_Nymphea_(37531059286).jpg", (0, 80, 960, 541), "Leaf Blade of Nymphea", "Berkshire Community College Bioscience Image Library", CC0, W + "Angiosperm_Leaf_Mesophyll_Arrangement_in_Leaf_Blade_of_Nymphea_(37531059286).jpg"),
