@@ -1,221 +1,89 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genmutationen und ihre Folgen (Bio 10)</title>
+<meta name="description" content="Präsentation Biologie Klasse 10: Sichelzellen, DNA-Tripletts vergleichen und übersetzen, Wirkungskette und Satzmodell.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="../../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../../../../assets/favicon/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../../../../../assets/favicon/apple-touch-icon.png">
-<title>Der Hundezuchtverein – Stunde 8: Genmutationen und ihre Folgen</title>
-<meta name="description" content="Biologie Klasse 10, Themenfeld Genetik: Wie kann ein einziger Buchstabe in der DNA krank machen, obwohl die meisten Mutationen ohne Folgen bleiben? Sichelzellenanämie, Mutagene, Körper- und Keimzellen.">
-<link rel="stylesheet" href="../../../../../../assets/css/material.css">
-<link rel="stylesheet" href="../../../../../../assets/css/praesentation-design.css">
-<link rel="stylesheet" href="../../../../../../assets/css/praesentation.css">
-<link rel="stylesheet" href="../../../../../../assets/css/stunde.css">
-<script src="../../../../../../assets/js/prefs.js"></script>
-<script src="../../../../../../assets/js/material.js" defer></script>
+<link rel="preload" href="../../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../../../assets/garden/praes-lernen.css">
+<link rel="stylesheet" href="../../../../../../assets/garden/praes-ueben.css">
+<script src="../../../../../../assets/garden/garden.js"></script>
 <style>
-/* Nur, was diese Stunde zusätzlich braucht. Farben über Variablen des Designs. */
-.slide{padding-right:132px}.slide .badge{right:132px}
-.gm-karte{border:2px solid var(--g);border-radius:16px;padding:16px 22px;font-size:25px;line-height:1.35;background:#fff;color:var(--ink)}
-.dark .gm-karte{background:rgba(255,255,255,.08);color:#fff;border-color:var(--ad)}
-.gm-zahl{display:block;font-size:46px;line-height:1.1;color:var(--y)}
-.gm-bild{display:flex;flex-direction:column;align-items:center;gap:4px}
-.gm-bild svg{width:100%;height:auto;max-height:190px}
-.gm-bild p{margin:0;font-size:22px}
-.gm-txt{background:#fff;border:2px solid var(--g);border-radius:16px;padding:8px 16px;font-size:18px;line-height:1.3}
-.gm-txt h3{font-size:20px;margin:2px 0 6px;font-weight:500;color:var(--dk)}
-.gm-txt p{margin:0 0 6px}
-.gm-dna{border-collapse:collapse;font-size:21px}
-.gm-dna th{white-space:nowrap}
-.gm-dna th,.gm-dna td{border:2px solid var(--g);padding:2px 8px;text-align:center}
-.gm-dna th{background:var(--tint);font-weight:500;text-align:left}
-.gm-dna td.c{letter-spacing:2px;font-weight:500}
-.gm-dna td.hl{outline:4px solid var(--dk);outline-offset:-4px}
-.gm-code{border-collapse:collapse;font-size:16px}
-.gm-code th,.gm-code td{border:2px solid var(--g);padding:0 8px;text-align:left}
-.gm-code th{background:var(--tint);font-weight:500}
-.gm-kette{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:8px}
-.gm-kette>div{border:2px solid var(--g);border-radius:14px;padding:10px 12px;font-size:19px;line-height:1.3;background:#fff;min-height:150px}
-.gm-kette>div small{display:block;font-size:15px;color:var(--ink3);margin-bottom:4px}
-.gm-kette>div.vg{background:var(--tint)}
-.gm-q{font-size:15px;color:var(--ink3);margin:6px 0 0}
-.dark .gm-q{color:#e8efe9}
-.gm-tab{width:100%;border-collapse:collapse;font-size:19px}
-.gm-tab th,.gm-tab td{border:2px solid var(--g);padding:3px 8px;text-align:left;vertical-align:top}
-.gm-tab th{background:var(--tint);font-weight:500}
-.gm-satz{border-collapse:collapse;width:100%}
-.gm-satz th,.gm-satz td{border:2px solid var(--g);padding:4px 8px;text-align:left}
-.gm-satz th{background:var(--tint);font-weight:500;width:84px;font-size:17px}
-.gm-satz td{font-size:20px;letter-spacing:1px;word-spacing:6px;white-space:nowrap;font-weight:500}
-/* Antippen: Lösung erscheint umrahmt an der Stelle */
-.gm-dna td.tp{cursor:pointer;vertical-align:top;min-width:70px}
-.gm-dna td.tp .c{display:block}
-.gm-dna td.tp .gm-as{display:block;font-size:16px;line-height:1.1;letter-spacing:0;color:var(--dk);visibility:hidden}
-.gm-dna td.tp.an .gm-as{visibility:visible}
-.gm-dna td.tp.diff.an{outline:4px solid var(--dk);outline-offset:-5px}
-.gm-dna td.tp.diff.an .bs{border:2px solid var(--dk);border-radius:4px;padding:0 2px}
-.gm-satz tr.sm{cursor:pointer}
-.gm-satz .w{display:inline-block;border:2px solid transparent;border-radius:6px;padding:0 2px}
-.gm-satz tr.an .w.mk{border-color:var(--dk);background:var(--tint)}
-.gm-satz .gm-info{display:block;font-size:15px;letter-spacing:0;word-spacing:0;font-weight:400;color:var(--dk);visibility:hidden;white-space:normal}
-.gm-satz tr.an .gm-info{visibility:visible}
+.ge-dicht h2 { font-size: 44px; margin: 2px 0 16px; }
+.ge-dicht .pr-auftrag { max-width: none; font-size: 22px; line-height: 1.32; margin-bottom: 10px; }
+.ge-dicht .pr-nr { width: auto; min-width: 32px; padding-right: 8px; font-size: 26px; }
+.ge-dicht .pr-niveau { margin-top: 1px; font-size: 17px; }
+.ge-dicht .pr-hilfe { max-width: none; margin-top: 10px; padding: 10px 16px; font-size: 20px; line-height: 1.35; }
+.ge-dicht .pr-tipp { font-size: 18px; margin-top: 8px; }
+.ge-zwei { display: grid; grid-gap: 32px; -webkit-align-items: start; align-items: start; }
+.ge-text { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.38; }
+.ge-text h3 { margin: 0 0 8px; font-size: 24px; }
+.ge-text p { margin: 0 0 8px; }
+.ge-text p:last-child { margin-bottom: 0; }
+.ge-kette { margin: 0; font-size: 20px; }
+.pr-nachweis.ge-fest { position: static; margin-top: 10px; }
+.pr-folie sup { font-size: .65em; line-height: 0; }
+.pr-dunkel .ge-text { background: rgba(255, 255, 255, .09); color: var(--color-tinte-ink); }
+.pr-dunkel .ge-text b, .pr-dunkel .ge-text h3 { color: var(--color-tinte-kopf); }
+
+.pr-titelfolie h1 { font-size: 66px; }
+.gm-paar { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 24px; }
+.gm-paar img { display: block; width: 100%; height: 310px; object-fit: cover; }
+.gm-paar p { margin: 8px 0 0; font-size: 23px; }
+.gm-gross b { font-size: 52px; line-height: 1; color: var(--color-tinte-kopf); }
+.gm-dna { border-collapse: separate; border-spacing: 6px 4px; margin: 0 0 4px -6px; }
+.gm-dna th { font-size: 18px; font-weight: 400; color: var(--color-muted); text-align: left; padding-right: 4px; white-space: nowrap; }
+.gm-dna thead th { text-align: center; }
+.gm-dna td { padding: 0; }
+.gm-dna .ub-deck { display: block; width: 89px; padding: 6px 0; border: 2px solid var(--color-rule-2); background: var(--color-druck-papier); }
+.gm-dna .ub-deck.offen { border-color: var(--color-accent); }
+.gm-dna .ub-deck b { display: block; font-size: 27px; line-height: 1.2; letter-spacing: .06em; color: var(--color-ink); }
+.gm-dna .ub-deck .ub-darunter { display: block; font-size: 19px; line-height: 1.3; color: var(--color-accent); font-weight: 700; }
+.gm-code { border-collapse: collapse; font-size: 20px; }
+.gm-code th, .gm-code td { padding: 3px 20px 3px 10px; border-bottom: 2px solid var(--color-rule); text-align: left; }
+.gm-film { display: block; width: 100%; height: auto; background: var(--color-paper-2); }
+.gm-satz { width: 100%; border-collapse: collapse; }
+.gm-satz th { width: 100px; padding: 0 8px 0 0; font-size: 22px; text-align: left; }
+.gm-satz td { padding: 0; border-bottom: 2px solid var(--color-rule); }
+.gm-satz .ub-deck, .gm-satz .orig { display: block; width: 100%; padding: 7px 0; font-size: 27px; line-height: 1.25; text-align: left; letter-spacing: .04em; color: var(--color-ink); }
+.gm-satz i { display: inline-block; font-style: normal; margin-right: 13px; white-space: pre; }
+.gm-satz i.neu { background: transparent; }
+.gm-satz .offen i.neu { background: var(--color-paper-3); box-shadow: 0 3px 0 var(--color-reiz); }
+.gm-satz .ub-darunter { font-size: 19px; letter-spacing: 0; color: var(--color-accent); font-weight: 700; margin-left: 6px; }
+.gm-organ { margin: 0 0 14px; padding: 10px 18px; background: var(--color-paper-2); font-size: 22px; }
+.gm-kette img { height: 140px !important; }
+.pr-folie[data-einfach] .gm-organ { font-size: 22px; margin: 0; padding: 10px 18px; }
+.pr-folie[data-einfach] .pr-merk { font-size: 23px; line-height: 1.35; }
 </style>
 </head>
-<body class="lp-pres" data-root="../../../../../../" data-title="Der Hundezuchtverein – Stunde 8: Genmutationen und ihre Folgen" data-subject="Biologie" data-grade="Klasse 10">
-<noscript><p class="lp-noscript"><a href="../../../../../../">Zurück zum Portal</a> · Diese Seite benötigt JavaScript für die vollständige Darstellung.</p></noscript>
-<div id="buehne">
-<div id="stage">
-
-<!-- 1 DO NOW (Wiederholung Stunde 7) -->
-<section class="slide" data-min="3">
-<p class="phase" data-ph="dn">Do Now</p>
-<h1 class="k">Do Now</h1>
-<span class="badge">3 Min. · allein</span>
-<div class="split" style="grid-template-columns:1.3fr 1fr">
-<div>
-<p class="task big" style="font-size:26px"><span class="snr">DN</span><span><b>Entscheide</b>, ob die Aussage richtig oder falsch ist. <b>Begründe</b> mit einem Beispiel aus der letzten Stunde.</span><i class="lvl">●○○ E</i></p>
-<div class="gm-karte" style="font-size:30px;margin-top:10px">„Eine Mutation ist immer schädlich.“</div>
+<body class="pr-body pr-bio" data-speicher="praes-b10-ge-genmutation" data-root="../../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Biologie, Klasse 10, Genetik</span></p><h1>Genmutationen und ihre Folgen</h1><p class="pr-lead">Der Hundezuchtverein, Stunde 8</p></div><figure class="pr-titel-foto"><img src="../../../bilder/dna-stueck.webp" alt="Ein Stück DNA, jede Kugel ist ein Atom." width="600" height="450"><figcaption>DNA, eigenes Bild aus gemessenen Atomplätzen</figcaption></figure></section>
+<section class="pr-folie" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, auf den Zettel</span></p><h2>Richtig oder falsch?</h2><p class="pr-auftrag"><span class="pr-nr">→</span><span><b>Entscheide</b>, ob die Aussage richtig oder falsch ist. <b>Begründe</b> mit einem Beispiel aus der letzten Stunde.<span class="pr-niveau">●○○ E</span></span></p><p class="pr-impuls">„Eine Mutation ist immer schädlich.“</p><p class="pr-tipp">Schreibe auf deinen <b>Zettel</b>. Oben stehen Name und Datum. Tipp: Denk an die Milch.</p><details class="pr-loesung"><summary>Abgleich</summary><p><b>Falsch.</b> Die Mutation, durch die die Laktase an bleibt, war ein Vorteil. Wo es Milchtiere gab, konnten Menschen mit diesem Allel Milch nutzen und überlebten häufiger.</p></details></section>
+<section class="pr-folie pr-dunkel ge-dicht" aria-label="Impuls"><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle</span></p><h2>Ein Buchstabe</h2><div class="gm-paar"><div><img src="../../../bilder/blut-rund.webp" alt="Runde rote Blutzellen mit einer Delle in der Mitte" width="900" height="600"><p>Rote Blutzellen von <b>Person A</b></p></div><div><img src="../../../bilder/blut-sichel.webp" alt="Rote Blutzellen, viele sind lang, spitz und gebogen" width="900" height="600"><p>Rote Blutzellen von <b>Person B</b></p></div></div><div class="gm-paar" style="margin-top:12px;-webkit-align-items:center;align-items:center"><p class="gm-gross" style="margin:0">Person A und Person B unterscheiden sich im Hämoglobin-Gen in <b>1</b> Buchstaben.</p><p style="margin:0">Person B hat Blutarmut, starke Schmerzen und Organschäden.</p></div><p class="pr-impuls" style="margin:14px 0 0;font-size:27px">Murmelt 1 Minute mit eurem Nachbarn: Was überrascht euch?</p><p class="pr-nachweis ge-fest">Eigene Modellbilder, nicht maßstabsgetreu. Zahlen und Beschwerden: Schulbuch, S. 138</p></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was fällt euch auf?|Was überrascht euch?|Was wollt ihr herausfinden?|Welche Frage stellt sich euch?">Was fällt euch auf?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie ge-dicht" aria-label="Erarbeitung 1"><p class="pr-phase"><span>Erarbeitung I</span><button type="button" class="pr-zeit" data-min="10" aria-label="10 Minuten. Antippen startet die Uhr.">10 Min.</button><span class="pr-form">allein, dann zu zweit</span></p><h2>Detektivarbeit an der DNA</h2><div data-aufdeck><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 270px"><div><table class="gm-dna"><thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead><tbody><tr><th scope="row">Person A</th><td><button type="button" class="ub-deck" aria-expanded="false" aria-label="Person A, Triplett 1: CAC"><b>CAC</b><span class="ub-darunter">Val</span></button></td><td><button type="button" class="ub-deck" aria-expanded="false" aria-label="Person A, Triplett 2: GTG"><b>GTG</b><span class="ub-darunter">His</span></button></td><td><button type="button" class="ub-deck" aria-expanded="false" aria-label="Person A, Triplett 3: GAC"><b>GAC</b><span class="ub-darunter">Leu</span></button></td><td><button type="button" class="ub-deck" aria-expanded="false" aria-label="Person A, Triplett 4: TGA"><b>TGA</b><span class="ub-darunter">Thr</span></button></td><td><button type="button" class="ub-deck" aria-expanded="false" aria-label="Person A, Triplett 5: GGA"><b>GGA</b><span class="ub-darunter">Pro</span></button></td><td><button type="button" class="ub-deck" aria-expanded="false" aria-label="Person A, Triplett 6: CTC"><b>CTC</b><span class="ub-darunter">Glu</span></button></td><td><button type="button" class="ub-deck" aria-expanded="false" aria-label="Person A, Triplett 7: CTC"><b>CTC</b><span class="ub-darunter">Glu</span></button></td></tr><tr><th scope="row">Person B</th><td><button type="button" class="ub-deck" aria-expanded="false" aria-label="Person B, Triplett 1: CAC"><b>CAC</b><span class="ub-darunter">Val</span></button></td><td><button type="button" class="ub-deck" aria-expanded="false" aria-label="Person B, Triplett 2: GTG"><b>GTG</b><span class="ub-darunter">His</span></button></td><td><button type="button" class="ub-deck" aria-expanded="false" aria-label="Person B, Triplett 3: GAC"><b>GAC</b><span class="ub-darunter">Leu</span></button></td><td><button type="button" class="ub-deck" aria-expanded="false" aria-label="Person B, Triplett 4: TGA"><b>TGA</b><span class="ub-darunter">Thr</span></button></td><td><button type="button" class="ub-deck" aria-expanded="false" aria-label="Person B, Triplett 5: GGA"><b>GGA</b><span class="ub-darunter">Pro</span></button></td><td><button type="button" class="ub-deck" aria-expanded="false" aria-label="Person B, Triplett 6: CAC"><b>CAC</b><span class="ub-darunter">Val</span></button></td><td><button type="button" class="ub-deck" aria-expanded="false" aria-label="Person B, Triplett 7: CTC"><b>CTC</b><span class="ub-darunter">Glu</span></button></td></tr></tbody></table><div class="ub-knoepfe"><button type="button" class="knopf ub-alle">Alle aufdecken</button><button type="button" class="knopf ub-neu">Neu</button></div><p class="pr-nachweis ge-fest">M2 auf dem Arbeitsblatt. Anfang des Hämoglobin-Gens (Beta-Kette), Strang, den die Zelle abliest. Nach NCBI, Gen HBB.</p></div><div><table class="gm-code"><tr><th>Triplett</th><th>Aminosäure</th></tr><tr><td>CAC</td><td>Val</td></tr><tr><td>GTG</td><td>His</td></tr><tr><td>GAC</td><td>Leu</td></tr><tr><td>TGA</td><td>Thr</td></tr><tr><td>GGA</td><td>Pro</td></tr><tr><td>CTC</td><td>Glu</td></tr></table></div></div></div><div class="ge-text" style="margin:12px 0;font-size:19px"><p><b>M1 Vom Gen zum Protein:</b> Die Zelle liest die Basen in Dreiergruppen (<b>Basentriplett</b>). Jedes Triplett steht für einen Baustein des Proteins, eine <b>Aminosäure</b>. Die Reihenfolge der Aminosäuren bestimmt die Form des Proteins.</p></div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Vergleiche</b> die DNA von Person A und Person B. Welches Triplett, welche Base ist anders?<span class="pr-niveau">●○○ E</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Ermittle</b> mit der Code-Tabelle die Aminosäuren für A und für B.<span class="pr-niveau">●○○ F</span></span></p><p class="pr-tipp" style="margin-top:0">Fertig? <b>Vergleiche</b> mit deinem Nachbarn. Dann <b>tippt</b> ein Triplett am Board an: Darunter erscheint die Aminosäure.</p></section>
+<section class="pr-folie ge-dicht" aria-label="Erarbeitung 2"><p class="pr-phase"><span>Erarbeitung II</span><button type="button" class="pr-zeit" data-min="9" aria-label="9 Minuten. Antippen startet die Uhr.">9 Min.</button><span class="pr-form">zu zweit, dann allein</span></p><h2>Vom Buchstaben zur Krankheit</h2><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 440px"><div><div class="ge-text"><h3>M3 Was passiert bei Person B?</h3><p>Das veränderte Hämoglobin verklebt, wenn im Blut wenig Sauerstoff ist. Dann werden die roten Blutzellen <b>sichelförmig</b> und starr.</p><p>Die Sichelzellen verstopfen kleine Blutgefäße. Sie zerbrechen auch leichter. Der Körper hat dann zu wenige rote Blutzellen. Das heißt Blutarmut (<b>Anämie</b>).</p><p>Die Organe bekommen zu wenig Sauerstoff. Es kommt zu starken Schmerzen und zu Schäden an Herz, Niere und Gehirn. Die Krankheit heißt <b>Sichelzellenanämie</b>.</p></div><p class="pr-nachweis ge-fest">Eigener Text nach Schulbuch, S. 138. Mit Zeilennummern auf dem Arbeitsblatt.</p></div><div><video class="gm-film" src="../../../../../../assets/garden/bilder/genmutation/sichelzelle.mp4" poster="../../../../../../assets/garden/bilder/genmutation/sichelzelle-ende.webp" controls muted playsinline preload="none" width="1440" height="900" aria-label="Film ohne Ton: Hämoglobine geben Sauerstoff ab, haften aneinander und bilden Fasern. Danach werden rote Blutzellen in einer Ader zu Sicheln und stauen sich an einer engen Stelle."></video><p class="pr-nachweis ge-fest">Eigener Film, 17 Sekunden, ohne Ton. Hämoglobin aus gemessenen Atomplätzen (PDB 2HBS), Blutzellen und Ader nachgebaut</p></div></div><div style="height:8px"></div><p class="pr-auftrag"><span class="pr-nr">L</span><span>Lest M3 zu zweit: A liest Absatz 1 und 3 vor, B liest Absatz 2 vor. <b>Markiere</b> pro Satz höchstens ein Schlüsselwort.</span></p><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Erkläre</b> mit der Wirkungskette auf dem Arbeitsblatt, wie der Unterschied in der DNA zur Krankheit führt.<span class="pr-niveau">●●○ F–G</span></span></p><p class="pr-hilfe" style="font-size:19px"><b>Satzbausteine:</b> Weil eine Base ausgetauscht ist, … · Dadurch … · Deshalb …&emsp;Schnell fertig? Aufgabe 4 (●●○ F).</p></section>
+<section class="pr-folie ge-dicht" aria-label="Sicherung" data-aufbau data-einfach><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="5" aria-label="5 Minuten. Antippen startet die Uhr.">5 Min.</button><span class="pr-form">alle</span></p><h2>Ein Buchstabe, viele Folgen</h2><ol class="pr-kette gm-kette"><li><img src="../../../bilder/dna-stueck.webp" alt=""><b>DNA</b><p>Triplett 6: CTC wird zu CAC. Eine Base ist ausgetauscht.</p></li><li class="pr-schritt" data-s="1"><img src="../../../bilder/haemoglobin.webp" alt=""><b>Protein</b><p>Valin statt Glutaminsäure. Das Hämoglobin verklebt bei wenig Sauerstoff.</p></li><li class="pr-schritt" data-s="2"><img src="../../../bilder/blut-sichel.webp" alt=""><b>Zelle</b><p>Rote Blutzellen werden sichelförmig und starr.</p></li><li class="pr-schritt" data-s="3"><img src="../../../../../../assets/garden/bilder/genmutation/sichelzelle-ende.webp" alt=""><b>Blut und Gefäße</b><p>Sichelzellen verstopfen Kapillaren und zerbrechen: Blutarmut.</p></li></ol><p class="gm-organ pr-schritt" data-s="4"><b>→ Organe und Körper:</b> Zu wenig Sauerstoff: Schmerzen, Schäden an Herz, Niere, Gehirn.</p><div class="pr-schritt pr-merk" data-s="5" style="margin-top:14px"><b>Genmutation</b> (Buch S. 138, A1): eine Veränderung der Basenfolge (Basensequenz) in einem Gen. Schon der Austausch einer einzigen Base kann ein Protein so verändern, dass der ganze Körper krank wird.</div><div class="pr-schritt" data-s="6" style="margin-top:12px"><p class="pr-auftrag"><span class="pr-nr">→</span><span><b>Vergleiche</b> mit deiner Kette und deiner Definition. <b>Ergänze</b> mit einer anderen Farbe.</span></p></div><p class="pr-nachweis ge-fest">Eigene Modellbilder. DNA und Hämoglobin aus gemessenen Atomplätzen (Protein Data Bank), Farben ausgedacht</p></section>
+<section class="pr-folie ge-dicht" aria-label="Transfer"><p class="pr-phase"><span>Transfer</span><button type="button" class="pr-zeit" data-min="9" aria-label="9 Minuten. Antippen startet die Uhr.">9 Min.</button><span class="pr-form">allein, dann zu zweit</span></p><h2>Ein Satz als Modell</h2><p class="pr-tipp" style="margin:0 0 4px;font-size:20px;color:var(--color-ink)">Die Zelle liest immer drei Buchstaben, dann die nächsten drei. Im Modell ist jedes Wort ein Triplett, der Satz ist das Protein. Zum Prüfen einen Satz antippen.</p><div data-aufdeck><table class="gm-satz"><tr><th scope="row">Original</th><td><span class="orig"><i>DER</i><i>HUT</i><i>IST</i><i>ROT</i><i>UND</i><i>DER</i><i>ARM</i><i>TUT</i><i>WEH</i></span></td></tr><tr><th scope="row">A</th><td><button type="button" class="ub-deck" aria-expanded="false"><i>DER</i><i>HUT</i><i>IST</i><i class="neu">TOT</i><i>UND</i><i>DER</i><i>ARM</i><i>TUT</i><i>WEH</i><span class="ub-darunter">Austausch: 1 Buchstabe · wie Sichelzellen</span></button></td></tr><tr><th scope="row">B</th><td><button type="button" class="ub-deck" aria-expanded="false"><i>DER</i><i>HUT</i><i>IST</i><i>ROT</i><i>UND</i><i>DER</i><i>ARM</i><i class="neu">   </i><i>WEH</i><span class="ub-darunter">Verlust: 3 Buchstaben · wie Mukoviszidose</span></button></td></tr><tr><th scope="row">C</th><td><button type="button" class="ub-deck" aria-expanded="false"><i>DER</i><i class="neu">UTI</i><i class="neu">STR</i><i class="neu">OTU</i><i class="neu">NDD</i><i class="neu">ERA</i><i class="neu">RMT</i><i class="neu">UTW</i><i class="neu">EH</i><span class="ub-darunter">Verlust: 1 Buchstabe · ab hier Unsinn</span></button></td></tr><tr><th scope="row">D</th><td><button type="button" class="ub-deck" aria-expanded="false"><i>DER</i><i>HUT</i><i>IST</i><i>ROT</i><i>UND</i><i>DER</i><i class="neu">AXR</i><i class="neu">MTU</i><i class="neu">TWE</i><i class="neu">H</i><span class="ub-darunter">Einfügen: 1 Buchstabe · ab hier Unsinn</span></button></td></tr></table><div class="ub-knoepfe"><button type="button" class="knopf ub-alle">Alle aufdecken</button><button type="button" class="knopf ub-neu">Neu</button></div></div><div style="height:10px"></div><p class="pr-auftrag"><span class="pr-nr">5</span><span><b>Vergleiche</b> A bis D mit dem Original: Was wurde verändert? Was passiert mit dem Satz?<span class="pr-niveau">●○○ E–F</span></span></p><p class="pr-auftrag"><span class="pr-nr">6</span><span><b>Ordne</b> zu: Welcher Satz passt zur Sichelzellenanämie, welcher zur Mukoviszidose (3 Basen fehlen, Buch S. 137)?<span class="pr-niveau">●●○ F</span></span></p><p class="pr-auftrag"><span class="pr-nr">7</span><span><b>Erkläre</b>, warum der Verlust von 1 Base meist schlimmer ist als der Verlust von 3 Basen.<span class="pr-niveau">●●● G–H</span></span></p></section>
+<section class="pr-folie" aria-label="Reflexion"><p class="pr-phase"><span>Reflexion</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, auf den Zettel</span></p><h2>Zurück zu unserer Frage</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><p class="pr-auftrag"><span class="pr-nr">E</span><span><b>Erkläre</b> in zwei bis drei Sätzen auf deinem Zettel, wie ein einziger ausgetauschter Buchstabe in der DNA krank machen kann.<span class="pr-niveau">●●○ F</span></span></p><p class="pr-tipp">Gib deinen Zettel ab. Nächste Stunde: Warum merkt man die meisten Mutationen gar nicht?</p></section>
 </div>
-<div>
-<p class="shilfe" style="font-size:21px">Schreibe auf deinen <b>Zettel</b>. Oben stehen Name und Datum. Tipp: Denk an die Milch.</p>
-<div class="row" style="margin-top:12px"><button class="b lz" data-zeige type="button">Abgleich</button></div>
-<div class="lsg-box" style="margin-top:10px"><div class="gm-karte" style="font-size:22px"><b>Falsch.</b> Die Mutation, durch die die Laktase an bleibt, war ein Vorteil. Wo es Milchtiere gab, konnten Menschen mit diesem Allel Milch nutzen und überlebten häufiger.</div></div>
-</div>
-</div>
-</section>
-
-<!-- 2 IMPULS -->
-<section class="slide dark" data-film data-folge>
-<p class="phase" data-ph="im">Impuls</p>
-<h1 class="k">Ein Buchstabe</h1>
-<span class="badge">2 Min. · Plenum</span>
-<div class="grid3" style="display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:22px;margin-top:4px">
-<div class="gm-karte gm-bild" data-teil="1"><svg viewBox="0 0 300 200" width="300" height="200" role="img" aria-label="runde rote Blutzellen"><g transform="translate(60 60) rotate(0)"><g><ellipse cx="0" cy="0" rx="34" ry="30" fill="#c8463d"/><ellipse cx="0" cy="0" rx="15" ry="12" fill="#e58a80"/></g></g><g transform="translate(150 48) rotate(20)"><g><ellipse cx="0" cy="0" rx="34" ry="30" fill="#c8463d"/><ellipse cx="0" cy="0" rx="15" ry="12" fill="#e58a80"/></g></g><g transform="translate(240 70) rotate(-15)"><g><ellipse cx="0" cy="0" rx="34" ry="30" fill="#c8463d"/><ellipse cx="0" cy="0" rx="15" ry="12" fill="#e58a80"/></g></g><g transform="translate(95 140) rotate(35)"><g><ellipse cx="0" cy="0" rx="34" ry="30" fill="#c8463d"/><ellipse cx="0" cy="0" rx="15" ry="12" fill="#e58a80"/></g></g><g transform="translate(200 150) rotate(-30)"><g><ellipse cx="0" cy="0" rx="34" ry="30" fill="#c8463d"/><ellipse cx="0" cy="0" rx="15" ry="12" fill="#e58a80"/></g></g></svg><p>Rote Blutzellen von Person A</p></div>
-<div class="gm-karte gm-bild" data-teil="2"><svg viewBox="0 0 300 200" width="300" height="200" role="img" aria-label="sichelförmige rote Blutzellen"><g transform="translate(60 60) rotate(0)"><path d="M-40 8 C-34 -34 34 -34 42 6 C28 -6 -24 -6 -40 8 Z" fill="#c8463d"/></g><g transform="translate(150 48) rotate(20)"><path d="M-40 8 C-34 -34 34 -34 42 6 C28 -6 -24 -6 -40 8 Z" fill="#c8463d"/></g><g transform="translate(240 70) rotate(-15)"><path d="M-40 8 C-34 -34 34 -34 42 6 C28 -6 -24 -6 -40 8 Z" fill="#c8463d"/></g><g transform="translate(95 140) rotate(35)"><path d="M-40 8 C-34 -34 34 -34 42 6 C28 -6 -24 -6 -40 8 Z" fill="#c8463d"/></g><g transform="translate(200 150) rotate(-30)"><path d="M-40 8 C-34 -34 34 -34 42 6 C28 -6 -24 -6 -40 8 Z" fill="#c8463d"/></g></svg><p>Rote Blutzellen von Person B</p></div>
-<div class="gm-karte" data-teil="3" style="font-size:23px">Person A und Person B unterscheiden sich im Hämoglobin-Gen in
-<span class="gm-zahl">1 Buchstaben.</span>
-Person B hat Blutarmut, starke Schmerzen und Organschäden.</div>
-</div>
-<p class="lead" data-teil="4" style="font-size:28px;color:var(--y);margin-top:16px">Murmelt 1 Minute mit eurem Nachbarn: Was überrascht euch?</p>
-<p class="gm-q">Eigene Zeichnung nach Schulbuch, S. 138. Blutzellen schematisch, nicht maßstabsgetreu.</p>
-</section>
-
-<!-- 3 FRAGENENTWICKLUNG -->
-<section class="slide" data-min="3">
-<p class="phase" data-ph="im">Fragenentwicklung</p>
-<h1 class="k">Welche Frage stellt sich euch?</h1>
-<span class="badge">3 Min. · Plenum</span>
-<div data-fragenfeld data-impulse="Was fällt euch auf?|Was überrascht euch?|Was wollt ihr herausfinden?|Welche Frage stellt sich euch?"></div>
-</section>
-
-<!-- 4 ERARBEITUNG I: DNA vergleichen und übersetzen -->
-<section class="slide" data-min="10">
-<p class="phase" data-ph="er">Erarbeitung</p>
-<h1 class="k">Detektivarbeit an der DNA</h1>
-<span class="badge">10 Min. · allein, dann zu zweit</span>
-<div class="split" style="grid-template-columns:1.55fr 1fr;gap:22px">
-<div>
-<table class="gm-dna" data-tippen-loesung>
-<tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
-<tr><th>Person A</th><td class="tp" tabindex="0" role="button" aria-label="Triplett 1 aufdecken"><span class="c">CAC</span><span class="gm-as">Val</span></td><td class="tp" tabindex="0" role="button" aria-label="Triplett 2 aufdecken"><span class="c">GTG</span><span class="gm-as">His</span></td><td class="tp" tabindex="0" role="button" aria-label="Triplett 3 aufdecken"><span class="c">GAC</span><span class="gm-as">Leu</span></td><td class="tp" tabindex="0" role="button" aria-label="Triplett 4 aufdecken"><span class="c">TGA</span><span class="gm-as">Thr</span></td><td class="tp" tabindex="0" role="button" aria-label="Triplett 5 aufdecken"><span class="c">GGA</span><span class="gm-as">Pro</span></td><td class="tp diff" tabindex="0" role="button" aria-label="Triplett 6 aufdecken"><span class="c">C<span class="bs">T</span>C</span><span class="gm-as">Glu</span></td><td class="tp" tabindex="0" role="button" aria-label="Triplett 7 aufdecken"><span class="c">CTC</span><span class="gm-as">Glu</span></td></tr>
-<tr><th>Person B</th><td class="tp" tabindex="0" role="button" aria-label="Triplett 1 aufdecken"><span class="c">CAC</span><span class="gm-as">Val</span></td><td class="tp" tabindex="0" role="button" aria-label="Triplett 2 aufdecken"><span class="c">GTG</span><span class="gm-as">His</span></td><td class="tp" tabindex="0" role="button" aria-label="Triplett 3 aufdecken"><span class="c">GAC</span><span class="gm-as">Leu</span></td><td class="tp" tabindex="0" role="button" aria-label="Triplett 4 aufdecken"><span class="c">TGA</span><span class="gm-as">Thr</span></td><td class="tp" tabindex="0" role="button" aria-label="Triplett 5 aufdecken"><span class="c">GGA</span><span class="gm-as">Pro</span></td><td class="tp diff" tabindex="0" role="button" aria-label="Triplett 6 aufdecken"><span class="c">C<span class="bs">A</span>C</span><span class="gm-as">Val</span></td><td class="tp" tabindex="0" role="button" aria-label="Triplett 7 aufdecken"><span class="c">CTC</span><span class="gm-as">Glu</span></td></tr>
-</table>
-<p class="gm-q" style="margin-bottom:12px">M2 auf dem AB. Anfang des Hämoglobin-Gens (Beta-Kette), Strang, den die Zelle abliest. Nach NCBI, Gen HBB.</p>
-<div class="row" style="gap:18px;align-items:flex-start">
-<table class="gm-code"><tr><th>Triplett</th><th>Aminosäure</th></tr>
-<tr><td>CAC</td><td>Val</td></tr><tr><td>GTG</td><td>His</td></tr><tr><td>GAC</td><td>Leu</td></tr>
-<tr><td>TGA</td><td>Thr</td></tr><tr><td>GGA</td><td>Pro</td></tr><tr><td>CTC</td><td>Glu</td></tr></table>
-<div class="gm-txt" style="flex:1"><h3>M1 Vom Gen zum Protein</h3><p>Die Zelle liest die Basen in Dreiergruppen (<b>Basentriplett</b>). Jedes Triplett steht für einen Baustein des Proteins, eine <b>Aminosäure</b>. Die Reihenfolge der Aminosäuren bestimmt die Form des Proteins.</p></div>
-</div>
-</div>
-<div>
-<p class="task s" style="font-size:21px"><span class="snr">1</span><span><b>Vergleiche</b> die DNA von Person A und Person B. Welches Triplett, welche Base ist anders?</span><i class="lvl">●○○ E</i></p>
-<p class="task s" style="font-size:21px"><span class="snr">2</span><span><b>Ermittle</b> mit der Code-Tabelle die Aminosäuren für A und für B.</span><i class="lvl">●○○ F</i></p>
-<p class="shilfe" style="font-size:18px">Fertig? <b>Vergleiche</b> mit deinem Nachbarn. Dann <b>tippt</b> ein Triplett am Board an: Darunter erscheint die Aminosäure.</p>
-<div class="row" style="margin-top:8px;gap:10px"><button class="lz" type="button" data-tl-alle>Alle aufdecken</button><button class="lz" type="button" data-tl-neu>Neu</button></div>
-</div>
-</div>
-</section>
-
-<!-- 5 ERARBEITUNG I: Wirkungskette -->
-<section class="slide" data-min="9">
-<p class="phase" data-ph="er">Erarbeitung</p>
-<h1 class="k">Vom Buchstaben zur Krankheit</h1>
-<span class="badge">9 Min. · zu zweit, dann allein</span>
-<div class="split" style="grid-template-columns:1fr 1.1fr;gap:22px">
-<div class="gm-txt"><h3>M3 Was passiert bei Person B?</h3>
-<p>Das veränderte Hämoglobin verklebt, wenn im Blut wenig Sauerstoff ist. Dann werden die roten Blutzellen <b>sichelförmig</b> und starr.</p>
-<p>Die Sichelzellen verstopfen kleine Blutgefäße. Sie zerbrechen auch leichter. Der Körper hat dann zu wenige rote Blutzellen. Das heißt Blutarmut (<b>Anämie</b>).</p>
-<p>Die Organe bekommen zu wenig Sauerstoff. Es kommt zu starken Schmerzen und zu Schäden an Herz, Niere und Gehirn. Die Krankheit heißt <b>Sichelzellenanämie</b>.</p>
-<p class="gm-q">Eigener Text nach Schulbuch, S. 138. Mit Zeilennummern auf dem AB.</p></div>
-<div>
-<p class="task s" style="font-size:19px"><span class="snr">L</span><span>Lest M3 zu zweit: A liest Absatz 1 und 3 vor, B liest Absatz 2 vor. <b>Markiere</b> pro Satz höchstens ein Schlüsselwort.</span></p>
-<p class="task s" style="font-size:21px"><span class="snr">3</span><span><b>Erkläre</b> mit der Wirkungskette auf dem AB, wie der Unterschied in der DNA zur Krankheit führt.</span><i class="lvl">●●○ F–G</i></p>
-<p class="shilfe" style="font-size:18px">Satzbausteine: Weil eine Base ausgetauscht ist, … · Dadurch … · Deshalb …<br>Schnell fertig? Aufgabe 4 (●●○ F).</p>
-</div>
-</div>
-</section>
-
-<!-- 6 SICHERUNG I: Kette im Aufbau und Definition -->
-<section class="slide" data-min="5" data-aufbau>
-<p class="phase" data-ph="si">Sicherung</p>
-<h1 class="k">Ein Buchstabe, viele Folgen</h1>
-<span class="badge">5 Min. · Plenum</span>
-<div class="gm-kette">
-<div class="vg"><small>DNA</small>Triplett 6: CTC wird zu CAC. Eine Base ist ausgetauscht.</div>
-<div data-s="1"><small>Protein</small>Valin statt Glutaminsäure. Das Hämoglobin verklebt bei wenig Sauerstoff.</div>
-<div data-s="2"><small>Zelle</small>Rote Blutzellen werden sichelförmig und starr.</div>
-<div data-s="3"><small>Blut und Gefäße</small>Sichelzellen verstopfen Kapillaren und zerbrechen: Blutarmut.</div>
-<div data-s="4" class="vg"><small>Organe und Körper</small>Zu wenig Sauerstoff: Schmerzen, Schäden an Herz, Niere, Gehirn.</div>
-</div>
-<div class="merk" data-s="5" style="font-size:24px;margin-top:14px"><b>Genmutation</b> (Buch S. 138, A1): eine Veränderung der Basenfolge (Basensequenz) in einem Gen. Schon der Austausch einer einzigen Base kann ein Protein so verändern, dass der ganze Körper krank wird.</div>
-<p class="shilfe" data-s="6" style="font-size:19px;margin-top:10px"><b>Vergleiche</b> mit deiner Kette und deiner Definition. <b>Ergänze</b> mit einer anderen Farbe.</p>
-</section>
-
-<!-- 7 TRANSFER: Satzmodell -->
-<section class="slide" data-min="9">
-<p class="phase" data-ph="er">Transfer</p>
-<h1 class="k">Ein Satz als Modell</h1>
-<span class="badge">9 Min. · allein, dann zu zweit</span>
-<p class="lead s" style="font-size:20px;margin:0 0 8px">Die Zelle liest immer drei Buchstaben, dann die nächsten drei. Im Modell ist jedes Wort ein Triplett, der Satz ist das Protein. Zum Prüfen einen Satz antippen.</p>
-<div class="split" style="grid-template-columns:1.5fr 1fr;gap:18px">
-<div>
-<table class="gm-satz" data-tippen-loesung>
-<tr><th>Original</th><td><span class="w">DER</span><span class="w">HUT</span><span class="w">IST</span><span class="w">ROT</span><span class="w">UND</span><span class="w">DER</span><span class="w">ARM</span><span class="w">TUT</span><span class="w">WEH</span></td></tr>
-<tr class="sm" tabindex="0" role="button" aria-label="Satz A aufdecken"><th>A</th><td><span class="w">DER</span><span class="w">HUT</span><span class="w">IST</span><span class="w mk">TOT</span><span class="w">UND</span><span class="w">DER</span><span class="w">ARM</span><span class="w">TUT</span><span class="w">WEH</span><span class="gm-info">Austausch: 1 Buchstabe · wie Sichelzellen</span></td></tr>
-<tr class="sm" tabindex="0" role="button" aria-label="Satz B aufdecken"><th>B</th><td><span class="w">DER</span><span class="w">HUT</span><span class="w">IST</span><span class="w">ROT</span><span class="w">UND</span><span class="w">DER</span><span class="w">ARM</span><span class="w mk lucke">&nbsp;&nbsp;&nbsp;</span><span class="w">WEH</span><span class="gm-info">Verlust: 3 Buchstaben · wie Mukoviszidose</span></td></tr>
-<tr class="sm" tabindex="0" role="button" aria-label="Satz C aufdecken"><th>C</th><td><span class="w">DER</span><span class="w mk">UTI</span><span class="w mk">STR</span><span class="w mk">OTU</span><span class="w mk">NDD</span><span class="w mk">ERA</span><span class="w mk">RMT</span><span class="w mk">UTW</span><span class="w mk">EH</span><span class="gm-info">Verlust: 1 Buchstabe · ab hier Unsinn</span></td></tr>
-<tr class="sm" tabindex="0" role="button" aria-label="Satz D aufdecken"><th>D</th><td><span class="w">DER</span><span class="w">HUT</span><span class="w">IST</span><span class="w">ROT</span><span class="w">UND</span><span class="w">DER</span><span class="w mk">AXR</span><span class="w mk">MTU</span><span class="w mk">TWE</span><span class="w mk">H</span><span class="gm-info">Einfügen: 1 Buchstabe · ab hier Unsinn</span></td></tr>
-</table>
-<div class="row" style="margin-top:8px;gap:10px"><button class="lz" type="button" data-tl-alle>Alle aufdecken</button><button class="lz" type="button" data-tl-neu>Neu</button></div>
-</div>
-<div>
-<p class="task s" style="font-size:19px"><span class="snr">5</span><span><b>Vergleiche</b> A bis D mit dem Original: Was wurde verändert? Was passiert mit dem Satz?</span><i class="lvl">●○○ E–F</i></p>
-<p class="task s" style="font-size:19px"><span class="snr">6</span><span><b>Ordne</b> zu: Welcher Satz passt zur Sichelzellenanämie, welcher zur Mukoviszidose (3 Basen fehlen, Buch S. 137)?</span><i class="lvl">●●○ F</i></p>
-<p class="task s" style="font-size:19px"><span class="snr">7</span><span><b>Erkläre</b>, warum der Verlust von 1 Base meist schlimmer ist als der Verlust von 3 Basen.</span><i class="lvl">●●● G–H</i></p>
-</div>
-</div>
-</section>
-
-<!-- 8 REFLEXION -->
-<section class="slide" data-min="3">
-<p class="phase" data-ph="re">Reflexion</p>
-<h1 class="k">Zurück zu unserer Frage</h1>
-<span class="badge">3 Min. · allein</span>
-<div class="gm-karte" style="font-size:24px;margin-bottom:14px"><b>Unsere Frage:</b> <span data-leitfrage>…</span></div>
-<p class="task big" style="font-size:25px"><span class="snr">E</span><span><b>Erkläre</b> in zwei bis drei Sätzen auf deinem Zettel, wie ein einziger ausgetauschter Buchstabe in der DNA krank machen kann.</span><i class="lvl">●●○ F</i></p>
-<p class="lead s" style="margin-top:12px">Gib deinen Zettel ab. Nächste Stunde: Warum merkt man die meisten Mutationen gar nicht?</p>
-</section>
-
-<div id="nummer"></div>
-<div id="nav"><i></i></div>
-<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
-</div>
-</div>
-
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../../assets/garden/praes.js" defer></script>
 <script type="application/json" id="lp-spiel-daten">
 {
  "titel": "Genmutationen und ihre Folgen",
@@ -268,24 +136,8 @@ Person B hat Blutarmut, starke Schmerzen und Organschäden.</div>
  ]
 }
 </script>
-<script>
-/* Antippen: Triplett oder Satz zeigt die Lösung an Ort und Stelle (nur diese Stunde) */
-document.addEventListener("DOMContentLoaded",function(){
- [].forEach.call(document.querySelectorAll("[data-tippen-loesung]"),function(t){
-  var ziele=t.querySelectorAll("td.tp, tr.sm"), sl=t.closest(".slide");
-  function um(e){e.classList.toggle("an")}
-  [].forEach.call(ziele,function(e){
-   e.addEventListener("click",function(){um(e)});
-   e.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();ev.stopPropagation();um(e)}});
-  });
-  var a=sl.querySelector("[data-tl-alle]"), n=sl.querySelector("[data-tl-neu]");
-  if(a)a.addEventListener("click",function(){[].forEach.call(ziele,function(e){e.classList.add("an")})});
-  if(n)n.addEventListener("click",function(){[].forEach.call(ziele,function(e){e.classList.remove("an")})});
- });
-});
-</script>
-<script src="../../../../../../assets/js/stunde.js" defer></script>
-<script src="../../../../../../assets/js/impulsfilm.js" defer></script>
-<script src="../../../../../../assets/js/praesentation.js" defer></script>
+<script src="../../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../../assets/garden/praes-extra.js" defer></script>
+<script src="../../../../../../assets/garden/praes-ueben.js" defer></script>
 </body>
 </html>

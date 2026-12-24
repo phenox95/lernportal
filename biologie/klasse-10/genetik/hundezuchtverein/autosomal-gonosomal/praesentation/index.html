@@ -1,221 +1,86 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autosomal oder gonosomal? (Bio 10)</title>
+<meta name="description" content="Präsentation Biologie Klasse 10: Rot-Grün-Sehschwäche, Gene auf dem X-Chromosom, Kreuzungsquadrat, Regel 3 und Mukoviszidose im Stammbaum.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="../../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../../../../assets/favicon/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../../../../../assets/favicon/apple-touch-icon.png">
-<title>Der Hundezuchtverein – Stunde 6: Autosomal oder gonosomal?</title>
-<meta name="description" content="Biologie Klasse 10, Themenfeld Genetik: Warum haben fast nur Männer eine Rot-Grün-Sehschwäche? Gene auf dem X-Chromosom mit dem Kreuzungsquadrat erklären, Regel 3 ableiten, autosomal und X-chromosomal im Stammbaum unterscheiden.">
-<link rel="stylesheet" href="../../../../../../assets/css/material.css">
-<link rel="stylesheet" href="../../../../../../assets/css/praesentation-design.css">
-<link rel="stylesheet" href="../../../../../../assets/css/praesentation.css">
-<link rel="stylesheet" href="../../../../../../assets/css/stunde.css">
-<script src="../../../../../../assets/js/prefs.js"></script>
-<script src="../../../../../../assets/js/material.js" defer></script>
+<link rel="preload" href="../../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../../../assets/garden/praes-lernen.css">
+<link rel="stylesheet" href="../../../../../../assets/garden/praes-ueben.css">
+<script src="../../../../../../assets/garden/garden.js"></script>
 <style>
-/* Nur, was diese Stunde zusätzlich braucht. Farben über Variablen des Designs. */
-.slide{padding-right:132px}.slide .badge{right:132px}
-.sb-cols{display:grid;grid-template-columns:600px 1fr;gap:26px;align-items:start}
-.sb-host{border:3px solid var(--g);border-radius:16px;background:#fff;padding:8px}
-.sb-host svg{display:block}
-.sb-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
-.sb-fb{font-size:20px;font-weight:700;margin:6px 0 0;min-height:1.4em}.sb-fb.good{color:#1e7e3c}.sb-fb.warn{color:#c0392b}
-.sb-t{font-size:22px;line-height:1.35;margin:0 0 8px;display:grid;grid-template-columns:36px 1fr auto;gap:8px;align-items:start}
-.sb-t .snr{font-weight:700;color:var(--g)}
-.sb-wahl{display:flex;gap:10px;flex-wrap:wrap;margin:2px 0 4px}.sb-wahl.kl .sb-ch{font-size:18px;padding:4px 12px}
-.dicht .sb-t{font-size:20px;margin-bottom:4px}.dicht .sb-k{min-height:48px;font-size:19px}.dicht .sb-fb{font-size:18px;margin:2px 0 0}.dicht .aufg{padding:6px 12px;margin-bottom:0}.dicht .sb-wahl{margin:0}
-.sb-ch{font:700 20px Andika,Verdana,sans-serif;min-height:48px;padding:6px 18px;border:3px solid #c9d3ce;border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;touch-action:manipulation}
-.sb-ch[aria-pressed=true]{border:5px double var(--ink);padding:4px 16px;background:repeating-linear-gradient(135deg,#fff 0 9px,rgba(var(--fach-rgb),.2) 9px 11px)}
-.sb-k{min-height:56px;background:#fff;border:3px dashed var(--g);border-radius:14px;padding:6px 12px;font-size:21px;line-height:1.35;outline:none}
-.sb-k:empty::before{content:attr(data-platzhalter);color:var(--grey)}
-.sb-k:focus-visible,.sb-in:focus-visible,.sb-ch:focus-visible{outline:3px solid var(--y);outline-offset:2px}
-.sb-h{display:none;margin-top:6px;background:var(--mint);border-radius:12px;padding:8px 14px;font-size:20px;line-height:1.35}.sb-h.on{display:block}
-.sb-kq{border-collapse:collapse;margin:4px 0}.sb-kq th,.sb-kq td{border:3px solid var(--ink);width:78px;height:50px;text-align:center;font-size:22px;font-weight:700}
-.sb-kq th{background:var(--mint)}.sb-in{width:64px;font:700 22px Andika,Verdana,sans-serif;text-align:center;border:0;background:transparent;color:var(--ink)}
-.sb-leg{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center;font-size:21px}
-.sb-leg svg{width:64px;height:48px}
-.sb-q{margin:0 0 10px}.sb-q p{margin:0 0 4px;font-size:21px}
-.sb-tab{width:100%;border-collapse:collapse;font-size:22px}.sb-tab td{border:3px solid var(--g);padding:5px 12px;vertical-align:top}.sb-tab td:first-child{width:46%;background:var(--mint);font-weight:700}
-.sb-tab .lueck{min-width:170px}
-.sb-card{background:var(--mint);border-radius:14px;padding:12px 18px;font-size:22px;line-height:1.35}
-.sb-aus{display:none}.zeigt .sb-aus{display:block}
-.sb-txt{background:#fff;border:3px solid var(--g);border-radius:16px;padding:8px 18px;font-size:22px;line-height:1.25}.sb-txt p{margin:0;display:grid;grid-template-columns:34px 1fr;gap:8px}.sb-txt p span{color:var(--grey);font-size:17px;text-align:right;padding-top:5px}
-sup{font-size:.65em;line-height:0}
-.sb-txt p .t{font-style:normal;color:inherit;font-size:inherit;text-align:left;padding:0}
+.ge-dicht h2 { font-size: 44px; margin: 2px 0 16px; }
+.ge-dicht .pr-auftrag { max-width: none; font-size: 22px; line-height: 1.32; margin-bottom: 10px; }
+.ge-dicht .pr-nr { width: auto; min-width: 32px; padding-right: 8px; font-size: 26px; }
+.ge-dicht .pr-niveau { margin-top: 1px; font-size: 17px; }
+.ge-dicht .pr-hilfe { max-width: none; margin-top: 10px; padding: 10px 16px; font-size: 20px; line-height: 1.35; }
+.ge-dicht .pr-tipp { font-size: 18px; margin-top: 8px; }
+.ge-zwei { display: grid; grid-gap: 32px; -webkit-align-items: start; align-items: start; }
+.ge-text { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.38; }
+.ge-text h3 { margin: 0 0 8px; font-size: 24px; }
+.ge-text p { margin: 0 0 8px; }
+.ge-text p:last-child { margin-bottom: 0; }
+.ge-kette { margin: 0; font-size: 20px; }
+.pr-nachweis.ge-fest { position: static; margin-top: 10px; }
+.pr-folie sup { font-size: .65em; line-height: 0; }
+.pr-dunkel .ge-text { background: rgba(255, 255, 255, .09); color: var(--color-tinte-ink); }
+.pr-dunkel .ge-text b, .pr-dunkel .ge-text h3 { color: var(--color-tinte-kopf); }
+
+.ag-obst { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 24px; }
+.ag-obst img { display: block; width: 100%; height: auto; }
+.ag-obst p { margin: 8px 0 0; font-size: 22px; }
+.ag-zahl { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 24px; margin: 16px 0 0; }
+.ag-zahl b { display: block; font-size: 38px; line-height: 1.2; color: var(--color-tinte-kopf); }
+.ag-zahl p { margin: 0; font-size: 22px; }
+.ag-zahl i { display: block; height: 14px; margin-top: 8px; background: rgba(255, 255, 255, .18); }
+.ag-zahl i span { display: block; height: 14px; background: var(--color-tinte-kopf); }
+.ag-text { margin: 0 0 10px; padding: 10px 18px; list-style: none; background: var(--color-paper-2); }
+.ag-text li { display: -webkit-flex; display: flex; font-size: 21px; line-height: 1.5; }
+.ag-text i { -webkit-flex: none; flex: none; width: 30px; font-style: normal; font-size: 16px; line-height: 2; color: var(--color-muted); }
+.ag-kq { border-collapse: collapse; margin: 0 0 4px; }
+.ag-kq th, .ag-kq td { border: 2px solid var(--color-ink); width: 130px; height: 42px; padding: 0; text-align: center; font-size: 23px; }
+.ag-kq th { background: var(--color-paper-2); font-weight: 700; }
+.ag-kq tr:first-child th:first-child { border: 0; background: none; }
+.ag-kq input { width: 100%; height: 40px; box-sizing: border-box; border: 0; border-radius: 0; background: var(--color-druck-papier); font: inherit; text-align: center; color: var(--color-ink); }
+.ag-kq input.gut { background: var(--color-paper-3); font-weight: 700; }
+.ag-kq input.nicht { box-shadow: inset 0 0 0 3px var(--color-reiz); }
+.ag-regel p { margin: 0 0 12px; font-size: 26px; line-height: 1.5; }
+.ag-tab { width: 100%; border-collapse: collapse; font-size: 21px; line-height: 1.3; }
+.ag-tab th, .ag-tab td { padding: 7px 12px; border-bottom: 2px solid var(--color-rule); text-align: left; }
+.ag-eng .ub-kurz p { font-size: 18px; padding: 8px 14px !important; }
+.ag-eng .pr-auftrag { font-size: 21px; margin-bottom: 8px; }
+.ag-weg { margin: 18px 0 0; padding: 16px 22px 16px 50px; background: var(--color-paper-2); font-size: 24px; line-height: 1.45; }
 </style>
 </head>
-<body class="lp-pres" data-root="../../../../../../" data-title="Der Hundezuchtverein – Stunde 6: Autosomal oder gonosomal?" data-subject="Biologie" data-grade="Klasse 10">
-<noscript><p class="lp-noscript"><a href="../../../../../../">Zurück zum Portal</a> · Diese Seite benötigt JavaScript für die vollständige Darstellung.</p></noscript>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-<filter id="deut" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.367 0.861 -0.228 0 0  0.280 0.673 0.047 0 0  -0.012 0.043 0.969 0 0  0 0 0 1 0"/></filter>
-<symbol id="stand" viewBox="0 0 400 250">
-<rect x="0" y="0" width="400" height="250" fill="#f4efe4"/>
-<rect x="20" y="40" width="360" height="26" rx="4" fill="#8a5a2b"/>
-<text x="200" y="59" text-anchor="middle" font-size="18" font-family="Andika,Verdana,sans-serif" fill="#fff">Frisches Obst</text>
-<rect x="20" y="110" width="360" height="120" rx="6" fill="#a8743d"/>
-<g id="reihe1"><circle cx="50" cy="132" r="17" fill="#d62d20"/><circle cx="90" cy="132" r="17" fill="#5fa832"/><circle cx="130" cy="132" r="17" fill="#d62d20"/><circle cx="170" cy="132" r="17" fill="#5fa832"/><circle cx="210" cy="132" r="17" fill="#5fa832"/><circle cx="250" cy="132" r="17" fill="#d62d20"/><circle cx="290" cy="132" r="17" fill="#5fa832"/><circle cx="330" cy="132" r="17" fill="#d62d20"/></g>
-<g><circle cx="70" cy="172" r="17" fill="#5fa832"/><circle cx="110" cy="172" r="17" fill="#d62d20"/><circle cx="150" cy="172" r="17" fill="#d62d20"/><circle cx="190" cy="172" r="17" fill="#5fa832"/><circle cx="230" cy="172" r="17" fill="#d62d20"/><circle cx="270" cy="172" r="17" fill="#5fa832"/><circle cx="310" cy="172" r="17" fill="#d62d20"/><circle cx="350" cy="172" r="17" fill="#5fa832"/></g>
-<g><circle cx="50" cy="212" r="17" fill="#d62d20"/><circle cx="90" cy="212" r="17" fill="#d62d20"/><circle cx="130" cy="212" r="17" fill="#5fa832"/><circle cx="170" cy="212" r="17" fill="#d62d20"/><circle cx="210" cy="212" r="17" fill="#5fa832"/><circle cx="250" cy="212" r="17" fill="#5fa832"/><circle cx="290" cy="212" r="17" fill="#d62d20"/><circle cx="330" cy="212" r="17" fill="#5fa832"/></g>
-</symbol></defs></svg>
-<div id="buehne">
-<div id="stage">
-
-<!-- 1 DO NOW (Wiederholung Stunde 5, AB Seite 3, Aufgabe 10) -->
-<section class="slide" data-min="4">
-<p class="phase" data-ph="dn">Do Now</p>
-<h1 class="k">Do Now</h1>
-<span class="badge">3 Min. · allein</span>
-<div class="sb-cols" style="grid-template-columns:560px 1fr">
-<div><div class="sb-host" id="sbX"></div><p class="tip" style="margin:6px 0 0;padding-left:0">Familie Wolf. Ausgefüllt = Merkmal. Jan hat eingeheiratet.</p></div>
-<div>
-<p class="task big" style="font-size:24px"><span class="snr">10</span><span><b>Bestimme</b> den Erbgang in M7. <b>Begründe</b> in einem Satz mit den Namen der Personen.</span><i class="lvl">●●○ F</i></p>
-<p class="shilfe" style="font-size:19px">AB Stammbaumanalyse, Seite 3, Aufgabe 10. Allein und leise. Tipp: Prüfe jedes Elternpaar einzeln.</p>
-<div class="sb-row" style="margin-top:10px"><button class="b lz" data-zeige type="button">Abgleich</button></div>
-<div class="lsg-box" style="margin-top:10px"><div class="sb-card" style="font-size:21px"><b>Dominant.</b> Selin und Jan haben das Merkmal, ihre Tochter Mila nicht (Regel 2). Emre und Katrin allein entscheiden nichts.</div></div>
-</div></div>
-</section>
-
-<!-- 2 IMPULS: Foto-Modell und Zahl -->
-<section class="slide dark" data-film data-folge>
-<p class="phase" data-ph="im">Impuls</p>
-<h1 class="k">Zwei Sichtweisen auf dasselbe Obst</h1>
-<span class="badge">1 Min. · Plenum</span>
-<div class="sb-cols" style="grid-template-columns:430px 430px;gap:30px">
-<div><div class="sb-host" style="padding:0;overflow:hidden"><svg viewBox="0 40 400 200" role="img" aria-label="Obststand mit roten und grünen Äpfeln, normale Farben" style="width:100%;height:auto"><use href="#stand" width="400" height="250"/></svg></div><p class="lead" style="font-size:22px;margin-top:6px">Normales Farbsehen</p></div>
-<div><div class="sb-host" style="padding:0;overflow:hidden"><svg viewBox="0 40 400 200" role="img" aria-label="Derselbe Obststand, die roten und grünen Äpfel sehen fast gleich aus (Modell einer Rot-Grün-Sehschwäche)" style="width:100%;height:auto"><g style="filter:url(#deut)"><use href="#stand" width="400" height="250"/></g></svg></div><p class="lead" style="font-size:22px;margin-top:6px">Rot-Grün-Sehschwäche (Modell)</p></div>
+<body class="pr-body pr-bio" data-speicher="praes-b10-ge-autosomal-gonosomal" data-root="../../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Biologie, Klasse 10, Genetik</span></p><h1>Autosomal oder gonosomal?</h1><p class="pr-lead">Der Hundezuchtverein, Stunde 6</p></div><figure class="pr-titel-foto"><img src="../../../bilder/obst.webp" width="1024" height="558" alt="Rote und grüne Äpfel liegen auf einem Marktstand." loading="lazy" decoding="async"><figcaption>Foto: abdallahh, CC BY 2.0, <a href="https://www.flickr.com/photos/husseinabdallah/2254136118" rel="noopener">Flickr</a>, Ausschnitt</figcaption></figure></section>
+<section class="pr-folie ge-dicht" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, Arbeitsblatt Seite 3</span></p><h2>M7: Familie Wolf</h2><div class="ge-zwei" style="grid-template-columns:540px minmax(0,1fr)"><div><div class="ub-stamm" data-stammbaum="G" style="width:540px"></div><p class="pr-tipp" style="margin-top:6px">Ausgefüllt = Merkmal. Jan hat eingeheiratet.</p></div><div><p class="pr-auftrag"><span class="pr-nr">10</span><span><b>Bestimme</b> den Erbgang in M7. <b>Begründe</b> in einem Satz mit den Namen der Personen.<span class="pr-niveau">●●○ F</span></span></p><p class="pr-tipp">Arbeitsblatt Stammbaumanalyse, Seite 3, Aufgabe 10. Allein und leise. Tipp: Prüfe jedes Elternpaar einzeln.</p><details class="pr-loesung ub-kurz"><summary>Abgleich</summary><p><b>Dominant.</b> Selin und Jan haben das Merkmal, ihre Tochter Mila nicht (Regel 2). Emre und Katrin allein entscheiden nichts.</p></details></div></div></section>
+<section class="pr-folie pr-dunkel ge-dicht" aria-label="Impuls 1"><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="1" aria-label="1 Minuten. Antippen startet die Uhr.">1 Min.</button><span class="pr-form">alle</span></p><h2>Zwei Sichtweisen auf dasselbe Obst</h2><div class="ag-obst"><div><img src="../../../bilder/obst.webp" width="1024" height="558" alt="Rote und grüne Äpfel, die Farben sind klar zu unterscheiden." loading="lazy" decoding="async"><p>Normales Farbsehen</p></div><div><img src="../../../bilder/obst-rot-gruen.webp" width="1024" height="558" alt="Dasselbe Foto. Rote und grüne Äpfel sehen beide gelblich-braun aus." loading="lazy" decoding="async"><p>Rot-Grün-Sehschwäche (berechnet)</p></div></div><div class="ag-zahl"><p><b>80 von 1000</b>Männern haben eine Rot-Grün-Sehschwäche.<i><span style="width:8%"></span></i></p><p><b>4 von 1000</b>Frauen haben eine Rot-Grün-Sehschwäche.<i><span style="width:.4%"></span></i></p></div><p class="pr-nachweis ge-fest">Foto: abdallahh, CC BY 2.0, <a href="https://www.flickr.com/photos/husseinabdallah/2254136118" rel="noopener">Flickr</a>, Ausschnitt · Rechts: Farben umgerechnet nach Machado u. a. 2009 · Zahlen: gesund.bund.de, „Farbenblindheit“ (8 % der Männer, 0,4 % der Frauen, meist Rot-Grün)</p></section>
+<section class="pr-folie pr-dunkel ge-dicht" aria-label="Impuls 2"><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="1" aria-label="1 Minuten. Antippen startet die Uhr.">1 Min.</button><span class="pr-form">alle</span></p><h2>Eine Familie</h2><div class="ge-zwei" style="grid-template-columns:640px minmax(0,1fr)"><div><div class="ub-stamm" data-stammbaum="E" style="width:640px"></div></div><div><p class="pr-gross" style="font-size:28px">Ausgefüllt = Rot-Grün-Sehschwäche.<br>Franz hat eingeheiratet.</p><p class="pr-impuls" style="margin-top:36px">Was fällt euch auf?</p><p class="pr-impuls">Was überrascht euch?</p></div></div></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was fällt euch auf?|Was überrascht euch?|Welche Frage stellt sich euch?">Was fällt euch auf?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie ge-dicht ag-eng" aria-label="Erarbeitung 1"><p class="pr-phase"><span>Erarbeitung I</span><button type="button" class="pr-zeit" data-min="11" aria-label="11 Minuten. Antippen startet die Uhr.">11 Min.</button><span class="pr-form">allein, dann zu zweit, Arbeitsblatt Stunde 6</span></p><h2>M8: Gene auf dem X-Chromosom</h2><div class="ge-zwei" style="grid-template-columns:460px minmax(0,1fr)"><div><ul class="ag-text"><li><i>1</i><span>Frauen haben zwei X-Chromosomen: XX.</span></li><li><i>2</i><span>Männer haben ein X und ein Y: XY.</span></li><li><i>3</i><span>Das Gen für das Rot-Grün-Sehen liegt auf dem X-Chromosom.</span></li><li><i>4</i><span>Auf dem Y-Chromosom gibt es dieses Gen nicht.</span></li><li><i>5</i><span>X<sup>A</sup> = normales Farbsehen. X<sup>a</sup> = Rot-Grün-Sehschwäche.</span></li></ul><p class="pr-hilfe" style="font-size:19px"><b>Lies</b> M8 (Tandem: eine Person liest laut). <b>Gib</b> danach <b>an</b>, wo das Gen liegt. Fertig? Aufgabe 12 auf dem Blatt (●●● G–H).<br><b>Gonosom</b> = X oder Y. <b>Autosom</b> = alle anderen 44 Chromosomen.</p></div><div><p class="pr-auftrag"><span class="pr-nr">11</span><span><b>Fülle</b> das Kreuzungsquadrat für Elsa (X<sup>A</sup>X<sup>a</sup>) und Franz (X<sup>A</sup>Y) aus M6 <b>aus</b>. Schreibe zum Beispiel XAXa.<span class="pr-niveau">●○○ F</span></span></p><table class="ag-kq" aria-label="Kreuzungsquadrat Elsa und Franz"><tr><th></th><th>X<sup>A</sup></th><th>X<sup>a</sup></th></tr><tr><th>X<sup>A</sup></th><td><input type="text" data-kq="XA,XA" aria-label="Feld oben links" autocomplete="off" autocapitalize="off" spellcheck="false"></td><td><input type="text" data-kq="XA,Xa" aria-label="Feld oben rechts" autocomplete="off" autocapitalize="off" spellcheck="false"></td></tr><tr><th>Y</th><td><input type="text" data-kq="XA,Y" aria-label="Feld unten links" autocomplete="off" autocapitalize="off" spellcheck="false"></td><td><input type="text" data-kq="Xa,Y" aria-label="Feld unten rechts" autocomplete="off" autocapitalize="off" spellcheck="false"></td></tr></table><div class="ub-knoepfe" style="margin-bottom:8px"><button type="button" class="knopf voll" id="ag-pruefen">Prüfen</button><span class="ub-stand" id="ag-stand" role="status" style="font-size:18px"></span></div><p class="pr-auftrag"><span class="pr-nr">11b</span><span><b>Erkläre</b> mit dem Kreuzungsquadrat, warum Gustav betroffen ist und Hanna nicht.<span class="pr-niveau">●○○ F</span></span></p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Erklärung zu Aufgabe 11b" data-platzhalter="Gustav hat von Elsa … und von Franz …, weil …" style="min-height:56px"></div><details class="pr-loesung ub-kurz"><summary>Abgleich</summary><p>Gustav hat von Elsa X<sup>a</sup> und von Franz Y bekommen. Er hat kein zweites X, also zeigt er das Merkmal. Hanna hat von Franz sicher X<sup>A</sup>. Darum ist sie höchstens Konduktorin.<br><b>Ergebnis:</b> Söhne: 50 % betroffen. Töchter: 0 % betroffen, 50 % Konduktorinnen.</p></details></div></div></section>
+<section class="pr-folie ge-dicht ag-eng" aria-label="Erarbeitung 2"><p class="pr-phase"><span>Erarbeitung II</span><button type="button" class="pr-zeit" data-min="9" aria-label="9 Minuten. Antippen startet die Uhr.">9 Min.</button><span class="pr-form">zu zweit, Arbeitsblatt Stammbaumanalyse Seite 3</span></p><h2>M6: Autosomal oder X-chromosomal?</h2><div class="ge-zwei" style="grid-template-columns:460px minmax(0,1fr)"><div><div class="ub-stamm" data-stammbaum="E" style="width:460px"></div><p class="pr-tipp" style="margin-top:6px">Ausgefüllt = Rot-Grün-Sehschwäche. Franz hat eingeheiratet.</p><div style="height:10px"></div><p class="pr-auftrag"><span class="pr-nr">8c</span><span><b>Gib</b> die Genotypen von Arno, Berta, Carl und Elsa <b>an</b> (Heft).<span class="pr-niveau">●●○ G</span></span></p><details class="pr-loesung ub-kurz"><summary>Lösung</summary><p>Arno X<sup>A</sup>Y · Berta X<sup>A</sup>X<sup>a</sup> · Carl X<sup>a</sup>Y · Elsa X<sup>A</sup>X<sup>a</sup></p></details></div><div><p class="pr-auftrag"><span class="pr-nr">8a</span><span><b>Beurteile</b>, welcher Erbgang in M6 am wahrscheinlichsten ist. <b>Begründe</b> auch, welcher Erbgang sicher ausgeschlossen ist.<span class="pr-niveau">●●● G–H</span></span></p><div data-wahlfrage><div class="ub-wahl"><button type="button" data-fb="Ausgeschlossen: Arno und Berta haben das Merkmal nicht, ihr Sohn Carl schon (Regel 1).">autosomal-dominant</button><button type="button" data-fb="Möglich, aber unwahrscheinlicher: Dann müsste auch Franz zufällig Aa sein. Und es sind nur Männer betroffen.">autosomal-rezessiv</button><button type="button" data-richtig data-fb="Am wahrscheinlichsten: Nur Männer sind betroffen, über Mütter ohne Merkmal. Das passt zu M8.">X-chromosomal-rezessiv</button></div><p class="ub-stand" role="status"></p></div><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Begründung zu Aufgabe 8a" data-platzhalter="Ausgeschlossen: …, weil … Wahrscheinlich: …, weil …" style="min-height:56px"></div><div style="height:12px"></div><p class="pr-auftrag"><span class="pr-nr">8b</span><span><b>Gib an</b>, welche Frauen sicher Konduktorinnen sind und welche es nur sein können.<span class="pr-niveau">●●○ G</span></span></p><p class="pr-tipp" style="margin-top:0"><b>Konduktorin</b> = Frau mit X<sup>A</sup>X<sup>a</sup>. Sie gibt X<sup>a</sup> weiter, sieht aber selbst normal.</p><details class="pr-loesung ub-kurz"><summary>Lösung</summary><p>Sicher: Berta und Elsa, denn sie haben Söhne mit Merkmal. Möglich (je 50 %): Dora und Hanna.</p></details></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Regel 3"><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="6" aria-label="6 Minuten. Antippen startet die Uhr.">6 Min.</button><span class="pr-form">alle, ins Logbuch</span></p><h2>Regel 3</h2><p class="pr-auftrag"><span class="pr-nr">→</span><span><b>Leite</b> aus dem Kreuzungsquadrat eine dritte Regel <b>ab</b> und <b>schreibe</b> sie ins Logbuch.</span></p><div class="ag-regel"><p>Hat eine Frau das Merkmal, aber ihr Vater <span class="ub-luecke" contenteditable="true" role="textbox" aria-label="Regel 3 Lücke 1" style="min-width:130px"></span>, dann ist X-chromosomal-rezessiv <span class="ub-luecke" contenteditable="true" role="textbox" aria-label="Regel 3 Lücke 2" style="min-width:200px"></span>.</p><p>Warum? Sie braucht X<sup>a</sup>X<sup>a</sup>. Ein X<sup>a</sup> muss vom <span class="ub-luecke" contenteditable="true" role="textbox" aria-label="Regel 3 Lücke 3" style="min-width:150px"></span> kommen.</p></div><details class="pr-loesung ub-kurz"><summary>Abgleich</summary><div><p>1 nicht · 2 ausgeschlossen · 3 Vater. Dann wäre der Vater X<sup>a</sup>Y und hätte das Merkmal.</p><table class="ag-tab"><tr><th></th><th>autosomal-rezessiv</th><th>X-chromosomal-rezessiv</th></tr><tr><td>Wo liegt das Gen?</td><td>auf einem Autosom</td><td>auf dem X-Chromosom (Gonosom)</td></tr><tr><td>Wer ist betroffen?</td><td>Männer und Frauen gleich oft</td><td>fast nur Männer</td></tr><tr><td>Genotyp, betroffen</td><td>aa</td><td>Mann X<sup>a</sup>Y, Frau X<sup>a</sup>X<sup>a</sup></td></tr></table></div></details></section>
+<section class="pr-folie ge-dicht" aria-label="Transfer"><p class="pr-phase"><span>Transfer und Exit-Ticket</span><button type="button" class="pr-zeit" data-min="7" aria-label="7 Minuten. Antippen startet die Uhr.">7 Min.</button><span class="pr-form">allein</span></p><h2>M9: Familie Peters</h2><div class="ge-zwei" style="grid-template-columns:500px minmax(0,1fr)"><div><div class="ub-stamm" data-stammbaum="H" style="width:500px"></div><p class="pr-tipp" style="margin-top:6px">Ausgefüllt = Mukoviszidose (eine Erbkrankheit). Ben hat eingeheiratet.</p></div><div><p class="pr-auftrag"><span class="pr-nr">13a</span><span><b>Bestimme</b> mit Regel 1 oder Regel 2, ob das Merkmal dominant oder rezessiv ist.<span class="pr-niveau">●●○ F</span></span></p><div data-wahlfrage><div class="ub-wahl"><button type="button" data-fb="Noch nicht. Suche ein Elternpaar ohne Merkmal mit einem Kind mit Merkmal.">dominant</button><button type="button" data-richtig data-fb="Peter und Nina haben das Merkmal nicht, Aylin schon (Regel 1).">rezessiv</button></div><p class="ub-stand" role="status"></p></div><div style="height:10px"></div><p class="pr-auftrag"><span class="pr-nr">13b</span><span><b>Begründe</b> mit den Namen, warum der Erbgang nicht <span style="white-space:nowrap">X-chromosomal-rezessiv</span> sein kann.<span class="pr-niveau">●●○ G</span></span></p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Begründung zu Aufgabe 13b" data-platzhalter="Aylin hat das Merkmal, aber ihr Vater …" style="min-height:56px"></div><p class="pr-hilfe" style="font-size:19px"><b>Satzbausteine:</b> Aylin hat …, aber ihr Vater … · Wäre das Allel auf dem X-Chromosom, dann müsste …</p><details class="pr-loesung ub-kurz"><summary>Abgleich</summary><p>Aylin müsste X<sup>a</sup>X<sup>a</sup> haben, ein X<sup>a</sup> vom Vater. Peter hätte dann X<sup>a</sup>Y und wäre betroffen. Er ist es nicht (Regel 3). Der Erbgang ist <b>autosomal-rezessiv</b>.</p></details></div></div></section>
+<section class="pr-folie" aria-label="Reflexion"><p class="pr-phase"><span>Reflexion</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle</span></p><h2>Zurück zu unserer Frage</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><p class="pr-auftrag"><span class="pr-nr">→</span><span><b>Beantworte</b> unsere Frage in einem Satz. Nutze die Wörter Gonosom, <span style="white-space:nowrap">X-Chromosom</span> und Y-Chromosom.<span class="pr-niveau">●●○ F</span></span></p><ol class="ag-weg"><li>Dominant oder rezessiv? Regel 1 und Regel 2.</li><li>Autosomal oder X-chromosomal? Wer ist betroffen? Regel 3.</li><li>Nur ein <b>Ausschluss</b> ist sicher. „Fast nur Männer“ ist ein Hinweis, kein Beweis.</li></ol><p class="pr-tipp"><b>Hausaufgabe (freiwillig):</b> Arbeitsblatt Stammbaumanalyse, Seite 3, Aufgabe 9 (M1).</p></section>
 </div>
-<p class="lead" style="font-size:36px;font-weight:700;color:var(--y);margin-top:10px;line-height:1.25">Rot-Grün-Sehschwäche:<br>80 von 1000 Männern. 4 von 1000 Frauen.</p>
-<p class="tip" style="padding-left:0;margin-top:4px;font-size:16px;max-width:900px;color:#ece4f3">Zahl: gesund.bund.de, „Farbenblindheit“ (8 % der Männer, 0,4 % der Frauen, meist Rot-Grün). Bild: eigene Zeichnung, CC BY 4.0, vereinfachtes Modell.</p>
-</section>
-
-<!-- 3 IMPULS: M6 ohne Aufgabe -->
-<section class="slide dark" data-film data-folge>
-<p class="phase" data-ph="im">Impuls</p>
-<h1 class="k">Eine Familie</h1>
-<span class="badge">1 Min. · Plenum</span>
-<div class="sb-cols" style="grid-template-columns:640px 1fr">
-<div class="sb-host" id="sbImp"></div>
-<div><p class="lead" style="font-size:26px">Ausgefüllt = Rot-Grün-Sehschwäche.<br>Franz hat eingeheiratet.</p><p class="lead" style="font-size:40px;font-weight:700;color:var(--y);margin-top:30px">Was fällt euch auf?<br>Was überrascht euch?</p></div>
-</div>
-</section>
-
-<!-- 4 FRAGENENTWICKLUNG -->
-<section class="slide" data-min="3">
-<p class="phase" data-ph="im">Fragenentwicklung</p>
-<h1 class="k">Welche Frage stellt sich euch?</h1>
-<span class="badge">3 Min. · Plenum</span>
-<div data-fragenfeld></div>
-</section>
-
-<!-- 5 ERARBEITUNG I: M8 und Kreuzungsquadrat -->
-<section class="slide" data-min="11">
-<p class="phase" data-ph="er">Erarbeitung</p>
-<h1 class="k">M8: Gene auf dem X-Chromosom</h1>
-<span class="badge">11 Min. · allein, dann Paare · AB Stunde 6</span>
-<div class="sb-cols" style="grid-template-columns:560px 1fr;gap:22px">
-<div>
-<div class="sb-txt" aria-label="M8 Text" style="font-size:19px">
-<p><span>1</span><i class="t">Frauen haben zwei X-Chromosomen: XX.</i></p>
-<p><span>2</span><i class="t">Männer haben ein X und ein Y: XY.</i></p>
-<p><span>3</span><i class="t">Das Gen für das Rot-Grün-Sehen liegt auf dem X-Chromosom.</i></p>
-<p><span>4</span><i class="t">Auf dem Y-Chromosom gibt es dieses Gen nicht.</i></p>
-<p><span>5</span><i class="t">X<sup>A</sup> = normales Farbsehen. X<sup>a</sup> = Rot-Grün-Sehschwäche.</i></p>
-</div>
-<p class="shilfe" style="font-size:18px;margin-top:8px"><b>Lies</b> M8 (Tandem: eine Person liest laut). <b>Gib</b> danach <b>an</b>, wo das Gen liegt. Fertig? Aufgabe 12 auf dem Blatt (●●● G–H).<br><b>Gonosom</b> = X oder Y. <b>Autosom</b> = alle anderen 44 Chromosomen.</p>
-<div class="lsg-box" style="margin-top:6px"><div class="sb-card" style="font-size:16px;padding:6px 12px;line-height:1.3">Gustav hat von Elsa X<sup>a</sup> und von Franz Y bekommen. Er hat kein zweites X, also zeigt er das Merkmal. Hanna hat von Franz sicher X<sup>A</sup>. Darum ist sie höchstens Konduktorin.<br><b>Ergebnis:</b> Söhne: 50 % betroffen. Töchter: 0 % betroffen, 50 % Konduktorinnen.</div></div>
-</div>
-<div>
-<p class="sb-t" style="font-size:20px"><span class="snr">11</span><span><b>Fülle</b> das Kreuzungsquadrat für Elsa (X<sup>A</sup>X<sup>a</sup>) und Franz (X<sup>A</sup>Y) aus M6 <b>aus</b>. Schreibe zum Beispiel XAXa.</span><i class="lvl">●○○ F</i></p>
-<table class="sb-kq" aria-label="Kreuzungsquadrat Elsa und Franz"><tr><th></th><th>X<sup>A</sup></th><th>X<sup>a</sup></th></tr>
-<tr><th>X<sup>A</sup></th><td><input class="sb-in" data-kq="XA,XA" aria-label="Feld oben links"></td><td><input class="sb-in" data-kq="XA,Xa" aria-label="Feld oben rechts"></td></tr>
-<tr><th>Y</th><td><input class="sb-in" data-kq="XA,Y" aria-label="Feld unten links"></td><td><input class="sb-in" data-kq="Xa,Y" aria-label="Feld unten rechts"></td></tr></table>
-<div class="sb-row"><button class="lz" type="button" id="kqChk">Prüfen</button></div><p class="sb-fb" id="kqFb" role="status" style="min-height:0;margin:2px 0 0"></p>
-<p class="sb-t" style="margin-top:4px;font-size:20px"><span class="snr">11b</span><span><b>Erkläre</b> mit dem Kreuzungsquadrat, warum Gustav betroffen ist und Hanna nicht.</span><i class="lvl">●○○ F</i></p>
-<div class="sb-k" contenteditable="true" aria-label="Erklärung zu Aufgabe 11b" data-platzhalter="Gustav hat von Elsa … und von Franz …, weil …" style="min-height:44px"></div>
-<div class="sb-row"><button class="b lz" data-zeige type="button">Abgleich</button></div>
-</div>
-</div>
-</section>
-
-<!-- 6 ERARBEITUNG II: M6 -->
-<section class="slide" data-min="9">
-<p class="phase" data-ph="er">Erarbeitung · AB Stammbaumanalyse, Seite 3</p>
-<h1 class="k">M6: Autosomal oder X-chromosomal?</h1>
-<span class="badge">9 Min. · Paare</span>
-<div class="sb-cols dicht" style="grid-template-columns:420px 1fr">
-<div><div class="sb-host" id="sbE" style="width:420px"></div><p class="tip" style="margin:4px 0 4px;padding-left:0;font-size:17px">Ausgefüllt = Rot-Grün-Sehschwäche. Franz hat eingeheiratet.</p>
-<div class="aufg">
-<p class="sb-t" style="font-size:17px;margin:0 0 2px"><span class="snr">8c</span><span><b>Gib</b> die Genotypen von Arno, Berta, Carl und Elsa <b>an</b> (Heft).</span><i class="lvl">●●○ G</i></p>
-<button class="lz" data-lz type="button">Lösung</button><div class="lz-box" style="font-size:16px;margin-top:4px;padding:6px 10px">Arno X<sup>A</sup>Y · Berta X<sup>A</sup>X<sup>a</sup> · Carl X<sup>a</sup>Y · Elsa X<sup>A</sup>X<sup>a</sup></div>
-</div></div>
-<div>
-<p class="sb-t"><span class="snr">8a</span><span><b>Beurteile</b>, welcher Erbgang in M6 am wahrscheinlichsten ist. <b>Begründe</b> auch, welcher Erbgang sicher ausgeschlossen ist.</span><i class="lvl">●●● G–H</i></p>
-<div class="sb-wahl kl" data-wahl data-fbid="sbEv"><button class="sb-ch" type="button" data-fb="Ausgeschlossen: Arno und Berta haben das Merkmal nicht, ihr Sohn Carl schon (Regel 1).">autosomal-dominant</button><button class="sb-ch" type="button" data-fb="Möglich, aber unwahrscheinlicher: Dann müsste auch Franz zufällig Aa sein. Und es sind nur Männer betroffen.">autosomal-rezessiv</button><button class="sb-ch" type="button" data-ok="1" data-fb="Am wahrscheinlichsten: Nur Männer sind betroffen, über Mütter ohne Merkmal. Das passt zu M8.">X-chromosomal-rezessiv</button></div><p class="sb-fb" id="sbEv"></p>
-<div class="sb-k" contenteditable="true" aria-label="Begründung zu Aufgabe 8a" data-platzhalter="Ausgeschlossen: …, weil … Wahrscheinlich: …, weil …" style="min-height:48px"></div>
-<div class="aufg" style="margin-top:6px">
-<p class="sb-t"><span class="snr">8b</span><span><b>Gib an</b>, welche Frauen sicher Konduktorinnen sind und welche es nur sein können.</span><i class="lvl">●●○ G</i></p>
-<p class="tip" style="margin:0 0 4px;padding-left:0;font-size:17px"><b>Konduktorin</b> = Frau mit X<sup>A</sup>X<sup>a</sup>. Sie gibt X<sup>a</sup> weiter, sieht aber selbst normal.</p>
-<button class="lz" data-lz type="button">Lösung</button><div class="lz-box" style="font-size:18px">Sicher: Berta und Elsa, denn sie haben Söhne mit Merkmal. Möglich (je 50 %): Dora und Hanna.</div>
-</div>
-</div></div>
-</section>
-
-<!-- 7 SICHERUNG: Regel 3 -->
-<section class="slide dark" data-min="6">
-<p class="phase" data-ph="si">Sicherung · Regel 3</p>
-<h1 class="k">Regel 3</h1>
-<span class="badge">6 Min. · Plenum</span>
-<div class="sb-card" style="background:#fff;color:var(--ink);font-size:22px;line-height:1.45">
-<b>Leite</b> aus dem Kreuzungsquadrat eine dritte Regel <b>ab</b> und <b>schreibe</b> sie ins Logbuch.<br>
-Hat eine Frau das Merkmal, aber ihr Vater <span class="lueck" contenteditable="true" aria-label="Regel 3 Lücke 1" style="min-width:200px"></span>, dann ist X-chromosomal-rezessiv <span class="lueck" contenteditable="true" aria-label="Regel 3 Lücke 2" style="min-width:200px"></span>.<br>
-Warum? Sie braucht X<sup>a</sup>X<sup>a</sup>. Ein X<sup>a</sup> muss vom <span class="lueck" contenteditable="true" aria-label="Regel 3 Lücke 3" style="min-width:140px"></span> kommen.</div>
-<div class="sb-row" style="margin-top:10px"><button class="b lz" data-zeige type="button">Abgleich</button></div>
-<div class="lsg-box" style="margin-top:8px"><div class="sb-card" style="background:#fff;color:var(--ink);font-size:21px;line-height:1.35">1 nicht · 2 ausgeschlossen · 3 Vater. Dann wäre der Vater X<sup>a</sup>Y und hätte das Merkmal.
-<table class="sb-tab" style="margin-top:6px;font-size:17px"><tr><td></td><td><b>autosomal-rezessiv</b></td><td><b>X-chromosomal-rezessiv</b></td></tr>
-<tr><td>Wo liegt das Gen?</td><td>auf einem Autosom</td><td>auf dem X-Chromosom (Gonosom)</td></tr>
-<tr><td>Wer ist betroffen?</td><td>Männer und Frauen gleich oft</td><td>fast nur Männer</td></tr>
-<tr><td>Genotyp, betroffen</td><td>aa</td><td>Mann X<sup>a</sup>Y, Frau X<sup>a</sup>X<sup>a</sup></td></tr></table></div></div>
-</section>
-
-<!-- 8 TRANSFER: M9 -->
-<section class="slide" data-min="7">
-<p class="phase" data-ph="er">Transfer</p>
-<h1 class="k">M9: Familie Peters</h1>
-<span class="badge">7 Min. · allein · Exit-Ticket</span>
-<div class="sb-cols dicht" style="grid-template-columns:480px 1fr">
-<div><div class="sb-host" id="sbM9"></div><p class="tip" style="margin:6px 0 0;padding-left:0">Ausgefüllt = Mukoviszidose (eine Erbkrankheit). Ben hat eingeheiratet.</p></div>
-<div>
-<p class="sb-t"><span class="snr">13a</span><span><b>Bestimme</b> mit Regel 1 oder Regel 2, ob das Merkmal dominant oder rezessiv ist.</span><i class="lvl">●●○ F</i></p>
-<div class="sb-wahl" data-wahl data-fbid="sbM9a"><button class="sb-ch" type="button" data-fb="Noch nicht. Suche ein Elternpaar ohne Merkmal mit einem Kind mit Merkmal.">dominant</button><button class="sb-ch" type="button" data-ok="1" data-fb="Peter und Nina haben das Merkmal nicht, Aylin schon (Regel 1).">rezessiv</button></div><p class="sb-fb" id="sbM9a"></p>
-<p class="sb-t" style="margin-top:6px"><span class="snr">13b</span><span><b>Begründe</b> mit den Namen, warum der Erbgang nicht X-chromosomal-rezessiv sein kann.</span><i class="lvl">●●○ G</i></p>
-<div class="sb-k" contenteditable="true" aria-label="Begründung zu Aufgabe 13b" data-platzhalter="Aylin hat das Merkmal, aber ihr Vater …" style="min-height:48px"></div>
-<p class="shilfe" style="font-size:17px;margin:4px 0">Satzbausteine: Aylin hat …, aber ihr Vater … · Wäre das Allel auf dem X-Chromosom, dann müsste …</p>
-<div class="sb-row"><button class="b lz" data-zeige type="button">Abgleich</button></div>
-<div class="lsg-box" style="margin-top:8px"><div class="sb-card" style="font-size:17px;padding:8px 14px">Aylin müsste X<sup>a</sup>X<sup>a</sup> haben, ein X<sup>a</sup> vom Vater. Peter hätte dann X<sup>a</sup>Y und wäre betroffen. Er ist es nicht (Regel 3). Der Erbgang ist <b>autosomal-rezessiv</b>.</div></div>
-</div></div>
-</section>
-
-<!-- 9 REFLEXION -->
-<section class="slide" data-min="3">
-<p class="phase" data-ph="re">Reflexion</p>
-<h1 class="k">Zurück zu unserer Frage</h1>
-<span class="badge">3 Min. · Plenum</span>
-<div class="sb-card" style="font-size:26px;margin-bottom:14px"><b>Unsere Frage:</b> <span data-leitfrage>…</span></div>
-<p class="task big"><span class="snr">→</span><span><b>Beantworte</b> unsere Frage in einem Satz. Nutze die Wörter Gonosom, X-Chromosom und Y-Chromosom.</span></p>
-<div class="hz-card" style="border:3px solid var(--g);border-radius:16px;padding:12px 18px;font-size:23px;line-height:1.45;margin-top:12px"><b style="color:var(--dk)">So gehst du vor</b><br>1 Dominant oder rezessiv? Regel 1 und Regel 2.<br>2 Autosomal oder X-chromosomal? Wer ist betroffen? Regel 3.<br>3 Nur ein <b>Ausschluss</b> ist sicher. „Fast nur Männer“ ist ein Hinweis, kein Beweis.</div>
-<p class="tip" style="padding-left:0;margin-top:10px"><b>Hausaufgabe (freiwillig):</b> AB Stammbaumanalyse, Seite 3, Aufgabe 9 (M1).</p>
-</section>
-
-<div id="nummer"></div>
-<div id="nav"><i></i></div>
-<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
-</div>
-</div>
-
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../../assets/garden/praes.js" defer></script>
 <script type="application/json" id="lp-spiel-daten">
 {
  "titel": "Autosomal oder gonosomal",
@@ -233,25 +98,25 @@ Warum? Sie braucht X<sup>a</sup>X<sup>a</sup>. Ein X<sup>a</sup> muss vom <span 
  "spiele": ["memory", "quiz"]
 }
 </script>
+<script src="../../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../../assets/garden/praes-extra.js" defer></script>
 <script src="../../../../../../assets/js/stammbaum.js"></script>
 <script src="../../stammbaumanalyse/stammbaeume.js"></script>
 <script>
-(function(){
-"use strict";
-var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
-[["sbX","G"],["sbImp","E"],["sbE","E"],["sbM9","H"]].forEach(function(x){LPStammbaum.render($("#"+x[0]),window.HZ_SB[x[1]],{ask:false})});
-/* Kreuzungsquadrat: Eingabe wie XAXa oder X^A X^a, Reihenfolge der Allele egal */
-function norm(s){var t=(s||"").replace(/[\^\s]/g,"").match(/[Xx][Aa]|[Yy]/g)||[];return t.map(function(a){return a.length===1?"Y":"X"+a.charAt(1)}).sort().join(",")}
-$("#kqChk").onclick=function(){var ok=0,tot=0,fb=$("#kqFb");$$("[data-kq]").forEach(function(i){tot++;var g=norm(i.value)===i.dataset.kq.split(",").sort().join(",");if(g)ok++;i.style.background=g?"":"repeating-linear-gradient(135deg,#fff 0 9px,rgba(var(--fach-rgb),.2) 9px 11px)";i.setAttribute("aria-invalid",g?"false":"true")});
- fb.textContent=ok===tot?"Alles richtig. Töchter bekommen immer das X des Vaters, Söhne das Y.":ok+" von "+tot+" richtig. Felder mit Muster noch einmal prüfen.";fb.className="sb-fb "+(ok===tot?"good":"warn")};
-$$("[data-wahl]").forEach(function(g){var fb=g.dataset.fbid?$("#"+g.dataset.fbid):null;
-  $$(".sb-ch",g).forEach(function(b){b.onclick=function(){$$(".sb-ch",g).forEach(function(o){o.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");
-    var ok=b.hasAttribute("data-ok"),t=b.getAttribute("data-fb");
-    if(fb){fb.textContent=ok?("Richtig."+(t?" "+t:"")):(t||"Noch nicht. Lies noch einmal die Regeln.");fb.className="sb-fb "+(ok?"good":"warn");fb.setAttribute("role","status")}}})});
-})();
+/* Kreuzungsquadrat: XAXa, XaXA, X^A X^a … gelten gleich, Groß- und Kleinschreibung von A/a zählt */
+document.addEventListener("DOMContentLoaded", function () {
+  "use strict";
+  function norm(w) { return (w.replace(/[\s\^]/g, "").match(/[Xx][Aa]|[Yy]/g) || []).map(function (a) { return a.length === 1 ? "Y" : "X" + a.charAt(1); }).sort().join(","); }
+  var felder = [].slice.call(document.querySelectorAll("[data-kq]")), st = document.getElementById("ag-stand");
+  felder.forEach(function (f) { f.addEventListener("input", function () { f.className = ""; st.textContent = ""; }); });
+  document.getElementById("ag-pruefen").addEventListener("click", function () {
+    var gut = 0;
+    felder.forEach(function (f) { var s = f.getAttribute("data-kq").split(","), ok = norm(f.value) === norm(s.join("")); f.className = ok ? "gut" : "nicht"; if (ok) gut++; });
+    st.textContent = gut === 4 ? "Alles richtig." : gut + " von 4 richtig. In jedes Feld kommen zwei Chromosomen: eins von Elsa, eins von Franz.";
+    st.className = "ub-stand " + (gut === 4 ? "richtig" : "falsch");
+  });
+});
 </script>
-<script src="../../../../../../assets/js/stunde.js" defer></script>
-<script src="../../../../../../assets/js/impulsfilm.js" defer></script>
-<script src="../../../../../../assets/js/praesentation.js" defer></script>
+<script src="../../../../../../assets/garden/praes-ueben.js" defer></script>
 </body>
 </html>
