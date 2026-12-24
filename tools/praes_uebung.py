@@ -1,8 +1,9 @@
 """Übungen und dichte Folien für die Präsentationen im Garden-Stil. Gemeinsam für alle Reihen (Reihen-Datei: <reihe>/quelle/reihe.py).
 Verhalten: assets/garden/praes-ueben.js, Aussehen: assets/garden/praes-ueben.css. Bilder und Folien: praes_garden.py"""
 import json
+import re
 
-from praes_garden import e
+from praes_garden import auftrag, e, folie, kopfzeile
 
 VORLESEN = '<p class="pr-tipp">Du arbeitest allein und leise. Du darfst dir die Aufgabe vorlesen lassen.</p>'
 FRAGE = '<p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p>'
@@ -23,6 +24,15 @@ DICHT = """.ge-dicht h2 { font-size: 44px; margin: 2px 0 16px; }
 .pr-folie sup { font-size: .65em; line-height: 0; }
 .pr-dunkel .ge-text { background: rgba(255, 255, 255, .09); color: var(--color-tinte-ink); }
 .pr-dunkel .ge-text b, .pr-dunkel .ge-text h3 { color: var(--color-tinte-kopf); }
+"""
+
+# Lückensatz mit Karten (merksatz)
+SATZ = """.mi-wort { white-space: nowrap; }
+.mi-satz { margin: 14px 0 6px; font-size: 27px; line-height: 2.25; color: var(--color-ink); }
+.mi-satz .ub-ziel { display: inline-block; min-width: 190px; height: 50px; margin: 0 4px; vertical-align: middle; line-height: 1.3; }
+.mi-satz .ub-ziel .ub-karte { width: 100%; min-height: 46px; padding: 2px 10px; text-align: center; font-weight: 700; }
+html.lp-lesen-schmal .pr-folie .mi-satz .ub-ziel.ub-ziel { min-width: 130px !important; }
+html.lp-lesen-schmal .pr-titelfolie h1 { font-size: 44px !important; }
 """
 
 
@@ -91,3 +101,25 @@ def treffer(bilder, fragen, einmal=False, drauf="", dazu="", weiter="Weiter", br
     return ('<div data-treffer class="ub-neben" style="grid-template-columns:%dpx minmax(0,1fr)" data-fragen="%s"%s><div class="ub-treffer">%s%s</div><div><p class="ub-frage" aria-live="polite"></p>'
             '<span class="ub-stand" role="status"></span><div class="ub-knoepfe"><button type="button" class="knopf voll ub-weiter">%s</button><button type="button" class="knopf ub-loesen">Lösung</button><button type="button" class="knopf ub-neu">Neu</button></div>%s</div></div>'
             % (breit, daten(fragen), " data-einmal" if einmal else "", "".join(bilder), drauf, weiter, dazu))
+
+
+def schieber(links, rechts, jahr_links, jahr_rechts, name):
+    """Zwei gleich große Bilder mit Regler. links, rechts: <img>-Tags"""
+    return ('<div data-schieber><div class="ub-schieber">%s<div class="ub-oben">%s</div><i class="ub-kante"></i><b style="left:10px">%s</b><b style="right:10px">%s</b></div><input class="ub-regler" type="range" min="0" max="100" value="50" aria-label="%s"></div>'
+            % (rechts, links, jahr_links, jahr_rechts, e(name)))
+
+
+def silben(html):
+    """Wortspeicher: getrennt geschriebene Wörter brechen nicht um"""
+    return re.sub(r"(<b>Wortspeicher:?</b>(?: |<br>))(.*?)</p>", lambda m: m.group(1) + " · ".join('<span class="mi-wort">%s</span>' % w for w in m.group(2).split(" · ")) + "</p>", html)
+
+
+def merksatz(minuten, form, satz, woerter, titel_="Wir ergänzen den Merksatz", kopf="Sicherung, Merksatz", loesen=True, vorn="", aufgabe="<b>Ergänze</b> den Merksatz. Zwei Wörter passen nicht.", niveau="●●○ E"):
+    """Folie mit Lückensatz. satz: HTML mit {Wort} als Lücke. woerter: Karten in der Reihenfolge am Board. vorn: HTML über der Aufgabe. Stil: .mi-satz"""
+    n = [0]
+
+    def ersetze(m):
+        n[0] += 1
+        return ziel(m.group(1), "Lücke %d" % n[0])
+    return folie("Merksatz", kopfzeile(kopf, minuten, form), titel_, vorn + '<div data-ablegen>' + auftrag(1, aufgabe, niveau) +
+                 '<p class="mi-satz">%s</p>' % re.sub(r"\{(.+?)\}", ersetze, satz) + '<div class="ub-vorrat">' + "".join(karte(w) for w in woerter) + '</div>' + knoepfe(loesen) + '</div>', "ge-dicht")
