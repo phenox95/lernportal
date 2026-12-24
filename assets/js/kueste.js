@@ -8,10 +8,12 @@
   /* Unterkante des Blocks: Darunter ist das Bild leer und wird abgeschnitten. */
   var UNTEN = { delta: -1.02, steil: -1.02, polder: -1.02, atoll: -1.66, klima: -0.5 };
   var STREIFEN = 0.24, KRONE = 315 / 900;
+  /* Geschwindigkeiten in Metern je Sekunde: Meer, Becken hinter dem Deich (erst flach, dann tiefer), Ablaufen */
+  var LEER = -3.6, FLACH = 0.22, TIEF = 0.75, AB = 2.5;
   var ECKEN = 'attribute vec2 p; varying vec2 uv; void main(){ uv = vec2(p.x, 1. - p.y) * .5 + vec2(.5, 0.); gl_Position = vec4(p, 0., 1.); }';
   var FARBE = [
     'precision highp float; varying vec2 uv;',
-    'uniform sampler2D bild, hoehe, himmel, weiss, grenze; uniform vec2 px; uniform float L, v0, v1, zeit, krone, eis;',
+    'uniform sampler2D bild, hoehe, himmel, weiss, grenze; uniform vec2 px; uniform float L, v0, v1, zeit, krone, eis, innen, ueber, dk;',
     'const float C = ' + COS.toFixed(6) + ', S = ' + SIN.toFixed(6) + ', M = .086;',
     'vec3 lin(vec3 c){ return pow(c, vec3(2.2)); }',
     'float einzeln(vec2 q){ vec3 t = texture2D(hoehe, q).rgb * 255.; return (floor(t.r + .5) * 256. + floor(t.g + .5)) / 40. - 22.; }',
@@ -25,12 +27,16 @@
     'float welle(vec2 p){ float t = zeit; vec2 q = p + .18 * vec2(rausch(p * 1.3 + t * .10), rausch(p * 1.7 - t * .08));',
     ' return .30 * sin(q.x * 9. + q.y * 3.1 - t * 1.5) + .22 * sin(q.x * 14. - q.y * 6.3 - t * 1.9) + .16 * sin(q.x * 21. + q.y * 13. - t * 2.4) + .9 * wolke(q * vec2(7., 12.) - vec2(t * .55, t * .1)) + .45 * wolke(q * vec2(19., 31.) - vec2(t * .9, -t * .2)); }',
     'vec3 oben(vec2 q, float hor){ float e = clamp((hor - q.y) * 1.55, 0., 1.); vec4 c = texture2D(himmel, vec2(q.x, 1. - e)); return lin(c.rgb); }',
+    /* Hinter dem Deich hat das Wasser einen eigenen Stand. Läuft es über, rinnt eine Schicht die Böschung hinab (ueber: 0 bis 1). */
+    'float hang(float x){ return mix(dk, -3., clamp((x - 330.) / 30., 0., 1.)); }',
+    'float pegel(float x){ if (krone > 1. || x < 300.) return L; if (ueber <= 0.) return x < 315. ? L : innen; float weit = 315. + 60. * ueber, s = innen;',
+    ' if (x < weit) s = max(s, hang(x) + clamp((L - dk) * .6, .10, .45) * smoothstep(weit, weit - 9., x)); return min(max(innen, s), max(L, innen)); }',
     'void main(){',
     ' float v = mix(v1, v0, uv.y), hor = (v1 - (2.7 * S + L * M * C)) / (v1 - v0);',
     ' vec3 luft = oben(uv, hor); float x = uv.x * 9.;',
-    ' float st = L; bool nass = uv.x < krone;',
-    ' float z0 = v / C / M, y = (v - L * M * C) / S;',
-    ' bool flaeche = z0 > L;',
+    ' float xx = uv.x * 900., st = pegel(xx); bool nass = st > -90.; float sturz = krone < 1. && ueber > 0. ? clamp((L - innen) * .7, 0., 1.) * clamp((L - dk) * 6., 0., 1.) : 0.; float binnen = krone < 1. ? smoothstep(338., 400., xx) : 0.;',
+    ' float z0 = v / C / M, y = (v - st * M * C) / S;',
+    ' bool flaeche = z0 > st;',
     ' float h = land(uv), t = st - h;',
     ' vec4 b = texture2D(bild, uv); vec3 grund = mix(luft, lin(b.rgb), b.a);',
     ' vec3 aus = grund; float deckt = eis < 0. ? 1. : b.a;',
@@ -43,7 +49,7 @@
     '    vec2 q = uv + n.xy * vec2(.02, .035) * smoothstep(0., 2.5, tt); float h2 = land(q); if (st - h2 < .05) { q = uv; h2 = h; }',
     '    vec4 b2 = texture2D(bild, q); float a2 = b2.a; vec3 g2 = mix(vec3(.34, .31, .20), lin(b2.rgb), a2); float weg = max(0., (st - h2)) / S; weg += (1. - a2) * 14. * clamp((abs(x - 4.5) - 1.7) / 2.4, 0., 1.) * smoothstep(.9, 2.6, y);',
     '    float ka = pow(1. - abs(sin((wolke(p * 9. + zeit * .25) + wolke(p * 9. - zeit * .22 + 4.)) * 6.)), 3.); g2 *= 1. + ka * .55 * exp(-weg * .22) * smoothstep(.1, .7, weg);',
-    '    vec3 T = exp(-vec3(.30, .092, .075) * weg * .42); vec3 wasser = g2 * T + vec3(.008, .064, .112) * (1. - T);',
+    '    vec3 T = exp(-vec3(.30, .092, .075) * weg * .42); T = mix(T, exp(-vec3(.34, .36, .46) * weg * 1.1), binnen); vec3 wasser = g2 * T + mix(vec3(.008, .064, .112), vec3(.150, .150, .105) * (.85 + .3 * wolke(p * 1.6 + zeit * .06)), binnen) * (1. - T);',
     '    vec3 d = vec3(0., C, -S), r = reflect(d, n); float f = .03 + .97 * pow(1. - clamp(dot(-d, n), 0., 1.), 5.); f = clamp(f * 1.7, 0., .8) * smoothstep(0., .5, tt);',
     '    vec3 spiegel = lin(texture2D(himmel, vec2(fract(uv.x + n.x * 1.1), 1. - clamp(r.z * 1.05 - .12, .04, .98))).rgb);',
     '    wasser = mix(wasser, spiegel, f);',
@@ -51,13 +57,16 @@
     '    vec2 k = px * 9.; float tm = max(tt, st + schwapp - min(min(einzeln(uv + k), einzeln(uv - k)), min(einzeln(uv + vec2(k.x, -k.y)), einzeln(uv - vec2(k.x, -k.y)))) - .25);',
     '    float ns = wolke(p * vec2(16., 22.) + vec2(-zeit * .25, zeit * .1)); float ufer = smoothstep(.34, 0., tm) * smoothstep(.25, .62, ns + .25);',
     '    float br = sin(tm * 5.2 + zeit * 1.0 + rausch(p * 1.6) * 3.5); float brandung = smoothstep(.86, 1., br) * smoothstep(1.7, .3, tm) * smoothstep(.42, .7, ns) * b.a;',
-    '    float schaum = clamp(ufer * .85 + brandung * .7, 0., .92) * b.a * step(h, 90.); wasser = mix(wasser, vec3(.86, .9, .9), schaum);',
+    '    float schaum = clamp(ufer * .85 + brandung * .7, 0., .92) * b.a * step(h, 90.) * (krone < 1. ? 1. - .9 * smoothstep(298., 312., xx) : 1.); wasser = mix(wasser, vec3(.86, .9, .9), schaum);',
+    /* Überlaufendes Wasser: Strähnen auf der Böschung, Gischt am Fuß des Deichs */
+    '    if (sturz > 0.) { float bahn = smoothstep(318., 332., xx) * smoothstep(412., 362., xx), vorn = smoothstep(315. + 62. * ueber, 306. + 60. * ueber, xx) + step(.999, ueber); float sch = rausch(vec2(x * 7. - zeit * 3.4, y * 34.)) * .55 + rausch(vec2(x * 16. - zeit * 5.5, y * 60.)) * .45;',
+    '     float fuss = smoothstep(26., 0., abs(xx - 364.)); wasser = mix(wasser, vec3(.84, .89, .89), clamp(vorn, 0., 1.) * bahn * sturz * clamp(smoothstep(.30, .72, sch) * .8 + fuss * .45 * smoothstep(.2, .6, sch), 0., .92)); }',
     '    wasser = mix(wasser, mix(luft, vec3(.34, .47, .56), .55), .55 * smoothstep(1.7, 2.7, y));',
-    '    aus = mix(grund, wasser, smoothstep(0., .05, tt));',
+    '    aus = mix(grund, wasser, smoothstep(0., .05 + .25 * binnen, tt));',
     '   } else { aus = grund * mix(1., .78, smoothstep(-.12, 0., tt)); }',
     '  } else {',
-    '   float len = (z0 - h) / S - .5; float rand = L - z0;',
-    '   if (len > 0.) { vec3 T = exp(-vec3(.30, .092, .075) * len * .55) * (1. - smoothstep(7., 16., len)); vec3 licht = vec3(.010, .080, .135) * (1.25 - .55 * clamp(rand / 12., 0., 1.));',
+    '   float len = (z0 - h) / S - .5; float rand = st - z0;',
+    '   if (len > 0.) { vec3 T = exp(-vec3(.30, .092, .075) * len * .55) * (1. - smoothstep(7., 16., len)); T *= mix(1., .55, binnen); vec3 licht = mix(vec3(.010, .080, .135), vec3(.120, .125, .085), binnen) * (1.25 - .55 * clamp(rand / 12., 0., 1.));',
     '    float str = .5 + .5 * sin(x * 5. + rand * .35 + zeit * .4 + 2. * rausch(vec2(x * 1.5, zeit * .15))); licht *= 1. + .22 * str * exp(-rand * .22);',
     '    vec3 wasser = lin(b.rgb) * T + licht * (1. - T); wasser = mix(wasser, vec3(.45, .68, .74), .75 * smoothstep(.30, .04, rand)); aus = mix(grund, wasser, smoothstep(0., .4, len)); }',
     '  }',
@@ -78,7 +87,7 @@
     gl.linkProgram(pr); if (!ok || !gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
     gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     var o = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(o); gl.vertexAttribPointer(o, 2, gl.FLOAT, false, 0, 0);
-    var u = {}, tex = []; ['bild', 'hoehe', 'himmel', 'px', 'L', 'v0', 'v1', 'zeit', 'krone', 'eis', 'weiss', 'grenze'].forEach(function (n) { u[n] = gl.getUniformLocation(pr, n); });
+    var u = {}, tex = []; ['bild', 'hoehe', 'himmel', 'px', 'L', 'v0', 'v1', 'zeit', 'krone', 'eis', 'weiss', 'grenze', 'innen', 'ueber', 'dk'].forEach(function (n) { u[n] = gl.getUniformLocation(pr, n); });
     ['bild', 'hoehe', 'himmel', 'weiss', 'grenze'].forEach(function (n, i) { tex[i] = gl.createTexture(); gl.uniform1i(u[n], i); });
     gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
     function laden(i, b, genau) {
@@ -88,10 +97,10 @@
     return {
       himmel: function (b) { laden(2, b); },
       land: function (a) { laden(0, a.bild); laden(1, a.hoehe, true); if (a.weiss) { laden(3, a.weiss); laden(4, a.grenze); } gl.uniform2f(u.px, 1 / a.w, 1 / a.h); },
-      male: function (a, name, L, dk, zeit, eis) {
+      male: function (a, name, L, dk, zeit, eis, innen, ueber) {
         var b = Math.min(a.w, Math.max(320, Math.round(cv.clientWidth * Math.min(2, window.devicePixelRatio || 1)))), h = Math.round(b * a.h / a.w);
         if (cv.width !== b || cv.height !== h) { cv.width = b; cv.height = h; } gl.viewport(0, 0, b, h);
-        gl.uniform1f(u.L, L); gl.uniform1f(u.v0, RAND[name][0]); gl.uniform1f(u.v1, RAND[name][1]); gl.uniform1f(u.zeit, zeit); gl.uniform1f(u.eis, a.weiss ? eis : -1); gl.uniform1f(u.krone, name === 'polder' && L <= dk ? KRONE : 2);
+        gl.uniform1f(u.L, L); gl.uniform1f(u.v0, RAND[name][0]); gl.uniform1f(u.v1, RAND[name][1]); gl.uniform1f(u.zeit, zeit); gl.uniform1f(u.eis, a.weiss ? eis : -1); gl.uniform1f(u.krone, name === 'polder' ? KRONE : 2); gl.uniform1f(u.innen, innen); gl.uniform1f(u.ueber, ueber); gl.uniform1f(u.dk, dk);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       },
       lebt: true
@@ -110,12 +119,13 @@
         var d = a.hoehe.getContext('2d').getImageData(0, 0, a.w, a.h).data; H = new Float32Array(B * h); aus = x.createImageData(B, h);
         for (var i = 0; i < h; i++) for (var j = 0; j < B; j++) { var q = 4 * (Math.floor((i + 0.5) * a.h / h) * a.w + Math.floor((j + 0.5) * a.w / B)); H[i * B + j] = (d[q] * 256 + d[q + 1]) / 40 - 22; }
       },
-      male: function (a, name, L, dk, zeit, eis) {
-        var O = aus.data, h = cv.height, v0 = RAND[name][0], v1 = RAND[name][1], ende = name === 'polder' && L <= dk ? Math.round(KRONE * B) : B;
+      male: function (a, name, L, dk, zeit, eis, innen, ueber) {
+        var O = aus.data, h = cv.height, v0 = RAND[name][0], v1 = RAND[name][1], knick = name === 'polder' ? Math.round(KRONE * B) : B, LA = L;
         O.set(F);
         for (var i = 0; i < h; i++) {
-          var z0 = (v1 - (i + 0.5) / h * (v1 - v0)) / COS / M, oben = z0 > L;
-          for (var j = 0, n = i * B; j < ende; j++, n++) {
+          var z0 = (v1 - (i + 0.5) / h * (v1 - v0)) / COS / M, oben;
+          for (var j = 0, n = i * B; j < B; j++, n++) {
+            L = j < knick ? LA : innen; oben = z0 > L;
             var t = L - H[n]; if (t <= 0.02) continue; var d = oben ? t / SIN : (z0 - H[n]) / SIN - 0.6; if (d <= 0) continue;
             var s = oben ? 0.4 * Math.min(1, t / 0.35) : 0, k = s + (1 - s) * (1 - Math.exp(-0.13 * d)), g = 1 - Math.exp(-0.06 * d), p = 4 * n, l = oben && t < 0.3 ? 60 * (0.3 - t) / 0.3 : 0;
             O[p] = F[p] * (1 - k) + (74 - 50 * g) * k + l; O[p + 1] = F[p + 1] * (1 - k) + (150 - 62 * g) * k + l; O[p + 2] = F[p + 2] * (1 - k) + (172 - 44 * g) * k + l; O[p + 3] = 255;
@@ -130,7 +140,7 @@
 
   /* eis: 0 bis 1, nur für die Landschaft „klima“ (Schnee und Packeis, werkzeuge/energiebilanz) */
   window.Kueste = function (cv, ordner, beiFehler) {
-    var maler = mitGL(cv) || ohneGL(cv), dateien = {}, ziel = null, stand = null, da = null, lauf = 0, start = 0, letzte = 0, eis = null, sichtbar = true, himmelDa = !maler.lebt;
+    var maler = mitGL(cv) || ohneGL(cv), dateien = {}, ziel = null, stand = null, da = null, lauf = 0, start = 0, letzte = 0, innen = LEER, ueber = 0, gezeigt = null, eis = null, sichtbar = true, himmelDa = !maler.lebt;
     var ruhig = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     function holen(datei, fertig) {
       var s = dateien[datei]; if (s && s.b) return fertig(s);
@@ -151,7 +161,7 @@
           var neu = { name: z.name, dk: z.dk, w: w, h: h, bild: f, hoehe: q };
           function fertig() {
             if (z.name !== ziel.name || z.dk !== ziel.dk) return;
-            da = neu; maler.land(da); cv.style.height = (RAND[z.name][1] - RAND[z.name][0]) / (RAND[z.name][1] - UNTEN[z.name]) * 100 + '%'; stand = null; an();
+            da = neu; maler.land(da); cv.style.height = (RAND[z.name][1] - RAND[z.name][0]) / (RAND[z.name][1] - UNTEN[z.name]) * 100 + '%'; if (gezeigt !== z.name) { stand = null; innen = LEER; ueber = 0; } gezeigt = z.name; an();
           }
           if (z.name !== 'klima') { fertig(); return; }
           var offen = 2; ['weiss', 'grenze'].forEach(function (k) { bild(ordner + 'klima-' + k + '.webp', function (b) { neu[k] = b; if (!--offen) fertig(); }, beiFehler); });
@@ -163,11 +173,15 @@
       lauf = 0; if (!da || !himmelDa || !ziel) return;
       if (!start) start = zeit; if (maler.lebt && !ruhig && zeit - letzte < 30) { an(); return; }
       var dt = Math.min(0.1, (zeit - letzte) / 1000); letzte = zeit;
-      if (stand === null || ruhig) stand = ziel.L; else { var weit = ziel.L - stand; stand = Math.abs(weit) < 0.02 ? ziel.L : stand + weit * Math.min(1, dt * 5) + (weit > 0 ? 0.004 : -0.004); }
+      if (stand === null || ruhig) stand = ziel.L; else stand = hin(stand, ziel.L, dt * (0.5 + 0.7 * Math.abs(ziel.L - stand)));
+      var lauft = da.name === 'polder' && stand > da.dk, soll = lauft ? stand : LEER;
+      if (ruhig) { innen = soll; ueber = lauft ? 1 : 0; }
+      else { ueber = hin(ueber, lauft ? 1 : 0, dt * 0.55); if (!lauft || ueber === 1) innen = hin(innen, soll, dt * (!lauft ? AB : innen < -1.6 ? FLACH : TIEF)); }
       var we = ziel.eis - (eis === null ? ziel.eis : eis); eis = ruhig || Math.abs(we) < 0.003 ? ziel.eis : ziel.eis - we * (1 - Math.min(1, dt * 5));
-      maler.male(da, da.name, stand, da.dk, ruhig ? 3 : (zeit - start) / 1000 + 3, eis);
-      if ((maler.lebt && !ruhig && sichtbar) || stand !== ziel.L || eis !== ziel.eis) an();
+      maler.male(da, da.name, stand, da.dk, ruhig ? 3 : (zeit - start) / 1000 + 3, eis, innen, ueber);
+      if ((maler.lebt && !ruhig && sichtbar) || stand !== ziel.L || innen !== soll || eis !== ziel.eis) an();
     }
+    function hin(a, b, w) { return Math.abs(b - a) <= w ? b : a + (b > a ? w : -w); }
     function an() { if (!lauf) lauf = requestAnimationFrame(schritt); }
     if (maler.lebt) bild(ordner + 'himmel.webp', function (b) { maler.himmel(b); himmelDa = true; an(); }, beiFehler);
     if (window.IntersectionObserver) new IntersectionObserver(function (e) { sichtbar = e[e.length - 1].isIntersecting; if (sichtbar) an(); }).observe(cv);
