@@ -1,130 +1,57 @@
-<!doctype html>
-<!-- Gestaltung nach dem Skill "unslop" von Damir Sokolovsky (@heydamir), CC BY 4.0, https://github.com/heydamir/unslop -->
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../../../assets/favicon/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../../../../assets/favicon/apple-touch-icon.png">
-<title>Nervensystem – Die Synapse</title>
-<meta name="description" content="Biologie Klasse 9, Themenfeld 3.6, Nr. 8 Teil 1: Signalübertragung an der Synapse. Do Now, Impuls Spalt, Fragenentwicklung, Synapsen-Baukasten, Tafelbild in sechs Schritten, Ich kann.">
-<link rel="stylesheet" href="../../../../../assets/css/material.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation-design.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation.css">
-<link rel="stylesheet" href="../../../../../assets/css/stunde.css">
-<script src="../../../../../assets/js/prefs.js"></script>
-<script src="../../../../../assets/js/material.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Synapse (Bio 9)</title>
+<meta name="description" content="Präsentation Biologie Klasse 9: Wie das Signal über den synaptischen Spalt kommt.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-lernen.css">
+<script src="../../../../../assets/garden/garden.js"></script>
 <style>
-.lf{font-size:30px;line-height:1.35;font-weight:500}
-.qrbox{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px;display:inline-block}
-.qrbox svg{display:block;width:180px;height:180px}
-.tab{width:100%;border-collapse:collapse;font-size:22px}
-.tab th,.tab td{border:1.5px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
-.abb{display:block;width:100%;height:auto}
-.abb text{font-family:inherit;fill:var(--ink)}
-.dunkel text{fill:#fff}
-.kette{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:stretch;margin:12px 0 18px}
-.kette .karte{padding:12px 10px;text-align:center;position:relative}
-.kette .karte p{margin:0;font-size:20px;line-height:1.3}
-.kette .karte b{display:block;font-size:21px;font-weight:500;color:var(--dk);margin-bottom:4px}
-.kette .karte+.karte::before{content:"";position:absolute;left:-10px;top:50%;width:10px;height:2px;background:var(--g)}
+/* Film Spalt, 5 s: erst die ganze Zelle, dann Fahrt zum Endknöpfchen, dann der Spalt. Grundzustand = Spalt */
+.sy-zelle { opacity: 0; -webkit-transform-origin: 1800px 575px; transform-origin: 1800px 575px; }
+.sy-nah { -webkit-transform-origin: 1360px 540px; transform-origin: 1360px 540px; }
+.pr-film-an .sy-zelle { -webkit-animation: sy-zelle 5s ease-in both; animation: sy-zelle 5s ease-in both; }
+.pr-film-an .sy-nah { -webkit-animation: sy-nah 5s ease-out both; animation: sy-nah 5s ease-out both; }
+@-webkit-keyframes sy-zelle { 0%, 20% { opacity: 1; -webkit-transform: none; } 56% { opacity: 1; } 62%, 100% { opacity: 0; -webkit-transform: scale(7); } }
+@keyframes sy-zelle { 0%, 20% { opacity: 1; transform: none; } 56% { opacity: 1; } 62%, 100% { opacity: 0; transform: scale(7); } }
+@-webkit-keyframes sy-nah { 0%, 52% { opacity: 0; -webkit-transform: scale(.6); } 60% { opacity: 1; } 100% { opacity: 1; -webkit-transform: none; } }
+@keyframes sy-nah { 0%, 52% { opacity: 0; transform: scale(.6); } 60% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+.sy-raster { display: grid; grid-template-columns: 740px minmax(0, 1fr); grid-gap: 32px; -webkit-align-items: center; align-items: center; }
+.sy-sicher { display: grid; grid-template-columns: 640px minmax(0, 1fr); grid-gap: 28px; }
+.sy-liste { list-style: none; margin: 0; padding: 0; font-size: 23px; line-height: 1.3; }
+.sy-liste li { position: relative; padding: 9px 0 9px 46px !important; border-bottom: 2px solid var(--color-rule); }
+.sy-liste li b { position: absolute; left: 0; top: 7px; width: 32px; height: 32px; border-radius: 50%; background: var(--color-ink); color: #fff; font-size: 19px; line-height: 32px; text-align: center; }
+.sy-pfeil { fill: none; stroke: #A8452E; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { .sy-zelle, .sy-nah { -webkit-animation: none !important; animation: none !important; } }
 </style>
 </head>
-<body class="lp-pres" data-root="../../../../../" data-title="Nervensystem – Die Synapse" data-subject="Biologie" data-grade="Klasse 9">
-<noscript><p style="padding:1rem;font-size:1rem;background:#fff">Diese Präsentation braucht JavaScript. Bitte aktiviere es im Browser.</p></noscript>
-<div id="buehne">
-<div id="stage">
-<section class="slide">
-<p class="phase">Themenfeld 3.6 · Bau und Funktion des Nervensystems</p>
-<h1 class="k" style="font-size:60px;margin-top:140px">Die Synapse</h1>
-<p class="lead">Biologie · Jahrgang 9 · Nr. 8, Teil 1</p>
-</section>
-<section class="slide" data-min="3">
-<p class="phase" data-ph="dn">Do Now · Wiederholung</p>
-<h1 class="k">Myelinscheide und Schnürring</h1>
-<span class="badge">3 Min. · allein · Heft</span>
-<p class="task big"><span class="snr">1</span><span><b>Erkläre</b>, warum ein Signal im Axon mit Myelinscheide schneller ist als ohne.</span></p>
-<div class="wort"><span>My-e-lin-schei-de</span><span>Schnür-ring</span><span>sprin-gen</span></div>
-<p class="tip" style="margin-top:20px">Du arbeitest allein und leise. Du darfst dir die Aufgabe vorlesen lassen.</p>
-<div style="margin-top:14px"><button class="b sec" data-zeige>Lösung prüfen</button></div>
-<div class="lsg-box" style="margin-top:12px"><div class="mint pad"><p>Das Signal springt von Schnürring zu Schnürring. Es läuft nicht Stück für Stück. Deshalb ist es schneller.</p></div></div>
-</section>
-
-<section class="slide dark" data-film data-folge data-min="3">
-<p class="phase" data-ph="im">Impuls</p>
-<h1 class="k">Eine Lücke</h1>
-<div class="split" style="grid-template-columns:1.2fr 1fr;align-items:center;margin-top:12px">
-<svg class="abb dunkel" viewBox="0 0 560 300" role="img" aria-label="Das Ende eines Axons mit einem Endknöpfchen. Rechts daneben die nächste Zelle. Dazwischen ein schmaler Spalt. Beide berühren sich nicht.">
- <path d="M10 150 H150" stroke="#fff" stroke-width="10"/>
- <path d="M150 90 Q290 90 290 150 Q290 210 150 210 Z" fill="none" stroke="#fff" stroke-width="5"/>
- <g fill="none" stroke="var(--ad)" stroke-width="3"><circle cx="210" cy="130" r="14"/><circle cx="240" cy="170" r="14"/><circle cx="200" cy="180" r="12"/></g>
- <path d="M320 70 Q330 150 320 230 L540 230 L540 70 Z" fill="none" stroke="#fff" stroke-width="5"/>
- <path d="M296 260 V236 M314 260 V236" stroke="var(--ad)" stroke-width="2"/>
- <g font-size="22"><text x="150" y="60">Endknöpfchen</text><text x="380" y="60">nächste Zelle</text><text x="262" y="288">Spalt</text></g>
-</svg>
-<div>
-<p style="font-size:30px;line-height:1.35;color:#fff;margin:0">Im Elektronenmikroskop sieht man: Das Endknöpfchen berührt die nächste Zelle nicht.</p>
-<p style="font-size:26px;line-height:1.35;color:#fff;margin:18px 0 0">Der Spalt ist rund 2.000-mal dünner als ein Haar.</p>
-<p style="font-size:36px;line-height:1.3;color:var(--ad);margin:24px 0 0;font-weight:500">Trotzdem kommt das Signal an.</p>
+<body class="pr-body pr-bio" data-speicher="praes-b9-ns-synapse-stunde" data-root="../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Biologie, Klasse 9, Nervensystem</span></p><h1>Die Synapse</h1><p class="pr-lead">Themenfeld 3.6, Nr. 8, Teil 1</p></div><figure class="pr-titel-foto"><img src="../../../../../assets/garden/bilder/synapse/modell.webp" width="1920" height="1080" alt="Aufgeschnittenes Endknöpfchen mit Bläschen, daneben die nächste Zelle." loading="lazy" decoding="async"><figcaption>Eigenes 3D-Modell einer Synapse, Farben ausgedacht</figcaption></figure></section>
+<section class="pr-folie" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, still, ins Heft</span></p><h2>Myelinscheide und Schnürring</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Erkläre</b>, warum ein Signal im Axon mit Myelinscheide schneller ist als ohne.</span></p><p class="pr-wort"><span>My-e-lin-schei-de</span><span>Schnür-ring</span><span>sprin-gen</span></p><p class="pr-tipp">Du arbeitest allein und leise. Du darfst dir die Aufgabe vorlesen lassen.</p><details class="pr-loesung"><summary>Lösung prüfen</summary><p>Das Signal springt von Schnürring zu Schnürring. Es läuft nicht Stück für Stück. Deshalb ist es schneller.</p></details></section>
+<section class="pr-folie pr-dunkel" aria-label="Impuls" data-film><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle, erst still schauen</span></p><h2>Eine Lücke</h2><div class="sy-raster"><div><svg class="pr-grafik" viewBox="0 0 1920 1080" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Eigenes 3D-Modell: links ein aufgeschnittenes Endknöpfchen mit Bläschen, rechts die nächste Zelle. Dazwischen ist ein schmaler Spalt."><g class="sy-zelle"><image xlink:href="../../../../../assets/garden/bilder/nervenzelle/ganz.webp" href="../../../../../assets/garden/bilder/nervenzelle/ganz.webp" x="0" y="0" width="1920" height="1080"/></g><g class="sy-nah"><image xlink:href="../../../../../assets/garden/bilder/synapse/modell.webp" href="../../../../../assets/garden/bilder/synapse/modell.webp" x="0" y="0" width="1920" height="1080"/></g></svg></div><div><p class="pr-gross" style="font-size:28px">Im Elektronenmikroskop sieht man: Das Endknöpfchen berührt die nächste Zelle nicht.</p><p class="pr-gross" style="font-size:28px">Der Spalt ist rund 2.000-mal dünner als ein Haar.</p><p class="pr-gross pr-sonne"><b>Trotzdem kommt das Signal an.</b></p><button type="button" class="knopf" data-film-neu>Noch einmal</button></div></div></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was überrascht euch?|Was wisst ihr schon über das Endknöpfchen?|Welche Frage stellt sich euch?">Was überrascht euch?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie" aria-label="Erarbeitung"><p class="pr-phase"><span>Erarbeitung</span><button type="button" class="pr-zeit" data-min="16" aria-label="16 Minuten. Antippen startet die Uhr.">16 Min.</button><span class="pr-form">zu zweit, ein Gerät</span></p><h2>Der Synapsen-Baukasten</h2><div class="pr-qr-raster"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Ordne</b> die Schritte an der Synapse. Sage erst vorher, dann prüfe mit dem Modell M1 (Aufgabe 1).<span class="pr-niveau">●○○</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Beschreibe</b>, wie das Signal über den Spalt kommt. Nutze den Wortspeicher (Aufgabe 2).<span class="pr-niveau">●●○</span></span></p><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Entscheide</b> bei jeder Aussage: stimmt oder stimmt nicht. Teste dazu das Modell (Aufgabe 3).<span class="pr-niveau">●●○</span></span></p><p class="pr-wort"><span>Bläs-chen</span><span>Trans-mit-ter</span><span>Re-zep-tor</span><span>sy-nap-ti-scher Spalt</span><span>Trans-por-ter</span></p><p class="pr-tipp">Teil 2 „Stoff X“ im Lernmodul kommt später in der Reihe.</p></div><div class="pr-qr-block"><div class="pr-qr" data-qr="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/synapse/" role="img" aria-label="QR-Code: Lernmodul im Portal"></div><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/synapse/" target="_blank" rel="noopener">Lernmodul im Portal</a></div></div></section>
+<section class="pr-folie" aria-label="Sicherung" data-aufbau data-einfach><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="10" aria-label="10 Minuten. Antippen startet die Uhr.">10 Min.</button><span class="pr-form">alle, ins Heft</span></p><h2>Vom Endknöpfchen zur nächsten Zelle</h2><div class="sy-sicher"><div><svg class="pr-grafik" viewBox="150 40 1450 850" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Schnitt durch eine Synapse. Nacheinander erscheinen: Signal am Endknöpfchen, Bläschen an der Membran, Transmitter im Spalt, Transmitter an Rezeptoren, neues Signal, Transporter."><image xlink:href="../../../../../assets/garden/bilder/synapse/schnitt.webp" href="../../../../../assets/garden/bilder/synapse/schnitt.webp" x="0" y="0" width="1600" height="900"/><path d="M1118 260 H1078 l-24 -20 M1078 260 l-24 20" style="fill:none;stroke:#2F6FB0;stroke-width:15;stroke-linecap:round;stroke-linejoin:round"/><path d="M1118 360 H1078 l-24 -20 M1078 360 l-24 20" style="fill:none;stroke:#2F6FB0;stroke-width:15;stroke-linecap:round;stroke-linejoin:round"/><path d="M1118 460 H1078 l-24 -20 M1078 460 l-24 20" style="fill:none;stroke:#2F6FB0;stroke-width:15;stroke-linecap:round;stroke-linejoin:round"/><path d="M1118 560 H1078 l-24 -20 M1078 560 l-24 20" style="fill:none;stroke:#2F6FB0;stroke-width:15;stroke-linecap:round;stroke-linejoin:round"/><path d="M1118 660 H1078 l-24 -20 M1078 660 l-24 20" style="fill:none;stroke:#2F6FB0;stroke-width:15;stroke-linecap:round;stroke-linejoin:round"/><rect x="880" y="180" width="40" height="52" rx="10" style="fill:#6DA06F;stroke:#2F5B33;stroke-width:4"/><rect x="880" y="710" width="40" height="52" rx="10" style="fill:#6DA06F;stroke:#2F5B33;stroke-width:4"/><g class="pr-s" data-s="1"><path class="sy-pfeil" d="M170 440 H420 m-34 -28 l36 28 -36 28"/><circle class="nr" cx="280" cy="372" r="36"/><text class="nr-t" x="280" y="387" style="font-size:44px">1</text></g><g class="pr-s" data-s="2"><path d="M908 274 a46 46 0 1 0 0 72" style="fill:#E9E2F6;stroke:#7B62A3;stroke-width:8"/><circle cx="866" cy="296" r="9" style="fill:#F5B62E;stroke:#9A5B0A;stroke-width:2.5"/><circle cx="884" cy="322" r="9" style="fill:#F5B62E;stroke:#9A5B0A;stroke-width:2.5"/><circle cx="858" cy="326" r="9" style="fill:#F5B62E;stroke:#9A5B0A;stroke-width:2.5"/><path d="M908 424 a46 46 0 1 0 0 72" style="fill:#E9E2F6;stroke:#7B62A3;stroke-width:8"/><circle cx="866" cy="446" r="9" style="fill:#F5B62E;stroke:#9A5B0A;stroke-width:2.5"/><circle cx="884" cy="472" r="9" style="fill:#F5B62E;stroke:#9A5B0A;stroke-width:2.5"/><circle cx="858" cy="476" r="9" style="fill:#F5B62E;stroke:#9A5B0A;stroke-width:2.5"/><path d="M908 574 a46 46 0 1 0 0 72" style="fill:#E9E2F6;stroke:#7B62A3;stroke-width:8"/><circle cx="866" cy="596" r="9" style="fill:#F5B62E;stroke:#9A5B0A;stroke-width:2.5"/><circle cx="884" cy="622" r="9" style="fill:#F5B62E;stroke:#9A5B0A;stroke-width:2.5"/><circle cx="858" cy="626" r="9" style="fill:#F5B62E;stroke:#9A5B0A;stroke-width:2.5"/><circle class="nr" cx="790" cy="545" r="36"/><text class="nr-t" x="790" y="560" style="font-size:44px">2</text></g><g class="pr-s" data-s="3"><circle cx="940" cy="300" r="9" style="fill:#F5B62E;stroke:#9A5B0A;stroke-width:2.5"/><circle cx="966" cy="336" r="9" style="fill:#F5B62E;stroke:#9A5B0A;stroke-width:2.5"/><circle cx="950" cy="420" r="9" style="fill:#F5B62E;stroke:#9A5B0A;stroke-width:2.5"/><circle cx="990" cy="452" r="9" style="fill:#F5B62E;stroke:#9A5B0A;stroke-width:2.5"/><circle cx="960" cy="520" r="9" style="fill:#F5B62E;stroke:#9A5B0A;stroke-width:2.5"/><circle cx="998" cy="566" r="9" style="fill:#F5B62E;stroke:#9A5B0A;stroke-width:2.5"/><circle cx="944" cy="610" r="9" style="fill:#F5B62E;stroke:#9A5B0A;stroke-width:2.5"/><circle cx="984" cy="640" r="9" style="fill:#F5B62E;stroke:#9A5B0A;stroke-width:2.5"/><circle cx="1000" cy="380" r="9" style="fill:#F5B62E;stroke:#9A5B0A;stroke-width:2.5"/><circle cx="972" cy="262" r="9" style="fill:#F5B62E;stroke:#9A5B0A;stroke-width:2.5"/><path class="sy-pfeil" style="stroke-width:8" d="M930 778 H1050 m-22 -18 l22 18 -22 18"/><circle class="nr" cx="990" cy="840" r="36"/><text class="nr-t" x="990" y="855" style="font-size:44px">3</text></g><g class="pr-s" data-s="4"><circle cx="1052" cy="260" r="9" style="fill:#F5B62E;stroke:#9A5B0A;stroke-width:2.5"/><circle cx="1052" cy="360" r="9" style="fill:#F5B62E;stroke:#9A5B0A;stroke-width:2.5"/><circle cx="1052" cy="460" r="9" style="fill:#F5B62E;stroke:#9A5B0A;stroke-width:2.5"/><circle cx="1052" cy="560" r="9" style="fill:#F5B62E;stroke:#9A5B0A;stroke-width:2.5"/><circle cx="1052" cy="660" r="9" style="fill:#F5B62E;stroke:#9A5B0A;stroke-width:2.5"/><circle class="nr" cx="1180" cy="360" r="36"/><text class="nr-t" x="1180" y="375" style="font-size:44px">4</text></g><g class="pr-s" data-s="5"><path class="sy-pfeil" d="M1200 460 H1500 m-34 -28 l36 28 -36 28"/><circle class="nr" cx="1350" cy="392" r="36"/><text class="nr-t" x="1350" y="407" style="font-size:44px">5</text></g><g class="pr-s" data-s="6"><path class="sy-pfeil" style="stroke-width:8" d="M1010 206 H846 m22 -18 l-22 18 22 18"/><circle class="nr" cx="976" cy="136" r="36"/><text class="nr-t" x="976" y="151" style="font-size:44px">6</text></g></svg><p class="pr-tipp" style="margin-top:8px;font-size:17px">Eigene Zeichnung, vereinfacht. <a href="../../../../../werkzeuge/synapse/" target="_blank" rel="noopener">Film und Modell zur Synapse</a></p></div><ol class="sy-liste"><li class="pr-schritt" data-s="1"><b>1</b>Ein elektrisches Signal kommt am Endknöpfchen an.</li><li class="pr-schritt" data-s="2"><b>2</b>Bläschen verschmelzen mit der Membran.</li><li class="pr-schritt" data-s="3"><b>3</b>Transmitter wandern durch den Spalt.</li><li class="pr-schritt" data-s="4"><b>4</b>Transmitter docken an Rezeptoren an.</li><li class="pr-schritt" data-s="5"><b>5</b>In der nächsten Zelle entsteht ein neues Signal.</li><li class="pr-schritt" data-s="6"><b>6</b>Transporter holen die Transmitter zurück.</li></ol></div><p class="pr-merk pr-schritt" data-s="7" style="margin-top:14px">An der <b>Synapse</b> wird das elektrische Signal zu einem Stoff-Signal (Transmitter) und dann wieder zu einem elektrischen Signal.</p></section>
+<section class="pr-folie" aria-label="Reflexion"><p class="pr-phase"><span>Reflexion</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein</span></p><h2>Unsere Frage und ich</h2><p class="pr-leitfrage" data-leitfrage>Hier steht eure Frage aus dem Anfang der Stunde.</p><div class="pr-selbst"><div class="pr-selbst-zeile"><p>Ich kann die Teile einer Synapse <b>benennen</b>.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div><div class="pr-selbst-zeile"><p>Ich kann die Schritte an der Synapse in der richtigen Reihenfolge <b>beschreiben</b>.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div></div><p class="pr-tipp">Das ist nur für dich.</p></section>
 </div>
-</div>
-</section>
-<section class="slide" data-min="2">
-<p class="phase" data-ph="im">Fragenentwicklung</p>
-<h1 class="k">Welche Fragen stellen sich euch?</h1>
-<span class="badge">2 Min. · Plenum</span>
-<div data-fragenfeld data-impulse="Was überrascht euch?|Was wisst ihr schon über das Endknöpfchen?|Welche Frage stellt sich euch?"></div>
-</section>
-
-<section class="slide" data-min="16">
-<p class="phase" data-ph="er">Erarbeitung I · Modell</p>
-<h1 class="k">Der Synapsen-Baukasten</h1>
-<span class="badge">16 Min. · Partner · ein Gerät</span>
-<div class="split" style="grid-template-columns:1.55fr 1fr;align-items:start">
-<div>
-<p class="task"><span class="snr">1</span><span><b>Ordne</b> die Schritte an der Synapse. Sage erst vorher, dann prüfe mit dem Modell M1 (Aufgabe 1).</span><i class="lvl">●○○</i></p>
-<p class="task"><span class="snr">2</span><span><b>Beschreibe</b>, wie das Signal über den Spalt kommt. Nutze den Wortspeicher (Aufgabe 2).</span><i class="lvl">●●○</i></p>
-<p class="task"><span class="snr">3</span><span><b>Entscheide</b> bei jeder Aussage: stimmt oder stimmt nicht. Teste dazu das Modell (Aufgabe 3).</span><i class="lvl">●●○</i></p>
-
-<p class="tip">Teil 2 „Stoff X“ im Lernmodul kommt später in der Reihe.</p>
-</div>
-<div style="text-align:center"><div class="qrbox" data-qr="../../synapse/" role="img" aria-label="QR-Code: Lernmodul Synapsen-Baukasten"></div><p class="tip" style="margin-top:8px">Lernmodul im Portal</p></div>
-</div>
-<div class="wort"><span>Bläs-chen</span><span>Trans-mit-ter</span><span>Re-zep-tor</span><span>sy-nap-ti-scher Spalt</span><span>Trans-por-ter</span></div>
-</section>
-
-<section class="slide" data-min="10">
-<p class="phase" data-ph="si">Sicherung</p>
-<h1 class="k">Vom Endknöpfchen zur nächsten Zelle</h1>
-<span class="badge">10 Min. · Plenum · Heft</span>
-<div data-aufbau>
-<div class="kette" style="grid-template-columns:repeat(6,1fr)">
- <div class="karte mint" data-s="1"><b>1</b><p>Ein elektrisches Signal kommt am Endknöpfchen an.</p></div>
- <div class="karte mint" data-s="2"><b>2</b><p>Bläschen verschmelzen mit der Membran.</p></div>
- <div class="karte mint" data-s="3"><b>3</b><p>Transmitter wandern durch den Spalt.</p></div>
- <div class="karte mint" data-s="4"><b>4</b><p>Transmitter docken an Rezeptoren an.</p></div>
- <div class="karte mint" data-s="5"><b>5</b><p>In der nächsten Zelle entsteht ein neues Signal.</p></div>
- <div class="karte mint" data-s="6"><b>6</b><p>Transporter holen die Transmitter zurück.</p></div>
-</div>
-<div class="merk" data-s="7" style="font-size:24px">An der <b>Synapse</b> wird das elektrische Signal zu einem Stoff-Signal (Transmitter) und dann wieder zu einem elektrischen Signal.</div>
-</div>
-</section>
-
-<section class="slide" data-min="3">
-<p class="phase" data-ph="re">Reflexion</p>
-<h1 class="k">Unsere Frage und ich</h1>
-<span class="badge">3 Min. · allein</span>
-<div class="mint pad"><p class="lf" data-leitfrage></p></div>
-<div data-selbst><p class="lead s" style="margin-bottom:12px">Tippe an, wie sicher du dich fühlst. Das ist nur für dich.</p><div class="sb"><span class="t">Ich kann die Teile einer Synapse <b>benennen</b>.</span><span class="st"><button aria-pressed="false">kann ich</button><button aria-pressed="false">fast</button><button aria-pressed="false">noch nicht</button></span></div><div class="sb"><span class="t">Ich kann die Schritte an der Synapse in der richtigen Reihenfolge <b>beschreiben</b>.</span><span class="st"><button aria-pressed="false">kann ich</button><button aria-pressed="false">fast</button><button aria-pressed="false">noch nicht</button></span></div></div>
-</section>
-<div id="nummer"></div>
-<div id="nav"><i></i></div>
-<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
-</div>
-</div>
-
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../assets/garden/praes.js" defer></script>
 <script type="application/json" id="lp-spiel-daten">
 {
  "titel": "Die Synapse",
@@ -142,20 +69,7 @@
  "spiele": ["memory", "quiz", "zuordnen"]
 }
 </script>
-<script src="../../../../../assets/js/qrcode.js"></script>
-<script>
-(function () {
-  if (typeof qrcode !== "function" || !/^https?:/.test(location.protocol)) return;
-  [].forEach.call(document.querySelectorAll("[data-qr]"), function (ziel) {
-    try {
-      var url = new URL(ziel.getAttribute("data-qr"), location.href).href, q = qrcode(0, "M"); q.addData(url); q.make();
-      ziel.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
-    } catch (e) { /* ohne QR-Code bleibt der Hinweis */ }
-  });
-})();
-</script>
-<script src="../../../../../assets/js/stunde.js" defer></script>
-<script src="../../../../../assets/js/impulsfilm.js" defer></script>
-<script src="../../../../../assets/js/praesentation.js" defer></script>
+<script src="../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../assets/garden/praes-extra.js" defer></script>
 </body>
 </html>

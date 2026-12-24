@@ -19,6 +19,9 @@ def e(t):
 
 
 def kopfzeile(phase, minuten, form):
+    """Phase, Minuten (Antippen startet die Uhr, 0 = ohne Uhr), Sozialform"""
+    if not minuten:
+        return '<p class="pr-phase"><span>%s</span><span class="pr-form">%s</span></p>' % (e(phase), e(form))
     return ('<p class="pr-phase"><span>%s</span><button type="button" class="pr-zeit" data-min="%d" aria-label="%d Minuten. Antippen startet die Uhr.">%d Min.</button><span class="pr-form">%s</span></p>'
             % (e(phase), minuten, minuten, minuten, e(form)))
 
@@ -88,9 +91,36 @@ def schritte(liste):
                    for i, (f, t, a) in enumerate(liste))
 
 
-def seite(pfad, titel, beschreibung, folien, speicher, fach="bio", stil="", skript=""):
+def titel(phase, name, lead, figur):
+    """Titelfolie mit Bild rechts. figur = <figure class="pr-titel-foto">…, zum Beispiel aus Bilder.figur(cls="pr-titel-foto")."""
+    return ('<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>%s</span></p><h1>%s</h1>'
+            '<p class="pr-lead">%s</p></div>%s</section>' % (e(phase), name, e(lead), figur))
+
+
+def folie(name, kopf, titel_, inhalt, cls="", attr=""):
+    """Eine Folie: Name für Vorleseprogramme, Kopfzeile, Überschrift (leer = ohne), Inhalt als HTML."""
+    return '<section class="pr-folie%s" aria-label="%s"%s>%s%s%s</section>' % (
+        (" " + cls) if cls else "", e(name), (" " + attr) if attr else "", kopf, "<h2>%s</h2>" % titel_ if titel_ else "", inhalt)
+
+
+def loesung(html, knopf="Lösung prüfen"):
+    return '<details class="pr-loesung"><summary>%s</summary><p>%s</p></details>' % (e(knopf), html)
+
+
+def qr(ziel, text):
+    """QR-Code zu einer Portalseite. ziel = Pfad ab Portalwurzel. Der Text darunter ist zugleich der Link."""
+    return ('<div class="pr-qr-block"><div class="pr-qr" data-qr="%s" role="img" aria-label="QR-Code: %s"></div><a href="%s" target="_blank" rel="noopener">%s</a></div>'
+            % (e(PORTAL + ziel), e(text), e(PORTAL + ziel), e(text)))
+
+
+def bild(pfad, w, h, alt, cls=""):
+    return '<img%s src="%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async">' % ((' class="%s"' % cls) if cls else "", pfad, w, h, e(alt))
+
+
+def seite(pfad, titel, beschreibung, folien, speicher, fach="bio", stil="", skript="", messen=False):
     """Schreibt <pfad>/praesentation/index.html. pfad = Stundenordner ab Repo-Wurzel, speicher = Schlüssel für localStorage
-    (Fragen, eure Frage). stil und skript: nur für Dinge, die allein diese Stunde braucht."""
+    (Fragen, eure Frage). stil und skript: nur für Dinge, die allein diese Stunde braucht.
+    messen=True lädt assets/js/messen.js (Reaktionstest am Board, Klassenmessung, Vermuten und Prüfen, Gruppenwerte per QR-Code)."""
     pfad = pfad.strip("/")
     ziel = os.path.join(REPO, pfad, "praesentation", "index.html")
     root = "../" * (pfad.count("/") + 2)
@@ -109,6 +139,7 @@ def seite(pfad, titel, beschreibung, folien, speicher, fach="bio", stil="", skri
 <link rel="preload" href="%(root)sassets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="%(root)sassets/garden/garden.css">
 <link rel="stylesheet" href="%(root)sassets/garden/praes-werkzeuge.css">
+%(messen_css)s<link rel="stylesheet" href="%(root)sassets/garden/praes-lernen.css">
 <script src="%(root)sassets/garden/garden.js"></script>
 %(stil)s</head>
 <body class="pr-body pr-%(fach)s" data-speicher="%(speicher)s" data-root="%(root)s">
@@ -126,13 +157,15 @@ def seite(pfad, titel, beschreibung, folien, speicher, fach="bio", stil="", skri
 </main>
 <script src="%(root)sassets/js/qrcode.js" defer></script>
 <script src="%(root)sassets/garden/praes.js" defer></script>
-%(spiel)s
+%(messen_js)s%(spiel)s
 <script src="%(root)sassets/garden/praes-werkzeuge.js" defer></script>
 <script src="%(root)sassets/garden/praes-extra.js" defer></script>
 %(skript)s</body>
 </html>
 """ % {"titel": e(titel), "beschreibung": e(beschreibung), "fach": fach, "speicher": e(speicher), "folien": "\n".join(folien), "root": root,
-       "zur": PFEIL_ZUR, "vor": PFEIL_VOR, "stil": stil, "skript": skript, "spiel": m.group(0)}
+       "zur": PFEIL_ZUR, "vor": PFEIL_VOR, "stil": stil, "skript": skript,
+       "messen_css": '<link rel="stylesheet" href="%sassets/css/messen.css">\n' % root if messen else "",
+       "messen_js": '<script src="%sassets/js/messen.js" defer></script>\n' % root if messen else "", "spiel": m.group(0)}
     open(ziel, "w", encoding="utf-8").write(html)
     minuten = sum(int(x) for x in re.findall(r'class="pr-zeit" data-min="(\d+)"', html))
     print("%s: %d Folien, %d Minuten." % (os.path.relpath(ziel, REPO), len(folien), minuten))

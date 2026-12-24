@@ -35,9 +35,16 @@
   }
   for (var a = 0; a < folien.length; a++) if (folien[a].hasAttribute("data-aufbau")) folien[a].setAttribute("data-takt", "0");
   function taktVon(f) { return Number(f.getAttribute("data-takt") || 0); }
+  /* data-einfach: ein Tipp je Schritt (Tabelle, Kette). Sonst erst die Frage, dann die Antwort. */
+  function taktEnde(f) {
+    if (!f.hasAttribute("data-einfach")) return f.querySelectorAll(".pr-schritt").length * 2;
+    var g = f.querySelectorAll(".pr-schritt, .pr-s"), m = 0;
+    for (var i = 0; i < g.length; i++) m = Math.max(m, Number(g[i].getAttribute("data-s")));
+    return m;
+  }
   function weiter() {
     var f = folien[nr];
-    if (f.hasAttribute("data-aufbau")) { var t = taktVon(f); if (t < f.querySelectorAll(".pr-schritt").length * 2) { setzeTakt(f, t + 1); return; } }
+    if (f.hasAttribute("data-aufbau")) { var t = taktVon(f); if (t < taktEnde(f)) { setzeTakt(f, t + 1); return; } }
     zeige(nr + 1);
   }
   function zurueck() {
@@ -47,6 +54,12 @@
   }
   function setzeTakt(f, t) {
     f.setAttribute("data-takt", String(t));
+    if (f.hasAttribute("data-einfach")) {
+      var g1 = f.querySelectorAll(".pr-schritt, .pr-s");
+      for (var j = 0; j < g1.length; j++) g1[j].setAttribute("class", g1[j].getAttribute("class").replace(/ an\b/g, "") + (t >= Number(g1[j].getAttribute("data-s")) ? " an" : ""));
+      f.setAttribute("data-stand", String(t));
+      return;
+    }
     var schritte = f.querySelectorAll(".pr-schritt");
     for (var i = 0; i < schritte.length; i++) {
       var an = t >= 2 * i + 2, frage = t === 2 * i + 1;
@@ -67,7 +80,7 @@
     else if (k === "ArrowLeft" || k === "PageUp") { ev.preventDefault(); zurueck(); }
   });
   var x0 = null;
-  stage.addEventListener("touchstart", function (ev) { x0 = ev.touches[0].clientX; }, { passive: true });
+  stage.addEventListener("touchstart", function (ev) { x0 = ev.target && ev.target.type === "range" ? null : ev.touches[0].clientX; }, { passive: true });
   stage.addEventListener("touchend", function (ev) {
     if (x0 === null) return; var dx = ev.changedTouches[0].clientX - x0; x0 = null;
     if (Math.abs(dx) > 80) { if (dx < 0) weiter(); else zurueck(); }
@@ -80,21 +93,26 @@
   function film(f) {
     var zs = f.querySelectorAll("[data-zaehler]");
     f.className = f.className.replace(/ pr-film-an\b/g, "");
-    if (ruhig) { for (var q = 0; q < zs.length; q++) zs[q].textContent = zs[q].getAttribute("data-bis"); return; }
+    if (ruhig) { for (var q = 0; q < zs.length; q++) zs[q].textContent = zs[q].getAttribute("data-bis").replace(".", ","); return; }
     void f.offsetWidth;
     f.className += " pr-film-an";
     if (!zs.length) return;
-    var t0 = null;
+    var t0 = null, laenge = 0;
+    for (var w = 0; w < zs.length; w++) laenge = Math.max(laenge, Number(zs[w].getAttribute("data-dauer") || 2500));
+    /* data-stellen: Nachkommastellen; data-dauer: Millisekunden, dann läuft der Zähler gleichmäßig (Stoppuhr) */
+    function zaehlen(z, ms) {
+      var d = z.getAttribute("data-dauer"), p = Math.min(1, Math.max(0, ms / Number(d || 2500)));
+      z.textContent = (Number(z.getAttribute("data-bis")) * (d ? p : 1 - Math.pow(1 - p, 3))).toFixed(Number(z.getAttribute("data-stellen") || 0)).replace(".", ",");
+    }
     function schritt(t) {
       if (t0 === null) t0 = t;
-      var p = Math.min(1, Math.max(0, (t - t0 - 300) / 2500));
-      for (var q = 0; q < zs.length; q++) zs[q].textContent = Math.round(Number(zs[q].getAttribute("data-bis")) * (1 - Math.pow(1 - p, 3)));
-      if (p < 1 && f.className.indexOf(" an") >= 0) requestAnimationFrame(schritt);
+      for (var q = 0; q < zs.length; q++) zaehlen(zs[q], t - t0 - 300);
+      if (t - t0 < laenge + 400 && f.className.indexOf(" an") >= 0) requestAnimationFrame(schritt);
     }
-    if (window.requestAnimationFrame) requestAnimationFrame(schritt); else for (var r = 0; r < zs.length; r++) zs[r].textContent = zs[r].getAttribute("data-bis");
+    if (window.requestAnimationFrame) requestAnimationFrame(schritt); else for (var r = 0; r < zs.length; r++) zs[r].textContent = zs[r].getAttribute("data-bis").replace(".", ",");
   }
-  var neu = document.querySelector("[data-film-neu]");
-  if (neu) neu.addEventListener("click", function () { film(document.querySelector("[data-film]")); });
+  var neu = document.querySelectorAll("[data-film-neu]");
+  for (i = 0; i < neu.length; i++) neu[i].addEventListener("click", function () { film(folien[nr]); });
 
   /* ---------- Fragenfeld ---------- */
   var feld = document.querySelector("[data-fragenfeld]");
@@ -118,7 +136,7 @@
     });
     malen();
   }
-  function leitfrageZeigen() { var el = document.querySelector("[data-leitfrage]"); if (daten.leitfrage) el.textContent = daten.leitfrage; }
+  function leitfrageZeigen() { var el = document.querySelectorAll("[data-leitfrage]"); for (var q = 0; q < el.length; q++) if (daten.leitfrage) el[q].textContent = daten.leitfrage; }
 
   /* ---------- Strichliste und Selbsteinschätzung ---------- */
   var felder = document.querySelectorAll(".pr-strich-feld");

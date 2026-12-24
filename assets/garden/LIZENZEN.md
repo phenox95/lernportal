@@ -82,3 +82,9 @@
 Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `quelle/bilder.json` im Stundenordner. Pumpspeicher-Schnitt und Netz-Diagramm: eigene Zeichnungen, Modellwerte gerundet.
 
 - Bilder in `bilder/vergleich`: Landsat 5 und 8, U.S. Geological Survey und NASA, gemeinfrei. Eigene Bearbeitung, Szenen und Rechenweg in `tools/satellitenpaare.py`.
+
+## Präsentationen Nervensystem (`biologie/klasse-9/nervensystem/`, 24.12.2026)
+
+- `bilder/nervenzelle/` (`ganz`, `nah`, `krank`, `faser`): eigenes Computermodell, mit Blender gerendert (`tools/nervenzelle-modell/modell.py`). Studiolicht: `studio_small_09` von Poly Haven, CC0.
+- Im Ordner `biologie/klasse-9/nervensystem/bilder/` eigene 3D-Szenen (`tools/nervensystem-szenen/szenen.py`, gleiches Licht): Tor, Torwart, Ball, Hand, Herd, Dose, Kamera, Klassenraum, Domino.
+- Fotos und Grafiken von Wikimedia Commons im selben Ordner, verkleinert. Urheber, Lizenz und Adresse je Bild: `biologie/klasse-9/nervensystem/quelle/bilder.json`. `nervensystem.webp` (OpenStax, CC BY 4.0): Beschriftung entfernt, gespiegelt.

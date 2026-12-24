@@ -1,154 +1,54 @@
-<!doctype html>
-<!-- Gestaltung nach dem Skill "unslop" von Damir Sokolovsky (@heydamir), CC BY 4.0, https://github.com/heydamir/unslop -->
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../../../assets/favicon/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../../../../assets/favicon/apple-touch-icon.png">
-<title>Nervensystem – Wettlauf der Signale</title>
-<meta name="description" content="Biologie Klasse 9, Themenfeld 3.6, Nr. 7: Erregungsleitung. Do Now, Impuls 1 m/s und 100 m/s, Fragenentwicklung, Lernmodul Wettlauf der Signale, MS-Regler, Tafelbild, Domino-Modellkritik, Exit-Ticket.">
-<link rel="stylesheet" href="../../../../../assets/css/material.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation-design.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation.css">
-<link rel="stylesheet" href="../../../../../assets/css/stunde.css">
-<script src="../../../../../assets/js/prefs.js"></script>
-<script src="../../../../../assets/js/material.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wettlauf der Signale (Bio 9)</title>
+<meta name="description" content="Präsentation Biologie Klasse 9: Erregungsleitung mit und ohne Myelinscheide.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-lernen.css">
+<script src="../../../../../assets/garden/garden.js"></script>
 <style>
-.lf{font-size:30px;line-height:1.35;font-weight:500}
-.qrbox{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px;display:inline-block}
-.qrbox svg{display:block;width:180px;height:180px}
-.tab{width:100%;border-collapse:collapse;font-size:22px}
-.tab th,.tab td{border:1.5px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
-.abb{display:block;width:100%;height:auto}
-.abb text{font-family:inherit;fill:var(--ink)}
-.dunkel text{fill:#fff}
-.kette{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:stretch;margin:12px 0 18px}
-.kette .karte{padding:12px 10px;text-align:center;position:relative}
-.kette .karte p{margin:0;font-size:20px;line-height:1.3}
-.kette .karte b{display:block;font-size:21px;font-weight:500;color:var(--dk);margin-bottom:4px}
-.kette .karte+.karte::before{content:"";position:absolute;left:-10px;top:50%;width:10px;height:2px;background:var(--g)}
-
-[data-film].spielt .lauf-a{animation:lauf 6s linear .5s both}
-[data-film].spielt .lauf-b{animation:lauf .9s linear .5s both}
-[data-film].spielt .zeit{animation:auf .4s ease-out 1.6s both}
-.lauf-a,.lauf-b{transform:translateX(560px)}
-@keyframes lauf{from{transform:translateX(0)}to{transform:translateX(560px)}}
-@keyframes auf{from{opacity:0}to{opacity:1}}
+/* Film Wettlauf, 6 s: B ist nach 0,4 s am Ziel, A schafft in 5 s nur ein Achtel (Verhältnis 1 : 100). Grundzustand = Endbild */
+.we-a { -webkit-transform: translate(212px, 254px); transform: translate(212px, 254px); }
+.we-b { -webkit-transform: translate(1590px, 632px); transform: translate(1590px, 632px); }
+.pr-film-an .we-a { -webkit-animation: we-a 6s linear both; animation: we-a 6s linear both; }
+.pr-film-an .we-b { -webkit-animation: we-b 6s linear both; animation: we-b 6s linear both; }
+@-webkit-keyframes we-a { 0%, 16.6% { -webkit-transform: translate(12px, 271px); } 100% { -webkit-transform: translate(212px, 254px); } }
+@keyframes we-a { 0%, 16.6% { transform: translate(12px, 271px); } 100% { transform: translate(212px, 254px); } }
+@-webkit-keyframes we-b { 0%, 16.6% { -webkit-transform: translate(12px, 625px); } 20% { -webkit-transform: translate(800px, 594px); } 23.3%, 100% { -webkit-transform: translate(1590px, 632px); } }
+@keyframes we-b { 0%, 16.6% { transform: translate(12px, 625px); } 20% { transform: translate(800px, 594px); } 23.3%, 100% { transform: translate(1590px, 632px); } }
+.we-pfeil { fill: none; stroke: #A8452E; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { .we-a, .we-b { -webkit-animation: none !important; animation: none !important; } }
 </style>
 </head>
-<body class="lp-pres" data-root="../../../../../" data-title="Nervensystem – Wettlauf der Signale" data-subject="Biologie" data-grade="Klasse 9">
-<noscript><p style="padding:1rem;font-size:1rem;background:#fff">Diese Präsentation braucht JavaScript. Bitte aktiviere es im Browser.</p></noscript>
-<div id="buehne">
-<div id="stage">
-<section class="slide">
-<p class="phase">Themenfeld 3.6 · Bau und Funktion des Nervensystems</p>
-<h1 class="k" style="font-size:60px;margin-top:140px">Wettlauf der Signale</h1>
-<p class="lead">Biologie · Jahrgang 9 · Nr. 7</p>
-</section>
-<section class="slide" data-min="3">
-<p class="phase" data-ph="dn">Do Now · Wiederholung</p>
-<h1 class="k">Schema und Mikroskop</h1>
-<span class="badge">3 Min. · allein · Heft</span>
-<p class="task big"><span class="snr">1</span><span><b>Nenne</b> zwei Dinge, die das Schema der Nervenzelle zeigt, aber das Mikroskop nicht.</span></p>
-<p class="task big"><span class="snr">2</span><span><b>Erkläre</b> in einem Satz, warum ein Schema ein Modell ist.</span></p>
-<div class="wort"><span>My-e-lin-schei-de</span><span>Sig-nal-rich-tung</span><span>Mo-dell</span><span>ver-ein-facht</span></div>
-<p class="tip" style="margin-top:20px">Du arbeitest allein und leise. Du darfst dir die Aufgabe vorlesen lassen.</p>
-<div style="margin-top:14px"><button class="b sec" data-zeige>Lösung prüfen</button></div>
-<div class="lsg-box" style="margin-top:12px"><div class="mint pad"><p>1 zum Beispiel Myelinscheide, Endknöpfchen, Signalrichtung. 2 Ein Schema vereinfacht die Wirklichkeit und zeigt nur das Wichtige.</p></div></div>
-</section>
-
-<section class="slide dark" data-min="3">
-<p class="phase" data-ph="im">Impuls</p>
-<h1 class="k">Schnecke oder Rennwagen?</h1>
-<div data-film style="margin-top:20px">
-<svg class="abb dunkel" style="max-height:290px" viewBox="0 0 760 250" role="img" aria-label="Zwei Nervenfasern gleich lang. Auf der oberen läuft ein Signal langsam, auf der unteren sehr schnell. Das untere Signal ist zuerst am Ende.">
- <g stroke="#fff" stroke-width="5"><path d="M40 70 H640"/><path d="M40 180 H640"/></g>
- <circle class="lauf-a" cx="60" cy="70" r="14" fill="var(--ad)"/>
- <circle class="lauf-b" cx="60" cy="180" r="14" fill="var(--ad)"/>
- <g font-size="26"><text x="40" y="38">Nervenfaser A: etwa 1 m pro Sekunde</text><text x="40" y="148">Nervenfaser B: etwa 100 m pro Sekunde</text></g>
- <g class="zeit" font-size="24"><text x="660" y="188">Ziel</text></g>
-</svg>
-<p style="font-size:34px;line-height:1.35;color:#fff;margin:20px 0 0">Beide Nervenfasern sind in deinem Körper.</p>
-<p style="font-size:26px;line-height:1.35;color:var(--ad);margin:8px 0 0">1 m pro Sekunde ist langsames Gehen. 100 m pro Sekunde sind 360 km/h.</p>
+<body class="pr-body pr-bio" data-speicher="praes-b9-ns-erregungsleitung-stunde" data-root="../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Biologie, Klasse 9, Nervensystem</span></p><h1>Wettlauf der Signale</h1><p class="pr-lead">Themenfeld 3.6, Nr. 7</p></div><figure class="pr-titel-foto"><img src="../../../../../assets/garden/bilder/nervenzelle/nah.webp" width="1600" height="700" alt="Eine Nervenfaser mit heller Hülle in Abschnitten." loading="lazy" decoding="async"><figcaption>Eigenes 3D-Modell einer Nervenfaser</figcaption></figure></section>
+<section class="pr-folie" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, still, ins Heft</span></p><h2>Schema und Mikroskop</h2><div class="pr-bild-raster"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Nenne</b> zwei Dinge, die das Schema der Nervenzelle zeigt, aber das Mikroskop nicht.</span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Erkläre</b> in einem Satz, warum ein Schema ein Modell ist.</span></p><p class="pr-wort"><span>My-e-lin-schei-de</span><span>Sig-nal-rich-tung</span><span>Mo-dell</span><span>ver-ein-facht</span></p></div><figure class="pr-foto"><img src="../../nervenzelle/bilder/nervenzelle-mikroskop.webp" width="640" height="480" alt="Gefärbte Nervenzelle im Lichtmikroskop." loading="lazy" decoding="async"><figcaption>Im Mikroskop. Foto: MethoxyRoxy, CC BY-SA 2.5, Wikimedia Commons</figcaption></figure></div><p class="pr-tipp">Du arbeitest allein und leise. Du darfst dir die Aufgabe vorlesen lassen.</p><details class="pr-loesung"><summary>Lösung prüfen</summary><p>1 zum Beispiel Myelinscheide, Endknöpfchen, Signalrichtung. 2 Ein Schema vereinfacht die Wirklichkeit und zeigt nur das Wichtige.</p></details></section>
+<section class="pr-folie pr-dunkel" aria-label="Impuls" data-film><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle, erst still schauen</span></p><h2>Schnecke oder Rennwagen?</h2><svg class="pr-grafik" style="max-height:410px" viewBox="0 0 1720 760" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Zwei Nervenfasern, gleich lang. Auf Faser A ist das Signal kaum gestartet. Auf Faser B ist das Signal schon am Ziel."><text x="10" y="46" class="hell" style="font-size:42px"><tspan style="font-weight:700">Nervenfaser A:</tspan> etwa 1 m pro Sekunde</text><svg x="0" y="66" width="1600" height="290" viewBox="0 190 1600 290"><image xlink:href="../../../../../assets/garden/bilder/nervenzelle/faser.webp" href="../../../../../assets/garden/bilder/nervenzelle/faser.webp" x="0" y="0" width="1600" height="700"/></svg><g class="we-a"><circle r="46" style="fill:#FFD84D;opacity:.35"/><circle r="26" style="fill:#FFE98A;stroke:#C2331C;stroke-width:7"/></g><text x="10" y="436" class="hell" style="font-size:42px"><tspan style="font-weight:700">Nervenfaser B:</tspan> etwa 100 m pro Sekunde</text><svg x="0" y="456" width="1600" height="290" viewBox="0 190 1600 290"><image xlink:href="../../../../../assets/garden/bilder/nervenzelle/nah.webp" href="../../../../../assets/garden/bilder/nervenzelle/nah.webp" x="0" y="0" width="1600" height="700"/></svg><g class="we-b"><circle r="46" style="fill:#FFD84D;opacity:.35"/><circle r="26" style="fill:#FFE98A;stroke:#C2331C;stroke-width:7"/></g><path d="M1604 66 V746" style="stroke:#fff;stroke-width:6;stroke-dasharray:18 12"/><text x="1626" y="416" class="hell fett" style="font-size:42px">Ziel</text></svg><p class="pr-gross" style="margin:14px 0 0;font-size:29px">Beide Nervenfasern sind in deinem Körper. <span class="pr-sonne">1 m pro Sekunde ist langsames Gehen. 100 m pro Sekunde sind 360 km/h.</span></p></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was überrascht euch?|Woran könnte der Unterschied liegen?|Welche Frage stellt sich euch?">Was überrascht euch?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie" aria-label="Erarbeitung 1"><p class="pr-phase"><span>Erarbeitung I</span><button type="button" class="pr-zeit" data-min="14" aria-label="14 Minuten. Antippen startet die Uhr.">14 Min.</button><span class="pr-form">zu zweit, ein Gerät</span></p><h2>Der Wettlauf im Modell</h2><div class="pr-qr-raster"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Vermute</b> zuerst: Welches Signal kommt zuerst an? Startet dann den Wettlauf in M1 (Aufgabe 1).</span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Beschreibe</b> deine Beobachtungen. Entscheide in jeder Zeile: ja oder nein (Aufgabe 2).<span class="pr-niveau">●○○</span></span></p><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Erkläre</b>, warum das Signal mit Myelinscheide schneller am Ziel ist (Aufgabe 3).<span class="pr-niveau">●●○</span></span></p><p class="pr-hilfe">Das Signal springt von … zu …<br>Deshalb …</p></div><div class="pr-qr-block"><div class="pr-qr" data-qr="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/erregungsleitung/" role="img" aria-label="QR-Code: Lernmodul im Portal"></div><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/erregungsleitung/" target="_blank" rel="noopener">Lernmodul im Portal</a></div></div></section>
+<section class="pr-folie" aria-label="Erarbeitung 2"><p class="pr-phase"><span>Erarbeitung II</span><button type="button" class="pr-zeit" data-min="8" aria-label="8 Minuten. Antippen startet die Uhr.">8 Min.</button><span class="pr-form">zu zweit</span></p><h2>Wenn die Hülle kaputt ist</h2><div class="pr-bild-raster"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Untersuche</b> mit dem Regler in M1: Wie ändert sich die Zeit bei 1, 2 und 4 beschädigten Abschnitten? Notiere die Zeiten (Aufgabe 4).<span class="pr-niveau">●●○</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Erläutere</b>, welche Folgen das bei Multipler Sklerose für Bewegungen haben kann (Aufgabe 5).<span class="pr-niveau">●●●</span></span></p><p class="pr-hilfe">Das kennt ihr aus Nr. 6: Bei MS greift das Abwehrsystem die Myelinscheiden an.</p></div><figure class="pr-foto"><img src="../../../../../assets/garden/bilder/nervenzelle/krank.webp" width="1600" height="700" alt="Axon mit zerstörter Myelinscheide: Stücke der Hülle sind abgebrochen." loading="lazy" decoding="async"><figcaption>Zerstörte Myelinscheide. Eigenes 3D-Modell, vereinfacht.</figcaption></figure></div></section>
+<section class="pr-folie" aria-label="Sicherung" data-aufbau data-einfach><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="7" aria-label="7 Minuten. Antippen startet die Uhr.">7 Min.</button><span class="pr-form">alle, ins Heft</span></p><h2>So läuft das Signal durch das Axon</h2><svg class="pr-grafik" viewBox="0 0 1600 700" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Oben ein Axon ohne Myelinscheide, viele kleine Pfeile hintereinander. Unten ein Axon mit Myelinscheide, große Bögen springen von Schnürring zu Schnürring." style="max-height:405px"><text x="8" y="36" class="fett" style="font-size:36px">ohne Myelinscheide</text><svg x="0" y="52" width="1600" height="250" viewBox="0 220 1600 250"><image xlink:href="../../../../../assets/garden/bilder/nervenzelle/faser.webp" href="../../../../../assets/garden/bilder/nervenzelle/faser.webp" x="0" y="0" width="1600" height="700"/></svg><g class="pr-s" data-s="1"><path class="we-pfeil" d="M20 128 Q53 84 86 128"/><path class="we-pfeil" d="M86 128 l-4 -26 M86 128 l-26 -2"/><path class="we-pfeil" d="M98 123 Q131 79 164 123"/><path class="we-pfeil" d="M164 123 l-4 -26 M164 123 l-26 -2"/><path class="we-pfeil" d="M176 118 Q209 74 242 118"/><path class="we-pfeil" d="M242 118 l-4 -26 M242 118 l-26 -2"/><path class="we-pfeil" d="M254 114 Q287 70 320 114"/><path class="we-pfeil" d="M320 114 l-4 -26 M320 114 l-26 -2"/><path class="we-pfeil" d="M332 109 Q365 65 398 109"/><path class="we-pfeil" d="M398 109 l-4 -26 M398 109 l-26 -2"/><path class="we-pfeil" d="M410 104 Q443 60 476 104"/><path class="we-pfeil" d="M476 104 l-4 -26 M476 104 l-26 -2"/><path class="we-pfeil" d="M488 100 Q521 56 554 100"/><path class="we-pfeil" d="M554 100 l-4 -26 M554 100 l-26 -2"/><path class="we-pfeil" d="M566 95 Q599 51 632 95"/><path class="we-pfeil" d="M632 95 l-4 -26 M632 95 l-26 -2"/><path class="we-pfeil" d="M644 90 Q677 46 710 90"/><path class="we-pfeil" d="M710 90 l-4 -26 M710 90 l-26 -2"/><path class="we-pfeil" d="M722 86 Q755 42 788 86"/><path class="we-pfeil" d="M788 86 l-4 -26 M788 86 l-26 -2"/><path class="we-pfeil" d="M800 90 Q833 46 866 90"/><path class="we-pfeil" d="M866 90 l-4 -26 M866 90 l-26 -2"/><path class="we-pfeil" d="M878 95 Q911 51 944 95"/><path class="we-pfeil" d="M944 95 l-4 -26 M944 95 l-26 -2"/><path class="we-pfeil" d="M956 100 Q989 56 1022 100"/><path class="we-pfeil" d="M1022 100 l-4 -26 M1022 100 l-26 -2"/><path class="we-pfeil" d="M1034 104 Q1067 60 1100 104"/><path class="we-pfeil" d="M1100 104 l-4 -26 M1100 104 l-26 -2"/><path class="we-pfeil" d="M1112 109 Q1145 65 1178 109"/><path class="we-pfeil" d="M1178 109 l-4 -26 M1178 109 l-26 -2"/><path class="we-pfeil" d="M1190 114 Q1223 70 1256 114"/><path class="we-pfeil" d="M1256 114 l-4 -26 M1256 114 l-26 -2"/><path class="we-pfeil" d="M1268 118 Q1301 74 1334 118"/><path class="we-pfeil" d="M1334 118 l-4 -26 M1334 118 l-26 -2"/><path class="we-pfeil" d="M1346 123 Q1379 79 1412 123"/><path class="we-pfeil" d="M1412 123 l-4 -26 M1412 123 l-26 -2"/><path class="we-pfeil" d="M1424 128 Q1457 84 1490 128"/><path class="we-pfeil" d="M1490 128 l-4 -26 M1490 128 l-26 -2"/><path class="we-pfeil" d="M1502 123 Q1535 79 1568 123"/><path class="we-pfeil" d="M1568 123 l-4 -26 M1568 123 l-26 -2"/></g><text x="8" y="352" class="fett" style="font-size:36px">mit Myelinscheide</text><svg x="0" y="368" width="1600" height="330" viewBox="0 170 1600 330"><image xlink:href="../../../../../assets/garden/bilder/nervenzelle/nah.webp" href="../../../../../assets/garden/bilder/nervenzelle/nah.webp" x="0" y="0" width="1600" height="700"/></svg><g class="pr-s" data-s="2"><path class="we-pfeil" d="M-40 420 Q192 312 424 505"/><path class="we-pfeil" d="M424 505 l-4 -26 M424 505 l-26 -2"/><path class="we-pfeil" d="M436 505 Q680 275 924 505"/><path class="we-pfeil" d="M924 505 l-4 -26 M924 505 l-26 -2"/><path class="we-pfeil" d="M936 505 Q1165 277 1394 510"/><path class="we-pfeil" d="M1394 510 l-4 -26 M1394 510 l-26 -2"/><path class="we-pfeil" d="M1406 510 Q1553 360 1700 470"/><path class="we-pfeil" d="M1700 470 l-4 -26 M1700 470 l-26 -2"/><path class="strich " d="M930 652 L930 545"/><circle cx="930" cy="545" r="5"/><text class="fett " x="930" y="688" text-anchor="middle" style="font-size:36px">Schnürring</text></g></svg><p class="pr-merk pr-schritt" data-s="3" style="margin-top:12px">Ohne Hülle läuft das Signal Stück für Stück. Mit <b>Myelinscheide</b> springt es von <b>Schnürring</b> zu Schnürring. So ist es viel schneller.</p></section>
+<section class="pr-folie" aria-label="Transfer"><p class="pr-phase"><span>Transfer</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">allein, dann zu zweit</span></p><h2>Wie Dominosteine?</h2><div class="pr-halb"><div><p class="pr-satz">Ein Schüler sagt: „Das Signal im Axon ist wie eine Reihe Dominosteine. Ein Stein stößt den nächsten an.“</p></div><figure class="pr-foto"><img src="../../bilder/domino.webp" width="1100" height="462" alt="Eine Reihe Dominosteine. Vorn sind die Steine umgefallen, hinten stehen sie noch." loading="lazy" decoding="async"><figcaption>Eigene 3D-Szene</figcaption></figure></div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Nenne</b> eine Gemeinsamkeit zwischen Dominoreihe und Signal im Axon.<span class="pr-niveau">●○○</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Beurteile</b> den Vergleich: Was passt, was passt nicht? Denke an die Myelinscheide und daran, dass ein Axon viele Signale nacheinander leitet.<span class="pr-niveau">●●●</span></span></p></section>
+<section class="pr-folie" aria-label="Reflexion"><p class="pr-phase"><span>Reflexion</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, Zettel</span></p><h2>Exit-Ticket</h2><p class="pr-leitfrage" data-leitfrage>Hier steht eure Frage aus dem Anfang der Stunde.</p><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Erkläre</b> in zwei Sätzen, warum manche Signale so viel schneller sind als andere.</span></p><p class="pr-tipp">Neue Fragen kommen auf die Lernlandkarte.</p></section>
 </div>
-</section>
-<section class="slide" data-min="2">
-<p class="phase" data-ph="im">Fragenentwicklung</p>
-<h1 class="k">Welche Fragen stellen sich euch?</h1>
-<span class="badge">2 Min. · Plenum</span>
-<div data-fragenfeld data-impulse="Was überrascht euch?|Woran könnte der Unterschied liegen?|Welche Frage stellt sich euch?"></div>
-</section>
-
-<section class="slide" data-min="14">
-<p class="phase" data-ph="er">Erarbeitung I · Modell</p>
-<h1 class="k">Der Wettlauf im Modell</h1>
-<span class="badge">14 Min. · Partner · ein Gerät</span>
-<div class="split" style="grid-template-columns:1.55fr 1fr;align-items:start">
-<div>
-<p class="task"><span class="snr">1</span><span><b>Vermute</b> zuerst: Welches Signal kommt zuerst an? Startet dann den Wettlauf in M1 (Aufgabe 1).</span></p>
-<p class="task"><span class="snr">2</span><span><b>Beschreibe</b> deine Beobachtungen. Entscheide in jeder Zeile: ja oder nein (Aufgabe 2).</span><i class="lvl">●○○</i></p>
-<p class="task"><span class="snr">3</span><span><b>Erkläre</b>, warum das Signal mit Myelinscheide schneller am Ziel ist (Aufgabe 3).</span><i class="lvl">●●○</i></p>
-
-<div class="shilfe" style="font-size:20px">Satzbaustein: Das Signal springt von … zu … Deshalb …</div>
-</div>
-<div style="text-align:center"><div class="qrbox" data-qr="../../erregungsleitung/" role="img" aria-label="QR-Code: Lernmodul Wettlauf der Signale"></div><p class="tip" style="margin-top:8px">Lernmodul im Portal</p></div>
-</div>
-</section>
-
-<section class="slide" data-min="8">
-<p class="phase" data-ph="er">Erarbeitung II · Modell</p>
-<h1 class="k">Wenn die Hülle kaputt ist</h1>
-<span class="badge">8 Min. · Partner</span>
-<p class="task"><span class="snr">1</span><span><b>Untersuche</b> mit dem Regler in M1: Wie ändert sich die Zeit bei 1, 2 und 4 beschädigten Abschnitten? Notiere die Zeiten (Aufgabe 4).</span><i class="lvl">●●○</i></p>
-<p class="task"><span class="snr">2</span><span><b>Erläutere</b>, welche Folgen das bei Multipler Sklerose für Bewegungen haben kann (Aufgabe 5).</span><i class="lvl">●●●</i></p>
-
-<p class="tip" style="margin-top:12px">Das kennt ihr aus Nr. 6: Bei MS greift das Abwehrsystem die Myelinscheiden an.</p>
-</section>
-
-<section class="slide" data-min="7">
-<p class="phase" data-ph="si">Sicherung</p>
-<h1 class="k">So läuft das Signal durch das Axon</h1>
-<span class="badge">7 Min. · Plenum · Heft</span>
-<div data-aufbau>
-<svg class="abb" viewBox="0 0 940 300" role="img" aria-label="Oben ein Axon ohne Myelinscheide, viele kleine Pfeile hintereinander. Unten ein Axon mit Myelinscheide, große Pfeilbögen springen von Lücke zu Lücke." style="max-height:300px">
- <text x="60" y="36" font-size="26">ohne Myelinscheide</text>
- <path d="M60 80 H880" stroke="var(--ink)" stroke-width="6"/>
- <g data-s="1" fill="none" stroke="var(--g)" stroke-width="3"><path d="M70 104 q20 14 40 0"/><path d="M120 104 q20 14 40 0"/><path d="M170 104 q20 14 40 0"/><path d="M220 104 q20 14 40 0"/><path d="M270 104 q20 14 40 0"/><path d="M320 104 q20 14 40 0"/><path d="M370 104 q20 14 40 0"/><path d="M420 104 q20 14 40 0"/><path d="M470 104 q20 14 40 0"/><path d="M520 104 q20 14 40 0"/><path d="M570 104 q20 14 40 0"/><path d="M620 104 q20 14 40 0"/><path d="M670 104 q20 14 40 0"/><path d="M720 104 q20 14 40 0"/><path d="M770 104 q20 14 40 0"/><path d="M820 104 q20 14 40 0"/></g>
- <text x="60" y="160" font-size="26">mit Myelinscheide</text>
- <path d="M60 230 H880" stroke="var(--ink)" stroke-width="6"/><rect x="80" y="214" width="140" height="32" rx="16" fill="var(--tint)" stroke="var(--g)" stroke-width="2.5"/><rect x="240" y="214" width="140" height="32" rx="16" fill="var(--tint)" stroke="var(--g)" stroke-width="2.5"/><rect x="400" y="214" width="140" height="32" rx="16" fill="var(--tint)" stroke="var(--g)" stroke-width="2.5"/><rect x="560" y="214" width="140" height="32" rx="16" fill="var(--tint)" stroke="var(--g)" stroke-width="2.5"/><rect x="720" y="214" width="140" height="32" rx="16" fill="var(--tint)" stroke="var(--g)" stroke-width="2.5"/>
- <g data-s="2" fill="none" stroke="var(--g)" stroke-width="4"><path d="M70 210 q80 -40 160 0"/><path d="M230 210 q80 -40 160 0"/><path d="M390 210 q80 -40 160 0"/><path d="M550 210 q80 -40 160 0"/><path d="M710 210 q80 -40 160 0"/></g>
- <g data-s="2" font-size="20"><text x="226" y="290">Schnürring</text><path d="M230 270 V250" stroke="var(--ink3)" stroke-width="1.5"/></g>
-</svg>
-<div class="merk" data-s="3" style="font-size:24px">Ohne Hülle läuft das Signal Stück für Stück. Mit <b>Myelinscheide</b> springt es von <b>Schnürring</b> zu Schnürring. So ist es viel schneller.</div>
-</div>
-</section>
-
-<section class="slide" data-min="4">
-<p class="phase" data-ph="er">Transfer · Modellkritik</p>
-<h1 class="k">Wie Dominosteine?</h1>
-<span class="badge">4 Min. · allein, dann Partner</span>
-<div class="mint pad"><p style="font-size:26px;margin:0">Ein Schüler sagt: „Das Signal im Axon ist wie eine Reihe Dominosteine. Ein Stein stößt den nächsten an.“</p></div>
-<p class="task"><span class="snr">1</span><span><b>Nenne</b> eine Gemeinsamkeit zwischen Dominoreihe und Signal im Axon.</span><i class="lvl">●○○</i></p>
-<p class="task"><span class="snr">2</span><span><b>Beurteile</b> den Vergleich: Was passt, was passt nicht? Denke an die Myelinscheide und daran, dass ein Axon viele Signale nacheinander leitet.</span><i class="lvl">●●●</i></p>
-
-</section>
-<section class="slide" data-min="3">
-<p class="phase" data-ph="re">Reflexion</p>
-<h1 class="k">Exit-Ticket</h1>
-<span class="badge">3 Min. · allein · Zettel</span>
-<div class="mint pad"><p class="lf" data-leitfrage></p></div>
-<p class="task big"><span class="snr">1</span><span><b>Erkläre</b> in zwei Sätzen, warum manche Signale so viel schneller sind als andere.</span></p>
-<p class="tip">Neue Fragen kommen auf die Lernlandkarte.</p>
-</section>
-<div id="nummer"></div>
-<div id="nav"><i></i></div>
-<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
-</div>
-</div>
-
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../assets/garden/praes.js" defer></script>
 <script type="application/json" id="lp-spiel-daten">
 {
  "titel": "Wettlauf der Signale",
@@ -166,20 +66,7 @@
  "spiele": ["memory", "quiz", "zuordnen"]
 }
 </script>
-<script src="../../../../../assets/js/qrcode.js"></script>
-<script>
-(function () {
-  if (typeof qrcode !== "function" || !/^https?:/.test(location.protocol)) return;
-  [].forEach.call(document.querySelectorAll("[data-qr]"), function (ziel) {
-    try {
-      var url = new URL(ziel.getAttribute("data-qr"), location.href).href, q = qrcode(0, "M"); q.addData(url); q.make();
-      ziel.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
-    } catch (e) { /* ohne QR-Code bleibt der Hinweis */ }
-  });
-})();
-</script>
-<script src="../../../../../assets/js/stunde.js" defer></script>
-<script src="../../../../../assets/js/impulsfilm.js" defer></script>
-<script src="../../../../../assets/js/praesentation.js" defer></script>
+<script src="../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../assets/garden/praes-extra.js" defer></script>
 </body>
 </html>

@@ -1,154 +1,60 @@
-<!doctype html>
-<!-- Gestaltung nach dem Skill "unslop" von Damir Sokolovsky (@heydamir), CC BY 4.0, https://github.com/heydamir/unslop -->
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../../../assets/favicon/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../../../../assets/favicon/apple-touch-icon.png">
-<title>Nervensystem – Vom Reiz zur Reaktion</title>
-<meta name="description" content="Biologie Klasse 9, Themenfeld 3.6, Nr. 9: ZNS, PNS und Reiz-Reaktions-Schema. Do Now, Impuls heiße Herdplatte, Fragenentwicklung, Lernmodul Signalweg, Reflex und willkürliche Bewegung, Tafelbild, Transfer, Exit-Ticket.">
-<link rel="stylesheet" href="../../../../../assets/css/material.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation-design.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation.css">
-<link rel="stylesheet" href="../../../../../assets/css/stunde.css">
-<script src="../../../../../assets/js/prefs.js"></script>
-<script src="../../../../../assets/js/material.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vom Reiz zur Reaktion (Bio 9)</title>
+<meta name="description" content="Präsentation Biologie Klasse 9: Reflex, willkürliche Bewegung und Reiz-Reaktions-Schema.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-lernen.css">
+<script src="../../../../../assets/garden/garden.js"></script>
 <style>
-.lf{font-size:30px;line-height:1.35;font-weight:500}
-.qrbox{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px;display:inline-block}
-.qrbox svg{display:block;width:180px;height:180px}
-.tab{width:100%;border-collapse:collapse;font-size:22px}
-.tab th,.tab td{border:1.5px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
-.abb{display:block;width:100%;height:auto}
-.abb text{font-family:inherit;fill:var(--ink)}
-.dunkel text{fill:#fff}
-.kette{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:stretch;margin:12px 0 18px}
-.kette .karte{padding:12px 10px;text-align:center;position:relative}
-.kette .karte p{margin:0;font-size:20px;line-height:1.3}
-.kette .karte b{display:block;font-size:21px;font-weight:500;color:var(--dk);margin-bottom:4px}
-.kette .karte+.karte::before{content:"";position:absolute;left:-10px;top:50%;width:10px;height:2px;background:var(--g)}
-
-.hand{transform-box:fill-box;transform-origin:0 50%}
-[data-film].spielt .hand{animation:zuck 2.4s ease-in-out .4s both}
-[data-film].spielt .aua{animation:auf .3s ease-out 1.8s both}
-@keyframes zuck{0%{transform:translateY(40px)}30%{transform:translateY(40px)}40%,100%{transform:translateY(0)}}
-@keyframes auf{from{opacity:0}to{opacity:1}}
+/* Film Herdplatte, 5 s: Hand sinkt auf die Platte, zuckt hoch, erst danach kommt der Schmerz. Grundzustand = Hand oben, Schmerz */
+.hd-hand { -webkit-transform: translate(60px, -150px); transform: translate(60px, -150px); }
+.pr-film-an .hd-hand { -webkit-animation: hd-hand 5s both; animation: hd-hand 5s both; }
+.pr-film-an .hd-aua { -webkit-animation: hd-aua 5s both; animation: hd-aua 5s both; }
+@-webkit-keyframes hd-hand { 0%, 8% { -webkit-transform: translate(60px, -150px); } 40%, 46% { -webkit-transform: none; } 51%, 100% { -webkit-transform: translate(60px, -150px); } }
+@keyframes hd-hand { 0%, 8% { transform: translate(60px, -150px); } 40%, 46% { transform: none; } 51%, 100% { transform: translate(60px, -150px); } }
+@-webkit-keyframes hd-aua { 0%, 74% { opacity: 0; } 80%, 100% { opacity: 1; } }
+@keyframes hd-aua { 0%, 74% { opacity: 0; } 80%, 100% { opacity: 1; } }
+.hd-raster { display: grid; grid-template-columns: 760px minmax(0, 1fr); grid-gap: 36px; -webkit-align-items: center; align-items: center; }
+.sw-raster { display: grid; grid-template-columns: 286px minmax(0, 1fr); grid-gap: 32px; }
+.sw-raster .pr-tab td { padding: 6px 12px; }
+.sw-hin, .sw-zurueck, .sw-hoch { fill: none; stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; }
+.sw-hin { stroke: #1F6FA8; }
+.sw-zurueck { stroke: #C2331C; }
+.sw-hoch { stroke: #6B4A9E; stroke-dasharray: 4 24; }
+.sw-farbe { display: inline-block; width: 26px; height: 9px; margin-right: 8px; vertical-align: middle; }
+@media (prefers-reduced-motion: reduce) { .hd-hand, .hd-aua { -webkit-animation: none !important; animation: none !important; } }
 </style>
 </head>
-<body class="lp-pres" data-root="../../../../../" data-title="Nervensystem – Vom Reiz zur Reaktion" data-subject="Biologie" data-grade="Klasse 9">
-<noscript><p style="padding:1rem;font-size:1rem;background:#fff">Diese Präsentation braucht JavaScript. Bitte aktiviere es im Browser.</p></noscript>
-<div id="buehne">
-<div id="stage">
-<section class="slide">
-<p class="phase">Themenfeld 3.6 · Bau und Funktion des Nervensystems</p>
-<h1 class="k" style="font-size:60px;margin-top:140px">Vom Reiz zur Reaktion</h1>
-<p class="lead">Biologie · Jahrgang 9 · Nr. 9</p>
-</section>
-<section class="slide" data-min="3">
-<p class="phase" data-ph="dn">Do Now · Wiederholung</p>
-<h1 class="k">Die Synapse</h1>
-<span class="badge">3 Min. · allein · Heft</span>
-<p class="task big"><span class="snr">1</span><span><b>Erkläre</b>, warum das Signal an der Synapse nur in eine Richtung läuft.</span></p>
-<div class="wort"><span>Bläs-chen</span><span>Re-zep-tor</span><span>End-knöpf-chen</span></div>
-<p class="tip" style="margin-top:20px">Du arbeitest allein und leise. Du darfst dir die Aufgabe vorlesen lassen.</p>
-<div style="margin-top:14px"><button class="b sec" data-zeige>Lösung prüfen</button></div>
-<div class="lsg-box" style="margin-top:12px"><div class="mint pad"><p>Die Bläschen mit Transmittern liegen nur im Endknöpfchen. Die Rezeptoren liegen nur an der nächsten Zelle. Deshalb geht es nur in eine Richtung.</p></div></div>
-</section>
-
-<section class="slide dark" data-min="3">
-<p class="phase" data-ph="im">Impuls</p>
-<h1 class="k">Die heiße Herdplatte</h1>
-<div class="split" data-film style="grid-template-columns:1fr 1.1fr;align-items:center;margin-top:12px">
-<svg class="abb dunkel" viewBox="0 0 400 300" role="img" aria-label="Eine Hand über einer glühenden Herdplatte. Die Hand zuckt nach oben. Erst danach erscheint das Wort Aua.">
- <rect x="40" y="220" width="320" height="30" rx="6" fill="none" stroke="#fff" stroke-width="4"/>
- <ellipse cx="200" cy="214" rx="110" ry="14" fill="var(--ad)" opacity=".8"/>
- <g class="hand" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"><path d="M40 140 H170 q30 0 30 20 q0 16 -30 16 H40"/><path d="M170 140 q40 -4 60 10"/></g>
- <text class="aua" x="260" y="90" font-size="48" style="fill:var(--ad)">Aua</text>
-</svg>
-<div>
-<p style="font-size:32px;line-height:1.35;color:#fff;margin:0">Lena kocht Nudeln. Sie fasst aus Versehen auf die heiße Herdplatte.</p>
-<p style="font-size:36px;line-height:1.3;color:var(--ad);margin:24px 0 0;font-weight:500">Ihre Hand zuckt sofort zurück. Erst danach spürt sie den Schmerz.</p>
+<body class="pr-body pr-bio" data-speicher="praes-b9-ns-signalweg-stunde" data-root="../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Biologie, Klasse 9, Nervensystem</span></p><h1>Vom Reiz zur Reaktion</h1><p class="pr-lead">Themenfeld 3.6, Nr. 9</p></div><figure class="pr-titel-foto"><svg class="pr-grafik" viewBox="0 0 904 730" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Umriss eines Menschen mit Gehirn, Rückenmark und Nerven."><image xlink:href="../../bilder/nervensystem.webp" href="../../bilder/nervensystem.webp" x="0" y="0" width="904" height="1504"/></svg><figcaption>Grafik: OpenStax, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:1201_Overview_of_Nervous_System.jpg" rel="noopener">Wikimedia Commons</a>, bearbeitet</figcaption></figure></section>
+<section class="pr-folie" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, still, ins Heft</span></p><h2>Die Synapse</h2><div class="pr-bild-raster"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Erkläre</b>, warum das Signal an der Synapse nur in eine Richtung läuft.</span></p><p class="pr-wort"><span>Bläs-chen</span><span>Re-zep-tor</span><span>End-knöpf-chen</span></p><p class="pr-tipp">Du arbeitest allein und leise. Du darfst dir die Aufgabe vorlesen lassen.</p><details class="pr-loesung"><summary>Lösung prüfen</summary><p>Die Bläschen mit Transmittern liegen nur im Endknöpfchen. Die Rezeptoren liegen nur an der nächsten Zelle. Deshalb geht es nur in eine Richtung.</p></details></div><figure class="pr-foto"><img src="../../../../../assets/garden/bilder/synapse/modell.webp" width="1920" height="1080" alt="Modell einer Synapse: Endknöpfchen mit Bläschen, Spalt und nächste Zelle mit Rezeptoren." loading="lazy" decoding="async"><figcaption>Eigenes 3D-Modell einer Synapse</figcaption></figure></div></section>
+<section class="pr-folie pr-dunkel" aria-label="Impuls" data-film><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle, erst still schauen</span></p><h2>Die heiße Herdplatte</h2><div class="hd-raster"><div><svg class="pr-grafik" viewBox="0 0 1100 682" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Eigene 3D-Szene: Eine Hand zuckt von einer rot glühenden Herdplatte hoch."><image xlink:href="../../bilder/herd.webp" href="../../bilder/herd.webp" x="0" y="0" width="1100" height="682"/><g class="hd-hand"><image xlink:href="../../bilder/hand-flach.webp" href="../../bilder/hand-flach.webp" x="0" y="0" width="1100" height="682"/></g><g class="hd-aua"><path d="M905 70 l26 44 46 -24 -8 52 54 6 -38 38 38 38 -54 6 8 52 -46 -24 -26 44 -26 -44 -46 24 8 -52 -54 -6 38 -38 -38 -38 54 -6 -8 -52 46 24Z" style="fill:#E8A317"/><text x="905" y="198" text-anchor="middle" class="fett" style="font-size:38px">Aua!</text></g></svg></div><div><p class="pr-gross" style="font-size:29px">Lena kocht Nudeln. Sie fasst aus Versehen auf die heiße Herdplatte.</p><p class="pr-gross" style="font-size:29px">Ihre Hand zuckt <b>sofort</b> zurück.</p><p class="pr-gross pr-sonne" style="font-size:29px"><b>Erst danach spürt sie den Schmerz.</b></p><button type="button" class="knopf" data-film-neu>Noch einmal</button></div></div></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was überrascht euch?|Was passiert zuerst, was danach?|Welche Frage stellt sich euch?">Was überrascht euch?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie" aria-label="Erarbeitung 1"><p class="pr-phase"><span>Erarbeitung I</span><button type="button" class="pr-zeit" data-min="12" aria-label="12 Minuten. Antippen startet die Uhr.">12 Min.</button><span class="pr-form">allein, Vorlesen-Knopf</span></p><h2>Der Weg des Signals</h2><div class="pr-qr-raster"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Lies</b> M1. Markiere pro Absatz höchstens zwei Schlüsselwörter.</span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Ordne</b> die Karten vom Reiz bis zur Reaktion (Aufgabe 1).<span class="pr-niveau">●○○</span></span></p><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Ordne</b> zu: Gehört der Teil zum ZNS oder zum PNS (Aufgabe 2)?<span class="pr-niveau">●●○</span></span></p><p class="pr-wort"><span>sen-so-ri-scher Nerv</span><span>mo-to-ri-scher Nerv</span><span>ZNS</span><span>PNS</span><span>Rü-cken-mark</span></p></div><div class="pr-qr-block"><div class="pr-qr" data-qr="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/signalweg/" role="img" aria-label="QR-Code: Lernmodul im Portal"></div><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/signalweg/" target="_blank" rel="noopener">Lernmodul im Portal</a></div></div></section>
+<section class="pr-folie" aria-label="Erarbeitung 2"><p class="pr-phase"><span>Erarbeitung II</span><button type="button" class="pr-zeit" data-min="10" aria-label="10 Minuten. Antippen startet die Uhr.">10 Min.</button><span class="pr-form">zu zweit</span></p><h2>Zwei Wege</h2><div class="pr-qr-raster"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Vergleiche</b> den Reflex mit der willkürlichen Bewegung. Starte beide Wege in M2. Entscheide in jeder Zeile: ja oder nein (Aufgabe 3).<span class="pr-niveau">●○○</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Erkläre</b>, warum Lenas Hand zurückzuckt, bevor sie den Schmerz spürt (Aufgabe 4).<span class="pr-niveau">●●○</span></span></p><p class="pr-hilfe">Beim Reflex läuft das Signal nur bis zum …<br>Der Weg zum Gehirn ist …<br>Deshalb spürt Lena den Schmerz erst …</p></div><div class="pr-qr-block"><div class="pr-qr" data-qr="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/signalweg/" role="img" aria-label="QR-Code: Lernmodul im Portal"></div><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/signalweg/" target="_blank" rel="noopener">Lernmodul im Portal</a></div></div></section>
+<section class="pr-folie" aria-label="Sicherung" data-aufbau data-einfach><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="8" aria-label="8 Minuten. Antippen startet die Uhr.">8 Min.</button><span class="pr-form">alle, ins Heft</span></p><h2>Reiz-Reaktions-Schema</h2><div class="sw-raster"><div><svg class="pr-grafik" viewBox="0 0 860 1400" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Körper mit Nervensystem. Ein blauer Weg führt von der Hand zum Rückenmark, ein roter Weg vom Rückenmark zum Muskel im Oberarm, ein violetter Weg vom Rückenmark zum Gehirn."><image xlink:href="../../bilder/nervensystem.webp" href="../../bilder/nervensystem.webp" x="0" y="0" width="904" height="1504"/><g class="pr-s" data-s="1"><circle cx="82" cy="1300" r="40" style="fill:#E8A317;opacity:.55"/></g><g class="pr-s" data-s="2"><circle cx="82" cy="1300" r="19" style="fill:#1F6FA8;stroke:#fff;stroke-width:5"/></g><g class="pr-s" data-s="3"><path class="sw-hin" d="M86 1282 L112 1150 L150 960 L172 830 L206 650 L262 480 L330 400 L446 376"/></g><g class="pr-s" data-s="4"><circle cx="454" cy="382" r="24" style="fill:#fff;stroke:#111;stroke-width:8"/></g><g class="pr-s" data-s="5"><path class="sw-zurueck" d="M446 398 L346 424 L286 498 L246 606"/></g><g class="pr-s" data-s="6"><path d="M250 560 Q286 630 250 740 Q206 690 214 610 Q222 572 250 560Z" style="fill:#C2331C;opacity:.6;stroke:#7E1D0E;stroke-width:4"/></g><g class="pr-s" data-s="7"><path d="M40 1250 V1110 m-26 34 l26 -36 26 36" style="fill:none;stroke:#111;stroke-width:12;stroke-linecap:round;stroke-linejoin:round"/></g><g class="pr-s" data-s="8"><path class="sw-hoch" d="M456 350 V190"/><circle cx="446" cy="120" r="30" style="fill:#6B4A9E;opacity:.8"/></g></svg><p class="pr-tipp" style="margin-top:4px;font-size:15px">Grafik: OpenStax, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:1201_Overview_of_Nervous_System.jpg" rel="noopener">Wikimedia Commons</a>, Wege ergänzt</p></div><div><table class="pr-tab"><tbody><tr class="pr-schritt" data-s="1"><td>1 Reiz</td><td>Hitze</td><td><b></b></td></tr><tr class="pr-schritt" data-s="2"><td>2 Sinneszellen</td><td>in der Haut</td><td><b></b></td></tr><tr class="pr-schritt" data-s="3"><td>3 <span class="sw-farbe" style="background:#1F6FA8"></span>sensorischer Nerv</td><td>von der Haut zum Rückenmark</td><td><b>PNS</b></td></tr><tr class="pr-schritt" data-s="4"><td>4 Rückenmark</td><td>schaltet um</td><td><b>ZNS</b></td></tr><tr class="pr-schritt" data-s="5"><td>5 <span class="sw-farbe" style="background:#C2331C"></span>motorischer Nerv</td><td>vom Rückenmark zum Muskel</td><td><b>PNS</b></td></tr><tr class="pr-schritt" data-s="6"><td>6 Muskel</td><td>im Arm</td><td><b></b></td></tr><tr class="pr-schritt" data-s="7"><td>7 Reaktion</td><td>Hand zuckt</td><td><b></b></td></tr></tbody></table><p class="pr-merk pr-schritt" data-s="8" style="margin-top:14px;font-size:22px">Beim <b>Reflex</b> schaltet das Rückenmark das Signal direkt um. Das ist der kurze Weg. Gleichzeitig läuft ein Signal zum Gehirn <span class="sw-farbe" style="background:#6B4A9E"></span>. Dort entsteht der Schmerz, etwas später.</p><p class="pr-schritt" data-s="9" style="margin-top:10px;font-size:22px"><b>ZNS</b> = Gehirn und Rückenmark. <b>PNS</b> = alle Nerven außerhalb davon.</p></div></div></section>
+<section class="pr-folie" aria-label="Transfer"><p class="pr-phase"><span>Transfer</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">allein, dann zu zweit</span></p><h2>Tom sagt …</h2><p class="pr-satz">„Beim Reflex braucht man das Gehirn gar nicht.“</p><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Beurteile</b> die Aussage von Tom. Begründe mit M2 (Aufgabe 5).<span class="pr-niveau">●●●</span></span></p><p class="pr-tipp">Zum Üben, freiwillig: Reflexbogen beschriften im Portal.</p></section>
+<section class="pr-folie" aria-label="Reflexion"><p class="pr-phase"><span>Reflexion</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, Zettel</span></p><h2>Exit-Ticket</h2><p class="pr-leitfrage" data-leitfrage>Hier steht eure Frage aus dem Anfang der Stunde.</p><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Erkläre</b> in zwei Sätzen den Unterschied zwischen Reflex und willkürlicher Bewegung.</span></p><p class="pr-tipp">Neue Fragen kommen auf die Lernlandkarte.</p></section>
 </div>
-</div>
-</section>
-<section class="slide" data-min="2">
-<p class="phase" data-ph="im">Fragenentwicklung</p>
-<h1 class="k">Welche Fragen stellen sich euch?</h1>
-<span class="badge">2 Min. · Plenum</span>
-<div data-fragenfeld data-impulse="Was überrascht euch?|Was passiert zuerst, was danach?|Welche Frage stellt sich euch?"></div>
-</section>
-
-<section class="slide" data-min="12">
-<p class="phase" data-ph="er">Erarbeitung I</p>
-<h1 class="k">Der Weg des Signals</h1>
-<span class="badge">12 Min. · allein · Vorlesen-Knopf</span>
-<div class="split" style="grid-template-columns:1.55fr 1fr;align-items:start">
-<div>
-<p class="task"><span class="snr">1</span><span><b>Lies</b> M1. Markiere pro Absatz höchstens zwei Schlüsselwörter.</span></p>
-<p class="task"><span class="snr">2</span><span><b>Ordne</b> die Karten vom Reiz bis zur Reaktion (Aufgabe 1).</span><i class="lvl">●○○</i></p>
-<p class="task"><span class="snr">3</span><span><b>Ordne</b> zu: Gehört der Teil zum ZNS oder zum PNS (Aufgabe 2)?</span><i class="lvl">●●○</i></p>
-
-<div class="wort"><span>sen-so-ri-scher Nerv</span><span>mo-to-ri-scher Nerv</span><span>ZNS</span><span>PNS</span><span>Rü-cken-mark</span></div>
-</div>
-<div style="text-align:center"><div class="qrbox" data-qr="../../signalweg/" role="img" aria-label="QR-Code: Lernmodul Vom Reiz zur Reaktion"></div><p class="tip" style="margin-top:8px">Lernmodul im Portal</p></div>
-</div>
-</section>
-
-<section class="slide" data-min="10">
-<p class="phase" data-ph="er">Erarbeitung II · Modell</p>
-<h1 class="k">Zwei Wege</h1>
-<span class="badge">10 Min. · Partner</span>
-<p class="task"><span class="snr">1</span><span><b>Vergleiche</b> den Reflex mit der willkürlichen Bewegung. Starte beide Wege in M2. Entscheide in jeder Zeile: ja oder nein (Aufgabe 3).</span><i class="lvl">●○○</i></p>
-<p class="task"><span class="snr">2</span><span><b>Erkläre</b>, warum Lenas Hand zurückzuckt, bevor sie den Schmerz spürt (Aufgabe 4).</span><i class="lvl">●●○</i></p>
-
-<div class="shilfe" style="font-size:21px;margin-top:10px">Satzbausteine: Beim Reflex läuft das Signal nur bis zum … · Der Weg zum Gehirn ist … · Deshalb spürt Lena den Schmerz erst …</div>
-</section>
-
-<section class="slide" data-min="8">
-<p class="phase" data-ph="si">Sicherung</p>
-<h1 class="k">Reiz-Reaktions-Schema</h1>
-<span class="badge">8 Min. · Plenum · Heft</span>
-<div data-aufbau>
-<div class="kette">
- <div class="karte mint" data-s="1"><b>Reiz</b><p>Hitze</p></div>
- <div class="karte mint" data-s="2"><b>Sinneszellen</b><p>in der Haut</p></div>
- <div class="karte mint" data-s="3"><b>sensorischer Nerv</b><p>PNS</p></div>
- <div class="karte" data-s="4" style="background:var(--g);color:#fff"><b style="color:#fff">Rückenmark</b><p>ZNS</p></div>
- <div class="karte mint" data-s="5"><b>motorischer Nerv</b><p>PNS</p></div>
- <div class="karte mint" data-s="6"><b>Muskel</b><p>im Arm</p></div>
- <div class="karte mint" data-s="7"><b>Reaktion</b><p>Hand zuckt</p></div>
-</div>
-<div class="merk" data-s="8" style="font-size:23px">Beim <b>Reflex</b> schaltet das Rückenmark das Signal direkt um. Das ist der kurze Weg. Gleichzeitig läuft ein Signal zum Gehirn. Dort entsteht der Schmerz, etwas später.</div>
-<p class="tip" data-s="9" style="margin-top:10px">ZNS = Gehirn und Rückenmark. PNS = alle Nerven außerhalb davon.</p>
-</div>
-</section>
-
-<section class="slide" data-min="4">
-<p class="phase" data-ph="er">Transfer</p>
-<h1 class="k">Tom sagt …</h1>
-<span class="badge">4 Min. · allein, dann Partner</span>
-<div class="mint pad"><p style="font-size:28px;margin:0">„Beim Reflex braucht man das Gehirn gar nicht.“</p></div>
-<p class="task"><span class="snr">1</span><span><b>Beurteile</b> die Aussage von Tom. Begründe mit M2 (Aufgabe 5).</span><i class="lvl">●●●</i></p>
-
-<p class="tip" style="margin-top:12px">Zum Üben (freiwillig): Reflexbogen beschriften im Portal.</p>
-</section>
-<section class="slide" data-min="3">
-<p class="phase" data-ph="re">Reflexion</p>
-<h1 class="k">Exit-Ticket</h1>
-<span class="badge">3 Min. · allein · Zettel</span>
-<div class="mint pad"><p class="lf" data-leitfrage></p></div>
-<p class="task big"><span class="snr">1</span><span><b>Erkläre</b> in zwei Sätzen den Unterschied zwischen Reflex und willkürlicher Bewegung.</span></p>
-<p class="tip">Neue Fragen kommen auf die Lernlandkarte.</p>
-</section>
-<div id="nummer"></div>
-<div id="nav"><i></i></div>
-<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
-</div>
-</div>
-
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../assets/garden/praes.js" defer></script>
 <script type="application/json" id="lp-spiel-daten">
 {
  "titel": "Vom Reiz zur Reaktion",
@@ -166,20 +72,7 @@
  "spiele": ["memory", "quiz", "zuordnen"]
 }
 </script>
-<script src="../../../../../assets/js/qrcode.js"></script>
-<script>
-(function () {
-  if (typeof qrcode !== "function" || !/^https?:/.test(location.protocol)) return;
-  [].forEach.call(document.querySelectorAll("[data-qr]"), function (ziel) {
-    try {
-      var url = new URL(ziel.getAttribute("data-qr"), location.href).href, q = qrcode(0, "M"); q.addData(url); q.make();
-      ziel.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
-    } catch (e) { /* ohne QR-Code bleibt der Hinweis */ }
-  });
-})();
-</script>
-<script src="../../../../../assets/js/stunde.js" defer></script>
-<script src="../../../../../assets/js/impulsfilm.js" defer></script>
-<script src="../../../../../assets/js/praesentation.js" defer></script>
+<script src="../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../assets/garden/praes-extra.js" defer></script>
 </body>
 </html>
