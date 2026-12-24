@@ -1,19 +1,19 @@
-"""Film „Der Regen zieht ins Land“: Satellitenfarben, Wind und räumliche Wolken aus den Regendaten (ERA5) über dem Blender-Block.
+"""Film „Ein Jahr mit dem Monsun“ (Mai bis April): Satellitenfarben, Wind und räumliche Wolken aus den Regendaten (ERA5) über dem Blender-Block.
 Aufruf: python3 film.py ERSTES LETZTES [Sekunden,einzeln]. Vorher block.py (trocken, gruen, paesse) und wetter.py, siehe FILM.md. 1 Einheit = 400 km."""
 import sys, math, os, numpy as np, cv2, OpenEXR, numba as nb
 from scipy.ndimage import gaussian_filter, distance_transform_edt
-O='/tmp/mon/'; W,H=2160,1215; AW,AH=1440,810; WW,WH=960,540; FPS=24; DAUER=20.0; os.makedirs(O+'b',exist_ok=True); cv2.setNumThreads(1)
+O='/tmp/mon/'; W,H=2160,1215; AW,AH=1440,810; WW,WH=960,540; FPS=24; DAUER=34.0; os.makedirs(O+'b',exist_ok=True); cv2.setNumThreads(1)
 Z=np.load(O+'orte.npz'); PM=Z['PM'].astype(np.float64); KO=Z['KO'].astype(np.float64); XA,XE,YV,YH,ZB=(float(Z[k]) for k in ('XA','XE','YV','YH','ZB')); GEL=gaussian_filter(Z['Z'].astype(np.float32),3)
 def gl(t,a,b): q=np.clip((t-a)/(b-a),0,1); return q*q*(3-2*q)
 # ---------- Wetter: Halbmonate, Raster der Karte (3700 x 3850 km)
 D=np.load(O+'wetter.npz'); RE,WU,WV=(D[k].astype(np.float32) for k in 'ruv'); RE=np.stack([gaussian_filter(a,.8) for a in RE]); SUM=np.cumsum(np.where(np.arange(24)[:,None,None]>=8,RE*15.2,0),0)
-monat=lambda t:float(np.interp(t,[0,2.4,5.5,9.5,12.5,16.5,20],[4.2,4.6,5.45,6.3,7.1,8.35,8.8]))      # 4 = 1. Mai
+monat=lambda t:float(np.interp(t,[0,2.4,5.5,9.5,12.5,16.5,20,22.6,25.4,28.2,31,34],[4.2,4.6,5.45,6.3,7.1,8.35,8.8,9.75,10.8,12.45,13.9,15.8]))      # 4 = 1. Mai, 12 = 1. Januar
 def zeit(A,M): q=M*2-.5; i=int(math.floor(q)); f=q-i; return A[i%24]*(1-f)+A[(i+1)%24]*f
 def karte(a,x,y): h,w=a.shape; return cv2.remap(a.astype(np.float32),((np.asarray(x)*400+1950)/3700*w-.5).astype(np.float32),((1900-np.asarray(y)*400)/3850*h-.5).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
 def gelaende(x,y): h,w=GEL.shape; return cv2.remap(GEL,((np.asarray(x)-XA)/(XE-XA)*(w-1)).astype(np.float32),((np.asarray(y)-YV)/(YH-YV)*(h-1)).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
 def ort2d(P): q=np.asarray(P,np.float64); w=q@PM[3,:3]+PM[3,3]; return np.stack([.5+.5*(q@PM[0,:3]+PM[0,3])/w,.5-.5*(q@PM[1,:3]+PM[1,3])/w],-1)
 # ---------- Kamera: Zeit, Vergrößerung, Mitte
-KAM=[(0,1,.5,.5),(3.4,1,.5,.5),(6.2,2.3,.375,.49),(9.2,2.3,.375,.49),(11.8,1.9,.575,.29),(14.6,1.9,.575,.29),(17.2,1,.5,.5),(20.1,1,.5,.5)]
+KAM=[(0,1,.5,.5),(3.4,1,.5,.5),(6.2,2.3,.375,.49),(9.2,2.3,.375,.49),(11.8,1.9,.575,.29),(14.6,1.9,.575,.29),(17.2,1,.5,.5),(21.6,1,.5,.5),(23.8,1.75,.53,.57),(25.6,1.75,.53,.57),(27.8,1.4,.45,.46),(31,1.4,.45,.46),(33,1,.5,.5),(34.1,1,.5,.5)]
 def kamera(t):
     for a,b in zip(KAM,KAM[1:]):
         if t<=b[0]:
@@ -83,6 +83,7 @@ def wolken(R,C,RG,T,KO,D,tief,P,block,zoom,ox,oy,oz,tz,G,L):
     return A
 SONNE=np.array([-9,-3.5,7.5]); SONNE=(SONNE/np.linalg.norm(SONNE)).astype(np.float64); GR=np.array([XA,XE,YV,YH],np.float64); gx,gy=np.meshgrid(np.linspace(XA,XE,160),np.linspace(YV,YH,150)); TK=gelaende(gx,gy).astype(np.float32); TK=np.maximum(gaussian_filter(TK,1.2),0)
 def stufe(a,u,o): q=np.clip((a-u)/(o-u),0,1); return q*q*(3-2*q)
+FLECK=gaussian_filter(np.random.default_rng(3).normal(0,1,(512,512)),(11,15),mode="wrap"); FLECK=(FLECK/FLECK.std()).astype(np.float32)
 # ---------- Windfäden: Bahnen einmal für den ganzen Film rechnen
 NW=620; LEBEN=2.3
 def faeden():
@@ -93,7 +94,7 @@ def faeden():
     return P,A
 FP,FA=faeden()
 def wind(t,z,mu,mv):
-    i=int(round(t*FPS)); m=np.zeros((H,W),np.uint8); b=np.zeros((H,W),np.uint8); M=monat(t); L=16
+    i=int(round(t*FPS)); m=np.zeros((H,W),np.uint8); b=np.zeros((H,W),np.uint8); M=monat(t); L=16+int(14*gl(t,21,24))
     for k in range(NW):
         a=FA[i,k]; n=min(L,int(a*FPS),i)
         if n<4: continue
@@ -117,13 +118,18 @@ def netz(w,h,z,mu,mv): u,v=np.meshgrid((np.arange(w)+.5)/w-.5,(np.arange(h)+.5)/
 def frame(t):
     z,mu,mv=kamera(t); M=monat(t); U,V=netz(W,H,z,mu,mv); p=hol([ORT],U,V,2,cv2.INTER_NEAREST); ob=hol([OBEN],U,V,2); tr=hol(TR,U,V,z).astype(np.float32); k=(ob*(p[...,2]>.011))[...,None]; tr=tr*(1-k)+255*(tr/255)**np.array((1.45,1.55,1.75),np.float32)*k   # das trockene Land kräftiger
     gn=hol(GN,U,V,z).astype(np.float32)
-    g=stufe(karte(zeit(SUM,M),p[...,0],p[...,1]),25,330)[...,None]*ob[...,None]; c=tr*(1-g)+gn*g
+    su=karte(zeit(SUM,min(M,11.7)),p[...,0],p[...,1]); g=stufe(su,25,330)*(1-gl(M-1.3*stufe(su,900,2600),9.9,14.6))*ob; g=g[...,None]; c=tr*(1-g)+gn*g
     # heißes Land im Mai
     he=(1-gl(M,4.9,5.8))*gl(t,.5,1.6)*(.75+.25*math.sin(t*3)); land=ob*(p[...,2]>.012)
     if he>.01: k=(land*he*np.exp(-((p[...,0]+.55)/1.25)**2-((p[...,1]-.95)/1.05)**2)*np.clip(1.25-p[...,2]*3.2,0,1)*.42)[...,None]; c=c*(1-k)+np.array((232,84,28),np.float32)*k
+    # kühles Land im Winter
+    ku=gl(M,11.2,12.1)*(1-gl(M,13.4,14.6))
+    if ku>.01: k=(land*ku*np.exp(-((p[...,0]+.3)/1.6)**2-((p[...,1]-1.15)/.95)**2)*np.clip(1.25-p[...,2]*3.2,0,1)*.52)[...,None]; c=c*(1-k)+np.array((58,122,215),np.float32)*k
     # Wolken in halber Auflösung
     u,v=netz(WW,WH,z,mu,mv); pw=hol([ORT],u,v,2,cv2.INTER_NEAREST); bw=hol([BL],u,v,2,cv2.INTER_NEAREST)>.5; d=strahlen(u,v); ti=np.where(np.abs(pw).sum(-1)>0,np.sqrt(((pw-KO)**2).sum(-1)),99.).astype(np.float32)
     r=karte(zeit(RE,M),gx,gy); C=np.ascontiguousarray((.80*stufe(r,.8,17.)).astype(np.float32)); RG=np.ascontiguousarray(stufe(r,5.,20.).astype(np.float32))
+    fl=float(gl(t,19.9,21.8))
+    if fl>0: q=cv2.remap(FLECK,(((gx-.16*t)*48)%512).astype(np.float32),(((gy-.085*t)*48)%512).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_WRAP); q=(1-fl+fl*np.clip(.85+.75*q,0,1.7)).astype(np.float32); C=np.ascontiguousarray(np.clip(C*q,0,.85)); RG=np.ascontiguousarray(RG*np.clip(q-.35*fl,0,1))      # lockere Wolken ungleich verteilen
     a=wolken(RA,C,RG,TK,KO,d,ti,pw,bw&(pw[...,1]>YV+.01),z,.16*t,.085*t,.02*t,1.1*t,GR,SONNE); a[...,:4]=cv2.GaussianBlur(a[...,:4],(0,0),.75); a[...,4]=cv2.GaussianBlur(a[...,4],(0,0),1.2); a=cv2.resize(a,(W,H),interpolation=cv2.INTER_CUBIC)
     s=np.clip(a[...,4:],0,1); c*=(.46+.54*s)*(1-(1-s)*np.array((.10,.03,-.05),np.float32))
     w=(wind(t,z,mu,mv)*ob*.80)[...,None]; c=c*(1-w)+np.array((250,253,255),np.float32)*w
