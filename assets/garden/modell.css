@@ -106,3 +106,5 @@ main .au-wahl{margin-top:var(--space-md)}
 .mb-paar .bfilm{max-width:none;margin:0 0 var(--space-md)}.mb-paar .bfilm.hell .bfilm-bild,.mb-paar .bfilm.hell video{background:#D3D5CC}.mb-paar .bfilm-stufen{margin:0}.mb-paar .bfilm-steuer .knopf.voll{margin-bottom:var(--space-sm)}
 @media (max-width:40em){.mb-paar .bfilm-name b{font-size:.8rem;padding:.1rem .35rem;background:rgba(10,13,16,.8)}.mb-paar .bfilm-stufen .knopf{margin-bottom:0}}
 @media (min-width:60em){.mb-paar.mb-drei{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr)}}
+/* Namen am linken Bildrand: am Handy nicht mittig, sonst sind sie abgeschnitten */
+@media (max-width:40em){.bfilm-name[data-rand="links"] b{left:-.3rem;-webkit-transform:translateY(-50%);transform:translateY(-50%)}}
