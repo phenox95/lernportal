@@ -11,31 +11,15 @@ B = "../../bilder/"
 
 PFEILE = "".join(R.nummer(x, y, n, zx, zy, 40) for n, x, y, zx, zy in (("A", 760, 90, 520, 130), ("B", 760, 330, 462, 470), ("C", 60, 560, 226, 760)))
 
-TOR = R.grafik("0 0 1400 784", "Eigene 3D-Szene in Zeitlupe: Ein Fußball fliegt vom Elfmeterpunkt in die linke obere Ecke des Tors. Der Torwart springt und lenkt ihn mit den Fingerspitzen ab.",
-               R.svgbild(B + "tor.webp", 1400, 784) +
-               '<g class="el-steht">' + R.svgbild(B + "torwart-steht.webp", 1400, 784) + '</g><g class="el-fliegt">' + R.svgbild(B + "torwart-fliegt.webp", 1400, 784) + '</g>'
-               '<ellipse class="el-schatten" cx="700" cy="742" rx="46" ry="9"/><g class="el-ball"><g class="el-dreh">' + R.svgbild(B + "ball.webp", 100, 100, -50, -50) + '</g></g>')
+TOR = R.grafik("0 0 994 559", "Foto: Elfmeter im Stadion, von hinter dem Tor gesehen. Der Schütze hat geschossen, der Ball fliegt, der Torwart springt schon.",
+               '<g class="el-bild">' + R.svgbild(B + "elfmeter.webp", 994, 559) + '</g>')
 
 STIL = """<style>
-/* Impulsfilm Elfmeter, 5,4 s: Grundzustand = Endbild, .pr-film-an startet */
-.el-ball { -webkit-transform: translate(204px, 236px) scale(.42); transform: translate(204px, 236px) scale(.42); }
-.el-steht, .el-schatten { opacity: 0; }
-.el-schatten { fill: #0b2a08; }
-.pr-film-an .el-ball { -webkit-animation: el-ball 5.4s linear both; animation: el-ball 5.4s linear both; }
-.pr-film-an .el-dreh { -webkit-animation: el-dreh 4s linear .6s both; animation: el-dreh 4s linear .6s both; }
-.pr-film-an .el-steht { -webkit-animation: el-steht 5.4s linear both; animation: el-steht 5.4s linear both; }
-.pr-film-an .el-fliegt { -webkit-animation: el-fliegt 5.4s both; animation: el-fliegt 5.4s both; }
-.pr-film-an .el-schatten { -webkit-animation: el-schatten 5.4s linear both; animation: el-schatten 5.4s linear both; }
-@-webkit-keyframes el-ball { 0%, 11% { -webkit-transform: translate(700px, 700px) scale(1); } 48% { -webkit-transform: translate(520px, 430px) scale(.74); } 85% { -webkit-transform: translate(262px, 262px) scale(.47); } 100% { -webkit-transform: translate(204px, 236px) scale(.42); } }
-@keyframes el-ball { 0%, 11% { transform: translate(700px, 700px) scale(1); } 48% { transform: translate(520px, 430px) scale(.74); } 85% { transform: translate(262px, 262px) scale(.47); } 100% { transform: translate(204px, 236px) scale(.42); } }
-@-webkit-keyframes el-dreh { from { -webkit-transform: rotate(0); } to { -webkit-transform: rotate(-420deg); } }
-@keyframes el-dreh { from { transform: rotate(0); } to { transform: rotate(-420deg); } }
-@-webkit-keyframes el-steht { 0%, 50% { opacity: 1; } 54%, 100% { opacity: 0; } }
-@keyframes el-steht { 0%, 50% { opacity: 1; } 54%, 100% { opacity: 0; } }
-@-webkit-keyframes el-fliegt { 0%, 49% { opacity: 0; -webkit-transform: translate(330px, 190px); } 53% { opacity: 1; } 85%, 100% { opacity: 1; -webkit-transform: none; } }
-@keyframes el-fliegt { 0%, 49% { opacity: 0; transform: translate(330px, 190px); } 53% { opacity: 1; } 85%, 100% { opacity: 1; transform: none; } }
-@-webkit-keyframes el-schatten { 0%, 11% { opacity: .5; } 30%, 100% { opacity: 0; } }
-@keyframes el-schatten { 0%, 11% { opacity: .5; } 30%, 100% { opacity: 0; } }
+/* Impulsfilm Elfmeter, 5,4 s: Fahrt über das Foto vom Schützen über den Ball zum Torwart. Grundzustand = ganzes Foto */
+.el-bild { -webkit-transform-origin: 0 0; transform-origin: 0 0; }
+.pr-film-an .el-bild { -webkit-animation: el-bild 5.4s ease-in-out both; animation: el-bild 5.4s ease-in-out both; }
+@-webkit-keyframes el-bild { 0%, 10% { -webkit-transform: translate(0, -226px) scale(2.2); } 38% { -webkit-transform: translate(-310px, -358px) scale(2.2); } 68%, 80% { -webkit-transform: translate(-625px, -622px) scale(2.2); } 100% { -webkit-transform: translate(0, 0) scale(1); } }
+@keyframes el-bild { 0%, 10% { transform: translate(0, -226px) scale(2.2); } 38% { transform: translate(-310px, -358px) scale(2.2); } 68%, 80% { transform: translate(-625px, -622px) scale(2.2); } 100% { transform: translate(0, 0) scale(1); } }
 .el-raster { display: grid; grid-template-columns: 820px minmax(0, 1fr); grid-gap: 36px; -webkit-align-items: center; align-items: center; }
 .el-uhr { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 92px; line-height: 1; color: var(--color-sonne); font-variant-numeric: tabular-nums; }
 .mythen { display: grid; grid-template-columns: minmax(0, 1fr) 500px; grid-gap: 14px 24px; -webkit-align-items: center; align-items: center; }
@@ -51,7 +35,7 @@ STIL = """<style>
 .stationen b { display: block; padding: 10px 12px 0; font-size: 22px; color: var(--color-ink); }
 .stationen span { display: block; padding: 0 12px 10px; }
 .ich-kann { margin: 0; padding-left: 34px; font-size: 25px; line-height: 1.6; }
-@media (prefers-reduced-motion: reduce) { .el-ball, .el-dreh, .el-steht, .el-fliegt, .el-schatten { -webkit-animation: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .el-bild { -webkit-animation: none !important; animation: none !important; } }
 </style>
 """
 
@@ -61,7 +45,7 @@ STRICHE = '<div class="pr-strich">' + "".join('<div class="pr-strich-feld"><butt
                                               for t in ("stimmt", "stimmt nicht", "weiß nicht")) + '</div>'
 G = R.GARDEN
 GEHIRN = R.koerper(box="300 30 330 190", alt="Gehirn im Kopf")
-STATIONEN = [(bild(G + "auge/modell.webp", 1920, 1080, "Modell eines Auges"), "1 Sinne", "Sinnesorgane, Reize"),
+STATIONEN = [(R.FOTOS.img("iris", "Iris und Pupille eines Auges, ganz nah"), "1 Sinne", "Sinnesorgane, Reize"),
              (bild(G + "nervenzelle/ganz.webp", 1920, 1080, "Modell einer Nervenzelle"), "2 Nervenzelle", "Bau, Mikroskopie, Synapse"),
              (R.koerper(box="0 780 904 520", alt="Nerven in Armen und Rumpf"), "3 Signalweg", "Reiz, Reaktion, Reflex"),
              (GEHIRN, "4 Gehirn", "Täuschungen, Lernen"),
@@ -74,7 +58,7 @@ PLACEMAT = R.grafik("0 0 420 300", "Placemat: vier Randfelder, eines für jede P
 
 FOLIEN = [
     titel(R.PHASE, "Unser Nerven&shy;system", "Auftakt der Reihe, Themenfeld 3.6",
-          '<figure class="pr-titel-foto">%s<figcaption>%s</figcaption></figure>' % (bild(G + "nervenzelle/ganz.webp", 1920, 1080, "Eine Nervenzelle mit violettem Zellkern und verzweigten Armen."), "Eigenes 3D-Modell einer Nervenzelle. Farben ausgedacht.")),
+          '<figure class="pr-titel-foto">%s<figcaption>%s</figcaption></figure>' % (bild(G + "nervenzelle/ganz.webp", 1920, 1080, "Eine Nervenzelle mit violettem Zellkern und verzweigten Armen."), R.MODELL_HINWEIS)),
 
     folie("Do Now", kopfzeile("Do Now", 3, "allein, still, ins Heft"), "Was kennst du schon?",
           '<div class="pr-bild-raster"><div>' + auftrag(1, "<b>Beschrifte</b> A, B und C in deinem Heft.") + wort(["Ge-hirn", "Rü-cken-mark", "Nerv"]) + R.VORLESEN +
@@ -83,8 +67,8 @@ FOLIEN = [
           '<figcaption>%s, Beschriftung ersetzt</figcaption></figure></div>' % R.FOTOS.nachweis("nervensystem").replace("Foto:", "Grafik:")),
 
     folie("Impuls", kopfzeile("Impuls", 2, "alle, erst still schauen"), "Elfmeter",
-          '<div class="el-raster"><div>' + TOR + '</div><div><p class="pr-tipp">Zeitlupe: 10-mal langsamer</p><p class="el-uhr"><span data-zaehler data-bis="0.4" data-stellen="2" data-dauer="4300">0,40</span> s</p>'
-          '<p class="pr-gross">Der Ball braucht etwa <b>0,4 Sekunden</b> bis ins Tor.</p><button type="button" class="knopf" data-film-neu>Noch einmal</button></div></div>', "pr-dunkel", "data-film"),
+          '<div class="el-raster"><div>' + TOR + '</div><div><p class="pr-tipp">Das Foto zeigt einen Augenblick. Die Uhr läuft 10-mal langsamer.</p><p class="el-uhr"><span data-zaehler data-bis="0.4" data-stellen="2" data-dauer="4300">0,40</span> s</p>'
+          '<p class="pr-gross">Der Ball braucht etwa <b>0,4 Sekunden</b> bis ins Tor.</p><button type="button" class="knopf" data-film-neu>Noch einmal</button><p class="pr-nachweis" style="margin-top:16px">' + R.FOTOS.nachweis("elfmeter") + '</p></div></div>', "pr-dunkel", "data-film"),
 
     fragenfeld(3, ["Was muss im Körper des Torwarts in dieser Zeit alles passieren?", "Was davon merkt er bewusst, was nicht?", "Was wollt ihr über euer Nervensystem herausfinden?"]),
 
@@ -108,7 +92,7 @@ FOLIEN = [
 
     folie("Transfer", kopfzeile("Transfer", 3, "Blitzlicht"), "Unter einer Sekunde",
           auftrag(1, "<b>Nenne</b> eine Situation aus deinem Alltag, in der dein Nervensystem in weniger als 1 Sekunde arbeitet.") + wort(["Sport", "Straße", "Spiel", "Küche"]) +
-          '<figure class="pr-foto" style="width:500px">' + bild(B + "herd.webp", 1100, 682, "Eine rot glühende Herdplatte.") + '<figcaption>Eigene 3D-Szene</figcaption></figure>'),
+          '<div style="width:500px">' + R.FOTOS.figur("herd", "Ein Herd mit runden Kochplatten. Am Schalter leuchtet eine rote Lampe.") + '</div>'),
 
     folie("Reflexion", kopfzeile("Reflexion", 4, "allein, Begleitbogen 5"), "Was kann ich schon?",
           '<p class="pr-leitfrage" data-leitfrage>Hier steht eure Frage aus dem Anfang der Stunde.</p>' + auftrag(1, "<b>Schätze</b> dich bei jedem Satz ein: ●○○ noch nicht, ●●○ teilweise, ●●● sicher.", klein=True) +

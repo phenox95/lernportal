@@ -10,20 +10,18 @@ from praes_garden import kopfzeile, auftrag, wort, fragenfeld, selbst, titel, fo
 
 B = "../../bilder/"
 
-B = "../../bilder/"
-
 BOGEN = '<g class="do-klang" style="fill:none;stroke:var(--color-sonne);stroke-width:7;stroke-linecap:round"><path d="M%s"/><path d="M%s"/></g>'
-DOSE = R.grafik("0 0 760 620", "Eigene 3D-Szene: Eine geschlossene Blechdose wackelt hin und her. Klang-Bögen zeigen: Darin klappert etwas.",
-                '<ellipse cx="380" cy="518" rx="150" ry="18" style="fill:#000;opacity:.35"/><g class="do-dose">' + R.svgbild(B + "dose.webp", 560, 616, 100, -10) + '</g>' +
-                BOGEN % ("596 230 q28 60 0 120 M640 196 q48 94 0 188", "164 230 q-28 60 0 120 M120 196 q-48 94 0 188"))
+DOSE = R.grafik("0 0 760 600", "Foto einer geschlossenen Blechdose. Das Bild wackelt hin und her. Klang-Bögen zeigen: Darin klappert etwas.",
+                '<g class="do-dose">' + R.svgbild(B + "dose.webp", 560, 525, 100, 40) + '</g>' +
+                BOGEN % ("690 210 q26 80 0 160 M726 170 q46 120 0 240", "70 210 q-26 80 0 160 M34 170 q-46 120 0 240"))
 
 STIL = """<style>
 /* Impulsfilm Dose, 3,6 s: wackelt dreimal, dazu Klang-Bögen. Grundzustand = ruhige Dose mit Bögen */
 .do-dose { -webkit-transform-origin: 380px 520px; transform-origin: 380px 520px; }
 .pr-film-an .do-dose { -webkit-animation: do-wackeln 3.6s ease-in-out both; animation: do-wackeln 3.6s ease-in-out both; }
 .pr-film-an .do-klang { -webkit-animation: do-klang 3.6s linear both; animation: do-klang 3.6s linear both; }
-@-webkit-keyframes do-wackeln { 0%, 8%, 30%, 38%, 60%, 68%, 90%, 100% { -webkit-transform: none; } 11%, 41%, 71% { -webkit-transform: rotate(-7deg); } 15%, 45%, 75% { -webkit-transform: rotate(7deg); } 19%, 49%, 79% { -webkit-transform: rotate(-5deg); } 23%, 53%, 83% { -webkit-transform: rotate(4deg); } }
-@keyframes do-wackeln { 0%, 8%, 30%, 38%, 60%, 68%, 90%, 100% { transform: none; } 11%, 41%, 71% { transform: rotate(-7deg); } 15%, 45%, 75% { transform: rotate(7deg); } 19%, 49%, 79% { transform: rotate(-5deg); } 23%, 53%, 83% { transform: rotate(4deg); } }
+@-webkit-keyframes do-wackeln { 0%, 8%, 30%, 38%, 60%, 68%, 90%, 100% { -webkit-transform: none; } 11%, 41%, 71% { -webkit-transform: rotate(-2.5deg); } 15%, 45%, 75% { -webkit-transform: rotate(2.5deg); } 19%, 49%, 79% { -webkit-transform: rotate(-2deg); } 23%, 53%, 83% { -webkit-transform: rotate(1.5deg); } }
+@keyframes do-wackeln { 0%, 8%, 30%, 38%, 60%, 68%, 90%, 100% { transform: none; } 11%, 41%, 71% { transform: rotate(-2.5deg); } 15%, 45%, 75% { transform: rotate(2.5deg); } 19%, 49%, 79% { transform: rotate(-2deg); } 23%, 53%, 83% { transform: rotate(1.5deg); } }
 @-webkit-keyframes do-klang { 0%, 8% { opacity: 0; } 12%, 24% { opacity: 1; } 30%, 38% { opacity: 0; } 42%, 54% { opacity: 1; } 60%, 68% { opacity: 0; } 72%, 100% { opacity: 1; } }
 @keyframes do-klang { 0%, 8% { opacity: 0; } 12%, 24% { opacity: 1; } 30%, 38% { opacity: 0; } 42%, 54% { opacity: 1; } 60%, 68% { opacity: 0; } 72%, 100% { opacity: 1; } }
 .do-raster { display: grid; grid-template-columns: 560px minmax(0, 1fr); grid-gap: 56px; -webkit-align-items: center; align-items: center; }
@@ -99,7 +97,7 @@ FOLIEN = [
           loesung("Reiz → Sinnesorgan → Nerv → Gehirn → Nerv → Muskel → Reaktion")),
 
     folie("Impuls", kopfzeile("Impuls", 3, "eine Person probiert, alle beobachten still"), "Was ist in der Dose?",
-          '<div class="do-raster"><div>' + DOSE + '</div><div><p class="pr-gross">Eine Person trägt eine Augenbinde. Sie bekommt eine geschlossene Dose.</p><p class="pr-gross pr-sonne"><b>„Finde heraus, was drin ist.“</b></p></div></div>', "pr-dunkel", "data-film"),
+          '<div class="do-raster"><div>' + DOSE + '<p class="pr-nachweis">' + R.FOTOS.nachweis("dose") + '</p></div><div><p class="pr-gross">Eine Person trägt eine Augenbinde. Sie bekommt eine geschlossene Dose.</p><p class="pr-gross pr-sonne"><b>„Finde heraus, was drin ist.“</b></p></div></div>', "pr-dunkel", "data-film"),
 
     fragenfeld(2, ["Wie hat sie es herausgefunden, ohne zu sehen?", "Was genau hat ihre Nase aufgenommen, was ihr Ohr?", "Was wollt ihr über unsere Sinne herausfinden?"]),
 

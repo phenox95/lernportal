@@ -9,19 +9,25 @@ from praes_garden import kopfzeile, auftrag, wort, fragenfeld, selbst, titel, fo
 
 B = "../../bilder/"
 
-HERD = R.grafik("0 0 1100 682", "Eigene 3D-Szene: Eine Hand zuckt von einer rot glühenden Herdplatte hoch.",
-                R.svgbild(B + "herd.webp", 1100, 682) + '<g class="hd-hand">' + R.svgbild(B + "hand-flach.webp", 1100, 682) + '</g>'
-                '<g class="hd-aua"><path d="M905 70 l26 44 46 -24 -8 52 54 6 -38 38 38 38 -54 6 8 52 -46 -24 -26 44 -26 -44 -46 24 8 -52 -54 -6 38 -38 -38 -38 54 -6 -8 -52 46 24Z" style="fill:#E8A317"/><text x="905" y="198" text-anchor="middle" class="fett" style="font-size:38px">Aua!</text></g>')
+HERD = R.grafik("0 0 964 660", "Foto: ein Herd mit runden Kochplatten. Am Schalter leuchtet die rote Lampe, die Platte ist an.",
+                '<defs><radialGradient id="hd-rot"><stop offset="0" stop-color="#ff5a1f" stop-opacity=".62"/><stop offset=".72" stop-color="#ff3a10" stop-opacity=".4"/><stop offset="1" stop-color="#ff3a10" stop-opacity="0"/></radialGradient></defs>'
+                '<g class="hd-bild">' + R.svgbild(B + "herd.webp", 964, 660) + '<ellipse class="hd-glut" cx="262" cy="168" rx="246" ry="54" style="fill:url(#hd-rot)"/></g>')
 
 STIL = """<style>
-/* Film Herdplatte, 5 s: Hand sinkt auf die Platte, zuckt hoch, erst danach kommt der Schmerz. Grundzustand = Hand oben, Schmerz */
-.hd-hand { -webkit-transform: translate(60px, -150px); transform: translate(60px, -150px); }
-.pr-film-an .hd-hand { -webkit-animation: hd-hand 5s both; animation: hd-hand 5s both; }
-.pr-film-an .hd-aua { -webkit-animation: hd-aua 5s both; animation: hd-aua 5s both; }
-@-webkit-keyframes hd-hand { 0%, 8% { -webkit-transform: translate(60px, -150px); } 40%, 46% { -webkit-transform: none; } 51%, 100% { -webkit-transform: translate(60px, -150px); } }
-@keyframes hd-hand { 0%, 8% { transform: translate(60px, -150px); } 40%, 46% { transform: none; } 51%, 100% { transform: translate(60px, -150px); } }
-@-webkit-keyframes hd-aua { 0%, 74% { opacity: 0; } 80%, 100% { opacity: 1; } }
-@keyframes hd-aua { 0%, 74% { opacity: 0; } 80%, 100% { opacity: 1; } }
+/* Film Herdplatte, 7 s: Lampe am Schalter, Fahrt zur Platte, sie glüht; Text: Hand zuckt, erst danach der Schmerz. Grundzustand = Endbild */
+.hd-bild { -webkit-transform-origin: 0 0; transform-origin: 0 0; }
+.pr-film-an .hd-bild { -webkit-animation: hd-bild 7s ease-in-out both; animation: hd-bild 7s ease-in-out both; }
+.pr-film-an .hd-glut { -webkit-animation: hd-glut 7s both; animation: hd-glut 7s both; }
+.pr-film-an .hd-t1 { -webkit-animation: hd-t1 7s both; animation: hd-t1 7s both; }
+.pr-film-an .hd-t2 { -webkit-animation: hd-t2 7s both; animation: hd-t2 7s both; }
+@-webkit-keyframes hd-bild { 0%, 14% { -webkit-transform: translate(-120px, -910px) scale(2.8); } 44%, 58% { -webkit-transform: translate(-60px, -40px) scale(1.7); } 100% { -webkit-transform: translate(0, 0) scale(1); } }
+@keyframes hd-bild { 0%, 14% { transform: translate(-120px, -910px) scale(2.8); } 44%, 58% { transform: translate(-60px, -40px) scale(1.7); } 100% { transform: translate(0, 0) scale(1); } }
+@-webkit-keyframes hd-glut { 0%, 18% { opacity: 0; } 46%, 100% { opacity: 1; } }
+@keyframes hd-glut { 0%, 18% { opacity: 0; } 46%, 100% { opacity: 1; } }
+@-webkit-keyframes hd-t1 { 0%, 48% { opacity: 0; } 52%, 100% { opacity: 1; } }
+@keyframes hd-t1 { 0%, 48% { opacity: 0; } 52%, 100% { opacity: 1; } }
+@-webkit-keyframes hd-t2 { 0%, 78% { opacity: 0; } 84%, 100% { opacity: 1; } }
+@keyframes hd-t2 { 0%, 78% { opacity: 0; } 84%, 100% { opacity: 1; } }
 .hd-raster { display: grid; grid-template-columns: 760px minmax(0, 1fr); grid-gap: 36px; -webkit-align-items: center; align-items: center; }
 .sw-raster { display: grid; grid-template-columns: 286px minmax(0, 1fr); grid-gap: 32px; }
 .sw-raster .pr-tab td { padding: 6px 12px; }
@@ -30,7 +36,7 @@ STIL = """<style>
 .sw-zurueck { stroke: #C2331C; }
 .sw-hoch { stroke: #6B4A9E; stroke-dasharray: 4 24; }
 .sw-farbe { display: inline-block; width: 26px; height: 9px; margin-right: 8px; vertical-align: middle; }
-@media (prefers-reduced-motion: reduce) { .hd-hand, .hd-aua { -webkit-animation: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .hd-bild, .hd-glut, .hd-t1, .hd-t2 { -webkit-animation: none !important; animation: none !important; } }
 </style>
 """
 
@@ -51,8 +57,8 @@ FOLIEN = [
           bild(R.GARDEN + "synapse/modell.webp", 1920, 1080, "Modell einer Synapse: Endknöpfchen mit Bläschen, Spalt und nächste Zelle mit Rezeptoren.") + '<figcaption>Eigenes 3D-Modell einer Synapse</figcaption></figure></div>'),
 
     folie("Impuls", kopfzeile("Impuls", 3, "alle, erst still schauen"), "Die heiße Herdplatte",
-          '<div class="hd-raster"><div>' + HERD + '</div><div><p class="pr-gross" style="font-size:29px">Lena kocht Nudeln. Sie fasst aus Versehen auf die heiße Herdplatte.</p><p class="pr-gross" style="font-size:29px">Ihre Hand zuckt <b>sofort</b> zurück.</p>'
-          '<p class="pr-gross pr-sonne" style="font-size:29px"><b>Erst danach spürt sie den Schmerz.</b></p><button type="button" class="knopf" data-film-neu>Noch einmal</button></div></div>', "pr-dunkel", "data-film"),
+          '<div class="hd-raster"><div>' + HERD + '</div><div><p class="pr-gross" style="font-size:29px">Lena kocht Nudeln. Sie fasst aus Versehen auf die heiße Herdplatte.</p><p class="pr-gross hd-t1" style="font-size:29px">Ihre Hand zuckt <b>sofort</b> zurück.</p>'
+          '<p class="pr-gross pr-sonne hd-t2" style="font-size:29px"><b>Erst danach spürt sie den Schmerz.</b></p><button type="button" class="knopf" data-film-neu>Noch einmal</button><p class="pr-nachweis" style="position:static;margin-top:14px">' + R.FOTOS.nachweis("herd") + ', Glut ergänzt</p></div></div>', "pr-dunkel", "data-film"),
 
     fragenfeld(2, ["Was überrascht euch?", "Was passiert zuerst, was danach?", "Welche Frage stellt sich euch?"]),
 

@@ -49,7 +49,9 @@ class Bilder:
         urheber = d["urheber"].replace(" (Diskussion)", "")
         if kurz:
             return "%s, %s" % (urheber, lizenz)
-        return 'Foto: %s, %s, <a href="%s" rel="noopener">Wikimedia Commons</a>' % (e(urheber), e(lizenz), e(d["seite"]))
+        ort = "Flickr" if "flickr.com" in d["seite"] else "H01" if "h01-release" in d["seite"] else "Wikimedia Commons"
+        return 'Foto: %s, %s, <a href="%s" rel="noopener">%s</a>%s' % (
+            e(urheber), e(lizenz), e(d["seite"]), ort, (", " + e(d["bearbeitet"])) if d.get("bearbeitet") else "")
 
     def src(self, name):
         return "%s/%s.webp" % (self.ordner, name)

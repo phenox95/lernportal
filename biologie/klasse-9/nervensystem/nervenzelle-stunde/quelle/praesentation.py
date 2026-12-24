@@ -34,7 +34,7 @@ STIL = """<style>
 </style>
 """
 
-TEILE = [("Dendriten", "kurz, stark verzweigt", "nehmen Signale von anderen Zellen auf", (250, 190, 425, 185)), ("Zellkörper", "rund, mit Zellkern", "sammelt die Signale, hält die Zelle am Leben", (190, 850, 350, 590)),
+TEILE = [("Dendriten", "kurz, stark verzweigt", "nehmen Signale von anderen Zellen auf", (410, 170, 302, 280)), ("Zellkörper", "rund, mit Zellkern", "sammelt die Signale, hält die Zelle am Leben", (190, 850, 350, 590)),
          ("Axon", "lang und dünn, bis über 1 m", "leitet das Signal über weite Strecken", (690, 800, 632, 566)), ("Myelin&shy;scheide", "Hülle um das Axon", "isoliert das Axon, das Signal läuft schneller", (980, 300, 960, 530)),
          ("End&shy;knöpfchen", "verdickte Enden", "geben das Signal an die nächste Zelle weiter", (1680, 860, 1800, 590))]
 MODELL = R.grafik("0 80 1920 860", R.ZELLE_ALT, R.ZELLE + "".join('<g class="pr-s" data-s="%d">%s</g>' % (i + 1, R.nummer(x, y, i + 1, zx, zy, 50)) for i, (a, b, c, (x, y, zx, zy)) in enumerate(TEILE)) +

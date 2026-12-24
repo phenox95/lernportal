@@ -58,8 +58,8 @@ FOLIEN = [
           auftrag(2, "<b>Beschreibe</b> das Bild auf der Netzhaut mit zwei Merkmalen.") + R.VORLESEN + loesung("1 Hornhaut → Pupille → Linse → Glaskörper → Netzhaut. 2 klein und auf dem Kopf.")),
 
     folie("Impuls", kopfzeile("Impuls", 3, "alle, erst still schauen"), "So sieht Mia ohne Brille",
-          '<div class="ku-raster"><div class="ku-klasse">' + bild(B + "klasse.webp", 1400, 868, "Blick aus der letzten Reihe: Das Buch auf dem Tisch ist scharf. Die Tafel vorn ist so unscharf, dass man nichts lesen kann.") +
-          '</div><div><p class="pr-gross" style="font-size:30px">Mia sitzt in der letzten Reihe.</p><p class="pr-gross pr-sonne" style="font-size:30px">Ihr Handy und ihr Buch liest sie ohne Probleme. <b>Ganz scharf.</b></p><p class="pr-tipp">Eigene 3D-Szene</p></div></div>', "pr-dunkel"),
+          '<div class="ku-raster"><div class="ku-klasse">' + R.FOTOS.img("klasse", "Blick aus der letzten Reihe: Das Buch auf dem Tisch ist scharf. Die Tafel vorn ist so unscharf, dass man nichts lesen kann.") +
+          '</div><div><p class="pr-gross" style="font-size:30px">Mia sitzt in der letzten Reihe.</p><p class="pr-gross pr-sonne" style="font-size:30px">Ihr Handy und ihr Buch liest sie ohne Probleme. <b>Ganz scharf.</b></p><p class="pr-nachweis" style="position:static;margin-top:14px">' + R.FOTOS.nachweis("klasse") + '</p></div></div>', "pr-dunkel"),
 
     fragenfeld(2, ["Was fällt euch auf?", "Was ist bei Mia anders als bei anderen?", "Welche Frage stellt sich euch?"]),
 

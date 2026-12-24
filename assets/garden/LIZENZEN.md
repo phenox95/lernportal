@@ -85,6 +85,6 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 
 ## Präsentationen Nervensystem (`biologie/klasse-9/nervensystem/`, 24.12.2026)
 
-- `bilder/nervenzelle/` (`ganz`, `nah`, `krank`, `faser`): eigenes Computermodell, mit Blender gerendert (`tools/nervenzelle-modell/modell.py`). Studiolicht: `studio_small_09` von Poly Haven, CC0.
-- Im Ordner `biologie/klasse-9/nervensystem/bilder/` eigene 3D-Szenen (`tools/nervensystem-szenen/szenen.py`, gleiches Licht): Tor, Torwart, Ball, Hand, Herd, Dose, Kamera, Klassenraum, Domino.
+- `bilder/nervenzelle/` (`ganz`, `nah`, `krank`, `faser`): eigenes Computermodell, mit Blender gerendert (`tools/nervenzelle-modell/`). Zellkörper und Dendriten in `ganz` sind Messdaten einer echten menschlichen Nervenzelle: H01, Harvard University und Google, CC BY 4.0, Zelle 1304599410, bearbeitet. Axon, Hülle und Endknöpfchen nachgebaut. Studiolicht: `studio_small_09` von Poly Haven, CC0.
+- Im Ordner `biologie/klasse-9/nervensystem/bilder/`: Fotos von Flickr (CC BY 2.0, über Open Images), aufbereitet mit `tools/nervensystem-bilder/`: Elfmeter, Hand, Herd, Dose, Kamera, Klassenraum, Domino, Auge, Iris. `synapse-em` und `nervenfasern-em`: Elektronenmikroskop, H01, Harvard University und Google, CC BY 4.0, Ausschnitt und Kontrast bearbeitet. `lineal`: eigene Zeichnung mit Holzoberfläche `ash_veneer` von Poly Haven, CC0.
 - Fotos und Grafiken von Wikimedia Commons im selben Ordner, verkleinert. Urheber, Lizenz und Adresse je Bild: `biologie/klasse-9/nervensystem/quelle/bilder.json`. `nervensystem.webp` (OpenStax, CC BY 4.0): Beschriftung entfernt, gespiegelt.

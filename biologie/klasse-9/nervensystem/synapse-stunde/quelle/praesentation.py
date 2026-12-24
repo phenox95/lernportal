@@ -11,15 +11,24 @@ B = "../../bilder/"
 G = R.GARDEN
 
 # Film: Fahrt vom Endknöpfchen der ganzen Zelle hinein in den Spalt
-SPALT = R.grafik("0 0 1920 1080", "Eigenes 3D-Modell: links ein aufgeschnittenes Endknöpfchen mit Bläschen, rechts die nächste Zelle. Dazwischen ist ein schmaler Spalt.",
-                 '<g class="sy-zelle">' + R.svgbild(G + "nervenzelle/ganz.webp", 1920, 1080) + '</g><g class="sy-nah">' + R.svgbild(G + "synapse/modell.webp", 1920, 1080) + '</g>')
+def schild(x, y, text, zx, zy, breit):
+    return ('<path d="M%d %d L%d %d" style="stroke:#F5B62E;stroke-width:9;fill:none"/><circle cx="%d" cy="%d" r="15" style="fill:#F5B62E"/><rect x="%d" y="%d" width="%d" height="92" rx="12" style="fill:#0E1E17"/>'
+            '<text class="hell fett" x="%d" y="%d" text-anchor="middle" style="font-size:60px">%s</text>' % (x, y, zx, zy, zx, zy, x - breit // 2, y - 46, breit, x, y + 20, text))
+
+
+SPALT = R.grafik("0 0 1920 1080", "Aufnahme im Elektronenmikroskop: rechts ein Endknöpfchen mit vielen kleinen Bläschen, links daneben die nächste Zelle. Dazwischen ist ein schmaler Spalt.",
+                 '<g class="sy-zelle">' + R.svgbild(G + "nervenzelle/ganz.webp", 1920, 1080) + '</g><g class="sy-nah">' + R.svgbild(B + "synapse-em.webp", 1920, 1440, 0, -250) +
+                 '<g class="sy-namen">' + schild(1560, 120, "Endknöpfchen", 1530, 330, 470) + schild(420, 960, "nächste Zelle", 1010, 740, 450) + schild(1000, 120, "Spalt", 1190, 610, 230) + '</g></g>')
 
 STIL = """<style>
-/* Film Spalt, 5 s: erst die ganze Zelle, dann Fahrt zum Endknöpfchen, dann der Spalt. Grundzustand = Spalt */
+/* Film Spalt, 6,5 s: erst die ganze Zelle, dann Fahrt zum Endknöpfchen, dann die Aufnahme im Elektronenmikroskop. Grundzustand = Spalt */
 .sy-zelle { opacity: 0; -webkit-transform-origin: 1800px 575px; transform-origin: 1800px 575px; }
-.sy-nah { -webkit-transform-origin: 1360px 540px; transform-origin: 1360px 540px; }
-.pr-film-an .sy-zelle { -webkit-animation: sy-zelle 5s ease-in both; animation: sy-zelle 5s ease-in both; }
-.pr-film-an .sy-nah { -webkit-animation: sy-nah 5s ease-out both; animation: sy-nah 5s ease-out both; }
+.sy-nah { -webkit-transform-origin: 1190px 600px; transform-origin: 1190px 600px; }
+.pr-film-an .sy-namen { -webkit-animation: sy-namen 6.5s both; animation: sy-namen 6.5s both; }
+@-webkit-keyframes sy-namen { 0%, 88% { opacity: 0; } 97%, 100% { opacity: 1; } }
+@keyframes sy-namen { 0%, 88% { opacity: 0; } 97%, 100% { opacity: 1; } }
+.pr-film-an .sy-zelle { -webkit-animation: sy-zelle 6.5s ease-in both; animation: sy-zelle 6.5s ease-in both; }
+.pr-film-an .sy-nah { -webkit-animation: sy-nah 6.5s ease-out both; animation: sy-nah 6.5s ease-out both; }
 @-webkit-keyframes sy-zelle { 0%, 20% { opacity: 1; -webkit-transform: none; } 56% { opacity: 1; } 62%, 100% { opacity: 0; -webkit-transform: scale(7); } }
 @keyframes sy-zelle { 0%, 20% { opacity: 1; transform: none; } 56% { opacity: 1; } 62%, 100% { opacity: 0; transform: scale(7); } }
 @-webkit-keyframes sy-nah { 0%, 52% { opacity: 0; -webkit-transform: scale(.6); } 60% { opacity: 1; } 100% { opacity: 1; -webkit-transform: none; } }
@@ -30,7 +39,7 @@ STIL = """<style>
 .sy-liste li { position: relative; padding: 9px 0 9px 46px !important; border-bottom: 2px solid var(--color-rule); }
 .sy-liste li b { position: absolute; left: 0; top: 7px; width: 32px; height: 32px; border-radius: 50%; background: var(--color-ink); color: #fff; font-size: 19px; line-height: 32px; text-align: center; }
 .sy-pfeil { fill: none; stroke: #A8452E; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
-@media (prefers-reduced-motion: reduce) { .sy-zelle, .sy-nah { -webkit-animation: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .sy-zelle, .sy-nah, .sy-namen { -webkit-animation: none !important; animation: none !important; } }
 </style>
 """
 
@@ -55,7 +64,7 @@ SCHEMA = R.grafik("150 40 1450 850", "Schnitt durch eine Synapse. Nacheinander e
 SCHRITTE = ["Ein elektrisches Signal kommt am Endknöpfchen an.", "Bläschen verschmelzen mit der Membran.", "Transmitter wandern durch den Spalt.", "Transmitter docken an Rezeptoren an.", "In der nächsten Zelle entsteht ein neues Signal.", "Transporter holen die Transmitter zurück."]
 
 FOLIEN = [
-    titel(R.PHASE, "Die Synapse", "Themenfeld 3.6, Nr. 8, Teil 1", '<figure class="pr-titel-foto">%s<figcaption>Eigenes 3D-Modell einer Synapse, Farben ausgedacht</figcaption></figure>' % bild(G + "synapse/modell.webp", 1920, 1080, "Aufgeschnittenes Endknöpfchen mit Bläschen, daneben die nächste Zelle.")),
+    titel(R.PHASE, "Die Synapse", "Themenfeld 3.6, Nr. 8, Teil 1", R.FOTOS.figur("synapse-em", "Schwarz-weiße Aufnahme: ein großes, rundes Zellende mit vielen kleinen Bläschen, daneben andere Zellen.", "Menschliches Gehirn im Elektronenmikroskop, sehr stark vergrößert.", "pr-titel-foto")),
 
     folie("Do Now", kopfzeile("Do Now", 3, "allein, still, ins Heft"), "Myelinscheide und Schnürring",
           auftrag(1, "<b>Erkläre</b>, warum ein Signal im Axon mit Myelinscheide schneller ist als ohne.") + wort(["My-e-lin-schei-de", "Schnür-ring", "sprin-gen"]) + R.VORLESEN +
@@ -63,7 +72,7 @@ FOLIEN = [
 
     folie("Impuls", kopfzeile("Impuls", 3, "alle, erst still schauen"), "Eine Lücke",
           '<div class="sy-raster"><div>' + SPALT + '</div><div><p class="pr-gross" style="font-size:28px">Im Elektronenmikroskop sieht man: Das Endknöpfchen berührt die nächste Zelle nicht.</p><p class="pr-gross" style="font-size:28px">Der Spalt ist rund 2.000-mal dünner als ein Haar.</p>'
-          '<p class="pr-gross pr-sonne"><b>Trotzdem kommt das Signal an.</b></p><button type="button" class="knopf" data-film-neu>Noch einmal</button></div></div>', "pr-dunkel", "data-film"),
+          '<p class="pr-gross pr-sonne"><b>Trotzdem kommt das Signal an.</b></p><button type="button" class="knopf" data-film-neu>Noch einmal</button><p class="pr-nachweis" style="margin-top:14px">' + R.FOTOS.nachweis("synapse-em") + '</p></div></div>', "pr-dunkel", "data-film"),
 
     fragenfeld(2, ["Was überrascht euch?", "Was wisst ihr schon über das Endknöpfchen?", "Welche Frage stellt sich euch?"]),
 

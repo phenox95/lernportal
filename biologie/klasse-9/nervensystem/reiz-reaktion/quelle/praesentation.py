@@ -10,36 +10,46 @@ from praes_garden import kopfzeile, auftrag, wort, fragenfeld, selbst, titel, fo
 B = "../../bilder/"
 G = R.GARDEN
 
-# Lineal: 30 cm, 27,8 Einheiten je cm wie im Bild der Hand (1000 breit). Gefangen bei 18 cm: Daumen auf y 540.
-CM, X, DAUMEN = 27.8, 262, 540
-unten = DAUMEN + 18 * CM
-striche = "".join('<path d="M%d %.1f h%d"/>' % (X, unten - c * CM / 2, 34 if c % 10 == 0 else 26 if c % 2 == 0 else 16) for c in range(61))
-LINEAL = ('<g class="li-fall"><rect x="%d" y="%.1f" width="84" height="%.1f" rx="5" style="fill:#F0C96E;stroke:#8A5F1C;stroke-width:3"/>'
-          '<path d="M%d %.1f v%.1f M%d %.1f v%.1f M%d %.1f v%.1f" style="fill:none;stroke:#D9AC4C;stroke-width:3"/>'
-          '<g style="fill:none;stroke:#3b2508;stroke-width:2.2">%s</g>%s</g>'
-          % (X, unten - 30.4 * CM, 30.8 * CM, X + 50, unten - 30 * CM, 30 * CM, X + 62, unten - 30 * CM, 30 * CM, X + 74, unten - 30 * CM, 30 * CM, striche,
-             "".join('<text x="%d" y="%.1f" class="fett" style="font-size:25px">%d</text>' % (X + 40, unten - c * CM + 9, c) for c in range(0, 31, 5))))
-HAND = R.grafik("60 90 940 800", "Eigene 3D-Szene in Zeitlupe: Ein Lineal fällt senkrecht zwischen Daumen und Fingern einer Hand. Die Hand greift zu und hält es bei 18 Zentimetern fest.",
-                R.svgbild(B + "hand.webp", 1000, 620, 0, 262) + LINEAL + '<g class="li-daumen">' + R.svgbild(B + "daumen.webp", 1000, 620, 0, 262) + '</g>'
-                '<g class="li-marke"><path d="M170 372 L%d %d" class="strich-hell"/><text x="66" y="356" class="hell fett" style="font-size:44px">18 cm</text></g>' % (X - 2, DAUMEN), stil="max-height:560px")
+# Foto einer Hand (freigestellt, 3 Bilder vom Öffnen bis zum Greifen) und ein Lineal mit 36 Einheiten je cm. Gefangen bei 18 cm: Daumen auf y 270
+LINEAL = '<g class="li-fall">%s</g>' % R.svgbild(B + "lineal.webp", 88, 1094, 338, -169)
+SCHATTEN = '<defs><linearGradient id="li-sch"><stop offset="0" stop-color="#1e0c08" stop-opacity=".5"/><stop offset="1" stop-color="#1e0c08" stop-opacity="0"/></linearGradient></defs><g class="li-fall"><rect x="426" y="-160" width="24" height="1080" fill="url(#li-sch)"/></g>'
+
+
+def hand(i):
+    return R.svgbild(B + "hand-%d.webp" % i, 700, 970, 150, 100), R.svgbild(B + "daumen-%d.webp" % i, 300, 500, 150, 200)
+
+
+def lagen(teil):
+    return "".join('<g class="li-h%d">%s</g>' % (i, hand(i)[teil]) for i in range(3))
+
+
+HAND = R.grafik("110 -130 780 1190", "Zeitlupe: Ein Lineal fällt senkrecht zwischen Daumen und Zeigefinger einer Hand. Die Hand greift zu und hält es bei 18 Zentimetern fest.",
+                lagen(0) + SCHATTEN + LINEAL + lagen(1) +
+                '<g class="li-marke"><path d="M196 268 H334" class="strich-hell"/><text x="120" y="244" class="hell fett" style="font-size:58px">18 cm</text></g>', stil="max-height:490px")
 
 STIL = """<style>
 /* Film Lineal, 3,2 s: Grundzustand = gefangen */
-.li-daumen { -webkit-transform-origin: 590px 575px; transform-origin: 590px 575px; }
+.li-h0, .li-h1 { opacity: 0; }
 .pr-film-an .li-fall { -webkit-animation: li-fall 3.2s both; animation: li-fall 3.2s both; }
-.pr-film-an .li-daumen { -webkit-animation: li-daumen 3.2s both; animation: li-daumen 3.2s both; }
+.pr-film-an .li-h0 { -webkit-animation: li-h0 3.2s both; animation: li-h0 3.2s both; }
+.pr-film-an .li-h1 { -webkit-animation: li-h1 3.2s both; animation: li-h1 3.2s both; }
+.pr-film-an .li-h2 { -webkit-animation: li-h2 3.2s both; animation: li-h2 3.2s both; }
 .pr-film-an .li-marke, .pr-film-an .li-text { -webkit-animation: li-auf 3.2s both; animation: li-auf 3.2s both; }
-@-webkit-keyframes li-fall { 0%, 15% { -webkit-transform: translateY(-500px); -webkit-animation-timing-function: cubic-bezier(.33, 0, .67, .33); } 75%, 100% { -webkit-transform: none; } }
-@keyframes li-fall { 0%, 15% { transform: translateY(-500px); animation-timing-function: cubic-bezier(.33, 0, .67, .33); } 75%, 100% { transform: none; } }
-@-webkit-keyframes li-daumen { 0%, 66% { -webkit-transform: rotate(24deg); } 75%, 100% { -webkit-transform: none; } }
-@keyframes li-daumen { 0%, 66% { transform: rotate(24deg); } 75%, 100% { transform: none; } }
+@-webkit-keyframes li-fall { 0%, 15% { -webkit-transform: translateY(-660px); -webkit-animation-timing-function: cubic-bezier(.33, 0, .67, .33); } 75%, 100% { -webkit-transform: none; } }
+@keyframes li-fall { 0%, 15% { transform: translateY(-660px); animation-timing-function: cubic-bezier(.33, 0, .67, .33); } 75%, 100% { transform: none; } }
+@-webkit-keyframes li-h0 { 0%, 69% { opacity: 1; } 69.1%, 100% { opacity: 0; } }
+@keyframes li-h0 { 0%, 69% { opacity: 1; } 69.1%, 100% { opacity: 0; } }
+@-webkit-keyframes li-h1 { 0%, 69% { opacity: 0; } 69.1%, 73% { opacity: 1; } 73.1%, 100% { opacity: 0; } }
+@keyframes li-h1 { 0%, 69% { opacity: 0; } 69.1%, 73% { opacity: 1; } 73.1%, 100% { opacity: 0; } }
+@-webkit-keyframes li-h2 { 0%, 73% { opacity: 0; } 73.1%, 100% { opacity: 1; } }
+@keyframes li-h2 { 0%, 73% { opacity: 0; } 73.1%, 100% { opacity: 1; } }
 @-webkit-keyframes li-auf { 0%, 76% { opacity: 0; } 86%, 100% { opacity: 1; } }
 @keyframes li-auf { 0%, 76% { opacity: 0; } 86%, 100% { opacity: 1; } }
-.li-raster { display: grid; grid-template-columns: 640px minmax(0, 1fr); grid-gap: 48px; -webkit-align-items: center; align-items: center; }
+.li-raster { display: grid; grid-template-columns: 330px minmax(0, 1fr); grid-gap: 64px; -webkit-align-items: center; align-items: center; }
 .drei-auftraege { display: grid; grid-template-columns: 1fr 1fr 1.3fr; grid-gap: 24px; }
 .drei-auftraege .pr-auftrag { font-size: 22px; margin-bottom: 10px; }
 .reiz-tab td, .reiz-tab th { padding: 9px 14px; }
-@media (prefers-reduced-motion: reduce) { .li-fall, .li-daumen, .li-marke, .li-text { -webkit-animation: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .li-fall, .li-h0, .li-h1, .li-h2, .li-marke, .li-text { -webkit-animation: none !important; animation: none !important; } }
 </style>
 """
 
@@ -49,13 +59,13 @@ def ausschnitt(box, alt, mehr=""):
 
 
 WEG = 'style="fill:none;stroke:#A8452E;stroke-width:14;stroke-linecap:round;stroke-linejoin:round"'
-KETTE = [("Reiz", "Das Lineal fällt.", R.grafik("200 330 300 200", "Lineal", LINEAL.replace("li-fall", "")), ""),
+KETTE = [("Reiz", "Das Lineal fällt.", R.grafik("232 180 300 200", "Lineal", LINEAL.replace("li-fall", "")), ""),
          ("Sinnes&shy;organ", "Das Auge sieht die Bewegung.", bild(G + "auge/modell.webp", 1920, 1080, "Modell eines Auges"), ""),
          ("Nerv", "Er leitet das Signal zum Gehirn.", bild(G + "nervenzelle/nah.webp", 1600, 700, "Faser eines Nervs mit heller Hülle"), ""),
          ("Gehirn", "Es verarbeitet das Signal und entscheidet.", ausschnitt("310 30 310 210", "Gehirn im Kopf"), "zns"),
          ("Nerv", "Er leitet das Signal zum Muskel.", ausschnitt("70 560 330 560", "Nerven im Arm"), ""),
          ("Muskel", "Die Muskeln der Hand ziehen sich zusammen.", ausschnitt("0 1080 220 290", "Nerven in der Hand"), ""),
-         ("Reaktion", "Die Hand greift zu.", R.grafik("120 420 460 260", "Die Hand hält das Lineal", R.svgbild(B + "hand.webp", 1000, 620, 0, 262) + LINEAL.replace("li-fall", "") + R.svgbild(B + "daumen.webp", 1000, 620, 0, 262)), "")]
+         ("Reaktion", "Die Hand greift zu.", R.grafik("170 170 480 320", "Die Hand hält das Lineal", hand(2)[0] + LINEAL.replace("li-fall", "") + hand(2)[1]), "")]
 
 AUTO = """<svg class="rg-bild rw-bild" viewBox="0 0 640 150" role="img" aria-label="Straße von oben mit Meter-Skala von 0 bis 30 Metern, Zebrastreifen bei 12 Metern.">
 <defs><linearGradient id="rw-asphalt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c6260"/><stop offset=".5" stop-color="#6d7371"/><stop offset="1" stop-color="#5c6260"/></linearGradient></defs>
@@ -101,11 +111,11 @@ KEY = 'data-key="lp-reiz-reaktion-klasse"'
 
 FOLIEN = [
     titel(R.PHASE, "Reiz und Reaktion", "Themenfeld 3.6",
-          '<figure class="pr-titel-foto">%s<figcaption>Eigene 3D-Szene</figcaption></figure>' % bild(B + "tor-sprung.webp", 1040, 840, "Ein Torwart springt zum Ball in der oberen Ecke des Tors.")),
+          R.FOTOS.figur("elfmeter-nah", "Ein Torwart springt im Tor zur Seite, der Ball ist in der Luft.", "", "pr-titel-foto")),
 
     folie("Do Now", kopfzeile("Do Now", 3, "allein, still, ins Heft"), "Der Torwart",
           '<div class="pr-bild-raster"><div>' + auftrag(1, "<b>Nenne</b> drei Leistungen des Nervensystems, die wir beim Torwart gesammelt haben.") + wort(["se-hen", "ent-schei-den", "sprin-gen", "Gleich-ge-wicht"]) + R.VORLESEN +
-          '<p class="pr-tipp">Danach vergleichen wir mit der Lernlandkarte.</p></div><figure class="pr-foto">%s<figcaption>Eigene 3D-Szene</figcaption></figure></div>' % bild(B + "tor-sprung.webp", 1040, 840, "Ein Torwart springt zum Ball in der oberen Ecke des Tors.")),
+          '<p class="pr-tipp">Danach vergleichen wir mit der Lernlandkarte.</p></div>' + R.FOTOS.figur("elfmeter-nah", "Ein Torwart springt im Tor zur Seite, der Ball ist in der Luft.") + '</div>'),
 
     folie("Impuls", kopfzeile("Impuls", 3, "nacheinander am Board"), "Wie schnell bist du?",
           '<div data-boardtest %s data-ziel="0.4" data-ja="schneller als der Ball" data-nein="langsamer als der Ball"></div>'
@@ -116,7 +126,7 @@ FOLIEN = [
     folie("So geht der Test", kopfzeile("Erarbeitung I", 1, "alle schauen zu"), "Fang das Lineal",
           '<div class="li-raster"><div>' + HAND + '</div><div><p class="pr-tipp">Zeitlupe: 10-mal langsamer</p><p class="pr-gross li-text">Gefangen bei <b>18 cm</b></p>'
           '<p class="pr-gross pr-sonne pr-schritt" data-s="1">18 cm = <b>0,19 Sekunden</b></p><button type="button" class="knopf" data-film-neu>Noch einmal</button>'
-          '<p class="pr-tipp">Weiter zeigt die Umrechnung. Gleich messt ihr zu zweit.</p></div></div>', "pr-dunkel", 'data-film data-aufbau data-einfach'),
+          '<p class="pr-tipp">Weiter zeigt die Umrechnung. Gleich messt ihr zu zweit.</p><p class="pr-nachweis" style="position:static;margin-top:14px">' + R.FOTOS.nachweis("hand") + '</p></div></div>', "pr-dunkel", 'data-film data-aufbau data-einfach'),
 
     folie("Erarbeitung 1", kopfzeile("Erarbeitung I", 9, "zu zweit"), "Miss deine Reaktionszeit",
           '<div class="pr-bild-raster"><div>' + auftrag(1, "<b>Miss</b> fünfmal deine Reaktionszeit mit dem Lineal. <b>Trage</b> die cm-Werte in die Tabelle ein.", "●○○") +

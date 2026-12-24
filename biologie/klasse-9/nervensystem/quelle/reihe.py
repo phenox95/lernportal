@@ -1,6 +1,6 @@
 """Gemeinsame Grafiken der Reihe Nervensystem (Bio 9) für die Präsentationen im Garden-Stil.
 Fotos liegen in ../bilder/ mit Nachweis in bilder.json, eigene 3D-Bilder in assets/garden/bilder/nervenzelle/ und in ../bilder/.
-Die 3D-Bilder entstehen mit tools/nervenzelle-modell/modell.py und tools/nervensystem-szenen/szenen.py (Blender)."""
+Die 3D-Bilder entstehen mit tools/nervenzelle-modell/modell.py und tools/nervensystem-bilder (Fotos)."""
 import os
 import sys
 
@@ -38,9 +38,9 @@ def nummer(x, y, n, zx, zy, r=26):
 
 
 ZELLE = svgbild(GARDEN + "nervenzelle/ganz.webp", 1920, 1080)
-ZELLE_ALT = ("Eigenes 3D-Modell einer Nervenzelle: links der aufgeschnittene Zellkörper mit violettem Zellkern und verzweigten Dendriten, "
+ZELLE_ALT = ("Eigenes 3D-Modell einer Nervenzelle: links der Zellkörper mit violettem Zellkern und verzweigten Dendriten, "
              "in der Mitte das Axon mit heller Myelinscheide in Abschnitten, einer davon aufgeschnitten, rechts verzweigte Enden mit Endknöpfchen.")
-MODELL_HINWEIS = "Eigenes 3D-Modell. Das Axon ist stark verkürzt, Farben ausgedacht."
+MODELL_HINWEIS = "Eigenes 3D-Modell. Zellkörper nach einer echten Zelle aus dem menschlichen Gehirn (Daten: H01, Harvard und Google, CC BY 4.0). Axon stark verkürzt, Farben ausgedacht."
 
 
 def koerper(inhalt="", box="0 0 904 1504", alt="Umriss eines Menschen mit Gehirn, Rückenmark und Nerven.", cls=""):

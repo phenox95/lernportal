@@ -48,7 +48,7 @@ SICHERUNG = R.grafik("0 0 1600 700", "Oben ein Axon ohne Myelinscheide, viele kl
                      '<text x="8" y="352" class="fett" style="font-size:36px">mit Myelinscheide</text>' + faser("nah.webp", 368, 170, 330) + '<g class="pr-s" data-s="2">' + MIT + R.name(930, 688, "Schnürring", 930, 545, "middle", 36, ab=(930, 652)) + '</g>', stil="max-height:405px")
 
 FOLIEN = [
-    titel(R.PHASE, "Wettlauf der Signale", "Themenfeld 3.6, Nr. 7", '<figure class="pr-titel-foto">%s<figcaption>Eigenes 3D-Modell einer Nervenfaser</figcaption></figure>' % bild(G + "nervenzelle/nah.webp", 1600, 700, "Eine Nervenfaser mit heller Hülle in Abschnitten.")),
+    titel(R.PHASE, "Wettlauf der Signale", "Themenfeld 3.6, Nr. 7", R.FOTOS.figur("nervenfasern-em", "Viele Nervenfasern, quer geschnitten, in Schwarz-Weiß. Um viele Fasern liegt ein dunkler Ring.", "Dünner Schnitt durch menschliches Gehirn im Elektronenmikroskop.", "pr-titel-foto")),
 
     folie("Do Now", kopfzeile("Do Now", 3, "allein, still, ins Heft"), "Schema und Mikroskop",
           '<div class="pr-bild-raster"><div>' + auftrag(1, "<b>Nenne</b> zwei Dinge, die das Schema der Nervenzelle zeigt, aber das Mikroskop nicht.") + auftrag(2, "<b>Erkläre</b> in einem Satz, warum ein Schema ein Modell ist.") +
@@ -75,7 +75,7 @@ FOLIEN = [
           '<p class="pr-merk pr-schritt" data-s="3" style="margin-top:12px">Ohne Hülle läuft das Signal Stück für Stück. Mit <b>Myelinscheide</b> springt es von <b>Schnürring</b> zu Schnürring. So ist es viel schneller.</p>', "", "data-aufbau data-einfach"),
 
     folie("Transfer", kopfzeile("Transfer", 4, "allein, dann zu zweit"), "Wie Dominosteine?",
-          '<div class="pr-halb"><div><p class="pr-satz">Ein Schüler sagt: „Das Signal im Axon ist wie eine Reihe Dominosteine. Ein Stein stößt den nächsten an.“</p></div><figure class="pr-foto">' + bild(B + "domino.webp", 1100, 462, "Eine Reihe Dominosteine. Vorn sind die Steine umgefallen, hinten stehen sie noch.") + '<figcaption>Eigene 3D-Szene</figcaption></figure></div>' +
+          '<div class="pr-halb"><div><p class="pr-satz">Ein Schüler sagt: „Das Signal im Axon ist wie eine Reihe Dominosteine. Ein Stein stößt den nächsten an.“</p></div>' + R.FOTOS.figur("domino", "Eine Reihe Dominosteine. Links fallen die Steine um, rechts stehen sie noch.") + '</div>' +
           auftrag(1, "<b>Nenne</b> eine Gemeinsamkeit zwischen Dominoreihe und Signal im Axon.", "●○○") + auftrag(2, "<b>Beurteile</b> den Vergleich: Was passt, was passt nicht? Denke an die Myelinscheide und daran, dass ein Axon viele Signale nacheinander leitet.", "●●●")),
 
     folie("Reflexion", kopfzeile("Reflexion", 3, "allein, Zettel"), "Exit-Ticket",
