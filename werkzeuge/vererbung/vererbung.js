@@ -1,7 +1,9 @@
 /* Wuerfle eine Eizelle: 23 Chromosomen, Zufall bei der Verteilung und beim Austausch.
    Laengen: echte Werte des menschlichen Erbguts (GRCh38, Ensembl).
-   Austausch (Crossing-over): je Chromosom mindestens einer, im Mittel etwa einer je
-   100 Millionen Basen. Das ist eine gerundete Regel, keine Messung an einer Zelle. */
+   Austausch (Crossing-over): Jedes Paar tauscht in der Meiose mindestens einmal, bei der Frau
+   im Mittel etwa einmal je 36 Millionen Basen. An einem Tausch ist aber nur eine der zwei
+   Haelften eines Chromosoms beteiligt. In der Eizelle kommt deshalb jeder Tausch nur mit
+   Wahrscheinlichkeit 1/2 an, und manches Chromosom bleibt ganz. Gerundete Regel, keine Messung. */
 (function () {
   function el(id) { return document.getElementById(id); }
   var C = el("vb-bild"); if (!C) return;
@@ -19,9 +21,11 @@
     for (i = 0; i < CH.length; i++) {
       L = CH[i][1];
       von = Math.random() < .5 ? 0 : 1;                 /* Zufall: mütterlich oder väterlich zuerst */
-      /* Zahl der Austausche: einer ist Pflicht, dazu im Mittel etwa einer je 110 Millionen Basen */
-      n = 1; var rest = L / 110;
-      while (rest > 0 && n < 4) { if (Math.random() < Math.min(rest, 1)) n++; rest -= 1; }
+      /* Tausche am Paar: einer ist Pflicht, der Rest ist Zufall (Poisson, im Mittel L / 36 insgesamt) */
+      var paar = 1, p = Math.random(), grenz = Math.exp(-Math.max(0, L / 36 - 1));
+      while (p > grenz) { paar++; p *= Math.random(); }
+      n = 0;                                            /* davon kommt in dieser Eizelle an: je 1/2 */
+      for (j = 0; j < paar; j++) if (Math.random() < .5) n++;
       pos = [];
       for (j = 0; j < n; j++) pos.push(Math.random() * L);
       pos.sort(function (x, y) { return x - y; });
@@ -84,14 +88,14 @@
         g.fillStyle = "#0A0F0A"; g.fillText(CH[i][0], x, o + hh + rh * .16);
       }
       g.textAlign = "left"; g.font = Math.round(Math.max(10, W / 58)) + "px Andika,Verdana,sans-serif";
-      g.fillText((b === 0 ? "Eizelle 1" : "Eizelle 2") + ": " + Math.round(anteil(z, 0) * 100) + " Prozent von der Mutter", 4, o - rh * .02);
+      g.fillText((b === 0 ? "Eizelle 1" : "Eizelle 2") + ": " + Math.round(anteil(z, 0) * 100) + " Prozent Rot", 4, o - rh * .02);
     }
   }
   function text() {
     var s;
     if (!zelle) { el("vb-text").innerHTML = "Jede Eizelle bekommt von jedem Paar ein Chromosom. Welches, das entscheidet der Zufall."; return; }
     s = "<b>Eizelle " + zahl + ".</b> Allein durch die Verteilung der 23 Paare gibt es 2 hoch 23 = 8.388.608 verschiedene Eizellen. Mit dem Austausch von Stücken sind es praktisch unendlich viele.";
-    if (vergleich) s += "<br><b>Vergleich:</b> Die beiden Eizellen stimmen in " + Math.round(gleich(zelle, vergleich) * 100) + " Prozent des Erbguts überein. Genau deshalb sind Geschwister ähnlich, aber nicht gleich.";
+    if (vergleich) s += "<br><b>Vergleich:</b> Die beiden Eizellen stimmen in " + Math.round(gleich(zelle, vergleich) * 100) + " Prozent des Erbguts überein. Zwei Geschwister bekommen also von der Mutter ungefähr zur Hälfte das Gleiche. Beim Vater würfeln die Samenzellen genauso. Deshalb sind Geschwister ähnlich, aber nicht gleich.";
     el("vb-text").innerHTML = s;
   }
   el("vb-neu").addEventListener("click", function () { zelle = wuerfeln(); zahl++; vergleich = null; male(); text(); el("vb-zwei").disabled = false; });

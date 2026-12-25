@@ -15,7 +15,7 @@ Gezeichnet mit dem Kugel-Zeichner aus `tools/film-wald-atom/membran.py`.
     PYTHONPATH=. python3 namen.py > namen.html
 
 Ablauf: ruhender Kern, Verdopplung (aus einem Chromatid werden zwei), Paarung in
-der Mitte, Crossing-over (zwei Paare tauschen ein Stück, die Farbe wechselt),
+der Mitte, Crossing-over (jedes Paar tauscht ein Stück, die Farbe wechselt),
 erste Teilung (die Paare werden getrennt, die Seite ist Zufall, `SEITE`),
 zweite Teilung (die Chromatiden werden getrennt), vier Zellen mit vier
 verschiedenen Mischungen.
@@ -25,10 +25,15 @@ erkennt man nichts.
 
 ## Rechnung auf der Seite (werkzeuge/vererbung/vererbung.js)
 Je Chromosom wird gewürfelt, ob es mütterlich oder väterlich anfängt. Dazu
-kommen Austausche: einer ist Pflicht, dazu im Mittel etwa einer je 110 Millionen
-Basen, höchstens vier. Die Stellen sind gleichverteilt. Das ist eine grobe Regel,
+kommen Austausche: Am Chromosomenpaar ist einer Pflicht, insgesamt sind es im Mittel
+etwa einer je 36 Millionen Basen (Karte der Frau rund 42 Morgan auf 3 Milliarden Basen,
+ein Morgan ist im Mittel ein Tausch je Keimzelle, am Paar sind es doppelt so viele).
+An jedem Tausch ist nur eine von zwei Chromatiden beteiligt, deshalb kommt er in der
+Eizelle nur mit Wahrscheinlichkeit 1/2 an. Manches kleine Chromosom bleibt ganz.
+Die Stellen sind gleichverteilt. Das ist eine grobe Regel,
 echte Austausche sind nicht überall gleich wahrscheinlich.
 
 Der Vergleich zweier Eizellen zählt, wie viele Basen in beiden vom selben
 Elternteil stammen. Das ergibt im Mittel etwa 50 Prozent, genau wie bei echten
-Geschwistern. Geprüft mit sechs Durchgängen: 41 bis 52 Prozent.
+Geschwistern. Geprüft mit 3000 Paaren: Median 50 Prozent, 90 von 100 liegen
+zwischen 42 und 58 Prozent. Je Eizelle 42 Tausche, im Mittel bleiben 4 Chromosomen ganz.
