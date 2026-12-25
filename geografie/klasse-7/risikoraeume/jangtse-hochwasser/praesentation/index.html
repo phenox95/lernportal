@@ -1,17 +1,114 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../../../assets/favicon/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../../../../assets/favicon/apple-touch-icon.png">
-<title>Hochwasser am Jangtse – Ursachen und Folgen</title>
-<meta name="description" content="Geografie Klasse 7, Leben in Risikoräumen: Hochwasser am Jangtse. Teil 1: Do Now, Impuls, Fragenentwicklung, Karte, Pegeldiagramm, Ursachenkette. Teil 2: Folgen, Wirkungskette, Pegel-Barometer.">
-<link rel="stylesheet" href="../../../../../assets/css/material.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation-design.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation.css">
-<link rel="stylesheet" href="../../../../../assets/css/stunde.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hochwasser am Jangtse (Geo 7)</title>
+<meta name="description" content="Präsentation Geografie Klasse 7: Ursachen und Folgen des Hochwassers am Jangtse erklären und entscheiden, ob man am Fluss bleibt.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-lernen.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-ueben.css">
+<script src="../../../../../assets/garden/garden.js"></script>
+<style>
+.ge-dicht h2 { font-size: 44px; margin: 2px 0 16px; }
+.ge-dicht .pr-auftrag { max-width: none; font-size: 22px; line-height: 1.32; margin-bottom: 10px; }
+.ge-dicht .pr-nr { width: auto; min-width: 32px; padding-right: 8px; font-size: 26px; }
+.ge-dicht .pr-niveau { margin-top: 1px; font-size: 17px; }
+.ge-dicht .pr-hilfe { max-width: none; margin-top: 10px; padding: 10px 16px; font-size: 20px; line-height: 1.35; }
+.ge-dicht .pr-tipp { font-size: 18px; margin-top: 8px; }
+.ge-zwei { display: grid; grid-gap: 32px; -webkit-align-items: start; align-items: start; }
+.ge-text { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.38; }
+.ge-text h3 { margin: 0 0 8px; font-size: 24px; }
+.ge-text p { margin: 0 0 8px; }
+.ge-text p:last-child { margin-bottom: 0; }
+.ge-kette { margin: 0; font-size: 20px; }
+.pr-nachweis.ge-fest { position: static; margin-top: 10px; }
+.pr-folie sup { font-size: .65em; line-height: 0; }
+.pr-dunkel .ge-text { background: rgba(255, 255, 255, .09); color: var(--color-tinte-ink); }
+.pr-dunkel .ge-text b, .pr-dunkel .ge-text h3 { color: var(--color-tinte-kopf); }
+.ri-foto img { display: block; width: 100%; height: auto; }
+.ri-bild { position: relative; }
+.ri-bild img { display: block; width: 100%; height: auto; }
+.ri-bild svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.ri-meldung { padding: 20px 26px; background: rgba(255, 255, 255, .09); }
+.ri-meldung p { margin: 0; font-size: 22px; line-height: 1.35; color: var(--color-tinte-ink); }
+.ri-meldung .ri-zahl { margin: 6px 0; font: 700 44px/1.15 Andika, sans-serif; color: var(--color-sonne); }
+.ri-meldung .ri-ort { font-weight: 700; color: var(--color-tinte-kopf); }
+.ri-meldung small { display: block; margin-top: 8px; font-size: 15px; line-height: 1.35; }
+.ri-meldung a { color: inherit; }
+.pr-dunkel h3 { margin: 0 0 8px; font-size: 26px; color: var(--color-tinte-kopf); }
+.ri-tab .pr-tab .ub-schreib { min-height: 50px; padding: 4px 10px; font-size: 19px; }
+.ri-tab .pr-tab thead th { font-size: 22px; }
+.ri-tab .pr-tab td { padding: 5px 8px; }
+
+.ja-kette { margin: 0 0 16px; font-size: 30px; line-height: 1.75; color: var(--color-ink); }
+.ja-karte text { font: 700 34px Andika, sans-serif; fill: #14201c; paint-order: stroke; stroke: #fff; stroke-width: 9px; stroke-linejoin: round; }
+.ja-karte .fluss { font-style: italic; fill: #14508c; }
+.ja-karte .land { font-size: 60px; letter-spacing: 34px; }
+.ja-karte circle { fill: #9a3b1e; stroke: #fff; stroke-width: 5; }
+.ja-stufen .ub-ziel { display: block; min-height: 48px; }
+.ja-stufen .ub-karte { min-height: 44px; padding: 5px 14px; font-size: 20px; }
+.ja-stufen .ub-ziel .ub-karte { width: 100%; }
+.ja-stufen .ja-platz { display: grid; grid-template-columns: 34px minmax(0, 1fr); -webkit-align-items: center; align-items: center; margin: 0 0 22px; }
+.ja-stufen .ja-platz b { font: 600 28px/1 var(--font-display, serif); color: var(--color-accent); }
+.ja-stufen .ja-platz + .ja-platz { position: relative; }
+.ja-stufen .ja-platz + .ja-platz::before { content: "↓"; position: absolute; left: 50%; top: -25px; font-size: 24px; line-height: 1; }
+.ja-stufen .ub-vorrat { display: block; margin: 0; }
+.ja-stufen .ub-vorrat .ub-karte { display: block; margin: 0 0 10px; }
+.ja-stimmen .ri-foto img { height: 290px; object-fit: cover; object-position: 50% 100%; }
+.ri-tab .pr-tab { table-layout: fixed; }
+.ja-zitat { margin: 0; padding: 22px 26px; background: rgba(255, 255, 255, .09); font: 500 32px/1.3 var(--font-display, serif); color: var(--color-tinte-kopf); }
+.ja-strasse img { height: 450px; object-fit: cover; object-position: 50% 40%; }
+.ja-wirkung { margin: 0 0 22px; padding: 0; list-style: none; }
+.ja-wirkung .pr-schritt { margin: 0 0 30px !important; }
+.ja-wirkung .pr-schritt > div { position: relative; padding: 14px 20px; background: var(--color-paper-2); font-size: 25px; line-height: 1.3; }
+.ja-wirkung .pr-schritt + .pr-schritt > div::before { content: "↓"; position: absolute; left: 24px; top: -32px; font-size: 28px; line-height: 1; color: var(--color-accent); }
+.ja-pegel { display: grid; grid-template-columns: repeat(6, 1fr); grid-gap: 0; border-bottom: 5px solid var(--color-ink); }
+.ja-pegel .ub-zahl { display: block; width: 100%; border-left: 2px solid var(--color-rule); }
+.ja-pegel div:last-child .ub-zahl { border-right: 2px solid var(--color-rule); }
+.ja-pegel .ub-anz { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-content: flex-end; align-content: flex-end; -webkit-justify-content: center; justify-content: center; height: 232px; overflow: hidden; background: var(--color-druck-papier); }
+.ja-pegel .ub-anz i { width: 34px; font-size: 40px; font-style: normal; font-weight: 700; line-height: 32px; text-align: center; color: var(--color-accent); }
+.ja-pegel .ub-anz s { display: none; }
+.ja-pegel .ja-nr { display: block; padding: 8px 0; background: var(--color-ink); color: var(--color-paper); font-size: 32px; font-weight: 700; text-align: center; }
+.lp-lesen-schmal .ja-pegel .ub-anz i { width: 18px; font-size: 26px; line-height: 24px; }
+.ja-enden { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; margin: 8px 0 0; font-size: 24px; font-weight: 700; }
+</style>
+</head>
+<body class="pr-body pr-geo" data-speicher="praes-g7-jangtse-hochwasser" data-root="../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Geografie, Klasse 7, Risikoräume</span></p><h1 style="font-size:78px">Hochwasser am Jangtse</h1><p class="pr-lead">Teil 1 und Teil 2</p></div><figure class="pr-titel-foto"><img src="../../bilder/china-schiff.webp" width="1024" height="642" alt="Ein Frachtschiff voller Lastwagen fährt auf dem braunen Jangtse." loading="lazy" decoding="async"><figcaption>Foto: !eberhard, CC BY 2.0, <a href="https://www.flickr.com/photos/91293200@N00/240546093" rel="noopener">Flickr</a>, Ausschnitt</figcaption></figure></section>
+<section class="pr-folie" aria-label="Do Now"><p class="pr-phase"><span>Teil 1, Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, schriftlich</span></p><h2>Kette aus der letzten Stunde</h2><p class="pr-auftrag"><span class="pr-nr">a</span><span><b>Ergänze</b> die Kette aus der Monsun-Stunde. Schreibe die Wörter in die Lücken.<span class="pr-niveau">●○○ D</span></span></p><p class="ja-kette">Sommer → Südwestmonsun → feuchte Luft vom <span class="ub-luecke" contenteditable="true" role="textbox" aria-label="Lücke 1" style="min-width:190px"></span> → steigt am <span class="ub-luecke" contenteditable="true" role="textbox" aria-label="Lücke 2" style="min-width:190px"></span> auf → <span class="ub-luecke" contenteditable="true" role="textbox" aria-label="Lücke 3" style="min-width:190px"></span></p><p class="pr-hilfe"><b>Wortspeicher:</b> Meer · Gebirge · Regen</p><details class="pr-loesung ub-kurz"><summary>Lösung zeigen</summary><p>Sommer → Südwestmonsun → feuchte Luft vom <b>Meer</b> → steigt am <b>Gebirge</b> auf → <b>Regen</b></p></details></section>
+<section class="pr-folie pr-dunkel ge-dicht" aria-label="Impuls" data-aufbau data-einfach><p class="pr-phase"><span>Teil 1, Impuls</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle</span></p><h2>Eine Straße in China</h2><div class="ge-zwei" style="grid-template-columns:600px minmax(0,1fr)"><div><div class="pr-schritt" data-s="1"><div class="ri-foto ja-strasse"><img src="../bilder/hochwasser-strasse.jpg" width="1045" height="1100" alt="Eine überflutete Straße in Südwestchina. Das braune Wasser steht hoch, kleine Boote fahren zwischen den Häusern." loading="lazy" decoding="async"></div><p class="pr-nachweis ge-fest">Südwestchina. Foto: Diercke Geographie 7/8, S. 32, M1 (Ausschnitt), Westermann</p></div></div><div><div class="ri-meldung pr-schritt" data-s="2"><p class="ri-ort">China · Juni 2010</p><p class="ri-zahl">mehr als 10 Millionen</p><p>Menschen sind von einem Hochwasser betroffen. Viele Flüsse treten über die Ufer.</p><small>Nach Spiegel, 20.06.2010 (Schulbuch Diercke, S. 33).</small></div></div></div></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was fällt euch auf?|Was überrascht euch?|Was wollt ihr herausfinden?|Welche Frage stellt sich euch?">Was fällt euch auf?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie ge-dicht" aria-label="Karte"><p class="pr-phase"><span>Teil 1, Orientierung</span><button type="button" class="pr-zeit" data-min="6" aria-label="6 Minuten. Antippen startet die Uhr.">6 Min.</button><span class="pr-form">zu zweit</span></p><h2>Wo liegt der Jangtse?</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Lokalisiere</b> die Orte in der Karte. <b>Tippe</b> auf die Stelle, die gefragt ist.<span class="pr-niveau">●○○ D</span></span></p><div data-treffer class="ub-neben" style="grid-template-columns:750px minmax(0,1fr)" data-fragen="[{&quot;f&quot;:&quot;&lt;b&gt;Tippe&lt;/b&gt; auf Chongqing.&quot;,&quot;n&quot;:&quot;Chongqing&quot;,&quot;z&quot;:[[45.47,55.59,5]],&quot;t&quot;:&quot;Richtig.&quot;},{&quot;f&quot;:&quot;&lt;b&gt;Tippe&lt;/b&gt; auf den Drei-Schluchten-Damm.&quot;,&quot;n&quot;:&quot;Drei-Schluchten-Damm&quot;,&quot;z&quot;:[[57.33,48.35,4.5]],&quot;t&quot;:&quot;Richtig.&quot;},{&quot;f&quot;:&quot;&lt;b&gt;Tippe&lt;/b&gt; auf Wuhan.&quot;,&quot;n&quot;:&quot;Wuhan&quot;,&quot;z&quot;:[[66.13,49.62,4.5]],&quot;t&quot;:&quot;Richtig.&quot;},{&quot;f&quot;:&quot;&lt;b&gt;Tippe&lt;/b&gt; auf Shanghai.&quot;,&quot;n&quot;:&quot;Shanghai&quot;,&quot;z&quot;:[[85.25,45.97,5]],&quot;t&quot;:&quot;Richtig.&quot;},{&quot;f&quot;:&quot;&lt;b&gt;Tippe&lt;/b&gt; auf den Pazifischen Ozean.&quot;,&quot;n&quot;:&quot;Pazifischer Ozean&quot;,&quot;z&quot;:[[92,62,9],[90,40,6],[94,30,6],[85,82,6],[75,95,6]],&quot;t&quot;:&quot;Richtig.&quot;}]" data-einmal><div class="ub-treffer"><img src="../../bilder/karte-jangtse.webp" width="1800" height="967" alt="Reliefkarte von China mit dem Jangtse vom Hochland von Tibet bis zum Pazifischen Ozean" loading="lazy" decoding="async"><svg class="ja-karte" viewBox="0 0 1800 967" aria-hidden="true"><text class="land" x="760" y="330">China</text><circle cx="818" cy="538" r="11"/><text x="798" y="592" text-anchor="end">Chongqing</text><circle cx="1032" cy="468" r="11"/><text x="1082" y="440" text-anchor="end">Drei-Schluchten-Damm</text><circle cx="1190" cy="480" r="11"/><text x="1182" y="454" text-anchor="start">Wuhan</text><circle cx="1406" cy="398" r="11"/><text x="1386" y="380" text-anchor="end">Nanjing</text><circle cx="1534" cy="445" r="11"/><text x="1556" y="459" text-anchor="start">Shanghai</text><circle cx="1266" cy="586" r="11"/><text x="1288" y="612" text-anchor="start">Nanchang</text><circle cx="1125" cy="610" r="11"/><text x="1105" y="640" text-anchor="end">Changsha</text><text class="fluss" x="430" y="250">Jangtse</text><text x="230" y="205" text-anchor="middle">Hochland von Tibet</text><text class="fluss" x="1640" y="640" text-anchor="middle">Pazifischer</text><text class="fluss" x="1640" y="682" text-anchor="middle">Ozean</text></svg></div><div><p class="ub-frage" aria-live="polite"></p><span class="ub-stand" role="status"></span><div class="ub-knoepfe"><button type="button" class="knopf voll ub-weiter">Nächste Frage</button><button type="button" class="knopf ub-loesen">Lösung</button><button type="button" class="knopf ub-neu">Neu</button></div><p class="pr-nachweis ge-fest">Karte: eigene Rechnung. Höhen: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a> (SRTM, GMTED2010, ETOPO1), Umrisse: Natural Earth</p><details class="ub-buch"><summary>Karte im Buch</summary><div class="ub-buch-flaeche" role="dialog" aria-label="Karte im Buch"><div class="ub-buch-kopf"><b>Karte im Buch</b><button type="button" class="knopf ub-buch-zu">Schließen</button></div><div class="ub-buch-bild"><img src="../bilder/karte-jangtse.jpg" width="1100" height="845" alt="Buchabbildung: Karte vom Jangtse mit Städten und Drei-Schluchten-Damm" loading="lazy" decoding="async"></div><p class="ub-buch-quelle">Karte: Diercke Geographie 7/8, S. 32, M2, Westermann</p></div></details></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Diagramm"><p class="pr-phase"><span>Teil 1, Erarbeitung 1, Diagramm</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">allein</span></p><h2>Wohin fließt der Regen?</h2><div data-saeulen><div class="ge-zwei" style="grid-template-columns:640px minmax(0,1fr)"><div><svg class="ub-diagramm" viewBox="0 0 640 380" role="group" aria-label="Säulendiagramm: Von 100 Litern Regen fließen bei dichtem Wald 33 Liter direkt ab, bei Dauerwiese 37, bei Weide 48, bei Ödland 60, bei versiegelten Flächen 100."><text x="10" y="24">Liter von 100 Litern Regen, die direkt abfließen</text><path class="sa-gitter" d="M78 340.0H628"/><text x="68" y="346.0" text-anchor="end">0</text><path class="sa-gitter" d="M78 291.0H628"/><text x="68" y="297.0" text-anchor="end">20</text><path class="sa-gitter" d="M78 242.0H628"/><text x="68" y="248.0" text-anchor="end">40</text><path class="sa-gitter" d="M78 193.0H628"/><text x="68" y="199.0" text-anchor="end">60</text><path class="sa-gitter" d="M78 144.0H628"/><text x="68" y="150.0" text-anchor="end">80</text><path class="sa-gitter" d="M78 95.0H628"/><text x="68" y="101.0" text-anchor="end">100</text><path class="sa-gitter" d="M78 46.0H628"/><text x="68" y="52.0" text-anchor="end">120</text><rect x="93.4" y="259.1" width="79.2" height="80.9" data-w="33" data-m="Wald (dicht)"/><text x="133.0" y="368" text-anchor="middle">Wald</text><rect x="203.4" y="249.3" width="79.2" height="90.7" data-w="37" data-m="Dauerwiese"/><text x="243.0" y="368" text-anchor="middle">Dauerwiese</text><rect x="313.4" y="222.4" width="79.2" height="117.6" data-w="48" data-m="Weide"/><text x="353.0" y="368" text-anchor="middle">Weide</text><rect x="423.4" y="193.0" width="79.2" height="147.0" data-w="60" data-m="Ödland"/><text x="463.0" y="368" text-anchor="middle">Ödland</text><rect x="533.4" y="95.0" width="79.2" height="245.0" data-w="100" data-m="versiegelte Flächen"/><text x="573.0" y="368" text-anchor="middle">versiegelt</text><path d="M78 340H628" stroke="#1d2e28" stroke-width="2.5"/></svg><p class="pr-tipp">Direkter Abfluss von 100 Litern Regenwasser in Bäche und Flüsse. Tippe eine Säule an, dann steht ihr Wert dran. Eigene Darstellung, Werte aus dem Schulbuch (Diercke, S. 33, M6) abgelesen und gerundet.</p></div><div><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Vergleiche</b>, wie viel Regenwasser bei dichtem Wald und bei versiegelten Flächen direkt abfließt.<span class="pr-niveau">●●○ E</span></span></p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Antwort" data-platzhalter="Antwort" style="min-height:150px"></div><p class="pr-hilfe"><b>Satzbausteine:</b> Bei Wald fließen … Liter ab. · Bei versiegelten Flächen … · Deshalb …</p></div></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Ursachen"><p class="pr-phase"><span>Teil 1, Erarbeitung 2, Text auswerten</span><button type="button" class="pr-zeit" data-min="9" aria-label="9 Minuten. Antippen startet die Uhr.">9 Min.</button><span class="pr-form">allein, dann zu zweit</span></p><h2>Woher kommt das Wasser?</h2><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 540px"><div><div class="ge-text"><h3>M3 Ursachen</h3><p>Der Jangtse entspringt im Hochland von Tibet. Dann fließt er durch die chinesische Tiefebene.</p><p>Im Frühjahr schmilzt dort der Schnee. Im Sommer bringt der Monsun sehr viel Regen. Beides bestimmt, wie viel Wasser der Fluss führt.</p><p>Der Mensch verstärkt das Problem. Er hat Wälder gerodet, Seen trockengelegt und den Fluss begradigt. Deiche engen den Fluss ein. Das Flussbett wird höher, und das Wasser tritt leichter über die Ufer.</p></div><p class="pr-tipp">Nach Schulbuch Diercke, S. 32, vereinfacht. Du darfst dir M3 vorlesen lassen.</p></div><div><p class="pr-auftrag"><span class="pr-nr">4</span><span><b>Lies</b> M3 und <b>nenne</b> vier Ursachen. <b>Ordne</b> sie in die Tabelle.<span class="pr-niveau">●●○ E</span></span></p><p class="pr-auftrag"><span class="pr-nr">5</span><span><b>Erkläre</b> mit „weil“ und „deshalb“, warum der Jangtse im Sommer über die Ufer tritt.<span class="pr-niveau">●●○ E</span></span></p><div class="ri-tab ub-voll"><table class="pr-tab"><thead><tr><th>Natur</th><th>Mensch</th></tr></thead><tbody><tr><td><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Natur 1" data-platzhalter="" style="min-height:56px"></div></td><td><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Mensch 1" data-platzhalter="" style="min-height:56px"></div></td></tr><tr><td><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Natur 2" data-platzhalter="" style="min-height:56px"></div></td><td><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Mensch 2" data-platzhalter="" style="min-height:56px"></div></td></tr></tbody></table></div><p class="pr-hilfe"><b>Wortspeicher:</b> Ein-zugs-ge-biet · Pe-gel · Som-mer-mon-sun · Schnee-schmel-ze · ver-sie-gelt</p></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Ursachenkette"><p class="pr-phase"><span>Teil 1, Sicherung</span><button type="button" class="pr-zeit" data-min="7" aria-label="7 Minuten. Antippen startet die Uhr.">7 Min.</button><span class="pr-form">alle, an der Tafel</span></p><h2>Unsere Ursachenkette</h2><div data-ablegen class="ja-stufen"><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Verknüpfe</b> die Ursachen zu einer Kette. <b>Ziehe</b> die Karten an die richtige Stelle. Eine Karte passt nicht.<span class="pr-niveau">●●○ E</span></span></p><div style="height:10px"></div><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><div><div class="ja-platz"><b>1</b><span class="ub-ziel" data-ok="regen|schnee" tabindex="0" role="button" aria-label="Platz 1"></span></div><div class="ja-platz"><b>2</b><span class="ub-ziel" data-ok="regen|schnee" tabindex="0" role="button" aria-label="Platz 2"></span></div><div class="ja-platz"><b>3</b><span class="ub-ziel" data-ok="pegel" tabindex="0" role="button" aria-label="Platz 3"></span></div><div class="ja-platz"><b>4</b><span class="ub-ziel" data-ok="ufer" tabindex="0" role="button" aria-label="Platz 4"></span></div></div><div><div class="ub-vorrat"><button type="button" class="ub-karte" data-w="pegel">Viel Wasser fließt in den Jangtse. Der Pegel steigt.</button><button type="button" class="ub-karte" data-w="falsch">Der Pegel sinkt.</button><button type="button" class="ub-karte" data-w="regen">Der Sommermonsun bringt viel Regen in das Einzugsgebiet.</button><button type="button" class="ub-karte" data-w="ufer">Der Fluss tritt über die Ufer. Es gibt eine Überschwemmung.</button><button type="button" class="ub-karte" data-w="schnee">Im Frühjahr schmilzt der Schnee.</button></div></div></div><div class="ub-knoepfe"><button type="button" class="knopf voll ub-pruefen">Prüfen</button><button type="button" class="knopf ub-neu">Neu</button><button type="button" class="knopf ub-loesen">Lösung</button><span class="ub-stand" role="status"></span></div><p class="pr-hilfe"><b>Verstärker durch den Menschen:</b> Wälder gerodet, Seen trockengelegt, Fluss begradigt, Deiche gebaut.</p></div></section>
+<section class="pr-folie ge-dicht" aria-label="Exit-Ticket"><p class="pr-phase"><span>Teil 1, Exit-Ticket</span><button type="button" class="pr-zeit" data-min="5" aria-label="5 Minuten. Antippen startet die Uhr.">5 Min.</button><span class="pr-form">allein</span></p><h2>Was kann ich jetzt?</h2><div class="pr-selbst"><div class="pr-selbst-zeile"><p>Ich kann den Jangtse in der Karte <b>lokalisieren</b>.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div><div class="pr-selbst-zeile"><p>Ich kann den Pegel im Diagramm <b>beschreiben</b>.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div><div class="pr-selbst-zeile"><p>Ich kann <b>erklären</b>, warum der Jangtse im Sommer über die Ufer tritt.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div></div><div style="height:18px"></div><p class="pr-auftrag"><span class="pr-nr">→</span><span><b>Formuliere</b> eine Frage dazu, was nach der Überschwemmung passiert.<span class="pr-niveau">●●○ E</span></span></p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Exit-Ticket" data-platzhalter="Hier schreiben" style="min-height:90px"></div></section>
+<section class="pr-folie" aria-label="Do Now Teil 2"><p class="pr-phase"><span>Teil 2, Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, schriftlich</span></p><h2>Ursachenkette</h2><p class="pr-auftrag"><span class="pr-nr">a</span><span><b>Ergänze</b> die Ursachenkette aus der letzten Stunde.<span class="pr-niveau">●○○ D</span></span></p><p class="ja-kette">Sommermonsun → viel <span class="ub-luecke" contenteditable="true" role="textbox" aria-label="Lücke 1" style="min-width:190px"></span> im Einzugsgebiet → der <span class="ub-luecke" contenteditable="true" role="textbox" aria-label="Lücke 2" style="min-width:190px"></span> steigt → der Fluss tritt über die <span class="ub-luecke" contenteditable="true" role="textbox" aria-label="Lücke 3" style="min-width:190px"></span></p><p class="pr-hilfe"><b>Wortspeicher:</b> Regen · Pegel · Ufer</p><details class="pr-loesung ub-kurz"><summary>Lösung zeigen</summary><p>Sommermonsun → viel <b>Regen</b> im Einzugsgebiet → der <b>Pegel</b> steigt → der Fluss tritt über die <b>Ufer</b></p></details></section>
+<section class="pr-folie pr-dunkel ge-dicht" aria-label="Impuls Teil 2" data-aufbau data-einfach><p class="pr-phase"><span>Teil 2, Impuls</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle</span></p><h2>Zwei Stimmen</h2><div class="pr-halb ja-stimmen"><div class="pr-schritt" data-s="1"><div class="ri-foto"><img src="../../bilder/china-schlucht.webp" width="1024" height="768" alt="Felder und Häuser an einem grünen Hang über dem braunen Jangtse." loading="lazy" decoding="async"></div><div class="ja-zitat">„Der Fluss gibt uns Wasser und fruchtbaren Boden.“<p class="pr-tipp" style="margin:10px 0 0">Bäuerin am Jangtse</p></div></div><div class="pr-schritt" data-s="2"><div class="ri-foto"><img src="../../bilder/china-bach.webp" width="1280" height="860" alt="Hochwasser in China: Braunes Wasser reicht bis an eine Brücke zwischen Häusern." loading="lazy" decoding="async"></div><div class="ja-zitat">„Der Fluss bedroht uns jedes Jahr.“<p class="pr-tipp" style="margin:10px 0 0">Stadtbewohner am Jangtse</p></div></div></div><p class="pr-nachweis">Erfundene Aussagen zur Veranschaulichung. Links: am Jangtse, Foto: Mulligan Stu, CC BY 2.0, <a href="https://www.flickr.com/photos/mulliganstu/8260414929" rel="noopener">Flickr</a> · Rechts: Hochwasser in Lanxi, China, 2014, Foto: MNXANL, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:201406_Flood_in_Lingdong,_Lanxi.jpg" rel="noopener">Wikimedia Commons</a>, Ausschnitt</p></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was fällt euch auf?|Was überrascht euch?|Was wollt ihr herausfinden?|Welche Frage stellt sich euch?">Was fällt euch auf?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein-2" class="vh">Frage eintippen</label><input id="pr-frage-ein-2" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie ge-dicht" aria-label="Folgen"><p class="pr-phase"><span>Teil 2, Erarbeitung 1, Text auswerten</span><button type="button" class="pr-zeit" data-min="10" aria-label="10 Minuten. Antippen startet die Uhr.">10 Min.</button><span class="pr-form">allein, dann zu zweit</span></p><h2>Was richtet das Hochwasser an?</h2><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 600px"><div><div class="ge-text"><h3>M4 Folgen</h3><p>Im Juni 2010 regnet es in China tagelang sehr stark. Dutzende Flüsse treten über die Ufer. Staudämme brechen. Es gibt Erdrutsche. Straßen werden beschädigt und der Strom fällt aus. Tausende Häuser werden zerstört.</p><p>Mehr als 10 Millionen Menschen sind betroffen. Über 500 000 Hektar Ackerland werden zerstört. Der Schaden beträgt mehr als 14 Milliarden Yuan (1,65 Milliarden Euro).</p></div><p class="pr-tipp">Nach Spiegel, 20.06.2010 (Schulbuch Diercke, S. 33, M5), vereinfacht. Du darfst dir M4 vorlesen lassen.</p><details class="ub-buch"><summary>Foto im Buch</summary><div class="ub-buch-flaeche" role="dialog" aria-label="Foto im Buch"><div class="ub-buch-kopf"><b>Foto im Buch</b><button type="button" class="knopf ub-buch-zu">Schließen</button></div><div class="ub-buch-bild"><img src="../bilder/zerstoerte-haeuser.jpg" width="1100" height="1033" alt="Zerstörte Häuser an einem Flussufer, vor den Häusern liegen Steine und Geröll." loading="lazy" decoding="async"></div><p class="ub-buch-quelle">Foto: Diercke Geographie 7/8, S. 33, M3, Westermann</p></div></details></div><div><p class="pr-auftrag"><span class="pr-nr">6</span><span><b>Lies</b> M4 und <b>nenne</b> je zwei Folgen für Menschen, Landwirtschaft und Stadt.<span class="pr-niveau">●○○ D</span></span></p><div class="ri-tab ub-voll"><table class="pr-tab"><thead><tr><th>Menschen</th><th>Landwirtschaft</th><th>Stadt</th></tr></thead><tbody><tr><td><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Menschen 1" data-platzhalter="" style="min-height:56px"></div></td><td><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Landwirtschaft 1" data-platzhalter="" style="min-height:56px"></div></td><td><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Stadt 1" data-platzhalter="" style="min-height:56px"></div></td></tr><tr><td><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Menschen 2" data-platzhalter="" style="min-height:56px"></div></td><td><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Landwirtschaft 2" data-platzhalter="" style="min-height:56px"></div></td><td><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Stadt 2" data-platzhalter="" style="min-height:56px"></div></td></tr></tbody></table></div><p class="pr-hilfe"><b>Wortspeicher:</b> Ern-te-aus-fall · Not-un-ter-kunft · Über-schwem-mung</p></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Wirkungskette" data-aufbau data-einfach><p class="pr-phase"><span>Teil 2, Erarbeitung 2, Wirkungskette</span><button type="button" class="pr-zeit" data-min="10" aria-label="10 Minuten. Antippen startet die Uhr.">10 Min.</button><span class="pr-form">zu zweit</span></p><h2>Von der Ursache zur Folge</h2><div class="ja-wirkung"><div class="pr-schritt" data-s="1"><div><b>1</b> &nbsp;Frühjahr Schneeschmelze, Sommer Monsunregen.</div></div><div class="pr-schritt" data-s="2"><div><b>2</b> &nbsp;Der Pegel steigt. Der Fluss tritt über die Ufer.</div></div><div class="pr-schritt" data-s="3"><div><b>3</b> &nbsp;Felder, Straßen und Häuser stehen unter Wasser.</div></div><div class="pr-schritt" data-s="4"><div><b>4</b> &nbsp;Die Ernte fällt aus. Menschen verlassen ihre Häuser.</div></div></div><p class="pr-auftrag"><span class="pr-nr">7</span><span><b>Verknüpfe</b> Ursachen und Folgen zu einer Wirkungskette. <b>Prüfe</b> die Kette deines Partners.<span class="pr-niveau">●●○ E</span></span></p></section>
+<section class="pr-folie ge-dicht" aria-label="Entscheiden"><p class="pr-phase"><span>Teil 2, Transfer, Pegel-Barometer</span><button type="button" class="pr-zeit" data-min="7" aria-label="7 Minuten. Antippen startet die Uhr.">7 Min.</button><span class="pr-form">allein</span></p><h2>Wer bleibt am Fluss?</h2><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 460px"><div><p class="pr-auftrag"><span class="pr-nr">8</span><span><b>Entscheide</b> für dich: Würdest du am Jangtse wohnen bleiben oder wegziehen? Wähle eine Zahl von 0 bis 5.<span class="pr-niveau">●○○ D</span></span></p><p class="pr-auftrag"><span class="pr-nr">9</span><span><b>Begründe</b> deine Entscheidung mit weil oder deshalb. Nutze die Wirkungskette.<span class="pr-niveau">●●○ E</span></span></p><div style="height:16px"></div><svg viewBox="0 0 560 150" width="560" height="150" role="img" aria-label="Skala von 0, Ich bleibe am Fluss, bis 5, Ich ziehe weg"><path d="M30 60H530" stroke="#1d2e28" stroke-width="5"/><circle cx="30" cy="60" r="24" fill="#fffef8" stroke="#1d2e28" stroke-width="4"/><text x="30" y="69" text-anchor="middle" style="font:700 26px Andika,sans-serif;fill:#1d2e28">0</text><circle cx="130" cy="60" r="24" fill="#fffef8" stroke="#1d2e28" stroke-width="4"/><text x="130" y="69" text-anchor="middle" style="font:700 26px Andika,sans-serif;fill:#1d2e28">1</text><circle cx="230" cy="60" r="24" fill="#fffef8" stroke="#1d2e28" stroke-width="4"/><text x="230" y="69" text-anchor="middle" style="font:700 26px Andika,sans-serif;fill:#1d2e28">2</text><circle cx="330" cy="60" r="24" fill="#fffef8" stroke="#1d2e28" stroke-width="4"/><text x="330" y="69" text-anchor="middle" style="font:700 26px Andika,sans-serif;fill:#1d2e28">3</text><circle cx="430" cy="60" r="24" fill="#fffef8" stroke="#1d2e28" stroke-width="4"/><text x="430" y="69" text-anchor="middle" style="font:700 26px Andika,sans-serif;fill:#1d2e28">4</text><circle cx="530" cy="60" r="24" fill="#fffef8" stroke="#1d2e28" stroke-width="4"/><text x="530" y="69" text-anchor="middle" style="font:700 26px Andika,sans-serif;fill:#1d2e28">5</text><text x="4" y="124" style="font:700 22px Andika,sans-serif;fill:#1d2e28">Ich bleibe am Fluss</text><text x="556" y="124" text-anchor="end" style="font:700 22px Andika,sans-serif;fill:#1d2e28">Ich ziehe weg</text></svg><p class="pr-hilfe"><b>Satzbausteine:</b> Ich bleibe, weil … · Ich ziehe weg, weil … · Deshalb setze ich mein Kreuz bei …<br><b>Wortspeicher:</b> Über-schwem-mung · Ern-te-aus-fall · Ein-zugs-ge-biet · Pe-gel</p></div><div><div class="ri-foto"><img src="../../bilder/china-damm.webp" width="1280" height="795" alt="Der Drei-Schluchten-Damm am Jangtse. Rote Kräne stehen auf der langen Staumauer." loading="lazy" decoding="async"></div><p class="pr-tipp">Der Drei-Schluchten-Damm staut den Jangtse.</p><p class="pr-nachweis ge-fest">Foto: Le Grand Portage, Bearbeitung: Rehman, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:ThreeGorgesDam-China2009.jpg" rel="noopener">Wikimedia Commons</a></p></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Pegelmesser"><p class="pr-phase"><span>Teil 2, Transfer, Pegel-Barometer</span><button type="button" class="pr-zeit" data-min="5" aria-label="5 Minuten. Antippen startet die Uhr.">5 Min.</button><span class="pr-form">alle</span></p><h2>Pegelmesser der Klasse</h2><p class="pr-auftrag"><span class="pr-nr">10</span><span><b>Setze</b> dein Kreuz auf den Pegelmesser. <b>Nenne</b> danach deine Begründung mit weil oder deshalb.<span class="pr-niveau">●●○ E</span></span></p><div data-zaehlen="kreuz"><div class="ja-pegel ub-raster-6"><div><button type="button" class="ub-zahl" aria-label="Stufe 0, Ich bleibe am Fluss"><span class="ub-anz"></span><span class="ja-nr">0</span></button></div><div><button type="button" class="ub-zahl" aria-label="Stufe 1"><span class="ub-anz"></span><span class="ja-nr">1</span></button></div><div><button type="button" class="ub-zahl" aria-label="Stufe 2"><span class="ub-anz"></span><span class="ja-nr">2</span></button></div><div><button type="button" class="ub-zahl" aria-label="Stufe 3"><span class="ub-anz"></span><span class="ja-nr">3</span></button></div><div><button type="button" class="ub-zahl" aria-label="Stufe 4"><span class="ub-anz"></span><span class="ja-nr">4</span></button></div><div><button type="button" class="ub-zahl" aria-label="Stufe 5, Ich ziehe weg"><span class="ub-anz"></span><span class="ja-nr">5</span></button></div></div><p class="ja-enden"><span>Ich bleibe am Fluss</span><span>Ich ziehe weg</span></p><div class="ub-knoepfe"><button type="button" class="knopf ub-rueck">Zurück</button><button type="button" class="knopf ub-neu">Leeren</button><span class="pr-tipp" style="margin:0">Tippe auf eine Zahl, um ein Kreuz zu setzen.</span></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Auswertung"><p class="pr-phase"><span>Teil 2, Reflexion, Pegel-Barometer</span><button type="button" class="pr-zeit" data-min="5" aria-label="5 Minuten. Antippen startet die Uhr.">5 Min.</button><span class="pr-form">alle, dann allein</span></p><h2>Was fällt euch auf?</h2><div class="ge-text" style="font-size:24px"><p>Wo stehen die meisten Kreuze? Was überrascht dich?</p><p>Wer steht ganz links oder ganz rechts? Warum dort?</p><p>Wer würde sein Kreuz verschieben? Welche Information fehlt?</p></div><div style="height:18px"></div><p class="pr-auftrag"><span class="pr-nr">11</span><span><b>Entwickle</b> eine Idee: Was müsste passieren, damit die Kreuze nach links wandern? <b>Schreibe</b> sie ins Heft.<span class="pr-niveau">●●○ E</span></span></p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Meine Idee" data-platzhalter="Meine Idee" style="min-height:100px"></div><p class="pr-hilfe"><b>Satzbausteine:</b> Es müsste …, damit … · Wenn …, dann …</p><p class="pr-tipp">Einige Ideen lesen wir vor. In der nächsten Stunde geht es um Hochwasserschutz.</p></section>
+</div>
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../assets/garden/praes.js" defer></script>
 <script type="application/json" id="lp-spiel-daten">
 {
  "titel": "Hochwasser am Jangtse",
@@ -29,218 +126,8 @@
  "spiele": ["memory", "quiz", "zuordnen"]
 }
 </script>
-<script src="../../../../../assets/js/prefs.js"></script>
-<script src="../../../../../assets/js/material.js" defer></script>
-<style>
-.gross{font-size:44px;font-weight:500;line-height:1.2;margin:4px 0 10px}
-.meld{background:#fff;color:var(--ink);border-radius:18px;padding:24px 30px}
-.meld .ct{font-weight:500;font-size:24px;color:var(--g);margin:0 0 8px}
-.meld p{font-size:27px;line-height:1.4;margin:0 0 10px}
-.meld small{display:block;margin-top:12px}
-.meld.foto{display:block;padding:14px 22px}.meld.foto .gross{font-size:38px;margin:0 0 4px}.meld.foto p{font-size:23px;line-height:1.3}
-.satz{font-size:27px;line-height:1.7;margin:6px 0}
-.lueck.breit{min-width:200px}
-.m1{background:#fff;border:2px solid var(--g);border-radius:16px;padding:14px 20px}
-.m1 .ct{font-weight:500;font-size:24px;color:var(--dk);margin:0 0 6px}
-.m1 p{font-size:20px;line-height:1.35;margin:0 0 6px}
-.wort{background:var(--mint);border-radius:16px;padding:8px 16px;font-size:18px;line-height:1.4}
-.kd{display:block;width:100%;height:auto}
-.hw{font-size:15px;color:var(--ink3);margin:6px 0 0}
-.bkd{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
-.gr{display:grid;gap:12px}
-.kd-g{stroke:var(--line);stroke-width:1}.kd-a{stroke:var(--ink);stroke-width:2}.kd-t{font-size:16px;fill:var(--ink2);font-family:inherit}.kd-w{font-size:20px;font-weight:500;fill:var(--ink);font-family:inherit}
-.kz{display:grid;gap:6px;margin:8px 0}.kz-z{display:grid;grid-template-columns:40px 1fr;align-items:center;gap:8px}.kz-z .dz{min-height:56px}.kz-p{margin:0 0 0 48px;font-size:16px;line-height:1;color:var(--ink3)}
-.qmap{position:relative;cursor:crosshair}
-.qm{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:5px solid var(--dk);background:rgba(255,255,255,.55);pointer-events:none}
-.qm.falsch{border-style:dashed}
-.qm.lsg{border-color:var(--g)}
-.qm span{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;white-space:nowrap;font-size:15px;font-weight:500;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:0 6px}
-.qbox{margin-top:12px;background:#fff;border:2px solid var(--g);border-radius:16px;padding:12px 18px}
-.qfrage{font-size:26px;line-height:1.3;margin:0 0 8px}
-.qbox .fb{min-height:34px;font-size:20px;margin:0 0 8px}
-.qtools{display:flex;gap:10px;flex-wrap:wrap}
-.pm{display:grid;gap:8px}
-.pm-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.pm-m{font-size:20px;color:var(--ink2);margin-right:4px}
-.pm-sp{flex:1}
-.pm-bar button{font:inherit;font-size:20px;min-height:44px;min-width:44px;padding:0 16px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;touch-action:manipulation;display:inline-flex;align-items:center;gap:8px}
-.pm-bar button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
-.pm-bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
-.pm-bar svg circle{fill:currentColor;stroke:none}
-.pm-feld{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border-bottom:2px solid var(--ink)}
-.pm-s{display:flex;flex-direction:column}
-.pm-st{display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:center;gap:2px;min-height:190px;padding:4px}
-.pm-st svg{width:34px;height:34px;fill:none;stroke:var(--dk);stroke-width:3;stroke-linecap:round}
-.pm-st svg.ich{fill:var(--g);stroke:none}
-.pm-l{font:inherit;font-size:34px;min-height:64px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;touch-action:manipulation}
-.pm-s:nth-child(even) .pm-l{background:var(--mint)}
-.pm-t{font-size:18px;color:var(--ink2);min-height:26px;margin-top:6px;text-align:center}
-.pm-mini{display:block;width:100%;height:auto}
-</style>
-</head>
-<body class="lp-pres" data-root="../../../../../" data-title="Hochwasser am Jangtse" data-subject="Geografie" data-grade="Klasse 7">
-<noscript><p class="lp-noscript"><a href="../../../../../">Zurück zum Portal</a> · Diese Präsentation benötigt JavaScript für die vollständige Darstellung.</p></noscript>
-<div id="buehne">
-<div id="stage">
-<section class="slide" data-min="3">
-<p class="phase">Teil 1 · Einstieg · Do Now · Wiederholung</p>
-<h1 class="k">Do Now: Kette aus der letzten Stunde</h1>
-<span class="badge">3 Min. · allein, schriftlich</span>
-<div class="mint pad"><p class="task"><span class="snr">a</span><span><b>Ergänze</b> die Kette aus der Monsun-Stunde. Schreibe die Wörter in die Lücken.</span><i class="lvl">●○○</i></p></div><p class="satz" style="margin-top:18px">Sommer → Südwestmonsun → feuchte Luft vom <span class="lueck breit" contenteditable="true" aria-label="Lücke 1"></span> → steigt am <span class="lueck breit" contenteditable="true" aria-label="Lücke 2"></span> auf → <span class="lueck breit" contenteditable="true" aria-label="Lücke 3"></span></p><div class="wort" style="margin-top:12px"><b>Wortspeicher</b> · Meer · Gebirge · Regen</div><div data-zeige-wrap style="margin-top:16px"><button class="b" data-zeige>Lösung zeigen</button><div class="lsg-box mint" style="font-size:24px;margin-top:10px;padding:12px 18px">Sommer → Südwestmonsun → feuchte Luft vom <b>Meer</b> → steigt am <b>Gebirge</b> auf → <b>Regen</b></div></div>
-</section>
-
-<section class="slide dark" data-film data-folge data-min="2">
-<p class="phase">Teil 1 · Einstieg · Impuls</p>
-<h1 class="k">Eine Straße in China</h1>
-<span class="badge">2 Min. · Plenum</span>
-<div class="split" style="grid-template-columns:1fr 1fr;align-items:start"><div class="meld foto"><div class="ct">China · Juni 2010</div><p class="gross">mehr als 10 Millionen</p><p>Menschen sind von einem Hochwasser betroffen. Viele Flüsse treten über die Ufer.</p><small>Nach Spiegel, 20.06.2010 (Schulbuch Diercke, S. 33).</small></div><div class="meld foto"><img src="../bilder/hochwasser-strasse.jpg" alt="Foto: Eine überflutete Straße in Südwestchina. Das braune Wasser steht hoch, kleine Boote fahren zwischen den Häusern." style="display:block;width:100%;height:330px;object-fit:cover;object-position:center 40%;border-radius:12px"><small style="margin-top:4px;font-size:14px">Foto: Schulbuch Diercke, S. 32, M1 (Ausschnitt).</small></div></div>
-</section>
-
-<section class="slide" data-min="3">
-<p class="phase">Teil 1 · Einstieg · Fragenentwicklung</p>
-<h1 class="k">Eure Fragen</h1>
-<span class="badge">3 Min. · Partner, Plenum</span>
-<div data-fragenfeld></div>
-</section>
-
-<section class="slide" data-min="6">
-<p class="phase">Teil 1 · Orientierung</p>
-<h1 class="k">Wo liegt der Jangtse?</h1>
-<span class="badge">6 Min. · Partner</span>
-<div class="split" style="grid-template-columns:1.3fr 1fr;gap:24px"><div><div class="frame"><div class="qmap" id="qmap" role="img" aria-label="Karte des Jangtse zum Antippen. Gefragt sind Chongqing, Drei-Schluchten-Damm, Wuhan, Shanghai und der Pazifische Ozean."><img src="../bilder/karte-jangtse.jpg" alt="" style="display:block;width:100%;height:auto"></div></div></div><div><div class="mint pad"><p class="task"><span class="snr">1</span><span><b>Lokalisiere</b> die Orte in der Karte. <b>Tippe</b> auf die Stelle, die gefragt ist.</span><i class="lvl">●○○</i></p></div><div class="qbox" id="qbox"><p class="qfrage" id="qfrage" aria-live="polite"></p><p class="fb" id="qfb" role="status" aria-live="polite"></p><div class="qtools"><button class="b" type="button" id="qweiter">Nächste Frage</button><button class="b sec" type="button" id="qloes">Lösung zeigen</button><button class="b sec" type="button" id="qneu">Neu</button></div><p class="hw" id="qstand"></p><p class="hw">Karte: Schulbuch Diercke, S. 32, M2.</p></div></div></div>
-</section>
-
-<section class="slide" data-min="4">
-<p class="phase">Teil 1 · Erarbeitung 1 · Diagramm</p>
-<h1 class="k">Wohin fließt der Regen?</h1>
-<span class="badge">4 Min. · allein</span>
-<div class="bkd"><div><div class="frame"><svg viewBox="0 0 560 320" class="kd" role="img" aria-label="Eigene Zeichnung, Säulendiagramm. Direkter Abfluss von 100 Litern Regenwasser in Litern, gerundet nach dem Schulbuch: dichter Wald 33, Dauerwiese 37, Weide 48, Ödland 60, versiegelte Flächen 100."><line x1="64" x2="548" y1="260" y2="260" class="kd-g"/><text x="56" y="265" text-anchor="end" class="kd-t">0</text><line x1="64" x2="548" y1="216" y2="216" class="kd-g"/><text x="56" y="221" text-anchor="end" class="kd-t">20</text><line x1="64" x2="548" y1="172" y2="172" class="kd-g"/><text x="56" y="177" text-anchor="end" class="kd-t">40</text><line x1="64" x2="548" y1="128" y2="128" class="kd-g"/><text x="56" y="133" text-anchor="end" class="kd-t">60</text><line x1="64" x2="548" y1="84" y2="84" class="kd-g"/><text x="56" y="89" text-anchor="end" class="kd-t">80</text><line x1="64" x2="548" y1="40" y2="40" class="kd-g"/><text x="56" y="45" text-anchor="end" class="kd-t">100</text><text x="64" y="16" class="kd-t">Liter von 100 Litern Regen, die direkt abfließen</text><rect x="80" y="187" width="68" height="73" fill="var(--g)"/><text x="114" y="181" text-anchor="middle" class="kd-w">33</text><text x="114" y="282" text-anchor="middle" class="kd-t">Wald</text><text x="114" y="300" text-anchor="middle" class="kd-t">(dicht)</text><rect x="173" y="179" width="68" height="81" fill="var(--g)"/><text x="207" y="173" text-anchor="middle" class="kd-w">37</text><text x="207" y="282" text-anchor="middle" class="kd-t">Dauer-</text><text x="207" y="300" text-anchor="middle" class="kd-t">wiese</text><rect x="266" y="154" width="68" height="106" fill="var(--g)"/><text x="300" y="148" text-anchor="middle" class="kd-w">48</text><text x="300" y="282" text-anchor="middle" class="kd-t">Weide</text><text x="300" y="300" text-anchor="middle" class="kd-t"></text><rect x="359" y="128" width="68" height="132" fill="var(--g)"/><text x="393" y="122" text-anchor="middle" class="kd-w">60</text><text x="393" y="282" text-anchor="middle" class="kd-t">Ödland</text><text x="393" y="300" text-anchor="middle" class="kd-t"></text><rect x="452" y="40" width="68" height="220" fill="var(--dk)"/><text x="486" y="34" text-anchor="middle" class="kd-w">100</text><text x="486" y="282" text-anchor="middle" class="kd-t">versiegelte</text><text x="486" y="300" text-anchor="middle" class="kd-t">Flächen</text><line x1="64" x2="548" y1="260" y2="260" class="kd-a"/></svg></div><p class="hw">Direkter Abfluss von 100 Litern Regenwasser in Bäche und Flüsse. Eigene Darstellung, Werte aus dem Schulbuch (Diercke, S. 33, M6) abgelesen und gerundet.</p></div><div><div class="mint pad"><p class="task"><span class="snr">3</span><span><b>Vergleiche</b> wie viel Regenwasser bei dichtem Wald und bei versiegelten Flächen direkt abfließt.</span><i class="lvl">●●○</i></p></div><div class="kasten" contenteditable="true" aria-label="Antwort" style="margin-top:12px;min-height:110px"></div><div class="shilfe" style="margin-top:12px"><b>Satzbausteine</b><br>Bei Wald fließen … Liter ab. · Bei versiegelten Flächen … · Deshalb …</div></div></div>
-</section>
-
-<section class="slide" data-min="9">
-<p class="phase">Teil 1 · Erarbeitung 2 · Text auswerten</p>
-<h1 class="k">Woher kommt das Wasser?</h1>
-<span class="badge">9 Min. · allein, Partner</span>
-<div class="split" style="grid-template-columns:1fr 1.1fr;gap:24px"><div class="m1"><div class="ct">M3 · Ursachen</div><p>Der Jangtse entspringt im Hochland von Tibet. Dann fließt er durch die chinesische Tiefebene.</p><p>Im Frühjahr schmilzt dort der Schnee. Im Sommer bringt der Monsun sehr viel Regen. Beides bestimmt, wie viel Wasser der Fluss führt.</p><p>Der Mensch verstärkt das Problem. Er hat Wälder gerodet, Seen trockengelegt und den Fluss begradigt. Deiche engen den Fluss ein. Das Flussbett wird höher, und das Wasser tritt leichter über die Ufer.</p><p class="hw">Nach Schulbuch Diercke, S. 32, vereinfacht.</p></div><div><div class="mint pad"><p class="task"><span class="snr">4</span><span><b>Lies</b> M3 und <b>nenne</b> vier Ursachen. <b>Ordne</b> sie in die Tabelle.</span><i class="lvl">●●○</i></p><p class="task"><span class="snr">5</span><span><b>Erkläre</b> mit „weil“ und „deshalb“, warum der Jangtse im Sommer über die Ufer tritt.</span><i class="lvl">●●○</i></p></div><table class="tab" style="margin-top:12px"><tr><th>Natur</th><th>Mensch</th></tr><tr><td contenteditable="true" aria-label="Natur 1"></td><td contenteditable="true" aria-label="Mensch 1"></td></tr><tr><td contenteditable="true" aria-label="Natur 2"></td><td contenteditable="true" aria-label="Mensch 2"></td></tr></table><div class="wort" style="margin-top:12px"><b>Wortspeicher</b> · Ein-zugs-ge-biet · Pe-gel · Som-mer-mon-sun · Schnee-schmel-ze · ver-sie-gelt</div></div></div>
-</section>
-
-<section class="slide" data-min="7">
-<p class="phase">Teil 1 · Sicherung · Ursachenkette</p>
-<h1 class="k">Unsere Ursachenkette</h1>
-<span class="badge">7 Min. · Plenum, vorne an der Tafel</span>
-<div data-zuordnen><p class="task s" style="margin-bottom:6px"><span class="snr">1</span><span><b>Verknüpfe</b> die Ursachen zu einer Kette. <b>Ziehe</b> die Karten an die richtige Stelle. Eine Karte passt nicht.</span><i class="lvl">●●○</i></p><div class="split" style="grid-template-columns:1.1fr 1fr;gap:20px;align-items:start"><div><div class="kz"><div class="kz-z"><span class="snr">1</span><div class="dz" data-ans="Der Sommermonsun bringt viel Regen in das Einzugsgebiet.|Im Frühjahr schmilzt der Schnee."></div></div><p class="kz-p">↓</p><div class="kz-z"><span class="snr">2</span><div class="dz" data-ans="Der Sommermonsun bringt viel Regen in das Einzugsgebiet.|Im Frühjahr schmilzt der Schnee."></div></div><p class="kz-p">↓</p><div class="kz-z"><span class="snr">3</span><div class="dz" data-ans="Viel Wasser fließt in den Jangtse. Der Pegel steigt."></div></div><p class="kz-p">↓</p><div class="kz-z"><span class="snr">4</span><div class="dz" data-ans="Der Fluss tritt über die Ufer. Es gibt eine Überschwemmung."></div></div></div><p class="hw" style="margin-top:8px"><b>Verstärker durch den Menschen:</b> Wälder gerodet, Seen trockengelegt, Fluss begradigt, Deiche gebaut.</p></div><div><div class="bank" style="min-height:0;flex-direction:column;align-items:stretch"><span class="dg">Viel Wasser fließt in den Jangtse. Der Pegel steigt.</span><span class="dg">Der Pegel sinkt.</span><span class="dg">Der Sommermonsun bringt viel Regen in das Einzugsgebiet.</span><span class="dg">Der Fluss tritt über die Ufer. Es gibt eine Überschwemmung.</span><span class="dg">Im Frühjahr schmilzt der Schnee.</span></div><div class="ctl"><button class="b chk">Prüfen</button><button class="b sec rst">Neu</button><button class="b lsg" style="background:var(--y);color:var(--ink)">Lösung</button></div><span class="fb"></span></div></div></div>
-</section>
-
-<section class="slide" data-min="5">
-<p class="phase">Teil 1 · Reflexion · Exit-Ticket</p>
-<h1 class="k">Was kann ich jetzt?</h1>
-<span class="badge">5 Min. · allein</span>
-<div data-selbst><div class="sb"><span class="t">Ich kann den Jangtse in der Karte <b>lokalisieren</b>.</span><span class="st"><button aria-pressed="false">kann ich</button><button aria-pressed="false">fast</button><button aria-pressed="false">noch nicht</button></span></div><div class="sb"><span class="t">Ich kann den Pegel im Diagramm <b>beschreiben</b>.</span><span class="st"><button aria-pressed="false">kann ich</button><button aria-pressed="false">fast</button><button aria-pressed="false">noch nicht</button></span></div><div class="sb"><span class="t">Ich kann <b>erklären</b>, warum der Jangtse im Sommer über die Ufer tritt.</span><span class="st"><button aria-pressed="false">kann ich</button><button aria-pressed="false">fast</button><button aria-pressed="false">noch nicht</button></span></div></div><p class="lead s" style="margin-top:14px"><b>Formuliere</b> eine Frage dazu, was nach der Überschwemmung passiert. <i class="lvl">●●○</i></p><div class="kasten" contenteditable="true" aria-label="Exit-Ticket" style="min-height:90px"></div>
-</section>
-
-<section class="slide" data-min="3">
-<p class="phase">Teil 2 · Einstieg · Do Now · Wiederholung</p>
-<h1 class="k">Do Now: Ursachenkette</h1>
-<span class="badge">3 Min. · allein, schriftlich</span>
-<div class="mint pad"><p class="task"><span class="snr">a</span><span><b>Ergänze</b> die Ursachenkette aus der letzten Stunde.</span><i class="lvl">●○○</i></p></div><p class="satz" style="margin-top:18px">Sommermonsun → viel <span class="lueck breit" contenteditable="true" aria-label="Lücke 1"></span> im Einzugsgebiet → der <span class="lueck breit" contenteditable="true" aria-label="Lücke 2"></span> steigt → der Fluss tritt über die <span class="lueck breit" contenteditable="true" aria-label="Lücke 3"></span></p><div class="wort" style="margin-top:12px"><b>Wortspeicher</b> · Regen · Pegel · Ufer</div><div data-zeige-wrap style="margin-top:16px"><button class="b" data-zeige>Lösung zeigen</button><div class="lsg-box mint" style="font-size:24px;margin-top:10px;padding:12px 18px">Sommermonsun → viel <b>Regen</b> im Einzugsgebiet → der <b>Pegel</b> steigt → der Fluss tritt über die <b>Ufer</b></div></div>
-</section>
-
-<section class="slide dark" data-film data-folge data-min="2">
-<p class="phase">Teil 2 · Einstieg · Impuls</p>
-<h1 class="k">Zwei Stimmen</h1>
-<span class="badge">2 Min. · Plenum</span>
-<div class="split" style="grid-template-columns:1fr 1fr;align-items:start"><div class="meld foto"><div class="ct">Bäuerin am Jangtse</div><p class="gross">„Der Fluss gibt uns Wasser und fruchtbaren Boden.“</p></div><div class="meld foto"><div class="ct">Stadtbewohner am Jangtse</div><p class="gross">„Der Fluss bedroht uns jedes Jahr.“</p></div></div><p class="hw" style="color:#fff">Erfundene Aussagen zur Veranschaulichung.</p>
-</section>
-
-<section class="slide" data-min="3">
-<p class="phase">Teil 2 · Einstieg · Fragenentwicklung</p>
-<h1 class="k">Eure Fragen</h1>
-<span class="badge">3 Min. · Partner, Plenum</span>
-<div data-fragenfeld></div>
-</section>
-
-<section class="slide" data-min="10">
-<p class="phase">Teil 2 · Erarbeitung 1 · Text auswerten</p>
-<h1 class="k">Was richtet das Hochwasser an?</h1>
-<span class="badge">10 Min. · allein, Partner</span>
-<div class="split" style="grid-template-columns:1fr 1.1fr;gap:24px"><div><div class="m1"><div class="ct">M4 · Folgen</div><p>Im Juni 2010 regnet es in China tagelang sehr stark. Dutzende Flüsse treten über die Ufer. Staudämme brechen. Es gibt Erdrutsche. Straßen werden beschädigt und der Strom fällt aus. Tausende Häuser werden zerstört.</p><p>Mehr als 10 Millionen Menschen sind betroffen. Über 500 000 Hektar Ackerland werden zerstört. Der Schaden beträgt mehr als 14 Milliarden Yuan (1,65 Milliarden Euro).</p><p class="hw">Nach Spiegel, 20.06.2010 (Schulbuch Diercke, S. 33, M5), vereinfacht.</p></div></div><div><div class="mint pad"><p class="task"><span class="snr">6</span><span><b>Lies</b> M4 und <b>nenne</b> je zwei Folgen für Menschen, Landwirtschaft und Stadt.</span><i class="lvl">●○○</i></p></div><table class="tab" style="margin-top:12px"><tr><th>Menschen</th><th>Landwirtschaft</th><th>Stadt</th></tr><tr><td contenteditable="true" aria-label="Menschen"></td><td contenteditable="true" aria-label="Landwirtschaft"></td><td contenteditable="true" aria-label="Stadt"></td></tr><tr><td contenteditable="true" aria-label="Menschen 2"></td><td contenteditable="true" aria-label="Landwirtschaft 2"></td><td contenteditable="true" aria-label="Stadt 2"></td></tr></table><div class="wort" style="margin-top:12px"><b>Wortspeicher</b> · Ern-te-aus-fall · Not-un-ter-kunft · Über-schwem-mung</div><img src="../bilder/zerstoerte-haeuser.jpg" alt="Foto: Zerstörte Häuser an einem Flussufer, vor den Häusern liegen Steine und Geröll." style="display:block;width:100%;height:120px;object-fit:cover;border-radius:12px;margin-top:6px"><p class="hw">Foto: Schulbuch Diercke, S. 33, M3.</p></div></div>
-</section>
-
-<section class="slide" data-min="10">
-<p class="phase">Teil 2 · Erarbeitung 2 · Wirkungskette</p>
-<h1 class="k">Von der Ursache zur Folge</h1>
-<span class="badge">10 Min. · Partner</span>
-<div data-aufbau class="gr" style="grid-template-columns:1fr"><div class="karte" data-s="1" style="padding:10px 16px"><p style="margin:0;font-size:24px"><b>1</b> · Frühjahr Schneeschmelze, Sommer Monsunregen.</p></div><div class="karte" data-s="2" style="padding:10px 16px"><p style="margin:0;font-size:24px"><b>2</b> · Der Pegel steigt. Der Fluss tritt über die Ufer.</p></div><div class="karte" data-s="3" style="padding:10px 16px"><p style="margin:0;font-size:24px"><b>3</b> · Felder, Straßen und Häuser stehen unter Wasser.</p></div><div class="karte" data-s="4" style="padding:10px 16px"><p style="margin:0;font-size:24px"><b>4</b> · Die Ernte fällt aus. Menschen verlassen ihre Häuser.</p></div></div><div class="mint pad" style="margin-top:12px"><p class="task"><span class="snr">7</span><span><b>Verknüpfe</b> Ursachen und Folgen zu einer Wirkungskette. <b>Prüfe</b> die Kette deines Partners.</span><i class="lvl">●●○</i></p></div>
-</section>
-
-<section class="slide" data-min="7">
-<p class="phase">Teil 2 · Transfer · Pegel-Barometer</p>
-<h1 class="k">Wer bleibt am Fluss?</h1>
-<span class="badge">7 Min. · allein</span>
-<div class="split" style="grid-template-columns:1.2fr 1fr;gap:24px;align-items:start"><div><div class="mint pad"><p class="task"><span class="snr">8</span><span><b>Entscheide</b> für dich: Würdest du am Jangtse wohnen bleiben oder wegziehen? Wähle eine Zahl von 0 bis 5.</span><i class="lvl">●○○</i></p></div><div class="mint pad" style="margin-top:12px"><p class="task"><span class="snr">9</span><span><b>Begründe</b> deine Entscheidung mit weil oder deshalb. Nutze die Wirkungskette.</span><i class="lvl">●●○</i></p></div><div class="shilfe" style="margin-top:12px"><b>Satzbausteine</b><br>Ich bleibe, weil … · Ich ziehe weg, weil … · Deshalb setze ich mein Kreuz bei …</div></div><div><svg class="pm-mini" viewBox="0 0 420 150" role="img" aria-label="Pegelmesser mit sechs Stufen. Links 0 Ich bleibe am Fluss, rechts 5 Ich ziehe weg."><g stroke="var(--ink)" stroke-width="2"><rect x="10" y="30" width="66" height="56" fill="#fff"/><rect x="76" y="30" width="66" height="56" fill="var(--mint)"/><rect x="142" y="30" width="66" height="56" fill="#fff"/><rect x="208" y="30" width="66" height="56" fill="var(--mint)"/><rect x="274" y="30" width="66" height="56" fill="#fff"/><rect x="340" y="30" width="66" height="56" fill="var(--mint)"/></g><g font-size="30" text-anchor="middle" fill="var(--ink)" font-family="inherit"><text x="43" y="70">0</text><text x="109" y="70">1</text><text x="175" y="70">2</text><text x="241" y="70">3</text><text x="307" y="70">4</text><text x="373" y="70">5</text></g><g font-size="17" fill="var(--ink2)" font-family="inherit"><text x="10" y="112">Ich bleibe am Fluss</text><text x="406" y="112" text-anchor="end">Ich ziehe weg</text></g></svg><div class="wort" style="margin-top:12px"><b>Wortspeicher</b> · Über-schwem-mung · Ern-te-aus-fall · Ein-zugs-ge-biet · Pe-gel</div></div></div>
-</section>
-
-<section class="slide" data-min="5">
-<p class="phase">Teil 2 · Transfer · Pegel-Barometer</p>
-<h1 class="k">Pegelmesser der Klasse</h1>
-<span class="badge">5 Min. · Plenum</span>
-<div class="pm" data-pegelmesser>
-<div class="pm-bar"><span class="pm-m">Tippe auf eine Zahl, um ein Kreuz zu setzen.</span><span class="pm-sp"></span><button type="button" data-zurueck>Zurück</button><button type="button" data-leeren>Leeren</button></div>
-<div class="pm-feld"><div class="pm-s"><div class="pm-st" data-st="0"></div><button type="button" class="pm-l" data-n="0" aria-label="Stufe 0, Ich bleibe am Fluss">0</button><span class="pm-t">Ich bleibe am Fluss</span></div><div class="pm-s"><div class="pm-st" data-st="1"></div><button type="button" class="pm-l" data-n="1" aria-label="Stufe 1">1</button><span class="pm-t"></span></div><div class="pm-s"><div class="pm-st" data-st="2"></div><button type="button" class="pm-l" data-n="2" aria-label="Stufe 2">2</button><span class="pm-t"></span></div><div class="pm-s"><div class="pm-st" data-st="3"></div><button type="button" class="pm-l" data-n="3" aria-label="Stufe 3">3</button><span class="pm-t"></span></div><div class="pm-s"><div class="pm-st" data-st="4"></div><button type="button" class="pm-l" data-n="4" aria-label="Stufe 4">4</button><span class="pm-t"></span></div><div class="pm-s"><div class="pm-st" data-st="5"></div><button type="button" class="pm-l" data-n="5" aria-label="Stufe 5, Ich ziehe weg">5</button><span class="pm-t">Ich ziehe weg</span></div></div>
-<div class="mint pad" style="margin-top:8px"><p class="task"><span class="snr">10</span><span><b>Setze</b> dein Kreuz auf den Pegelmesser. <b>Nenne</b> danach deine Begründung mit weil oder deshalb.</span><i class="lvl">●●○</i></p></div>
-</div>
-</section>
-
-<section class="slide" data-min="5">
-<p class="phase">Teil 2 · Reflexion · Pegel-Barometer</p>
-<h1 class="k">Was fällt euch auf?</h1>
-<span class="badge">5 Min. · Plenum, allein</span>
-<div class="split" style="grid-template-columns:1fr 1fr;gap:24px;align-items:start"><div class="gr"><div class="karte" style="padding:10px 16px"><p style="margin:0;font-size:24px">Wo stehen die meisten Kreuze? Was überrascht dich?</p></div><div class="karte" style="padding:10px 16px"><p style="margin:0;font-size:24px">Wer steht ganz links oder ganz rechts? Warum dort?</p></div><div class="karte" style="padding:10px 16px"><p style="margin:0;font-size:24px">Wer würde sein Kreuz verschieben? Welche Information fehlt?</p></div></div><div><div class="mint pad"><p class="task"><span class="snr">11</span><span><b>Entwickle</b> eine Idee: Was müsste passieren, damit die Kreuze nach links wandern? <b>Schreibe</b> sie ins Heft.</span><i class="lvl">●●○</i></p></div><div class="shilfe" style="margin-top:12px"><b>Satzbausteine</b><br>Es müsste …, damit … · Wenn …, dann …</div><div class="kasten" contenteditable="true" aria-label="Meine Idee" style="margin-top:12px;min-height:100px"></div><p class="hw">Einige Ideen lesen wir vor. Am Donnerstag geht es um Hochwasserschutz.</p></div></div>
-</section>
-
-<div id="nummer"></div>
-<div id="nav"><i></i></div>
-<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
-</div>
-</div>
-<script>
-(function(){
-var F=[{n:"Chongqing",l:"Chongqing",x:2.8,y:77.8,r:7},{n:"den Drei-Schluchten-Damm",l:"Drei-Schluchten-Damm",x:29.3,y:64.6,r:7},{n:"Wuhan",l:"Wuhan",x:47.2,y:65.2,r:6},{n:"Shanghai",l:"Shanghai",x:86.6,y:56.3,r:7},{n:"den Pazifischen Ozean",l:"Pazifischer Ozean",x:90,y:38,r:12}];
-var map=document.getElementById('qmap');if(!map)return;
-var qf=document.getElementById('qfrage'),fb=document.getElementById('qfb'),st=document.getElementById('qstand'),wb=document.getElementById('qweiter');
-var i=0,ok=0,fertig=false,beantwortet=false;
-function weg(){[].forEach.call(map.querySelectorAll('.qm'),function(m){m.remove()})}
-function marker(x,y,cls,txt){var m=document.createElement('div');m.className='qm '+cls;m.style.left=x+'%';m.style.top=y+'%';if(txt){var s=document.createElement('span');s.textContent=txt;m.appendChild(s)}map.appendChild(m)}
-function frage(){weg();beantwortet=false;fb.className='fb';fb.textContent='';wb.disabled=true;
- if(i>=F.length){fertig=true;qf.textContent='Fertig.';fb.className='fb '+(ok===F.length?'good':'warn');fb.textContent=ok+' von '+F.length+' richtig.';st.textContent='';return}
- qf.innerHTML='<b>Tippe</b> auf '+F[i].n+'.';st.textContent='Frage '+(i+1)+' von '+F.length}
-map.addEventListener('click',function(e){if(fertig||beantwortet)return;
- var r=map.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*100,py=(e.clientY-r.top)/r.height*100,t=F[i];
- var d=Math.sqrt(Math.pow(px-t.x,2)+Math.pow((py-t.y)*r.height/r.width,2));
- beantwortet=true;wb.disabled=false;
- if(d<=t.r){ok++;marker(px,py,'','');fb.className='fb good';fb.textContent='Richtig.'}
- else{marker(px,py,'falsch','');marker(t.x,t.y,'lsg','hier');fb.className='fb warn';fb.textContent='Nicht richtig. Gesucht war: '+t.l+'.'}
- i++;});
-wb.addEventListener('click',function(){frage()});
-document.getElementById('qneu').addEventListener('click',function(){i=0;ok=0;fertig=false;frage()});
-document.getElementById('qloes').addEventListener('click',function(){weg();F.forEach(function(t){marker(t.x,t.y,'lsg',t.l)})});
-frage();
-})();
-</script>
-<script>
-(function(){
-var w=document.querySelector('[data-pegelmesser]');if(!w)return;
-var modus='rolle',log=[];
-var X='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg>';
-function neu(){[].forEach.call(w.querySelectorAll('.pm-st'),function(e){e.innerHTML=''});log.forEach(function(m){w.querySelector('[data-st="'+m.n+'"]').insertAdjacentHTML('beforeend',X)})}
-[].forEach.call(w.querySelectorAll('.pm-l'),function(b){b.addEventListener('click',function(){log.push({n:b.getAttribute('data-n'),m:modus});neu()})});
-w.querySelector('[data-zurueck]').addEventListener('click',function(){log.pop();neu()});
-w.querySelector('[data-leeren]').addEventListener('click',function(){log=[];neu()});
-})();
-</script>
-<script src="../../../../../assets/js/stunde.js" defer></script>
-<script src="../../../../../assets/js/impulsfilm.js" defer></script>
-<script src="../../../../../assets/js/praesentation.js" defer></script>
+<script src="../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../assets/garden/praes-extra.js" defer></script>
+<script src="../../../../../assets/garden/praes-ueben.js" defer></script>
 </body>
 </html>
