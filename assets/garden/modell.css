@@ -136,5 +136,20 @@ main .au-wahl{margin-top:var(--space-md)}
 .mn-knoepfe .knopf[aria-pressed="true"]{border-bottom:3px solid var(--color-accent);color:var(--color-accent)}
 @media (min-width:44em){.mb-paar.mb-neu:not(.mb-drei){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-column-gap:var(--space-lg);align-items:start;width:94vw;max-width:104rem;margin-left:50%;transform:translateX(-50%)}.mb-paar.mb-neu:not(.mb-drei) .mb-links{display:block}.mb-paar.mb-neu>div+div{margin-top:0}}
 @media (min-width:62em){.mn-kurz .lead{max-width:none}.mn-kurz .passt{padding-top:var(--space-md)}.passt-modell .mb-neu h3{float:none;min-height:0;line-height:1.3;margin:0 0 var(--space-xs)}.passt-modell .mb-neu .mb-links h3{margin-right:0}}
+
+/* Nahrungsnetz */
+.nn-bild{display:block;width:100%;height:auto;aspect-ratio:1.25;background:#F3F5E9;cursor:pointer}
+@media (min-width:62em){.nn-paar .nn-bild,.nn-paar .nn-uhr{max-width:max(calc((100vh - 23rem) * 1.25),26rem)}}
+.nn-lesen{margin:.2rem 0 var(--space-xs);max-width:none}.nn-uhr{display:flex;align-items:center}.nn-uhr[hidden]{display:none}.nn-uhr .knopf{margin:0 var(--space-md) 0 0;min-width:8rem}.nn-uhr label{flex:1 1 auto}
+.nn-tipp{margin:0 0 var(--space-xs);max-width:none}.nn-karte{display:grid;grid-template-columns:7rem minmax(0,1fr);grid-column-gap:var(--space-md);align-items:start;margin:0 0 var(--space-sm);padding-bottom:var(--space-sm);border-bottom:1px solid var(--color-rule-2)}.nn-karte[hidden]{display:none}
+.nn-karte img{width:7rem;height:7rem;border-radius:50%;object-fit:cover;display:block}.nn-karte p{margin:0 0 .3rem;max-width:none;line-height:1.45}.nn-karte .knopf{grid-column:2;justify-self:start;margin:.2rem 0 0}
+.nn-g{color:#1F5B22}.nn-r{color:#A3240F}.nn-wahl{margin:0 0 var(--space-xs);max-width:none;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}.nn-wahl label{min-height:2.75rem;line-height:2.75rem;cursor:pointer}.nn-wahl input{width:1.25rem;height:1.25rem;vertical-align:-.2em;margin-right:.3rem;accent-color:var(--color-accent)}
+.nn-frage ul{list-style:none;margin:0 0 var(--space-sm);padding:0;max-width:none}.nn-frage li{display:flex;align-items:center;margin:0;padding:.2rem 0;border-top:1px solid var(--color-rule-2)}.nn-frage li span{flex:1 1 auto}.nn-frage li .knopf{margin:0 0 0 var(--space-md)}.nn-frage .knopf[aria-pressed="true"]{border-bottom:3px solid var(--color-accent);color:var(--color-accent)}
+.nn-urteil{margin:0 0 var(--space-xs);max-width:none}.nn-liste{list-style:none;margin:0;padding:0;max-width:none}.nn-liste li{margin:0;padding:0;border-top:1px solid var(--color-rule-2)}
+.nn-liste button{display:grid;grid-template-columns:8.6rem 7.2rem minmax(0,1fr);width:100%;padding:.4rem 0;border:0;background:none;font:inherit;line-height:1.35;color:inherit;text-align:left;cursor:pointer}.nn-liste span{font-weight:700}.nn-liste i{font-style:normal}
+.nn-ring{display:inline-block;width:.9rem;height:.9rem;border-radius:50%;border:3px solid;vertical-align:-.1rem;margin-right:.3rem}.nn-pflanze{border-color:#3C6B2F}.nn-tier{border-color:#1F4A8C}.nn-zersetzer{border-color:#6B4A1F}
+.nn-legende{list-style:none;margin:var(--space-sm) 0 0;padding:0;max-width:none}.nn-legende li{margin:0 0 .35rem;padding:0;line-height:1.4}
+@media (max-width:61.99em){.nn-liste button{grid-template-columns:minmax(0,1fr) auto}.nn-liste i{grid-column:1/-1}.nn-frage li{flex-wrap:wrap}.nn-frage li span{flex:1 0 100%}.nn-frage li .knopf{margin:0 var(--space-md) 0 0}}
+
 @media (min-width:62em){.mb-paar.mb-neu.he-paar:not(.mb-drei){grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.passt-modell .he-paar .bfilm-bild,.passt-modell .he-paar .au-bild{max-width:max(calc((100vh - 35rem) * 1.778),26rem)}}
 @media (min-width:62em){.passt-modell .mb-neu.he-paar .mb-links h3{float:left;line-height:2.75rem}}
