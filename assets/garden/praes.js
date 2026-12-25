@@ -114,28 +114,30 @@
   var neu = document.querySelectorAll("[data-film-neu]");
   for (i = 0; i < neu.length; i++) neu[i].addEventListener("click", function () { film(folien[nr]); });
 
-  /* ---------- Fragenfeld ---------- */
-  var feld = document.querySelector("[data-fragenfeld]");
-  if (feld) {
-    var imp = feld.querySelector("[data-impulse]"), impulse = imp.getAttribute("data-impulse").split("|"), ii = 0;
+  /* ---------- Fragenfeld ---------- (mehrere je Präsentation möglich, zum Beispiel Teil 1 und Teil 2: jedes sammelt eigene Fragen) */
+  function fragenfeld(feld, k) {
+    var imp = feld.querySelector("[data-impulse]"), impulse = imp.getAttribute("data-impulse").split("|"), ii = 0, F = "fragen" + (k || ""), L = "leitfrage" + (k || "");
     feld.querySelector("[data-impuls-weiter]").addEventListener("click", function () { ii = (ii + 1) % impulse.length; imp.textContent = impulse[ii]; });
     var liste = feld.querySelector("[data-fragen]"), form = feld.querySelector("[data-frage-form]"), ein = form.querySelector("input");
-    daten.fragen = daten.fragen || [];
+    daten[F] = daten[F] || [];
+    function waehle(t) { daten[L] = t; daten.leitfrage = t; }
     function malen() {
       liste.innerHTML = "";
-      for (var i = 0; i < daten.fragen.length; i++) {
+      for (var i = 0; i < daten[F].length; i++) {
         var li = document.createElement("li"), b = document.createElement("button");
-        b.type = "button"; b.textContent = daten.fragen[i]; b.setAttribute("aria-pressed", daten.leitfrage === daten.fragen[i] ? "true" : "false");
-        b.addEventListener("click", function () { daten.leitfrage = this.textContent; sichern(); malen(); });
+        b.type = "button"; b.textContent = daten[F][i]; b.setAttribute("aria-pressed", daten[L] === daten[F][i] ? "true" : "false");
+        b.addEventListener("click", function () { waehle(this.textContent); sichern(); malen(); });
         li.appendChild(b); liste.appendChild(li);
       }
     }
     form.addEventListener("submit", function (ev) {
       ev.preventDefault(); var t = ein.value.trim(); if (!t) return;
-      daten.fragen.push(t); if (daten.fragen.length === 1) daten.leitfrage = t; ein.value = ""; sichern(); malen();
+      daten[F].push(t); if (daten[F].length === 1) waehle(t); ein.value = ""; sichern(); malen();
     });
     malen();
   }
+  var fragenfelder = document.querySelectorAll("[data-fragenfeld]");
+  for (i = 0; i < fragenfelder.length; i++) fragenfeld(fragenfelder[i], i);
   function leitfrageZeigen() { var el = document.querySelectorAll("[data-leitfrage]"); for (var q = 0; q < el.length; q++) if (daten.leitfrage) el[q].textContent = daten.leitfrage; }
 
   /* ---------- Strichliste und Selbsteinschätzung ---------- */
