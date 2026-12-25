@@ -4,6 +4,7 @@
 .au-punkt{position:absolute;width:2.75rem;height:2.75rem;margin:-1.375rem 0 0 -1.375rem;padding:0;border:0;background:transparent;font:700 1rem/1.75rem var(--font-body);color:#072311;cursor:pointer;white-space:nowrap;z-index:1}
 .au-punkt::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:1.75rem;height:1.75rem;margin:-.875rem 0 0 -.875rem;border-radius:50%;background:#FBFCF6;border:2px solid #072311;box-sizing:border-box}
 .au-punkt[aria-pressed="true"]::before{background:#C3DBA6}
+.au-punkt[aria-pressed="false"]{z-index:3}
 @media (min-width:40.01em){.au-punkt[aria-pressed="true"]{width:auto;height:2rem;margin:-1rem 0 0 -1.375rem;padding:0 .6rem;line-height:2rem;background:#FBFCF6;border-radius:2px;z-index:2}.au-punkt[aria-pressed="true"]::before{display:none}.au-punkt[aria-pressed="true"]::after{content:" " attr(data-n)}}
 .au-geprueft{min-height:1.6em;margin:var(--space-xs) 0;font-weight:700;max-width:none}
 .au-woerter{margin:var(--space-sm) 0}
@@ -116,6 +117,12 @@ main .au-wahl{margin-top:var(--space-md)}
 /* Monsun: Karte passt mit auf den Bildschirm */
 @media (min-width:62em){.passt-modell .ze-paar .au-bild{max-width:max(calc((100vh - 26rem) * 1.778),24rem)}.passt-modell .ze-rund{max-width:min(32rem,calc(100vh - 28rem))}.passt-modell .ze-paar .au-stand{margin-top:var(--space-sm);min-height:0}}
 @media (min-width:62em){.passt-modell .mo-feld{max-width:calc((100vh - 21rem) * .961);min-width:60%}.passt-modell .mb-neben .mo-stand{min-height:0}.passt-modell+section .mo-legende{margin-top:0}}
+/* Herz und Blutkreislauf */
+.he-bild{display:block;width:100%;height:auto;aspect-ratio:.76}.he-rot{color:#A3240F}.he-blau{color:#1F4A8C}
+.he-text{margin:var(--space-xs) 0;min-height:4.8em;max-width:none}.he-tun{margin:0;max-width:none}.he-tun .knopf{margin:0 var(--space-md) 0 0}
+.he-organe caption{text-align:left;margin-bottom:.2rem}.he-zelle{width:42%}.eb-werte .he-zelle{padding-left:.6rem}.he-balken{display:block;height:1rem;background:#B3240F}
+@media (max-width:40em){.he-werte .he-organe{margin-top:var(--space-md)}}
+@media (min-width:62em){.passt-modell .he-paar{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.passt-modell .he-bild{width:auto;max-width:100%;height:max(calc(100vh - 26rem),24rem);margin:0 auto}.passt-modell .he-text{min-height:3.1em}.passt-modell .he-paar .bfilm-bild,.passt-modell .he-paar .au-bild{max-width:max(calc((100vh - 35rem) * 1.6),24rem)}}
 
 /* Blutzucker */
 .bz-paar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bz-bild{display:block;width:100%;height:auto;aspect-ratio:1.61;background:#F3F5E9}
@@ -123,6 +130,36 @@ main .au-wahl{margin-top:var(--space-md)}
 .bz-wahl .knopf[aria-pressed="true"]{border-bottom:3px solid var(--color-accent);color:var(--color-accent)}
 .bz-text{margin:var(--space-xs) 0;min-height:3.4em;max-width:none}.bz-werte{margin-top:var(--space-xs)}
 .bz-zelle{width:52%;padding-left:.6rem}.bz-balken{display:block;height:1rem;background:#1F4A8C}
+
+
+
+/* Hochwasser Spree */
+.hw-tun .knopf[aria-pressed="true"]{border-bottom:3px solid var(--color-accent);color:var(--color-accent)}
+.hw-bild{display:block;width:100%;height:auto;background:#F3F5E9;margin:0 0 var(--space-xs)}#hw-ufer{aspect-ratio:1.6}#hw-kurve{aspect-ratio:4.09;margin:0;cursor:pointer}#hw-karte{aspect-ratio:.6985;cursor:pointer}
+.hw-uhr{display:flex;align-items:center;max-width:none;margin:0 0 var(--space-xs)}.hw-uhr .knopf{flex:0 0 auto;margin:0 var(--space-md) 0 0}.hw-uhr label{flex:1 1 auto;margin:0}.hw-uhr input{display:block;width:100%}
+.hw-regler{margin:0 0 var(--space-sm);max-width:none;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between}.hw-regler label{margin-right:var(--space-sm)}.hw-regler output{font-weight:600;white-space:nowrap}.hw-regler input{flex:1 0 100%;width:100%}
+.hw-tun{margin:0;max-width:none}.hw-tun .knopf{margin:0 var(--space-sm) .2rem 0}.hw-name{display:block}
+.hw-text{margin:var(--space-xs) 0 0;min-height:3em;max-width:none}.hw-zeichen{margin:0;max-width:none}.hw-strich{display:inline-block;width:1.4rem;height:.3rem;background:#1F5FB0;vertical-align:.2em;margin-right:.35rem}.hw-mehr{height:.5rem;background:#7B4FA3;vertical-align:.08em;margin-left:.6rem}.hw-hoch{height:.75rem;background:#C8402F;vertical-align:-.05em;margin-left:.6rem}
+.hw-legende{margin:0;padding-left:1.1rem;max-width:none}.hw-legende li{margin:0 0 .35rem}
+@media (min-width:26em){.hw-zwei{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);grid-column-gap:var(--space-md);align-items:start}}
+@media (min-width:44em) and (max-width:61.99em){.hw-zwei{display:block}.hw-zwei #hw-karte{max-width:15rem}}
+@media (min-width:62em){#hw-ufer{max-width:max(calc((100vh - 35.5rem) * 1.6),26rem)}#hw-karte{max-width:max(calc((100vh - 26rem) * .6985),13rem)}}
+
+/* Vererbung */
+.vb-paar .mb-links h3{float:none}.vb-paar .bfilm-bild{width:100%}
+.vb-bild{display:block;width:100%;height:auto;aspect-ratio:1.61;background:#F3F5E9}
+.vb-tun{margin:var(--space-xs) 0 0;max-width:none}.vb-tun .knopf{margin:0 var(--space-sm) var(--space-xs) 0}
+.vb-text{margin:var(--space-xs) 0 0;min-height:5em;max-width:none}
+.vb-m{color:#A3240F;font-weight:700}.vb-v{color:#1F4A8C;font-weight:700}
+
+/* Enzyme */
+.ez-bild{display:block;width:100%;height:auto;aspect-ratio:1.39;background:#F3F5E9}
+.ez-wahl{margin:0 0 var(--space-xs);max-width:none}.ez-wahl .knopf{margin:0 var(--space-xs) var(--space-xs) 0}
+.ez-regler{display:flex;align-items:center;gap:.6rem;margin:.2rem 0;max-width:none}.ez-regler label{min-width:8.5rem}.ez-regler input{flex:1 1 auto;min-width:0}.ez-regler output{min-width:4.2rem;text-align:right;font-variant-numeric:tabular-nums}
+.ez-tun{margin:var(--space-xs) 0 0;max-width:none}.ez-tun .knopf{margin:0 var(--space-sm) 0 0}
+.ez-text{margin:var(--space-xs) 0 0;min-height:5.5em;max-width:none}
+.ez-paar .mb-links h3{float:none}.ez-paar .bfilm-bild{width:100%}
+.ez-wahl .knopf[aria-pressed="true"]{border-bottom:3px solid var(--color-accent);color:var(--color-accent)}
 
 /* Neue Modelle: Bild links, Regler und Erklaerung rechts, schon ab kleinen Tablets */
 .mb-neu h3{margin:0 0 var(--space-xs)}.mb-neu input[type=range]{accent-color:var(--color-accent)}.mn-knoepfe{margin:0 0 var(--space-xs);max-width:none}.mn-knoepfe .knopf{margin:0 var(--space-sm) .2rem 0}
@@ -141,3 +178,26 @@ main .au-wahl{margin-top:var(--space-md)}
 .sk-text{margin:0 0 var(--space-xs);min-height:4.6em;max-width:none}.sk-vorrat{display:flex;align-items:center;margin:0 0 var(--space-xs);max-width:none}.sk-rinne{flex:1 1 auto;height:.7rem;margin:0 var(--space-md);background:#D9DECB}.sk-rinne span{display:block;height:100%;background:var(--color-accent)}
 .sk-folge caption{text-align:left;font-weight:700}.sk-folge thead th{font-size:var(--text-sm);border:0;padding:0;text-align:right}.sk-folge td.sk-kalt{color:#1F4A8C}.sk-folge td.sk-heiss{color:#A3240F}
 @media (max-width:43.99em){.sk-uhr{display:block}.sk-uhr .knopf{margin-bottom:var(--space-xs)}}
+
+
+@media (min-width:62em){#vb-bild{max-width:max(calc((100vh - 33rem) * 1.613),22rem)}}
+
+@media (min-width:62em){#ez-bild{max-width:max(calc((100vh - 32rem) * 1.387),22rem)}}
+
+
+/* Nahrungsnetz */
+.nn-bild{display:block;width:100%;height:auto;aspect-ratio:1.25;background:#F3F5E9;cursor:pointer}
+@media (min-width:62em){.nn-paar .nn-bild,.nn-paar .nn-uhr{max-width:max(calc((100vh - 23rem) * 1.25),26rem)}}
+.nn-lesen{margin:.2rem 0 var(--space-xs);max-width:none}.nn-uhr{display:flex;align-items:center}.nn-uhr[hidden]{display:none}.nn-uhr .knopf{margin:0 var(--space-md) 0 0;min-width:8rem}.nn-uhr label{flex:1 1 auto}
+.nn-tipp{margin:0 0 var(--space-xs);max-width:none}.nn-karte{display:grid;grid-template-columns:7rem minmax(0,1fr);grid-column-gap:var(--space-md);align-items:start;margin:0 0 var(--space-sm);padding-bottom:var(--space-sm);border-bottom:1px solid var(--color-rule-2)}.nn-karte[hidden]{display:none}
+.nn-karte img{width:7rem;height:7rem;border-radius:50%;object-fit:cover;display:block}.nn-karte p{margin:0 0 .3rem;max-width:none;line-height:1.45}.nn-karte .knopf{grid-column:2;justify-self:start;margin:.2rem 0 0}
+.nn-g{color:#1F5B22}.nn-r{color:#A3240F}.nn-wahl{margin:0 0 var(--space-xs);max-width:none;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}.nn-wahl label{min-height:2.75rem;line-height:2.75rem;cursor:pointer}.nn-wahl input{width:1.25rem;height:1.25rem;vertical-align:-.2em;margin-right:.3rem;accent-color:var(--color-accent)}
+.nn-frage ul{list-style:none;margin:0 0 var(--space-sm);padding:0;max-width:none}.nn-frage li{display:flex;align-items:center;margin:0;padding:.2rem 0;border-top:1px solid var(--color-rule-2)}.nn-frage li span{flex:1 1 auto}.nn-frage li .knopf{margin:0 0 0 var(--space-md)}.nn-frage .knopf[aria-pressed="true"]{border-bottom:3px solid var(--color-accent);color:var(--color-accent)}
+.nn-urteil{margin:0 0 var(--space-xs);max-width:none}.nn-liste{list-style:none;margin:0;padding:0;max-width:none}.nn-liste li{margin:0;padding:0;border-top:1px solid var(--color-rule-2)}
+.nn-liste button{display:grid;grid-template-columns:8.6rem 7.2rem minmax(0,1fr);width:100%;padding:.4rem 0;border:0;background:none;font:inherit;line-height:1.35;color:inherit;text-align:left;cursor:pointer}.nn-liste span{font-weight:700}.nn-liste i{font-style:normal}
+.nn-ring{display:inline-block;width:.9rem;height:.9rem;border-radius:50%;border:3px solid;vertical-align:-.1rem;margin-right:.3rem}.nn-pflanze{border-color:#3C6B2F}.nn-tier{border-color:#1F4A8C}.nn-zersetzer{border-color:#6B4A1F}
+.nn-legende{list-style:none;margin:var(--space-sm) 0 0;padding:0;max-width:none}.nn-legende li{margin:0 0 .35rem;padding:0;line-height:1.4}
+@media (max-width:61.99em){.nn-liste button{grid-template-columns:minmax(0,1fr) auto}.nn-liste i{grid-column:1/-1}.nn-frage li{flex-wrap:wrap}.nn-frage li span{flex:1 0 100%}.nn-frage li .knopf{margin:0 var(--space-md) 0 0}}
+
+@media (min-width:62em){.mb-paar.mb-neu.he-paar:not(.mb-drei){grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.passt-modell .he-paar .bfilm-bild,.passt-modell .he-paar .au-bild{max-width:max(calc((100vh - 35rem) * 1.778),26rem)}}
+@media (min-width:62em){.passt-modell .mb-neu.he-paar .mb-links h3{float:left;line-height:2.75rem}}

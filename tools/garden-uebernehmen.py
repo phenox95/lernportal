@@ -142,6 +142,7 @@ UEBERSICHT = [
         ("impfung", "Der Körper erinnert sich", "Klasse 9, Impfung und Abwehr", "impfung"),
         ("genmutation", "Ein Buchstabe ändert alles", "Klasse 10, Genmutation", "genmutation"),
         ("zelle", "Schneide eine Zelle auf", "Klasse 7, Tier- und Pflanzenzelle", "zelle"),
+        ("herz", "Das Herz und der Blutkreislauf", "Klasse 7 und 8, Herzschlag und Kreislauf", "herz"),
         ("reaktion", "Wie schnell reagierst du?", "Klasse 9, Nervensystem", "reaktion"),
         ("raeuber-beute", "Räuber und Beute", "Ökologie, Modell", "raeuber-beute"),
         ("kreuzung", "Kreuzungsquadrat", "Klasse 10, Genetik", "kreuzung"),
