@@ -45,3 +45,12 @@ Beispiele für Aufgabe 4:
 - `.al-mini` für kleine Zeichnungen auf Kettenkarten (Pyramiden ordnen).
 - `.al-breit-tab` für Tabellen mit viel Text, `.al-lang` für Textfelder im Auftrag.
 - Zahlenfelder mit negativem Ergebnis ohne `inputmode`, sonst fehlt auf dem iPhone das Minus.
+
+## „Zu Hause lernen“ (`zuhause/`)
+
+Einstieg auf der Startseite. Klasse, Fach und Thema wählen, dann:
+
+- **Ich war krank:** verpasste Stunden antippen. Der Plan je Stunde: Lernweg (wenn es einen gibt), Präsentation, Karteikasten, erste Übung, Arbeitsblatt. Am Ende eine eigene Frage für den Unterricht.
+- **Ich übe für den Test:** Termin wählen und jede Stunde als „unsicher“, „geht so“ oder „sicher“ einschätzen. Unsichere Stunden kommen zuerst, verteilt auf mehrere Tage. Am letzten Tag wird alles laut wiederholt, dazu der Lerncheck des Themenfelds.
+
+Alles kommt aus `projects.json`: `reihe`, `folge`, `begriffe` und `dateien` mit `art`. Wer eine Stunde dort sauber einträgt, muss hier nichts tun. Stunden mit dem Titel „Lerncheck …“ stehen nur am letzten Tag, „LEK …“ gar nicht im Testplan. Keine Punkte, keine Noten. Der Stand liegt im Browser unter `garden.zuhause`.
