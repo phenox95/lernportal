@@ -9,7 +9,7 @@ import sys
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HIER, *[".."] * 4, "tools"))
 from praes_garden import Bilder, auftrag, bild, e, folie, kopfzeile, seite  # noqa: E402,F401
-from praes_uebung import DICHT, VORLESEN, buch, daten, karte, knoepfe, kurz, schreib, ziel, zwei  # noqa: E402,F401
+from praes_uebung import DICHT, VORLESEN, buch, daten, karte, knoepfe, kurz, merksatz, schreib, silben, ziel, zwei  # noqa: E402,F401
 
 ORDNER = "geografie/klasse-8/migration/"
 PHASE = "Geografie, Klasse 8, Migration"
@@ -104,17 +104,6 @@ def zwei_laender(minuten, titel_, dazu, stil=""):
         '<p class="pr-nachweis ge-fest">%s</p>' % UN, "pr-dunkel ge-dicht")
 
 
-def merksatz(minuten, form, satz, woerter, titel_="Wir ergänzen den Merksatz", kopf="Sicherung, Merksatz", loesen=True):
-    """satz: HTML mit {Wort} als Lücke. woerter: Karten in der Reihenfolge am Board."""
-    n = [0]
-
-    def ersetze(m):
-        n[0] += 1
-        return ziel(m.group(1), "Lücke %d" % n[0])
-    return folie("Merksatz", kopfzeile(kopf, minuten, form), titel_, '<div data-ablegen>' + auftrag(1, "<b>Ergänze</b> den Merksatz. Zwei Wörter passen nicht.", "●●○ E") +
-                 '<p class="mi-satz">%s</p>' % re.sub(r"\{(.+?)\}", ersetze, satz) + '<div class="ub-vorrat">' + "".join(karte(w) for w in woerter) + '</div>' + knoepfe(loesen) + '</div>', "ge-dicht")
-
-
 def stimmen(namen):
     """Abstimmung am Board: antippen zählt"""
     return '<div data-zaehlen="zahl"><div class="mi-wahl" style="grid-template-columns:repeat(%d,minmax(0,1fr))">' % len(namen) + "".join(
@@ -122,11 +111,6 @@ def stimmen(namen):
 
 
 LEGENDE = '<p class="pr-tipp mi-leg"><i></i>Männer<i class="f"></i>Frauen</p>'
-
-
-def silben(html):
-    """Wortspeicher: getrennt geschriebene Wörter brechen nicht um"""
-    return re.sub(r"(<b>Wortspeicher:</b> )(.*?)</p>", lambda m: m.group(1) + " · ".join('<span class="mi-wort">%s</span>' % w for w in m.group(2).split(" · ")) + "</p>", html)
 
 
 def zeige(ordner, titel, beschreibung, folien, stil="", skript=""):

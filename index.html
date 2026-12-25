@@ -13,6 +13,7 @@
 <link rel="preload" href="assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/garden/garden.css">
+<link rel="stylesheet" href="assets/garden/allein.css">
 <script src="assets/garden/garden.js"></script>
 </head>
 <body data-root="./" data-live="start">
@@ -42,6 +43,11 @@
 
 <section class="sx-impuls-band" aria-labelledby="h-impuls">
   <div class="rahmen sx-impuls" id="sx-impuls"></div>
+</section>
+
+<section class="rahmen al-offen" id="al-offen" aria-labelledby="h-offen" hidden>
+  <h2 id="h-offen">Hier weitermachen</h2>
+  <ul class="sx-zuletzt-liste"></ul>
 </section>
 
 <section class="rahmen sx-zuletzt" id="sx-zuletzt" aria-labelledby="h-zuletzt" hidden>
@@ -94,6 +100,7 @@
 <div class="rahmen"><p class="sx-lehrkraft klein"><b>Sie unterrichten?</b> Alle Stunden mit QR-Code, eine Do Now aus der Vorstunde und Hinweise zum Board: <a href="fuer-lehrkraefte/">Für Lehrkräfte</a></p></div>
 </main>
 <script src="assets/garden/live.js" data-danach="start.js" defer></script>
+<script src="assets/garden/allein.js" defer></script>
 <footer class="fuss">
   <div class="rahmen">
     <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
