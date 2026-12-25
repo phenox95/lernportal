@@ -2496,3 +2496,30 @@ html { scroll-padding-top: 4rem; }
 .rt-saeule { fill: var(--color-accent); }
 .rt-wert { font-weight: 700; fill: var(--color-ink); stroke: var(--color-druck-papier); stroke-width: 4; stroke-linejoin: round; paint-order: stroke; }
 #rb-diagramm .wz-g-kurve { stroke-width: 2.75; }
+
+/* 49  Übersichtlicher (25.12.2026, Felix: „Die Seite ist mittlerweile etwas unübersichtlich“) ------
+   Fachseiten: nur Themenfelder, Suche, Entdecken, Aktuell. Die großen Schaustücke stehen in entdecken/. */
+.fach-stufe { margin: 0 0 var(--space-sm); font-size: 1.5rem; }
+.zeilen + .fach-stufe { margin-top: var(--space-xl); }
+.themen .leer .zeile { background: none; border: 1px solid var(--color-rule); }
+.themen .leer .zeile-titel, .themen .leer .sym { color: var(--color-muted); }
+.fach-suche { max-width: 40rem; margin-top: var(--space-xl); }
+.ent-sprung { list-style: none; margin: var(--space-md) 0 0; padding: 0; }
+.ent-sprung li { display: inline-block; margin: 0 1.5rem 0 0; }
+.ent-sprung a { display: inline-block; min-height: 2.75rem; line-height: 2.75rem; font-weight: 700; color: var(--color-ink); }
+@media (min-width: 62em) {
+  .fach-hero-innen { padding-top: var(--space-lg); padding-bottom: var(--space-lg); -webkit-align-items: center; align-items: center; }
+  .fach-hero-bild img { height: 15rem; }
+  .fach-hero h1 { font-size: 4.5rem; }
+}
+@media (max-width: 40em) { .ent-sprung { display: none; } .fach-hero-bild { display: none; } }
+/* Startseite: beide Fächer gleich breit, Themenfelder in 2 Spalten, Meldungen nur mit Titel */
+.sx-einordnung { display: none; }
+.sx-stufe-nr { min-width: 3.75rem; }
+@media (min-width: 52em) {
+  .sx-start .einstiege { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sx-start .einstieg h2 { padding-top: var(--space-lg); }
+  .sx-start .einstieg .tfliste { columns: 2; margin: var(--space-md) 0; }
+  .sx-start .einstieg .tfliste li { margin: 0; break-inside: avoid; }
+  .sx-start .einstieg .tfliste a { min-height: 2.75rem; }
+}

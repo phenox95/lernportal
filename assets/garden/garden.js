@@ -328,13 +328,11 @@
     });
     liste.parentNode.insertBefore(b, liste.nextSibling);
   };
-  /* Fachseiten: die Schaustücke (Lineal, Mitose, Filme, Insel) beginnen am Handy geschlossen */
+  /* Zum Entdecken (biologie/entdecken/, geografie/entdecken/): die Schaustücke (Lineal, Mitose, Filme, Insel) beginnen am Handy geschlossen */
   function schaustuecke() {
-    if (document.body.getAttribute("data-live") === "fach") {
+    if (document.body.getAttribute("data-schau")) {
       var s = document.querySelectorAll("main > .reise, main > .abschnitt, main > .band > .rahmen");
-      gardenKlapp(Array.prototype.filter.call(s, function (x) {
-        return x.id !== "liste" && x.id !== "fach-aktuell" && !x.querySelector("#fach-themen");
-      }), ".reise-kopf, .abschnitt-kopf");
+      gardenKlapp(s, ".reise-kopf, .abschnitt-kopf");
     }
     /* Hilfe, Fakten-Check, Nachhaltigkeit, Für Lehrkräfte: Textblöcke beginnen am Handy als Überschriften */
     gardenKlapp(document.querySelectorAll(".hl-block, .f-gespraech > div, .f-fragen li > div, .bne-erkl > div"), "h3");
