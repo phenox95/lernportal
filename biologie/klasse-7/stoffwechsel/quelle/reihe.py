@@ -18,7 +18,7 @@ def nachweis(*namen):
         if " " in n:
             return n
         t = FOTOS.nachweis(n)
-        for w, namen in (("Zeichnung:", ("magen-schnitt", "speicheldruesen", "zotten-zeichnung")), ("Wandtafel:", ("wandtafel", "verdauung", "verdauung-grau")), ("Röntgenbild:", ("roentgen",)), ("Mikroskop-Bild:", ("blutzellen",)), ("MRT-Film:", ("mrt-aus", "mrt-ein")), ("3D-Modell:", ("herz-schnitt", "herz-aussen", "lunge-modell", "muskel-modell", "bauch-modell"))):
+        for w, namen in (("Zeichnung:", ("magen-schnitt", "speicheldruesen", "zotten-zeichnung")), ("Wandtafel:", ("wandtafel", "verdauung", "verdauung-grau")), ("Röntgenbild:", ("roentgen",)), ("Mikroskop-Bild:", ("blutzellen", "muskel-mikroskop", "mitochondrien")), ("MRT-Film:", ("mrt-aus", "mrt-ein")), ("3D-Modell:", ("herz-schnitt", "herz-aussen", "lunge-modell", "muskel-modell", "bauch-modell"))):
             if n in namen:
                 t = t.replace("Foto:", w, 1)
         return t
