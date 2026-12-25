@@ -147,6 +147,14 @@ html.lp-lesen .ub-buch-flaeche { position: static; padding: 14px 0; }
 .re-balken::after { content: ""; position: absolute; left: 50%; top: -6px; bottom: -6px; width: 3px; margin-left: -1px; background: var(--color-ink); }
 .re-balken i { position: absolute; left: 50%; top: 0; bottom: 0; width: 0; background: #1F6A19; -webkit-transition: width .4s, left .4s; transition: width .4s, left .4s; }
 .re-balken i.minus { background: var(--color-reiz); }
+/* Zwei Bilder mit Regler (früher und heute) */
+.ub-schieber { position: relative; overflow: hidden; }
+.ub-schieber > img { display: block; width: 100%; height: auto; }
+.ub-oben { position: absolute; left: 0; top: 0; bottom: 0; overflow: hidden; }
+.pr-folie .ub-oben img { position: absolute; left: 0; top: 0; max-width: none; height: 100%; }
+.ub-kante { position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: #fff; }
+.ub-schieber b { position: absolute; top: 10px; padding: 2px 12px; background: rgba(7, 35, 17, .8); color: #fff; font-size: 22px; }
+html.lp-lesen-schmal .pr-folie .ub-oben img { max-width: none !important; height: 100% !important; }
 /* Leseansicht am Handy: Lücken bleiben sichtbar, Knopfreihen brechen um, kleine Raster und Tabellen behalten ihre Spalten */
 html.lp-lesen-schmal .pr-folie .ub-luecke[contenteditable] { min-width: 120px !important; }
 html.lp-lesen-schmal .pr-folie .ub-knoepfe { -webkit-flex-wrap: wrap; flex-wrap: wrap; }

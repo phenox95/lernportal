@@ -17,6 +17,7 @@
    [data-pyramide]   Bevölkerungspyramide (SVG mit rect[data-m], rect[data-f] aus geografie/klasse-8/migration/quelle/reihe.py). data-reihen: {Name: [{j: Jahr, n: Millionen, m: [21 Werte], f: [21 Werte]}]}, data-skala: Pixel je Prozent, data-mitte.
                      Regler input[type=range] geht durch die Stände, Knöpfe [data-land] wechseln das Land, .ub-film spielt ab, .py-jahr und .py-mio zeigen die Werte
    [data-rechner]    Zeilen .re-zeile mit zwei Eingaben (Geburtenrate, Sterberate): rechnet .re-wert und zeichnet .re-balken
+   [data-schieber]   Zwei gleich große Bilder übereinander, .ub-oben liegt auf dem unteren Bild. Der Regler input[type=range] (0 bis 100) zeigt links das obere Bild
    [data-schalter]   Knöpfe [data-k] zeigen Teile mit data-teil=k, .ub-alle schaltet alle; .ub-film spielt das Video im Abschnitt von vorn */
 (function () {
   "use strict";
@@ -303,6 +304,14 @@
       }
       E.forEach(function (f) { f.addEventListener("input", rechne); });
     });
+  });
+
+  alle("[data-schieber]").forEach(function (root) {
+    var regler = root.querySelector("input[type=range]"), oben = root.querySelector(".ub-oben"), bild = oben.querySelector("img"), kante = root.querySelector(".ub-kante");
+    function mal() { oben.style.width = kante.style.left = regler.value + "%"; bild.style.width = 10000 / Math.max(1, regler.value) + "%"; oben.style.visibility = +regler.value ? "visible" : "hidden"; }
+    regler.addEventListener("touchstart", function (e) { e.stopPropagation(); });
+    regler.addEventListener("input", mal);
+    mal();
   });
 
   alle("[data-schalter]").forEach(function (root) {

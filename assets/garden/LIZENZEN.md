@@ -126,3 +126,9 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 
 - Im Ordner `geografie/klasse-8/migration/bilder/`: Fotos von Flickr (CC BY 2.0, über Open Images), zum Teil zugeschnitten mit `tools/pyramiden/fotos.py`. Urheber, Lizenz und Adresse je Bild: `geografie/klasse-8/migration/quelle/bilder.json`.
 - Bevölkerungspyramiden auf den Folien: eigene Zeichnung. Daten: United Nations, World Population Prospects 2024, CC BY 3.0 IGO.
+
+## Präsentationen Geografie 9 und 10 (`geografie/klasse-9/bilder/`, `geografie/klasse-10/globalisierung/bilder/`, 24.12.2026)
+
+- Fotos von Flickr (CC BY 2.0, über Open Images), zugeschnitten mit `tools/geo9-10-bilder/fotos.py`. Urheber, Lizenz und Adresse je Bild: `quelle/bilder.json` in `geografie/klasse-9/` und `geografie/klasse-10/globalisierung/`.
+- `weg-der-jacke.webp`: eigene Karte (`tools/weltkarte-relief.py`). Höhen: Terrain Tiles (AWS Open Data, Mapzen), Küsten: Natural Earth, gemeinfrei.
+- Aralsee: Landsat 5 und 8, USGS/NASA, gemeinfrei. Stromdaten November 2026: Bundesnetzagentur | SMARD.de, CC BY 4.0, eigene Zeichnung.
