@@ -16,11 +16,11 @@
     "Interaktiv": INTERACTIVE
   };
   /* Welche Filterart eine Datei aus "dateien" (Feld art) mitbringt */
-  const DATEI_FILTER = { "prasentation": "Präsentation", "arbeitsblatt": "Arbeitsblatt", "ubung": "Interaktiv", "spiel": "Interaktiv" };
+  const DATEI_FILTER = { "prasentation": "Präsentation", "arbeitsblatt": "Arbeitsblatt", "ubung": "Interaktiv", "lernweg": "Interaktiv", "spiel": "Interaktiv" };
   /* Reihenfolge und Wortformen der Inhaltsangabe in der Kartenzeile */
   const DATEI_ARTEN = [
     ["prasentation", "Präsentation", "Präsentationen"], ["arbeitsblatt", "Arbeitsblatt", "Arbeitsblätter"],
-    ["ubung", "Übung", "Übungen"], ["spiel", "Spiel", "Spiele"], ["hilfe", "Hilfe", "Hilfen"]
+    ["ubung", "Übung", "Übungen"], ["lernweg", "Lernweg", "Lernwege"], ["spiel", "Spiel", "Spiele"], ["hilfe", "Hilfe", "Hilfen"]
   ];
 
   /* Symbole: lokal als Inline-SVG, keine externen Dateien */

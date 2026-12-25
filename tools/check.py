@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FAEHER = {"Biologie", "Geografie", "Interaktiv"}
-ARTEN = {"Präsentation", "Arbeitsblatt", "Übung", "Spiel", "Hilfe"}
+ARTEN = {"Präsentation", "Arbeitsblatt", "Übung", "Spiel", "Hilfe", "Lernweg"}
 fehler, warn = [], []
 
 
