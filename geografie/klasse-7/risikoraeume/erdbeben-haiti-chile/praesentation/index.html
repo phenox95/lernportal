@@ -1,160 +1,83 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../../../assets/favicon/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../../../../assets/favicon/apple-touch-icon.png">
-<title>Erdbeben – Stunde 6: Haiti und Chile 2010</title>
-<meta name="description" content="Geografie Klasse 7, Leben in Risikoräumen: Haiti und Chile 2010. Zwei Beben im Vergleich, Ursachen für den Schaden ordnen, Transfer auf Tokio und Abschluss der Reihe Erdbeben.">
-<link rel="stylesheet" href="../../../../../assets/css/material.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation-design.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation.css">
-<link rel="stylesheet" href="../../../../../assets/css/stunde.css">
-<script src="../../../../../assets/js/prefs.js"></script>
-<script src="../../../../../assets/js/material.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haiti und Chile 2010 (Geo 7)</title>
+<meta name="description" content="Präsentation Geografie Klasse 7: Zwei Erdbeben vergleichen und erklären, wovon der Schaden abhängt.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-lernen.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-ueben.css">
+<script src="../../../../../assets/garden/garden.js"></script>
 <style>
-/* Aussehen steht in praesentation-design.css (Fach Geografie = Rostrot). Hier nur, was diese Stunde zusätzlich braucht. */
-.ct{font-weight:700;font-size:24px;color:var(--dk);margin:0 0 8px}
-.gross{font-size:40px;font-weight:700;line-height:1.2;margin:4px 0 10px}
-.meld{background:#fff;color:var(--ink);border-radius:18px;padding:24px 30px}
-.meld .ct{color:var(--g)}
-.meld p{font-size:27px;line-height:1.4;margin:0 0 10px}
-.meld .gross{font-size:46px;color:var(--g)}
-.meld small{display:block;margin-top:12px}
-.satz{font-size:28px;line-height:1.55;margin:6px 0}
-.lueck.breit{min-width:260px}
-.zone h3{font-size:24px}
-.ks{max-width:262px}
-.ks span{font-size:18px;font-weight:700;line-height:1.25}
+.ge-dicht h2 { font-size: 44px; margin: 2px 0 16px; }
+.ge-dicht .pr-auftrag { max-width: none; font-size: 22px; line-height: 1.32; margin-bottom: 10px; }
+.ge-dicht .pr-nr { width: auto; min-width: 32px; padding-right: 8px; font-size: 26px; }
+.ge-dicht .pr-niveau { margin-top: 1px; font-size: 17px; }
+.ge-dicht .pr-hilfe { max-width: none; margin-top: 10px; padding: 10px 16px; font-size: 20px; line-height: 1.35; }
+.ge-dicht .pr-tipp { font-size: 18px; margin-top: 8px; }
+.ge-zwei { display: grid; grid-gap: 32px; -webkit-align-items: start; align-items: start; }
+.ge-text { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.38; }
+.ge-text h3 { margin: 0 0 8px; font-size: 24px; }
+.ge-text p { margin: 0 0 8px; }
+.ge-text p:last-child { margin-bottom: 0; }
+.ge-kette { margin: 0; font-size: 20px; }
+.pr-nachweis.ge-fest { position: static; margin-top: 10px; }
+.pr-folie sup { font-size: .65em; line-height: 0; }
+.pr-dunkel .ge-text { background: rgba(255, 255, 255, .09); color: var(--color-tinte-ink); }
+.pr-dunkel .ge-text b, .pr-dunkel .ge-text h3 { color: var(--color-tinte-kopf); }
+.ri-foto img { display: block; width: 100%; height: auto; }
+.ri-bild { position: relative; }
+.ri-bild img { display: block; width: 100%; height: auto; }
+.ri-bild svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.ri-meldung { padding: 20px 26px; background: rgba(255, 255, 255, .09); }
+.ri-meldung p { margin: 0; font-size: 22px; line-height: 1.35; color: var(--color-tinte-ink); }
+.ri-meldung .ri-zahl { margin: 6px 0; font: 700 44px/1.15 Andika, sans-serif; color: var(--color-sonne); }
+.ri-meldung .ri-ort { font-weight: 700; color: var(--color-tinte-kopf); }
+.ri-meldung small { display: block; margin-top: 8px; font-size: 15px; line-height: 1.35; }
+.ri-meldung a { color: inherit; }
+.pr-dunkel h3 { margin: 0 0 8px; font-size: 26px; color: var(--color-tinte-kopf); }
+.ri-tab .pr-tab .ub-schreib { min-height: 50px; padding: 4px 10px; font-size: 19px; }
+.ri-tab .pr-tab thead th { font-size: 22px; }
+.ri-tab .pr-tab td { padding: 5px 8px; }
+
+.hc-foto { height: 250px; overflow: hidden; }
+.hc-foto img { display: block; width: 100%; height: 250px; object-fit: cover; }
+.hc-felder { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: 24px; }
+.hc-felder h3 { margin: 0 0 6px; font-size: 24px; }
+.hc-felder .ub-ziel { display: block; min-height: 172px; padding: 8px; }
+.hc-felder .ub-ziel .ub-karte { display: block; width: 100%; margin: 0 0 6px; }
+.hc-ordnen .ub-karte { min-height: 42px; padding: 4px 12px; font-size: 18px; }
+.hc-satz { margin: 0 0 20px; font-size: 32px; line-height: 1.7; color: var(--color-ink); }
 </style>
 </head>
-<body class="lp-pres" data-root="../../../../../" data-title="Erdbeben – Stunde 6: Haiti und Chile 2010" data-subject="Geografie" data-grade="Klasse 7">
-<noscript><p class="lp-noscript"><a href="../../../../../">Zurück zum Portal</a> · Diese Präsentation benötigt JavaScript für die vollständige Darstellung.</p></noscript>
-<div id="buehne">
-<div id="stage">
-
-<!-- 1 Do Now -->
-<section class="slide" data-min="3">
-<p class="phase">Einstieg · Do Now · Wiederholung</p>
-<h1 class="k">Do Now: Rückblick auf die Konferenz</h1>
-<span class="badge">3 Min. · allein, schriftlich</span>
-<div class="mint pad">
-<p class="task"><span class="snr">a)</span><span><b>Nenne</b> eine Maßnahme der Konferenz, die für Tokio besonders wichtig ist.</span><i class="lvl">D</i></p>
-<p class="task"><span class="snr">b)</span><span><b>Begründe</b>, warum du diese Maßnahme gewählt hast.</span><i class="lvl">E</i></p>
+<body class="pr-body pr-geo" data-speicher="praes-g7-erdbeben-haiti-chile" data-root="../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Geografie, Klasse 7, Risikoräume</span></p><h1 style="font-size:84px">Haiti und Chile 2010</h1><p class="pr-lead">Erdbeben, Stunde 6</p></div><figure class="pr-titel-foto"><img src="../../bilder/haiti-hang.webp" width="1024" height="683" alt="Häuser und Hütten dicht an einem Hang in Port-au-Prince. Viele sind beschädigt." loading="lazy" decoding="async"><figcaption>Port-au-Prince, Haiti. Foto: Trocaire, CC BY 2.0, <a href="https://www.flickr.com/photos/trocaire/6633879983" rel="noopener">Flickr</a></figcaption></figure></section>
+<section class="pr-folie" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, schriftlich</span></p><h2>Rückblick auf die Konferenz</h2><p class="pr-auftrag"><span class="pr-nr">a</span><span><b>Nenne</b> eine Maßnahme der Konferenz, die für Tokio besonders wichtig ist.<span class="pr-niveau">●○○ D</span></span></p><p class="pr-auftrag"><span class="pr-nr">b</span><span><b>Begründe</b>, warum du diese Maßnahme gewählt hast.<span class="pr-niveau">●●○ E</span></span></p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Antwort" data-platzhalter="Antwort" style="min-height:130px"></div><p class="pr-tipp">Du arbeitest allein und leise. Du darfst dir die Aufgabe vorlesen lassen.</p></section>
+<section class="pr-folie pr-dunkel ge-dicht" aria-label="Impuls" data-aufbau data-einfach><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle</span></p><h2>Zwei Beben im Jahr 2010</h2><div class="pr-halb"><div class="pr-schritt" data-s="1"><div class="hc-foto"><img src="../../bilder/haiti-haus.webp" width="940" height="683" alt="Ein eingestürztes Betongebäude in Haiti." loading="lazy" decoding="async"></div><div class="ri-meldung"><p class="ri-ort">12. Januar 2010 · Haiti</p><p class="ri-zahl">Stärke 7,0</p><p>Tote: etwa 220 000 (Schätzungen schwanken).</p><small>Quellen: USGS (Stärke), Berichte und Schätzungen 2010</small></div></div><div class="pr-schritt" data-s="2"><div class="hc-foto"><img src="../../bilder/chile-hochhaus.webp" width="1024" height="768" alt="Ein Hochhaus in Chile nach dem Beben. Es steht noch." loading="lazy" decoding="async"></div><div class="ri-meldung"><p class="ri-ort">27. Februar 2010 · Chile</p><p class="ri-zahl">Stärke 8,8</p><p>Tote: etwa 500.</p><small>Quellen: USGS (Stärke), Berichte 2010 (Zahlen gerundet)</small></div></div></div><p class="pr-nachweis ge-fest">Foto: Cambodia4kids.org Beth Kanter, CC BY 2.0, <a href="https://www.flickr.com/photos/cambodia4kidsorg/4294001146" rel="noopener">Flickr</a>, Ausschnitt · Hochhaus in Temuco, Chile. Foto: Pablo Trincado, CC BY 2.0, <a href="https://www.flickr.com/photos/pablotrincado/4395913969" rel="noopener">Flickr</a></p></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was fällt euch auf?|Was überrascht euch?|Was wollt ihr herausfinden?|Welche Frage stellt sich euch?">Was fällt euch auf?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie ge-dicht" aria-label="Ursachen"><p class="pr-phase"><span>Erarbeitung 1</span><button type="button" class="pr-zeit" data-min="10" aria-label="10 Minuten. Antippen startet die Uhr.">10 Min.</button><span class="pr-form">zu zweit</span></p><h2>Was erklärt den Unterschied?</h2><div data-ablegen class="hc-ordnen"><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Ordne</b> die acht Karten dem passenden Feld zu. Ziehe die Karte oder tippe sie an.<span class="pr-niveau">●○○ D–E</span></span></p><div class="ub-vorrat"><button type="button" class="ub-karte" data-w="h">Das Beben lag nur etwa 25 km von der Hauptstadt entfernt.</button><button type="button" class="ub-karte" data-w="c">Strenge Bauvorschriften für erdbebensichere Häuser.</button><button type="button" class="ub-karte" data-w="h">Viele Häuser waren ohne Erdbebenschutz gebaut.</button><button type="button" class="ub-karte" data-w="c">Regelmäßige Übungen und Notfallpläne.</button><button type="button" class="ub-karte" data-w="c">Mehr Geld für Rettung und Wiederaufbau.</button><button type="button" class="ub-karte" data-w="h">Wenig Geld für Rettung und Krankenhäuser.</button><button type="button" class="ub-karte" data-w="h">Haiti ist eines der ärmsten Länder der Welt.</button><button type="button" class="ub-karte" data-w="c">Starke Beben sind häufig, das Land hat daraus gelernt.</button></div><div class="hc-felder"><div><h3>Das erhöhte den Schaden in Haiti</h3><span class="ub-ziel" data-ok="h" tabindex="0" role="button" aria-label="Feld Haiti" data-viele></span></div><div><h3>Das verringerte den Schaden in Chile</h3><span class="ub-ziel" data-ok="c" tabindex="0" role="button" aria-label="Feld Chile" data-viele></span></div></div><div class="ub-knoepfe"><button type="button" class="knopf voll ub-pruefen">Prüfen</button><button type="button" class="knopf ub-neu">Neu</button><span class="ub-stand" role="status"></span></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Erklären"><p class="pr-phase"><span>Erarbeitung 2</span><button type="button" class="pr-zeit" data-min="8" aria-label="8 Minuten. Antippen startet die Uhr.">8 Min.</button><span class="pr-form">zu zweit</span></p><h2>Warum so viele Tote?</h2><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 430px"><div><p class="pr-auftrag"><span class="pr-nr">a</span><span><b>Nenne</b> drei Gründe aus den Karten, warum der Schaden in Haiti so groß war.<span class="pr-niveau">●●○ E</span></span></p><p class="pr-auftrag"><span class="pr-nr">b</span><span><b>Erkläre</b>, warum ein schwächeres Beben mehr Menschen töten kann als ein stärkeres.<span class="pr-niveau">●●● F</span></span></p><p class="pr-auftrag"><span class="pr-nr">+</span><span><b>Fertig?</b> <b>Beurteile</b>, welche Maßnahme aus der Konferenz Haiti am meisten helfen würde.<span class="pr-niveau">●●● F</span></span></p><p class="pr-hilfe"><b>Satzbausteine:</b> Der Schaden war groß, weil … · Deshalb waren viele Häuser … · Chile war besser vorbereitet, denn …</p></div><div><div class="ri-foto"><img src="../../bilder/haiti-zelte.webp" width="1024" height="681" alt="Viele Zelte aus Tüchern und Planen in Port-au-Prince. Dort leben Menschen nach dem Beben." loading="lazy" decoding="async"></div><p class="pr-tipp">Notunterkünfte in Port-au-Prince, Haiti, Januar 2010</p><p class="pr-nachweis ge-fest">Foto: DVIDSHUB, CC BY 2.0, <a href="https://www.flickr.com/photos/dvids/4292588119" rel="noopener">Flickr</a>, Ausschnitt</p></div></div></section>
+<section class="pr-folie" aria-label="Merksatz"><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="5" aria-label="5 Minuten. Antippen startet die Uhr.">5 Min.</button><span class="pr-form">allein, dann alle</span></p><h2>Merksatz</h2><p class="pr-auftrag"><span class="pr-nr">→</span><span><b>Ergänze</b> den Satz:<span class="pr-niveau">●●○ E</span></span></p><p class="hc-satz">Wie groß der Schaden bei einem Erdbeben ist, hängt nicht nur von der <span class="ub-luecke" contenteditable="true" role="textbox" aria-label="Lücke 1" style="min-width:170px"></span> des Bebens ab, sondern auch von der <span class="ub-luecke" contenteditable="true" role="textbox" aria-label="Lücke 2" style="min-width:190px"></span> der Häuser, der <span class="ub-luecke" contenteditable="true" role="textbox" aria-label="Lücke 3" style="min-width:230px"></span> der Menschen und dem <span class="ub-luecke" contenteditable="true" role="textbox" aria-label="Lücke 4" style="min-width:150px"></span> für Hilfe.</p><details class="pr-loesung ub-kurz"><summary>Merksatz zeigen</summary><p>Wie groß der Schaden bei einem Erdbeben ist, hängt nicht nur von der <b>Stärke</b> des Bebens ab, sondern auch von der <b>Bauweise</b> der Häuser, der <b>Vorbereitung</b> der Menschen und dem <b>Geld</b> für Hilfe.</p></details></section>
+<section class="pr-folie ge-dicht" aria-label="Transfer"><p class="pr-phase"><span>Transfer, Abschluss Tokio</span><button type="button" class="pr-zeit" data-min="8" aria-label="8 Minuten. Antippen startet die Uhr.">8 Min.</button><span class="pr-form">allein, dann alle</span></p><h2>Wie gut ist Tokio vorbereitet?</h2><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 420px"><div><p class="pr-auftrag"><span class="pr-nr">a</span><span><b>Nenne</b> für Tokio je ein Beispiel zu Bauweise, Vorbereitung und Geld. Nutze die Ergebnisse der Konferenz.<span class="pr-niveau">●●○ E</span></span></p><p class="pr-auftrag"><span class="pr-nr">b</span><span><b>Beurteile</b>, ob Tokio eher wie Chile oder eher wie Haiti vorbereitet ist. <b>Begründe</b> dein Urteil.<span class="pr-niveau">●●● F</span></span></p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Antwort" data-platzhalter="Antwort" style="min-height:130px"></div><div style="height:14px"></div><p class="pr-auftrag"><span class="pr-nr">+</span><span><b>Fertig?</b> <b>Entwickle</b> einen Vorschlag, was Tokio noch verbessern sollte.<span class="pr-niveau">●●● G</span></span></p></div><div><div class="ri-foto"><img src="../../bilder/tokio-tag.webp" width="1024" height="668" alt="Tokio am Tag: Hochhäuser und Wohnhäuser bis zum Horizont." loading="lazy" decoding="async"></div><p class="pr-nachweis ge-fest">Foto: Kentaro Ohno, CC BY 2.0, <a href="https://www.flickr.com/photos/inucara/4571082846" rel="noopener">Flickr</a>, Ausschnitt</p></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Selbsteinschätzung"><p class="pr-phase"><span>Reflexion, Abschluss</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">allein</span></p><h2>Was kann ich jetzt?</h2><div class="pr-selbst"><div class="pr-selbst-zeile"><p>Ich kann <b>erklären</b>, warum ein schwächeres Beben mehr Schaden anrichten kann.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div><div class="pr-selbst-zeile"><p>Ich kann <b>nennen</b>, was den Schaden bei einem Erdbeben verringert.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div><div class="pr-selbst-zeile"><p>Ich kann <b>beurteilen</b>, wie gut ein Ort auf Erdbeben vorbereitet ist.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div></div><div style="height:18px"></div><p class="pr-auftrag"><span class="pr-nr">→</span><span><b>Schreibe</b> einen Satz: Nach dieser Reihe denke ich über Erdbeben …<span class="pr-niveau">●○○ D</span></span></p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Exit-Ticket" data-platzhalter="Hier schreiben" style="min-height:90px"></div></section>
 </div>
-<div class="kasten" contenteditable="true" aria-label="Antwort" style="margin-top:18px;min-height:150px"></div>
-<div class="shilfe" style="margin-top:16px">Still und allein. Du darfst dir die Aufgabe vorlesen lassen.</div>
-</section>
-
-<!-- 2 Impuls -->
-<section class="slide dark" data-film data-folge data-min="3">
-<p class="phase">Einstieg · Impuls</p>
-<h1 class="k">Zwei Beben im Jahr 2010</h1>
-<span class="badge">3 Min. · Plenum</span>
-<div class="split" style="grid-template-columns:1fr 1fr">
-<div class="meld"><div class="ct">12. Januar 2010 · Haiti</div><p class="gross">Stärke 7,0</p><p>Tote: etwa 220.000 (Schätzungen schwanken).</p><small>Quellen: USGS (Stärke), Berichte und Schätzungen 2010</small></div>
-<div class="meld"><div class="ct">27. Februar 2010 · Chile</div><p class="gross">Stärke 8,8</p><p>Tote: etwa 500.</p><small>Quellen: USGS (Stärke), Berichte 2010 (Zahlen gerundet)</small></div>
-</div>
-</section>
-
-<!-- 3 Fragenentwicklung -->
-<section class="slide" data-min="4">
-<p class="phase">Einstieg · Fragenentwicklung</p>
-<h1 class="k">Eure Fragen</h1>
-<span class="badge">4 Min. · Plenum</span>
-<div data-fragenfeld></div>
-</section>
-
-<!-- 4 Erarbeitung 1: Karten ordnen -->
-<section class="slide" data-min="10">
-<p class="phase">Erarbeitung 1 · Ursachen sammeln</p>
-<h1 class="k">Was erklärt den Unterschied?</h1>
-<span class="badge">10 Min. · Partnerarbeit</span>
-<div data-sortieren>
-<p class="task s"><span class="snr">1</span><span><b>Ordne</b> die acht Karten dem passenden Feld zu.</span><i class="lvl">D–E</i></p>
-<div class="pool" style="min-height:70px">
-<div class="ks" data-ziel="h"><span>Das Beben lag nur etwa 25 km von der Hauptstadt entfernt.</span></div>
-<div class="ks" data-ziel="h"><span>Viele Häuser waren ohne Erdbebenschutz gebaut.</span></div>
-<div class="ks" data-ziel="h"><span>Wenig Geld für Rettung und Krankenhäuser.</span></div>
-<div class="ks" data-ziel="h"><span>Haiti ist eines der ärmsten Länder der Welt.</span></div>
-<div class="ks" data-ziel="c"><span>Strenge Bauvorschriften für erdbebensichere Häuser.</span></div>
-<div class="ks" data-ziel="c"><span>Regelmäßige Übungen und Notfallpläne.</span></div>
-<div class="ks" data-ziel="c"><span>Mehr Geld für Rettung und Wiederaufbau.</span></div>
-<div class="ks" data-ziel="c"><span>Starke Beben sind häufig, das Land hat daraus gelernt.</span></div>
-</div>
-<div class="zonen" style="grid-template-columns:1fr 1fr"><div class="zone" data-z="h"><h3>Das erhöhte den Schaden in Haiti</h3><div class="inh"></div></div><div class="zone" data-z="c"><h3>Das verringerte den Schaden in Chile</h3><div class="inh"></div></div></div>
-<div style="margin-top:10px;display:flex;gap:16px;align-items:center"><button class="b chk">Prüfen</button><button class="b sec rst">Zurücksetzen</button><span class="fb"></span></div>
-</div>
-</section>
-
-<!-- 5 Erarbeitung 2: Erklären -->
-<section class="slide" data-min="8">
-<p class="phase">Erarbeitung 2 · Erklären</p>
-<h1 class="k">Warum so viele Tote?</h1>
-<span class="badge">8 Min. · Partnerarbeit</span>
-<div class="split" style="grid-template-columns:1.35fr 1fr">
-<div class="mint pad">
-<p class="task"><span class="snr">a)</span><span><b>Nenne</b> drei Gründe aus den Karten, warum der Schaden in Haiti so groß war.</span><i class="lvl">E</i></p>
-<p class="task"><span class="snr">b)</span><span><b>Erkläre</b>, warum ein schwächeres Beben mehr Menschen töten kann als ein stärkeres.</span><i class="lvl">F</i></p>
-</div>
-<div>
-<div class="shilfe"><b>Satzbausteine</b><br>Der Schaden war groß, weil …<br>Deshalb waren viele Häuser …<br>Chile war besser vorbereitet, denn …</div>
-<div class="shilfe" style="margin-top:20px;background:#fff;border:3px dashed var(--g)"><b>Fertig?</b> <b>Beurteile</b>, welche Maßnahme aus der Konferenz Haiti am meisten helfen würde. <i class="lvl" style="margin-left:8px">F</i></div>
-</div>
-</div>
-</section>
-
-<!-- 6 Sicherung -->
-<section class="slide" data-min="5">
-<p class="phase">Sicherung · Merksatz</p>
-<h1 class="k">Merksatz</h1>
-<span class="badge">5 Min. · Einzelarbeit, Plenum</span>
-<p class="lead"><b>Ergänze</b> den Satz:</p>
-<p class="satz">Wie groß der Schaden bei einem Erdbeben ist, hängt nicht nur von der <span class="lueck breit" contenteditable="true" aria-label="Lücke 1"></span> des Bebens ab, sondern auch von der <span class="lueck breit" contenteditable="true" aria-label="Lücke 2"></span> der Häuser, der <span class="lueck breit" contenteditable="true" aria-label="Lücke 3"></span> der Menschen und dem <span class="lueck breit" contenteditable="true" aria-label="Lücke 4"></span> für Hilfe.</p>
-<div style="margin-top:14px"><button class="b" data-zeige>Merksatz zeigen</button></div>
-<div class="lsg-box mint merk" style="font-size:25px;margin-top:14px;padding:16px 24px">Wie groß der Schaden bei einem Erdbeben ist, hängt nicht nur von der <b>Stärke</b> des Bebens ab, sondern auch von der <b>Bauweise</b> der Häuser, der <b>Vorbereitung</b> der Menschen und dem <b>Geld</b> für Hilfe.</div>
-</section>
-
-<!-- 7 Transfer Tokio -->
-<section class="slide" data-min="8">
-<p class="phase">Transfer · Abschluss Tokio</p>
-<h1 class="k">Wie gut ist Tokio vorbereitet?</h1>
-<span class="badge">8 Min. · Einzelarbeit, Plenum</span>
-<div class="split" style="grid-template-columns:1.35fr 1fr">
-<div class="mint pad">
-<p class="task"><span class="snr">a)</span><span><b>Nenne</b> für Tokio je ein Beispiel zu Bauweise, Vorbereitung und Geld. Nutze die Ergebnisse der Konferenz.</span><i class="lvl">E</i></p>
-<p class="task"><span class="snr">b)</span><span><b>Beurteile</b>, ob Tokio eher wie Chile oder eher wie Haiti vorbereitet ist. <b>Begründe</b> dein Urteil.</span><i class="lvl">F</i></p>
-</div>
-<div>
-<div class="kasten" contenteditable="true" aria-label="Antwort" style="min-height:190px"></div>
-<div class="shilfe" style="margin-top:16px;background:#fff;border:3px dashed var(--g)"><b>Fertig?</b> <b>Entwickle</b> einen Vorschlag, was Tokio noch verbessern sollte. <i class="lvl" style="margin-left:8px">G</i></div>
-</div>
-</div>
-</section>
-
-<!-- 8 Reflexion -->
-<section class="slide" data-min="4">
-<p class="phase">Reflexion · Abschluss</p>
-<h1 class="k">Was kann ich jetzt?</h1>
-<span class="badge">4 Min. · allein</span>
-<div data-selbst>
-<div class="sb"><span class="t">Ich kann <b>erklären</b>, warum ein schwächeres Beben mehr Schaden anrichten kann.</span><span class="st"><button aria-pressed="false">kann ich</button><button aria-pressed="false">fast</button><button aria-pressed="false">noch nicht</button></span></div>
-<div class="sb"><span class="t">Ich kann <b>nennen</b>, was den Schaden bei einem Erdbeben verringert.</span><span class="st"><button aria-pressed="false">kann ich</button><button aria-pressed="false">fast</button><button aria-pressed="false">noch nicht</button></span></div>
-<div class="sb"><span class="t">Ich kann <b>beurteilen</b>, wie gut ein Ort auf Erdbeben vorbereitet ist.</span><span class="st"><button aria-pressed="false">kann ich</button><button aria-pressed="false">fast</button><button aria-pressed="false">noch nicht</button></span></div>
-</div>
-<p class="lead s" style="margin-top:16px"><b>Schreibe</b> einen Satz: Nach dieser Reihe denke ich über Erdbeben …</p>
-<div class="kasten" contenteditable="true" aria-label="Exit-Ticket" style="min-height:90px"></div>
-</section>
-
-<div id="nummer"></div>
-<div id="nav"><i></i></div>
-<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
-</div>
-</div>
-
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../assets/garden/praes.js" defer></script>
 <script type="application/json" id="lp-spiel-daten">
 {
  "titel": "Erdbeben: Haiti und Chile 2010",
@@ -172,8 +95,8 @@
  "spiele": ["memory", "quiz", "zuordnen"]
 }
 </script>
-<script src="../../../../../assets/js/stunde.js" defer></script>
-<script src="../../../../../assets/js/impulsfilm.js" defer></script>
-<script src="../../../../../assets/js/praesentation.js" defer></script>
+<script src="../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../assets/garden/praes-extra.js" defer></script>
+<script src="../../../../../assets/garden/praes-ueben.js" defer></script>
 </body>
 </html>
