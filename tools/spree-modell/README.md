@@ -1,0 +1,53 @@
+# Hochwasser an der Spree
+
+Daten und Rechenweg für `werkzeuge/hochwasser/`.
+
+## Was das Werkzeug zeigt
+
+Die Spree von der Oberlausitz bis Berlin als Karte, dazu die Ganglinie an vier Pegeln.
+Die Schülerinnen und Schüler stellen Regenmenge, Versiegelung, freien Platz in der
+Talsperre Spremberg und den Spreewald ein und verfolgen die Hochwasserwelle.
+
+## Daten (`lauf.py`)
+
+    python3 tools/spree-modell/lauf.py     # schreibt daten/spree-lauf.json (rund 4 KB)
+
+- **Flusslauf**: Natural Earth 10 m, `ne_10m_rivers_europe` (gemeinfrei). Alle Abschnitte
+  mit dem Namen „Spree“ werden an ihren Endpunkten verbunden, beginnend an der Quelle,
+  abgeschnitten an der Mündung in die Havel bei Spandau. Danach alle 2 km neu abgetastet.
+  Die Linie ist 297 km lang, der echte Fluss 382 km: Natural Earth kürzt die Schleifen ab.
+  Im Oberlauf folgt die Linie einem östlichen Quellarm, Bautzen liegt 24 km daneben und
+  bekommt deshalb keinen Punkt. Alle anderen Orte liegen weniger als 3,5 km neben der Linie.
+- **Höhen**: Copernicus DEM GLO-30 (Amazon Open Data, `copernicus-dem-30m`). Je Punkt das
+  Minimum im Umkreis von etwa 200 m, weil der Fluss die tiefste Stelle im Tal ist und die
+  Linie oft einige 100 m daneben liegt. Danach flussabwärts laufendes Minimum, weil ein
+  Fluss nicht bergauf fließt. Ergebnis: 278 m im Bergland, 96 m an der Talsperre, 69 m in
+  Cottbus, 50 m im Spreewald, 30 m in Berlin.
+- Braucht `numpy`, `tifffile` und `imagecodecs`. Die Kacheln liegen danach in `/tmp/lp-spree-cache`.
+
+## Modell (`werkzeuge/hochwasser/hochwasser.js`)
+
+Fünf Abschnitte: Bergland, Lausitz, Spreewald, Mittlere Spree, Berlin. Je Abschnitt eine
+Fläche (zusammen rund 10 100 km², die veröffentlichte Größe des Einzugsgebiets), eine
+Fließgeschwindigkeit (veröffentlicht: im Mittel 50 cm/s, zwischen Cottbus und Köpenick
+17 cm/s, in Berlin 9 cm/s) und eine Zeit, bis das Wasser aus der Fläche im Fluss ankommt.
+
+1. **Abflussbeiwert**: versiegelte Flächen geben 80 % des Regens ab, unversiegelte je nach
+   Boden 6 bis 14 % (Sandboden in der Lausitz hält viel zurück).
+2. **Sammeln**: Der Zufluss läuft durch zwei Speicher hintereinander, deshalb steigt die
+   Ganglinie langsam an und fällt noch langsamer ab.
+3. **Laufen**: Flussabwärts wird die Welle verzögert (Länge durch Geschwindigkeit) und
+   abgeflacht (Speicher). Die Welle läuft anderthalbmal so schnell wie das Wasser selbst.
+4. **Talsperre Spremberg**: hält alles über 45 m³/s zurück, bis der eingestellte freie
+   Platz voll ist, und lässt danach langsam ab. Nutzbarer Stauraum in echt: 42,7 Mio. m³.
+5. **Spreewald**: als Binnendelta ein starker Speicher (110 h). Mit offenem Umflutkanal
+   läuft das Wasser daran vorbei (18 h), die Welle wird höher und kommt früher an.
+6. **Wasserstand**: Faustformel aus dem Abfluss, der Stand wächst mit der Wurzel aus dem
+   Verhältnis zum mittleren Abfluss.
+
+Prüfen ohne Seite: `node /tmp/hwtest.js` baut den Rechenteil nach (siehe Kommentar dort).
+
+## Grenzen
+
+Flächen, Beiwerte und Rückhaltezeiten sind geschätzt. Das Modell zeigt Größenordnungen und
+Zusammenhänge, es ist keine Vorhersage. Das steht auch auf der Seite.

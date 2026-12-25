@@ -122,3 +122,20 @@ main .au-wahl{margin-top:var(--space-md)}
 .bz-wahl .knopf[aria-pressed="true"]{border-bottom:3px solid var(--color-accent);color:var(--color-accent)}
 .bz-text{margin:var(--space-xs) 0;min-height:3.4em;max-width:none}.bz-werte{margin-top:var(--space-xs)}
 .bz-zelle{width:52%;padding-left:.6rem}.bz-balken{display:block;height:1rem;background:#1F4A8C}
+
+/* Hochwasser Spree */
+.hw-paar .mb-links h3{float:none}
+.hw-bild{display:block;width:100%;height:auto;background:#F3F5E9;margin:0 0 var(--space-xs)}
+#hw-karte{aspect-ratio:1.171}#hw-kurve{aspect-ratio:3}
+.hw-regler{margin:0 0 var(--space-xs);max-width:none;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem}
+.hw-regler label{flex:1 1 11rem;font-size:.95em}
+.hw-regler input[type=range]{flex:1 1 9rem;min-width:7rem}
+.hw-regler output{flex:0 0 auto;font-weight:600;min-width:6.5rem}
+.hw-regler select{flex:1 1 9rem}
+.hw-tun{margin:0 0 var(--space-xs);max-width:none}
+.hw-tun .knopf{margin:0 var(--space-xs) var(--space-xs) 0}
+.hw-text{margin:var(--space-xs) 0;min-height:6em;max-width:none}
+.hw-legende{list-style:none;margin:var(--space-sm) 0 0;padding:0;max-width:none}
+.hw-legende li{margin:0 0 .35rem;font-size:.95em;line-height:1.4}
+.hw-ring{display:inline-block;width:.9rem;height:.9rem;border-radius:.2rem;vertical-align:-.1rem;margin-right:.4rem}
+.hw-berg{background:#6E7B5A}.hw-sand{background:#C8BFA0}.hw-wald{background:#3C6B2F}.hw-stadt{background:#B4645A}
