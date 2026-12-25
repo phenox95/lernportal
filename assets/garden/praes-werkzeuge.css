@@ -516,6 +516,8 @@ html.lp-lesen #pr-stage { position: static; transform: none !important; width: v
 html.lp-lesen .pr-folie { position: relative; visibility: visible; opacity: 1; margin: 0 0 24px; box-shadow: 0 0 0 1px var(--color-rule); }
 html.lp-lesen .pr-folie:not(.pr-titelfolie):not(.pr-dunkel) { background: var(--color-paper); }
 html.lp-lesen .pr-folie .pr-s, html.lp-lesen .pr-schritt { opacity: 1 !important; visibility: visible !important; }
+/* Lesefassung am Handy: Aufbau-Schritte ganz zeigen, Frage und Antwort untereinander */
+html.lp-lesen .pr-folie:not([data-einfach]) .pr-schritt, html.lp-lesen .pr-schritt .pr-frage, html.lp-lesen .pr-schritt .pr-antwort { display: block; }
 html.lp-lesen-breit .pr-folie { height: 720px; }
 html.lp-lesen-schmal .pr-folie { width: auto; height: auto; min-height: 0; padding: 28px 22px 32px; overflow-wrap: break-word; }
 html.lp-lesen-schmal .pr-folie h1, html.lp-lesen-schmal .pr-folie h2 { -webkit-hyphens: auto; hyphens: auto; }
