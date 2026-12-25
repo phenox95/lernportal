@@ -186,3 +186,8 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 
 - `meerechse.webp`: Foto Rob Foster, CC BY 4.0, https://www.inaturalist.org/observations/198861828
 - `europa-relief.webp`: eigene Karte (`tools/weltkarte-relief.py`, Zoom 5, Ausschnitt -14,64,45,35, danach in der Breite auf 1280 x 983 gestaucht). Quellen wie `weltkarte-relief.jpg`.
+
+## Lernwege „Allein lernen“ (25.12.2026, Rechenweg `tools/lernwege/`)
+
+- `geografie/klasse-7/risikoraeume/bilder/karte-haiti.webp`, `karte-chile.webp`: eigene Karten im gleichen Maßstab. Höhen: Terrain Tiles (AWS Open Data; SRTM, GMTED2010 und ETOPO1, U.S. Geological Survey und NOAA). Erdbebenzentren: USGS.
+- `biologie/klasse-10/genetik/bilder/enzym-laktose.webp`: eigenes Bild aus Messdaten. Struktur 1JYN (Beta-Galactosidase aus E. coli mit Laktose), Protein Data Bank über PDBe, CC0.

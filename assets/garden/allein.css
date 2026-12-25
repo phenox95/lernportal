@@ -22,6 +22,13 @@
 .al-schritt > h2:focus { outline: none; }
 .al-zwei { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-lg); }
 @media (min-width: 52em) { .al-zwei { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); -webkit-align-items: start; align-items: start; } }
+/* Auftrag steht im HTML zuerst, breit aber rechts neben dem Spiel */
+@media (min-width: 52em) {
+  .al-spiel-links { grid-template-rows: auto 1fr; }
+  .al-spiel-links > .al-auftrag { grid-column: 2; grid-row: 1; }
+  .al-spiel-links > [data-nach-wette] { grid-column: 2; grid-row: 2; margin-top: 0; }
+  .al-spiel-links > [data-schaetzen] { grid-column: 1; grid-row: 1 / span 2; }
+}
 .al-text { max-width: 38em; }
 .al-weiter { margin: var(--space-xl) 0 0; padding-top: var(--space-md); border-top: 1px solid var(--color-rule); }
 .al-weiter .knopf { margin: 0 var(--space-md) var(--space-xs) 0; }
@@ -44,6 +51,24 @@
 .al-wahl button.nochmal { border-color: var(--color-reiz); border-style: dashed; }
 .al-wahl button[disabled] { color: var(--color-ink); cursor: default; }
 .al-feld { width: 7rem; min-height: 3rem; padding: var(--space-xs) var(--space-sm); border: 2px solid var(--color-ink); border-radius: 2px; background: var(--color-druck-papier); color: var(--color-ink); font: inherit; text-align: right; }
+
+/* Schätzen */
+.al-foto-wahl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.al-foto-wahl button { padding: 0 0 var(--space-sm); text-align: center; }
+.al-foto-wahl img { display: block; width: 100%; height: 30vh; min-height: 9rem; max-height: 17rem; object-fit: cover; margin-bottom: var(--space-sm); }
+.al-foto-wahl b { display: block; }
+.al-hundert { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); grid-gap: 4px; margin: var(--space-sm) 0; }
+.al-hundert i { display: block; height: 2.1rem; border: 2px solid var(--color-rule-2); border-top: 0; border-radius: 0 0 5px 5px; background: transparent; }
+.al-hundert i.voll { border-color: var(--color-accent); background: linear-gradient(to bottom, transparent 18%, var(--color-accent) 18%); }
+.al-hundert i.zuviel { border-color: var(--color-reiz); border-style: dashed; border-top: 0; }
+.al-schieber { display: block; width: 100%; height: 3rem; margin: 0; accent-color: var(--color-accent); }
+.al-gross { font-size: var(--text-xl, 1.7rem); font-weight: 700; }
+.al-auswahl { min-height: 3rem; max-width: 100%; padding: var(--space-xs); border: 2px solid var(--color-ink); border-radius: 2px; background: var(--color-druck-papier); color: var(--color-ink); font: inherit; }
+.al-karten { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-md); margin: var(--space-sm) 0; }
+.al-karten figure { margin: 0; }
+.al-karten svg { display: block; width: 100%; height: auto; }
+@media (min-width: 40em) { .al-karten { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (max-width: 40em) { .al-hundert { grid-template-columns: repeat(10, minmax(0, 1fr)); } .al-hundert i { height: 1.35rem; } .al-foto-wahl img { height: 9rem; } }
 
 /* Kette legen */
 .al-vorrat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: var(--space-xs); }
@@ -107,7 +132,7 @@
 .al-spiel-knopf.wartet { background: var(--color-ink); }
 
 /* Messwerte für zu Hause */
-.al-mess { width: 100%; max-width: 34em; border-collapse: collapse; }
+.al-mess { margin: var(--space-xs) 0 var(--space-md); width: 100%; max-width: 34em; border-collapse: collapse; }
 .al-mess th, .al-mess td { padding: var(--space-xs) var(--space-sm) var(--space-xs) 0; border-bottom: 1px solid var(--color-rule); text-align: left; }
 .al-mess .al-feld { width: 5.5rem; }
 .al-quelle { margin: var(--space-xs) 0 0; font-size: var(--text-sm); color: var(--color-muted); }
