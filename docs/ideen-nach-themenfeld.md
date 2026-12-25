@@ -15,7 +15,7 @@ Stand: 17.11.2026. Dies ist die Sortierung des Ideenkatalogs ([ideen-native-nutz
 |---|---|---|---|---|
 | **Bio 3.1** Zelle | ja (Klasse 7 und 8) | Do Now ✅, Vorlesen ✅, Farbmesser 🧪 | – | Mikroskop vermessen 💡 |
 | **Bio 3.2** Lebensräume | ja (Klasse 8) | Räuber-Beute ✅ | GBIF 🟡, iNaturalist 🔴, Citizen Science | Schulhof-Zählung 💡 |
-| **Bio 3.3** Stoffwechsel | ja (Klasse 7, Stunden 1 bis 5) | Farbmesser 🧪 | – | **größte Lücke** |
+| **Bio 3.3** Stoffwechsel | ja (Klasse 7, Stunden 1 bis 6) | Farbmesser 🧪 | – | **größte Lücke** |
 | **Bio 3.4** Sexualität | nein | – | – | bewusst wenig Technik |
 | **Bio 3.5** Gesundheit | ja (Klasse 9) | Ergebnis-QR ✅ | RKI 🟡, UBA 🟢 | Modell gegen Daten 💡 |
 | **Bio 3.6** Nervensystem | ja (Klasse 9) | – | – | Reaktionstest, Hörbereich 💡 |
@@ -62,7 +62,7 @@ Bezug: Geo 3.3 (Klima- und Vegetationszonen), Geo 3.6 (Klimawandel verändert Le
 
 ### Bio 3.3 Stoffwechsel des Menschen (7/8)
 
-Im Portal seit 25.12.2026: Stunde 1 „Der Fall St. Martin“ (Magen), Stunde 2 „Die Kamera im Bauch“ (Weg der Nahrung), Stunde 3 „Der schwarze Apfel“ (Nährstoffe nachweisen), Stunde 4 „Das Rätsel im Mund“ (Speichel, Stärke, Enzyme) und Stunde 5 „Riesig im Bauch“ (Dünndarm). Sonst noch **kaum etwas**, das ist die größte Lücke. Brauchbare Anknüpfungen:
+Im Portal seit 25.12.2026: Stunde 1 „Der Fall St. Martin“ (Magen), Stunde 2 „Die Kamera im Bauch“ (Weg der Nahrung), Stunde 3 „Der schwarze Apfel“ (Nährstoffe nachweisen), Stunde 4 „Das Rätsel im Mund“ (Speichel, Stärke, Enzyme), Stunde 5 „Riesig im Bauch“ (Dünndarm) und Stunde 6 „Luft ohne Pumpe“ (Atmung). Jede Stunde hat eine eigene Methode: Fallakte, Funkspruch auf der Schnur, Labor mit Kreuzverhör, Enzym-Spiel, Papier-Rekord mit Sprechstunde, Tüftelauftrag mit Live-Kommentar. Sonst noch **kaum etwas**, das ist die größte Lücke. Brauchbare Anknüpfungen:
 
 | Baustein | Was | Status |
 |---|---|---|

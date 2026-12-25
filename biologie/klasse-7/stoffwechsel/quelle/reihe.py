@@ -18,7 +18,7 @@ def nachweis(*namen):
         if " " in n:
             return n
         t = FOTOS.nachweis(n)
-        for w, namen in (("Zeichnung:", ("magen-schnitt", "speicheldruesen", "zotten-zeichnung")), ("Wandtafel:", ("wandtafel", "verdauung", "verdauung-grau")), ("Röntgenbild:", ("roentgen",))):
+        for w, namen in (("Zeichnung:", ("magen-schnitt", "speicheldruesen", "zotten-zeichnung")), ("Wandtafel:", ("wandtafel", "verdauung", "verdauung-grau")), ("Röntgenbild:", ("roentgen",)), ("MRT-Film:", ("mrt-aus", "mrt-ein"))):
             if n in namen:
                 t = t.replace("Foto:", w, 1)
         return t
@@ -99,11 +99,55 @@ def verdauung(zahlen=False, druesen=False, datei="verdauung", farbe="currentColo
     return s + '</svg>'
 
 
+def mrt(pfad="../../bilder/mrt-%s.webp", linie="#ffb000", groesse=44):
+    """Zwei Standbilder aus einem MRT-Film: links ausgeatmet, rechts eingeatmet, das Zwerchfell als Linie"""
+    s = '<svg class="sw-mrt" viewBox="0 0 1480 800" role="img" aria-label="Zwei MRT-Bilder vom Brustkorb. Links ausgeatmet: Das Zwerchfell steht hoch, die Lunge ist klein. Rechts eingeatmet: Das Zwerchfell steht tief, die Lunge ist groß.">'
+    for x, name, kopf, weg, hoch, lunge in ((0, "aus", "ausgeatmet", "M112 535C160 480 230 462 300 474S420 486 470 486S580 480 628 520", 575, 340), (760, "ein", "eingeatmet", "M112 650C160 585 250 560 330 552S540 545 640 650", 640, 440)):
+        s += ('<g transform="translate(%d 0)"><text x="360" y="52" text-anchor="middle" font-size="%d" font-weight="700" fill="currentColor">%s</text><image href="%s" x="0" y="80" width="720" height="720"/><g transform="translate(0 80)">'
+              '<path d="%s" fill="none" stroke="#111" stroke-width="16" stroke-linecap="round"/><path d="%s" fill="none" stroke="%s" stroke-width="9" stroke-linecap="round"/>'
+              '<g font-size="%d" font-weight="700" fill="#fff" stroke="#111" stroke-width="9" paint-order="stroke" stroke-linejoin="round" text-anchor="middle"><text x="205" y="%d">Lunge</text><text x="500" y="%d">Herz</text><text x="350" y="%d">Zwerchfell</text></g></g></g>'
+              % (x, groesse, kopf, pfad % name, weg, weg, linie, groesse, lunge - 60, 405 if x == 0 else 445, hoch)
+              )
+    return s + "</svg>"
+
+
+def flasche(namen=True, farbe="currentColor", ballon="#e8505b", groesse=30):
+    """Lungenmodell aus einer Flasche: links Ruhe, rechts Haut nach unten gezogen"""
+    s = '<svg class="sw-flasche" viewBox="0 0 %d 560" role="img" aria-label="Zwei Flaschen ohne Boden. Oben hängt ein Ballon hinein, unten ist eine Ballonhaut gespannt. Links ist der Ballon klein. Rechts wird die Haut nach unten gezogen, der Ballon ist groß.">' % (960 if namen else 720)
+    for x, bal, haut in ((0, "M150 62C148 120 138 150 136 190C134 224 146 240 160 240S186 224 184 190C182 150 172 120 170 62Z", "M62 452Q160 462 258 452"),
+                         (360, "M150 62C148 110 92 160 84 240C78 318 118 356 160 356S242 318 236 240C228 160 172 110 170 62Z", "M62 452C110 470 140 520 160 528S210 470 258 452")):
+        s += ('<g transform="translate(%d 0)"><path d="M136 58V96C136 130 62 140 62 196V452H258V196C258 140 184 130 184 96V58Z" fill="#8fc4dc" fill-opacity=".22" stroke="%s" stroke-width="5" stroke-linejoin="round"/>'
+              '<path d="%s" fill="%s" fill-opacity=".85" stroke="%s" stroke-width="4"/><path d="M132 74V52Q132 44 142 44H178Q188 44 188 52V74" fill="none" stroke="%s" stroke-width="9" stroke-linecap="round"/>'
+              '<path d="%s" fill="none" stroke="%s" stroke-width="9" stroke-linecap="round"/><path d="M58 432V460M262 432V460" stroke="%s" stroke-width="9" stroke-linecap="round"/></g>' % (x, farbe, bal, ballon, farbe, ballon, haut, ballon, ballon))
+    s += '<path d="M520 540v-6" stroke="%s" stroke-width="5"/>' % farbe
+    if namen:
+        for t, y, zx, zy in (("Öffnung", 60, 552, 52), ("Flasche", 170, 610, 190), ("Ballon", 280, 594, 262), ("Ballonhaut", 480, 582, 474)):
+            s += '<path d="M700 %dL%d %d" stroke="%s" stroke-width="4"/><circle cx="%d" cy="%d" r="7" fill="%s"/><text x="710" y="%d" font-size="%d" font-weight="700" fill="%s">%s</text>' % (y - 10, zx, zy, farbe, zx, zy, farbe, y, groesse, farbe, t)
+    return s + "</svg>"
+
+
+def rollen(liste):
+    """Rollenkarten nebeneinander. liste: (Rolle, Auftrag)"""
+    return '<ul class="sw-rollen" style="grid-template-columns:repeat(%d,minmax(0,1fr))">' % len(liste) + "".join("<li><b>%s</b>%s</li>" % x for x in liste) + "</ul>"
+
+
+def saetze(liste):
+    """Mehrere Gesprächs- oder Schreibhilfen als große Zeilen"""
+    return '<ul class="sw-saetze">' + "".join("<li>%s</li>" % x for x in liste) + "</ul>"
+
+
 STIL = "<style>\n" + DICHT + SATZ + """.sw-magen { display: block; width: 100%; height: auto; }
 
 .sw-weg { display: block; margin: 0 auto; width: auto; max-width: 100%; height: 470px; }
 html.lp-lesen-schmal .pr-folie .sw-weg { width: 100%; height: auto; }
 .pr-titelfolie h1 { font-size: 72px; }
+.sw-rollen { display: grid; grid-gap: 16px; margin: 0 0 18px; padding: 0; list-style: none; }
+.sw-rollen li { padding: 14px 18px; border: 1px solid var(--color-rule); font-size: 23px; line-height: 1.35; }
+.sw-rollen b { display: block; margin: 0 0 4px; font-size: 27px; }
+.sw-mrt, .sw-flasche { display: block; width: 100%; height: auto; }
+.sw-saetze { margin: 0 0 18px; padding: 0; list-style: none; }
+.sw-saetze li { padding: 12px 0; border-bottom: 1px solid var(--color-rule); font-size: 28px; line-height: 1.35; }
+html.lp-lesen-schmal .pr-folie .sw-rollen { grid-template-columns: 1fr !important; }
 .sw-gross .pr-auftrag { font-size: 27px; margin-bottom: 16px; }
 .sw-gross .pr-hilfe { margin-bottom: 16px; font-size: 22px; line-height: 1.45; }
 """

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luft ohne Pumpe (Bio 7)</title>
+<meta name="description" content="Präsentation Biologie Klasse 7: Wie kommt die Luft in die Lunge? Mit einem echten MRT-Film und einem Gerät zum Tüfteln.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-lernen.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-ueben.css">
+<script src="../../../../../assets/garden/garden.js"></script>
+<style>
+.ge-dicht h2 { font-size: 44px; margin: 2px 0 16px; }
+.ge-dicht .pr-auftrag { max-width: none; font-size: 22px; line-height: 1.32; margin-bottom: 10px; }
+.ge-dicht .pr-nr { width: auto; min-width: 32px; padding-right: 8px; font-size: 26px; }
+.ge-dicht .pr-niveau { margin-top: 1px; font-size: 17px; }
+.ge-dicht .pr-hilfe { max-width: none; margin-top: 10px; padding: 10px 16px; font-size: 20px; line-height: 1.35; }
+.ge-dicht .pr-tipp { font-size: 18px; margin-top: 8px; }
+.ge-zwei { display: grid; grid-gap: 32px; -webkit-align-items: start; align-items: start; }
+.ge-text { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.38; }
+.ge-text h3 { margin: 0 0 8px; font-size: 24px; }
+.ge-text p { margin: 0 0 8px; }
+.ge-text p:last-child { margin-bottom: 0; }
+.ge-kette { margin: 0; font-size: 20px; }
+.pr-nachweis.ge-fest { position: static; margin-top: 10px; }
+.pr-folie sup { font-size: .65em; line-height: 0; }
+.pr-dunkel .ge-text { background: rgba(255, 255, 255, .09); color: var(--color-tinte-ink); }
+.pr-dunkel .ge-text b, .pr-dunkel .ge-text h3 { color: var(--color-tinte-kopf); }
+.mi-wort { white-space: nowrap; }
+.mi-satz { margin: 14px 0 6px; font-size: 27px; line-height: 2.25; color: var(--color-ink); }
+.mi-satz .ub-ziel { display: inline-block; min-width: 190px; height: 50px; margin: 0 4px; vertical-align: middle; line-height: 1.3; }
+.mi-satz .ub-ziel .ub-karte { width: 100%; min-height: 46px; padding: 2px 10px; text-align: center; font-weight: 700; }
+html.lp-lesen-schmal .pr-folie .mi-satz .ub-ziel.ub-ziel { min-width: 130px !important; }
+html.lp-lesen-schmal .pr-titelfolie h1 { font-size: 44px !important; }
+.sw-magen { display: block; width: 100%; height: auto; }
+
+.sw-weg { display: block; margin: 0 auto; width: auto; max-width: 100%; height: 470px; }
+html.lp-lesen-schmal .pr-folie .sw-weg { width: 100%; height: auto; }
+.pr-titelfolie h1 { font-size: 72px; }
+.sw-rollen { display: grid; grid-gap: 16px; margin: 0 0 18px; padding: 0; list-style: none; }
+.sw-rollen li { padding: 14px 18px; border: 1px solid var(--color-rule); font-size: 23px; line-height: 1.35; }
+.sw-rollen b { display: block; margin: 0 0 4px; font-size: 27px; }
+.sw-mrt, .sw-flasche { display: block; width: 100%; height: auto; }
+.sw-saetze { margin: 0 0 18px; padding: 0; list-style: none; }
+.sw-saetze li { padding: 12px 0; border-bottom: 1px solid var(--color-rule); font-size: 28px; line-height: 1.35; }
+html.lp-lesen-schmal .pr-folie .sw-rollen { grid-template-columns: 1fr !important; }
+.sw-gross .pr-auftrag { font-size: 27px; margin-bottom: 16px; }
+.sw-gross .pr-hilfe { margin-bottom: 16px; font-size: 22px; line-height: 1.45; }
+.lp-gross { display: grid; grid-template-columns: 490px minmax(0, 1fr); grid-gap: 48px; align-items: center; }
+.lp-gross video { display: block; width: 490px; height: 490px; }
+.lp-gross p { margin: 0 0 20px; font-size: 34px; line-height: 1.4; }
+.lp-reihe { margin: 0 0 18px; padding: 0; list-style: none; }
+.lp-reihe li { padding: 16px 0; border-bottom: 1px solid var(--color-rule); font-size: 32px; }
+.lp-regeln { margin: 0 0 14px; padding: 0 0 0 30px; font-size: 26px; line-height: 1.4; }
+.lp-hilfen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 16px; }
+.lp-hilfen details { margin: 0; }
+.lp-paare { margin: 0 0 12px; }
+.lp-paare > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); grid-gap: 16px; align-items: center; padding: 3px 0; border-bottom: 1px solid var(--color-rule); }
+.lp-paare p { margin: 0; font-size: 25px; }
+.lp-paare .ub-ziel { display: block; min-height: 50px; }
+.lp-satz { margin: 18px 0; font-size: 31px; line-height: 2; }
+.lp-satz .ub-ziel { display: inline-block !important; min-width: 190px !important; min-height: 48px !important; vertical-align: middle; line-height: 1.3; }
+html.lp-lesen-schmal .pr-folie .lp-gross, html.lp-lesen-schmal .pr-folie .lp-hilfen, html.lp-lesen-schmal .pr-folie .lp-paare > div { grid-template-columns: 1fr; }
+html.lp-lesen-schmal .pr-folie .lp-gross video { width: 100%; height: auto; }
+</style>
+</head>
+<body class="pr-body pr-bio" data-speicher="praes-b7-sw-luft-ohne-pumpe" data-root="../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Biologie, Klasse 7, Stoffwechsel</span></p><h1>Luft ohne Pumpe</h1><p class="pr-lead">Stoffwechsel, Stunde 6</p></div><figure class="pr-titel-foto"><img src="../../bilder/mrt-aus.webp" width="720" height="720" alt="Graues Bild vom Inneren eines Körpers. Zwei große schwarze Flächen, dazwischen ein heller Fleck." loading="lazy" decoding="async"><figcaption>Was siehst du hier? MRT-Film: Biomedizinische NMR Forschungs GmbH, Göttingen, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Real-time_MRI_-_Thorax.ogv" rel="noopener">Wikimedia Commons</a>, Standbild aus dem Film</figcaption></figure></section>
+<section class="pr-folie ge-dicht" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, ins Heft</span></p><h2>Welches Wort passt nicht?</h2><p class="pr-auftrag"><span class="pr-nr">→</span><span><b>Entscheide</b>: Welches Wort passt nicht in die Reihe? <b>Begründe</b> in einem Satz.<span class="pr-niveau">●○○ D–E</span></span></p><ul class="lp-reihe"><li><b>A</b> Zotten · Falten · Salzsäure · Blutgefäße</li><li><b>B</b> Oberfläche · Nährstoffe · Blut · Zähne</li></ul><details class="pr-loesung"><summary>Lösung prüfen</summary><p><b>A</b> Salzsäure: Sie ist im Magen. Die anderen Teile gehören zum Dünndarm. <b>B</b> Zähne: Sie zerkleinern das Essen im Mund. Der Dünndarm bringt mit seiner großen Oberfläche Nährstoffe in das Blut.</p></details><p class="pr-tipp">Du darfst dir die Aufgabe vorlesen lassen.</p></section>
+<section class="pr-folie pr-dunkel ge-dicht" aria-label="Impuls" data-aufbau data-einfach><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle, erst still schauen</span></p><h2>Schaut genau hin</h2><div class="lp-gross"><div><video src="../../bilder/atmung-mrt.mp4" poster="../../bilder/mrt-aus.webp" width="720" height="720" muted loop playsinline controls preload="metadata" aria-label="Film ohne Ton: Blick in einen Brustkorb. Das Herz schlägt. Zwei schwarze Flächen werden größer und wieder kleiner."></video></div><div><p>Das ist ein Mensch von innen. Der Film ist echt.</p><p class="pr-schritt" data-s="1">Die schwarzen Flächen sind die <b>Lunge</b>. Sie ist voll Luft.</p></div></div><p class="pr-nachweis ge-fest">MRT-Film: Biomedizinische NMR Forschungs GmbH, Göttingen, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Real-time_MRI_-_Thorax.ogv" rel="noopener">Wikimedia Commons</a>, Standbild aus dem Film</p></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was bewegt sich?|Was überrascht euch?|Was wollt ihr herausfinden?">Was bewegt sich?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Vermutung"><p class="pr-phase"><span>Vermutung</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">allein, dann zu zweit</span></p><h2>Atme einmal tief ein und aus</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 380px"><div><p class="pr-impuls" style="margin:0 0 20px;font-size:29px">Lege eine Hand auf den Bauch und eine Hand auf die Rippen.</p><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Stelle</b> eine Vermutung <b>auf</b>: Wie kommt die Luft in die Lunge?<span class="pr-niveau">●○○ E</span></span></p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Unsere Vermutung" data-platzhalter="Die Luft kommt in die Lunge, weil …" style="min-height:130px"></div></div><div><p class="pr-hilfe" style="margin-top:0"><b>Achte darauf:</b><br>Welche Hand bewegt sich?<br>Bewegt sie sich beim Einatmen nach außen oder nach innen?</p></div></div></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Tüfteln"><p class="pr-phase"><span>Tüftelauftrag</span><button type="button" class="pr-zeit" data-min="13" aria-label="13 Minuten. Antippen startet die Uhr.">13 Min.</button><span class="pr-form">zu viert</span></p><h2>Füllt den Ballon, ohne zu pusten</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 340px"><div><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Entwickelt</b> ein Gerät: Ein Ballon hängt in der Flasche. Er füllt sich mit Luft. Niemand pustet.<span class="pr-niveau">●●○ F</span></span></p><ol class="lp-regeln"><li>Benutzt nur die Sachen aus eurer Tüte.</li><li>Ihr braucht nicht alles.</li><li>Fertig seid ihr, wenn es <b>3-mal hintereinander</b> klappt.</li></ol><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Zeichnet</b> euer Gerät und beschriftet es.<span class="pr-niveau">●○○ E</span></span></p></div><div><p class="pr-hilfe" style="margin:0"><b>In der Tüte:</b><br>1 Flasche ohne Boden<br>2 Ballons<br>1 Schere<br>Klebeband<br>1 Strohhalm<br>1 Stück Schnur<br>1 Gummiring</p></div></div><div class="lp-hilfen"><details class="pr-loesung ub-kurz"><summary>Tipp 1, nach 3 Minuten</summary><p>Hängt einen Ballon in den Flaschenhals. Stülpt seinen Rand über die Öffnung.</p></details><details class="pr-loesung ub-kurz"><summary>Tipp 2, nach 6 Minuten</summary><p>Der Boden der Flasche muss dicht sein. Aber er muss sich bewegen können.</p></details><details class="pr-loesung ub-kurz"><summary>Tipp 3, nach 8 Minuten</summary><p>Schneidet den zweiten Ballon auf. Spannt ihn unten über die Flasche und klebt ihn fest. Zieht daran.</p></details></div></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Vergleich"><p class="pr-phase"><span>Erarbeitung</span><button type="button" class="pr-zeit" data-min="7" aria-label="7 Minuten. Antippen startet die Uhr.">7 Min.</button><span class="pr-form">zu zweit</span></p><h2>Was ist was in deinem Körper?</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 640px"><div><div data-ablegen><p class="pr-auftrag"><span class="pr-nr">4</span><span><b>Ordne</b> jedem Teil vom Gerät ein Teil vom Körper <b>zu</b>. Lies M2.<span class="pr-niveau">●●○ E</span></span></p><div class="lp-paare"><div><p>Flasche</p><span class="ub-ziel" data-ok="Brustkorb" tabindex="0" role="button" aria-label="Feld: Flasche"></span></div><div><p>Öffnung</p><span class="ub-ziel" data-ok="Luftröhre" tabindex="0" role="button" aria-label="Feld: Öffnung"></span></div><div><p>Ballon</p><span class="ub-ziel" data-ok="Lunge" tabindex="0" role="button" aria-label="Feld: Ballon"></span></div><div><p>Ballonhaut</p><span class="ub-ziel" data-ok="Zwerchfell" tabindex="0" role="button" aria-label="Feld: Ballonhaut"></span></div></div><div class="ub-vorrat"><button type="button" class="ub-karte" data-w="Lunge">Lunge</button><button type="button" class="ub-karte" data-w="Zwerchfell">Zwerchfell</button><button type="button" class="ub-karte" data-w="Brustkorb">Brustkorb</button><button type="button" class="ub-karte" data-w="Luftröhre">Luftröhre</button></div><div class="ub-knoepfe"><button type="button" class="knopf voll ub-pruefen">Prüfen</button><button type="button" class="knopf ub-neu">Neu</button><button type="button" class="knopf ub-loesen">Lösung</button><span class="ub-stand" role="status"></span></div></div></div><div><svg class="sw-mrt" viewBox="0 0 1480 800" role="img" aria-label="Zwei MRT-Bilder vom Brustkorb. Links ausgeatmet: Das Zwerchfell steht hoch, die Lunge ist klein. Rechts eingeatmet: Das Zwerchfell steht tief, die Lunge ist groß."><g transform="translate(0 0)"><text x="360" y="52" text-anchor="middle" font-size="44" font-weight="700" fill="currentColor">ausgeatmet</text><image href="../../bilder/mrt-aus.webp" x="0" y="80" width="720" height="720"/><g transform="translate(0 80)"><path d="M112 535C160 480 230 462 300 474S420 486 470 486S580 480 628 520" fill="none" stroke="#111" stroke-width="16" stroke-linecap="round"/><path d="M112 535C160 480 230 462 300 474S420 486 470 486S580 480 628 520" fill="none" stroke="#ffb000" stroke-width="9" stroke-linecap="round"/><g font-size="44" font-weight="700" fill="#fff" stroke="#111" stroke-width="9" paint-order="stroke" stroke-linejoin="round" text-anchor="middle"><text x="205" y="280">Lunge</text><text x="500" y="405">Herz</text><text x="350" y="575">Zwerchfell</text></g></g></g><g transform="translate(760 0)"><text x="360" y="52" text-anchor="middle" font-size="44" font-weight="700" fill="currentColor">eingeatmet</text><image href="../../bilder/mrt-ein.webp" x="0" y="80" width="720" height="720"/><g transform="translate(0 80)"><path d="M112 650C160 585 250 560 330 552S540 545 640 650" fill="none" stroke="#111" stroke-width="16" stroke-linecap="round"/><path d="M112 650C160 585 250 560 330 552S540 545 640 650" fill="none" stroke="#ffb000" stroke-width="9" stroke-linecap="round"/><g font-size="44" font-weight="700" fill="#fff" stroke="#111" stroke-width="9" paint-order="stroke" stroke-linejoin="round" text-anchor="middle"><text x="205" y="380">Lunge</text><text x="500" y="445">Herz</text><text x="350" y="640">Zwerchfell</text></g></g></g></svg></div></div><p class="pr-nachweis ge-fest">MRT-Film: Biomedizinische NMR Forschungs GmbH, Göttingen, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Real-time_MRI_-_Thorax.ogv" rel="noopener">Wikimedia Commons</a>, Standbild aus dem Film</p></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Live-Kommentar"><p class="pr-phase"><span>Vorstellung</span><button type="button" class="pr-zeit" data-min="6" aria-label="6 Minuten. Antippen startet die Uhr.">6 Min.</button><span class="pr-form">2 Gruppen vorn, dann alle</span></p><h2>Der Live-Kommentar</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><p class="pr-auftrag"><span class="pr-nr">5</span><span><b>Erklärt</b> als Live-Kommentar, was beim Einatmen und beim Ausatmen passiert.<span class="pr-niveau">●●○ F</span></span></p><ul class="sw-rollen" style="grid-template-columns:repeat(3,minmax(0,1fr))"><li><b>Gruppe 1</b>Ihr führt euer Gerät vor. Ihr sagt kein Wort.</li><li><b>Gruppe 2</b>Ihr sprecht dazu, wie beim Fußball. Ihr sprecht über den Körper, nicht über die Flasche.</li><li><b>Alle anderen</b>Ihr achtet auf die 4 Wörter: Zwerchfell, Brustkorb, Lunge, Luft.</li></ul><div class="ge-zwei" style="grid-template-columns:1fr 1fr"><div><p class="pr-hilfe" style="margin:0"><b>So kann es klingen:</b><br>Und da geht das Zwerchfell nach …<br>Im Brustkorb ist jetzt … Platz!<br>Die Lunge wird … und die Luft strömt …</p></div><div><p class="pr-hilfe" style="margin:0"><b>Danach:</b> Alle üben den Kommentar zu zweit. Eine Person atmet, die andere Person spricht.</p></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Sicherung"><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">alle, ins Heft</span></p><h2>So kommt die Luft in die Lunge</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div data-ablegen><p class="pr-auftrag"><span class="pr-nr">6</span><span><b>Ergänzt</b> den Merksatz. Zwei Wörter passen nicht.<span class="pr-niveau">●●○ E</span></span></p><p class="lp-satz">Beim Einatmen zieht sich das <span class="ub-ziel" data-ok="Zwerchfell" tabindex="0" role="button" aria-label="Lücke 1"></span> zusammen und geht nach <span class="ub-ziel" data-ok="unten" tabindex="0" role="button" aria-label="Lücke 2"></span>. Im Brustkorb ist mehr <span class="ub-ziel" data-ok="Platz" tabindex="0" role="button" aria-label="Lücke 3"></span>. Die Lunge wird <span class="ub-ziel" data-ok="größer" tabindex="0" role="button" aria-label="Lücke 4"></span>. Darum strömt <span class="ub-ziel" data-ok="Luft" tabindex="0" role="button" aria-label="Lücke 5"></span> hinein.</p><div class="ub-vorrat"><button type="button" class="ub-karte" data-w="größer">größer</button><button type="button" class="ub-karte" data-w="Herz">Herz</button><button type="button" class="ub-karte" data-w="Luft">Luft</button><button type="button" class="ub-karte" data-w="unten">unten</button><button type="button" class="ub-karte" data-w="Zwerchfell">Zwerchfell</button><button type="button" class="ub-karte" data-w="kleiner">kleiner</button><button type="button" class="ub-karte" data-w="Platz">Platz</button></div><div class="ub-knoepfe"><button type="button" class="knopf voll ub-pruefen">Prüfen</button><button type="button" class="knopf ub-neu">Neu</button><button type="button" class="knopf ub-loesen">Lösung</button><span class="ub-stand" role="status"></span></div></div></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Transfer"><p class="pr-phase"><span>Transfer</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">zu viert</span></p><h2>Was passiert bei einem Loch?</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 460px"><div><p class="pr-impuls" style="margin:0 0 20px;font-size:29px">Bei einem Unfall bekommt der Brustkorb ein Loch. Die verletzte Person bekommt sehr schlecht Luft.</p><p class="pr-auftrag"><span class="pr-nr">7</span><span><b>Prüft</b> es mit eurem Gerät: Löst das Klebeband an einer Stelle. Zieht wieder an der Ballonhaut. <b>Erklärt</b>, was ihr seht.<span class="pr-niveau">●●○ F</span></span></p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Unsere Erklärung" data-platzhalter="Der Ballon füllt sich nicht, weil …" style="min-height:100px"></div><p class="pr-hilfe" style="margin-bottom:0"><b>Wichtig:</b> Bei so einem Unfall sofort 112 rufen.</p></div><div><svg class="sw-flasche" viewBox="0 0 720 560" role="img" aria-label="Zwei Flaschen ohne Boden. Oben hängt ein Ballon hinein, unten ist eine Ballonhaut gespannt. Links ist der Ballon klein. Rechts wird die Haut nach unten gezogen, der Ballon ist groß."><g transform="translate(0 0)"><path d="M136 58V96C136 130 62 140 62 196V452H258V196C258 140 184 130 184 96V58Z" fill="#8fc4dc" fill-opacity=".22" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M150 62C148 120 138 150 136 190C134 224 146 240 160 240S186 224 184 190C182 150 172 120 170 62Z" fill="#e8505b" fill-opacity=".85" stroke="currentColor" stroke-width="4"/><path d="M132 74V52Q132 44 142 44H178Q188 44 188 52V74" fill="none" stroke="#e8505b" stroke-width="9" stroke-linecap="round"/><path d="M62 452Q160 462 258 452" fill="none" stroke="#e8505b" stroke-width="9" stroke-linecap="round"/><path d="M58 432V460M262 432V460" stroke="#e8505b" stroke-width="9" stroke-linecap="round"/></g><g transform="translate(360 0)"><path d="M136 58V96C136 130 62 140 62 196V452H258V196C258 140 184 130 184 96V58Z" fill="#8fc4dc" fill-opacity=".22" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M150 62C148 110 92 160 84 240C78 318 118 356 160 356S242 318 236 240C228 160 172 110 170 62Z" fill="#e8505b" fill-opacity=".85" stroke="currentColor" stroke-width="4"/><path d="M132 74V52Q132 44 142 44H178Q188 44 188 52V74" fill="none" stroke="#e8505b" stroke-width="9" stroke-linecap="round"/><path d="M62 452C110 470 140 520 160 528S210 470 258 452" fill="none" stroke="#e8505b" stroke-width="9" stroke-linecap="round"/><path d="M58 432V460M262 432V460" stroke="#e8505b" stroke-width="9" stroke-linecap="round"/></g><path d="M520 540v-6" stroke="currentColor" stroke-width="5"/></svg></div></div></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Reflexion"><p class="pr-phase"><span>Reflexion</span><button type="button" class="pr-zeit" data-min="1" aria-label="1 Minuten. Antippen startet die Uhr.">1 Min.</button><span class="pr-form">allein, dann zu zweit</span></p><h2>Modell und Mensch</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><p class="pr-auftrag"><span class="pr-nr">→</span><span><b>Vervollständige</b> beide Sätze. Lies sie einer anderen Person vor.<span class="pr-niveau">●●○ F</span></span></p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Satz 1" data-platzhalter="Unser Gerät zeigt gut, dass …" style="min-height:110px"></div><div style="height:18px"></div><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Satz 2" data-platzhalter="Unser Gerät zeigt nicht, dass …" style="min-height:110px"></div></section>
+</div>
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../assets/garden/praes.js" defer></script>
+<script type="application/json" id="lp-spiel-daten">
+{
+ "titel": "Die Atmung",
+ "geprueft": false,
+ "paare": [
+  [
+   "Lunge",
+   "Organ im Brustkorb, das sich beim Einatmen mit Luft füllt",
+   "Lun-ge"
+  ],
+  [
+   "Zwerchfell",
+   "Flacher Muskel unter der Lunge",
+   "Zwerch-fell"
+  ],
+  [
+   "Brustkorb",
+   "Raum aus Rippen, in dem Lunge und Herz liegen",
+   "Brust-korb"
+  ],
+  [
+   "Luftröhre",
+   "Rohr, durch das die Luft in die Lunge kommt",
+   "Luft-röh-re"
+  ],
+  [
+   "einatmen",
+   "Die Lunge wird größer und Luft strömt hinein.",
+   "ein-at-men"
+  ],
+  [
+   "ausatmen",
+   "Die Lunge wird kleiner und Luft strömt hinaus.",
+   "aus-at-men"
+  ]
+ ]
+}
+</script>
+<script src="../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../assets/garden/praes-extra.js" defer></script>
+<script src="../../../../../assets/garden/praes-ueben.js" defer></script>
+</body>
+</html>
