@@ -971,8 +971,8 @@
     rest.forEach(p => {
       if (/suchsel/i.test(p.type || "")) suchsel.push(zeile(p.path, ohneArt(p.title), ""));
       else if (/^lerncheck/i.test(p.title || "")) {
-        const u = dateienOf(p).find(d => /selbstprüfung/i.test(d.titel));
-        lernchecks.push(zeile(u ? u.pfad : p.path, p.title, u ? "Du prüfst selbst." : ""));
+        /* zur Materialseite: Dort stehen die Übung mit Selbstprüfung und das Arbeitsblatt */
+        lernchecks.push(zeile(p.path, p.title, "Übung mit Selbstprüfung und Arbeitsblatt"));
       } else uebungen.set(norm(p.path), zeile(p.path, p.title, p.type === "Interaktive Übung" ? "Übung" : p.type));
     });
     stunden.forEach(p => dateienOf(p).forEach(d => {
