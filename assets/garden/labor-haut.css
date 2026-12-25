@@ -61,6 +61,8 @@
 /* Felder */
 .lab-portal input[type="text"], .lab-portal input[type="number"], .lab-portal select, .lab-portal textarea {
   font: inherit; min-height: 2.75rem; padding: 0.35rem 0.6rem; border: 2px solid var(--color-rule-2); background: #FBFCF6; color: var(--color-ink); }
+/* Lange Einträge in der Auswahl: nie breiter als der Kasten */
+.lab-portal select { max-width: 100%; }
 .lab-portal input:focus, .lab-portal select:focus, .lab-portal textarea:focus { border-color: var(--color-ink); }
 .lab-portal input[type="range"] { accent-color: var(--g); min-height: 2.75rem; touch-action: manipulation; }
 

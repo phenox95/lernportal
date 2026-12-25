@@ -1,1 +1,2 @@
-G=$1; for x in 230:0 152:1 136:2 118:3 100:4 78:5 58:6; do export CUT=${x%:*} KERN=${x%:*} STEH=26 ALLES=0 FORM=.5625 WEIT=36000 AUS=tier-${x#*:}; python3 sicht2.py $G >/dev/null; python3 farbe2.py $2 >/dev/null; done
+# 25 Schnitte: 0 = ganz, 1 bis 24 von oben nach unten.  bash reihe.sh  ->  ../t/0..24.png
+mkdir -p ../t; for i in $(seq 0 24); do c=$(python3 -c "print(230 if $i==0 else round(154-($i-1)*4.18))"); export CUT=$c KERN=$c STEH=26 ALLES=0 FORM=.5625 WEIT=36000 AUS=../t/$i; [ -f ../t/$i.png ] || { python3 sicht2.py .9 >/dev/null; python3 farbe2.py 1440 >/dev/null; rm -f ../t/$i.npz; }; echo $i $c; done
