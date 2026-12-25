@@ -719,7 +719,7 @@
 
   var BAUSTEINE = { start: start, fach: fach, nachrichten: nachrichten, fakten: fakten, bne: bne, suchsel: suchsel, begriffe: begriffe, stunden: stunden, stundenbegriffe: stundenbegriffe };
   /* Für andere Garden-Skripte (z. B. Kalender): dieselben Helfer */
-  window.gardenLive = { holen: holen, alle: alle, e: e, titel: titel, stundenTitel: stundenTitel, datum: datum, projekte: projekteAus, root: ROOT };
+  window.gardenLive = { holen: holen, alle: alle, e: e, titel: titel, stundenTitel: stundenTitel, datum: datum, projekte: projekteAus, ordnen: stundenOrdnen, root: ROOT };
   if (BAUSTEINE[SEITE]) BAUSTEINE[SEITE]();
   else danach();
 })();
