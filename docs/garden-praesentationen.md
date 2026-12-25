@@ -12,7 +12,7 @@ Auftrag von Felix, 24.12.2026: alle Präsentationen Stück für Stück umbauen. 
 - Bevölkerungspyramiden: echte Daten der Vereinten Nationen, `tools/pyramiden/README.md`, gezeichnet in `geografie/klasse-8/migration/quelle/reihe.py`.
 - Doppelstunden mit zwei Teilen dürfen zwei Fragenfelder haben. Jedes sammelt eigene Fragen.
 - Prüfen: jede Folie bei 1280 × 720 mit allen Schritten und offenen Lösungen (kein Überstand, nichts überdeckt), Übungen einmal durchspielen, Handy 390 px, `python3 tools/check.py`.
-- Die verschlüsselte Lehrkraft-Ansicht zeigt noch die alten Folienbilder. Sie braucht das Passwort und wird getrennt nachgezogen.
+- Die verschlüsselten Lehrkraft-Ansichten sind seit 25.12.2026 im Garden-Design und zeigen die neuen Folien. Ändert sich eine Präsentation, die Ansicht mit neu bauen (`docs/praesentationen.md`, Abschnitt „Lehrkraft-Begleitansicht“).
 
 ## Reihenfolge und Stand
 
