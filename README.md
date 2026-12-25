@@ -58,6 +58,7 @@ Das Skript prüft `projects.json` und `themenfelder.json`: Pflichtfelder, Format
 | Thema | Datei |
 |---|---|
 | Neues Material anlegen, Felder in `projects.json`, Materialseiten, Impuls der Woche, Themenfelder | [docs/inhalte-ergaenzen.md](docs/inhalte-ergaenzen.md) |
+| Lernwege „Allein lernen“ für zu Hause: Aufbau und Bausteine | [docs/allein-lernen.md](docs/allein-lernen.md) |
 | Präsentationen: Grundaufbau, Stift, Timer, Lärmampel, Teilen mit QR-Code, Leseansicht (Nachlesen auf dem Handy), Fragenfeld, Belohnungsspiele, Begriffe-Seite | [docs/praesentationen.md](docs/praesentationen.md) |
 | Ideen und Prototypen: Browser-Funktionen, Sensoren, Datenpipeline, Rückkanal ohne Server | [docs/ideen-native-nutzung.md](docs/ideen-native-nutzung.md) |
 | Ideen und Recherche nach Fach und Themenfeld geordnet (Lizenz-Ampel, Lücken) | [docs/ideen-nach-themenfeld.md](docs/ideen-nach-themenfeld.md) |

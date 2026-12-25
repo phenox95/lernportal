@@ -12,6 +12,7 @@
 
   /* Gruppen in fester Reihenfolge; die Gruppe ergibt sich aus "art" */
   const GRUPPEN = [
+    { id: "allein", titel: "Allein lernen, zum Beispiel zu Hause", arten: ["Lernweg"] },
     { id: "stunde", titel: "Zur Stunde", arten: ["Präsentation"] },
     { id: "arbeitsblatt", titel: "Arbeitsblätter", arten: ["Arbeitsblatt"] },
     { id: "ueben", titel: "Üben", arten: ["Übung", "Spiel"] },
@@ -66,7 +67,7 @@
   }
   function symbolVon(art) {
     const a = schluessel(art);
-    return { prasentation: "stunde", arbeitsblatt: "arbeitsblatt", ubung: "uebung", spiel: "spiel", hilfe: "hilfe" }[a] || "weitere";
+    return { prasentation: "stunde", arbeitsblatt: "arbeitsblatt", ubung: "uebung", lernweg: "uebung", spiel: "spiel", hilfe: "hilfe" }[a] || "weitere";
   }
   function stufeVon(wert) {
     const n = Number(wert);
