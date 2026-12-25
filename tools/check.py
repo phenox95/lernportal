@@ -42,6 +42,13 @@ alle_pfade = {p.get("path") for p in projekte}
 tf = laden("themenfelder.json") or {}
 nummern = {f: {t["nr"] for t in tf.get(f, [])} for f in ("Biologie", "Geografie")}
 
+# Modelle, Filme und Werkzeuge je Themenfeld (Feld "ansehen", Seite themenfeld/)
+for f in ("Biologie", "Geografie"):
+    for t in tf.get(f, []):
+        for a in t.get("ansehen", []):
+            if not a.get("titel") or not a.get("pfad") or not pfad_ok(a["pfad"].split("#")[0]):
+                err(f"themenfelder.json {f} {t['nr']}: ansehen „{a.get('titel', '?')}“ ohne Titel oder Pfad nicht gefunden ({a.get('pfad')})")
+
 gesehen = set()
 for i, p in enumerate(projekte):
     n = f"projects.json[{i}] „{p.get('title', '?')}“"

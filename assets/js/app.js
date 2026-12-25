@@ -925,26 +925,108 @@
     $("#tf-title").textContent = tf.kurz;
     $("#tf-full").textContent = tf.nr + " " + tf.titel + [tf.verbund, tf.hinweis].filter(Boolean).map(x => " · " + x).join("");
     const items = projects.filter(p => isVisible(p) && p.subject === fach && themeOf(p) === tfLabel(tf));
-    counter.textContent = items.length ? countText(stundenZahl(items)) : "";
-    list.innerHTML = items.length ? reihenListe(items) : '<p class="empty-message">Für dieses Themenfeld gibt es noch kein Material.</p>';
+    themenfeldBereiche(tf, fach, items);
     list.classList.add("fertig");
-    /* Höhe der klebenden Kopfleiste merken (die Sprungleiste klebt darunter) und Schalter „Kompakt“ */
-    kompaktSchalter();
-    window.addEventListener("resize", () => {
-      const kopf = document.querySelector(".site-header, .kopf");
-      document.documentElement.style.setProperty("--kopf-h", (kopf ? Math.round(kopf.getBoundingClientRect().height) : 56) + "px");
-    });
     renderVerbindungen(tf, fach, items);
     initThemenfeldAktuell(tf, fach);
     /* „Zurück“ aus einer Präsentation führt zu #st-<reihe>-<nr>: Die Liste entsteht erst jetzt, darum hier zur Stunde springen */
     const stunde = location.hash.startsWith("#st-") && document.getElementById(location.hash.slice(1));
     if (stunde) setTimeout(() => stunde.scrollIntoView({ block: "start" }), 0);
-    /* Verweis auf die Begriffe des Themenfelds (begriffe/), nur wenn ein Eintrag geprüfte Begriffe hat (Feld begriffe: true) */
-    const begriffe = $("#tf-begriffe"), begriffeLink = $("#tf-begriffe-link");
-    if (begriffe && begriffeLink && items.some(p => p.begriffe === true)) {
-      begriffeLink.href = root + "begriffe/?fach=" + encodeURIComponent(fach) + "&nr=" + encodeURIComponent(tf.nr);
-      begriffe.hidden = false;
-    }
+  }
+
+  /* Themenfeld-Seite in drei Bereichen, von denen immer nur einer zu sehen ist: Stunden, Üben, Modelle und Filme.
+     Stunden: alles für den Unterricht, nach Reihe. Üben: „Allein lernen“, Übungen, Lernchecks, Suchsel, Begriffe.
+     Modelle und Filme: Feld „ansehen“ in themenfelder.json, dazu Modelle und Filme aus „dateien“ der Stunden. */
+  function themenfeldBereiche(tf, fach, items) {
+    const istStunde = p => /^(materialseite|interaktive präsentation|präsentation|arbeitsblatt)$/i.test(p.type || "") && !/^lerncheck/i.test(p.title || "");
+    const stunden = items.filter(istStunde), rest = items.filter(p => !istStunde(p)).sort((a, b) => (Number.isFinite(a.folge) ? a.folge : 999) - (Number.isFinite(b.folge) ? b.folge : 999));
+    const ohneArt = t => String(t || "").replace(/^(Allein lernen|Übung|Lernmodul|Simulation|Modell|Film|Suchsel):\s*/, "");
+    const lernweg = p => dateienOf(p).find(d => artKey(d.art) === "lernweg");
+    const zeile = (href, titel, klein, nr) => `<li><a class="tfn-zeile" href="${escapeHtml(resolvePath(href))}">${nr === undefined ? "" : `<span class="tfn-nr"><span class="sr-only">Stunde </span>${nr === null ? "" : nr}</span>`}<span class="tfn-text"><span class="tfn-titel">${escapeHtml(titel)}</span>${klein ? `<span class="tfn-klein">${escapeHtml(klein)}</span>` : ""}</span></a></li>`;
+
+    /* Stunden nach Reihe. Die Reihen stehen in der Reihenfolge von projects.json. */
+    const namen = [...new Set(stunden.map(p => String(p.reihe || "").trim()))].sort((a, b) => (a === "") - (b === ""));
+    const reihen = namen.map(name => {
+      const mine = stunden.filter(p => String(p.reihe || "").trim() === name)
+        .map((p, i) => ({ p, i, nr: name ? reihenNr(p, name) : null }))
+        .sort((a, b) => (a.nr === null ? Infinity : a.nr) - (b.nr === null ? Infinity : b.nr) || a.i - b.i);
+      const mitNr = mine.some(x => x.nr !== null), gesehen = new Set();
+      const klassen = [...new Set(mine.map(x => x.p.grade))];
+      const li = mine.map(({ p, nr }) => {
+        const kurz = (nr !== null ? String(p.title).replace(STUNDE_VORSATZ, "") : p.title).replace(name ? name + " – " : "\u0000", "");
+        const klein = [klassen.length > 1 ? p.grade : "", lernweg(p) ? "auch zum Alleinlernen" : ""].filter(Boolean).join(" · ");
+        const html = zeile(p.path, kurz, klein, mitNr ? nr : undefined);
+        if (nr === null || gesehen.has(nr)) return html;
+        gesehen.add(nr);
+        return html.replace("<li>", `<li id="st-${reiheId(name)}-${nr}">`);
+      }).join("");
+      const zahl = mine.length + (mine.length === 1 ? " Stunde" : " Stunden") + (klassen.length === 1 ? ", " + klassen[0] : "");
+      return `<section class="tfn-reihe${mine.length > 6 ? " tfn-lang" : ""}"><h2>${escapeHtml(name || (namen.length > 1 ? "Einzelne Stunden" : "Stunden"))}</h2><p class="tfn-zahl">${escapeHtml(zahl)}</p><ol class="tfn-liste">${li}</ol></section>`;
+    });
+
+    /* Üben. Eine Übung, die als eigener Eintrag und in „dateien“ einer Stunde steht, erscheint einmal. */
+    const norm = x => String(x || "").replace(/index\.html?$/i, "");
+    const allein = stunden.filter(lernweg).map(p => { const d = lernweg(p); const m = /^(.*?)\s*\(([^)]*)\)$/.exec(ohneArt(d.titel)); return zeile(d.pfad, m ? m[1] : ohneArt(d.titel), m ? m[2] : ""); });
+    const uebungen = new Map(), lernchecks = [], suchsel = [];
+    rest.forEach(p => {
+      if (/suchsel/i.test(p.type || "")) suchsel.push(zeile(p.path, ohneArt(p.title), ""));
+      else if (/^lerncheck/i.test(p.title || "")) {
+        /* zur Materialseite: Dort stehen die Übung mit Selbstprüfung und das Arbeitsblatt */
+        lernchecks.push(zeile(p.path, p.title, "Übung mit Selbstprüfung und Arbeitsblatt"));
+      } else uebungen.set(norm(p.path), zeile(p.path, p.title, p.type === "Interaktive Übung" ? "Übung" : p.type));
+    });
+    stunden.forEach(p => dateienOf(p).forEach(d => {
+      if (!/^(ubung|spiel)$/.test(artKey(d.art)) || /^(werkzeuge|filme)\//.test(d.pfad) || uebungen.has(norm(d.pfad))) return;
+      uebungen.set(norm(d.pfad), zeile(d.pfad, ohneArt(d.titel), artKey(d.art) === "spiel" ? "Spiel" : "Übung"));
+    }));
+    const begriffe = items.some(p => p.begriffe === true)
+      ? [zeile("begriffe/?fach=" + encodeURIComponent(fach) + "&nr=" + encodeURIComponent(tf.nr), "Begriffe nachschlagen und üben", "Alle Fachwörter dieses Themas")] : [];
+    const gruppe = (titel, text, l) => l.length ? `<section class="tfn-reihe${l.length > 6 ? " tfn-lang" : ""}"><h2>${titel}</h2><p class="tfn-zahl">${text}</p><ul class="tfn-liste">${l.join("")}</ul></section>` : "";
+    const ueben = [
+      gruppe("Allein lernen", "Du hast gefehlt oder willst wiederholen? Beginne hier.", allein),
+      gruppe("Lerncheck", "Teste dich vor der Arbeit.", lernchecks),
+      gruppe("Begriffe", "Fachwörter mit Erklärung.", begriffe),
+      gruppe("Übungen und Lernmodule", "Antippen, zuordnen, ausprobieren.", [...uebungen.values()]),
+      gruppe("Suchsel", "Fachwörter im Buchstabengitter finden.", suchsel)
+    ].filter(Boolean);
+
+    /* Modelle und Filme */
+    const ansehen = new Map();
+    (Array.isArray(tf.ansehen) ? tf.ansehen : []).forEach(a => a && safeFilePath(a.pfad) && ansehen.set(norm(a.pfad), [a.titel, a.art]));
+    items.forEach(p => dateienOf(p).forEach(d => {
+      if (/^(werkzeuge|filme)\//.test(d.pfad) && !ansehen.has(norm(d.pfad))) ansehen.set(norm(d.pfad), [ohneArt(d.titel), /^filme/.test(d.pfad) ? "Film" : "Modell"]);
+    }));
+
+    const bereiche = [
+      { id: "stunden", name: "Stunden", n: stunden.length, html: reihen.join("") },
+      { id: "ueben", name: "Üben", n: allein.length + lernchecks.length + uebungen.size + suchsel.length + begriffe.length, html: ueben.join("") },
+      { id: "ansehen", name: 'Modelle<span class="tfn-breit"> und Filme</span>', n: ansehen.size, html: `<ul class="tfn-karten">${[...ansehen].map(([pfad, [titel, art]]) => `<li><a class="tfn-karte" href="${escapeHtml(resolvePath(pfad))}"><span class="tfn-klein">${escapeHtml(art || "Modell")}</span><span class="tfn-titel">${escapeHtml(titel)}</span></a></li>`).join("")}</ul>` }
+    ].filter(b => b.n);
+    if (!bereiche.length) { list.innerHTML = '<p class="empty-message">Für dieses Themenfeld gibt es noch kein Material.</p>'; return; }
+    list.innerHTML = `<div class="tfn-wahl" role="tablist" aria-label="Was suchst du?">${bereiche.map(b => `<button type="button" role="tab" id="wahl-${b.id}" aria-controls="${b.id}" data-b="${b.id}">${b.name} <span class="tfn-n">${b.n}</span></button>`).join("")}</div>
+      ${bereiche.map(b => `<div class="tfn-bereich${b.id !== "ansehen" && b.html.split('class="tfn-reihe').length > 2 ? " tfn-zwei" : ""}" id="${b.id}" role="tabpanel" aria-labelledby="wahl-${b.id}" tabindex="-1">${b.html}</div>`).join("")}`;
+    const knoepfe = [...list.querySelectorAll(".tfn-wahl button")];
+    const zeige = id => knoepfe.forEach(b => {
+      const an = b.dataset.b === id;
+      b.setAttribute("aria-selected", String(an)); b.tabIndex = an ? 0 : -1;
+      document.getElementById(b.dataset.b).hidden = !an;
+    });
+    /* #ueben und #ansehen öffnen den Bereich, #st-zelle-3 öffnet „Stunden“ */
+    const ausAdresse = () => {
+      const h = location.hash.slice(1);
+      zeige(bereiche.some(b => b.id === h) ? h : bereiche[0].id);
+    };
+    knoepfe.forEach((b, i) => {
+      b.addEventListener("click", () => { zeige(b.dataset.b); try { history.replaceState(null, "", "#" + b.dataset.b); } catch (e) { /* ok */ } });
+      b.addEventListener("keydown", e => {
+        const schritt = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!schritt) return;
+        const neu = knoepfe[(i + schritt + knoepfe.length) % knoepfe.length];
+        neu.focus(); neu.click(); e.preventDefault();
+      });
+    });
+    window.addEventListener("hashchange", ausAdresse);
+    ausAdresse();
   }
 
   /* Themenfeld-Seite: Meldungen aus nachrichten.json, die zu Fach (faecher) und Nummer (themenfeld) passen, höchstens 3 */
@@ -955,8 +1037,8 @@
       const passend = news.filter(n => Array.isArray(n.faecher) && n.faecher.includes(fach)
         && Array.isArray(n.themenfeld) && n.themenfeld.map(String).includes(tf.nr)).slice(0, 3);
       if (!passend.length) return;
-      box.innerHTML = `<h2 id="h-tf-aktuell" class="aktuell-h">Aktuell zu diesem Themenfeld</h2>${newsHinweis}<div class="group">${passend.map(newsRow).join("")}</div>
-        <p class="woche-hinweis woche-mehr"><a href="${root}nachrichten/">Alle Meldungen und das Themenarchiv</a></p>`;
+      box.innerHTML = `<details class="vn-details"><summary class="vn-summary"><h2 class="vn-titel" id="h-tf-aktuell">Aktuelle Meldungen</h2><span class="vn-count">${passend.length}</span></summary>${newsHinweis}<div class="group">${passend.map(newsRow).join("")}</div>
+        <p class="woche-hinweis woche-mehr"><a href="${root}nachrichten/">Alle Meldungen und das Themenarchiv</a></p></details>`;
       box.hidden = false;
     });
   }
@@ -1073,7 +1155,7 @@
       bneAeste.length ? (bneAeste.length === 1 ? "1 Nachhaltigkeitsziel" : bneAeste.length + " Nachhaltigkeitsziele") : ""
     ].filter(Boolean).join(" · ");
     box.innerHTML = `<details class="vn-details">
-      <summary class="vn-summary"><h2 class="vn-titel">Vernetzung</h2><span class="vn-count">${escapeHtml(zahlen)}</span></summary>
+      <summary class="vn-summary"><h2 class="vn-titel">Verbindungen zu anderen Themen</h2><span class="vn-count">${escapeHtml(zahlen)}</span></summary>
       <div class="vn">${mitte}<ul class="vn-aeste">${tfAeste.join("")}${bneAeste.join("")}</ul></div>
       <p class="vn-legende">Oben verbundene Themenfelder, darunter Nachhaltigkeitsziele (BNE) der Materialien dieses Themenfelds.</p>
     </details>`;
