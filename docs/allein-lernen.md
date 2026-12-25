@@ -22,11 +22,15 @@ Die Sprache bleibt einfach, der Denkschritt wird schwerer. Der Einstieg ist in j
 | 9 | F, teils G | Daten prüfen, Für und Wider abwägen, Urteil begründen |
 | 10 | F bis G | mehrere Materialien, eigene Kriterien, eigene Lösung begründen |
 
-Beispiel Klasse 9: Aufgabe 4 der Musterstunde (Startregel im Sprint, echter Fall mit widersprüchlichen Daten).
+Beispiele für Aufgabe 4:
+
+- Klasse 7, „Zwei Beben, ein Rätsel“: zwei Beben in Taiwan vergleichen, einen Vorschlag begründen.
+- Klasse 9, „Fängst du den Schein?“: Startregel im Sprint, echter Fall mit widersprüchlichen Daten.
+- Klasse 10, „Wer verträgt Milch?“: zwei Hypothesen mit Befunden prüfen, Sicherheit des Ergebnisses beurteilen.
 
 ## Technik
 - `assets/garden/allein.css` und `allein.js`. Fachinhalte stehen nur im HTML. Die Seite trägt `main[data-allein="kennung"][data-titel][data-pfad]`.
-- Bausteine: `data-vermutung`, `data-stationen`, `data-kette` (Karten in richtiger Reihenfolge, `data-frage` ist die Rückfrage bei einem Fehler), `data-vergleich` (freier Text und Beispielantwort), `data-zahl` (`data-fehler` ordnet typischen Fehlern einen Hinweis zu), `data-test`, `data-messen`. `data-schein` gehört nur zur Musterstunde.
+- Bausteine: `data-vermutung`, `data-stationen`, `data-kette` (Karten in richtiger Reihenfolge, `data-frage` ist die Rückfrage bei einem Fehler), `data-vergleich` (freier Text und Beispielantwort), `data-zahl` (`data-fehler` ordnet typischen Fehlern einen Hinweis zu), `data-test`, `data-messen` (cm in Sekunden), `data-schaetzen` (erst schätzen, dann auflösen: mit Knöpfen oder mit Schieber von 0 bis 100, zeigt danach `data-nach-wette`), `data-notizen` (eigene Beobachtungen merken). `data-schein` gehört nur zur Musterstunde.
 - Der Stand liegt in `localStorage` unter `garden.allein`, nur auf dem Gerät. Die Startseite zeigt daraus „Hier weitermachen“.
 - In `projects.json` als erste Datei der Stunde eintragen, `"art": "Lernweg"`.
 - Die Seite ist öffentlich: Lösungen nur so, dass die SuS sie selbst per Knopf öffnen. Keine Lehrkrafthinweise.

@@ -95,7 +95,7 @@
 
   /* ---------- Vermutung: jede Wahl ist in Ordnung, wird später wieder gezeigt ---------- */
   $$("[data-vermutung]", haupt).forEach(function (w) {
-    var b = $$("button", w), sag = rm(w);
+    var b = $$(".al-wahl button", w), sag = rm(w); /* ohne die Vorlesen-Knöpfe */
     function an(i) { b.forEach(function (x, j) { x.setAttribute("aria-pressed", i === j ? "true" : "false"); }); echo(); }
     b.forEach(function (x, i) { x.type = "button"; x.addEventListener("click", function () { st.w.vermutung = i; an(i); sag("Gemerkt. Am Ende prüfst du deine Vermutung.", "gut"); merken(); }); });
     function echo() { $$("[data-echo]", haupt).forEach(function (e) { var i = st.w.vermutung; e.hidden = i == null || !b[i]; if (!e.hidden) e.querySelector("span").textContent = "„" + b[i].textContent + "“"; }); }
@@ -134,6 +134,37 @@
     if (window.PointerEvent) { k.addEventListener("pointerdown", los); k.addEventListener("click", function (e) { if (e.detail === 0) los(e); }); }
     else k.addEventListener("click", los);
     var nw = haupt.querySelector("[data-nach-wette]"); if (nw && st.w.vermutung == null) nw.hidden = true;
+  });
+
+  /* ---------- Schätzen: erst festlegen, dann auflösen. Mit Knöpfen oder mit Schieber (0 bis 100) ---------- */
+  $$("[data-schaetzen]", haupt).forEach(function (w) {
+    var auf = w.querySelector(".al-aufloesung"), sag = rm(w), regler = w.querySelector("input[type=range]"), nach = haupt.querySelector("[data-nach-wette]"), key = "s-" + w.id;
+    function loesen() { auf.hidden = false; if (nach) nach.hidden = false; }
+    auf.hidden = true; if (nach) nach.hidden = true;
+    if (!regler) {
+      var bs = $$(".al-wahl button", w), wahl = function (i) {
+        bs.forEach(function (x, j) { x.setAttribute("aria-pressed", i === j ? "true" : "false"); });
+        sag(bs[i].getAttribute("data-warum"), bs[i].hasAttribute("data-ok") ? "gut" : "nochmal"); loesen();
+      };
+      bs.forEach(function (b, i) { b.type = "button"; b.addEventListener("click", function () { if (st.w[key] == null) st.w[key] = i; wahl(i); merken(); }); });
+      if (st.w[key] != null && bs[st.w[key]]) wahl(st.w[key]);
+      return;
+    }
+    var feld = w.querySelector(".al-hundert"), aus = w.querySelector("output"), soll = parseInt(regler.getAttribute("data-soll"), 10), p = neu("p", "al-knoepfe"), n, z = [];
+    for (n = 0; n < 100; n++) { z.push(neu("i")); feld.appendChild(z[n]); }
+    function malen3(offen) {
+      var x = parseInt(regler.value, 10); aus.textContent = x;
+      z.forEach(function (e, i) { e.className = offen ? (i < soll ? "voll" : i < x ? "zuviel" : "") : i < x ? "voll" : ""; });
+    }
+    function zeig() {
+      var x = parseInt(regler.value, 10), d = Math.abs(x - soll);
+      regler.disabled = true; k.hidden = true; malen3(true); loesen();
+      sag((d <= 5 ? "Sehr nah dran! " : d <= 15 ? "Nicht schlecht. " : "Überrascht? ") + "Du hast " + x + " geschätzt. Richtig sind etwa " + soll + ".", d <= 15 ? "gut" : "nochmal");
+    }
+    var k = knopf("Schätzung festlegen", "knopf voll", function () { st.w[key] = parseInt(regler.value, 10); zeig(); merken(); });
+    p.appendChild(k); w.insertBefore(p, auf);
+    regler.addEventListener("input", function () { malen3(false); });
+    if (st.w[key] != null) { regler.value = st.w[key]; zeig(); } else malen3(false);
   });
 
   /* ---------- Stationen ansehen ---------- */
@@ -176,7 +207,7 @@
     function pruefen() {
       /* Zwei gleiche Karten (zweimal „Nerv“) unterscheiden sich im Satz, darum zählt die genaue Position */
       for (var n = 0; n < liegt.length && liegt[n].__pos === n; n++);
-      if (n === karten.length) { malen2({ gut: n }); sag("Alles richtig. Du hast den ganzen Weg gelegt.", "gut"); geloest(w); return; }
+      if (n === karten.length) { malen2({ gut: n }); sag(w.getAttribute("data-gut") || "Alles richtig. Du hast den ganzen Weg gelegt.", "gut"); geloest(w); return; }
       malen2({ gut: n });
       var richtig = karten.filter(function (k) { return k.__pos === n; })[0];
       sag((n ? "Bis Platz " + n + " stimmt es. " : "") + richtig.getAttribute("data-frage"), "nochmal");
@@ -270,6 +301,15 @@
       function r() { var c = zahl(f.value); aus.textContent = c > 0 && c <= 40 ? komma(Math.sqrt(2 * c / 981), 2) + " s" : f.value ? "1 bis 40 cm" : "–"; }
       f.value = st.w[f.id] || ""; r();
       f.addEventListener("input", function () { st.w[f.id] = f.value; r(); merken(); });
+    });
+  });
+
+  /* ---------- Eigene Beobachtungen zu Hause: nur merken ---------- */
+  $$("[data-notizen]", haupt).forEach(function (w) {
+    $$("input, select", w).forEach(function (f) {
+      if (st.w[f.id]) f.value = st.w[f.id];
+      function behalten() { st.w[f.id] = f.value; merken(); }
+      f.addEventListener("input", behalten); f.addEventListener("change", behalten);
     });
   });
 
