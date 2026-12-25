@@ -61,6 +61,9 @@
 .al-hundert i { display: block; height: 2.1rem; border: 2px solid var(--color-rule-2); border-top: 0; border-radius: 0 0 5px 5px; background: transparent; }
 .al-hundert i.voll { border-color: var(--color-accent); background: linear-gradient(to bottom, transparent 18%, var(--color-accent) 18%); }
 .al-hundert i.zuviel { border-color: var(--color-reiz); border-style: dashed; border-top: 0; }
+.al-felder i { height: 1.5rem; border: 2px solid var(--color-rule-2); border-radius: 2px; }
+.al-felder i.voll { background: var(--color-accent); }
+.al-felder i.zuviel { border: 2px dashed var(--color-reiz); }
 .al-schieber { display: block; width: 100%; height: 3rem; margin: 0; accent-color: var(--color-accent); }
 .al-gross { font-size: var(--text-xl, 1.7rem); font-weight: 700; }
 .al-auswahl { min-height: 3rem; max-width: 100%; padding: var(--space-xs); border: 2px solid var(--color-ink); border-radius: 2px; background: var(--color-druck-papier); color: var(--color-ink); font: inherit; }
@@ -74,6 +77,8 @@
 .al-vorrat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: var(--space-xs); }
 .al-vorrat .al-karte { padding: var(--space-xs) var(--space-sm); }
 .al-karte b { display: block; }
+.al-mini { display: block; width: 100%; height: auto; }
+.al-kette .al-mini { display: inline-block; width: 7rem; vertical-align: middle; }
 .al-karte[hidden] { display: none; }
 .al-kette { margin: var(--space-sm) 0; padding: 0; list-style: none; counter-reset: platz; }
 .al-kette li { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin: 0 0 4px; counter-increment: platz; }
@@ -135,6 +140,11 @@
 .al-mess { margin: var(--space-xs) 0 var(--space-md); width: 100%; max-width: 34em; border-collapse: collapse; }
 .al-mess th, .al-mess td { padding: var(--space-xs) var(--space-sm) var(--space-xs) 0; border-bottom: 1px solid var(--color-rule); text-align: left; }
 .al-mess .al-feld { width: 5.5rem; }
+.al-mess .al-lang { width: 100%; max-width: 16rem; }
+.al-breit { display: block; width: 100%; max-width: 40em; height: auto; }
+.al-breit-tab { max-width: 46em; }
+.al-breit-tab th, .al-breit-tab td { vertical-align: top; }
+@media (max-width: 40em) { .al-breit-tab { table-layout: fixed; font-size: var(--text-sm); } .al-breit-tab th:first-child { width: 4.8rem; } .al-breit-tab td { overflow-wrap: break-word; } }
 .al-quelle { margin: var(--space-xs) 0 0; font-size: var(--text-sm); color: var(--color-muted); }
 
 /* Startseite: angefangene Lernwege */
