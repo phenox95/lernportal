@@ -79,7 +79,7 @@ Ein Listeneintrag pro Thema, dahinter eine Materialseite mit allen Dateien: Prä
 | `stufe` | nein | `1`, `2` oder `3`, angezeigt als ●○○ / ●●○ / ●●● (Mindest-/Regel-/Erweiterungsniveau) mit Text für Screenreader. Andere Werte werden ignoriert |
 | `sichtbar` | nein | `false` blendet die Zeile aus |
 
-Gruppen auf der Materialseite: **Zur Stunde** (Präsentation), **Arbeitsblätter**, **Üben** (Übung, Spiel), **Hilfen**, **Weitere Materialien**. Leere Gruppen fehlen. PDFs haben die Aktionen *Ansehen* (neuer Tab) und *Herunterladen*, Anwendungen öffnen im selben Tab. Bei Übung und Spiel steht der Hinweis, dass das Ergebnis nur auf dem Gerät bleibt.
+Auf der Materialseite stehen Präsentationen als große Knöpfe im Kopf, darunter die Gruppen **Arbeitsblätter**, **Üben** (Übung, Spiel), **Hilfen**, **Weitere Materialien**. Leere Gruppen fehlen. PDFs haben die Aktionen *Ansehen* (neuer Tab) und *Herunterladen*, Anwendungen öffnen im selben Tab. Bei Übung und Spiel steht der Hinweis, dass das Ergebnis nur auf dem Gerät bleibt.
 
 **Filter und Suche:** Die Arten eines Eintrags ergeben sich aus `type` und den `art`-Werten in `dateien`. Filter „Arbeitsblatt": mindestens ein Arbeitsblatt in `dateien`. Filter „Interaktiv": auch Einträge mit Übung oder Spiel. Filter „Präsentation": auch Einträge mit einer Präsentation. Die Suche findet zusätzlich `titel` und `art` der Dateien. Die Kartenzeile zeigt eine Inhaltsangabe, z. B. „Präsentation · 2 Arbeitsblätter · Übung · Spiel".
 
@@ -87,7 +87,7 @@ Gruppen auf der Materialseite: **Zur Stunde** (Präsentation), **Arbeitsblätter
 
 ```
 biologie/klasse-9/auge/
-├── index.html            Materialseite (aus vorlage/materialseite/ kopiert)
+├── index.html            Materialseite (schreibt tools/stundenseiten.py)
 ├── praesentation.pdf
 ├── arbeitsblatt-1.pdf    Niveau ●○○
 ├── arbeitsblatt-2.pdf    Niveau ●●○
@@ -97,8 +97,8 @@ biologie/klasse-9/auge/
 
 **Ablauf pro Thema in drei Schritten:**
 
-1. Ordner `vorlage/materialseite/` nach `biologie/klasse-N/thema/` kopieren, PDFs hineinlegen. In der kopierten `index.html` die Pfade um eine Ebene verlängern (aus `../../` wird `../../../`, fünf Stellen) und den Kommentar löschen. Anwendungen bekommen ihre Kopfleiste wie unter „Bestehende Anwendung einhängen".
-2. Eintrag mit `dateien` in `projects.json` ergänzen (`path` muss zum Ordner passen).
+1. Ordner `biologie/klasse-N/thema/` anlegen, PDFs und Präsentation hineinlegen und den Eintrag mit `dateien` in `projects.json` ergänzen (`path` muss zum Ordner passen).
+2. `python3 tools/stundenseiten.py biologie/klasse-N/thema` schreibt die `index.html`. Das Foto im Kopf kommt mit Bildnachweis von der Titelfolie der ersten Präsentation. Ohne Angabe eines Ordners schreibt das Skript alle Stundenseiten neu, zum Beispiel nach einer Änderung am Menü.
 3. Hochladen und kontrollieren. Änderungen können bis etwa 10 Minuten brauchen, bis sie sichtbar sind.
 
 **Wichtig:**

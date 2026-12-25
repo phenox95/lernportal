@@ -1,376 +1,129 @@
-<!doctype html>
-<!-- Gestaltung nach dem Skill "unslop" von Damir Sokolovsky (@heydamir), CC BY 4.0, https://github.com/heydamir/unslop -->
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../../../assets/favicon/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../../../../assets/favicon/apple-touch-icon.png">
-<title>Mini-COP31: Wir verhandeln</title>
-<meta name="description" content="Doppelstunde Geografie Klasse 9: Planspiel zur Weltklimakonferenz COP31 mit Rollen, Abstimmung und Vergleich mit dem echten Entwurf.">
-<link rel="stylesheet" href="../../../../../assets/css/material.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation-design.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation.css">
-<script src="../../../../../assets/js/prefs.js"></script>
-<script src="../../../../../assets/js/material.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini-COP31 (Geo 9)</title>
+<meta name="description" content="Präsentation Geografie Klasse 9: Mini-COP31 mit Rollen, Phasenuhr und Abstimmungstafel.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-lernen.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-ueben.css">
+<script src="../../../../../assets/garden/garden.js"></script>
 <style>
-#nav{position:absolute;left:0;bottom:0;height:6px;width:100%;background:rgba(0,0,0,.08);z-index:6}
-#nav i{display:block;height:100%;width:0;background:var(--y);transition:width .25s}
-#notiz{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;padding:14px 28px;font-size:17px;line-height:1.45;max-height:34vh;overflow:auto;display:none;z-index:2000}
-#notiz.an{display:block}
-.mint{background:var(--mint);border-radius:16px}
-.shilfe.sm{font-size:20px;padding:12px 16px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.entwurf{border:2px solid var(--g);border-radius:16px;padding:22px 26px;background:#fff;color:var(--ink)}
-.entwurf h2{margin:0 0 10px;font-size:30px}
-.entwurf .zahl{font-size:76px;font-weight:500;line-height:1.05}
-.entwurf .z2{font-size:32px;margin-top:8px}
-.ablauf{display:grid;gap:16px}
-.ablauf .schritt{display:grid;grid-template-columns:70px 1fr;gap:16px;align-items:start;font-size:29px;line-height:1.35}
-.ablauf .schritt b.n{background:var(--g);color:#fff;border-radius:50%;width:56px;height:56px;display:grid;place-items:center;font-size:30px}
-.vidrow{display:grid;grid-template-columns:1fr 600px;gap:28px;align-items:start}
-.vp{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;color:#fff;text-decoration:none;border:2px solid #fff}
-.vp .art{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block}
-.vp .vplay{transform-origin:320px 168px;transition:transform .2s}.vp:hover .vplay,.vp:focus-visible .vplay{transform:scale(1.12)}
-.vp:focus-visible{outline:5px solid var(--y);outline-offset:3px}
-.vtag{position:absolute;left:18px;top:16px;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.6);border-radius:999px;padding:2px 14px;font-weight:500;font-size:18px}
-.vtitle{position:absolute;left:22px;right:22px;bottom:40px;font-size:30px;font-weight:500;line-height:1.2}
-.vsub{position:absolute;left:22px;right:22px;bottom:12px;font-size:17px;opacity:.9}
-.show-no{display:none}.show-no.show{display:block}
-.eingabe{border:2px dashed var(--g);border-radius:16px;padding:18px 24px;font-size:30px;line-height:1.7;min-height:300px;background:#fff}
-.kriterien{display:grid;gap:12px;margin:14px 0 0;padding:0;list-style:none;font-size:30px}
-.kriterien li{background:var(--mint);border-radius:14px;padding:12px 20px}
+.ge-dicht h2 { font-size: 44px; margin: 2px 0 16px; }
+.ge-dicht .pr-auftrag { max-width: none; font-size: 22px; line-height: 1.32; margin-bottom: 10px; }
+.ge-dicht .pr-nr { width: auto; min-width: 32px; padding-right: 8px; font-size: 26px; }
+.ge-dicht .pr-niveau { margin-top: 1px; font-size: 17px; }
+.ge-dicht .pr-hilfe { max-width: none; margin-top: 10px; padding: 10px 16px; font-size: 20px; line-height: 1.35; }
+.ge-dicht .pr-tipp { font-size: 18px; margin-top: 8px; }
+.ge-zwei { display: grid; grid-gap: 32px; -webkit-align-items: start; align-items: start; }
+.ge-text { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.38; }
+.ge-text h3 { margin: 0 0 8px; font-size: 24px; }
+.ge-text p { margin: 0 0 8px; }
+.ge-text p:last-child { margin-bottom: 0; }
+.ge-kette { margin: 0; font-size: 20px; }
+.pr-nachweis.ge-fest { position: static; margin-top: 10px; }
+.pr-folie sup { font-size: .65em; line-height: 0; }
+.pr-dunkel .ge-text { background: rgba(255, 255, 255, .09); color: var(--color-tinte-ink); }
+.pr-dunkel .ge-text b, .pr-dunkel .ge-text h3 { color: var(--color-tinte-kopf); }
+.mi-wort { white-space: nowrap; }
+.mi-satz { margin: 14px 0 6px; font-size: 27px; line-height: 2.25; color: var(--color-ink); }
+.mi-satz .ub-ziel { display: inline-block; min-width: 190px; height: 50px; margin: 0 4px; vertical-align: middle; line-height: 1.3; }
+.mi-satz .ub-ziel .ub-karte { width: 100%; min-height: 46px; padding: 2px 10px; text-align: center; font-weight: 700; }
+html.lp-lesen-schmal .pr-folie .mi-satz .ub-ziel.ub-ziel { min-width: 130px !important; }
+html.lp-lesen-schmal .pr-titelfolie h1 { font-size: 44px !important; }
+.ge-zwei.en-zwei { -webkit-align-items: stretch; align-items: stretch; }
+.en-blatt { padding: 16px 22px 18px; background: rgba(255, 255, 255, .09); }
+.en-blatt h3 { margin: 0; font-size: 23px; color: var(--color-tinte-ink); }
+.en-zahl { margin: 0 0 8px; font: 700 50px/1.2 Andika, sans-serif; color: var(--color-tinte-kopf); }
+.en-blatt svg { display: block; width: 100%; height: auto; }
+.en-stellen { margin: 10px 0 0; font-size: 24px; color: var(--color-tinte-kopf); }
+.en-stellen b { color: var(--color-sonne); }
+.en-blatt [data-teil] { margin: 6px 0 0; font-size: 21px; text-decoration: line-through; color: #ffb4a6; }
+.gl-zeilen { margin: 0; padding: 14px 20px 12px 12px; background: var(--color-paper-2); font-size: 20px; line-height: 1.42; }
+.gl-zeilen p { max-width: none; display: grid; grid-template-columns: 30px minmax(0, 1fr); margin: 0; }
+.gl-zeilen i { font-style: normal; font-size: 17px; color: var(--color-muted); }
+.gl-zeilen .q { display: block; margin: 8px 0 0 30px; font-size: 15px; line-height: 1.35; color: var(--color-muted); }
+html.lp-lesen-schmal .pr-folie .gl-zeilen p { grid-template-columns: 30px minmax(0, 1fr) !important; }
 
-.stat{display:flex;gap:10px;align-items:center;margin-top:14px}
-.bar{height:26px;border-radius:8px;background:var(--g);transition:width .8s}
-.bar.k{background:var(--o)}
-.marken{display:flex;gap:8px;margin-top:10px;min-height:34px;font-size:26px}
-.marke.gestr{text-decoration:line-through;opacity:.55;border-style:dashed}.marke{background:#fff;color:#B3261E;border:2px solid #B3261E;border-radius:8px;padding:0 10px;font-weight:500;font-size:20px}
-.ja-nein{display:grid;gap:10px}
-.aussage{display:grid;grid-template-columns:1fr 150px 150px 48px;gap:10px;align-items:center;font-size:25px;line-height:1.3}
-.aussage button,.wahl{font:inherit;font-weight:500;min-height:48px;border-radius:12px;border:2px solid var(--g);background:#fff;color:var(--ink);cursor:pointer}
-.aussage button[aria-pressed=true],.wahl[aria-pressed=true]{background:var(--g);color:#fff}
-.aussage .erg{font-size:30px;font-weight:500;text-align:center}
-.aussage.ok button[aria-pressed=true]{background:#1B6E3C;border-color:#1B6E3C}
-.aussage.falsch button[aria-pressed=true]{background:#B3261E;border-color:#B3261E}
-.schritte .task{font-size:23px;margin:0 0 6px}.rollenraster{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.rk{border:2px solid var(--g);border-radius:14px;padding:6px 10px;display:grid;grid-template-columns:1fr 96px;gap:8px;align-items:center;background:#fff}
-.rk b{font-size:23px;line-height:1.2;display:block}.rk small{font-size:16px;color:var(--grey)}
-.rk .qr{width:96px;height:96px;background:#fff;padding:5px;border:2px solid var(--grey);border-radius:8px}.rk .qr svg{display:block;width:100%;height:100%}
-.uhr{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
-.phasen{display:grid;gap:10px}
-.ph{display:grid;grid-template-columns:54px 1fr auto;gap:12px;align-items:center;padding:10px 14px;border-radius:14px;border:2px solid var(--mint);background:#fff;font-size:24px;cursor:pointer;text-align:left;font-family:inherit;color:var(--ink)}
-.ph b.n{background:var(--grey);color:#fff;border-radius:50%;width:44px;height:44px;display:grid;place-items:center}
-.ph[aria-current=step]{border-color:var(--g);background:var(--mint)}.ph[aria-current=step] b.n{background:var(--g)}
-.ph.fertig b.n{background:#1B6E3C}
-.digits{font-size:150px;font-weight:500;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
-.digits.rot{color:#B3261E;animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:.45}}
-.sub{text-align:center;font-size:26px;margin:6px 0 14px;min-height:70px}
-.ctrl{display:flex;gap:12px;justify-content:center}
-.ctrl button,.btn{font:inherit;font-weight:500;font-size:24px;min-height:56px;padding:0 24px;border-radius:14px;border:0;background:var(--g);color:#fff;cursor:pointer}
-.ctrl button.zweit,.btn.zweit{background:#fff;color:var(--ink);border:2px solid var(--g)}
-.tafel{display:grid;grid-template-columns:1fr 1fr;gap:18px}.leiste{display:flex;gap:12px;align-items:center;margin:8px 96px 0 84px}.leiste .shilfe{flex:1}.komp{position:absolute;left:110px;right:130px;top:200px;z-index:15;border:2px solid var(--g);border-radius:16px;padding:14px 20px;font-size:26px;line-height:1.4;background:#fff}.komp b{display:block;font-size:22px;color:var(--g);margin-bottom:6px}.komp div{margin-top:4px}.komp div{margin-top:2px}#scan{position:absolute;left:740px;top:6px;z-index:20;width:250px;height:122px;background:#000;border:2px solid var(--y);border-radius:14px;overflow:hidden;pointer-events:none}#scan video{display:block;width:100%;height:100%;object-fit:cover}
-.antrag{border:2px solid var(--g);border-radius:16px;padding:10px 14px;background:#fff}
-.antrag h2{margin:0 0 6px;font-size:25px}
-.varianten{display:flex;gap:8px;margin-bottom:10px}.varianten .wahl{flex:1}
-.stimmen{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.st{font:inherit;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;min-height:44px;border-radius:12px;border:2px solid var(--mint);background:var(--mint);padding:0 12px;font-size:19px;cursor:pointer;color:var(--ink);text-align:left}
-.st b{font-size:26px;min-width:2.3em;text-align:center}
-.st[data-v=ja]{border-color:#1B6E3C}.st[data-v=nein]{border-color:#B3261E;background:#FBE4E2}.st[data-v=enth]{border-color:var(--grey)}
-.nsk{grid-column:1/-1;font-size:16px;color:var(--grey);margin-top:2px}.ns{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:2px 12px;border:2px dashed var(--grey);border-radius:12px;background:#fff;color:var(--grey);font-size:19px;line-height:1.15}.ns small{font-size:14px}
-.urteil{margin-top:6px;font-size:24px;font-weight:500;border-radius:14px;padding:4px 14px;min-height:60px;border:2px dashed var(--grey)}
-.urteil.ja{border:2px solid #1B6E3C;background:#E3F2E8}.urteil.nein{border:2px solid #B3261E;background:#FBE4E2}
-.urteil small{display:block;font-size:17px;font-weight:400;margin-top:2px}
-.vgl{width:100%;border-collapse:collapse;font-size:21px}.vgl th,.vgl td{border:2px solid var(--g);padding:6px 10px;text-align:left;vertical-align:top}.vgl th{background:var(--mint)}
-.krit{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-bottom:10px;font-size:27px}
-.drei{display:flex;gap:8px}.drei button{font:inherit;font-weight:500;min-width:140px;white-space:nowrap;padding:0 8px;min-height:52px;border-radius:12px;border:2px solid var(--g);background:#fff;color:var(--ink);cursor:pointer;font-size:22px}
-.drei button[aria-pressed=true]{background:var(--g);color:#fff}
-.waage{margin-top:8px;font-size:26px;border:2px solid var(--g);border-radius:14px;padding:10px 16px;background:var(--mint)}
-@media print{#nav,#notiz{display:none}}
+.co-film { display: block; padding: 26px 30px 24px; background: var(--color-tinte); color: var(--color-tinte-kopf); text-decoration: none; }
+.co-film svg { display: block; width: 104px; height: 104px; margin: 34px auto 30px; }
+.co-film b { display: block; font: 600 32px/1.25 var(--font-display); }
+.co-film span { font-size: 19px; }
+.co-rollen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 12px; margin-top: 12px; }
+.co-rollen > div { display: grid; grid-template-columns: minmax(0, 1fr) 116px; grid-gap: 10px; -webkit-align-items: center; align-items: center; padding: 8px 8px 8px 16px; background: var(--color-paper-2); }
+.co-rollen b { display: block; font-size: 23px; line-height: 1.2; }
+.co-rollen .dran { background: var(--color-tinte); color: var(--color-tinte-kopf); }
+.co-rollen small { font-size: 16px; }
+.co-rollen .pr-qr { width: 116px; height: 116px; box-sizing: border-box; margin: 0; padding: 5px; background: #fff; }
+.co-rollen .pr-qr svg { display: block; width: 100%; height: 100%; }
+.co-phasen button { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; width: 100%; min-height: 62px; margin: 0 0 8px; padding: 6px 16px; -webkit-align-items: center; align-items: center; border: 0; background: var(--color-paper-2); font: inherit; font-size: 25px; text-align: left; color: var(--color-ink); cursor: pointer; }
+.co-phasen b { font-size: 28px; }
+.co-phasen button[aria-current] { background: var(--color-tinte); color: var(--color-tinte-kopf); font-weight: 700; }
+.co-phasen .fertig b::after { content: " ✓"; color: #1F6A19; }
+.co-uhr { margin: 0; font: 700 150px/1.1 Andika, sans-serif; text-align: center; color: var(--color-ink); }
+.co-uhr.aus { color: var(--color-reiz); }
+.co-text { min-height: 108px; margin: 4px 0 12px; font-size: 24px; line-height: 1.35; text-align: center; }
+.co-mitte.co-mitte { -webkit-justify-content: center; justify-content: center; }
+.co-antrag { padding: 10px 16px 12px; background: var(--color-paper-2); }
+.co-antrag h3 { margin: 0 0 6px; font-size: 25px; }
+.co-varianten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 8px; margin-bottom: 10px; }
+.co-varianten button { min-height: 46px; border: 2px solid var(--color-ink); background: var(--color-paper); font: inherit; font-size: 21px; color: var(--color-ink); cursor: pointer; }
+.co-varianten button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
+.co-stimmen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: 8px; }
+.co-stimmen button { display: grid; grid-template-columns: minmax(0, 1fr) auto; -webkit-align-items: center; align-items: center; min-height: 58px; padding: 2px 14px; border: 2px solid var(--color-rule-2); background: #fff; font: inherit; font-size: 19px; line-height: 1.2; text-align: left; color: var(--color-ink); cursor: pointer; }
+.co-stimmen button b { min-width: 62px; font-size: 24px; text-align: right; }
+.co-stimmen [data-v="ja"] { border-color: #1F6A19; background: #e2efda; }
+.co-stimmen [data-v="nein"] { border-color: #a5281b; background: #f8dfd8; }
+.co-stimmen [data-v="enth"] { border-color: var(--color-ink); }
+.co-ohne { margin: 8px 0 0; font-size: 17px; line-height: 1.35; color: var(--color-muted); }
+.co-urteil { min-height: 64px; box-sizing: border-box; margin: 10px 0 0; padding: 6px 14px; border-left: 6px solid var(--color-rule-2); background: #fff; font-size: 22px; font-weight: 700; line-height: 1.3; }
+.co-urteil small { display: block; font-size: 17px; font-weight: 400; }
+.co-urteil.ja { border-color: #1F6A19; background: #e2efda; }
+.co-urteil.nein { border-color: #a5281b; background: #f8dfd8; }
+.co-komp { position: absolute; z-index: 5; left: 120px; right: 140px; top: 190px; padding: 24px 30px; border: 3px solid var(--color-ink); background: var(--color-paper); font-size: 26px; }
+.co-komp p { margin: 12px 0; }
+.co-scan { position: absolute; z-index: 5; right: 96px; bottom: 80px; width: 380px; border: 3px solid var(--color-ink); background: #000; }
+.co-scan video { display: block; width: 100%; height: auto; }
+.co-komp[hidden], .co-scan[hidden], .co-komp-knopf[hidden] { display: none; }
+html.lp-lesen-schmal .pr-folie .co-komp { left: 0; right: 0; }
+.co-krit { display: grid; grid-template-columns: minmax(0, 1fr) 400px; -webkit-align-items: center; align-items: center; padding: 10px 0; border-bottom: 2px solid var(--color-rule); }
+.co-krit p { margin: 0; font-size: 26px; }
+.co-krit .ub-jn button { min-width: 116px; }
+.co-stand { font-size: 23px; line-height: 1.5; min-height: 290px; }
+.co-vgl td[contenteditable] { background: #fff; }
+.co-vgl .pr-tab { font-size: 21px; }
 </style>
 </head>
-<body class="lp-pres" data-root="../../../../../" data-title="Mini-COP31: Wir verhandeln" data-subject="Geografie" data-grade="Klasse 9">
-<noscript><p class="lp-noscript"><a href="../../../../../">Zurück zum Portal</a> · Diese Seite benötigt JavaScript für die vollständige Darstellung.</p></noscript>
-<div id="buehne">
-<div id="stage">
-
-<!-- 1 Do Now -->
-<section class="slide" data-min="3">
-  <h1>Do Now: Erinnerst du dich?</h1><span class="badge">3 Min. · allein</span>
-  <div class="mint pad">
-    <p class="task" style="margin-bottom:10px"><span class="snr">1</span><span><b>Entscheide</b>: richtig oder falsch? Tippe an.</span><i class="lvl">E</i></p>
-    <div class="ja-nein" id="donow">
-      <div class="aussage" data-ok="1"><span>1 · Wind und Sonne sind erneuerbare Energien.</span><button type="button" data-a="1">Richtig</button><button type="button" data-a="0">Falsch</button><span class="erg" aria-live="polite"></span></div>
-      <div class="aussage" data-ok="0"><span>2 · Erdöl entsteht in wenigen Jahren.</span><button type="button" data-a="1">Richtig</button><button type="button" data-a="0">Falsch</button><span class="erg" aria-live="polite"></span></div>
-      <div class="aussage" data-ok="1"><span>3 · Beim Verbrennen von Kohle, Öl und Gas entsteht CO<sub>2</sub>.</span><button type="button" data-a="1">Richtig</button><button type="button" data-a="0">Falsch</button><span class="erg" aria-live="polite"></span></div>
-      <div class="aussage" data-ok="0"><span>4 · Eine Dunkelflaute ist eine Zeit mit viel Wind und Sonne.</span><button type="button" data-a="1">Richtig</button><button type="button" data-a="0">Falsch</button><span class="erg" aria-live="polite"></span></div>
-    </div>
-    <p class="task" style="margin:14px 0 0"><span class="snr">2</span><span><b>Begründe</b> eine falsche Aussage in einem Satz.</span><i class="lvl">F</i></p>
-  </div>
-  <p style="margin-top:12px"><button class="b" id="pruefen">Prüfen</button> <span class="shilfe sm" style="display:inline-block;margin-left:10px">Du darfst dir die Aussagen vorlesen lassen.</span></p>
-  <div class="shilfe sm show-no" id="l1" style="margin-top:10px"><b>2</b> falsch: Erdöl braucht Jahrmillionen. <b>4</b> falsch: Dunkelflaute heißt wenig Wind und Sonne.</div>
-</section>
-
-<!-- 2 Video -->
-<section class="slide" data-min="5">
-  <h1>Die Weltklimakonferenz: kurz erklärt</h1><span class="badge">5 Min. · Plenum</span>
-  <div class="vidrow">
-    <div>
-      <div class="mint pad">
-        <p class="task"><span class="snr">1</span><span><b>Nenne</b> beim Schauen: Wer verhandelt? Wie wird entschieden?</span><i class="lvl">E</i></p>
-        <div class="shilfe sm">Schreibe Stichwörter in dein Heft.</div>
-      </div>
-      <p class="lead s" style="margin-top:18px;font-size:24px">Video von Germanwatch. Antippen öffnet YouTube in einem neuen Tab. Danach kommen wir hierher zurück.</p>
-    </div>
-    <a class="vp" href="https://youtu.be/f5Vqv1Kugyg" target="_blank" rel="noopener" aria-label="Video ansehen: Die Weltklimakonferenz kurz erklärt, von Germanwatch. Öffnet YouTube in einem neuen Tab.">
-      <svg class="art" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="vpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A5535F"/><stop offset=".55" stop-color="#7A3B42"/><stop offset="1" stop-color="#3E1E23"/></linearGradient><radialGradient id="vpk" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></radialGradient><linearGradient id="vps" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".62"/></linearGradient></defs><rect width="640" height="360" fill="url(#vpg)"/><circle cx="320" cy="168" r="142" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="2" stroke-dasharray="3 7"/><circle cx="320" cy="168" r="100" fill="url(#vpk)" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><ellipse cx="320" cy="168" rx="100.0" ry="100" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/><ellipse cx="320" cy="168" rx="86.6" ry="100" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/><ellipse cx="320" cy="168" rx="50.0" ry="100" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/><ellipse cx="320" cy="168" rx="50.0" ry="100" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/><ellipse cx="320" cy="168" rx="86.6" ry="100" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/><line x1="244.9" x2="395.1" y1="102" y2="102" stroke="#fff" stroke-opacity=".28" stroke-width="2"/><line x1="225.6" x2="414.4" y1="135" y2="135" stroke="#fff" stroke-opacity=".28" stroke-width="2"/><line x1="220.0" x2="420.0" y1="168" y2="168" stroke="#fff" stroke-opacity=".28" stroke-width="2"/><line x1="225.6" x2="414.4" y1="201" y2="201" stroke="#fff" stroke-opacity=".28" stroke-width="2"/><line x1="244.9" x2="395.1" y1="234" y2="234" stroke="#fff" stroke-opacity=".28" stroke-width="2"/><circle cx="320.0" cy="26.0" r="8.5" fill="#F4B400" opacity="0.95"/><circle cx="342.2" cy="27.7" r="6.5" fill="#fff" opacity="0.55"/><circle cx="363.9" cy="32.9" r="6.5" fill="#fff" opacity="0.55"/><circle cx="384.5" cy="41.5" r="6.5" fill="#fff" opacity="0.55"/><circle cx="403.5" cy="53.1" r="6.5" fill="#fff" opacity="0.55"/><circle cx="420.4" cy="67.6" r="8.5" fill="#fff" opacity="0.55"/><circle cx="434.9" cy="84.5" r="6.5" fill="#fff" opacity="0.55"/><circle cx="446.5" cy="103.5" r="6.5" fill="#fff" opacity="0.55"/><circle cx="455.1" cy="124.1" r="6.5" fill="#fff" opacity="0.55"/><circle cx="460.3" cy="145.8" r="6.5" fill="#fff" opacity="0.55"/><circle cx="462.0" cy="168.0" r="8.5" fill="#F4B400" opacity="0.95"/><circle cx="460.3" cy="190.2" r="6.5" fill="#fff" opacity="0.55"/><circle cx="455.1" cy="211.9" r="6.5" fill="#fff" opacity="0.55"/><circle cx="446.5" cy="232.5" r="6.5" fill="#fff" opacity="0.55"/><circle cx="434.9" cy="251.5" r="6.5" fill="#fff" opacity="0.55"/><circle cx="420.4" cy="268.4" r="8.5" fill="#fff" opacity="0.55"/><circle cx="403.5" cy="282.9" r="6.5" fill="#fff" opacity="0.55"/><circle cx="384.5" cy="294.5" r="6.5" fill="#fff" opacity="0.55"/><circle cx="363.9" cy="303.1" r="6.5" fill="#fff" opacity="0.55"/><circle cx="342.2" cy="308.3" r="6.5" fill="#fff" opacity="0.55"/><circle cx="320.0" cy="310.0" r="8.5" fill="#F4B400" opacity="0.95"/><circle cx="297.8" cy="308.3" r="6.5" fill="#fff" opacity="0.55"/><circle cx="276.1" cy="303.1" r="6.5" fill="#fff" opacity="0.55"/><circle cx="255.5" cy="294.5" r="6.5" fill="#fff" opacity="0.55"/><circle cx="236.5" cy="282.9" r="6.5" fill="#fff" opacity="0.55"/><circle cx="219.6" cy="268.4" r="8.5" fill="#fff" opacity="0.55"/><circle cx="205.1" cy="251.5" r="6.5" fill="#fff" opacity="0.55"/><circle cx="193.5" cy="232.5" r="6.5" fill="#fff" opacity="0.55"/><circle cx="184.9" cy="211.9" r="6.5" fill="#fff" opacity="0.55"/><circle cx="179.7" cy="190.2" r="6.5" fill="#fff" opacity="0.55"/><circle cx="178.0" cy="168.0" r="8.5" fill="#F4B400" opacity="0.95"/><circle cx="179.7" cy="145.8" r="6.5" fill="#fff" opacity="0.55"/><circle cx="184.9" cy="124.1" r="6.5" fill="#fff" opacity="0.55"/><circle cx="193.5" cy="103.5" r="6.5" fill="#fff" opacity="0.55"/><circle cx="205.1" cy="84.5" r="6.5" fill="#fff" opacity="0.55"/><circle cx="219.6" cy="67.6" r="8.5" fill="#fff" opacity="0.55"/><circle cx="236.5" cy="53.1" r="6.5" fill="#fff" opacity="0.55"/><circle cx="255.5" cy="41.5" r="6.5" fill="#fff" opacity="0.55"/><circle cx="276.1" cy="32.9" r="6.5" fill="#fff" opacity="0.55"/><circle cx="297.8" cy="27.7" r="6.5" fill="#fff" opacity="0.55"/><rect y="200" width="640" height="160" fill="url(#vps)"/><g class="vplay"><circle cx="320" cy="168" r="46" fill="#fff"/><path d="M306 144L346 168L306 192Z" fill="#7A3B42"/></g></svg>
-      <span class="vtag">VIDEO · Germanwatch</span>
-      <span class="vtitle">Die Weltklimakonferenz: kurz erklärt</span>
-      <span class="vsub">youtu.be/f5Vqv1Kugyg</span>
-    </a>
-  </div>
-</section>
-
-<!-- 3 Impuls -->
-<section class="slide dark" data-film data-folge data-min="3">
-  <h1>COP31 in Antalya: zwei Entwürfe</h1><span class="badge">3 Min. · Plenum</span>
-  <div class="row2">
-    <div class="entwurf"><h2>Entwurf vom Montag, 16.11.</h2><div class="zahl">18 Seiten</div><div class="bar" style="width:100%" role="img" aria-label="Balken: 18 von 18 Seiten"></div><div class="z2">Fossile Brennstoffe: <b>2 Stellen</b></div><div class="marken" aria-hidden="true"><span class="marke">Kohle, Öl, Gas</span><span class="marke">Kohle, Öl, Gas</span></div></div>
-    <div class="entwurf"><h2>Entwurf vom Donnerstag, 19.11.</h2><div class="zahl" style="font-size:60px">halb so lang</div><div class="bar k" id="bar2" style="width:50%" role="img" aria-label="Balken: etwa halb so lang wie der Montags-Entwurf"></div><div class="z2">Fossile Brennstoffe: <b>0 Stellen</b></div><div class="marken" id="marken2" aria-hidden="true" style="visibility:hidden"><span class="marke gestr">Kohle, Öl, Gas</span><span class="marke gestr">Kohle, Öl, Gas</span></div></div>
-  </div>
-  <p style="margin-top:18px"><button class="btn" id="zeige" type="button">Streichungen zeigen</button> <span class="src" style="color:#E6D3C8;margin-left:12px">Quelle: Reuters, ORF (19.11.2026)</span></p>
-</section>
-
-<!-- 4 Fragenentwicklung -->
-<section class="slide" data-min="4">
-  <h1>Eure Fragen</h1><span class="badge">4 Min. · Paar, Plenum</span>
-  <div data-fragenfeld data-impulse="Was fällt euch auf?|Was überrascht euch?|Was wollt ihr herausfinden?|Welche Frage stellt sich euch?"></div>
-</section>
-
-<!-- 5 Rollen -->
-<section class="slide" data-min="18">
-  <h1>Eure Rolle bei der Mini-COP</h1><span class="badge">18 Min. · Gruppen</span>
-  <div class="schritte">
-    <p class="task"><span class="snr">1</span><span><b>Lies</b> deine Rollenkarte. <b>Nenne</b> zwei Dinge, die deiner Rolle wichtig sind.</span><i class="lvl">E</i></p>
-    <p class="task"><span class="snr">2</span><span><b>Erschließe</b> M-R1 bis M-R3. <b>Beurteile</b> in der Tabelle, welche Variante zu eurer Rolle passt. <b>Bearbeite</b> R1 bis R5.</span><i class="lvl">F–G</i></p>
-    <p class="task"><span class="snr">3</span><span>Danach Arbeitsblatt Seite 1, Aufgabe 1 bis 3.</span><i class="lvl">E–G</i></p>
-  </div>
-  <div class="rollenraster" id="rollen"></div>
-  <p style="margin-top:12px"><button class="btn" id="ziehe" type="button">Rolle ziehen</button> <span id="zug" class="lead s" style="display:inline-block;margin:0 0 0 14px;font-size:28px" aria-live="polite"></span></p>
-</section>
-
-<!-- 6 Phasenuhr -->
-<section class="slide" data-min="24">
-  <h1>Mini-COP: Phasenuhr</h1><span class="badge">Phasen</span>
-  <div class="uhr">
-    <div class="phasen" id="phasen"></div>
-    <div>
-      <div class="digits" id="digits" aria-live="off">06:00</div>
-      <div class="sub" id="phtext"></div>
-      <div class="ctrl"><button type="button" id="go">Start</button><button type="button" class="zweit" id="reset">Zurück auf Anfang</button><button type="button" class="zweit" id="next">Nächste Phase</button></div>
-    </div>
-  </div>
-</section>
-
-<!-- 7 Abstimmungstafel -->
-<section class="slide" data-min="5">
-  <h1>Abstimmung: Wer sagt Nein?</h1><span class="badge">Abstimmung</span>
-  <div class="tafel" id="tafel"></div>
-  <div class="leiste"><button class="btn" id="scanbtn" type="button">Ergebnisse einscannen</button><button class="btn zweit" id="kompbtn" type="button" hidden>Kompromisse</button><span id="scanst" class="shilfe sm" aria-live="polite">Ein Antrag gilt, wenn keine stimmberechtigte Gruppe Nein sagt. Enthaltung ist erlaubt.</span></div>
-  <div class="komp" id="komp" hidden role="dialog" aria-label="Kompromiss-Vorschläge der Präsidentschaft"><b>Kompromiss-Vorschläge der Präsidentschaft</b><div id="kompt"></div><button class="btn zweit" id="kompx" type="button" style="margin-top:8px;min-height:44px;font-size:20px">Schließen</button></div>
-  <div id="scan" hidden><video id="scv" playsinline muted aria-label="Kamerabild zum Scannen"></video></div>
-</section>
-
-<!-- 8 Stand der echten COP -->
-<section class="slide" data-min="14">
-  <h1>Und was sagt die echte COP?</h1><span class="badge">14 Min. · Paar, allein</span>
-  <div class="row2">
-    <div class="eingabe" style="font-size:24px;min-height:330px" contenteditable="true" role="textbox" aria-label="Stand der echten COP31">Stand: Fr 20.11.2026, __:__ Uhr<br>Quelle: Reuters (19.11.), UN News (18.11.)<br>Beschluss oder Entwurf: Noch kein Beschluss. Gekürzter Entwurf vom Donnerstag.<br>Kohle, Öl, Gas: Im Entwurf nicht mehr genannt.<br>Geld: Streit, wer zahlt.</div>
-    <div>
-      <p class="task" style="margin-bottom:8px;font-size:23px"><span class="snr">5</span><span><b>Vergleiche</b> euren Beschluss zu Antrag 1 mit dem Entwurf vom Donnerstag.</span><i class="lvl">F</i></p>
-      <table class="vgl"><tr><th></th><th>Unser Beschluss</th><th>Entwurf (Do. 19.11.)</th></tr>
-      <tr><th>Kohle, Öl, Gas</th><td contenteditable="true" aria-label="Unser Beschluss zu Kohle, Öl, Gas"></td><td>nicht erwähnt</td></tr>
-      <tr><th>mehr Strom</th><td contenteditable="true" aria-label="Unser Beschluss zu mehr Strom"></td><td>Elektrifizierung und nationale Energiepläne</td></tr></table>
-      <p class="task" style="margin:10px 0 0;font-size:23px"><span class="snr">6</span><span><b>Erkläre</b>, warum ein Satz zu fossilen Energien im Konsens schnell verschwinden kann.</span><i class="lvl">F</i></p>
-    </div>
-  </div>
-</section>
-
-<!-- 9 Urteil -->
-<section class="slide" data-min="10">
-  <h1>Ist die COP31 ein Erfolg?</h1><span class="badge">10 Min. · allein</span>
-  <p class="lead s" style="font-size:26px;margin:0 0 8px">Unsere Frage: <b data-leitfrage>…</b></p>
-  <p class="task" style="margin-bottom:12px"><span class="snr">7</span><span><b>Beurteile</b>, ob die COP31 ein Erfolg ist. <b>Prüfe</b> die Kriterien und <b>begründe</b> dein Urteil.</span><i class="lvl">G</i></p>
-  <div id="krit">
-    <div class="krit"><span>Bleibt das 1,5-Grad-Ziel geschützt?</span><div class="drei"><button type="button" data-w="j">Ja</button><button type="button" data-w="t">Teils</button><button type="button" data-w="n">Nein</button></div></div>
-    <div class="krit"><span>Haben alle zugestimmt?</span><div class="drei"><button type="button" data-w="j">Ja</button><button type="button" data-w="t">Teils</button><button type="button" data-w="n">Nein</button></div></div>
-    <div class="krit"><span>Hilft der Text armen Ländern?</span><div class="drei"><button type="button" data-w="j">Ja</button><button type="button" data-w="t">Teils</button><button type="button" data-w="n">Nein</button></div></div>
-  </div>
-  <div class="waage" id="waage" aria-live="polite">Tippe zu jedem Kriterium. Dann <b>begründe</b>, welches Kriterium für dich am meisten zählt.</div>
-</section>
-
-<!-- 10 Exit-Ticket -->
-<section class="slide" data-min="4">
-  <h1>Exit-Ticket</h1><span class="badge">4 Min. · allein</span>
-  <div id="selbst">
-    <div class="krit"><span>Ich kann <b>erklären</b>, warum Beschlüsse im Konsens schwächer werden.</span><div class="drei"><button type="button">sicher</button><button type="button">fast</button><button type="button">noch nicht</button></div></div>
-    <div class="krit"><span>Ich kann einen Beschluss mit dem echten Entwurf <b>vergleichen</b>.</span><div class="drei"><button type="button">sicher</button><button type="button">fast</button><button type="button">noch nicht</button></div></div>
-    <div class="krit"><span>Ich kann mit Kriterien <b>beurteilen</b>, ob die COP31 ein Erfolg ist.</span><div class="drei"><button type="button">sicher</button><button type="button">fast</button><button type="button">noch nicht</button></div></div>
-  </div>
-  <div class="mint pad" style="margin-top:18px;font-size:28px"><b>Schreibe</b> einen Satz: Das nehme ich heute mit: ______________________</div>
-</section>
-
-<div id="nav"><i></i></div>
-<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
+<body class="pr-body pr-geo" data-speicher="praes-g9-mini-cop31" data-root="../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Geografie, Klasse 9, Klimawandel</span></p><h1 style="font-size:84px">Mini-COP31</h1><p class="pr-lead">Ihr verhandelt über das Klima</p></div><figure class="pr-titel-foto"><img src="../../../bilder/plenum.webp" width="1024" height="621" alt="Großer Saal mit vielen Tischreihen. Hunderte Menschen sitzen vor einer Bühne." loading="lazy" decoding="async"><figcaption>Saal bei einem Treffen der UN-Klimakonferenz. Foto: UNclimatechange, CC BY 2.0, <a href="https://www.flickr.com/photos/unfccc/5584118675" rel="noopener">Flickr</a>, Ausschnitt</figcaption></figure></section>
+<section class="pr-folie ge-dicht" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein</span></p><h2>Erinnerst du dich?</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Entscheide</b>: richtig oder falsch? Tippe an.<span class="pr-niveau">●●○ E</span></span></p><div data-jn><div class="ub-aussage" data-a="ja"><p class="ub-satz">Wind und Sonne sind erneuerbare Energien.</p><p class="ub-jn"><button type="button" data-w="ja" aria-pressed="false">richtig</button><button type="button" data-w="nein" aria-pressed="false">falsch</button></p></div><div class="ub-aussage" data-a="nein"><p class="ub-satz">Erdöl entsteht in wenigen Jahren.</p><p class="ub-jn"><button type="button" data-w="ja" aria-pressed="false">richtig</button><button type="button" data-w="nein" aria-pressed="false">falsch</button></p><p class="ub-grund">Erdöl braucht Jahrmillionen.</p></div><div class="ub-aussage" data-a="ja"><p class="ub-satz">Beim Verbrennen von Kohle, Öl und Gas entsteht CO<sub>2</sub>.</p><p class="ub-jn"><button type="button" data-w="ja" aria-pressed="false">richtig</button><button type="button" data-w="nein" aria-pressed="false">falsch</button></p></div><div class="ub-aussage" data-a="nein"><p class="ub-satz">Eine Dunkelflaute ist eine Zeit mit viel Wind und Sonne.</p><p class="ub-jn"><button type="button" data-w="ja" aria-pressed="false">richtig</button><button type="button" data-w="nein" aria-pressed="false">falsch</button></p><p class="ub-grund">Dunkelflaute heißt wenig Wind und Sonne.</p></div><div class="ub-knoepfe"><button type="button" class="knopf voll ub-pruefen">Prüfen</button><button type="button" class="knopf ub-neu">Neu</button><button type="button" class="knopf ub-loesen">Lösung</button><span class="ub-stand" role="status"></span></div></div><div style="height:14px"></div><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Begründe</b> eine falsche Aussage in einem Satz.<span class="pr-niveau">●●● F</span></span></p><p class="pr-tipp">Du darfst dir die Aussagen vorlesen lassen.</p></section>
+<section class="pr-folie ge-dicht" aria-label="Film"><p class="pr-phase"><span>Einstieg, Film</span><button type="button" class="pr-zeit" data-min="5" aria-label="5 Minuten. Antippen startet die Uhr.">5 Min.</button><span class="pr-form">alle</span></p><h2>Die Weltklimakonferenz: kurz erklärt</h2><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 580px"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Nenne</b> beim Schauen: Wer verhandelt? Wie wird entschieden?<span class="pr-niveau">●●○ E</span></span></p><p class="pr-hilfe">Schreibe Stichwörter in dein Heft.</p><p class="pr-tipp">Antippen öffnet YouTube in einem neuen Tab. Danach kommen wir hierher zurück.</p></div><div><a class="co-film" href="https://youtu.be/f5Vqv1Kugyg" target="_blank" rel="noopener"><span>Film von Germanwatch</span><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="50" fill="#E8A317"/><path d="M41 30l36 22-36 22z" fill="#072311"/></svg><b>Die Weltklimakonferenz: kurz erklärt</b><span>youtu.be/f5Vqv1Kugyg</span></a></div></div></section>
+<section class="pr-folie pr-dunkel ge-dicht" aria-label="Impuls"><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle</span></p><h2>COP31 in Antalya: zwei Entwürfe</h2><div data-schalter><div class="ge-zwei en-zwei" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="en-blatt"><h3>Entwurf vom Montag, 16.11.</h3><p class="en-zahl">18 Seiten</p><svg viewBox="0 0 540 172" role="img" aria-label="18 kleine Seiten, auf 2 ein markierter Satz zu Kohle, Öl und Gas"><rect x="4" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M10 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 18h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 24h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 31h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 37h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 44h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 50h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 56h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 63h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 69h38" stroke="#9AA69D" stroke-width="2.4"/><rect x="64" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M70 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 18h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 24h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 31h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 37h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 44h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 50h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 56h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 63h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 69h41" stroke="#9AA69D" stroke-width="2.4"/><rect x="124" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M130 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 18h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 24h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 31h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 37h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 44h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 50h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 56h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 63h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 69h24" stroke="#9AA69D" stroke-width="2.4"/><rect x="184" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M190 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 18h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 24h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 31h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 37h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 44h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 50h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 56h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 63h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 69h40" stroke="#9AA69D" stroke-width="2.4"/><rect x="244" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M250 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 18h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 24h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 31h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 37h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 44h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 50h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 56h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 63h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 69h38" stroke="#9AA69D" stroke-width="2.4"/><rect x="304" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M310 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 18h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 24h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 31h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 37h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 44h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 50h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 56h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 63h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 69h41" stroke="#9AA69D" stroke-width="2.4"/><rect x="364" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M370 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 18h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 24h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 31h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 37h41" stroke="#D6402B" stroke-width="5.6"/><path d="M370 44h41" stroke="#D6402B" stroke-width="5.6"/><path d="M370 50h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 56h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 63h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 69h24" stroke="#9AA69D" stroke-width="2.4"/><rect x="424" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M430 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 18h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 24h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 31h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 37h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 44h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 50h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 56h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 63h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 69h40" stroke="#9AA69D" stroke-width="2.4"/><rect x="484" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M490 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 18h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 24h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 31h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 37h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 44h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 50h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 56h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 63h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 69h38" stroke="#9AA69D" stroke-width="2.4"/><rect x="4" y="89" width="52" height="76" fill="#FCFBF5"/><path d="M10 98h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 104h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 110h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 117h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 123h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 130h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 136h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 142h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 149h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 155h41" stroke="#9AA69D" stroke-width="2.4"/><rect x="64" y="89" width="52" height="76" fill="#FCFBF5"/><path d="M70 98h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 104h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 110h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 117h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 123h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 130h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 136h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 142h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 149h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 155h24" stroke="#9AA69D" stroke-width="2.4"/><rect x="124" y="89" width="52" height="76" fill="#FCFBF5"/><path d="M130 98h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 104h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 110h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 117h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 123h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 130h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 136h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 142h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 149h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 155h40" stroke="#9AA69D" stroke-width="2.4"/><rect x="184" y="89" width="52" height="76" fill="#FCFBF5"/><path d="M190 98h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 104h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 110h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 117h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 123h41" stroke="#D6402B" stroke-width="5.6"/><path d="M190 130h41" stroke="#D6402B" stroke-width="5.6"/><path d="M190 136h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 142h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 149h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 155h38" stroke="#9AA69D" stroke-width="2.4"/><rect x="244" y="89" width="52" height="76" fill="#FCFBF5"/><path d="M250 98h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 104h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 110h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 117h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 123h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 130h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 136h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 142h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 149h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 155h41" stroke="#9AA69D" stroke-width="2.4"/><rect x="304" y="89" width="52" height="76" fill="#FCFBF5"/><path d="M310 98h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 104h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 110h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 117h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 123h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 130h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 136h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 142h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 149h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 155h24" stroke="#9AA69D" stroke-width="2.4"/><rect x="364" y="89" width="52" height="76" fill="#FCFBF5"/><path d="M370 98h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 104h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 110h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 117h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 123h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 130h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 136h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 142h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 149h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 155h40" stroke="#9AA69D" stroke-width="2.4"/><rect x="424" y="89" width="52" height="76" fill="#FCFBF5"/><path d="M430 98h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 104h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 110h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 117h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 123h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 130h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 136h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 142h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 149h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 155h38" stroke="#9AA69D" stroke-width="2.4"/><rect x="484" y="89" width="52" height="76" fill="#FCFBF5"/><path d="M490 98h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 104h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 110h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 117h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 123h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 130h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 136h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 142h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 149h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 155h41" stroke="#9AA69D" stroke-width="2.4"/></svg><p class="en-stellen">Fossile Brennstoffe: <b>2 Stellen</b> (rot)</p></div><div class="en-blatt"><h3>Entwurf vom Donnerstag, 19.11.</h3><p class="en-zahl">halb so lang</p><svg viewBox="0 0 540 172" role="img" aria-label="9 kleine Seiten, auf keiner ein markierter Satz zu Kohle, Öl und Gas"><rect x="4" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M10 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 18h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 24h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 31h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 37h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 44h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 50h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 56h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 63h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 69h38" stroke="#9AA69D" stroke-width="2.4"/><rect x="64" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M70 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 18h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 24h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 31h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 37h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 44h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 50h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 56h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 63h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 69h41" stroke="#9AA69D" stroke-width="2.4"/><rect x="124" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M130 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 18h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 24h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 31h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 37h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 44h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 50h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 56h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 63h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 69h24" stroke="#9AA69D" stroke-width="2.4"/><rect x="184" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M190 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 18h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 24h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 31h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 37h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 44h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 50h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 56h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 63h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 69h40" stroke="#9AA69D" stroke-width="2.4"/><rect x="244" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M250 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 18h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 24h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 31h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 37h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 44h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 50h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 56h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 63h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 69h38" stroke="#9AA69D" stroke-width="2.4"/><rect x="304" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M310 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 18h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 24h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 31h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 37h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 44h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 50h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 56h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 63h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 69h41" stroke="#9AA69D" stroke-width="2.4"/><rect x="364" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M370 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 18h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 24h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 31h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 37h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 44h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 50h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 56h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 63h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 69h24" stroke="#9AA69D" stroke-width="2.4"/><rect x="424" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M430 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 18h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 24h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 31h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 37h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 44h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 50h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 56h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 63h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 69h40" stroke="#9AA69D" stroke-width="2.4"/><rect x="484" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M490 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 18h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 24h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 31h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 37h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 44h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 50h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 56h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 63h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 69h38" stroke="#9AA69D" stroke-width="2.4"/></svg><p class="en-stellen">Fossile Brennstoffe: <b>0 Stellen</b></p><p data-teil="weg">Kohle, Öl, Gas · Kohle, Öl, Gas</p></div></div><p style="margin:18px 0 0"><button type="button" class="knopf voll" data-k="weg">Streichungen zeigen</button></p></div><p class="pr-nachweis ge-fest">Quelle: Reuters, ORF (19.11.2026). Blätter: Schema, eigene Zeichnung.</p></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was fällt euch auf?|Was überrascht euch?|Was wollt ihr herausfinden?|Welche Frage stellt sich euch?">Was fällt euch auf?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie ge-dicht" aria-label="Rollen"><p class="pr-phase"><span>Erarbeitung, Rollen</span><button type="button" class="pr-zeit" data-min="18" aria-label="18 Minuten. Antippen startet die Uhr.">18 Min.</button><span class="pr-form">Gruppen</span></p><h2>Eure Rolle bei der Mini-COP</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Lies</b> deine Rollenkarte. <b>Nenne</b> zwei Dinge, die deiner Rolle wichtig sind.<span class="pr-niveau">●●○ E</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Erschließe</b> M-R1 bis M-R3. <b>Beurteile</b> in der Tabelle, welche Variante zu eurer Rolle passt. <b>Bearbeite</b> R1 bis R5.<span class="pr-niveau">●●● F–G</span></span></p><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Bearbeite</b> danach Arbeitsblatt Seite 1, Aufgabe 1 bis 3.<span class="pr-niveau">●●● E–G</span></span></p><div class="co-rollen"><div data-rolle="1"><p style="margin:0"><b>1 Europäische Union</b><small>stimmberechtigt</small></p><div class="pr-qr" data-qr="https://phenox95.github.io/lernportal/geografie/klasse-9/klimawandel/mini-cop31/rolle/?r=1" role="img" aria-label="QR-Code zur Rollenkarte Europäische Union"></div></div><div data-rolle="2"><p style="margin:0"><b>2 Ölförderland</b><small>stimmberechtigt · typisiert</small></p><div class="pr-qr" data-qr="https://phenox95.github.io/lernportal/geografie/klasse-9/klimawandel/mini-cop31/rolle/?r=2" role="img" aria-label="QR-Code zur Rollenkarte Ölförderland"></div></div><div data-rolle="3"><p style="margin:0"><b>3 Inselstaat</b><small>stimmberechtigt · typisiert</small></p><div class="pr-qr" data-qr="https://phenox95.github.io/lernportal/geografie/klasse-9/klimawandel/mini-cop31/rolle/?r=3" role="img" aria-label="QR-Code zur Rollenkarte Inselstaat"></div></div><div data-rolle="4"><p style="margin:0"><b>4 Großes Schwellenland</b><small>stimmberechtigt · typisiert</small></p><div class="pr-qr" data-qr="https://phenox95.github.io/lernportal/geografie/klasse-9/klimawandel/mini-cop31/rolle/?r=4" role="img" aria-label="QR-Code zur Rollenkarte Großes Schwellenland"></div></div><div data-rolle="5"><p style="margin:0"><b>5 Präsidentschaft</b><small>leitet · keine Stimme</small></p><div class="pr-qr" data-qr="https://phenox95.github.io/lernportal/geografie/klasse-9/klimawandel/mini-cop31/rolle/?r=5" role="img" aria-label="QR-Code zur Rollenkarte Präsidentschaft"></div></div><div data-rolle="6"><p style="margin:0"><b>6 Umweltorganisation</b><small>Beobachter · keine Stimme</small></p><div class="pr-qr" data-qr="https://phenox95.github.io/lernportal/geografie/klasse-9/klimawandel/mini-cop31/rolle/?r=6" role="img" aria-label="QR-Code zur Rollenkarte Umweltorganisation"></div></div></div><div class="ub-knoepfe" style="margin-top:12px"><button type="button" class="knopf voll" id="co-ziehe">Rolle ziehen</button><span id="co-zug" aria-live="polite" style="font-size:24px"></span></div></section>
+<section class="pr-folie" aria-label="Phasenuhr"><p class="pr-phase"><span>Erarbeitung, Mini-COP</span><button type="button" class="pr-zeit" data-min="24" aria-label="24 Minuten. Antippen startet die Uhr.">24 Min.</button><span class="pr-form">Gruppen</span></p><h2>Mini-COP: Phasenuhr</h2><div class="ge-zwei" style="grid-template-columns:500px minmax(0,1fr)"><div><div class="co-phasen" id="co-phasen"></div></div><div><p class="co-uhr" id="co-uhr" role="timer" aria-live="off">06:00</p><p class="co-text" id="co-text"></p><div class="ub-knoepfe co-mitte"><button type="button" class="knopf voll" id="co-go">Start</button><button type="button" class="knopf" id="co-weiter">Nächste Phase</button><button type="button" class="knopf" id="co-anfang">Zurück auf Anfang</button></div></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Abstimmung" id="co-abstimmung"><p class="pr-phase"><span>Erarbeitung, Mini-COP</span><button type="button" class="pr-zeit" data-min="5" aria-label="5 Minuten. Antippen startet die Uhr.">5 Min.</button><span class="pr-form">alle</span></p><h2>Abstimmung: Wer sagt Nein?</h2><div id="co-tafel" class="ge-zwei" style="grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:20px"></div><div class="ub-knoepfe" style="margin-top:12px"><button type="button" class="knopf voll" id="co-scan">Ergebnisse einscannen</button><button type="button" class="knopf co-komp-knopf" id="co-komp-auf" hidden>Kompromisse anzeigen</button><span id="co-stand" aria-live="polite" style="font-size:18px">Ein Antrag gilt, wenn keine stimmberechtigte Gruppe Nein sagt. Enthaltung ist erlaubt.</span></div><div class="co-komp" id="co-komp" role="dialog" aria-label="Kompromisse" hidden><b>Kompromiss-Vorschläge der Präsidentschaft</b><div id="co-komp-text"></div><button type="button" class="knopf" id="co-komp-zu">Schließen</button></div><div class="co-scan" id="co-kamera" hidden><video id="co-video" playsinline muted></video></div></section>
+<section class="pr-folie ge-dicht" aria-label="Die echte COP"><p class="pr-phase"><span>Vergleich</span><button type="button" class="pr-zeit" data-min="14" aria-label="14 Minuten. Antippen startet die Uhr.">14 Min.</button><span class="pr-form">zu zweit, dann allein</span></p><h2>Und was sagt die echte COP?</h2><div class="ge-zwei" style="grid-template-columns:470px minmax(0,1fr)"><div><div class="ub-schreib co-stand" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Stand der COP31, zum Ändern antippen"><b>Stand:</b> Fr 20.11.2026, __:__ Uhr<br><b>Quelle:</b> Reuters (19.11.), UN News (18.11.)<br><b>Beschluss oder Entwurf:</b> Noch kein Beschluss. Gekürzter Entwurf vom Donnerstag.<br><b>Kohle, Öl, Gas:</b> Im Entwurf nicht mehr genannt.<br><b>Geld:</b> Streit, wer zahlt.</div><p class="pr-tipp">Der Text lässt sich antippen und ändern.</p></div><div><p class="pr-auftrag"><span class="pr-nr">5</span><span><b>Vergleiche</b> euren Beschluss zu Antrag 1 mit dem Entwurf vom Donnerstag.<span class="pr-niveau">●●● F</span></span></p><div class="co-vgl"><table class="pr-tab"><thead><tr><th></th><th>Unser Beschluss</th><th>Entwurf (Do. 19.11.)</th></tr></thead><tbody><tr><td>Kohle, Öl, Gas</td><td contenteditable="true" role="textbox" aria-label="Unser Beschluss zu Kohle, Öl, Gas"></td><td>nicht erwähnt</td></tr><tr><td>mehr Strom</td><td contenteditable="true" role="textbox" aria-label="Unser Beschluss zu mehr Strom"></td><td>Elektrifizierung und nationale Energiepläne</td></tr></tbody></table></div><div style="height:16px"></div><p class="pr-auftrag"><span class="pr-nr">6</span><span><b>Erkläre</b>, warum ein Satz zu fossilen Energien im Konsens schnell verschwinden kann.<span class="pr-niveau">●●● F</span></span></p></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Urteil"><p class="pr-phase"><span>Urteil</span><button type="button" class="pr-zeit" data-min="10" aria-label="10 Minuten. Antippen startet die Uhr.">10 Min.</button><span class="pr-form">allein</span></p><h2>Ist die COP31 ein Erfolg?</h2><p class="pr-unsere">Unsere Frage: <b data-leitfrage></b></p><p class="pr-auftrag"><span class="pr-nr">7</span><span><b>Beurteile</b>, ob die COP31 ein Erfolg ist. <b>Prüfe</b> die Kriterien und <b>begründe</b> dein Urteil.<span class="pr-niveau">●●● G</span></span></p><div id="co-krit"><div class="co-krit"><p>Bleibt das 1,5-Grad-Ziel geschützt?</p><p class="ub-jn" role="group" aria-label="Bleibt das 1,5-Grad-Ziel geschützt?"><button type="button" data-w="j" aria-pressed="false">Ja</button><button type="button" data-w="t" aria-pressed="false">Teils</button><button type="button" data-w="n" aria-pressed="false">Nein</button></p></div><div class="co-krit"><p>Haben alle zugestimmt?</p><p class="ub-jn" role="group" aria-label="Haben alle zugestimmt?"><button type="button" data-w="j" aria-pressed="false">Ja</button><button type="button" data-w="t" aria-pressed="false">Teils</button><button type="button" data-w="n" aria-pressed="false">Nein</button></p></div><div class="co-krit"><p>Hilft der Text armen Ländern?</p><p class="ub-jn" role="group" aria-label="Hilft der Text armen Ländern?"><button type="button" data-w="j" aria-pressed="false">Ja</button><button type="button" data-w="t" aria-pressed="false">Teils</button><button type="button" data-w="n" aria-pressed="false">Nein</button></p></div></div><p class="pr-hilfe" id="co-waage" aria-live="polite" style="margin-top:18px;font-size:24px">Tippe zu jedem Kriterium. Dann <b>begründe</b>, welches Kriterium für dich am meisten zählt.</p></section>
+<section class="pr-folie ge-dicht" aria-label="Exit-Ticket"><p class="pr-phase"><span>Reflexion</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">allein</span></p><h2>Exit-Ticket</h2><div class="pr-selbst"><div class="pr-selbst-zeile"><p>Ich kann <b>erklären</b>, warum Beschlüsse im Konsens schwächer werden.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div><div class="pr-selbst-zeile"><p>Ich kann einen Beschluss mit dem echten Entwurf <b>vergleichen</b>.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div><div class="pr-selbst-zeile"><p>Ich kann mit Kriterien <b>beurteilen</b>, ob die COP31 ein Erfolg ist.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div></div><div style="height:22px"></div><p class="pr-auftrag"><span class="pr-nr">8</span><span><b>Schreibe</b> einen Satz: Das nehme ich heute mit: …<span class="pr-niveau">●●○ E</span></span></p></section>
 </div>
-</div>
-<div id="notiz"></div>
-
-<script src="../../../../../assets/js/qrcode.js"></script>
-<script src="../assets/rollen.js"></script>
-<script>
-(function(){
-  var buehne=document.getElementById('buehne'),stage=document.getElementById('stage'),notiz=document.getElementById('notiz'),balken=document.querySelector('#nav i');
-  var slides=[].slice.call(document.querySelectorAll('.slide')),cur=0;
-  function fit(){var s=Math.min(buehne.clientWidth/1280,buehne.clientHeight/720);stage.style.transform='translate(-50%,-50%) scale('+s+')'}
-  function $k(){return document.getElementById('komp')}
-  function show(n){
-    cur=Math.max(0,Math.min(slides.length-1,n));
-    slides.forEach(function(s,i){s.classList.toggle('on',i===cur)});
-    balken.style.width=((cur+1)/slides.length*100)+'%';
-    document.getElementById('zur').disabled=cur===0;document.getElementById('vor').disabled=cur===slides.length-1;
-    notiz.textContent=slides[cur].getAttribute('data-notes')||'';
-    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
-    if(window.copStopp&&cur!==6)window.copStopp();if(cur!==6&&$k())$k().hidden=true;
-  }
-  function tippt(t){return t&&(t.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(t.tagName))}
-  document.addEventListener('keydown',function(e){
-    if(tippt(e.target)||e.ctrlKey||e.metaKey||e.altKey)return;
-    if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&e.target.tagName!=='BUTTON')){e.preventDefault();show(cur+1)}
-    else if(e.key==='ArrowLeft'||e.key==='PageUp'){show(cur-1)}
-    else if(e.key==='n'||e.key==='N'){notiz.classList.toggle('an')}
-    else if(e.key==='f'||e.key==='F'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(x){}}
-  });
-  document.getElementById('vor').onclick=function(){show(cur+1)};
-  document.getElementById('zur').onclick=function(){show(cur-1)};
-  window.addEventListener('resize',fit);fit();
-  function ausHash(){var h=parseInt((location.hash||'').replace('#',''),10);show(isNaN(h)?0:h-1)}
-  window.addEventListener('hashchange',ausHash);
-  ausHash();
-
-  function $(id){return document.getElementById(id)}
-  function einzeln(box,sel){[].forEach.call(box.querySelectorAll(sel),function(b){b.addEventListener('click',function(){
-    [].forEach.call(b.parentNode.querySelectorAll('button'),function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});b.dispatchEvent(new CustomEvent('gewaehlt',{bubbles:true}))})})}
-
-  /* 1 Do Now: antippen, prüfen */
-  einzeln($('donow'),'.aussage button');
-  $('pruefen').onclick=function(){
-    [].forEach.call(document.querySelectorAll('#donow .aussage'),function(z){
-      var p=z.querySelector('[aria-pressed=true]'),erg=z.querySelector('.erg');z.classList.remove('ok','falsch');
-      if(!p){erg.textContent='–';return}
-      var ok=p.getAttribute('data-a')===z.getAttribute('data-ok');z.classList.add(ok?'ok':'falsch');erg.innerHTML=ok?'<svg viewBox="0 0 24 24" aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.1em;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"><path d="M20 6 9 17l-5-5"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.1em;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
-    });$('l1').classList.add('show');
-  };
-
-  /* 3 Impuls: Entwurf zeigen */
-  var m2=$('marken2'),gezeigt=false;
-  function entwurf(an){gezeigt=an;m2.style.visibility=an?'visible':'hidden';$('zeige').textContent=an?'Streichungen ausblenden':'Streichungen zeigen'}
-  $('zeige').onclick=function(){entwurf(!gezeigt)};
-
-  /* 5 Rollen mit QR-Code und Ziehen */
-  var R=window.COP_ROLLEN,rh='';
-  for(var i=1;i<=6;i++)rh+='<div class="rk"><div><b>'+i+' '+R[i].n+'</b><small>'+R[i].s+'</small></div><div class="qr" data-qr="'+i+'" role="img" aria-label="QR-Code zur Rollenkarte '+i+'"></div></div>';
-  $('rollen').innerHTML=rh;
-  [].forEach.call(document.querySelectorAll('[data-qr]'),function(h){
-    try{var u=new URL('../rolle/?r='+h.getAttribute('data-qr'),location.href).href,q=qrcode(0,'M');q.addData(u);q.make();h.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});h.title=u}catch(e){h.textContent='QR nicht verfügbar'}
-  });
-  var rest=[],gr=0;
-  $('ziehe').onclick=function(){
-    if(!rest.length){rest=[1,2,3,4,5,6];gr=0}
-    var k=Math.floor(Math.random()*rest.length),r=rest.splice(k,1)[0];gr++;
-    $('zug').innerHTML='Gruppe '+gr+' zieht: <b>'+r+' '+R[r].n+'</b>'+(rest.length?'':' (letzte Rolle)');
-  };
-
-  /* 6 Phasenuhr */
-  var PH=[{n:'Eröffnung',m:6,t:'Jede Gruppe stellt ihre Position vor: 1 Minute. Die Umweltorganisation hält ihr Statement.'},
-          {n:'Verhandlung',m:10,t:'2 Botschafter gehen zu anderen Gruppen. 2 bleiben am Tisch. Die Präsidentschaft sammelt Kompromisse.'},
-          {n:'Abstimmung',m:5,t:'Jede Gruppe trägt ihre Stimmen auf der Handyseite ein und zeigt den Code. Oder Handzeichen. Ein Antrag gilt, wenn niemand Nein sagt. Trage das Ergebnis in Aufgabe 4 ein.'},
-          {n:'Nachbesprechung',m:3,t:'Wer hat sich durchgesetzt? Warum?'}];
-  var pi=0,rest_s=PH[0].m*60,ende=0,lauf=false,iv=null,ac=null;
-  var ph=$('phasen'),h='';PH.forEach(function(p,i){h+='<button type="button" class="ph" data-i="'+i+'"><b class="n">'+(i+1)+'</b><span><b>'+p.n+'</b></span><span>'+p.m+' Min.</span></button>'});ph.innerHTML=h;
-  function piep(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(function(t){var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=660;g.gain.value=.15;o.connect(g);g.connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.2)})}catch(e){}}
-  function zeit(){var s=Math.max(0,Math.ceil(rest_s)),d=$('digits');d.textContent=('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2);d.classList.toggle('rot',s===0&&lauf===false&&rest_s<=0)}
-  function zeichne(){[].forEach.call(ph.children,function(b,i){b.removeAttribute('aria-current');b.classList.toggle('fertig',i<pi);if(i===pi)b.setAttribute('aria-current','step')});$('phtext').textContent=PH[pi].t;$('go').textContent=lauf?'Pause':'Start';zeit()}
-  function stopp(){lauf=false;clearInterval(iv)}
-  function tick(){rest_s=(ende-Date.now())/1000;if(rest_s<=0){rest_s=0;stopp();piep()}zeichne()}
-  function phase(i){stopp();pi=Math.max(0,Math.min(PH.length-1,i));rest_s=PH[pi].m*60;zeichne()}
-  $('go').onclick=function(){if(lauf){stopp()}else{if(rest_s<=0)rest_s=PH[pi].m*60;ende=Date.now()+rest_s*1000;lauf=true;iv=setInterval(tick,250)}zeichne()};
-  $('next').onclick=function(){phase(pi+1)};$('reset').onclick=function(){phase(0)};
-  ph.addEventListener('click',function(e){var b=e.target.closest('.ph');if(b)phase(+b.getAttribute('data-i'))});
-  phase(0);
-
-  /* 7 Abstimmungstafel */
-  var G=['Europäische Union','Ölförderland','Inselstaat','Schwellenland'],SYM={'':'–',ja:'Ja',nein:'Nein',enth:'Enth.'},FOLGE=['','ja','nein','enth'];
-  var NS=[['Präsidentschaft','leitet · keine Stimme','p'],['Umweltorganisation','Beobachter · keine Stimme','u']],gesendet={};
-  var T={1:{v:'A',s:{}},2:{v:'A',s:{}}},TT={1:'Antrag 1: Kohle, Öl und Gas',2:'Antrag 2: Geld für Klimaschutz'};
-  function stimmen(a){var k=a+T[a].v;return T[a].s[k]=T[a].s[k]||['','','','']}
-  function tafel(){
-    var h='';[1,2].forEach(function(a){
-      h+='<div class="antrag"><h2>'+TT[a]+'</h2><div class="varianten">';
-      ['A','B','C'].forEach(function(v){h+='<button type="button" class="wahl" data-a="'+a+'" data-v="'+v+'" aria-pressed="'+(T[a].v===v)+'">Variante '+v+'</button>'});
-      h+='</div><div class="stimmen">';
-      var st=stimmen(a);G.forEach(function(g,i){h+='<button type="button" class="st" data-a="'+a+'" data-g="'+i+'" data-v="'+st[i]+'"><span>'+g+'</span><b>'+SYM[st[i]]+'</b></button>'});
-      var nein=[],leer=0;st.forEach(function(x,i){if(x==='nein')nein.push(G[i]);if(!x)leer++});
-      var c='',tx='Es fehlen noch '+leer+' Stimme'+(leer===1?'':'n')+'.';
-      if(nein.length){c='nein';tx='Nicht angenommen.<small>Nein von: '+nein.join(', ')+'. Ein Nein genügt.</small>'}
-      else if(!leer){c='ja';tx='Angenommen im Konsens.<small>Kein Nein.</small>'}
-      h+='<div class="nsk">Am Tisch, aber ohne Stimme:</div>'+NS.map(function(x){return '<div class="ns" aria-label="'+x[0]+', '+x[1]+'"><span>'+x[0]+'</span><small>'+x[1]+(x[2]&&gesendet[x[2]]?' · Code gelesen':'')+'</small></div>'}).join('');
-      h+='</div><div class="urteil '+c+'" aria-live="polite">'+tx+'</div></div>';
-    });$('tafel').innerHTML=h;
-  }
-  $('tafel').addEventListener('click',function(e){
-    var b=e.target.closest('button');if(!b)return;var a=b.getAttribute('data-a');
-    if(b.classList.contains('wahl')){T[a].v=b.getAttribute('data-v')}
-    else if(b.classList.contains('st')){var st=stimmen(a),i=+b.getAttribute('data-g');st[i]=FOLGE[(FOLGE.indexOf(st[i])+1)%FOLGE.length]}
-    tafel();
-  });tafel();
-
-
-  /* 7 Rückkanal: Ergebnis-QR der Gruppen einlesen (Kamera, jsQR). Nutzlast: {t:'cop31',r:1-4,a1:'jne',a2:'jne'} oder {t:'cop31',r:5,k:[Satz1,Satz2]} */
-  var strom=null,schl=null,cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true}),zuletzt={};
-  var VOTE={j:'ja',n:'nein',e:'enth'};
-  function jsqrLaden(fn){if(window.jsQR)return fn();var sc=document.createElement('script');sc.src='../../../../../assets/js/vendor/jsQR.js';sc.onload=fn;sc.onerror=function(){$('scanst').textContent='Der QR-Leser konnte nicht geladen werden.'};document.head.appendChild(sc)}
-  function annehmen(txt){var o;try{o=JSON.parse(txt)}catch(e){return null}
-    if(!o||o.t!=='cop31'||!(o.r>=1&&o.r<=6))return null;
-    if(o.r<=4){var ok=true;['a1','a2'].forEach(function(f){if(!/^[jne-]{3}$/.test(o[f]||''))ok=false});if(!ok)return null;
-      [1,2].forEach(function(a){['A','B','C'].forEach(function(v,i){var c=o['a'+a].charAt(i);T[a].s[a+v]=T[a].s[a+v]||['','','',''];T[a].s[a+v][o.r-1]=VOTE[c]||''})});
-      tafel();return 'Gruppe '+o.r+' ('+window.COP_ROLLEN[o.r].n+') eingelesen'}
-    if(o.r===5&&Array.isArray(o.k)){var t=o.k.slice(0,2).map(function(x){return String(x).slice(0,140)});
-      $('kompt').textContent='';t.forEach(function(x,i){if(x){var d=document.createElement('div');d.textContent='Antrag '+(i+1)+': '+x;$('kompt').appendChild(d)}});$('kompbtn').hidden=false;$('kompbtn').textContent='Kompromisse anzeigen';gesendet.p=1;tafel();return 'Kompromiss-Sätze der Präsidentschaft eingelesen (Knopf „Kompromisse anzeigen“)'}
-    return null}
-  function takt(){var v=$('scv');if(!v.videoWidth||!window.jsQR)return;cv.width=v.videoWidth;cv.height=v.videoHeight;cx.drawImage(v,0,0);
-    var id=cx.getImageData(0,0,cv.width,cv.height),c=window.jsQR(id.data,id.width,id.height,{inversionAttempts:'dontInvert'});
-    if(!c)return;var n=Date.now();if(zuletzt[c.data]&&n-zuletzt[c.data]<4000)return;var m=annehmen(c.data);if(m){zuletzt[c.data]=n;$('scanst').textContent=m}}
-  function stopp(){clearInterval(schl);if(strom){strom.getTracks().forEach(function(t){t.stop()});strom=null}$('scan').hidden=true;$('scanbtn').textContent='Ergebnisse einscannen'}
-  window.copStopp=stopp;
-  $('scanbtn').onclick=function(){
-    if(strom){stopp();return}
-    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('scanst').textContent='Kein Kamerazugriff (nur über die Portal-Adresse mit https). Tippe die Stimmen selbst ein.';return}
-    jsqrLaden(function(){navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false}).then(function(s){strom=s;var v=$('scv');v.srcObject=s;$('scan').hidden=false;v.play();$('scanbtn').textContent='Kamera stoppen';$('scanst').textContent='Gruppen zeigen den Ergebnis-Code vor der Kamera.';schl=setInterval(takt,300)},function(){$('scanst').textContent='Die Kamera wurde nicht freigegeben. Tippe die Stimmen selbst ein.'})})};
-  $('kompx').onclick=function(){$('komp').hidden=true};$('kompbtn').onclick=function(){$('komp').hidden=!$('komp').hidden};
-  addEventListener('pagehide',stopp);
-
-  /* 9 Kriterien-Check, 10 Selbsteinschätzung */
-  einzeln($('krit'),'.drei button');
-  function waage(){var n={j:0,t:0,n:0},f=0;[].forEach.call($('krit').querySelectorAll('[aria-pressed=true]'),function(b){n[b.getAttribute('data-w')]++;f++});
-    $('waage').innerHTML=f<3?'Tippe zu jedem Kriterium. Dann <b>begründe</b>, welches Kriterium für dich am meisten zählt.':'Ja '+n.j+' · Teils '+n.t+' · Nein '+n.n+'. Das ist kein Ergebnis, sondern Material für dein Urteil. <b>Begründe</b>, welches Kriterium für dich am meisten zählt.'}
-  $('krit').addEventListener('gewaehlt',waage);
-  einzeln($('selbst'),'.drei button');
-})();
-</script>
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../assets/garden/praes.js" defer></script>
 <script type="application/json" id="lp-spiel-daten">
 {
  "geprueft": true,
@@ -388,7 +141,10 @@
  "spiele": ["memory", "quiz", "zuordnen"]
 }
 </script>
-<script src="../../../../../assets/js/impulsfilm.js" defer></script>
-<script src="../../../../../assets/js/praesentation.js" defer></script>
+<script src="../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../assets/garden/praes-extra.js" defer></script>
+<script src="../assets/rollen.js" defer></script>
+<script src="../assets/praesentation.js" defer></script>
+<script src="../../../../../assets/garden/praes-ueben.js" defer></script>
 </body>
 </html>

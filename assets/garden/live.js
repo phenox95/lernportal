@@ -464,7 +464,7 @@
      projects.json. Die Begriffe der Stunde holt die Seite erst, wenn die Stunde geöffnet wird. */
   var STUNDE = ["Materialseite", "Interaktive Präsentation", "Präsentation"];
   var FACHK = { "Biologie": ["b", "bio"], "Geografie": ["g", "geo"] };
-  var ART = { "Präsentation": "Präsentation", "Arbeitsblatt": "Arbeitsblatt (PDF)", "Übung": "Übung", "Spiel": "Spiel", "Hilfe": "Hilfe",
+  var ART = { "Präsentation": "Präsentation", "Arbeitsblatt": "Arbeitsblatt (PDF)", "Übung": "Übung", "Lernweg": "Allein lernen", "Spiel": "Spiel", "Hilfe": "Hilfe",
     "Lernmodul": "Lernmodul", "Simulation": "Simulation", "Interaktive Übung": "Übung", "Interaktive Anwendung": "Übung", "Arbeitsblatt (Seite)": "Arbeitsblatt" };
   /* Stunden aus projects.json: welche, in welcher Reihenfolge, mit Kennung (b9-gesundheit-allergie) */
   function stundenOrdnen(proj, felder) {
