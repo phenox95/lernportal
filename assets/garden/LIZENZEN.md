@@ -186,6 +186,12 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 - `meerechse.webp`: Foto Rob Foster, CC BY 4.0, https://www.inaturalist.org/observations/198861828
 - `europa-relief.webp`: eigene Karte (`tools/weltkarte-relief.py`, Zoom 5, Ausschnitt -14,64,45,35, danach in der Breite auf 1280 x 983 gestaucht). Quellen wie `weltkarte-relief.jpg`.
 
+## Energiebilanz (`werkzeuge/energiebilanz/daten.js`, 25.12.2026)
+
+- CO₂ 1750 bis 2025: Indicators of Global Climate Change (Forster u. a.), github.com/ClimateIndicator/forcing-timeseries, MIT-Lizenz. 2025 vorläufig.
+- Temperatur 1850 bis 2025: NOAA GlobalTemp, gemeinfrei, über github.com/datasets/global-temp. Rechenweg `tools/energie-modell/daten.py`.
+- Landschaft: wie bisher `bilder/kueste/klima*`, eigenes Blender-Bild mit Poly Haven (CC0).
+
 ## Klimadiagramm (`werkzeuge/klimadiagramm/bilder/`, 25.12.2026)
 
 - `welt-01.webp` bis `welt-12.webp`: NASA Blue Marble Next Generation 2004, ein Bild je Monat, gemeinfrei (NASA Earth Observatory, Reto Stöckli). Verkleinert und leicht aufgehellt mit `tools/klimadiagramm-karten.py`.

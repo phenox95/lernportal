@@ -525,7 +525,7 @@ Alle unter `labor/`, im Browser getestet (Kamera, Standort, Sensoren und Spracha
 | Prototyp | Themenfeld | Anmerkung |
 |---|---|---|
 | `mikroskop/` | Bio 3.1 | Foto laden, zwei Punkte kalibrieren, messen. Rechenweg getestet (200 Pixel gleich 100 µm gibt 150 µm bei 300 Pixeln) |
-| `energiebilanz/` | Geo 3.6 | Ein-Schicht-Modell, Ausgangslage etwa 15 °C. Werte (Albedo 0,30, Rückhalt 0,78) sind gerundete Näherungen |
+| `energiebilanz/` | Geo 3.6 | Rechnet Jahr für Jahr, Ausgangslage 13,7 °C bei 280 ppm CO₂. Rechenweg in `tools/energie-modell/README.md` |
 | `kompass/` | Geo allgemein | `deviceorientation`, iPhone mit Freigabe, Regler als Rückfall |
 | `massstab/` | Geo allgemein | Maßstabsrechnung und Strecke per Standort (nur lokal, nur nach Antippen) |
 | `schatten/` | Geo, Bio | Sonnenhöhe, Azimut, Schattenlänge, Näherung etwa 1 Grad. Mittagshöhe stimmt mit 90 minus Breite plus Deklination überein |
