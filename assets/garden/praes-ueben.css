@@ -12,8 +12,9 @@
 .ub-ziel.falsch::after { content: "✗"; background: var(--color-reiz); }
 .ub-karte.richtig::before { content: "✓ "; font-weight: 700; color: var(--color-accent); }
 .ub-karte.falsch::before { content: "✗ "; font-weight: 700; color: var(--color-reiz); }
-.ub-knoepfe { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin: 10px 0 0; }
+.ub-knoepfe { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: 10px 0 0; }
 .ub-knoepfe .knopf { font-size: 21px; margin: 0 20px 0 0; }
+.ub-knoepfe .ub-stand { min-width: 110px; }
 .ub-stand { display: block; margin: 0; font-size: 20px; line-height: 1.3; font-weight: 700; color: var(--color-ink); min-height: 26px; }
 .ub-stand.richtig { color: var(--color-accent); }
 .ub-stand.falsch { color: var(--color-reiz); }
@@ -147,6 +148,14 @@ html.lp-lesen .ub-buch-flaeche { position: static; padding: 14px 0; }
 .re-balken::after { content: ""; position: absolute; left: 50%; top: -6px; bottom: -6px; width: 3px; margin-left: -1px; background: var(--color-ink); }
 .re-balken i { position: absolute; left: 50%; top: 0; bottom: 0; width: 0; background: #1F6A19; -webkit-transition: width .4s, left .4s; transition: width .4s, left .4s; }
 .re-balken i.minus { background: var(--color-reiz); }
+/* Zwei Bilder mit Regler (früher und heute) */
+.ub-schieber { position: relative; overflow: hidden; }
+.ub-schieber > img { display: block; width: 100%; height: auto; }
+.ub-oben { position: absolute; left: 0; top: 0; bottom: 0; overflow: hidden; }
+.pr-folie .ub-oben img { position: absolute; left: 0; top: 0; max-width: none; height: 100%; }
+.ub-kante { position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: #fff; }
+.ub-schieber b { position: absolute; top: 10px; padding: 2px 12px; background: rgba(7, 35, 17, .8); color: #fff; font-size: 22px; }
+html.lp-lesen-schmal .pr-folie .ub-oben img { max-width: none !important; height: 100% !important; }
 /* Leseansicht am Handy: Lücken bleiben sichtbar, Knopfreihen brechen um, kleine Raster und Tabellen behalten ihre Spalten */
 html.lp-lesen-schmal .pr-folie .ub-luecke[contenteditable] { min-width: 120px !important; }
 html.lp-lesen-schmal .pr-folie .ub-knoepfe { -webkit-flex-wrap: wrap; flex-wrap: wrap; }
@@ -159,3 +168,97 @@ html.lp-lesen-schmal .pr-folie .ub-raster-2.ub-raster-2.ub-raster-2 { grid-templ
 html.lp-lesen-schmal .pr-folie .re-zeile input { width: 62px; padding: 0 6px; font-size: 18px; }
 html.lp-lesen-schmal .pr-folie .re-wert { font-size: 17px; }
 html.lp-lesen-schmal .pr-folie [data-rechner] th:last-child, html.lp-lesen-schmal .pr-folie [data-rechner] td:last-child { display: none; }
+.ub-lupe { position: relative; overflow: hidden; background: #fff; }
+.ub-lupe img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ub-lupe img + img { position: absolute; left: 0; top: 0; }
+.ub-lupe-text { margin: 6px 0 0; font-size: 20px; font-weight: 700; }
+/* Tabelle mit ja und nein je Feld (janein) */
+.ub-jz { display: grid; -webkit-align-items: center; align-items: center; border-bottom: 2px solid var(--color-rule); font-size: 22px; }
+.ub-jz.kopf { font-weight: 700; font-size: 20px; }
+.ub-jz .ub-aussage { display: block; padding: 5px 0; border: 0; white-space: nowrap; }
+.ub-jz .ub-aussage button { min-width: 66px; min-height: 44px; margin: 0 6px 0 0; border: 2px solid var(--color-ink); border-radius: 0; background: var(--color-paper); font: inherit; font-size: 20px; color: var(--color-ink); cursor: pointer; }
+.ub-jz .ub-aussage button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
+.ub-jz .ub-aussage.richtig::after { content: "✓"; font-weight: 700; color: #1F6A19; }
+.ub-jz .ub-aussage.falsch::after { content: "✗"; font-weight: 700; color: var(--color-reiz); }
+html.lp-lesen-schmal .pr-folie .ub-jz.ub-jz.ub-jz { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; font-size: 17px; }
+html.lp-lesen-schmal .pr-folie .ub-jz .ub-aussage button { min-width: 44px; font-size: 17px; }
+
+/* Reiter auf dunklen Folien */
+.pr-dunkel .ub-reiter { border-bottom-color: #fff; }
+.pr-dunkel .ub-reiter button { color: #fff; }
+.pr-dunkel .ub-reiter button[aria-selected="true"] { background: #fff; color: #072311; }
+
+/* Aufgeklappte Lösung auf dunklen Folien */
+.pr-dunkel .pr-loesung p { color: #072311; }
+
+/* Handy: lange Wörter in Tabellen und Bildzeilen trennen */
+html.lp-lesen-schmal .pr-folie .ub-voll th, html.lp-lesen-schmal .pr-folie .ub-voll td { -webkit-hyphens: auto; hyphens: auto; }
+html.lp-lesen-schmal .pr-folie .ub-voll th { font-size: 15px !important; }
+html.lp-lesen-schmal .pr-folie .ub-raster-3 .ze-foto p { padding-left: 4px; padding-right: 4px; font-size: 14px !important; -webkit-hyphens: auto; hyphens: auto; }
+html.lp-lesen-schmal .pr-folie .ub-lupe img { height: 100% !important; }
+/* Handy: Kopfzeile bricht als Ganzes um, „5 Min.“ bleibt zusammen */
+html.lp-lesen-schmal .pr-folie .pr-phase.pr-phase { -webkit-flex-direction: row !important; flex-direction: row !important; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-items: baseline !important; align-items: baseline !important; }
+html.lp-lesen-schmal .pr-folie .pr-phase .pr-zeit { width: auto !important; white-space: nowrap; }
+
+/* Mikroskop-Trainer */
+.mk { display: grid; grid-template-columns: 500px minmax(0, 1fr); grid-gap: 40px; }
+.mk-sicht { position: relative; width: 500px; height: 500px; border: 14px solid #0c0f0d; border-radius: 50%; overflow: hidden; background: #0c0f0d; box-sizing: border-box; -webkit-transform: translateZ(0); transform: translateZ(0); }
+.mk-sicht img { position: absolute; left: -10px; top: -10px; width: 492px; max-width: none; height: 492px; opacity: 0; }
+.mk-sicht img.an { opacity: 1; }
+.mk-sicht::after { content: ""; position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-radius: 50%; box-shadow: inset 0 0 46px rgba(0, 0, 0, .38); }
+.mk-name { margin: 18px 0 8px; font-size: 20px; font-weight: 700; }
+.mk-objektive { display: -webkit-flex; display: flex; }
+.mk-objektive button { min-width: 92px; min-height: 52px; margin-right: 12px; border: 2px solid var(--color-ink); border-radius: 0; background: var(--color-paper); font: inherit; font-size: 24px; font-weight: 700; color: var(--color-ink); cursor: pointer; }
+.mk-objektive button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
+.mk-werte { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 24px; margin: 20px 0 10px; }
+.mk-werte p { margin: 0; padding-top: 8px; border-top: 2px solid var(--color-ink); font-size: 18px; }
+.mk-werte b { display: block; font-size: 32px; line-height: 1.25; }
+.mk .ub-stand { display: block; min-height: 56px; margin: 0; }
+html.lp-lesen-schmal .pr-folie .mk-sicht.mk-sicht { width: 300px !important; height: 300px !important; margin: 0 auto; }
+html.lp-lesen-schmal .pr-folie .mk-sicht img { width: 292px !important; height: 292px !important; }
+html.lp-lesen-schmal .pr-folie .mk-objektive button { min-width: 0; -webkit-flex: 1; flex: 1; }
+
+/* Reihenfolge antippen */
+.ub-folge { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: 12px 18px; margin: 12px 0; }
+.ub-schritt { position: relative; display: block; min-height: 74px; padding: 10px 14px 10px 68px; border: 2px solid var(--color-ink); border-radius: 0; background: var(--color-druck-papier); font: inherit; font-size: 20px; line-height: 1.3; text-align: left; color: var(--color-ink); cursor: pointer; }
+.ub-platz { position: absolute; left: 12px; top: 12px; width: 42px; height: 42px; box-sizing: border-box; border: 2px dashed var(--color-rule-2); border-radius: 50%; background: #fff; font-size: 24px; font-weight: 700; line-height: 38px; text-align: center; }
+.ub-schritt[aria-pressed="true"] .ub-platz { border: 0; background: var(--color-ink); color: #fff; line-height: 42px; }
+.ub-schritt.richtig { border-color: var(--color-accent); }
+.ub-schritt.falsch { border-color: var(--color-reiz); }
+.ub-schritt.richtig::after, .ub-schritt.falsch::after { position: absolute; right: -10px; top: -12px; width: 28px; height: 28px; border-radius: 50%; color: #fff; font-size: 18px; font-weight: 700; line-height: 28px; text-align: center; }
+.ub-schritt.richtig::after { content: "✓"; background: var(--color-accent); }
+.ub-schritt.falsch::after { content: "✗"; background: var(--color-reiz); }
+
+/* Matrix mit Summe */
+.ub-matrix { width: 100%; border-collapse: collapse; font-size: 20px; }
+.ub-matrix th { padding: 4px 6px; border-bottom: 2px solid var(--color-ink); font-size: 18px; text-align: center; }
+.ub-matrix td { padding: 3px 6px; border-bottom: 1px solid var(--color-rule-2); text-align: center; }
+.ub-matrix th:first-child, .ub-matrix td:first-child { text-align: left; font-weight: 700; white-space: nowrap; }
+.ub-matrix td img { display: inline-block; width: 62px; height: 42px; margin-right: 12px; object-fit: cover; vertical-align: middle; }
+.ub-mx { width: 84px; height: 40px; border: 2px solid var(--color-rule-2); border-radius: 0; background: #fff; font: 700 24px/1 Andika, sans-serif; color: var(--color-ink); cursor: pointer; }
+.ub-mx[aria-pressed="true"] { border-color: var(--color-ink); background: var(--color-ink); color: #fff; }
+.ub-mx[aria-pressed="true"]::before { content: "✓"; }
+.ub-matrix .ub-summe { font-size: 24px; font-weight: 700; }
+html.lp-lesen-schmal .pr-folie .ub-matrix th { height: 104px; padding: 2px 0; font-size: 14px !important; vertical-align: bottom; }
+html.lp-lesen-schmal .pr-folie .ub-matrix th + th { -webkit-writing-mode: vertical-rl; writing-mode: vertical-rl; text-align: right; }
+html.lp-lesen-schmal .pr-folie .ub-matrix td { padding: 3px 1px; font-size: 13px !important; }
+html.lp-lesen-schmal .pr-folie .ub-matrix td img { display: none; }
+html.lp-lesen-schmal .pr-folie .ub-mx.ub-mx { width: 40px !important; min-width: 0; height: 40px; padding: 0; }
+
+/* Zell-Entdecker */
+.en-bild { display: none; }
+.en-bild.an { display: block; }
+.en-bild svg { display: block; width: 100%; height: auto; }
+.en-bild [data-n] { cursor: pointer; }
+.en-bild [data-n] circle { fill: #fff; stroke: #1b241d; stroke-width: 5; }
+.en-bild [data-n] text { font: 700 40px Andika, sans-serif; text-anchor: middle; fill: #1b241d; }
+.en-bild [data-n].gesehen circle { fill: #CDE8C5; }
+.en-bild [data-n].an circle { fill: #1b241d; }
+.en-bild [data-n].an text { fill: #fff; }
+.en-name { margin: 0 0 6px; font-size: 32px; font-weight: 700; }
+.en-text { min-height: 126px; margin: 0; font-size: 23px; line-height: 1.38; }
+.en-zahl { margin: 14px 0; padding-top: 10px; border-top: 2px solid var(--color-ink); font-size: 20px; font-weight: 700; }
+
+/* Menschenkette */
+.ke-svg { display: block; width: 100%; height: auto; }
+.pr-dunkel .ke-svg { background: rgba(255, 255, 255, .06); }
