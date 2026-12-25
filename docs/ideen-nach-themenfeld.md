@@ -20,7 +20,7 @@ Stand: 17.11.2026. Dies ist die Sortierung des Ideenkatalogs ([ideen-native-nutz
 | **Bio 3.5** Gesundheit | ja (Klasse 9) | Ergebnis-QR ✅ | RKI 🟡, UBA 🟢 | Modell gegen Daten 💡 |
 | **Bio 3.6** Nervensystem | ja (Klasse 9) | – | – | Reaktionstest, Hörbereich 💡 |
 | **Bio 3.7** Genetik | ja (Klasse 10) | – | – | Kreuzungsquadrat 💡 |
-| **Bio 3.8** Evolution | nein | – | PhET 🟡 🔗 | Modell-Aufgabe 💡 |
+| **Bio 3.8** Evolution | ja (Klasse 10, Stunde 1) | – | PhET 🟡 🔗 | Modell-Aufgabe 💡 |
 | **Geo 3.1** Risikoräume | ja (Klasse 7) | Karte ohne Karte ✅, Seismograf 🧪 | USGS 🟢, Natural Earth 🟢, Plattengrenzen 🟢, EONET 🟡 | echte Erdbebendaten holen |
 | **Geo 3.2** Migration | nein | Länder-Quiz ✅ | UNHCR 🟡, Weltbank 🟡, OWID 🟡 | sensibles Thema, Daten fehlen |
 | **Geo 3.3** Vielfalt der Erde | nein | Länder-Quiz ✅ | DWD 🟢, Natural Earth 🟢 | **starke Passung, nichts da** |
@@ -126,7 +126,7 @@ Im Portal liegt `biologie/klasse-10/genetik/`. Umfang nicht geprüft.
 | **Räuber und Beute** | Vorübung zum Modelldenken (Wechselwirkung, Verzögerung) | ✅ | – |
 | **Kreuzungsquadrat** | Brücke zur Genetik | 💡 | S |
 
-Im Portal liegt noch nichts. Hier könnte man schnell etwas bauen, weil PhET als Link reicht.
+Im Portal seit 25.12.2026: Stunde 1 „Die Elefanten von Gorongosa“ (Selektion).
 
 ## Geografie
 

@@ -3723,5 +3723,29 @@
     "subject": "Biologie",
     "grade": "Klasse 9/10",
     "datum": "2026-12-24"
+  },
+  {
+    "title": "Evolution – Stunde 1: Die Elefanten von Gorongosa",
+    "description": "1972 hatten 19 von 100 Elefantenkühen im Gorongosa-Nationalpark (Mosambik) keine Stoßzähne, im Jahr 2000 waren es 51 von 100. Die SuS entwickeln daraus ihre Frage, stellen Vermutungen auf, erklären die Veränderung mit Variabilität, Selektion und Vererbung und beurteilen, ob sich Tiere mit Absicht anpassen. Arbeitsblatt in zwei Fassungen. Stichwörter: Evolution, Selektion, natürliche Auslese, Mutation, Angepasstheit, Wilderei, Elfenbein.",
+    "type": "Materialseite",
+    "path": "biologie/klasse-10/evolution/elefanten/",
+    "subject": "Biologie",
+    "grade": "Klasse 10",
+    "themenfeld": "3.8",
+    "reihe": "Evolution",
+    "folge": 1,
+    "dauer": "45 Min.",
+    "niveau": "E–H",
+    "datum": "2026-12-25",
+    "sichtbar": true,
+    "bne": [15],
+    "dateien": [
+      { "titel": "Präsentation zur Stunde", "pfad": "biologie/klasse-10/evolution/elefanten/praesentation/", "art": "Präsentation" },
+      { "titel": "Arbeitsblatt: Die Elefanten von Gorongosa", "pfad": "biologie/klasse-10/evolution/elefanten/arbeitsblatt-elefanten-basis.pdf", "art": "Arbeitsblatt", "stufe": 1 },
+      { "titel": "Arbeitsblatt: Die Elefanten von Gorongosa", "pfad": "biologie/klasse-10/evolution/elefanten/arbeitsblatt-elefanten.pdf", "art": "Arbeitsblatt", "stufe": 2 }
+    ],
+    "verweise": [
+      { "pfad": "biologie/klasse-10/genetik/hundezuchtverein/mutagene/", "grund": "Die Do Now wiederholt Mutationen aus der Reihe Genetik." }
+    ]
   }
 ]
