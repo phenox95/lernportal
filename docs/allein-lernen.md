@@ -1,16 +1,28 @@
 # „Allein lernen“: Lernwege für zu Hause
 
-Eine Seite je Stunde, die ohne Lehrkraft funktioniert. Dauer etwa 15 Minuten. Muster: `biologie/klasse-9/nervensystem/reiz-reaktion/allein/`.
+Eine Seite je Stunde, die ohne Lehrkraft funktioniert. Dauer 15 bis 20 Minuten. Muster: `biologie/klasse-9/nervensystem/reiz-reaktion/allein/`.
 
 ## Aufbau
 | Schritt | Aufgabe | Regel |
 |---|---|---|
 | Rätsel | Anlass zum Selbermachen, danach eine Vermutung | Die Vermutung wird nie als richtig oder falsch bewertet. Sie taucht in Schritt 3 wieder auf |
 | Ansehen | Bilder, Film oder Modell in kleinen Stationen | Ein Gedanke je Station, vorhandene Bilder der Stunde nutzen |
-| Üben | drei Aufgaben ●○○, ●●○, ●●● | Operator zuerst. Hilfe in Stufen: Tipp, Satzanfang oder Ansatz, Lösung |
+| Üben | drei bis vier Aufgaben von ●○○ bis ●●● | Operator zuerst. Hilfe in Stufen: Tipp, Satzanfang oder Ansatz, Lösung |
 | Testen | fünf Fragen, dann ein Auftrag für zu Hause | Jede falsche Antwort hat eine eigene Erklärung. Ergebnis als „Das kannst du schon“, keine Punkte, keine Noten |
 
 Der Auftrag für zu Hause liefert etwas, das im Unterricht gebraucht wird, zum Beispiel für die Do Now.
+
+## Anspruch wächst mit der Klasse
+Die Sprache bleibt einfach, der Denkschritt wird schwerer. Der Einstieg ist in jeder Klasse für alle lösbar.
+
+| Klasse | Niveau (grob) | ●●●-Aufgabe |
+|---|---|---|
+| 7 | D bis E | Zusammenhang in mehreren Schritten erklären, ein Material |
+| 8 | E, teils F | zwei Materialien verbinden, auf einen neuen Fall übertragen |
+| 9 | F, teils G | Daten prüfen, Für und Wider abwägen, Urteil begründen |
+| 10 | F bis G | mehrere Materialien, eigene Kriterien, eigene Lösung begründen |
+
+Beispiel Klasse 9: Aufgabe 4 der Musterstunde (Startregel im Sprint, echter Fall mit widersprüchlichen Daten).
 
 ## Technik
 - `assets/garden/allein.css` und `allein.js`. Fachinhalte stehen nur im HTML. Die Seite trägt `main[data-allein="kennung"][data-titel][data-pfad]`.
