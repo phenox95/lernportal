@@ -9,13 +9,19 @@ Zuckerketten in der Spalte, PDBe, frei nutzbar). Geholt über
 
 - alle Atome des Eiweißes (Kette A) mit Element, dazu Kalzium und Chlorid,
 - die drei Reste des aktiven Zentrums (Asp197, Glu233, Asp300),
-- die gemessene Zuckerkette in der Spalte (Kette D, drei Traubenzucker-Ringe).
+- die Zuckerringe, die wirklich in der Spalte liegen: Der Hemmstoff Acarviostatin
+  belegt die Plätze +2 und +1 (Kette C, Ringe 2 und 3), −1 (ACI 503), −2 und −3
+  (Kette B, Ringe 1 und 2). Geschnitten wird zwischen −1 und +1.
 
-Die **Stärkekette** entsteht daraus: Die Drehung und Verschiebung von Ring 1 auf
-Ring 2 wird mit einem Kabsch-Fit über die gleichnamigen Atome bestimmt
-(Abstand der Ringmitten 5,1 Å) und elfmal wiederholt. Die Schraubenform der
-Stärke kommt dabei von selbst heraus, die Ringe 4 bis 12 liegen frei vor der
-Spalte und stoßen nirgends in das Eiweiß (geprüft mit einem KD-Baum).
+Achtung: Die Zuckerketten D und E kleben **außen** am Enzym, mehr als 20 Å vom
+aktiven Zentrum entfernt. Eine erste Fassung des Films hat Kette D benutzt und die
+Stärke deshalb an der falschen Stelle geschnitten.
+
+Die **Stärkekette** (14 Ringe) entsteht so: An jeden der fünf Plätze kommt ein
+gemessener Traubenzucker-Ring, deckungsgleich auf den dort gemessenen Ring gelegt
+(Abweichung höchstens 0,3 Å). Nach außen wird mit gemessenen Schritten von Ring zu
+Ring verlängert, leicht verdreht. Gesucht wird ein Weg, der dem Eiweiß nie näher als
+3 Å kommt. Je Schnitt werden zwei Ringe frei, das ist Malzzucker.
 
 Das **entfaltete Enzym** für die Hitze ist ein Zufallsweg: Die C-Alpha-Atome
 werden auf eine Kette mit 3,8 Å Abstand gelegt, die Seitenketten bleiben relativ
@@ -30,10 +36,10 @@ dazu kommt ein Zittern, das mit der Hitze wächst.
     PYTHONPATH=. python3 namen.py > namen.html
 
 Das Eiweiß bekommt eine ruhige Farbe, damit die orange Zuckerkette und das
-aktive Zentrum zu sehen sind. Abgeschnittene Stücke werden heller.
+aktive Zentrum (rosa) zu sehen sind. Abgeschnittene Stücke werden heller.
 
 ## Rechnung auf der Seite (werkzeuge/enzyme/enzyme.js)
-    Tempo = Grundtempo · f(Temperatur) · f(pH) · Anteil heiler Enzyme
+    Tempo = Grundtempo · f(Temperatur) · f(pH) · f(Hitze) · Anteil heiler Enzyme
 - `f(Temperatur)`: RGT-Regel, je 10 Grad doppelt so schnell.
 - `f(pH)`: Glockenkurve um den besten pH-Wert des Enzyms.
 - Über der Grenztemperatur (Amylase und Pepsin 50 bzw. 52 Grad, Protease aus dem

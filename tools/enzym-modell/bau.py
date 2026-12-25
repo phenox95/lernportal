@@ -52,14 +52,18 @@ eiw = np.array(eiw, 'f4'); ion = np.array(ion, 'f4'); zuck = np.array(zuck, 'f4'
 mitte = eiw.mean(0)
 print('Eiweiss', eiw.shape, 'Ionen', ion.shape, 'Zucker', zuck.shape, 'aktives Zentrum', len(aktiv))
 
-# --- Zuckerkette: laengste gemessene Kette heraussuchen und verlaengern
-ketten = {}
-for i, (k, n) in enumerate(zuck_nr): ketten.setdefault(k, []).append(i)
-best = max(ketten.values(), key=len)
-ring = {}
-for i in best: ring.setdefault(zuck_nr[i][1], []).append(i)
-nummern = sorted(ring)
-print('laengste Zuckerkette:', zuck_nr[best[0]][0], nummern)
+# --- Zuckerkette: die sechs Ringe, die wirklich im aktiven Zentrum liegen.
+# 3OLD enthaelt den Hemmstoff Acarviostatin. Er liegt wie eine Staerkekette in der
+# Spalte: Kette B (Ringe 2, 1), dann ACI 503 und G6D (Kette C, Ring 3), dann Kette C
+# (Ringe 2, 1). Geschnitten wird zwischen ACI und G6D. Die Zuckerketten D und E kleben
+# aussen am Enzym, ueber 20 Angstrom weit weg, und werden hier NICHT benutzt.
+teile = {}
+for t in Z:
+    if f(t, 'type_symbol') == 'H': continue
+    s = (f(t, 'auth_asym_id'), int(f(t, 'auth_seq_id')), f(t, 'label_comp_id'))
+    if s[2] in ('GLC', 'G6D', 'ACI'): teile.setdefault(s, {})[f(t, 'label_atom_id')] = ort(t)
+PLATZ = [('C', 2, 'GLC'), ('C', 3, 'G6D'), ('A', 503, 'ACI'), ('B', 1, 'GLC'), ('B', 2, 'GLC')]
+#         Platz +2         +1                -1 (hier Schnitt)  -2              -3
 
 def passe(A, B):
     """Drehung und Verschiebung, die A auf B legt (Kabsch)"""
@@ -69,25 +73,57 @@ def passe(A, B):
     R = Vt.T @ D @ U.T
     return R, B.mean(0) - R @ A.mean(0)
 
-def ringatome(n):
-    d = {zuck_na[i]: zuck[i] for i in ring[n]}
-    return d
-d0, d1 = ringatome(nummern[0]), ringatome(nummern[1])
-gem = [k for k in d0 if k in d1]                # gleiche Atome in beiden Ringen
-print('gleiche Atome je Ring:', len(gem), sorted(gem))
-R, v = passe(np.array([d0[k] for k in gem], 'f8'), np.array([d1[k] for k in gem], 'f8'))
-print('Abstand der Ringmitten:', round(float(np.linalg.norm(
-    np.array(list(d1.values())).mean(0) - np.array(list(d0.values())).mean(0))), 2), 'Angstrom')
-
-kette, kette_el = [], []
-na0 = [zuck_na[i] for i in ring[nummern[0]]]
-EIN = np.array([zuck[i] for i in ring[nummern[0]]], 'f8')
-EL = [zuck_el[i] for i in ring[nummern[0]]]
-X = EIN.copy()
-for g in range(12):                             # 12 Ringe: die Staerke liegt als Schraube vor der Spalte
-    kette.append(X.copy()); kette_el.append(list(EL))
-    X = (R @ X.T).T + v
-kette = np.array(kette, 'f4')
+# An jeden Platz kommt ein gemessener Traubenzucker-Ring (Kette B, Ring 1),
+# deckungsgleich auf den dort gemessenen Ring gelegt.
+vor = teile[('B', 1, 'GLC')]; na = list(vor); EIN = np.array([vor[n] for n in na], 'f8')
+EL = [n[0] for n in na]; RI = ['C1', 'C2', 'C3', 'C4', 'C5', 'O5']
+kette = []
+for s in PLATZ:
+    d = teile[s]; ziel = [d[n if n in d else 'C7'] for n in RI]        # ACI hat C7 statt O5
+    R, v = passe(np.array([vor[n] for n in RI], 'f8'), np.array(ziel, 'f8'))
+    X = (R @ EIN.T).T + v
+    print(s, 'Abweichung %.2f A' % np.sqrt(((np.array([X[na.index(n)] for n in RI]) - ziel) ** 2).sum(1).mean()))
+    kette.append(X)
+# Ab hier nach aussen verlaengern. Jeder Schritt von Ring zu Ring ist ein gemessener
+# (alle benachbarten Traubenzucker-Paare in 3OLD), leicht verdreht. Gesucht wird der Weg,
+# der dem Eiweiss und sich selbst nicht zu nahe kommt und aus der Spalte herausfuehrt.
+from scipy.spatial import cKDTree
+baum = cKDTree(eiw); RN = [na.index(n) for n in RI]
+def auf(d):
+    R, v = passe(np.array([vor[n] for n in RI], 'f8'), np.array([d[n] for n in RI], 'f8')); return (R @ EIN.T).T + v
+paare = [(('B', 1), ('B', 2)), (('C', 2), ('C', 1)), (('D', 1), ('D', 2)), (('D', 2), ('D', 3)), (('E', 2), ('E', 3))]
+schritte = []
+for p, q in paare:
+    A, B = auf(teile[p + ('GLC',)]), auf(teile[q + ('GLC',)])
+    if np.linalg.norm(A[na.index('O4')] - B[na.index('C1')]) > np.linalg.norm(A[na.index('C1')] - B[na.index('O4')]): A, B = B, A
+    # jetzt haengt B mit C1 an O4 von A: Richtung vom Schnitt weg
+    schritte.append(passe(A, B)[0:2] + (A, B))
+def weiter(X, A, B, w):
+    """Ring B so an X haengen wie an A, dazu eine Drehung w um das Sauerstoff-Atom O4"""
+    R, v = passe(A, X); Y = (R @ B.T).T + v; o = X[na.index('O4')]
+    c = np.linalg.norm(w)
+    if c > 1e-6:
+        k = w / c; Kx = np.array([[0, -k[2], k[1]], [k[2], 0, -k[0]], [-k[1], k[0], 0]])
+        Y = (np.eye(3) + math.sin(c) * Kx + (1 - math.cos(c)) * Kx @ Kx) @ (Y - o).T; Y = Y.T + o
+    return Y
+import math
+rg0 = np.random.default_rng(3); strahl = [(0., kette)]; ab0 = mitte.astype('f8')
+for g in range(9):
+    kand = []
+    for wert, K0 in strahl:
+        for _, _, A, B in schritte:
+            for _w in range(24):
+                Y = weiter(K0[-1], A, B, rg0.normal(0, .22, 3)); d = baum.query(Y)[0].min()
+                if d < 3.0: continue
+                alt = np.concatenate(K0[:-1])
+                if np.linalg.norm(alt[:, None] - Y[None], axis=2).min() < 3.3: continue
+                weg0 = np.linalg.norm(Y.mean(0) - ab0)
+                kand.append((wert + min(d, 6) * .3 + (weg0 * .12 if g < 5 else 0), K0 + [Y]))
+    kand.sort(key=lambda q: -q[0]); strahl = kand[:40]
+    print('Ring', len(strahl[0][1]), 'naechstes Eiweissatom %.1f A' % baum.query(strahl[0][1][-1])[0].min())
+kette = strahl[0][1]
+kette = np.array(kette, 'f4'); kette_el = [EL] * len(kette)
+print('Abstaende der Ringmitten', np.linalg.norm(np.diff(kette.mean(1), axis=0), axis=1).round(1))
 print('Staerkekette', kette.shape)
 
 # --- entfaltetes Eiweiss: Kette als Zufallsweg, Seitenketten bleiben am Rueckgrat

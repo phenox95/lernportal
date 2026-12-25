@@ -19,7 +19,9 @@
   function fT(t) { return Math.pow(2, (t - 37) / 10); }              /* RGT-Regel: je 10 Grad doppelt so schnell */
   function fP(p) { var e = ENZ[art]; var d = (p - e.popt) / e.pbr; return Math.exp(-d * d); }
   function kaputt(t) { var e = ENZ[art]; return t <= e.grenz ? 0 : Math.min(1, (t - e.grenz) / 9) * 1.6; }
-  function tempo() { return 15 * ENZ[art].tempo * fT(T) * fP(pH) * heil; }
+  function fH(t) { var g0 = ENZ[art].grenz; return t <= g0 ? 1 : Math.max(0, 1 - (t - g0) / 8); }   /* bei Hitze passt die Form nicht mehr */
+  function tempoBei(t) { return 15 * ENZ[art].tempo * fT(t) * fP(pH) * fH(t); }
+  function tempo() { return tempoBei(T) * heil; }
 
   function schritt(dt) {                                   /* dt in Minuten */
     var k = kaputt(T); if (k > 0) heil = Math.max(0, heil - k * dt * .5);
@@ -32,8 +34,7 @@
   function kurve() {                                       /* Tempo über der Temperatur, bei diesem pH */
     var P = [], t;
     for (t = 0; t <= 80; t += 1) {
-      var h = t <= ENZ[art].grenz ? 1 : Math.max(0, 1 - (t - ENZ[art].grenz) / 8);
-      P.push([t, 15 * ENZ[art].tempo * fT(t) * fP(pH) * h]);
+      P.push([t, tempoBei(t)]);
     }
     return P;
   }
@@ -56,7 +57,7 @@
       if (i) g.lineTo(x, y); else g.moveTo(x, y);
     }
     g.stroke();
-    x = l + (r - l) * T / 80; y = u - (u - o) * Math.min(mx, tempo() / Math.max(heil, .001)) / mx;
+    x = l + (r - l) * T / 80; y = u - (u - o) * Math.min(mx, tempoBei(T)) / mx;
     g.setLineDash([4, 4]); g.strokeStyle = "#1F4A8C"; g.lineWidth = Math.max(1, W / 700);
     g.beginPath(); g.moveTo(x, u); g.lineTo(x, o); g.stroke(); g.setLineDash([]);
     g.fillStyle = "#1F4A8C"; g.beginPath(); g.arc(x, y, Math.max(3, W / 170), 0, 6.3); g.fill();
@@ -73,7 +74,7 @@
     var e = ENZ[art], s = "";
     s = "<b>" + e.name + "</b> arbeitet " + e.ort + ". Bester pH-Wert: " + (e.popt + "").replace(".", ",") + ".";
     s += "<br><b>Noch da:</b> " + Math.round(rest) + " Prozent " + e.stoff + ".";
-    s += "<br><b>Tempo jetzt:</b> " + (tempo() < .2 ? "fast null" : Math.round(tempo() * 10) / 10 + " Teile je Minute");
+    s += "<br><b>Tempo jetzt:</b> " + (tempo() < .2 ? "fast null" : (Math.round(tempo() * 10) / 10 + "").replace(".", ",") + " Teile je Minute");
     if (heil < .99) s += "<br><b>Kaputt:</b> " + Math.round((1 - heil) * 100) + " Prozent der Enzyme haben ihre Form verloren. Sie arbeiten nicht mehr, auch wenn es wieder kühler wird.";
     if (T > e.grenz) s += "<br>Über " + e.grenz + " Grad geht die Form des Enzyms kaputt.";
     else if (fP(pH) < .3) s += "<br>Bei diesem pH-Wert passt der Stoff kaum noch in das aktive Zentrum.";

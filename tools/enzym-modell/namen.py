@@ -5,14 +5,14 @@ def ring(i, t):
     X = f.abprall(t) if t > f.T_AB[0] - .3 else f.lage(t)[0]
     return X[i].mean(0)
 def enzym(t): return f.EIW.mean(0) * (1 - f.hitze(t)) + f.LOSE.mean(0) * f.hitze(t)
-N = [(1, 'Enzym: Amylase', 1.0, 3.6, lambda t: enzym(t) + np.array([-6, 24, 0]), 'oben'),
-     (2, 'Stärke', 4.8, 7.0, lambda t: ring(6, t), 'rechts'),
-     (3, 'aktives Zentrum', 6.6, 9.0, lambda t: f.ZENTRUM + np.array([0, -4, 8]), 'unten'),
-     (4, 'Stärke passt in die Spalte', 7.6, 9.2, lambda t: ring(1, t), 'oben'),
-     (5, 'Enzym schneidet', 9.4, 11.2, lambda t: ring(2, t), 'oben'),
-     (6, 'Malzzucker wird frei', 10.4, 12.8, lambda t: ring(0, t), 'rechts'),
+N = [(1, 'Enzym: Amylase', 0.8, 2.6, lambda t: enzym(t) + np.array([-6, 24, 0]), 'oben'),
+     (2, 'Stärke', 5.0, 7.0, lambda t: ring(6, t), 'rechts'),
+     (3, 'aktives Zentrum', 2.6, 4.6, lambda t: f.ZENTRUM, 'unten'),
+     (4, 'Stärke passt in die Spalte', 7.6, 9.2, lambda t: ring(3, t), 'oben'),
+     (5, 'Enzym schneidet', 9.4, 11.2, lambda t: (ring(1, t) if t < 9.4 else f.KET[1:3].mean((0, 1))), 'oben'),
+     (6, 'Malzzucker wird frei', 10.4, 12.8, lambda t: ring(0, t), 'links'),
      (7, 'Das Enzym bleibt gleich', 13.0, 15.0, lambda t: enzym(t) + np.array([-10, 10, 0]), 'oben'),
-     (8, 'und schneidet weiter', 16.2, 18.6, lambda t: ring(5, t), 'rechts'),
+     (8, 'und schneidet weiter', 14.6, 18.6, lambda t: ring(7, t), 'rechts'),
      (9, 'Hitze: das Enzym zittert', 19.6, 21.4, lambda t: enzym(t) + np.array([0, 30, 0]), 'oben'),
      (10, 'Die Form geht verloren', 22.2, 24.4, lambda t: enzym(t) + np.array([0, 40, 0]), 'oben'),
      (11, 'Stärke passt nicht mehr', 25.4, 27.6, lambda t: ring(6, t), 'rechts')]

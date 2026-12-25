@@ -13,7 +13,7 @@ def st(a, b, t): q = min(max((t - a) / (b - a), 0.), 1.); return q * q * (3 - 2 
 
 MITTE = T['mitte']
 EIW = T['eiw'] - MITTE; LOSE = T['lose'] - MITTE; ION = T['ion'] - MITTE
-KET = T['kette'] - MITTE                      # (8 Ringe, Atome, 3)
+KET = T['kette'] - MITTE                      # (14 Ringe, Atome, 3), Platz +2, +1, -1, -2, -3, dann nach aussen
 AKT = T['aktiv']
 EL = T['eiw_el']; IEL = T['ion_el']; KEL = T['kette_el']
 
@@ -32,34 +32,28 @@ F_ION = np.array([FARBE.get(e, (.5, .5, .5)) for e in IEL], 'f'); R_ION = np.arr
 F_KET = np.array([[ZUCK_O if e == 'O' else ZUCK for e in r] for r in KEL], 'f')
 R_KET = np.array([[1.52 if e == 'O' else 1.7 for e in r] for r in KEL], 'f')
 
-# --- Spalte: Richtung der Kette und Mitte des aktiven Zentrums
-SCHRITT = KET[1].mean(0) - KET[0].mean(0)
-ACHSE = SCHRITT / np.linalg.norm(SCHRITT)
-ZENTRUM = EIW[AKT].mean(0)
-AUSSEN = ACHSE if np.dot(ACHSE, ZENTRUM) > 0 else -ACHSE   # vom Enzym weg
-
-def drehe_auf(a, b):
-    """Drehung, die Richtung a auf Richtung b legt"""
-    a = a / np.linalg.norm(a); b = b / np.linalg.norm(b)
-    v = np.cross(a, b); c = float(np.dot(a, b))
-    if np.linalg.norm(v) < 1e-8: return np.eye(3) if c > 0 else -np.eye(3)
-    V = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]])
-    return np.eye(3) + V + V @ V / (1 + c)
-# Die Spalte soll zur Kamera zeigen, leicht nach rechts oben
-ZIEL_R = np.array([.86, .22, .46]); R0 = drehe_auf(AUSSEN, ZIEL_R).astype('f4')
-EIW = (EIW @ R0.T).astype('f4'); LOSE = (LOSE @ R0.T).astype('f4'); ION = (ION @ R0.T).astype('f4')
+# --- Blick auf die Spalte: Die Richtung, in der ueber dem aktiven Zentrum am meisten
+# Platz ist, zeigt zur Kamera. Die Staerkekette liegt dann quer davor und laeuft nach rechts hinaus.
+SPALTE = np.array([-.50, -.24, -.83]); SPALTE /= np.linalg.norm(SPALTE)
+QUER = KET[6].mean(0) - KET[0].mean(0); QUER = QUER - SPALTE * QUER.dot(SPALTE); QUER /= np.linalg.norm(QUER)
+RAHMEN = np.stack([QUER, np.cross(-SPALTE, QUER), -SPALTE])       # Zeilen: rechts, oben, vom Betrachter weg
+if np.linalg.det(RAHMEN) < 0: RAHMEN[1] *= -1
+def kipp(x, y):
+    a, b = math.radians(x), math.radians(y)
+    return np.array([[math.cos(b), 0, math.sin(b)], [0, 1, 0], [-math.sin(b), 0, math.cos(b)]]) @ np.array([[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]])
+R0 = (kipp(0, 0) @ RAHMEN).astype('f4')
+EIW = (EIW @ R0.T).astype('f4'); LOSE = (LOSE @ R0.T)[:, [1, 0, 2]].astype('f4') * np.array([1., -1., 1.], 'f4'); ION = (ION @ R0.T).astype('f4')
 KET = (KET @ R0.T).astype('f4')
-SCHRITT = KET[1].mean(0) - KET[0].mean(0); ACHSE = SCHRITT / np.linalg.norm(SCHRITT)
-ZENTRUM = EIW[AKT].mean(0); AUSSEN = ACHSE if np.dot(ACHSE, ZENTRUM) > 0 else -ACHSE
+ZENTRUM = EIW[AKT].mean(0)
 rg = np.random.default_rng(5)
-NR_ = KET.shape[0]                                  # 12 Ringe
+NR_ = KET.shape[0]                                  # 14 Ringe
 
 # --- Zeitplan: ankommen, dreimal schneiden, erhitzen, abprallen
 T_AN = (3.6, 7.4)
-SCHNITT = [9.4, 13.6, 17.0]                         # Schnitt: je 3 Ringe werden frei
+SCHNITT = [9.4, 13.6, 17.0]                         # Schnitt zwischen Platz +1 und -1: je 2 Ringe werden frei, das ist Malzzucker
 T_HITZE = (20.0, 24.0)
 T_AB = (24.8, 28.4)
-LOS = (AUSSEN * 62 + np.array([14., 34., 10.])).astype('f4')
+LOS = np.array([62., 26., -40.], 'f4')            # von rechts vorn
 
 def hitze(t): return st(T_HITZE[0], T_HITZE[1], t)
 
@@ -68,18 +62,18 @@ def lage(t):
     frei = sum(1 for s in SCHNITT if t > s)          # Zahl der Schnitte bis jetzt
     X = np.empty_like(KET); los = np.zeros(NR_, bool)
     for i in range(NR_):
-        k = min(i // 3, frei)                         # so oft ist dieser Ring weitergerutscht
-        if i // 3 < frei:                             # abgeschnitten
-            ts = SCHNITT[i // 3]; d = t - ts
-            slot = i - 3 * (i // 3)
-            ab = (AUSSEN * 1.1 + np.array([.15, -.55, .25])); ab /= np.linalg.norm(ab)
+        k = min(i // 2, frei)                         # so oft ist dieser Ring weitergerutscht
+        if i // 2 < frei:                             # abgeschnitten
+            ts = SCHNITT[i // 2]; d = t - ts
+            slot = i - 2 * (i // 2)
+            ab = np.array([-.75, -.30, -.60]); ab /= np.linalg.norm(ab)   # nach vorn aus der Spalte, dann nach links
             X[i] = KET[slot] + ab * (2.4 * d + .5 * d * d) + rg.normal(0, .25, 3)
             los[i] = True
         else:
-            slot = i - 3 * frei
+            slot = i - 2 * frei
             if frei and t < SCHNITT[frei - 1] + 1.3:  # weiterrutschen
                 e = st(SCHNITT[frei - 1] + .25, SCHNITT[frei - 1] + 1.3, t)
-                X[i] = KET[slot + 3] * (1 - e) + KET[slot] * e
+                X[i] = KET[slot + 2] * (1 - e) + KET[slot] * e
             else: X[i] = KET[slot]
     e = st(T_AN[0], T_AN[1], t)
     if e < 1: X = X + LOS * (1 - e)
@@ -88,7 +82,7 @@ def lage(t):
 def abprall(t):
     """Nach dem Erhitzen: die Kette kommt, findet keine Spalte und treibt vorbei"""
     e = st(T_AB[0], T_AB[0] + 2.2, t); z = st(T_AB[0] + 1.8, T_AB[1], t)
-    return KET + LOS * (1 - e) + (AUSSEN * 46 + np.array([6., -64., 16.])) * z
+    return KET + LOS * (1 - e) + np.array([34., -26., -40.]) * e + np.array([-10., -70., -10.]) * z
 
 HELL = np.array((.97, .80, .34), 'f')      # abgeschnittene Stuecke werden heller
 def kette(ad, t):
@@ -113,9 +107,9 @@ def eiweiss(ad, t):
     ad(X.astype('f'), f, R_EIW, np.arange(len(X), dtype='i4'))
     ad(ION.astype('f'), F_ION, R_ION, np.arange(len(ION), dtype='i4') + 90000)
 
-KAM = [(0, (152, -.25, 0)), (3.4, (140, -.05, .2)), (6.2, (126, .10, .6)), (9.0, (118, .16, .8)),
-       (11.4, (126, .22, .7)), (13.2, (132, .18, .5)), (16.4, (124, .10, .7)),
-       (19.4, (168, .02, .3)), (22.5, (255, -.06, 0)), (26.2, (250, -.12, .2)), (30, (250, -.18, .2))]
+KAM = [(0, (152, -.25, 0)), (3.4, (148, -.05, .4)), (6.2, (152, .06, 1.3)), (9.0, (140, .10, 1.4)),
+       (11.4, (142, .14, 1.4)), (13.2, (146, .12, 1.3)), (16.4, (142, .08, 1.3)),
+       (19.4, (168, .02, .3)), (22.5, (285, -.06, 0)), (26.2, (300, -.12, -.6)), (30, (300, -.18, -.6))]
 def kamera(t):
     ts = [k[0] for k in KAM]; i = max(0, min(len(KAM) - 2, int(np.searchsorted(ts, t, 'right')) - 1))
     a, b = KAM[i], KAM[i + 1]; e = st(a[0], b[0], t)
