@@ -190,6 +190,8 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 
 - `geografie/klasse-7/risikoraeume/bilder/karte-haiti.webp`, `karte-chile.webp`: eigene Karten im gleichen Maßstab. Höhen: Terrain Tiles (AWS Open Data; SRTM, GMTED2010 und ETOPO1, U.S. Geological Survey und NOAA). Erdbebenzentren: USGS.
 - `biologie/klasse-10/genetik/bilder/enzym-laktose.webp`: eigenes Bild aus Messdaten. Struktur 1JYN (Beta-Galactosidase aus E. coli mit Laktose), Protein Data Bank über PDBe, CC0.
+- Pyramiden in „Welches Land ist das?“: eigene Zeichnung. Nigeria, Indien, China, Deutschland aus `geografie/klasse-8/migration/quelle/pyramiden.json` (Vereinte Nationen, World Population Prospects 2024, CC BY 3.0 IGO), Katar aus World Population Prospects 2019 (Paket wpp2019, `popM.txt` und `popF.txt`, Jahr 2020).
+- Stromkurve und Tageswerte in „Wenn der Wind schläft“: `daten/strom.json` (Bundesnetzagentur | SMARD.de, CC BY 4.0, bearbeitet). Strom aus dem Ausland ist Netzlast minus Erzeugung.
 
 ## Energiebilanz (`werkzeuge/energiebilanz/daten.js`, 25.12.2026)
 
