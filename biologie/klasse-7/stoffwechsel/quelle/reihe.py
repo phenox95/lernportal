@@ -18,7 +18,7 @@ def nachweis(*namen):
         if " " in n:
             return n
         t = FOTOS.nachweis(n)
-        for w, namen in (("Zeichnung:", ("magen-schnitt", "speicheldruesen")), ("Wandtafel:", ("wandtafel", "verdauung", "verdauung-grau")), ("Röntgenbild:", ("roentgen",))):
+        for w, namen in (("Zeichnung:", ("magen-schnitt", "speicheldruesen", "zotten-zeichnung")), ("Wandtafel:", ("wandtafel", "verdauung", "verdauung-grau")), ("Röntgenbild:", ("roentgen",))):
             if n in namen:
                 t = t.replace("Foto:", w, 1)
         return t
@@ -56,6 +56,22 @@ def speicheldruesen(pfad="../../bilder/speicheldruesen.webp", farbe="#111", groe
             '<rect x="%d" y="0" width="%d" height="829" fill="#fff"/><image href="%s" x="0" y="0" width="960" height="829"/>' % (-rand, breit, -rand, breit, pfad) +
             "".join('<path d="M%d %dL%d %d" stroke="%s" stroke-width="4" fill="none"/><circle cx="%d" cy="%d" r="8" fill="%s"/><text x="%d" y="%d" text-anchor="%s" font-size="%d" font-weight="700" fill="%s">%s</text>'
                     % (a + b + (farbe,) + b + (farbe, x, y, art, groesse, farbe, t)) for t, x, y, art, a, b in DRUESEN_MUND) + '</svg>')
+
+
+# Darmzotten: Text, Lage des Textes, Linie von, Linie bis (Maße des Bildes 528 × 690)
+ZOTTEN = (("Zotte", 560, 60, (550, 48), (440, 60)),
+          ("dünne Wand", 560, 150, (550, 138), (486, 138)),
+          ("Blutgefäße", 560, 240, (550, 228), (462, 205)),
+          ("Lymphgefäß", 560, 330, (550, 318), (440, 290)))
+
+
+def zotten(pfad="../../bilder/zotten-zeichnung.webp", farbe="#111", groesse=40):
+    """Darmzotten mit Blutgefäßen (Gray’s Anatomy, 1918) mit deutscher Beschriftung"""
+    breit = 575 + round(groesse * 6.4)
+    return ('<svg class="sw-zotten" viewBox="0 0 %d 690" role="img" aria-label="Fünf Zotten nebeneinander, stark vergrößert. Jede sieht aus wie ein Finger. Außen ist eine dünne Wand, innen liegen viele feine Blutgefäße und ein Lymphgefäß.">'
+            '<rect width="%d" height="690" fill="#fff"/><image href="%s" x="0" y="0" width="528" height="690"/>' % (breit, breit, pfad) +
+            "".join('<path d="M%d %dL%d %d" stroke="#fff" stroke-width="10" fill="none"/><path d="M%d %dL%d %d" stroke="%s" stroke-width="4" fill="none"/><circle cx="%d" cy="%d" r="8" fill="%s" stroke="#fff" stroke-width="3"/><text x="%d" y="%d" font-size="%d" font-weight="700" fill="%s">%s</text>'
+                    % (a + b + a + b + (farbe,) + b + (farbe, x, y, groesse, farbe, t)) for t, x, y, a, b in ZOTTEN) + '</svg>')
 
 
 # Weg der Nahrung: Name, Lage des Textes, Ankerart, Linie von, Linie bis (Maße des Bildes 1128 × 1588)
