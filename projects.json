@@ -3819,5 +3819,37 @@
     "subject": "Geografie",
     "grade": "Klasse 9/10",
     "datum": "2026-12-25"
+  },
+  {
+    "title": "Stoffwechsel – Stunde 3: Der schwarze Apfel",
+    "description": "Eine Obstbäuerin tropft eine braune Flüssigkeit auf einen Apfel, und er wird schwarz. Die SuS entwickeln daraus ihre Frage nach den Nährstoffen, untersuchen Kartoffel, Brot, Käse, Chips und Gurke auf Stärke und Fett und vergleichen ihre Ergebnisse mit einer Nährwerttabelle. Arbeitsblatt in zwei Fassungen. Stichwörter: Nährstoffe, Kohlenhydrate, Stärke, Fett, Eiweiß, Iodprobe, Fettfleckprobe, Experiment, Ernährung.",
+    "type": "Materialseite",
+    "path": "biologie/klasse-7/stoffwechsel/schwarzer-apfel/",
+    "subject": "Biologie",
+    "grade": "Klasse 7",
+    "themenfeld": "3.3",
+    "reihe": "Stoffwechsel",
+    "folge": 3,
+    "dauer": "45 Min.",
+    "niveau": "D–G",
+    "datum": "2026-12-25",
+    "sichtbar": true,
+    "dateien": [
+      { "titel": "Präsentation zur Stunde", "pfad": "biologie/klasse-7/stoffwechsel/schwarzer-apfel/praesentation/", "art": "Präsentation" },
+      { "titel": "Arbeitsblatt: Der schwarze Apfel", "pfad": "biologie/klasse-7/stoffwechsel/schwarzer-apfel/arbeitsblatt-schwarzer-apfel-basis.pdf", "art": "Arbeitsblatt", "stufe": 1 },
+      { "titel": "Arbeitsblatt: Der schwarze Apfel", "pfad": "biologie/klasse-7/stoffwechsel/schwarzer-apfel/arbeitsblatt-schwarzer-apfel.pdf", "art": "Arbeitsblatt", "stufe": 2 }
+    ],
+    "verweise": [
+      { "pfad": "biologie/klasse-7/stoffwechsel/suchsel-ernaehrung/", "grund": "Fachwörter zur Ernährung üben." }
+    ]
+  },
+  {
+    "title": "Modell: Stadtklima Berlin",
+    "description": "Echte Karte der Landbedeckung von Berlin aus Satellitendaten (ESA WorldCover 10 m). Das Modell rechnet, wie warm eine Sommernacht in den Vierteln wird. Von 14 Uhr bis 4 Uhr ablaufen lassen, selbst Wald, Wiese, See oder Häuser malen und den Unterschied messen. Stichwörter: Stadtklima, Wärmeinsel, Versiegelung, Verdunstung, Hitze, Berlin, Tempelhofer Feld.",
+    "type": "Interaktive Anwendung",
+    "path": "werkzeuge/stadtklima/",
+    "subject": "Geografie",
+    "grade": "Klasse 9/10",
+    "datum": "2026-12-24"
   }
 ]

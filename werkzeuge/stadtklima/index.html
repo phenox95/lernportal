@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stadtklima Berlin: Tag und Nacht im Sommer</title>
+<link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.json">
+<script src="../../assets/garden/offline.js" defer></script>
+<meta name="description" content="Echte Karte der Landbedeckung von Berlin. Bäume pflanzen, entsiegeln, Wasser anlegen und sehen, wie sich die Sommernacht ändert.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/garden/garden.css">
+<script src="../../assets/garden/garden.js"></script>
+<link rel="stylesheet" href="../../assets/garden/modell.css">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="../../">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="../../">Start</a><a href="../../biologie/">Biologie</a><a href="../../geografie/">Geografie</a><a href="../../alle/">Material</a><a href="../../bne/">Nachhaltigkeit</a><a href="../../nachrichten/">Nachrichten</a><a href="../../begriffe/">Begriffe</a><a href="../../kalender/">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="../../">Start</a></li><li><a href="../../biologie/">Biologie</a></li><li><a href="../../geografie/">Geografie</a></li><li><a href="../../alle/">Material</a></li><li><a href="../../bne/">Nachhaltigkeit</a></li><li><a href="../../nachrichten/">Nachrichten</a></li><li><a href="../../begriffe/">Begriffe</a></li><li><a href="../../kalender/">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" class="mn-kurz" data-werkzeug="stadtklima">
+<section class="titel rahmen" aria-labelledby="h-wz">
+  <p class="klein neben"><a href="../../geografie/">Geografie</a>, Klasse 9 und 10, Stadt und Klima</p>
+  <h1 id="h-wz">Warum ist es nachts in Berlin wärmer als im Umland?</h1>
+  <p class="lead">Ein heißer Sommertag geht zu Ende. Schau zu, wie Berlin abkühlt. Dann baue die Stadt um.</p>
+</section>
+<section class="abschnitt rahmen passt passt-modell" aria-labelledby="h-au1">
+  <h2 id="h-au1">Berlin im Sommer</h2>
+  <div class="mb-paar mb-neu sk-paar">
+  <div class="mb-links">
+    <p class="mn-knoepfe" role="group" aria-label="Was die Karte zeigt"><button type="button" class="knopf" data-sicht="warm" aria-pressed="true">Wärme</button><button type="button" class="knopf" data-sicht="sat" aria-pressed="false">Satellitenbild</button></p>
+    <canvas id="sk-bild" class="sk-bild" width="1140" height="940" tabindex="0" role="img" aria-label="Karte von Berlin auf einem Satellitenbild. Die Farbe zeigt, ob es kühler oder wärmer ist als auf einer Wiese im Umland. Am Nachmittag sind Wälder und Seen kühler. In der Nacht sind die Innenstadt und die großen Seen wärmer."></canvas>
+    <div class="sk-leiste" id="sk-leiste"><span class="sk-farben" aria-hidden="true"></span><span>4 Grad kühler</span><span>wie eine Wiese</span><span>5 Grad wärmer</span></div>
+    <div class="au-regler sk-uhr"><button type="button" class="knopf voll" id="sk-ab">Abend abspielen</button><label for="sk-zeit">Uhrzeit: <output id="sk-zeit-wert">14 Uhr</output><input type="range" id="sk-zeit" min="0" max="56" step="1" value="0"></label></div>
+  </div>
+  <div class="mb-rechts">
+    <h3>So kühlt der Boden ab</h3>
+    <canvas id="sk-kurve" class="sk-kurve" width="620" height="230" role="img" aria-label="Vier Kurven von 14 Uhr bis 4 Uhr. Die Wiese kühlt am stärksten ab, von 30 auf 14 Grad. Häuser und Asphalt bleiben warm, von 33 auf 19 Grad. Der See ändert sich am wenigsten, von 26 auf 20 Grad. Der Wald geht von 27 auf 16 Grad."></canvas>
+    <ul class="sk-arten"><li><span class="sk-strich" style="background:#A6382A"></span>Häuser <b id="sk-w1"></b></li><li><span class="sk-strich" style="background:#8A7A1C"></span>Wiese <b id="sk-w3"></b></li><li><span class="sk-strich" style="background:#2F6B2B"></span>Wald <b id="sk-w0"></b></li><li><span class="sk-strich" style="background:#2A62A0"></span>See <b id="sk-w2"></b></li></ul>
+    <h3>Messen und umbauen</h3>
+    <p class="mn-knoepfe" role="group" aria-label="Werkzeug für die Karte"><button type="button" class="knopf" data-pinsel="-1" aria-pressed="true">Messen</button><button type="button" class="knopf" data-pinsel="0" aria-pressed="false">Wald malen</button><button type="button" class="knopf" data-pinsel="3" aria-pressed="false">Wiese malen</button><button type="button" class="knopf" data-pinsel="2" aria-pressed="false">See malen</button><button type="button" class="knopf" data-pinsel="1" aria-pressed="false">Häuser malen</button></p>
+    <p class="sk-text" id="sk-text" aria-live="polite"></p>
+    <p class="sk-vorrat"><span>Fläche übrig: <b id="sk-rest"></b></span><span class="sk-rinne"><span id="sk-balken"></span></span><button type="button" class="knopf" id="sk-neu">Von vorn</button></p>
+    <p class="mn-knoepfe sk-bsp"><span>Beispiele:</span> <button type="button" class="knopf" data-beispiel="feld">Tempelhofer Feld bebauen</button><button type="button" class="knopf" data-beispiel="wald">Wald in Schöneberg</button><button type="button" class="knopf" data-beispiel="see">See in Kreuzberg</button></p>
+    <table class="eb-werte sk-folge" id="sk-folge" hidden><caption>Auf deiner umgebauten Fläche</caption><thead><tr><th></th><th scope="col">vorher</th><th scope="col">jetzt</th><th scope="col">Folge</th></tr></thead><tbody><tr><th scope="row">14 Uhr</th><td id="sk-t0"></td><td id="sk-t1"></td><td id="sk-td"></td></tr><tr><th scope="row">4 Uhr</th><td id="sk-n0"></td><td id="sk-n1"></td><td id="sk-nd"></td></tr></tbody></table>
+  </div>
+  </div>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-au2">
+  <h2 id="h-au2">Aufgaben</h2>
+  <ol class="au-aufg">
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span>Spiele den Abend ab. <b>Beschreibe</b>, wie sich die Farben auf der Karte ändern.</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Miss</b> die Temperatur um 14 Uhr und um 4 Uhr an drei Orten: Mitte, Grunewald, Felder im Umland. <b>Trage</b> die Werte in eine Tabelle ein.</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Vergleiche</b> die vier Kurven. <b>Nenne</b> die Bodenart, die am stärksten abkühlt, und die Bodenart, die nachts am wärmsten bleibt.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span>Wähle „Wald in Schöneberg“. <b>Beschreibe</b> die Folge um 14 Uhr und um 4 Uhr. <b>Erkläre</b> den Unterschied.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span>Male an derselben Stelle nacheinander Wald, Wiese und See. Drücke dazwischen „Von vorn“. <b>Vergleiche</b>, was am Nachmittag am meisten kühlt und was in der Nacht.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span>Wähle „Tempelhofer Feld bebauen“. <b>Erkläre</b>, was das nachts für die Menschen in der Nähe bedeutet.</li>
+    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Erkläre</b>, warum die Stadt nachts viel wärmer ist als das Umland, am Nachmittag aber kaum. Nutze die Wörter Wärmespeicher und Verdunstung.</li>
+    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span>In Berlin fehlen Wohnungen. <b>Beurteile</b> den Streit um die Bebauung des Tempelhofer Feldes. Stelle beide Seiten dar und <b>begründe</b> deine Abwägung.</li>
+    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Entwickle</b> einen Plan für deinen Kiez: drei Maßnahmen gegen die Hitze. <b>Begründe</b> jede mit dem Modell und <b>nenne</b> eine Schwierigkeit bei der Umsetzung.</li>
+  </ol>
+  <details class="au-hilfe"><summary>Wörter und Satzanfänge</summary><p class="mass"><b>Wär-me-in-sel:</b> Eine Stadt ist wärmer als ihr Umland, vor allem nachts.<br><b>ver-sie-gelt:</b> Der Boden ist mit Asphalt, Stein oder Beton bedeckt. Wasser kann nicht versickern.<br><b>Ver-duns-tung:</b> Wasser wird zu Dampf. Dabei wird es kühler.<br><b>Wär-me-spei-cher:</b> Stein und Beton nehmen am Tag Wärme auf und geben sie nachts ab.<br><b>Ent-sie-ge-lung:</b> Asphalt oder Beton werden entfernt, dort wächst wieder etwas.</p><p class="mass">In der Mitte der Stadt ist es nachts …, weil …<br>Am Nachmittag kühlen Bäume, weil sie … und …<br>Nachts kühlt die Wiese schneller aus als …, weil …<br>Die Maßnahme bringt viel, weil …, aber sie ist schwierig, weil …</p></details>
+  <p class="klein neben mass"><b>Das ist ein Modell.</b> Echt sind das Satellitenbild und die Landbedeckung. Die Temperaturen sind gerechnet, nicht gemessen. Ein Feld der Karte ist 200 mal 200 Meter groß und enthält oft mehrere Bodenarten. Jede Bodenart bekommt einen Abstand zur Wiese im Umland. Um 14 Uhr: Häuser und Asphalt 3 Grad wärmer, Wald 3 Grad kühler, Wasser 4 Grad kühler. Um 4 Uhr: Häuser und Asphalt 4,7 Grad wärmer, Wald 2 Grad wärmer, Wasser 5,5 Grad wärmer. Danach verteilt sich die Wärme auf die Nachbarschaft. Die Abstände sind so gewählt, dass die bebauten Gebiete im Mittel zur <a href="https://www.berlin.de/umweltatlas/klima/klimaanalyse/2022/kartenbeschreibung/">Klimaanalyse 2022 im Umweltatlas Berlin</a> passen. Die 30 und 14 Grad auf der Wiese und der Verlauf dazwischen sind ein Beispiel. Kleine Teiche halten viel weniger Wärme als große Seen. In echt zählen auch Wind, Wolken und die Höhe der Häuser.</p>
+  <p class="klein neben mass">Satellitenbild und Landbedeckung: © ESA WorldCover project 2021, enthält veränderte Copernicus-Sentinel-Daten (2021), verarbeitet vom ESA-WorldCover-Konsortium, CC BY 4.0, Farben bearbeitet. Umgebaute Flächen zeigen Ausschnitte aus demselben Bild.</p>
+</section>
+<script src="../../assets/garden/modell.js"></script>
+<script src="daten.js"></script>
+<script src="stadtklima.js"></script>
+</main>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="../../stunden/">Alle Stunden</a></li><li><a href="../../alle/">Alle Materialien</a></li><li><a href="../../werkzeuge/karteikasten/">Karteikasten</a></li><li><a href="../../labor/begriffe-sprachen/">Begriffe in Familiensprachen</a></li><li><a href="../../suchsel/">Suchsel</a></li><li><a href="../../labor/">Labor</a></li></ul>
+    <ul class="klein"><li><a href="../../hilfe/">Hilfe</a></li><li><a href="../../fuer-lehrkraefte/">Für Lehrkräfte</a></li><li><a href="../../werkzeuge/quellenblatt/">Quellenblatt</a></li><li><a href="../../impressum/">Impressum</a></li><li><a href="../../datenschutz/">Datenschutz</a></li><li><a href="../../assets/garden/LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>

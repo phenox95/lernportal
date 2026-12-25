@@ -131,6 +131,8 @@ main .au-wahl{margin-top:var(--space-md)}
 .bz-text{margin:var(--space-xs) 0;min-height:3.4em;max-width:none}.bz-werte{margin-top:var(--space-xs)}
 .bz-zelle{width:52%;padding-left:.6rem}.bz-balken{display:block;height:1rem;background:#1F4A8C}
 
+
+
 /* Alterspyramide */
 .bv-paar .mb-links h3{float:none}
 .bv-tun .knopf[aria-pressed="true"]{border-bottom:3px solid var(--color-accent);color:var(--color-accent)}
@@ -181,6 +183,18 @@ main .au-wahl{margin-top:var(--space-md)}
 @media (min-width:62em){#bv-bild{max-width:max(calc((100vh - 25rem) * 1.171),26rem)}}
 .bv-uhr{display:flex;align-items:center;max-width:none;margin:var(--space-xs) 0}.bv-uhr .knopf{flex:0 0 auto;margin:0 var(--space-md) 0 0}.bv-uhr label{flex:1 1 auto;margin:0}.bv-uhr input{display:block;width:100%}
 
+
+/* Stadtklima */
+.sk-bild{display:block;width:100%;height:auto;aspect-ratio:1.2128;background:#DDE0D3;cursor:crosshair}
+@media (min-width:62em){.sk-paar .sk-bild,.sk-paar .sk-leiste,.sk-paar .sk-uhr{max-width:max(calc((100vh - 26rem) * 1.2128),26rem)}}
+.sk-leiste{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:var(--text-sm);line-height:1.5}
+.sk-farben{flex:0 0 100%;height:.8rem;margin-top:.35rem;background:linear-gradient(90deg,#2654A0,#7AAAD0 21%,#F6F0D6 42%,#F0AA60 65%,#CE4228 84%,#780E1A)}
+.sk-uhr{display:flex;align-items:center;margin-top:var(--space-xs)}.sk-uhr .knopf{margin:0 var(--space-md) 0 0;min-width:10rem}.sk-uhr label{flex:1 1 auto}
+.sk-kurve{display:block;width:100%;height:12.5rem}.sk-arten{list-style:none;margin:.2rem 0 var(--space-sm);padding:0;max-width:none;display:grid;grid-template-columns:1fr 1fr;grid-column-gap:var(--space-lg)}
+.sk-arten li{margin:0;padding:.15rem 0;display:flex;align-items:center;font-size:.95em}.sk-arten b{margin-left:auto;white-space:nowrap}.sk-strich{width:1.4rem;height:.3rem;margin-right:.5rem}
+.sk-text{margin:0 0 var(--space-xs);min-height:4.6em;max-width:none}.sk-vorrat{display:flex;align-items:center;margin:0 0 var(--space-xs);max-width:none}.sk-rinne{flex:1 1 auto;height:.7rem;margin:0 var(--space-md);background:#D9DECB}.sk-rinne span{display:block;height:100%;background:var(--color-accent)}
+.sk-folge caption{text-align:left;font-weight:700}.sk-folge thead th{font-size:var(--text-sm);border:0;padding:0;text-align:right}.sk-folge td.sk-kalt{color:#1F4A8C}.sk-folge td.sk-heiss{color:#A3240F}
+@media (max-width:43.99em){.sk-uhr{display:block}.sk-uhr .knopf{margin-bottom:var(--space-xs)}}
 
 
 @media (min-width:62em){#vb-bild{max-width:max(calc((100vh - 33rem) * 1.613),22rem)}}
