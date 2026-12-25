@@ -20,6 +20,7 @@ KARTEN = {
     # name: (West, Süd, Ost, Nord, Breite in Pixeln, Zoom der Kacheln, Grenzen, Orte)
     "europa": (-11, 34.2, 41, 59, 1600, 6, True, {"Italien": (12.6, 42.8), "Sizilien": (14.1, 37.55), "Deutschland": (10.2, 51.2), "Frankreich": (2.4, 46.9), "Spanien": (-3.8, 40.2), "Griechenland": (21.9, 39.4), "Türkei": (33.5, 39.2), "Polen": (19.4, 52.1), "Ukraine": (31.3, 49.2), "Mittelmeer": (18.2, 34.9), "Atlantik": (-8.6, 46.2), "Tunesien": (9.4, 35.2)}),
     "sizilien": (11.9, 36.45, 16.0, 38.65, 1400, 9, False, {"Ätna": (14.995, 37.752), "Palermo": (13.36, 38.115), "Catania": (15.087, 37.502), "Messina": (15.55, 38.19), "Syrakus": (15.29, 37.075), "Agrigent": (13.58, 37.31), "Italien (Festland)": (15.93, 38.3)}),
+    "asche": (-27, 39.5, 31, 68.5, 1500, 5, True, {"Island": (-18.6, 65.0), "Berlin": (13.4, 52.5)}),  # nach vulkanausbruch/bilder
     "jangtse": (89.5, 21.5, 127, 38.8, 1800, 6, True, {"Chongqing": (106.55, 29.56), "Drei-Schluchten-Damm": (111.0, 30.82), "Wuhan": (114.3, 30.6), "Shanghai": (121.47, 31.23), "Pazifischer Ozean": (125, 27.3), "Hochland von Tibet": (93.5, 33.5), "Quelle": (91.1, 33.45), "Nanjing": (118.8, 32.06)}),
 }
 
