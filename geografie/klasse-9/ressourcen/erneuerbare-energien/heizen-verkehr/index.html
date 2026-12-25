@@ -1,168 +1,130 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../../../assets/favicon/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../../../../assets/favicon/apple-touch-icon.png">
-<title>Strom, Wärme, Verkehr: Stunde 2</title>
-<meta name="description" content="Geografie Klasse 9, Umgang mit Ressourcen: Doppelstunde Strom, Wärme und Verkehr.">
-<link rel="stylesheet" href="../../../../../assets/css/material.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation-design.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation.css">
-<link rel="stylesheet" href="../assets/energie.css">
-<script src="../../../../../assets/js/prefs.js"></script>
-<script src="../../../../../assets/js/material.js" defer></script>
-<style>/* Phasenschild ohne Platzbedarf */.slide .phase[data-ph]{position:absolute;top:10px;left:64px;margin:0;z-index:2}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strom, Wärme, Verkehr: Erneuerbare Energien, Stunde 2 (Geo 9)</title>
+<meta name="description" content="Präsentation Geografie Klasse 9: Warum Heizen und Verkehr langsamer erneuerbar werden als Strom. Bestand und Neubau vergleichen, Maßnahmen beurteilen.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-lernen.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-ueben.css">
+<script src="../../../../../assets/garden/garden.js"></script>
+<style>
+.ge-dicht h2 { font-size: 44px; margin: 2px 0 16px; }
+.ge-dicht .pr-auftrag { max-width: none; font-size: 22px; line-height: 1.32; margin-bottom: 10px; }
+.ge-dicht .pr-nr { width: auto; min-width: 32px; padding-right: 8px; font-size: 26px; }
+.ge-dicht .pr-niveau { margin-top: 1px; font-size: 17px; }
+.ge-dicht .pr-hilfe { max-width: none; margin-top: 10px; padding: 10px 16px; font-size: 20px; line-height: 1.35; }
+.ge-dicht .pr-tipp { font-size: 18px; margin-top: 8px; }
+.ge-zwei { display: grid; grid-gap: 32px; -webkit-align-items: start; align-items: start; }
+.ge-text { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.38; }
+.ge-text h3 { margin: 0 0 8px; font-size: 24px; }
+.ge-text p { margin: 0 0 8px; }
+.ge-text p:last-child { margin-bottom: 0; }
+.ge-kette { margin: 0; font-size: 20px; }
+.pr-nachweis.ge-fest { position: static; margin-top: 10px; }
+.pr-folie sup { font-size: .65em; line-height: 0; }
+.pr-dunkel .ge-text { background: rgba(255, 255, 255, .09); color: var(--color-tinte-ink); }
+.pr-dunkel .ge-text b, .pr-dunkel .ge-text h3 { color: var(--color-tinte-kopf); }
+.mi-wort { white-space: nowrap; }
+.mi-satz { margin: 14px 0 6px; font-size: 27px; line-height: 2.25; color: var(--color-ink); }
+.mi-satz .ub-ziel { display: inline-block; min-width: 190px; height: 50px; margin: 0 4px; vertical-align: middle; line-height: 1.3; }
+.mi-satz .ub-ziel .ub-karte { width: 100%; min-height: 46px; padding: 2px 10px; text-align: center; font-weight: 700; }
+html.lp-lesen-schmal .pr-folie .mi-satz .ub-ziel.ub-ziel { min-width: 130px !important; }
+html.lp-lesen-schmal .pr-titelfolie h1 { font-size: 44px !important; }
+
+.hv-saeulen { display: block; width: 100%; height: auto; }
+.hv-saeulen text { font: 700 27px Andika, sans-serif; text-anchor: middle; fill: var(--color-tinte-kopf); }
+.hv-saeulen .wert { font-size: 38px; }
+.hv-frage { margin: 0 0 18px; font-size: 32px; line-height: 1.3; color: var(--color-tinte-kopf); }
+.hv-bild img { display: block; width: 100%; height: auto; }
+.hv-balken { margin: 0 0 14px; }
+.hv-balken h3 { margin: 0 0 6px; font-size: 25px; }
+.hv-balken h3 small { font: 400 19px Andika, sans-serif; color: var(--color-muted); }
+.hv-teile { display: -webkit-flex; display: flex; height: 74px; }
+.hv-teile > * { display: block; box-sizing: border-box; min-width: 0; height: 74px; margin: 0; padding: 4px 8px; overflow: hidden; border: 0; border-right: 3px solid var(--color-paper); border-radius: 0; font: 700 20px/1.2 Andika, sans-serif; text-align: center; color: #fff; }
+.hv-teile button { cursor: pointer; }
+.hv-teile > .hell { color: #1b241d; }
+.hv-teile button.an { box-shadow: inset 0 0 0 6px #E0A21B; }
+.hv-klein { margin: 5px 0 0; font-size: 18px; line-height: 1.35; text-align: right; }
+.hv-klein i { display: inline-block; width: 16px; height: 16px; margin: 0 6px 0 16px; vertical-align: -2px; }
+.hv-text .en-name { margin: 0; font-size: 26px; }
+.hv-text .en-text { min-height: 34px; margin: 2px 0; font-size: 23px; }
+.hv-text .en-zahl { margin: 4px 0 0; padding-top: 4px; }
+.hv-drei { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 18px; margin: 18px 0 0; }
+.hv-drei > div { padding: 14px 20px; background: var(--color-paper-2); font-size: 21px; line-height: 1.35; }
+.hv-drei b.zahl { display: block; font: 700 46px/1.15 Andika, sans-serif; color: var(--color-accent); }
+.hv-partner { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 26px; }
+.hv-partner > div { display: grid; grid-template-columns: 200px minmax(0, 1fr); grid-gap: 18px; }
+.hv-partner img { display: block; width: 100%; }
+.hv-partner h3 { margin: 0 0 2px; font-size: 26px; }
+.hv-partner .pr-auftrag { margin: 0; padding: 4px 0; }
+.hv-kette { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr) 40px minmax(0, 1fr); -webkit-align-items: center; align-items: center; margin: 18px 0; }
+.hv-kette > div { padding: 18px 20px; min-height: 96px; background: var(--color-paper-2); font-size: 22px; line-height: 1.35; }
+.hv-kette b { display: block; font-size: 27px; }
+.hv-kette i { font-style: normal; font-size: 40px; text-align: center; }
+.hv-schaetzen { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 30px; }
+.hv-schaetzen img { display: block; width: 100%; height: 188px; object-fit: cover; }
+.hv-schaetzen .frage { margin: 10px 0 6px; font-size: 23px; line-height: 1.35; min-height: 62px; }
+.hv-schaetzen output { display: block; font: 700 46px/1.2 Andika, sans-serif; }
+.hv-schaetzen .wahr { min-height: 58px; margin: 6px 0 0; font-size: 22px; line-height: 1.3; }
+.hv-schaetzen .wahr b { color: var(--color-accent); }
+.hv-ketten { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 30px; }
+.hv-ketten h3 { margin: 0 0 8px; font-size: 27px; }
+.hv-merk { display: grid; grid-template-columns: repeat(3, 1fr); grid-gap: 22px; }
+.hv-merk h3 { margin: 0 0 6px; font-size: 27px; }
+.hv-merk .ub-deck { display: block; width: 100%; min-height: 70px; padding: 4px 12px; border: 2px dashed var(--color-rule-2); text-align: left; font-size: 21px; line-height: 1.3; }
+.hv-merk .ub-deck.gross { min-height: 58px; font-size: 32px; font-weight: 700; }
+.pr-folie .hv-merk p.pfeil { display: block; width: 100%; max-width: none; margin: 0; font-size: 22px; line-height: 1; text-align: center; }
+.hv-reihe { display: grid; grid-template-columns: 300px minmax(0, 1fr); -webkit-align-items: center; align-items: center; }
+.hv-reihe .ub-knoepfe { margin: 0; }
+.hv-mass { width: 100%; }
+.hv-mass td:first-child { width: 520px; }
+.hv-mass td img { display: block; width: 150px; height: 84px; object-fit: cover; }
+.hv-mass td .mit { display: grid; grid-template-columns: 150px minmax(0, 1fr); grid-gap: 18px; -webkit-align-items: center; align-items: center; font-weight: 700; }
+html.lp-lesen-schmal .pr-folie .hv-drei, html.lp-lesen-schmal .pr-folie .hv-partner, html.lp-lesen-schmal .pr-folie .hv-kette, html.lp-lesen-schmal .pr-folie .hv-schaetzen, html.lp-lesen-schmal .pr-folie .hv-ketten, html.lp-lesen-schmal .pr-folie .hv-merk { grid-template-columns: 1fr !important; }
+html.lp-lesen-schmal .pr-folie .hv-kette i { -webkit-transform: rotate(90deg); transform: rotate(90deg); }
+html.lp-lesen-schmal .pr-folie .hv-teile > * { padding: 4px 2px; font-size: 13px !important; }
+html.lp-lesen-schmal .pr-folie .hv-mass td:first-child { width: auto; }
+html.lp-lesen-schmal .pr-folie .hv-mass td .mit { grid-template-columns: 1fr !important; font-size: 15px; }
+html.lp-lesen-schmal .pr-folie .hv-mass td img { width: 100%; height: 60px; }
+</style>
 </head>
-<body class="lp-pres" data-root="../../../../../" data-title="Strom, Wärme, Verkehr: Stunde 2" data-subject="Geografie" data-grade="Klasse 9">
-<noscript><p class="lp-noscript"><a href="../../../../../">Zurück zum Portal</a> · Diese Seite benötigt JavaScript für die vollständige Darstellung.</p></noscript>
-<div id="buehne">
-<div id="stage">
-<section class="slide" data-min="3">
-  <p class="phase" data-ph="dn">Einstieg · Do Now</p>
-  <h1>Do Now: Erinnerst du dich?</h1><span class="badge">3 Min. · allein</span>
-<div class="mint pad"><p class="task"><span class="snr">1</span><span><b>Erkläre</b> in einem Satz: Warum brauchen Wind und Sonne Speicher?</span><i class="lvl">F</i></p><p class="task"><span class="snr">2</span><span><b>Entscheide</b> und <b>begründe</b>: Erneuerbare Energien decken mehr als die Hälfte unserer gesamten Energie.</span><i class="lvl">F–G</i></p><div class="choices" data-ia="tf" data-richtig="falsch" data-feedback="Nur beim Strom sind es mehr als die Hälfte. Bei der gesamten Energie ist der Anteil deutlich kleiner."><span class="choice">richtig</span><span class="choice">falsch</span></div></div>
-  <div class="shilfe sm">Du darfst dir die Aufgaben vorlesen lassen. Arbeite leise und allein.</div>
-</section>
-<section class="slide dark" data-film data-folge data-min="2">
-  <p class="phase" data-ph="im">Einstieg · Impuls</p>
-  <h1>Drei Säulen. Was zeigen sie?</h1><span class="badge">2 Min. · Plenum</span>
-<div class="split2"><div><div class="prompts"><p><svg class="ic" aria-hidden="true" width="24" height="24"><use href="#i-eye"/></svg>Was fällt euch auf?</p><p><svg class="ic" aria-hidden="true" width="24" height="24"><use href="#i-question"/></svg>Was könnten die Säulen sein?</p></div></div><div class="frame white"><svg class="bars" viewBox="0 0 520 400" role="img" aria-label="Säulendiagramm mit drei Säulen, noch ohne Beschriftung"><line x1="20" y1="340" x2="500" y2="340" stroke="var(--grey)" stroke-width="2"/><rect x="40" y="70.0" width="120" height="270.0" rx="16" fill="var(--y)"/><rect x="200" y="246.9" width="120" height="93.1" rx="16" fill="var(--y)"/><rect x="360" y="300.8" width="120" height="39.2" rx="16" fill="var(--y)"/></svg></div></div>
-</section>
-<section class="slide dark" data-film data-folge data-min="3">
-  <p class="phase" data-ph="im">Einstieg · Impuls</p>
-  <h1>Erneuerbare Energien 2025.</h1><span class="badge">3 Min. · Plenum</span>
-<div class="split2"><div><p class="lead">Anteil am Energieverbrauch des jeweiligen Bereichs in Deutschland.<sup>1</sup></p><div class="prompts"><p><svg class="ic" aria-hidden="true" width="24" height="24"><use href="#i-bolt"/></svg>Was überrascht euch?</p><p><svg class="ic" aria-hidden="true" width="24" height="24"><use href="#i-search"/></svg>Was wollt ihr herausfinden?</p></div><p class="src"><sup>1</sup> Quelle: Umweltbundesamt (AGEE-Stat), 2025. Strom: Anteil am Stromverbrauch. Wärme (Heizen und Industrie) und Verkehr: Anteil am Endenergieverbrauch des Bereichs.</p></div><div class="frame white"><svg class="bars" viewBox="0 0 520 400" role="img" aria-label="Säulendiagramm: Strom 55,1 Prozent, Wärme 19,0 Prozent, Verkehr 8,0 Prozent"><line x1="20" y1="340" x2="500" y2="340" stroke="var(--grey)" stroke-width="2"/><rect x="40" y="70.0" width="120" height="270.0" rx="16" fill="var(--y)"/><text x="100" y="56.0" font-size="30" font-weight="700" text-anchor="middle" fill="var(--ink)">55,1 %</text><text x="100" y="378" font-size="24" font-weight="700" text-anchor="middle" fill="var(--ink)">Strom</text><rect x="200" y="246.9" width="120" height="93.1" rx="16" fill="var(--y)"/><text x="260" y="232.9" font-size="30" font-weight="700" text-anchor="middle" fill="var(--ink)">19,0 %</text><text x="260" y="378" font-size="24" font-weight="700" text-anchor="middle" fill="var(--ink)">Wärme</text><rect x="360" y="300.8" width="120" height="39.2" rx="16" fill="var(--y)"/><text x="420" y="286.8" font-size="30" font-weight="700" text-anchor="middle" fill="var(--ink)">8,0 %</text><text x="420" y="378" font-size="24" font-weight="700" text-anchor="middle" fill="var(--ink)">Verkehr</text></svg></div></div>
-</section>
-<section class="slide" data-min="4">
-  <p class="phase" data-ph="im">Einstieg · Fragenentwicklung</p>
-  <h1>Unsere Frage für heute:</h1><span class="badge">4 Min. · Plenum</span>
-<div class="chiprow"><span class="ey">Eure Fragen von letzter Stunde</span><span class="pill" data-ins="Wie kommt es, dass Heizen …">Heizen</span><span class="pill" data-ins="Warum ist der Verkehr …">Verkehr</span><span class="pill" data-ins="Wieso ist die Industrie …">Industrie</span></div>
-  <div class="qfield" contenteditable="true" role="textbox" aria-label="Frage der Klasse" data-ia="qfield" data-ph="Hier tippen: unsere Frage …"></div>
-  <p class="task"><span class="snr"></span><span><b>Sortiere</b> eure Fragen. <b>Formuliere</b> dann gemeinsam eine Frage, die zu allen passt.</span><span></span></p>
-</section>
-<section class="slide" data-min="5">
-  <p class="phase" data-ph="er">Erarbeitung</p>
-  <h1>Wofür brauchen wir Energie?</h1><span class="badge">5 Min. · Plenum, allein</span>
-<div class="srow"><p class="sl">Endenergie 2024 <small>8 141 Petajoule</small></p><div class="sbar"><span class="seg a" style="flex:30.5">Verkehr 30,5 %</span><span class="seg e" style="flex:27.9">Haushalte 27,9 %</span><span class="seg b" style="flex:26.9">Industrie 26,9 %</span><span class="seg d" style="flex:14.7">Gewerbe u. a. 14,7 %</span></div></div>
-  <div class="mx3"><div class="mx"><h3>56 %</h3><p>der Energie ist Wärme: Heizen, Warmwasser, Hitze in Fabriken.</p></div><div class="mx"><h3>88,9 %</h3><p>der Energie in Haushalten ist Wärme. Im Verkehr sind es 98,4 % Bewegung.</p></div><div class="mx"><h3>Strom: ? %</h3><p><b>Berechne</b> (Aufgabe 2): 466 Mrd. kWh von rund 2 260 Mrd. kWh.</p></div></div>
-  <p class="src">Quellen: AG Energiebilanzen (2026), BDEW Statusreport Wärme (2026). Die Anteile sind gerundet.</p>
-</section>
-<section class="slide" data-min="27">
-  <p class="phase" data-ph="er">Erarbeitung</p>
-  <h1>Partnerarbeit.</h1><span class="badge">27 Min. · Partner</span>
-<p class="lead" style="margin:0 0 14px">Mit der Sitznachbarin oder dem Sitznachbarn.</p><div class="mx3"><div class="mx"><h3><span class="bubble "><svg class="ic" aria-hidden="true" width="24" height="24"><use href="#i-home"/></svg></span>Partner A: Heizen</h3><p>M3 bis M7 auf Seite 2 und 3.</p><p class="task"><span class="snr">3</span><span><b>Markiere</b> Schlüsselwörter.</span><i class="lvl">E</i></p><p class="task"><span class="snr">4</span><span><b>Beschreibe</b> mit M4 und M5.</span><i class="lvl">E–F</i></p><p class="task"><span class="snr">5</span><span><b>Berechne</b> die Jahre.</span><i class="lvl">E</i></p><p class="task"><span class="snr">6</span><span><b>Erkläre</b> mit M5 bis M7.</span><i class="lvl">F</i></p></div><div class="mx"><h3><span class="bubble w"><svg class="ic" aria-hidden="true" width="24" height="24"><use href="#i-car"/></svg></span>Partner B: Verkehr</h3><p>M3 bis M7 auf Seite 2 und 3.</p><p class="task"><span class="snr">3</span><span><b>Markiere</b> Schlüsselwörter.</span><i class="lvl">E</i></p><p class="task"><span class="snr">4</span><span><b>Beschreibe</b> mit M4 und M7.</span><i class="lvl">E–F</i></p><p class="task"><span class="snr">5</span><span><b>Berechne</b> die Jahre.</span><i class="lvl">E</i></p><p class="task"><span class="snr">6</span><span><b>Erkläre</b> mit M5 bis M7.</span><i class="lvl">F</i></p></div><div class="shilfe"><b>Wortspeicher</b><br>Be-stand · Neu-bau · Wär-me-pum-pe · Fern-wär-me · Ver-mie-ter · Neu-zu-las-sung<br><small>Vorlesen lassen ist erlaubt. Taschenrechner ist erlaubt.</small></div></div>
-</section>
-<section class="slide" data-min="6">
-  <p class="phase" data-ph="er">Erarbeitung</p>
-  <h1>Erklärt euch gegenseitig.</h1><span class="badge">6 Min. · Partner</span>
-<p class="task"><span class="snr"></span><span><b>Erkläre</b> deiner Partnerin oder deinem Partner in drei Sätzen, was in deiner Kette steht.</span><i class="lvl">F</i></p>
-  <div class="kette"><div><b>Neues</b>Was ist bei Neubauten oder neuen Autos anders?</div><i>›</i><div><b>Bestand</b>Wie viel ist schon da?</div><i>›</i><div><b>Folge</b>Was heißt das für ganz Deutschland?</div></div>
-  <div class="mint pad"><p class="task"><span class="snr"></span><span><b>Vergleiche</b> danach beide Bereiche. Fülle die Tabelle in Aufgabe 7 aus (Seite 4).</span><i class="lvl">F</i></p></div>
-  <div class="shilfe"><b>Satzstarter:</b> Im Neubau … Aber im Bestand … Darum …</div>
-</section>
-<section class="slide" data-min="2">
-  <p class="phase" data-ph="er">Erarbeitung</p>
-  <h1>Schätze, bevor du nachsiehst.</h1><span class="badge">2 Min. · allein</span>
-<p class="task"><span class="snr"></span><span><b>Schätze</b> beide Anteile mit dem Regler. Tippe dann auf „Auflösen“.</span><span></span></p>
-<div class="ia-guess-row">
-  <div class="ia-guess" data-ia="guess" data-real="4.5"><p class="q">Wie viel Prozent der Wohnungen in Deutschland heizen mit Wärmepumpe, Solar- oder Erdwärme?</p></div>
-  <div class="ia-guess" data-ia="guess" data-real="4.1"><p class="q">Wie viel Prozent der Autos in Deutschland fahren elektrisch?</p></div>
+<body class="pr-body pr-geo" data-speicher="praes-g9-heizen-verkehr" data-root="../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Geografie, Klasse 9, Ressourcen</span></p><h1>Erneuerbare Energien</h1><p class="pr-lead">Stunde 2</p></div><figure class="pr-titel-foto"><img src="bilder/altbau.webp" width="1024" height="685" alt="Straße in Berlin-Kreuzberg mit alten Wohnhäusern und vielen Autos" loading="lazy" decoding="async"><figcaption>Berlin-Kreuzberg. Foto: Oh-Berlin.com, CC BY 2.0, <a href="https://www.flickr.com/photos/oh-berlin/5471300600" rel="noopener">Flickr</a></figcaption></figure></section>
+<section class="pr-folie" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein</span></p><h2>Erinnerst du dich?</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Erkläre</b> in einem Satz: Warum brauchen Wind und Sonne Speicher?<span class="pr-niveau">●●○ F</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Entscheide</b> und <b>begründe</b>:<span class="pr-niveau">●●○ F–G</span></span></p><div data-jn><div class="ub-aussage" data-a="nein"><p class="ub-satz">Erneuerbare Energien decken mehr als die Hälfte unserer gesamten Energie.</p><p class="ub-jn"><button type="button" data-w="ja" aria-pressed="false">richtig</button><button type="button" data-w="nein" aria-pressed="false">falsch</button></p><p class="ub-grund">Nur beim Strom sind es mehr als die Hälfte. Bei der gesamten Energie ist der Anteil deutlich kleiner.</p></div><div class="ub-knoepfe"><button type="button" class="knopf voll ub-pruefen">Prüfen</button><button type="button" class="knopf ub-neu">Neu</button><span class="ub-stand" role="status"></span></div></div><p class="pr-tipp">Du darfst dir die Aufgaben vorlesen lassen. Arbeite leise und allein.</p></section>
+<section class="pr-folie pr-dunkel ge-dicht" aria-label="Impuls"><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle</span></p><h2>Drei Säulen. Was zeigen sie?</h2><div class="ge-zwei" style="grid-template-columns:400px minmax(0,1fr)"><div><p class="hv-frage">Was fällt euch auf?</p><p class="hv-frage">Was könnten die Säulen sein?</p></div><div><svg class="hv-saeulen" viewBox="0 0 640 420" role="img" aria-label="Säulendiagramm mit drei Säulen, noch ohne Beschriftung"><path d="M20 372H620" style="stroke:var(--color-tinte-ink);stroke-width:3"/><rect x="50" y="62.4" width="140" height="308.6" style="fill:#E0A21B"/><rect x="250" y="264.6" width="140" height="106.4" style="fill:#E0A21B"/><rect x="450" y="326.2" width="140" height="44.8" style="fill:#E0A21B"/></svg></div></div></section>
+<section class="pr-folie pr-dunkel ge-dicht" aria-label="Auflösung"><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle</span></p><h2>Erneuerbare Energien 2025</h2><div class="ge-zwei" style="grid-template-columns:400px minmax(0,1fr)"><div><p style="margin:0 0 20px;font-size:23px;line-height:1.4">Anteil am Energieverbrauch des jeweiligen Bereichs in Deutschland.</p><p class="hv-frage">Was überrascht euch?</p><p class="hv-frage">Was wollt ihr herausfinden?</p><p class="pr-nachweis ge-fest">Quelle: Umweltbundesamt (AGEE-Stat), 2025. Strom: Anteil am Stromverbrauch. Wärme (Heizen und Industrie) und Verkehr: Anteil am Endenergieverbrauch des Bereichs.</p></div><div><svg class="hv-saeulen" viewBox="0 0 640 420" role="img" aria-label="Säulendiagramm: Strom 55,1 Prozent, Wärme 19,0 Prozent, Verkehr 8,0 Prozent"><path d="M20 372H620" style="stroke:var(--color-tinte-ink);stroke-width:3"/><rect x="50" y="62.4" width="140" height="308.6" style="fill:#E0A21B"/><text class="wert" x="120" y="48.4">55,1 %</text><text x="120" y="408">Strom</text><rect x="250" y="264.6" width="140" height="106.4" style="fill:#E0A21B"/><text class="wert" x="320" y="250.6">19,0 %</text><text x="320" y="408">Wärme</text><rect x="450" y="326.2" width="140" height="44.8" style="fill:#E0A21B"/><text class="wert" x="520" y="312.2">8,0 %</text><text x="520" y="408">Verkehr</text></svg></div></div></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Sortiert</b> eure Fragen von letzter Stunde. <b>Formuliert</b> dann gemeinsam eine Frage, die zu allen passt.<span class="pr-niveau">●●○ F</span></span></p><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Wie kommt es, dass Heizen …?|Warum ist der Verkehr …?|Wieso ist die Industrie …?">Wie kommt es, dass Heizen …?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie" aria-label="Energie"><p class="pr-phase"><span>Erarbeitung</span><button type="button" class="pr-zeit" data-min="5" aria-label="5 Minuten. Antippen startet die Uhr.">5 Min.</button><span class="pr-form">alle, dann allein</span></p><h2>Wofür brauchen wir Energie?</h2><div class="hv-balken"><h3>Endenergie 2024 <small>8 141 Petajoule</small></h3><div class="hv-teile"><span class="" style="width:30.5%;background:#6E4A2F">Verkehr<br>30,5 %</span><span class="" style="width:27.9%;background:#1F5673">Haushalte<br>27,9 %</span><span class="" style="width:26.9%;background:#5A625C">Industrie<br>26,9 %</span><span class="hell" style="width:14.7%;background:#E9C46A">Gewerbe u. a.<br>14,7 %</span></div></div><div class="hv-drei"><div><b class="zahl">56 %</b>der Energie ist Wärme: Heizen, Warmwasser, Hitze in Fabriken.</div><div><b class="zahl">88,9 %</b>der Energie in Haushalten ist Wärme. Im Verkehr sind es 98,4&nbsp;% Bewegung.</div><div><b class="zahl">Strom: ? %</b><b>Berechne</b> (Aufgabe 2): 466 Mrd. kWh von rund 2 260 Mrd. kWh. <span class="pr-niveau">●●○ F</span></div></div><p class="pr-nachweis ge-fest" style="margin-top:14px">Quellen: AG Energiebilanzen (2026), BDEW Statusreport Wärme (2026). Die Anteile sind gerundet.</p></section>
+<section class="pr-folie ge-dicht" aria-label="Partnerarbeit"><p class="pr-phase"><span>Erarbeitung</span><button type="button" class="pr-zeit" data-min="27" aria-label="27 Minuten. Antippen startet die Uhr.">27 Min.</button><span class="pr-form">zu zweit</span></p><h2>Partnerarbeit</h2><div class="hv-partner"><div><img style="height:250px;object-fit:cover;object-position:50% 40%" src="bilder/waermepumpe.webp" width="768" height="670" alt="Anlage einer Wärmepumpe im Haus mit Rohren und rotem Druckbehälter" loading="lazy" decoding="async"><div><h3>Partner A: Heizen</h3><p style="margin:0 0 2px;font-size:20px">M3 bis M7 auf Seite 2 und 3.</p><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Markiere</b> Schlüsselwörter.<span class="pr-niveau">●○○ E</span></span></p><p class="pr-auftrag"><span class="pr-nr">4</span><span><b>Beschreibe</b> mit M4 und M5.<span class="pr-niveau">●●○ E–F</span></span></p><p class="pr-auftrag"><span class="pr-nr">5</span><span><b>Berechne</b> die Jahre.<span class="pr-niveau">●○○ E</span></span></p><p class="pr-auftrag"><span class="pr-nr">6</span><span><b>Erkläre</b> mit M5 bis M7.<span class="pr-niveau">●●○ F</span></span></p></div></div><div><img style="height:250px;object-fit:cover;object-position:50% 60%" src="bilder/stau.webp" width="640" height="520" alt="Viele Autos im Stau auf einer Autobahn" loading="lazy" decoding="async"><div><h3>Partner B: Verkehr</h3><p style="margin:0 0 2px;font-size:20px">M3 bis M7 auf Seite 2 und 3.</p><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Markiere</b> Schlüsselwörter.<span class="pr-niveau">●○○ E</span></span></p><p class="pr-auftrag"><span class="pr-nr">4</span><span><b>Beschreibe</b> mit M4 und M7.<span class="pr-niveau">●●○ E–F</span></span></p><p class="pr-auftrag"><span class="pr-nr">5</span><span><b>Berechne</b> die Jahre.<span class="pr-niveau">●○○ E</span></span></p><p class="pr-auftrag"><span class="pr-nr">6</span><span><b>Erkläre</b> mit M5 bis M7.<span class="pr-niveau">●●○ F</span></span></p></div></div></div><p class="pr-hilfe" style="margin-top:10px"><b>Wortspeicher:</b> <span class="mi-wort">Be-stand</span> · <span class="mi-wort">Neu-bau</span> · <span class="mi-wort">Wär-me-pum-pe</span> · <span class="mi-wort">Fern-wär-me</span> · <span class="mi-wort">Ver-mie-ter</span> · <span class="mi-wort">Neu-zu-las-sung</span></p><p class="pr-tipp" style="margin-top:4px">Mit der Sitznachbarin oder dem Sitznachbarn. Vorlesen lassen und Taschenrechner sind erlaubt.</p><p class="pr-nachweis ge-fest">Foto: Bryn Pinzgauer, CC BY 2.0, <a href="https://www.flickr.com/photos/12394349@N06/3376192167" rel="noopener">Flickr</a>, Ausschnitt · Foto: Steven Damron, CC BY 2.0, <a href="https://www.flickr.com/photos/sadsnaps/3731785154" rel="noopener">Flickr</a>, Ausschnitt</p></section>
+<section class="pr-folie" aria-label="Austausch"><p class="pr-phase"><span>Erarbeitung</span><button type="button" class="pr-zeit" data-min="6" aria-label="6 Minuten. Antippen startet die Uhr.">6 Min.</button><span class="pr-form">zu zweit</span></p><h2>Erklärt euch gegenseitig</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Erkläre</b> deiner Partnerin oder deinem Partner in drei Sätzen, was in deiner Kette steht.<span class="pr-niveau">●●○ F</span></span></p><div class="hv-kette"><div><b>Neues</b>Was ist bei Neubauten oder neuen Autos anders?</div><i>→</i><div><b>Bestand</b>Wie viel ist schon da?</div><i>→</i><div><b>Folge</b>Was heißt das für ganz Deutschland?</div></div><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Vergleiche</b> danach beide Bereiche. Fülle die Tabelle in Aufgabe 7 aus (Seite 4).<span class="pr-niveau">●●○ F</span></span></p><p class="pr-hilfe"><b>Satzstarter:</b> Im Neubau … · Aber im Bestand … · Darum …</p></section>
+<section class="pr-folie ge-dicht" aria-label="Schätzen"><p class="pr-phase"><span>Erarbeitung</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">allein</span></p><h2>Schätze, bevor du nachsiehst</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Schätze</b> beide Anteile mit dem Regler. Tippe dann auf „Auflösen“.<span class="pr-niveau">●○○ E</span></span></p><div class="hv-schaetzen"><div data-anteil="4.5"><img style="height:188px;object-fit:cover;object-position:50% 45%" src="bilder/altbau.webp" width="1024" height="685" alt="Alte Wohnhäuser in Berlin-Kreuzberg" loading="lazy" decoding="async"><p class="frage">Wie viel Prozent der Wohnungen in Deutschland heizen mit Wärmepumpe, Solar- oder Erdwärme?</p><output>50 %</output><input class="ub-regler" type="range" min="0" max="100" value="50" aria-label="Schätzung in Prozent"><p class="wahr" role="status"></p></div><div data-anteil="4.1"><img style="height:188px;object-fit:cover;object-position:50% 40%" src="bilder/laden.webp" width="1024" height="681" alt="Ein Elektroauto lädt an einer Ladesäule in Berlin" loading="lazy" decoding="async"><p class="frage">Wie viel Prozent der Autos in Deutschland fahren elektrisch?</p><output>50 %</output><input class="ub-regler" type="range" min="0" max="100" value="50" aria-label="Schätzung in Prozent"><p class="wahr" role="status"></p></div></div><div class="ub-knoepfe"><button type="button" class="knopf voll" id="hv-loesen">Auflösen</button></div><p class="pr-nachweis ge-fest">Foto: Oh-Berlin.com, CC BY 2.0, <a href="https://www.flickr.com/photos/oh-berlin/5471300600" rel="noopener">Flickr</a> · Foto: Steffen Zahn, CC BY 2.0, <a href="https://www.flickr.com/photos/steffenz/8131485383" rel="noopener">Flickr</a></p></section>
+<section class="pr-folie ge-dicht" aria-label="So heizt Deutschland"><p class="pr-phase"><span>Erarbeitung</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle</span></p><h2>So heizt Deutschland</h2><div data-entdecker><div class="en-bild" data-welt="1"><div class="hv-balken"><h3>Bestand <small>43,8 Mio. Wohnungen</small></h3><div class="hv-teile" role="group" aria-label="Bestand"><button type="button" data-n="Gas und Heizöl" data-t="73,3 % von 43,8 Mio. Wohnungen sind etwa 32 Mio. Wohnungen." aria-label="Gas und Heizöl" class="" style="width:73.3%;background:#6E4A2F">Gas und Heizöl<br>73,3 %</button><button type="button" data-n="Fernwärme" data-t="15,5 % sind etwa 6,8 Mio. Wohnungen." aria-label="Fernwärme" class="" style="width:15.4%;background:#1F5673">Fernwärme<br>15,5 %</button><button type="button" data-n="Wärmepumpe, Solar-, Erdwärme" data-t="4,5 % sind etwa 2 Mio. Wohnungen." aria-label="Wärmepumpe, Solar-, Erdwärme" class="" style="width:4.5%;background:#2F6B2A"></button><button type="button" data-n="Holz, Strom, Sonstiges" data-t="6,8 % sind etwa 3 Mio. Wohnungen." aria-label="Holz, Strom, Sonstiges" class="hell" style="width:6.8%;background:#E9C46A"></button></div><p class="hv-klein"><i style="background:#2F6B2A"></i>Wärmepumpe, Solar-, Erdwärme 4,5 %<i style="background:#E9C46A"></i>Holz, Strom, Sonstiges 6,8 %</p></div><div class="hv-balken"><h3>Neubau 2025 <small>172 600 neue Wohnungen</small></h3><div class="hv-teile" role="group" aria-label="Neubau 2025"><button type="button" data-n="Wärmepumpe oder Fernwärme" data-t="77,4 % von 172 600 neuen Wohnungen sind etwa 133 600 Wohnungen." aria-label="Wärmepumpe oder Fernwärme" class="" style="width:77.4%;background:#2F6B2A">Wärmepumpe oder Fernwärme<br>77,4 %</button><button type="button" data-n="Gas u. a." data-t="22,6 % sind etwa 39 000 Wohnungen." aria-label="Gas u. a." class="" style="width:22.6%;background:#6E4A2F">Gas u. a.<br>22,6 %</button></div></div><div class="hv-balken"><h3>Berlin 2022 <small>1,67 Mio. Mieterhaushalte, 304 000 Eigentümerhaushalte</small></h3><div class="hv-teile" role="group" aria-label="Berlin 2022"><button type="button" data-n="Fernwärme" data-t="43 % der Berliner Haushalte heizen mit Fernwärme." aria-label="Fernwärme" class="" style="width:43.0%;background:#1F5673">Fernwärme<br>43 %</button><button type="button" data-n="Gas" data-t="Rund 46 % der Berliner Haushalte heizen mit Gas." aria-label="Gas" class="" style="width:46.0%;background:#6E4A2F">Gas<br>rund 46 %</button><button type="button" data-n="Andere" data-t="11 % der Berliner Haushalte heizen anders." aria-label="Andere" class="hell" style="width:11.0%;background:#E9C46A">andere<br>11 %</button></div></div></div><div class="hv-text"><p class="en-name" aria-live="polite">Tippe auf einen Teil der Balken.</p><p class="en-text"></p><p class="en-zahl"></p></div></div><p class="pr-nachweis ge-fest">Quellen: BDEW (2025), Amt für Statistik Berlin-Brandenburg (2022). Verschiedene Jahre, Summen gerundet.</p></section>
+<section class="pr-folie ge-dicht" aria-label="So fährt Deutschland"><p class="pr-phase"><span>Erarbeitung</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle</span></p><h2>So fährt Deutschland</h2><div data-entdecker><div class="en-bild" data-welt="1"><div class="hv-balken"><h3>Bestand <small>49,5 Mio. Autos (1.1.2026)</small></h3><div class="hv-teile" role="group" aria-label="Bestand"><button type="button" data-n="Benzin" data-t="59,3 % von 49,5 Mio. Autos sind etwa 29,4 Mio. Autos." aria-label="Benzin" class="" style="width:59.3%;background:#6E4A2F">Benzin<br>59,3 %</button><button type="button" data-n="Diesel" data-t="27,0 % sind etwa 13,4 Mio. Autos." aria-label="Diesel" class="" style="width:27.0%;background:#5A625C">Diesel<br>27,0 %</button><button type="button" data-n="Hybrid (auch Plug-in)" data-t="8,8 % sind etwa 4,4 Mio. Autos." aria-label="Hybrid (auch Plug-in)" class="hell" style="width:8.8%;background:#E9C46A"></button><button type="button" data-n="Elektro" data-t="4,1 % sind etwa 2 Mio. Autos." aria-label="Elektro" class="" style="width:4.1%;background:#2F6B2A"></button><button type="button" data-n="Rest" data-t="0,8 % sind etwa 0,4 Mio. Autos." aria-label="Rest" class="" style="width:0.8%;background:#1F5673"></button></div><p class="hv-klein"><i style="background:#E9C46A"></i>Hybrid (auch Plug-in) 8,8 %<i style="background:#2F6B2A"></i>Elektro 4,1 %<i style="background:#1F5673"></i>Rest 0,8 %</p></div><div class="hv-balken"><h3>Neue Autos 2025 <small>alle Neuzulassungen</small></h3><div class="hv-teile" role="group" aria-label="Neue Autos 2025"><button type="button" data-n="Elektro" data-t="19,1 % aller neuen Autos 2025 sind Elektroautos." aria-label="Elektro" class="" style="width:19.1%;background:#2F6B2A">Elektro<br>19,1 %</button><button type="button" data-n="Alle anderen Antriebe" data-t="80,9 % aller neuen Autos 2025 haben einen anderen Antrieb." aria-label="Alle anderen Antriebe" class="" style="width:80.9%;background:#6E4A2F">alle anderen Antriebe<br>80,9 %</button></div></div></div><div class="hv-text"><p class="en-name" aria-live="polite">Tippe auf einen Teil der Balken.</p><p class="en-text"></p><p class="en-zahl"></p></div></div><p class="pr-nachweis ge-fest">Quelle: Kraftfahrt-Bundesamt (KBA), Bestand 1. Januar 2026 und Neuzulassungen 2025. Ein Auto im Bestand ist im Durchschnitt 10,9 Jahre alt.</p></section>
+<section class="pr-folie ge-dicht" aria-label="Beurteilen"><p class="pr-phase"><span>Erarbeitung</span><button type="button" class="pr-zeit" data-min="12" aria-label="12 Minuten. Antippen startet die Uhr.">12 Min.</button><span class="pr-form">zu zweit</span></p><h2>Vergleichen und beurteilen</h2><p class="pr-tipp" style="margin:0 0 6px">Seite 4 des Arbeitsblatts. Arbeitet weiter mit eurer Partnerin oder eurem Partner. Tippt an, was fertig ist.</p><div data-haken><button type="button" class="ub-haken" aria-pressed="false"><b>7 · Vergleiche</b> Heizen und Verkehr. Fülle die Tabelle aus. <span class="pr-niveau">●●○ F</span></button><button type="button" class="ub-haken" aria-pressed="false"><b>8 · Beurteile</b>: Was bremst am stärksten? Nenne eine Zahl aus euren Materialien. <span class="pr-niveau">●●● G</span></button></div><h3 style="margin:24px 0 4px;font-size:26px">Für schnelle Paare</h3><div data-haken><button type="button" class="ub-haken" aria-pressed="false"><b>9 · Entwickle</b> einen Vorschlag, wie der Bestand schneller erneuerbar werden könnte. <span class="pr-niveau">●●● G–H</span></button><button type="button" class="ub-haken" aria-pressed="false"><b>10 · Prüfe</b> die Aussage „Es gibt viel zu wenige Ladesäulen.“ <span class="pr-niveau">●●● G</span></button></div><p class="pr-tipp">Vorlesen lassen ist erlaubt. Taschenrechner ist erlaubt.</p></section>
+<section class="pr-folie ge-dicht" aria-label="Kette"><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">zu zweit</span></p><h2>Baue die Kette</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Ordne</b> die Aussagen: erst Neues, dann Bestand, dann Folge. Tippe sie in der richtigen Reihenfolge an.<span class="pr-niveau">●●○ E–F</span></span></p><div class="hv-ketten"><div><h3>Heizen</h3><div data-folge><div class="ub-folge"><button type="button" class="ub-schritt" data-pos="2" aria-pressed="false"><span class="ub-platz"></span>43,8 Millionen Wohnungen sind schon da</button><button type="button" class="ub-schritt" data-pos="3" aria-pressed="false"><span class="ub-platz"></span>Der Anteil wächst nur langsam</button><button type="button" class="ub-schritt" data-pos="1" aria-pressed="false"><span class="ub-platz"></span>Nur 172 600 neue Wohnungen im Jahr</button></div><div class="ub-knoepfe"><button type="button" class="knopf voll ub-pruefen">Prüfen</button><button type="button" class="knopf ub-neu">Neu</button><button type="button" class="knopf ub-loesen">Lösung</button><span class="ub-stand" role="status"></span></div></div></div><div><h3>Verkehr</h3><div data-folge><div class="ub-folge"><button type="button" class="ub-schritt" data-pos="3" aria-pressed="false"><span class="ub-platz"></span>Der Anteil wächst nur langsam</button><button type="button" class="ub-schritt" data-pos="1" aria-pressed="false"><span class="ub-platz"></span>19,1 % der neuen Autos sind elektrisch</button><button type="button" class="ub-schritt" data-pos="2" aria-pressed="false"><span class="ub-platz"></span>Autos fahren im Schnitt 10,9 Jahre</button></div><div class="ub-knoepfe"><button type="button" class="knopf voll ub-pruefen">Prüfen</button><button type="button" class="knopf ub-neu">Neu</button><button type="button" class="knopf ub-loesen">Lösung</button><span class="ub-stand" role="status"></span></div></div></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Sicherung"><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="8" aria-label="8 Minuten. Antippen startet die Uhr.">8 Min.</button><span class="pr-form">alle, dann allein</span></p><h2>Das nehmen wir mit</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div data-aufdeck><div class="hv-merk"><div><h3>Strom</h3><button type="button" class="ub-deck" aria-label="Antwort zeigen"><span class="ub-darunter">Neue Wind- und Solaranlagen kommen laufend dazu.</span></button><p class="pfeil">↓</p><button type="button" class="ub-deck" aria-label="Antwort zeigen"><span class="ub-darunter">Der Anteil wächst fast jedes Jahr.</span></button><p class="pfeil">↓</p><button type="button" class="ub-deck gross" aria-label="Antwort zeigen"><span class="ub-darunter">55,1 %</span></button></div><div><h3>Heizen</h3><button type="button" class="ub-deck" aria-label="Antwort zeigen"><span class="ub-darunter">Nur wenige neue Wohnungen im Jahr (172 600).</span></button><p class="pfeil">↓</p><button type="button" class="ub-deck" aria-label="Antwort zeigen"><span class="ub-darunter">43,8 Millionen Wohnungen sind schon da.</span></button><p class="pfeil">↓</p><button type="button" class="ub-deck gross" aria-label="Antwort zeigen"><span class="ub-darunter">19,0 %</span></button></div><div><h3>Verkehr</h3><button type="button" class="ub-deck" aria-label="Antwort zeigen"><span class="ub-darunter">19,1 % der neuen Autos sind elektrisch.</span></button><p class="pfeil">↓</p><button type="button" class="ub-deck" aria-label="Antwort zeigen"><span class="ub-darunter">Autos fahren im Schnitt 10,9 Jahre.</span></button><p class="pfeil">↓</p><button type="button" class="ub-deck gross" aria-label="Antwort zeigen"><span class="ub-darunter">8,0 %</span></button></div></div></div><div data-ablegen style="margin-top:14px"><p class="mi-satz" style="margin:0;font-size:23px"><b>Ergänze</b>: Neues wird schnell erneuerbar. Der <span class="ub-ziel" data-ok="Bestand" tabindex="0" role="button" aria-label="Lücke 1" style="min-width:140px"></span> ändert sich nur <span class="ub-ziel" data-ok="langsam" tabindex="0" role="button" aria-label="Lücke 2" style="min-width:140px"></span>. <span class="pr-niveau">●●○ F</span></p><div class="hv-reihe"><div class="ub-vorrat" style="margin:0"><button type="button" class="ub-karte" data-w="langsam">langsam</button><button type="button" class="ub-karte" data-w="Bestand">Bestand</button></div><div class="ub-knoepfe"><button type="button" class="knopf voll ub-pruefen">Prüfen</button><button type="button" class="knopf ub-neu">Neu</button><button type="button" class="knopf ub-loesen">Lösung</button><span class="ub-stand" role="status"></span></div></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Transfer"><p class="pr-phase"><span>Transfer</span><span class="pr-form">wenn Zeit bleibt</span></p><h2>Was bringt die Energiewende schneller voran?</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Beurteile</b>, welche Maßnahme am schnellsten wirkt. Nutze zwei Kriterien und kreuze an, was für die Maßnahme spricht.<span class="pr-niveau">●●● G</span></span></p><div data-matrix><table class="ub-matrix hv-mass"><thead><tr><th>Maßnahme</th><th>Tempo</th><th>Kosten</th><th>Gerechtig­keit</th><th>Summe</th></tr></thead><tbody><tr><td><span class="mit"><img src="bilder/waermepumpe.webp" width="768" height="670" alt="Anlage einer Wärmepumpe" loading="lazy" decoding="async"><span>Alte Heizungen früher austauschen</span></span></td><td><button type="button" class="ub-mx" aria-pressed="false" aria-label="Alte Heizungen früher austauschen, Tempo"></button></td><td><button type="button" class="ub-mx" aria-pressed="false" aria-label="Alte Heizungen früher austauschen, Kosten"></button></td><td><button type="button" class="ub-mx" aria-pressed="false" aria-label="Alte Heizungen früher austauschen, Gerechtigkeit"></button></td><td class="ub-summe"></td></tr><tr><td><span class="mit"><img src="bilder/laden.webp" width="1024" height="681" alt="Elektroauto an der Ladesäule" loading="lazy" decoding="async"><span>Mehr Ladestationen bauen</span></span></td><td><button type="button" class="ub-mx" aria-pressed="false" aria-label="Mehr Ladestationen bauen, Tempo"></button></td><td><button type="button" class="ub-mx" aria-pressed="false" aria-label="Mehr Ladestationen bauen, Kosten"></button></td><td><button type="button" class="ub-mx" aria-pressed="false" aria-label="Mehr Ladestationen bauen, Gerechtigkeit"></button></td><td class="ub-summe"></td></tr><tr><td><span class="mit"><img src="bilder/tram.webp" width="1024" height="683" alt="Straßenbahn in Berlin" loading="lazy" decoding="async"><span>Mehr Busse und Bahnen</span></span></td><td><button type="button" class="ub-mx" aria-pressed="false" aria-label="Mehr Busse und Bahnen, Tempo"></button></td><td><button type="button" class="ub-mx" aria-pressed="false" aria-label="Mehr Busse und Bahnen, Kosten"></button></td><td><button type="button" class="ub-mx" aria-pressed="false" aria-label="Mehr Busse und Bahnen, Gerechtigkeit"></button></td><td class="ub-summe"></td></tr></tbody></table></div><p class="pr-nachweis ge-fest">Foto: Bryn Pinzgauer, CC BY 2.0, <a href="https://www.flickr.com/photos/12394349@N06/3376192167" rel="noopener">Flickr</a>, Ausschnitt · Foto: Steffen Zahn, CC BY 2.0, <a href="https://www.flickr.com/photos/steffenz/8131485383" rel="noopener">Flickr</a> · Foto: Jorge Franganillo, CC BY 2.0, <a href="https://www.flickr.com/photos/franganillo/16183142635" rel="noopener">Flickr</a></p></section>
+<section class="pr-folie" aria-label="Selbsteinschätzung"><p class="pr-phase"><span>Reflexion</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">allein</span></p><h2>Wie sicher bist du?</h2><p class="pr-tipp">Tippe bei jeder Aussage an, wie sicher du bist. Das ist nur für dich.</p><div class="pr-selbst"><div class="pr-selbst-zeile"><p>Ich kann <b>beschreiben</b>, wie Deutschland heizt und fährt.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div><div class="pr-selbst-zeile"><p>Ich kann <b>erklären</b>, warum Heizen und Verkehr langsamer vorankommen als Strom.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div><div class="pr-selbst-zeile"><p>Ich kann eine Maßnahme anhand von zwei Kriterien <b>beurteilen</b>.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div></div></section>
+<section class="pr-folie" aria-label="Exit-Ticket"><p class="pr-phase"><span>Reflexion</span><button type="button" class="pr-zeit" data-min="5" aria-label="5 Minuten. Antippen startet die Uhr.">5 Min.</button><span class="pr-form">allein</span></p><h2>Exit-Ticket</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Erkläre</b> in einem Satz, warum Heizen und Verkehr langsamer vorankommen als Strom.<span class="pr-niveau">●●○ F</span></span></p><p style="margin:0 0 20px;font-size:25px">Dein Zettel ist deine Eintrittskarte für die nächste Stunde.</p><p class="pr-hilfe" style="font-size:26px"><b>Nächste Stunde:</b> Was passiert, wenn Wind und Sonne fehlen?</p></section>
 </div>
-</section>
-<section class="slide" data-min="2">
-  <p class="phase" data-ph="er">Erarbeitung</p>
-  <h1>So heizt Deutschland.</h1><span class="badge">2 Min. · Plenum</span>
-<div data-ia="seg"><div class="srow"><p class="sl">Bestand <small>43,8 Mio. Wohnungen</small></p><div class="sbar"><span class="seg a" style="flex:73.3" data-n="Gas und Heizöl" data-d="73,3 % von 43,8 Mio. Wohnungen sind etwa 32 Mio. Wohnungen.">Gas und Heizöl 73,3 %</span><span class="seg b" style="flex:15.5" data-n="Fernwärme" data-d="15,5 % sind etwa 6,8 Mio. Wohnungen.">Fernwärme 15,5 %</span><span class="seg c" style="flex:4.5" data-n="Wärmepumpe, Solar-, Erdwärme" data-d="4,5 % sind etwa 2 Mio. Wohnungen."></span><span class="seg d" style="flex:6.8" data-n="Holz, Strom, Sonstiges" data-d="6,8 % sind etwa 3 Mio. Wohnungen."></span></div><p class="leg"><i class="c"></i>Wärmepumpe, Solar-, Erdwärme 4,5 % &nbsp; <i class="d"></i>Holz, Strom, Sonstiges 6,8 %</p></div>
-  <div class="srow"><p class="sl">Neubau 2025 <small>172 600 neue Wohnungen</small></p><div class="sbar"><span class="seg c" style="flex:77.4" data-n="Wärmepumpe oder Fernwärme" data-d="77,4 % von 172 600 neuen Wohnungen sind etwa 133 600 Wohnungen.">Wärmepumpe oder Fernwärme 77,4 %</span><span class="seg a" style="flex:22.6" data-n="Gas u. a." data-d="22,6 % sind etwa 39 000 Wohnungen.">Gas u. a. 22,6 %</span></div></div>
-  <div class="srow"><p class="sl">Berlin 2022 <small>1,67 Mio. Mieterhaushalte, 304 000 Eigentümerhaushalte</small></p><div class="sbar"><span class="seg b" style="flex:43" data-n="Fernwärme" data-d="43 % der Berliner Haushalte heizen mit Fernwärme.">Fernwärme 43 %</span><span class="seg a" style="flex:46" data-n="Gas" data-d="Rund 46 % der Berliner Haushalte heizen mit Gas.">Gas rund 46 %</span><span class="seg d" style="flex:11" data-n="Andere" data-d="11 % der Berliner Haushalte heizen anders.">andere 11 %</span></div></div></div>
-  <p class="src">Quellen: BDEW (2025), Amt für Statistik Berlin-Brandenburg (2022). Verschiedene Jahre, Summen gerundet.</p>
-</section>
-<section class="slide" data-min="2">
-  <p class="phase" data-ph="er">Erarbeitung</p>
-  <h1>So fährt Deutschland.</h1><span class="badge">2 Min. · Plenum</span>
-<div data-ia="seg"><div class="srow"><p class="sl">Bestand <small>49,5 Mio. Autos (1.1.2026)</small></p><div class="sbar"><span class="seg a" style="flex:59.3" data-n="Benzin" data-d="59,3 % von 49,5 Mio. Autos sind etwa 29,4 Mio. Autos.">Benzin 59,3 %</span><span class="seg e" style="flex:27" data-n="Diesel" data-d="27,0 % sind etwa 13,4 Mio. Autos.">Diesel 27,0 %</span><span class="seg d" style="flex:8.8" data-n="Hybrid (auch Plug-in)" data-d="8,8 % sind etwa 4,4 Mio. Autos."></span><span class="seg c" style="flex:4.1" data-n="Elektro" data-d="4,1 % sind etwa 2 Mio. Autos."></span><span class="seg b" style="flex:0.8" data-n="Rest" data-d="0,8 % sind etwa 0,4 Mio. Autos."></span></div><p class="leg"><i class="d"></i>Hybrid (auch Plug-in) 8,8 % &nbsp; <i class="c"></i>Elektro 4,1 % &nbsp; <i class="b"></i>Rest 0,8 %</p></div>
-  <div class="srow"><p class="sl">Neue Autos 2025 <small>alle Neuzulassungen</small></p><div class="sbar"><span class="seg c" style="flex:19.1" data-n="Elektro" data-d="19,1 % aller neuen Autos 2025 sind Elektroautos.">Elektro 19,1 %</span><span class="seg a" style="flex:80.9" data-n="Alle anderen Antriebe" data-d="80,9 % aller neuen Autos 2025 haben einen anderen Antrieb.">alle anderen Antriebe 80,9 %</span></div></div></div>
-  <p class="src">Quelle: Kraftfahrt-Bundesamt (KBA), Bestand 1. Januar 2026 und Neuzulassungen 2025. Ein Auto im Bestand ist im Durchschnitt 10,9 Jahre alt.</p>
-</section>
-<section class="slide" data-min="12">
-  <p class="phase" data-ph="er">Erarbeitung</p>
-  <h1>Gemeinsam: Vergleichen und Beurteilen.</h1><span class="badge">12 Min. · Partner</span>
-<p class="lead" style="margin:0 0 14px">Seite 4 des Arbeitsblatts. Arbeitet weiter mit eurer Partnerin oder eurem Partner.</p>
-  <div class="split2" style="align-items:start"><div class="mint pad" data-ia="tick"><p class="task"><span class="snr">7</span><span><b>Vergleiche</b> Heizen und Verkehr. Fülle die Tabelle aus.</span><i class="lvl">F</i></p><p class="task"><span class="snr">8</span><span><b>Beurteile</b>: Was bremst am stärksten? Nenne eine Zahl aus euren Materialien.</span><i class="lvl">G</i></p></div><div class="shilfe" data-ia="tick"><b>Für schnelle Paare</b><p class="task"><span class="snr">9</span><span><b>Entwickle</b> einen Vorschlag, wie der Bestand schneller erneuerbar werden könnte.</span><i class="lvl">G–H</i></p><p class="task"><span class="snr">10</span><span><b>Prüfe</b> die Aussage „Es gibt viel zu wenige Ladesäulen.“</span><i class="lvl">G</i></p><small>Vorlesen lassen ist erlaubt. Taschenrechner ist erlaubt.</small></div></div>
-</section>
-<section class="slide" data-min="3">
-  <p class="phase" data-ph="si">Sicherung</p>
-  <h1>Baue die Kette.</h1><span class="badge">3 Min. · Partner</span>
-<p class="task"><span class="snr"></span><span><b>Ordne</b> die Aussagen: erst Neues, dann Bestand, dann Folge. Tippe sie in der richtigen Reihenfolge an.</span><i class="lvl">E–F</i></p>
-<div class="ia-order-row">
-<div class="ia-order" data-ia="order"><h2>Heizen</h2><ol><li>Nur 172 600 neue Wohnungen im Jahr</li><li>43,8 Millionen Wohnungen sind schon da</li><li>Der Anteil wächst nur langsam</li></ol></div>
-<div class="ia-order" data-ia="order"><h2>Verkehr</h2><ol><li>19,1 % der neuen Autos sind elektrisch</li><li>Autos fahren im Schnitt 10,9 Jahre</li><li>Der Anteil wächst nur langsam</li></ol></div>
-</div>
-</section>
-<section class="slide" data-min="8">
-  <p class="phase" data-ph="si">Sicherung</p>
-  <h1>Das nehmen wir mit</h1><span class="badge">8 Min. · Plenum, allein</span>
-<div class="mx3"><div class="mx"><h3>Strom</h3><div class="stp" data-ia="cover">Neue Wind- und Solaranlagen kommen laufend dazu.</div><i class="dn">↓</i><div class="stp" data-ia="cover">Der Anteil wächst fast jedes Jahr.</div><i class="dn">↓</i><div class="res" data-ia="cover">55,1 %</div></div><div class="mx"><h3>Heizen</h3><div class="stp" data-ia="cover">Nur wenige neue Wohnungen im Jahr (172 600).</div><i class="dn">↓</i><div class="stp" data-ia="cover">43,8 Millionen Wohnungen sind schon da.</div><i class="dn">↓</i><div class="res" data-ia="cover">19,0 %</div></div><div class="mx"><h3>Verkehr</h3><div class="stp" data-ia="cover">19,1 % der neuen Autos sind elektrisch.</div><i class="dn">↓</i><div class="stp" data-ia="cover">Autos fahren im Schnitt 10,9 Jahre.</div><i class="dn">↓</i><div class="res" data-ia="cover">8,0 %</div></div></div>
-  <div class="merk" data-ia="gap" data-words="Bestand|langsam"><b>Ergänze</b>: Neues wird schnell erneuerbar. Der <span class="blank"></span> ändert sich nur <span class="blank"></span>.</div>
-</section>
-<section class="slide">
-  <p class="phase" data-ph="er">Transfer</p>
-  <h1>Was bringt die Energiewende schneller voran?</h1><span class="badge">streichbar</span>
-<div data-ia="vote"><div class="cards5 c3"><div class="card"><span class="bubble "><svg class="ic" aria-hidden="true" width="24" height="24"><use href="#i-home"/></svg></span><b>Alte Heizungen früher austauschen</b></div><div class="card"><span class="bubble w"><svg class="ic" aria-hidden="true" width="24" height="24"><use href="#i-bolt"/></svg></span><b>Mehr Ladestationen bauen</b></div><div class="card"><span class="bubble l"><svg class="ic" aria-hidden="true" width="24" height="24"><use href="#i-car"/></svg></span><b>Mehr Busse und Bahnen</b></div></div>
-  <div class="chiprow" data-ia-host><span class="ey">Kriterien</span><span class="pill">Tempo</span><span class="pill">Kosten</span><span class="pill">Gerechtigkeit</span></div></div>
-  <p class="task"><span class="snr"></span><span><b>Beurteile</b>, welche Maßnahme am schnellsten wirkt. Nutze zwei Kriterien.</span><i class="lvl">G</i></p>
-</section>
-<section class="slide" data-min="2">
-  <p class="phase" data-ph="re">Reflexion</p>
-  <h1>Wie sicher bist du?</h1><span class="badge">2 Min. · allein</span>
-<p class="task"><span class="snr"></span><span><b>Schätze</b> dich ein: Tippe bei jeder Aussage an, wie sicher du bist.</span><span></span></p><div class="ia-self" data-ia="self"><div class="ia-row" data-t="Ich kann beschreiben, wie Deutschland heizt und fährt."></div><div class="ia-row" data-t="Ich kann erklären, warum Heizen und Verkehr langsamer vorankommen als Strom."></div><div class="ia-row" data-t="Ich kann eine Maßnahme anhand von zwei Kriterien beurteilen."></div></div>
-</section>
-<section class="slide dark" data-min="5">
-  <p class="phase" data-ph="re">Reflexion</p>
-  <h1>Exit-Ticket</h1><span class="badge">5 Min. · allein</span>
-<p class="lead" style="font-size:40px;line-height:1.3"><b>Erkläre</b> in einem Satz, warum Heizen und Verkehr langsamer vorankommen als Strom.</p>
-  <p class="lead">Dein Zettel ist deine Eintrittskarte für die nächste Stunde.</p>
-  <div class="shilfe">Nächste Stunde: Was passiert, wenn Wind und Sonne fehlen?</div>
-</section>
-<div id="nav"><i></i></div>
-<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
-</div>
-</div>
-<div id="notiz"></div>
-<script>
-(function(){
-  var buehne=document.getElementById('buehne'),stage=document.getElementById('stage'),notiz=document.getElementById('notiz'),balken=document.querySelector('#nav i');
-  var slides=[].slice.call(document.querySelectorAll('.slide')),cur=0;
-  function fit(){var s=Math.min(buehne.clientWidth/1280,buehne.clientHeight/720);stage.style.transform='translate(-50%,-50%) scale('+s+')'}
-  function show(n){
-    cur=Math.max(0,Math.min(slides.length-1,n));
-    slides.forEach(function(s,i){s.classList.toggle('on',i===cur)});
-    balken.style.width=((cur+1)/slides.length*100)+'%';
-    document.getElementById('zur').disabled=cur===0;document.getElementById('vor').disabled=cur===slides.length-1;
-    notiz.textContent=slides[cur].getAttribute('data-notes')||'';
-    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
-  }
-  function tippt(t){return t&&(t.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(t.tagName))}
-  document.addEventListener('keydown',function(e){
-    if(tippt(e.target)||e.ctrlKey||e.metaKey||e.altKey)return;
-    if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&e.target.tagName!=='BUTTON')){e.preventDefault();show(cur+1)}
-    else if(e.key==='ArrowLeft'||e.key==='PageUp'){show(cur-1)}
-    else if(e.key==='n'||e.key==='N'){notiz.classList.toggle('an')}
-    else if(e.key==='f'||e.key==='F'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(x){}}
-  });
-  document.getElementById('vor').onclick=function(){show(cur+1)};
-  document.getElementById('zur').onclick=function(){show(cur-1)};
-  window.addEventListener('resize',fit);fit();
-  var h=parseInt((location.hash||'').replace('#',''),10);show(isNaN(h)?0:h-1);
-})();
-</script>
-<script src="../assets/icons.js"></script>
-<script src="../assets/interaktiv.js"></script>
-<!-- ENTWURF: Spielinhalte bitte fachlich gegenlesen. -->
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../assets/garden/praes.js" defer></script>
 <script type="application/json" id="lp-spiel-daten">
 {
  "geprueft": true,
@@ -180,7 +142,19 @@
  "spiele": ["memory", "quiz", "zuordnen"]
 }
 </script>
-<script src="../../../../../assets/js/impulsfilm.js" defer></script>
-<script src="../../../../../assets/js/praesentation.js" defer></script>
+<script src="../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../assets/garden/praes-extra.js" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  "use strict";
+  var felder = [].slice.call(document.querySelectorAll("[data-anteil]"));
+  function komma(n) { return String(Math.round(n * 10) / 10).replace(".", ","); }
+  felder.forEach(function (f) { var r = f.querySelector("input"), o = f.querySelector("output"); r.addEventListener("input", function () { o.textContent = r.value + " %"; f.querySelector(".wahr").innerHTML = ""; }); });
+  document.getElementById("hv-loesen").addEventListener("click", function () {
+    felder.forEach(function (f) { var w = +f.getAttribute("data-anteil"), d = +f.querySelector("input").value - w; f.querySelector(".wahr").innerHTML = "Es sind <b>" + komma(w) + " %</b>. Deine Schätzung liegt " + komma(Math.abs(d)) + " Prozentpunkte " + (d > 0 ? "darüber." : "darunter."); });
+  });
+});
+</script>
+<script src="../../../../../assets/garden/praes-ueben.js" defer></script>
 </body>
 </html>

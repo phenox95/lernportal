@@ -59,5 +59,10 @@ def nachweis(*namen):
     return '<p class="pr-nachweis ge-fest">%s: %s, CC BY 2.0, Flickr, Ausschnitt</p>' % ("Fotos" if len(links) > 1 else "Foto", " · ".join(dict.fromkeys(links)))
 
 
-def zeige(ordner, titel, beschreibung, folien, stil="", skript=""):
-    seite("geografie/klasse-10/globalisierung/" + ordner, titel, beschreibung, [silben(f) for f in folien], "praes-g10-" + ordner, fach="geo", stil=STIL + stil + "</style>\n", skript=skript, ueben=True)
+def zeige(ordner, titel, beschreibung, folien, stil="", skript="", direkt=False):
+    """direkt=True: ältere Stunde, deren Präsentation selbst unter <ordner>/index.html liegt (Pfade eine Ebene kürzer)"""
+    dazu = {}
+    if direkt:
+        folien = [f.replace("../../bilder/", "../bilder/") for f in folien]
+        dazu = dict(direkt=True, zurueck="../../../", zurueck_text="Zu Geografie")
+    seite("geografie/klasse-10/globalisierung/" + ordner, titel, beschreibung, [silben(f) for f in folien], "praes-g10-" + ordner, fach="geo", stil=STIL + stil + "</style>\n", skript=skript, ueben=True, **dazu)
