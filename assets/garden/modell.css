@@ -4,6 +4,7 @@
 .au-punkt{position:absolute;width:2.75rem;height:2.75rem;margin:-1.375rem 0 0 -1.375rem;padding:0;border:0;background:transparent;font:700 1rem/1.75rem var(--font-body);color:#072311;cursor:pointer;white-space:nowrap;z-index:1}
 .au-punkt::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:1.75rem;height:1.75rem;margin:-.875rem 0 0 -.875rem;border-radius:50%;background:#FBFCF6;border:2px solid #072311;box-sizing:border-box}
 .au-punkt[aria-pressed="true"]::before{background:#C3DBA6}
+.au-punkt[aria-pressed="false"]{z-index:3}
 @media (min-width:40.01em){.au-punkt[aria-pressed="true"]{width:auto;height:2rem;margin:-1rem 0 0 -1.375rem;padding:0 .6rem;line-height:2rem;background:#FBFCF6;border-radius:2px;z-index:2}.au-punkt[aria-pressed="true"]::before{display:none}.au-punkt[aria-pressed="true"]::after{content:" " attr(data-n)}}
 .au-geprueft{min-height:1.6em;margin:var(--space-xs) 0;font-weight:700;max-width:none}
 .au-woerter{margin:var(--space-sm) 0}
