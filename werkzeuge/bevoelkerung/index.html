@@ -30,26 +30,25 @@
 <div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="../../">Start</a></li><li><a href="../../biologie/">Biologie</a></li><li><a href="../../geografie/">Geografie</a></li><li><a href="../../alle/">Material</a></li><li><a href="../../bne/">Nachhaltigkeit</a></li><li><a href="../../nachrichten/">Nachrichten</a></li><li><a href="../../begriffe/">Begriffe</a></li><li><a href="../../kalender/">Kalender</a></li></ul></nav></div></div>
 <div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
 
-<main id="inhalt" data-werkzeug="bevoelkerung">
+<main id="inhalt" class="mn-kurz" data-werkzeug="bevoelkerung">
 <section class="titel rahmen" aria-labelledby="h-wz">
   <p class="klein neben"><a href="../../geografie/">Geografie</a>, Klasse 9 und 10, Bevölkerung</p>
   <h1 id="h-wz">Wie alt ist ein Land?</h1>
-  <p class="lead">Die Pyramide zeigt, wie viele Menschen in einem Land wie alt sind. Du kannst die Jahre von 1950 bis 2100 ablaufen lassen, zwei Länder vergleichen und selbst weiterrechnen.</p>
+  <p class="lead">Die Pyramide zeigt, wie viele Menschen in einem Land wie alt sind. Lass die Jahre von 1950 bis 2100 ablaufen. Vergleiche zwei Länder. Rechne selbst weiter.</p>
 </section>
 <section class="abschnitt rahmen passt passt-modell" aria-labelledby="h-au1">
   <h2 id="h-au1">Pyramide und Modell</h2>
-  <div class="mb-paar bv-paar">
+  <div class="mb-paar mb-neu bv-paar">
   <div class="mb-links">
     <h3>Altersaufbau</h3>
     <canvas id="bv-bild" class="bv-bild" width="820" height="700" role="img" aria-label="Alterspyramide: links die Männer, rechts die Frauen, unten die jungen Altersgruppen, oben die alten."></canvas>
+    <div class="au-regler bv-uhr"><button type="button" class="knopf voll" id="bv-ab">Jahre abspielen</button><label for="bv-jahr">Jahr: <output id="bv-jahr-wert">2020</output><input type="range" id="bv-jahr" min="0" max="30" step="1" value="14"></label></div>
     <p class="klein neben">Daten: World Population Prospects 2019, United Nations Population Division, CC BY 3.0 IGO. Bis 2020 gemessen und geschätzt, ab 2025 Vorausberechnung (mittlere Variante). Rechenweg: <code>tools/bevoelkerung-modell/daten.py</code>.</p>
   </div>
   <div class="mb-rechts">
     <h3>Stelle ein</h3>
     <p class="bv-regler"><label for="bv-land">Land</label><select id="bv-land"></select></p>
     <p class="bv-regler"><label for="bv-vergleich">Vergleichen mit</label><select id="bv-vergleich"><option value="">kein Vergleich</option></select></p>
-    <p class="bv-regler"><label for="bv-jahr">Jahr</label><input type="range" id="bv-jahr" min="0" max="30" step="1" value="14"><output id="bv-jahr-wert">2020</output></p>
-    <p class="bv-tun"><button type="button" class="knopf" id="bv-ab">Jahre abspielen</button></p>
     <p class="bv-tun" role="group" aria-label="Was gezeigt wird"><button type="button" class="knopf" data-modus="echt" aria-pressed="true">Echte Zahlen</button><button type="button" class="knopf" data-modus="eigen" aria-pressed="false">Selbst rechnen</button></p>
     <div id="bv-eigen" hidden>
       <p class="mass klein">Ab 2020 rechnest du selbst weiter. Die Überlebensraten jeder Altersgruppe kommen aus den echten Zahlen. Deine Kinderzahl bleibt dabei bis 2100 gleich. Die UN rechnet für dieses Land heute mit etwa <b id="bv-grund">1,6</b> und im Jahr 2100 mit etwa <b id="bv-ende">1,8</b> Kindern je Frau.</p>
