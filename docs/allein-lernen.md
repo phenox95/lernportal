@@ -26,10 +26,14 @@ Beispiele für Aufgabe 4:
 
 - Klasse 7, „Zwei Beben, ein Rätsel“: zwei Beben in Taiwan vergleichen, einen Vorschlag begründen.
 - Klasse 7, „Woraus wächst ein Baum?“: eine historische Deutung beurteilen, einen fairen Versuch planen.
+- Klasse 7, „Warum rast dein Herz?“: zwei Herzen vergleichen, eine falsche Aussage beurteilen.
+- Klasse 7, „Warum zieht hier niemand weg?“: ein echter Streit um umgeleitete Lava, eine eigene Regel begründen.
 - Klasse 8, „Welches Land ist das?“: Gelerntes auf Katar übertragen, eine falsche Aussage beurteilen.
 - Klasse 9, „Fängst du den Schein?“: Startregel im Sprint, echter Fall mit widersprüchlichen Daten.
 - Klasse 9, „Wenn der Wind schläft“: Annahmen und Auftraggeber zweier Studien prüfen, einen Vorschlag mit Kriterien entwickeln.
+- Klasse 9, „Wer schützt Mia?“: einen Post mit richtigen Zahlen und falschem Schluss prüfen, Für und Wider abwägen.
 - Klasse 10, „Wer verträgt Milch?“: zwei Hypothesen mit Befunden prüfen, Sicherheit des Ergebnisses beurteilen.
+- Klasse 10, „Wie viel Wasser steckt in deiner Jeans?“: vier widersprüchliche Zahlen nach Zählweise und Interesse beurteilen, ein ehrliches Etikett entwickeln.
 
 ## Technik
 - `assets/garden/allein.css` und `allein.js`. Fachinhalte stehen nur im HTML. Die Seite trägt `main[data-allein="kennung"][data-titel][data-pfad]`.
