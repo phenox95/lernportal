@@ -8,8 +8,9 @@ import reihe as R  # noqa: E402  (setzt den Pfad zu tools/)
 from praes_garden import kopfzeile, auftrag, wort, fragenfeld, titel, folie, loesung  # noqa: E402
 
 B = "../../bilder/"
-VERSUCH = R.grafik("0 -150 1000 720", "Ein Lineal hängt senkrecht über einer offenen Hand. Gleich fällt es zwischen Daumen und Finger.",
-                   '<rect y="-150" width="1000" height="720" style="fill:#fff"/>' + R.svgbild(B + "hand-0.webp", 700, 970, 150, 100) + R.svgbild(B + "lineal.webp", 88, 1094, 338, -760) + R.svgbild(B + "daumen-0.webp", 300, 500, 150, 200))
+# Foto und Lineal wie in reiz-reaktion (tools/nervensystem-bilder/hand.py), das Lineal hängt hier noch über der Hand
+VERSUCH = R.grafik("130 0 720 518", "Ein Lineal hängt senkrecht über einer offenen Hand. Gleich fällt es zwischen Daumen und Finger.",
+                   R.svgbild(B + "fang-hand.webp", 1024, 737) + '<g transform="translate(0 -936)">%s</g>' % R.svgbild(B + "fang-lineal.webp", 128, 1580, 398, -274) + R.svgbild(B + "fang-daumen.webp", 188, 220, 370, 340))
 
 
 STIL = """<style>
@@ -35,7 +36,7 @@ FOLIEN = [
           '<div class="ex-raster"><div>' + auftrag(1, "<b>Führe</b> das Experiment durch. Rollen: Lineal fallen lassen, fangen, notieren. Wechselt nach jeder Runde.") +
           auftrag(2, "<b>Miss</b> jede Person 5-mal ohne Ablenkung (Kontrolle) und 5-mal mit Ablenkung. Notiere in cm.", "●○○") + auftrag(3, "<b>Berechne</b> für beide Reihen den Mittelwert.", "●●○") +
           '<p class="pr-tipp">Messtabelle wie im Arbeitsblatt „Reaktionszeit messen“ aus Nr. 1.</p></div><div><div class="ex-rechnung"><p><b>Mittelwert</b></p><p>Alle Werte addieren. Dann durch die Zahl der Werte teilen.</p><p>Beispiel:<br>16 + 20 + 18 + 22 + 19 = 95<br>95 : 5 = <b>19 cm</b></p></div>'
-          '<figure class="pr-foto" style="width:310px;margin:14px 0 0">' + VERSUCH + '<figcaption>' + R.FOTOS.nachweis("hand") + '</figcaption></figure></div></div>'),
+          '<figure class="pr-foto" style="width:310px;margin:14px 0 0">' + VERSUCH + '<figcaption>' + R.FOTOS.nachweis("fang-hand") + '</figcaption></figure></div></div>'),
 
     folie("Klassenwerte", kopfzeile("Sicherung, Klassenwerte", 10, "alle"), "Unsere Klasse misst",
           '<p class="pr-lead pr-klein-lead">Jede Gruppe nennt ihre Mittelwerte <b>mit Ablenkung</b> in cm. Wir tragen sie ein.</p><div data-klassenmessung data-max="50" data-key="lp-reflex-ablenkung-klasse"></div>'
