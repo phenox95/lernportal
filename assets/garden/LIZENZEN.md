@@ -141,6 +141,9 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 - `minze`, `maus`, `kerze-an`, `kerze-aus`: aus den Fotos freigestellt mit `tools/zelle-bilder/` (Modell U-2-Net, Apache 2.0). Bei `kerze-aus` ist die Flamme entfernt.
 - Blattquerschnitt und Seerosenblatt in `fotosynthese-4/praesentation/bilder/`: eigene Zeichnungen, `tools/zelle-bilder/blattschnitt.py`.
 - Pflanzenzelle: eigene Berechnung. Tierzelle: OpenOrganelle, HHMI Janelia, CC BY 4.0.
+- Ältere Stunden (25.12.2026): `haus`, `ziegelwand`, `ziegel-nah`, `haut`, `papier`, `zwiebel`, `zwiebeln-rot`, `himalaya` von Flickr (CC BY 2.0, über Open Images); `schraubenalge-100`, `schraubenalge-400` von Luka S., iNaturalist (CC0); `muskelgewebe` von Nephron, Wikimedia Commons (CC BY-SA 3.0); `blutzelle-rem` vom NCI Frederick (gemeinfrei). Nachweis je Bild in `bilder.json`, Zuschnitt: `tools/zelle-bilder/fotos_alt.py`.
+- `assets/garden/bilder/zelle/zwiebelhaut-4x`, `-10x`, `-40x`: Foto der roten Zwiebel von Adrian J. Hunter, CC BY-SA 3.0. `40x` ist ein Ausschnitt, `10x` und `4x` sind aus dem verkleinerten Foto zusammengesetzt (`tools/zelle-bilder/zwiebelhaut.py`), unter derselben Lizenz.
+- Fotos in `kennzeichen-des-lebendigen/bilder/`: Nachweise stehen auf den Folien. Virus: eigenes Modell. Zeichnungen in `zwiebelzellen-mikroskopieren/quelle/`: eigene (`tools/zelle-bilder/praeparat.py`).
 - Schulbuchbilder in den Ordnern `praesentation/bilder/` waren schon vorher auf den Folien und bleiben mit ihrer Quellenzeile.
 
 ## Präsentationen Gesundheit (`biologie/klasse-9/gesundheit/bilder/`, 24.12.2026)

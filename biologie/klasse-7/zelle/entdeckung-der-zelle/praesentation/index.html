@@ -51,6 +51,36 @@ html.lp-lesen-schmal .pr-titelfolie h1 { font-size: 44px !important; }
 .gl-zeilen { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.36; }
 .gl-zeilen p { max-width: none; margin: 0 0 9px; }
 .gl-zeilen p:last-child { margin-bottom: 0; }
+.ze-gl { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-items: center; align-items: center; margin: 14px 0; font-size: 24px; font-weight: 700; }
+.ze-gl > * { margin: 4px 10px 4px 0; }
+.ze-gl i { font-style: normal; font-size: 28px; color: #1F6A19; }
+.ze-gl .ub-ziel { display: inline-block; min-width: 196px; height: 52px; }
+.ze-gl .ub-ziel .ub-karte, .ze-ueber .ub-ziel .ub-karte { width: 100%; min-height: 0; height: 100%; margin: 0; padding: 0 6px; text-align: center; font-weight: 700; }
+.ze-ueber { position: relative; background: #fff; }
+.ze-ueber > img, .ze-ueber > svg { display: block; width: 100%; height: auto; }
+.ze-ueber .ub-ziel { position: absolute; height: 40px; min-height: 0; padding: 0; margin: -20px 0 0; background: #fff; }
+.ze-ueber .ub-ziel .ub-karte { font-size: 19px; }
+.ub-ziel:not([data-viele]) .ub-karte { display: block; }
+.ze-weiss { padding: 8px; background: #fff; }
+.ze-weiss > img, .ze-weiss > svg { display: block; width: 100%; height: auto; }
+.ze-modell { display: block; width: 100%; height: auto; }
+.ze-link { padding: 18px 22px; background: var(--color-paper-2); }
+.ze-karten { display: grid; grid-gap: 18px; }
+.ze-karten > div { padding: 14px 18px; background: var(--color-paper-2); }
+.ze-karten h3 { margin: 0 0 6px; font-size: 25px; }
+.ze-karten p { margin: 0 0 8px; font-size: 20px; line-height: 1.36; }
+.ze-karten p:last-child { margin-bottom: 0; }
+.ze-karten .pr-niveau { font-size: 18px; }
+.pr-dunkel .ze-karten > div { background: rgba(255, 255, 255, .09); }
+.ze-text { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.38; }
+.ze-text p { max-width: none; margin: 0 0 9px; }
+.ze-text p:last-child { margin-bottom: 0; }
+.ze-vor { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin-top: 10px; }
+.ze-vor .knopf { margin-right: 14px; min-height: 42px; padding: 4px 16px; font-size: 18px; }
+.ze-vor .pr-tipp { margin: 0; }
+html.lp-lesen-schmal .pr-folie .ze-ueber .ub-ziel.ub-ziel { height: 26px !important; margin-top: -13px !important; min-width: 0 !important; }
+html.lp-lesen-schmal .pr-folie .ze-gl .ub-ziel.ub-ziel { min-width: 190px !important; }
+html.lp-lesen-schmal .pr-folie .ze-ueber .ub-ziel .ub-karte { min-height: 0; padding: 0; font-size: 11px; line-height: 1; }
 html.lp-lesen-schmal .pr-folie .ub-deck { min-height: 34px; padding: 2px 4px; }
 
 .ez-zeit { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-gap: 18px; padding-top: 10px; border-top: 5px solid var(--color-ink); }
