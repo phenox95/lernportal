@@ -33,3 +33,8 @@ Sterberate, und jede Lücke erzeugt eine Kette, die man am Netz ablesen kann.
 
 Alle 16 Arten einzeln prüfen: `node tools/nahrungsnetz-modell/pruefen.js`.
 Die Zahlen sind keine Vorhersage, sondern zeigen die Richtung.
+
+## Bedienung (25.12.2026)
+Beim Entfernen einer Art werden 30 Jahre vorausgerechnet (`vorrechnen`), dann abgespielt oder mit dem Regler angesehen. Die Fläche eines
+Kreises zeigt den Bestand. Der genannte Grund (`grund`) vergleicht am Ende, was sich stärker geändert hat: Nahrung oder Feinde,
+und nennt davon die wichtigste Art. „Erst vermuten“ fragt drei Arten ab, die sich um mindestens 15 Prozent ändern.

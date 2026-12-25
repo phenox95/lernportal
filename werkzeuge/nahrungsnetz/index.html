@@ -30,25 +30,28 @@
 <div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="../../">Start</a></li><li><a href="../../biologie/">Biologie</a></li><li><a href="../../geografie/">Geografie</a></li><li><a href="../../alle/">Material</a></li><li><a href="../../bne/">Nachhaltigkeit</a></li><li><a href="../../nachrichten/">Nachrichten</a></li><li><a href="../../begriffe/">Begriffe</a></li><li><a href="../../kalender/">Kalender</a></li></ul></nav></div></div>
 <div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
 
-<main id="inhalt" data-werkzeug="nahrungsnetz">
+<main id="inhalt" class="mn-kurz" data-werkzeug="nahrungsnetz">
 <section class="titel rahmen" aria-labelledby="h-wz">
   <p class="klein neben"><a href="../../biologie/">Biologie</a>, Klasse 7 bis 10, Ökologie</p>
   <h1 id="h-wz">Wer frisst wen auf der Wiese am Waldrand?</h1>
-  <p class="lead">16 Lebewesen, die bei uns vorkommen. Jeder Pfeil zeigt, wohin die Nahrung geht.</p>
+  <p class="lead">16 Lebewesen, die bei uns vorkommen. Nimm eine Art heraus und schau, was mit den anderen passiert.</p>
 </section>
 <section class="abschnitt rahmen passt passt-modell" aria-labelledby="h-au1">
-  <h2 id="h-au1">Das Netz erkunden</h2>
-  <p class="mass">Tippe eine Art an. Dann siehst du, was sie frisst und wer sie frisst. Danach kannst du eine Art verschwinden lassen und 30 Jahre zuschauen.</p>
-  <div class="mb-paar nn-paar">
+  <h2 id="h-au1">Was passiert, wenn eine Art fehlt?</h2>
+  <div class="mb-paar mb-neu nn-paar">
   <div class="mb-links">
-    <canvas id="nn-bild" class="nn-bild" width="900" height="700" tabindex="0" role="img" aria-label="Nahrungsnetz mit 16 Arten. Unten die Pflanzen Gras, Brennnessel und Eiche, darüber Pflanzenfresser wie Heuschrecke, Reh, Raupe und Blattlaus, darüber Feldmaus, Kreuzspinne, Marienkäfer und Igel, ganz oben Rotfuchs, Blaumeise und Mäusebussard. Rechts die Zersetzer Regenwurm und Hallimasch."></canvas>
+    <canvas id="nn-bild" class="nn-bild" width="900" height="720" tabindex="0" role="img" aria-label="Nahrungsnetz mit 16 Arten. Unten die Pflanzen Gras, Brennnessel und Eiche, darüber Pflanzenfresser wie Heuschrecke, Reh, Raupe und Blattlaus, darüber Feldmaus, Kreuzspinne, Marienkäfer und Igel, ganz oben Rotfuchs, Blaumeise und Mäusebussard. Rechts die Zersetzer Regenwurm und Hallimasch. Mit den Pfeiltasten wählst du eine Art, mit Enter entfernst du sie."></canvas>
+    <p class="klein nn-lesen">Der Pfeil zeigt, wohin die Nahrung geht. Je größer der Kreis, desto mehr Tiere oder Pflanzen gibt es.</p>
+    <div class="au-regler nn-uhr" id="nn-zeitfeld" hidden><button type="button" class="knopf voll" id="nn-ab">Abspielen</button><label for="nn-zeit">Zeit: <output id="nn-jahr"></output><input type="range" id="nn-zeit" min="0" max="300" step="1" value="0"></label></div>
   </div>
   <div class="mb-rechts">
-    <h3>Was passiert, wenn eine Art verschwindet?</h3>
-    <p class="nn-text" id="nn-text" aria-live="polite"></p>
-    <p class="nn-tun"><button type="button" class="knopf" id="nn-weg" hidden>Art verschwinden lassen</button><button type="button" class="knopf" id="nn-neu" hidden>Von vorn</button></p>
-    <p class="klein neben">Die Balken unter den Bildern zeigen, ob eine Art mehr oder weniger geworden ist. Grün nach rechts heißt mehr, rot nach links heißt weniger.</p>
-    <ul class="nn-legende"><li><span class="nn-ring nn-pflanze"></span><b>Produzenten:</b> Pflanzen stellen aus Licht ihre Nahrung selbst her.</li><li><span class="nn-ring nn-tier"></span><b>Konsumenten:</b> Tiere fressen Pflanzen oder andere Tiere.</li><li><span class="nn-ring nn-zersetzer"></span><b>Zersetzer:</b> Sie bauen totes Material ab. So kommen die Stoffe zurück in den Boden.</li></ul>
+    <p class="nn-tipp" id="nn-tipp"><b>Tippe ein Tier oder eine Pflanze an.</b> Oder wähle einen Fall:</p>
+    <div class="nn-karte" id="nn-karte" hidden><img id="nn-foto" alt="" width="112" height="112"><div><h3 id="nn-name"></h3><p id="nn-info"></p><p id="nn-frisst"></p></div><button type="button" class="knopf voll" id="nn-weg">Entfernen</button></div>
+    <p class="mn-knoepfe" role="group" aria-label="Fälle"><button type="button" class="knopf" data-fall="gift">Gift gegen Insekten</button><button type="button" class="knopf" data-fall="eiche">Eiche gefällt</button><button type="button" class="knopf" data-fall="fuchs">Kein Fuchs mehr</button><button type="button" class="knopf" data-fall="rasen">Nur noch Rasen</button></p>
+    <p class="nn-wahl"><label><input type="checkbox" id="nn-raten" checked> Erst vermuten, dann zuschauen</label> <button type="button" class="knopf" id="nn-neu" hidden>Alle zurückholen</button></p>
+    <div class="nn-frage" id="nn-frage" hidden><h3 id="nn-fragekopf"></h3><ul id="nn-fragen"></ul><button type="button" class="knopf voll" id="nn-los">30 Jahre zuschauen</button></div>
+    <div id="nn-folge" hidden><h3 id="nn-was"></h3><p class="nn-urteil" id="nn-urteil" aria-live="polite"></p><ul class="nn-liste" id="nn-liste"></ul><p class="klein" id="nn-rest"></p></div>
+    <ul class="nn-legende" id="nn-legende"><li><span class="nn-ring nn-pflanze"></span><b>Produzenten:</b> Pflanzen stellen aus Licht ihre Nahrung selbst her.</li><li><span class="nn-ring nn-tier"></span><b>Konsumenten:</b> Tiere fressen Pflanzen oder andere Tiere.</li><li><span class="nn-ring nn-zersetzer"></span><b>Zersetzer:</b> Sie bauen totes Material ab. So kommen die Stoffe zurück in den Boden.</li></ul>
   </div>
   </div>
 </section>
@@ -58,15 +61,15 @@
     <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Nenne</b> drei Arten, die nur Pflanzen fressen. Nutze das Netz.</li>
     <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Zeichne</b> eine Nahrungskette aus dem Netz mit vier Gliedern. Beginne bei einer Pflanze.</li>
     <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Beschreibe</b>, was der Regenwurm und der Hallimasch im Netz machen.</li>
-    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span>Lass den Marienkäfer verschwinden. <b>Beschreibe</b>, was mit den Blattläusen passiert. <b>Erkläre</b> warum.</li>
-    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span>Lass die Feldmaus verschwinden. <b>Erkläre</b>, warum der Mäusebussard weniger wird, der Igel aber mehr. Beide fressen keine Pflanzen.</li>
-    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Vergleiche</b>: Was passiert, wenn die Eiche verschwindet, und was, wenn der Rotfuchs verschwindet? <b>Erkläre</b> den Unterschied.</li>
-    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span>Lass die Blattlaus verschwinden und beobachte den Marienkäfer. Drücke „Von vorn“. Lass dann den Regenwurm verschwinden und beobachte den Igel. <b>Vergleiche</b> beide. <b>Erkläre</b> am Netz, warum eine Art mit vielen Beutetieren einen Verlust besser aushält als eine Art mit nur einer Beute.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span>Entferne den Marienkäfer. <b>Beschreibe</b>, was mit den Blattläusen passiert. <b>Erkläre</b> warum.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span>Entferne die Feldmaus. <b>Erkläre</b>, warum der Mäusebussard weniger wird, der Igel aber mehr. Beide fressen keine Pflanzen.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Vergleiche</b>: Was passiert, wenn die Eiche fehlt, und was, wenn der Rotfuchs fehlt? <b>Erkläre</b> den Unterschied.</li>
+    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span>Entferne die Blattlaus und beobachte den Marienkäfer. Drücke „Alle zurückholen“. Entferne dann den Regenwurm und beobachte den Igel. <b>Vergleiche</b> beide. <b>Erkläre</b> am Netz, warum eine Art mit vielen Beutetieren einen Verlust besser aushält als eine Art mit nur einer Beute.</li>
     <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Beurteile</b> die Aussage: „Wenn eine einzige Art ausstirbt, ist das nicht so schlimm.“ Nutze mindestens zwei Beispiele aus dem Modell.</li>
     <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Entwickle</b> einen Vorschlag, wie man auf einer Wiese in Berlin mehr Arten dieses Netzes fördern kann. <b>Begründe</b> ihn mit dem Netz.</li>
   </ol>
   <details class="au-hilfe"><summary>Wörter und Satzanfänge</summary><p class="mass"><b>Pro-du-zent:</b> eine Pflanze. Sie stellt aus Licht, Wasser und Kohlenstoffdioxid Nahrung her.<br><b>Kon-su-ment:</b> ein Tier. Es frisst Pflanzen oder andere Tiere.<br><b>Zer-set-zer:</b> Lebewesen, die totes Material abbauen, zum Beispiel Regenwurm und Pilz.<br><b>Nah-rungs-ket-te:</b> eine Reihe: Pflanze, Pflanzenfresser, Fleischfresser.<br><b>Nah-rungs-netz:</b> viele Ketten, die zusammenhängen.</p><p class="mass">Ohne … gibt es mehr …, weil …<br>Das trifft auch …, obwohl … , denn beide fressen …<br>Die Art hält den Verlust besser aus, weil sie …</p></details>
-  <p class="klein neben mass"><b>Das ist ein Modell.</b> Alle 16 Lebewesen kommen in Brandenburg vor und können an einem Waldrand zusammen leben. Alle Pfeile gibt es auch in echt. Raupe und Blattlaus stehen für viele Arten. Trotzdem fehlen viele Arten, zum Beispiel Bakterien, Fliegen und Käfer im Boden. Die Rechnung dahinter ist stark vereinfacht: Jede Art startet bei 100, und alle Arten fressen gleich stark. Echte Bestände hängen auch vom Wetter, von Krankheiten und vom Menschen ab. Die Zahlen sind also keine Vorhersage, sondern zeigen die Richtung.</p>
+  <p class="klein neben mass"><b>Das ist ein Modell.</b> Alle 16 Lebewesen kommen in Brandenburg vor und können an einem Waldrand zusammen leben. Alle Pfeile gibt es auch in echt. Raupe und Blattlaus stehen für viele Arten. Trotzdem fehlen viele Arten, zum Beispiel Bakterien, Fliegen und Käfer im Boden. Die Rechnung dahinter ist stark vereinfacht: Jede Art startet bei 100, und alle Arten fressen gleich stark. Beim Grund nennt die Seite nur die wichtigste Ursache. Echte Bestände hängen auch vom Wetter, von Krankheiten und vom Menschen ab. Die Zahlen sind also keine Vorhersage, sondern zeigen die Richtung.</p>
   <p class="klein neben mass" id="nn-quellen"><b>Fotos:</b> alle von iNaturalist, aufgenommen in Deutschland, zugeschnitten. Stieleiche (Quercus robur): Alexis Tinker-Tsavalas, CC BY 4.0, Beobachtung 49814252 · Wiesen-Lieschgras (Phleum pratense): Alexis Tinker-Tsavalas, CC BY 4.0, Beobachtung 50644794 · Brennnessel (Urtica dioica): T. Pedro Hafermann, CC0 1.0, Beobachtung 35445856 · Reh (Capreolus capreolus): Stuart, CC0 1.0, Beobachtung 200422513 · Feldmaus (Microtus arvalis): Manuel Schwarz, CC BY 4.0, Beobachtung 52704519 · Raupe des Tagpfauenauges (Aglais io): Harald Schnöde (Schnde), CC0 1.0, Beobachtung 305782154 · Blattläuse (Aphididae): Alexis Tinker-Tsavalas, CC BY 4.0, Beobachtung 81401813 · Heuschrecke (Chorthippus): Holger Braun, CC BY 4.0, Beobachtung 317038158 · Regenwurm (Lumbricus terrestris): Jonas V., CC BY 4.0, Beobachtung 320521216 · Marienkäfer (Coccinella septempunctata): Alexis Tinker-Tsavalas, CC BY 4.0, Beobachtung 65335444 · Blaumeise (Cyanistes caeruleus): Leonard Wägele, CC0 1.0, Beobachtung 36865636 · Kreuzspinne (Araneus diadematus): Frank, CC BY 4.0, Beobachtung 180097686 · Igel (Erinaceus europaeus): Christoph Moning, CC BY 4.0, Beobachtung 37985862 · Rotfuchs (Vulpes vulpes): Kai Löhr, CC BY 4.0, Beobachtung 408993564 · Mäusebussard (Buteo buteo): Christoph Moning, CC BY 4.0, Beobachtung 192097624 · Hallimasch (Armillaria): ahabo, CC BY 4.0, Beobachtung 139248254.</p>
 </section>
 <script src="../../assets/garden/modell.js"></script>
