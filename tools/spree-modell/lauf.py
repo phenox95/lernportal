@@ -13,7 +13,7 @@ Rechenweg
    Begruendung: der Flusslauf von Natural Earth ist stark vereinfacht und liegt oft einige 100 m neben
    dem echten Bett; der Fluss ist aber die tiefste Stelle im Tal. Danach wird die Reihe flussabwaerts
    monoton gemacht (laufendes Minimum), weil ein Fluss nicht bergauf fliesst.
-4. Ausgabe: daten/spree-lauf.json (Punkte, Kilometer, Hoehen, Orte).
+4. Ausgabe: werkzeuge/hochwasser/lauf.js (Punkte, Kilometer, Hoehen, Orte).
 
 Aufruf: python3 tools/spree-modell/lauf.py
 """
@@ -22,7 +22,7 @@ import numpy as np
 import tifffile
 
 HIER = pathlib.Path(__file__).resolve().parent
-ZIEL = HIER.parent.parent / "daten" / "spree-lauf.json"
+ZIEL = HIER.parent.parent / "werkzeuge" / "hochwasser" / "lauf.js"
 CACHE = pathlib.Path("/tmp/lp-spree-cache")
 FLUSS = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_rivers_europe.geojson"
 COP = ("https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_{ns}{lat:02d}_00_{ew}{lon:03d}_00_DEM"
@@ -170,7 +170,7 @@ def main():
         i = min(range(len(punkte)), key=lambda k: weg(punkte[k], (lon, lat)))
         orte.append({"name": name, "km": round(km[i], 1), "hoehe": hoehe[i], "nr": i})
     ZIEL.parent.mkdir(parents=True, exist_ok=True)
-    ZIEL.write_text(json.dumps({
+    ZIEL.write_text("/* Lauf und Hoehen der Spree, erzeugt mit tools/spree-modell/lauf.py */\nvar SPREE_LAUF=" + json.dumps({
         "quelle": ("Flusslauf: Natural Earth 10m (gemeinfrei). Hoehen: Copernicus DEM GLO-30 (Copernicus, "
                    "Amazon Open Data), je Punkt das Minimum im Umkreis von etwa 200 m, flussabwaerts monoton. "
                    "Rechenweg: tools/spree-modell/lauf.py"),
@@ -179,7 +179,7 @@ def main():
         "punkte": [[round(p[0], 4), round(p[1], 4)] for p in punkte],
         "hoehe": hoehe,
         "orte": orte,
-    }, ensure_ascii=False, separators=(",", ":")))
+    }, ensure_ascii=False, separators=(",", ":")) + ";\n")
     for o in orte:
         assert o["km"] >= 0
         print("%-28s km %6.1f  %5.1f m" % (o["name"], o["km"], o["hoehe"]))

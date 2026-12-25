@@ -4,13 +4,14 @@ Daten und Rechenweg für `werkzeuge/hochwasser/`.
 
 ## Was das Werkzeug zeigt
 
-Die Spree von der Oberlausitz bis Berlin als Karte, dazu die Ganglinie an vier Pegeln.
+Ein räumliches Ufer, an dem das Wasser steigt und fällt, die Spree von der Oberlausitz bis Berlin
+als Satellitenkarte mit Relief und die Ganglinie an vier Pegeln.
 Die Schülerinnen und Schüler stellen Regenmenge, Versiegelung, freien Platz in der
 Talsperre Spremberg und den Spreewald ein und verfolgen die Hochwasserwelle.
 
 ## Daten (`lauf.py`)
 
-    python3 tools/spree-modell/lauf.py     # schreibt daten/spree-lauf.json (rund 4 KB)
+    python3 tools/spree-modell/lauf.py     # schreibt werkzeuge/hochwasser/lauf.js (rund 4 KB)
 
 - **Flusslauf**: Natural Earth 10 m, `ne_10m_rivers_europe` (gemeinfrei). Alle Abschnitte
   mit dem Namen „Spree“ werden an ihren Endpunkten verbunden, beginnend an der Quelle,
@@ -24,6 +25,19 @@ Talsperre Spremberg und den Spreewald ein und verfolgen die Hochwasserwelle.
   Fluss nicht bergauf fließt. Ergebnis: 278 m im Bergland, 96 m an der Talsperre, 69 m in
   Cottbus, 50 m im Spreewald, 30 m in Berlin.
 - Braucht `numpy`, `tifffile` und `imagecodecs`. Die Kacheln liegen danach in `/tmp/lp-spree-cache`.
+
+## Bilder
+
+- **Karte** (`karte.py ZIEL.webp`): Satellitenfarben aus dem Sentinel-2-Mosaik von ESA WorldCover 2021
+  (CC BY 4.0), Relief aus dem Copernicus DEM. Rand: 13,15 bis 15,0 Grad Ost, 51,02 bis 52,66 Grad Nord,
+  gleiche Zahlen in `hochwasser.js` (`LO0` bis `LA1`). Braucht `rasterio` und `opencv`.
+- **Ufer** (`ufer.py wiese|kai ORDNER 0,0.1,...,2.8 32 80`): Blender als Python-Modul. Maße in Metern,
+  z = 0 ist der normale Wasserstand. Uferwiese auf 0,8 m, Weg und Haus auf 1,5 m, Kellerfenster ab 1,63 m.
+  In Berlin-Mitte unterer Uferweg auf 0,8 m, Straße auf 2,05 m. 29 Bilder je Ufer, je Bild rund 30 Sekunden.
+  Die Texte in `folge()` richten sich nach diesen Höhen. Modelle und Texturen von Poly Haven (CC0) liegen
+  dabei im Ordner `roh/`: tree_small_02, shrub_02, grass_medium_01, grass_medium_02, dandelion_01,
+  painted_wooden_bench, street_lamp_01 als glTF, die Oberflächen als `roh/tex/NAME_Diffuse.jpg` und `_Rough.jpg`.
+  Danach auf den Hintergrund #F3F5E9 legen und als WebP `wiese-00` bis `wiese-28`, `kai-00` bis `kai-28` sichern.
 
 ## Modell (`werkzeuge/hochwasser/hochwasser.js`)
 

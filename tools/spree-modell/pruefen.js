@@ -3,7 +3,7 @@ const fs=require('fs');
 let src=fs.readFileSync(require('path').join(__dirname, '../../werkzeuge/hochwasser/hochwasser.js'),'utf8');
 // Rechenteil herausschneiden (bis "---------- Zeichnen")
 let kern=src.split('/* ---------- Zeichnen')[0].replace(/^[\s\S]*?var STD =/,'var STD =');
-const f=new Function(kern+`
+const f=new Function('var SPREE_LAUF=null;'+kern+`
   var aus={};
   this.setze=function(r,s,t,w){regen=r;siegel=s;talsperre=t;spreewald=w;rechne();};
   this.spitze=spitze; this.stand=stand; this.PEGEL=PEGEL; this.STD=STD;

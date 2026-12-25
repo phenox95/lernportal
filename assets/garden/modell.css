@@ -125,19 +125,19 @@ main .au-wahl{margin-top:var(--space-md)}
 .bz-zelle{width:52%;padding-left:.6rem}.bz-balken{display:block;height:1rem;background:#1F4A8C}
 
 /* Hochwasser Spree */
-.hw-paar .mb-links h3{float:none}
 .hw-tun .knopf[aria-pressed="true"]{border-bottom:3px solid var(--color-accent);color:var(--color-accent)}
-.hw-bild{display:block;width:100%;height:auto;background:#F3F5E9;margin:0 0 var(--space-xs)}
-#hw-karte{aspect-ratio:1.171}#hw-kurve{aspect-ratio:3}
-.hw-regler{margin:0 0 var(--space-xs);max-width:none;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem}
-.hw-regler label{flex:1 1 11rem;font-size:.95em}
-.hw-regler input[type=range]{flex:1 1 9rem;min-width:7rem}
-.hw-regler output{flex:0 0 auto;font-weight:600;min-width:6.5rem}
-.hw-regler select{flex:1 1 9rem}
-.hw-tun{margin:0 0 var(--space-xs);max-width:none}
-.hw-tun .knopf{margin:0 var(--space-xs) var(--space-xs) 0}
-.hw-text{margin:var(--space-xs) 0;min-height:6em;max-width:none}
-.hw-legende{list-style:none;margin:var(--space-sm) 0 0;padding:0;max-width:none}
-.hw-legende li{margin:0 0 .35rem;font-size:.95em;line-height:1.4}
-.hw-ring{display:inline-block;width:.9rem;height:.9rem;border-radius:.2rem;vertical-align:-.1rem;margin-right:.4rem}
-.hw-ring{border:1px solid #6B7268}.hw-berg{background:#B9C2A8}.hw-sand{background:#E3DCC3}.hw-wald{background:#A9C29F}.hw-mitte{background:#D5DBE3}.hw-stadt{background:#E3C0B8}
+.hw-bild{display:block;width:100%;height:auto;background:#F3F5E9;margin:0 0 var(--space-xs)}#hw-ufer{aspect-ratio:1.6}#hw-kurve{aspect-ratio:4.09;margin:0;cursor:pointer}#hw-karte{aspect-ratio:.6985;cursor:pointer}
+.hw-uhr{display:flex;align-items:center;max-width:none;margin:0 0 var(--space-xs)}.hw-uhr .knopf{flex:0 0 auto;margin:0 var(--space-md) 0 0}.hw-uhr label{flex:1 1 auto;margin:0}.hw-uhr input{display:block;width:100%}
+.hw-regler{margin:0 0 var(--space-sm);max-width:none;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between}.hw-regler label{margin-right:var(--space-sm)}.hw-regler output{font-weight:600;white-space:nowrap}.hw-regler input{flex:1 0 100%;width:100%}
+.hw-tun{margin:0;max-width:none}.hw-tun .knopf{margin:0 var(--space-sm) .2rem 0}.hw-name{display:block}
+.hw-text{margin:var(--space-xs) 0 0;min-height:3em;max-width:none}.hw-zeichen{margin:0;max-width:none}.hw-strich{display:inline-block;width:1.4rem;height:.3rem;background:#1F5FB0;vertical-align:.2em;margin-right:.35rem}.hw-mehr{height:.5rem;background:#7B4FA3;vertical-align:.08em;margin-left:.6rem}.hw-hoch{height:.75rem;background:#C8402F;vertical-align:-.05em;margin-left:.6rem}
+.hw-legende{margin:0;padding-left:1.1rem;max-width:none}.hw-legende li{margin:0 0 .35rem}
+@media (min-width:26em){.hw-zwei{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);grid-column-gap:var(--space-md);align-items:start}}
+@media (min-width:44em) and (max-width:61.99em){.hw-zwei{display:block}.hw-zwei #hw-karte{max-width:15rem}}
+@media (min-width:62em){#hw-ufer{max-width:max(calc((100vh - 35.5rem) * 1.6),26rem)}#hw-karte{max-width:max(calc((100vh - 26rem) * .6985),13rem)}}
+
+/* Neue Modelle: Bild links, Regler und Erklaerung rechts, schon ab kleinen Tablets */
+.mb-neu h3{margin:0 0 var(--space-xs)}.mb-neu input[type=range]{accent-color:var(--color-accent)}.mn-knoepfe{margin:0 0 var(--space-xs);max-width:none}.mn-knoepfe .knopf{margin:0 var(--space-sm) .2rem 0}
+.mn-knoepfe .knopf[aria-pressed="true"]{border-bottom:3px solid var(--color-accent);color:var(--color-accent)}
+@media (min-width:44em){.mb-paar.mb-neu:not(.mb-drei){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-column-gap:var(--space-lg);align-items:start;width:94vw;max-width:104rem;margin-left:50%;transform:translateX(-50%)}.mb-paar.mb-neu:not(.mb-drei) .mb-links{display:block}.mb-paar.mb-neu>div+div{margin-top:0}}
+@media (min-width:62em){.mn-kurz .lead{max-width:none}.mn-kurz .passt{padding-top:var(--space-md)}.passt-modell .mb-neu h3{float:none;min-height:0;line-height:1.3;margin:0 0 var(--space-xs)}.passt-modell .mb-neu .mb-links h3{margin-right:0}}

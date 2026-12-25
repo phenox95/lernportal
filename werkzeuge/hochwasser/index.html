@@ -30,49 +30,47 @@
 <div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="../../">Start</a></li><li><a href="../../biologie/">Biologie</a></li><li><a href="../../geografie/">Geografie</a></li><li><a href="../../alle/">Material</a></li><li><a href="../../bne/">Nachhaltigkeit</a></li><li><a href="../../nachrichten/">Nachrichten</a></li><li><a href="../../begriffe/">Begriffe</a></li><li><a href="../../kalender/">Kalender</a></li></ul></nav></div></div>
 <div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
 
-<main id="inhalt" data-werkzeug="hochwasser">
+<main id="inhalt" class="mn-kurz" data-werkzeug="hochwasser">
 <section class="titel rahmen" aria-labelledby="h-wz">
   <p class="klein neben"><a href="../../geografie/">Geografie</a>, Klasse 7 bis 10, Wasser und Naturrisiken</p>
   <h1 id="h-wz">Wann kommt das Hochwasser in Berlin an?</h1>
-  <p class="lead">Die Spree ist 382 Kilometer lang. Ihr Wasser fließt langsam. Hier siehst du, was nach einem starken Regen in der Lausitz passiert und wie lange es dauert, bis die Welle Berlin erreicht.</p>
+  <p class="lead">Von der Lausitz bis Berlin regnet es stark. Das Wasser läuft die Spree hinunter. Spiele die Welle ab und schau, was am Ufer passiert.</p>
 </section>
 <section class="abschnitt rahmen passt passt-modell" aria-labelledby="h-au1">
-  <h2 id="h-au1">Karte und Modell</h2>
-  <div class="mb-paar hw-paar">
+  <h2 id="h-au1">Das Wasser steigt</h2>
+  <div class="mb-paar mb-neu hw-paar">
   <div class="mb-links">
-    <h3>Die Spree von der Quelle bis Berlin</h3>
-    <canvas id="hw-karte" class="hw-bild" width="820" height="700" role="img" aria-label="Karte des Spreelaufs von der Oberlausitz über Cottbus und den Spreewald bis Berlin. Der Fluss wird dicker und rot, wo gerade Hochwasser ist."></canvas>
-    <canvas id="hw-kurve" class="hw-bild" width="900" height="300" role="img" aria-label="Ganglinie: der Abfluss am gewählten Pegel über 30 Tage. Nach dem Regen steigt die Kurve langsam an und fällt noch langsamer ab."></canvas>
-    <p class="klein neben">Flusslauf: Natural Earth (gemeinfrei). Höhen: Copernicus DEM GLO-30 (Copernicus, Amazon Open Data). Länge der gezeichneten Linie 297 km, weil die Linie die Schleifen des Flusses abkürzt. Rechenweg: <code>tools/spree-modell/lauf.py</code>.</p>
+    <p class="mn-knoepfe" role="group" aria-label="Ort am Fluss"><button type="button" class="knopf" data-ort="cottbus" aria-pressed="false">Cottbus</button><button type="button" class="knopf" data-ort="luebben" aria-pressed="false">Lübben</button><button type="button" class="knopf" data-ort="koepenick" aria-pressed="true">Berlin-Köpenick</button><button type="button" class="knopf" data-ort="mitte" aria-pressed="false">Berlin-Mitte</button></p>
+    <canvas id="hw-ufer" class="hw-bild" width="1024" height="640" role="img" aria-label="Räumliches Bild vom Ufer mit aufgeschnittenem Boden: links der Fluss mit einer Messlatte, rechts Wiese, Bank, Weg und Haus. In Berlin-Mitte sind es Kaimauer, Uferweg und Straße. Das Wasser steigt und fällt mit der eingestellten Zeit. Der Text rechts beschreibt den Stand."></canvas>
+    <div class="au-regler hw-uhr"><button type="button" class="knopf voll" id="hw-ab">Welle abspielen</button><label for="hw-zeit">Zeit: <output id="hw-zeit-wert">Tag 1, 0 Uhr</output><input type="range" id="hw-zeit" min="0" max="719" step="1" value="0"></label></div>
+    <canvas id="hw-kurve" class="hw-bild" width="900" height="220" role="img" aria-label="Kurve: der Abfluss am gewählten Ort über 30 Tage. Nach dem Regen steigt die Kurve langsam an und fällt noch langsamer ab."></canvas>
   </div>
   <div class="mb-rechts">
-    <h3>Stelle den Regen ein</h3>
-    <p class="hw-regler"><label for="hw-regen">Regen in anderthalb Tagen</label>
-      <input type="range" id="hw-regen" min="10" max="120" step="5" value="60">
-      <output id="hw-regen-wert">60 mm</output></p>
-    <p class="hw-regler"><label for="hw-siegel">Versiegelte Flächen im Einzugsgebiet</label>
-      <input type="range" id="hw-siegel" min="0" max="40" step="2" value="10">
-      <output id="hw-siegel-wert">10 %</output></p>
-    <p class="hw-regler"><label for="hw-talsperre">Freier Platz in der Talsperre Spremberg</label>
-      <input type="range" id="hw-talsperre" min="0" max="38" step="1" value="17">
-      <output id="hw-talsperre-wert">17 Mio. m³</output></p>
-    <p class="hw-tun" role="group" aria-label="Spreewald"><span class="klein neben">Spreewald: </span> <button type="button" class="knopf" data-wald="natur" aria-pressed="true">natürlich</button><button type="button" class="knopf" data-wald="kanal" aria-pressed="false">Umflutkanal offen</button></p>
-    <p class="hw-regler"><label for="hw-zeit">Tag und Stunde</label>
-      <input type="range" id="hw-zeit" min="0" max="719" step="1" value="0">
-      <output id="hw-zeit-wert">Tag 1, 0 Uhr</output></p>
-    <p class="hw-tun"><button type="button" class="knopf" id="hw-ab">Welle abspielen</button><button type="button" class="knopf" id="hw-neu">Von vorn</button></p>
-    <p class="hw-regler"><label for="hw-pegel">Pegel für die Kurve</label>
-      <select id="hw-pegel"><option value="cottbus">Cottbus</option><option value="luebben">Lübben, hinter dem Spreewald</option><option value="koepenick" selected>Berlin-Köpenick</option><option value="mitte">Berlin-Mitte</option></select></p>
-    <p class="hw-text" id="hw-text" aria-live="polite"></p>
-    <ul class="hw-legende">
-      <li><span class="hw-ring hw-berg"></span><b>Bergland:</b> Hier ist es steil. Das Wasser läuft schnell los.</li>
-      <li><span class="hw-ring hw-sand"></span><b>Lausitz:</b> Sandboden. Viel Regen versickert und kommt erst Tage später im Fluss an.</li>
-      <li><span class="hw-ring hw-wald"></span><b>Spreewald:</b> Ein Binnendelta aus über 200 Fließen, 30 km lang. Die Wiesen halten das Wasser wie ein Schwamm.</li>
-      <li><span class="hw-ring hw-mitte"></span><b>Mittlere Spree:</b> Flaches Land mit vielen Seen. Die Welle wird langsam und breit.</li>
-      <li><span class="hw-ring hw-stadt"></span><b>Berlin:</b> Der Fluss ist hier fast ohne Gefälle. Das Wasser fließt nur 9 cm in der Sekunde.</li>
-    </ul>
+    <div class="hw-zwei">
+      <div><canvas id="hw-karte" class="hw-bild" width="760" height="1088" role="img" aria-label="Satellitenkarte mit dem Lauf der Spree vom Lausitzer Bergland über Talsperre, Cottbus, Spreewald und Lübben bis Berlin. Der Fluss wird dicker und rot, wo gerade Hochwasser ist."></canvas>
+        <p class="klein hw-zeichen"><span class="hw-strich"></span>normal <span class="hw-strich hw-mehr"></span>höher <span class="hw-strich hw-hoch"></span>Hochwasser</p></div>
+      <div>
+        <p class="hw-regler"><label for="hw-regen">Regen in anderthalb Tagen</label><output id="hw-regen-wert">120 mm</output><input type="range" id="hw-regen" min="10" max="120" step="5" value="120"></p>
+        <p class="hw-regler"><label for="hw-siegel">Versiegelte Flächen</label><output id="hw-siegel-wert">10 %</output><input type="range" id="hw-siegel" min="0" max="40" step="2" value="10"></p>
+        <p class="hw-regler"><label for="hw-talsperre">Freier Platz in der Talsperre</label><output id="hw-talsperre-wert">17 Mio. m³</output><input type="range" id="hw-talsperre" min="0" max="38" step="1" value="17"></p>
+        <p class="hw-tun" role="group" aria-label="Spreewald"><span class="hw-name">Spreewald</span><button type="button" class="knopf" data-wald="natur" aria-pressed="true">natürlich</button><button type="button" class="knopf" data-wald="kanal" aria-pressed="false">Umflutkanal offen</button></p>
+        <p class="hw-tun"><button type="button" class="knopf" id="hw-neu">Von vorn</button></p>
+      </div>
+    </div>
+    <p class="hw-text" id="hw-text"></p>
+    <p class="hw-text" id="hw-spitze" aria-live="polite"></p>
   </div>
   </div>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-au3">
+  <h2 id="h-au3">So ist das Land am Fluss</h2>
+  <ul class="hw-legende">
+    <li><b>Bergland:</b> Hier ist es steil. Das Wasser läuft schnell los.</li>
+    <li><b>Lausitz:</b> Der Boden ist Sand. Viel Regen versickert. Er kommt erst Tage später im Fluss an.</li>
+    <li><b>Spreewald:</b> Der Fluss teilt sich in über 200 kleine Arme. Die Wiesen halten das Wasser wie ein Schwamm.</li>
+    <li><b>Zwischen Lübben und Berlin:</b> Das Land ist flach und hat viele Seen. Die Welle wird langsam und breit.</li>
+    <li><b>Berlin:</b> Der Fluss hat hier fast kein Gefälle. Das Wasser fließt nur 9 cm in der Sekunde.</li>
+  </ul>
 </section>
 <section class="abschnitt rahmen" aria-labelledby="h-au2">
   <h2 id="h-au2">Aufgaben</h2>
@@ -81,16 +79,18 @@
     <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Lokalisiere</b> auf der Karte: Cottbus, den Spreewald und Berlin. <b>Nenne</b> die Höhe über dem Meer am Anfang der Linie und in Berlin. Die Zahlen stehen hinter den Ortsnamen.</li>
     <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span>Spiele die Welle ab. <b>Beschreibe</b>, wie sie sich von oben nach unten bewegt.</li>
     <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Vergleiche</b> die Kurven von Cottbus und Berlin-Köpenick bei 120 mm Regen. <b>Erkläre</b> die beiden Unterschiede: Die Welle kommt später an und sie ist flacher.</li>
-    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span>Stelle die Versiegelung von 10 auf 40 Prozent. <b>Beschreibe</b> die Änderung am Pegel Berlin-Köpenick und <b>erkläre</b> sie.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span>Stelle die Versiegelung von 10 auf 40 Prozent. <b>Beschreibe</b>, was sich in Berlin-Köpenick am Ufer und in der Kurve ändert. <b>Erkläre</b> die Änderung.</li>
     <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span>Schalte den Spreewald auf „Umflutkanal offen“. <b>Erkläre</b>, warum die Welle dadurch höher wird und früher ankommt.</li>
     <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Verknüpfe</b> drei Angaben zu einer Wirkungskette: Starkregen, Sandboden, Fließgeschwindigkeit 17 cm in der Sekunde. <b>Erkläre</b> damit, warum die Spree anders reagiert als ein Gebirgsfluss.</li>
     <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span>Die Talsperre Spremberg wird auch für Niedrigwasser gebraucht: Im Sommer gibt sie Wasser ab, damit die Spree in Berlin nicht zu wenig führt. <b>Beurteile</b>, ob sie im Frühjahr lieber voll oder halb leer stehen sollte. <b>Begründe</b> mit dem Modell und <b>nenne</b> beide Interessen.</li>
     <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Entwickle</b> drei Maßnahmen gegen Hochwasser in Berlin. <b>Ordne</b> jede einem Abschnitt des Flusses zu und <b>begründe</b> mit dem Modell, wo sie am meisten bringt.</li>
   </ol>
   <details class="au-hilfe"><summary>Wörter und Satzanfänge</summary><p class="mass"><b>Ab-fluss:</b> Wie viel Wasser in einer Sekunde am Pegel vorbeifließt, gemessen in Kubikmetern je Sekunde (m³/s).<br><b>Pe-gel:</b> Die Messstelle am Fluss. Sie misst den Wasserstand.<br><b>Ein-zugs-ge-biet:</b> Das ganze Gebiet, aus dem Regen in diesen Fluss läuft. Bei der Spree sind das 10 100 km².<br><b>Hoch-was-ser-wel-le:</b> Der Berg aus Wasser, der nach dem Regen den Fluss hinunterläuft.<br><b>Rück-halt:</b> Wasser wird festgehalten, zum Beispiel in einer Talsperre oder auf nassen Wiesen. Danach fließt es langsam ab.<br><b>Ver-sie-ge-lung:</b> Der Boden ist mit Asphalt, Stein oder Beton bedeckt. Regen kann nicht versickern.<br><b>Gang-li-nie:</b> Die Kurve, die zeigt, wie sich der Abfluss von Tag zu Tag ändert.</p><p class="mass">Der Abfluss steigt ab Tag …, weil …<br>In Berlin kommt die Welle später an als in Cottbus, weil …<br>Je mehr Flächen versiegelt sind, desto …, weil …<br>Der Spreewald wirkt wie …</p></details>
-  <p class="klein neben mass"><b>Das ist ein Modell.</b> Echt sind: der Flusslauf (Natural Earth), die Höhen (Copernicus DEM GLO-30), die Länge von 382 km, das Einzugsgebiet von rund 10 100 km², der mittlere Abfluss von 38 m³/s am Pegel Sophienwerder und 22 m³/s am Pegel Mühlendamm, die Fließgeschwindigkeiten (im Mittel 50 cm/s, zwischen Cottbus und Köpenick 17 cm/s, in Berlin 9 cm/s) und der Stauraum der Talsperre Spremberg: 38,5 Mio. m³, davon sind 17,4 Mio. m³ für Hochwasser reserviert (Landesamt für Umwelt Brandenburg). Mehr Platz gibt es nur, wenn man vorher Wasser ablässt. Die Quelle selbst liegt höher als der Anfang der gezeichneten Linie. Gerechnet und grob geschätzt sind: der normale Abfluss in Cottbus, Lübben und Köpenick, die Flächen der fünf Abschnitte, wie viel Regen abfließt und wie lange das Wasser braucht, bis es im Fluss ankommt. Der Wasserstand wird mit einer Faustformel aus dem Abfluss berechnet. Im Oberlauf folgt die gezeichnete Linie einem östlichen Quellarm, deshalb ist Bautzen nicht eingezeichnet. <b>Vergleich mit der Wirklichkeit:</b> Im Juni 2013 kam das Hochwasser am 5. und 6. Juni mit rund 146 m³/s in Spremberg an und am 12. Juni mit rund 90 m³/s in Lübben, also etwa 6 bis 7 Tage später und viel flacher. Das Modell kommt auf eine ähnliche Zeit. Ab 0,8 m und 1,5 m über normal meldet die Seite nasse Wiesen und volle Ufer. Diese Grenzen haben wir gewählt, in echt sind sie an jedem Ort anders. Das Modell zeigt Größenordnungen und Zusammenhänge, es ist keine Vorhersage. Eine echte Hochwasserwarnung kommt vom Landesumweltamt.</p>
+  <p class="klein neben mass"><b>Das ist ein Modell.</b> Echt sind: der Flusslauf (Natural Earth), die Höhen (Copernicus DEM GLO-30), die Länge von 382 km, das Einzugsgebiet von rund 10 100 km², der mittlere Abfluss von 38 m³/s am Pegel Sophienwerder und 22 m³/s am Pegel Mühlendamm, die Fließgeschwindigkeiten (im Mittel 50 cm/s, zwischen Cottbus und Köpenick 17 cm/s, in Berlin 9 cm/s) und der Stauraum der Talsperre Spremberg: 38,5 Mio. m³, davon sind 17,4 Mio. m³ für Hochwasser reserviert (Landesamt für Umwelt Brandenburg). Mehr Platz gibt es nur, wenn man vorher Wasser ablässt. Die Quelle selbst liegt höher als der Anfang der gezeichneten Linie. Gerechnet und grob geschätzt sind: der normale Abfluss in Cottbus, Lübben und Köpenick, die Flächen der fünf Abschnitte, wie viel Regen abfließt und wie lange das Wasser braucht, bis es im Fluss ankommt. Der Wasserstand wird mit einer Faustformel aus dem Abfluss berechnet. Im Oberlauf folgt die gezeichnete Linie einem östlichen Quellarm, deshalb ist Bautzen nicht eingezeichnet. <b>Vergleich mit der Wirklichkeit:</b> Im Juni 2013 kam das Hochwasser am 5. und 6. Juni mit rund 146 m³/s in Spremberg an und am 12. Juni mit rund 90 m³/s in Lübben, also etwa 6 bis 7 Tage später und viel flacher. Das Modell kommt auf eine ähnliche Zeit. Im Bild wird die Uferwiese ab etwa 0,8 m über normal nass, der Weg am Haus ab etwa 1,2 m. In Berlin-Mitte schützt eine Mauer die Straße bis etwa 2 m. Diese Grenzen haben wir gewählt, in echt sind sie an jedem Ort anders. Die beiden Ufer sind gebaute Beispiele und keine echten Orte. Cottbus, Lübben und Köpenick haben im Bild das gleiche Ufer. Das Modell zeigt Größenordnungen und Zusammenhänge, es ist keine Vorhersage. Eine echte Hochwasserwarnung kommt vom Landesumweltamt.</p>
+  <p class="klein neben mass"><b>Karte und Bilder:</b> Flusslauf Natural Earth (gemeinfrei). Die gezeichnete Linie ist 297 km lang, weil sie die Schleifen abkürzt. Satellitenbild: ESA WorldCover 2021, enthält veränderte Copernicus-Sentinel-Daten, CC BY 4.0. Höhen: Copernicus DEM GLO-30. Ufer: eigene Rechnung mit Blender, Pflanzen, Bänke, Lampen und Oberflächen von Poly Haven (CC0).</p>
 </section>
 <script src="../../assets/garden/modell.js"></script>
+<script src="lauf.js"></script>
 <script src="hochwasser.js"></script>
 </main>
 <footer class="fuss">

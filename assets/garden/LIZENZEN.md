@@ -115,8 +115,10 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 
 ## Modell Hochwasser an der Spree (`werkzeuge/hochwasser/`, 25.12.2026, Rechenweg `tools/spree-modell/lauf.py`)
 
-- Flusslauf in `daten/spree-lauf.json`: Natural Earth, 10 m, `ne_10m_rivers_europe`, gemeinfrei. Die Abschnitte mit dem Namen „Spree“ wurden verbunden, an der Mündung in die Havel abgeschnitten und alle 2 km neu abgetastet.
-- Höhen in `daten/spree-lauf.json`: Copernicus DEM GLO-30, [Copernicus](https://spacedata.copernicus.eu/), über Amazon Open Data (`copernicus-dem-30m`). Je Punkt das Minimum im Umkreis von etwa 200 m, flussabwärts laufendes Minimum.
+- Flusslauf in `werkzeuge/hochwasser/lauf.js`: Natural Earth, 10 m, `ne_10m_rivers_europe`, gemeinfrei. Die Abschnitte mit dem Namen „Spree“ wurden verbunden, an der Mündung in die Havel abgeschnitten und alle 2 km neu abgetastet.
+- Höhen in `werkzeuge/hochwasser/lauf.js`: Copernicus DEM GLO-30, [Copernicus](https://spacedata.copernicus.eu/), über Amazon Open Data (`copernicus-dem-30m`). Je Punkt das Minimum im Umkreis von etwa 200 m, flussabwärts laufendes Minimum.
+- `bilder/hochwasser/spree.webp`: Satellitenmosaik Sentinel-2 aus ESA WorldCover 2021, © ESA WorldCover project, enthält veränderte Copernicus-Sentinel-Daten (2021), CC BY 4.0, mit Relief aus dem Copernicus DEM GLO-30. Eigene Bearbeitung.
+- `bilder/hochwasser/wiese-*.webp` und `kai-*.webp`: eigene Rechnung mit Blender (`tools/spree-modell/ufer.py`). Bäume, Sträucher, Gras, Bank, Laterne und Oberflächen von [Poly Haven](https://polyhaven.com/), CC0.
 - Kennzahlen im Text (Länge 382 km, Einzugsgebiet rund 10 100 km², mittlerer Abfluss 38 m³/s am Pegel Sophienwerder und 22 m³/s am Pegel Mühlendamm, Fließgeschwindigkeiten 50/17/9 cm je Sekunde, nutzbarer Stauraum der Talsperre Spremberg 42,7 Mio. m³): veröffentlichte Angaben, im Text der Seite genannt.
 - Das Abflussmodell ist eigene Arbeit. Flächen der Abschnitte, Abflussbeiwerte und Rückhaltezeiten sind geschätzt und auf der Seite als Modell gekennzeichnet.
 
