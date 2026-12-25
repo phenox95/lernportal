@@ -140,7 +140,7 @@
 .al-mess { margin: var(--space-xs) 0 var(--space-md); width: 100%; max-width: 34em; border-collapse: collapse; }
 .al-mess th, .al-mess td { padding: var(--space-xs) var(--space-sm) var(--space-xs) 0; border-bottom: 1px solid var(--color-rule); text-align: left; }
 .al-mess .al-feld { width: 5.5rem; }
-.al-mess .al-lang { width: 100%; max-width: 16rem; }
+.al-mess .al-lang { width: 100%; max-width: 16rem; text-align: left; }
 .al-breit { display: block; width: 100%; max-width: 40em; height: auto; }
 .al-breit-tab { max-width: 46em; }
 .al-breit-tab th, .al-breit-tab td { vertical-align: top; }
