@@ -16,17 +16,28 @@ Die WorldCover-Klassen werden auf fünf Gruppen zusammengefasst:
 Anteile im Ausschnitt: 53,6 / 25,8 / 17,6 / 0,0 / 3,0 Prozent.
 
 ## Modell (werkzeuge/stadtklima/stadtklima.js)
-Jedes Feld bekommt einen Grundwert für eine Sommernacht, in Grad über dem
-Umland: bebaut +4,2, offener Boden +1,0, Wiese 0,0, Wald −0,8, Wasser −1,2.
+Jedes Feld bekommt einen Grundwert, verglichen mit einer Wiese im Umland:
+
+| | Wiese | Wald | bebaut | offener Boden | Wasser |
+|---|---|---|---|---|---|
+| Nacht, 4 Uhr | 0 | +2,0 | +4,5 | +1,0 | +5,5 |
+| Tag, 14 Uhr | 0 | −3,0 | +0,5 | +0,5 | −4,0 |
+
 Danach wird zweimal über die Nachbarschaft gemittelt (Kastenfilter mit Radius 3
 und 2 Feldern), weil Wärme sich in der Luft verteilt und ein einzelnes
 Grundstück das Viertel nicht allein bestimmt.
 
-Die Werte sind gerundete Erfahrungswerte aus Messungen in Städten, keine
-Messreihe für Berlin. Das steht auch auf der Seite im Modellhinweis.
+Quelle für Richtung und Größe: Klimaanalyse 2022, Umweltatlas Berlin, Karte
+04.10.2 (`https://www.berlin.de/umweltatlas/klima/klimaanalyse/2022/`).
+Um 4 Uhr im Beispielgebiet Grunewald bis City West: Rasen 14,2 °C (Minimum),
+begrünte Innenhöfe 16,5 bis 18 °C, versiegelte Höfe und breite Straßen bis 1,5 K
+mehr, über großen Gewässern 21,8 °C (Maximum). Wälder sind nachts „relativ warm“,
+weil das Kronendach sie abschirmt. Um 14 Uhr: Versiegeltes und Rasen am heißesten,
+Baumbestand mindestens 3 K darunter, die niedrigsten Werte über Wasser.
+
+Eine erste Fassung hatte nachts Wald (−0,8) und Wasser (−1,2) als kühlste Flächen.
+Das ist für die Nacht falsch herum und gilt nur am Tag.
 
 Ein Pinselstrich ändert 3 mal 3 Felder, also etwa 1,2 mal 1,2 Kilometer.
 Neben dem Mittel über alle bebauten Felder zeigt die Seite den Wert für das
-geänderte Viertel (geänderte Felder plus 1 Kilometer drumherum) vorher und
-nachher. Geprüft: 8 Striche Bäume in der Innenstadt senken dort 3,01 auf 2,30
-Grad, 8 Striche Bebauung heben 1,78 auf 2,09 Grad.
+geänderte Viertel (geänderte Felder plus 1 Kilometer drumherum) vorher und nachher.

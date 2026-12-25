@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blutzucker: Wie bleibt er im Gleichgewicht?</title>
+<title>Stadtklima Berlin: Tag und Nacht im Sommer</title>
 <link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/favicon/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
@@ -34,15 +34,16 @@
 <section class="titel rahmen" aria-labelledby="h-wz">
   <p class="klein neben"><a href="../../geografie/">Geografie</a>, Klasse 9 und 10, Stadt und Klima</p>
   <h1 id="h-wz">Warum ist es nachts in Berlin wärmer als im Umland?</h1>
-  <p class="lead">Die Karte zeigt, womit Berlin bedeckt ist: Wald, Wiese, Häuser, Wasser. Du kannst die Stadt umbauen und siehst, was mit der Sommernacht passiert.</p>
+  <p class="lead">Die Karte zeigt, womit Berlin bedeckt ist: Wald, Wiese, Häuser, Wasser. Du kannst die Stadt umbauen und siehst, was mit der Wärme am Tag und in der Nacht passiert.</p>
 </section>
 <section class="abschnitt rahmen passt passt-modell" aria-labelledby="h-au1">
   <h2 id="h-au1">Karte und Modell</h2>
   <div class="mb-paar sk-paar">
   <div class="mb-links">
-    <h3>Berlin in der Sommernacht</h3>
+    <h3>Berlin im Sommer</h3>
+    <p class="sk-wahl" role="group" aria-label="Tageszeit wählen"><button type="button" class="knopf" data-zeit="nacht" aria-pressed="true">Nacht, 4 Uhr</button><button type="button" class="knopf" data-zeit="tag" aria-pressed="false">Tag, 14 Uhr</button></p>
     <p class="sk-wahl" role="group" aria-label="Was die Karte zeigt"><button type="button" class="knopf" data-zeigt="temp" aria-pressed="true">Wärme zeigen</button><button type="button" class="knopf" data-zeigt="land" aria-pressed="false">Landbedeckung zeigen</button></p>
-    <canvas id="sk-bild" class="sk-bild" width="900" height="540" role="img" aria-label="Karte von Berlin. In der Wärmeansicht sind die bebauten Viertel in der Mitte hell und warm, Wälder und Seen am Rand dunkel und kühl."></canvas>
+    <canvas id="sk-bild" class="sk-bild" width="900" height="540" role="img" aria-label="Karte von Berlin. In der Wärmeansicht ist kühl blau und warm rot. Nachts sind die Innenstadt und große Seen warm, Wiesen kühl. Am Tag sind Wälder und Seen kühl."></canvas>
     <p class="klein neben">Landbedeckung: ESA WorldCover, 10 Meter, Jahr 2021, CC BY 4.0. Ein Feld der Karte ist 400 mal 400 Meter groß. Der Ausschnitt reicht von 13,09 bis 13,76 Grad Ost und von 52,34 bis 52,68 Grad Nord.</p>
   </div>
   <div class="mb-rechts">
@@ -52,10 +53,10 @@
     <p class="sk-tun"><button type="button" class="knopf" id="sk-neu">Von vorn</button></p>
     <p class="sk-text" id="sk-text" aria-live="polite"></p>
     <ul class="sk-legende">
-      <li><span class="sk-ring sk-wald"></span>Wald und Bäume: kühlen, weil sie Schatten geben und Wasser verdunsten.</li>
-      <li><span class="sk-ring sk-wiese"></span>Wiese, Acker, Park: speichern wenig Wärme.</li>
+      <li><span class="sk-ring sk-wald"></span>Wald und Bäume: kühlen am Tag stark, durch Schatten und verdunstetes Wasser. Nachts hält das Blätterdach etwas Wärme fest.</li>
+      <li><span class="sk-ring sk-wiese"></span>Wiese, Acker, Park: werden am Tag heiß. Nachts kühlen sie am schnellsten aus, dort entsteht kalte Luft.</li>
       <li><span class="sk-ring sk-bau"></span>Bebaut und versiegelt: Stein und Asphalt speichern die Wärme des Tages und geben sie nachts ab.</li>
-      <li><span class="sk-ring sk-wasser"></span>Wasser: erwärmt sich langsam und kühlt die Luft darüber.</li>
+      <li><span class="sk-ring sk-wasser"></span>Wasser: erwärmt sich langsam. Am Tag kühlt es. Nachts bleibt die Luft darüber warm.</li>
     </ul>
   </div>
   </div>
@@ -63,18 +64,18 @@
 <section class="abschnitt rahmen" aria-labelledby="h-au2">
   <h2 id="h-au2">Aufgaben</h2>
   <ol class="au-aufg">
-    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Beschreibe</b> mit der Wärmeansicht, wo in Berlin es nachts am wärmsten ist und wo am kühlsten.</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Beschreibe</b> mit der Wärmekarte, wo es in Berlin nachts warm ist und wo es kühl ist.</li>
     <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Vergleiche</b> die beiden Ansichten. <b>Nenne</b> drei Stellen, an denen die Landbedeckung die Wärme erklärt.</li>
-    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Lokalisiere</b> das Tempelhofer Feld, den Grunewald und den Müggelsee auf der Karte. Nutze eine Karte aus dem Atlas.</li>
-    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span>Pflanze mit 10 Strichen Bäume mitten in der Stadt. <b>Beschreibe</b>, wie sich der Wert für dein Viertel ändert, und <b>erkläre</b> warum.</li>
-    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Vergleiche</b> drei Maßnahmen an derselben Stelle: Bäume, Wiese, Wasser. Drücke dazwischen „Von vorn“. <b>Erkläre</b>, welche am meisten bringt.</li>
-    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span>Bebaue das Tempelhofer Feld. <b>Erkläre</b> am Modell, was das für die Nachbarschaft bedeutet.</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span>Schalte zwischen Tag und Nacht um. <b>Vergleiche</b> das Tempelhofer Feld, den Grunewald und den Müggelsee.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span>Pflanze mit 10 Strichen Bäume mitten in der Stadt. <b>Beschreibe</b>, wie sich der Wert für dein Viertel am Tag und in der Nacht ändert. <b>Erkläre</b> den Unterschied.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Vergleiche</b> drei Maßnahmen an derselben Stelle: Bäume, Wiese, Wasser. Drücke dazwischen „Von vorn“. <b>Erkläre</b>, welche am Tag am meisten kühlt und welche in der Nacht.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span>Bebaue das Tempelhofer Feld. <b>Erkläre</b> am Modell, was das nachts für die Nachbarschaft bedeutet.</li>
     <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Erkläre</b>, warum der Unterschied nachts größer ist als am Tag. Nutze die Begriffe Wärmespeicher und Verdunstung.</li>
     <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span>In Berlin fehlen Wohnungen. <b>Beurteile</b> den Streit um die Bebauung des Tempelhofer Feldes. Stelle beide Seiten dar und <b>begründe</b> deine Abwägung.</li>
     <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Entwickle</b> einen Plan für deinen Kiez: drei Maßnahmen gegen die Hitze. <b>Begründe</b> jede mit dem Modell und <b>nenne</b> eine Schwierigkeit bei der Umsetzung.</li>
   </ol>
-  <details class="au-hilfe"><summary>Wörter und Satzanfänge</summary><p class="mass"><b>Wär-me-in-sel:</b> Eine Stadt ist wärmer als ihr Umland, vor allem nachts.<br><b>ver-sie-gelt:</b> Der Boden ist mit Asphalt, Stein oder Beton bedeckt. Wasser kann nicht versickern.<br><b>Ver-duns-tung:</b> Wasser wird zu Dampf. Dabei wird es kühler.<br><b>Wär-me-spei-cher:</b> Stein und Beton nehmen am Tag Wärme auf und geben sie nachts ab.<br><b>Ent-sie-ge-lung:</b> Asphalt oder Beton werden entfernt, dort wächst wieder etwas.</p><p class="mass">In der Mitte der Stadt ist es nachts …, weil …<br>Bäume kühlen, weil sie … und …<br>Die Maßnahme bringt viel, weil …, aber sie ist schwierig, weil …</p></details>
-  <p class="klein neben mass"><b>Das ist ein Modell.</b> Die Karte ist echt: Sie kommt aus den Satellitendaten von ESA WorldCover (10 Meter, 2021) und ist auf Felder von 400 mal 400 Metern zusammengefasst. Die Temperaturen sind gerechnet, nicht gemessen. Jedes Feld bekommt einen Grundwert (bebaut plus 4,2 Grad, Wald minus 0,8 Grad, Wasser minus 1,2 Grad über dem Umland), danach wird über die Nachbarschaft gemittelt, weil sich Wärme in der Luft verteilt. Das sind gerundete Erfahrungswerte aus Messungen in Städten. In echt hängt die Wärmeinsel auch vom Wetter, vom Wind, von der Höhe der Häuser und vom Verkehr ab, und in einer klaren, windstillen Sommernacht ist der Unterschied größer als im Mittel.</p>
+  <details class="au-hilfe"><summary>Wörter und Satzanfänge</summary><p class="mass"><b>Wär-me-in-sel:</b> Eine Stadt ist wärmer als ihr Umland, vor allem nachts.<br><b>ver-sie-gelt:</b> Der Boden ist mit Asphalt, Stein oder Beton bedeckt. Wasser kann nicht versickern.<br><b>Ver-duns-tung:</b> Wasser wird zu Dampf. Dabei wird es kühler.<br><b>Wär-me-spei-cher:</b> Stein und Beton nehmen am Tag Wärme auf und geben sie nachts ab.<br><b>Ent-sie-ge-lung:</b> Asphalt oder Beton werden entfernt, dort wächst wieder etwas.</p><p class="mass">In der Mitte der Stadt ist es nachts …, weil …<br>Am Tag kühlen Bäume, weil sie … und …<br>Nachts kühlt die Wiese schneller aus als …, weil …<br>Die Maßnahme bringt viel, weil …, aber sie ist schwierig, weil …</p></details>
+  <p class="klein neben mass"><b>Das ist ein Modell.</b> Die Karte ist echt: Sie kommt aus den Satellitendaten von ESA WorldCover (10 Meter, 2021) und ist auf Felder von 400 mal 400 Metern zusammengefasst. Die Temperaturen sind gerechnet, nicht gemessen. Jedes Feld bekommt einen Grundwert, verglichen mit einer Wiese im Umland. Nachts um 4 Uhr: bebaut 4,5 Grad wärmer, Wald 2 Grad wärmer, Wasser 5,5 Grad wärmer. Am Tag um 14 Uhr: bebaut 0,5 Grad wärmer, Wald 3 Grad kühler, Wasser 4 Grad kühler. Danach wird über die Nachbarschaft gemittelt, weil sich Wärme in der Luft verteilt. Die Werte sind gerundet nach der <a href="https://www.berlin.de/umweltatlas/klima/klimaanalyse/2022/kartenbeschreibung/">Klimaanalyse 2022 im Umweltatlas Berlin</a>. Kleine Teiche halten viel weniger Wärme als große Seen. In echt hängt die Wärmeinsel auch vom Wetter, vom Wind, von der Höhe der Häuser und vom Verkehr ab, und in einer klaren, windstillen Sommernacht ist der Unterschied größer als im Mittel.</p>
 </section>
 <script src="../../assets/garden/modell.js"></script>
 <script src="stadtklima.js"></script>
