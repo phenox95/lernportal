@@ -26,5 +26,5 @@ def org(a):
     if n=='nucleus': m|=(L('ne')>0)|(L('nucleolus')>0); m=N.binary_closing(m,iterations=3); m=N.binary_fill_holes(m); l,_=N.label(m); c=np.bincount(l.ravel()); c[0]=0; m=l==c.argmax()
     np.save(f'f-{n}.npy',weich(m,s)); print(n,m.mean())
 with T(4) as p:
-    f=[p.submit(zelle)]+[p.submit(org,a) for a in [][:0] and [('nucleus',1.5),('mito',1.),('golgi',.8),('er',.7),('lyso',.9),('endo',.9),('ld',.9)]]
+    f=[p.submit(zelle)]+[p.submit(org,a) for a in [('nucleus',1.5),('mito',1.),('golgi',.8),('er',.7),('lyso',.9),('endo',.9),('ld',.9)]]
     [x.result() for x in f]
