@@ -18,7 +18,7 @@ def nachweis(*namen):
         if " " in n:
             return n
         t = FOTOS.nachweis(n)
-        for w, namen in (("Zeichnung:", ("magen-schnitt", "speicheldruesen", "zotten-zeichnung")), ("Wandtafel:", ("wandtafel", "verdauung", "verdauung-grau")), ("Röntgenbild:", ("roentgen",)), ("MRT-Film:", ("mrt-aus", "mrt-ein"))):
+        for w, namen in (("Zeichnung:", ("magen-schnitt", "speicheldruesen", "zotten-zeichnung")), ("Wandtafel:", ("wandtafel", "verdauung", "verdauung-grau")), ("Röntgenbild:", ("roentgen",)), ("Mikroskop-Bild:", ("blutzellen",)), ("MRT-Film:", ("mrt-aus", "mrt-ein")), ("3D-Modell:", ("herz-schnitt", "lunge-modell", "muskel-modell", "bauch-modell"))):
             if n in namen:
                 t = t.replace("Foto:", w, 1)
         return t
@@ -95,6 +95,8 @@ def verdauung(zahlen=False, druesen=False, datei="verdauung", farbe="currentColo
             mx = a[0] + (-46 if art == "end" else 46)
             s += '<circle cx="%d" cy="%d" r="48" fill="#fff" stroke="%s" stroke-width="5"/><text x="%d" y="%d" text-anchor="middle" font-size="64" font-weight="700" fill="#111">%d</text>' % (mx, a[1], farbe, mx, a[1] + 23, i + 1)
         else:
+            if n == 5:
+                s += '<path d="M500 1084V1000" stroke="%s" stroke-width="6"/>' % farbe
             s += '<text x="%d" y="%d" text-anchor="%s" font-size="%d" font-weight="700" fill="%s">%s</text>' % (x, y, art, groesse, farbe, t)
     return s + '</svg>'
 
@@ -108,6 +110,32 @@ def mrt(pfad="../../bilder/mrt-%s.webp", linie="#ffb000", groesse=44):
               '<g font-size="%d" font-weight="700" fill="#fff" stroke="#111" stroke-width="9" paint-order="stroke" stroke-linejoin="round" text-anchor="middle"><text x="205" y="%d">Lunge</text><text x="500" y="%d">Herz</text><text x="350" y="%d">Zwerchfell</text></g></g></g>'
               % (x, groesse, kopf, pfad % name, weg, weg, linie, groesse, lunge - 60, 405 if x == 0 else 445, hoch)
               )
+    return s + "</svg>"
+
+
+# Blutkreislauf: Nummer, Name, Lage des Textes, Ankerart (Bild 1000 × 1130)
+KREISLAUF = ((1, "rechte Herzhälfte", 250, 545, "end"), (2, "Lunge", 690, 130, "start"), (3, "linke Herzhälfte", 750, 545, "start"), (4, "Muskel", 500, 770, "middle"), (5, "Dünndarm", 500, 1118, "middle"))
+
+
+def kreislauf(zahlen=False, grau=False, pfad="../../bilder/%s.webp", farbe="currentColor", groesse=36):
+    """Blutkreislauf als Schema: oben die Lunge, in der Mitte das Herz, unten Muskel und Dünndarm. Rot durchgezogen: viel Sauerstoff, blau gestrichelt: wenig Sauerstoff"""
+    rot, blau = ("#111", "#111") if grau else ("#d5343a", "#2458b8")
+    k = ("g" if grau else "f") + ("z" if zahlen else "n")
+    s = ('<svg class="sw-kreis" viewBox="-90 0 1180 1130" role="img" aria-label="Schema vom Blutkreislauf. Blut mit wenig Sauerstoff fließt aus Muskel und Dünndarm zur rechten Herzhälfte und weiter zur Lunge. Blut mit viel Sauerstoff fließt von der Lunge zur linken Herzhälfte und weiter zu Muskel und Dünndarm.">'
+         '<defs><marker id="kr-%s" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="%s"/></marker><marker id="kb-%s" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="%s"/></marker></defs>' % (k, rot, k, blau))
+    for f, weg in ((blau, "M400 445C400 390 290 390 290 300V210H345"), (rot, "M655 210H710V300C710 390 600 390 600 445"), (rot, "M610 600C700 610 780 640 780 700V830H575"), (rot, "M780 830V1000H620"), (blau, "M425 830H220V700C220 640 300 610 385 600"), (blau, "M380 1000H220V850")):
+        s += '<path d="%s" fill="none" stroke="%s" stroke-width="13" stroke-linejoin="round"%s marker-end="url(#k%s-%s)"/>' % (weg, f, ' stroke-dasharray="26 13"' if f == blau and (grau is False or weg[1:4] in ("400", "425", "380")) else "", "r" if weg.startswith(("M655", "M610", "M780")) else "b", k)
+    f = ' style="filter:grayscale(1)"' if grau else ""
+    s += ('<image href="%s" x="355" y="10" width="290" height="271"%s/>' % (pfad % "lunge-modell", f) + '<image href="%s" x="380" y="395" width="240" height="250" preserveAspectRatio="xMidYMid meet"%s/>' % (pfad % "herz-schnitt", f) +
+          '<g transform="translate(590 790) rotate(90)"><image href="%s" x="0" y="0" width="28" height="170" preserveAspectRatio="none"%s transform="scale(2.6 1)"/></g>' % (pfad % "muskel-modell", f) + '<image href="%s" x="420" y="880" width="160" height="205" preserveAspectRatio="xMidYMid meet"%s/>' % (pfad % "bauch-modell", f))
+    for n, t, x, y, a in KREISLAUF:
+        if zahlen:
+            cx, cy = {1: (330, 545), 2: (700, 100), 3: (670, 545), 4: (500, 770), 5: (640, 1085)}[n]
+            if n == 5:
+                s += '<path d="M612 1066L520 1000" stroke="#111" stroke-width="6"/>'
+            s += '<circle cx="%d" cy="%d" r="34" fill="#fff" stroke="#111" stroke-width="5"/><text x="%d" y="%d" text-anchor="middle" font-size="44" font-weight="700" fill="#111">%d</text>' % (cx, cy, cx, cy + 16, n)
+        else:
+            s += '<text x="%d" y="%d" text-anchor="%s" font-size="%d" font-weight="700" fill="%s">%s</text>' % (x, y, a, groesse, farbe, t.replace(" ", '</tspan><tspan x="%d" dy="%d">' % (x, round(groesse * 1.15))).join(('<tspan>', '</tspan>')))
     return s + "</svg>"
 
 
@@ -144,6 +172,8 @@ html.lp-lesen-schmal .pr-folie .sw-weg { width: 100%; height: auto; }
 .sw-rollen { display: grid; grid-gap: 16px; margin: 0 0 18px; padding: 0; list-style: none; }
 .sw-rollen li { padding: 14px 18px; border: 1px solid var(--color-rule); font-size: 23px; line-height: 1.35; }
 .sw-rollen b { display: block; margin: 0 0 4px; font-size: 27px; }
+.sw-kreis { display: block; width: auto; max-width: 100%; height: 500px; margin: 0 auto; }
+html.lp-lesen-schmal .pr-folie .sw-kreis { width: 100%; height: auto; }
 .sw-mrt, .sw-flasche { display: block; width: 100%; height: auto; }
 .sw-saetze { margin: 0 0 18px; padding: 0; list-style: none; }
 .sw-saetze li { padding: 12px 0; border-bottom: 1px solid var(--color-rule); font-size: 28px; line-height: 1.35; }
