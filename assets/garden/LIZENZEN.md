@@ -68,9 +68,9 @@
 - Gesteinsschnitte in `bilder/vulkan`: gemalt mit Strukturen aus Gesteinsfotos von Poly Haven (cliff_side, marble_cliff_01, marble_cliff_03, rock_face_03, gravel_floor_02, burned_ground_01), CC0.
 - Wind und Regen in `werkzeuge/monsun/wetter.js`: ERA5, Mittel 1990 bis 2019, aufbereitet von WeatherBench 2. Enthält veränderte Informationen des Copernicus Climate Change Service. Weder die Europäische Kommission noch das ECMWF haften für die Nutzung dieser Informationen.
 - Bilder in `bilder/impfung`, `bilder/genmutation`: eigene Berechnung, Moleküle aus Strukturen der Protein Data Bank (CC0): 1IGT, 2RKC, 5YXW, 1BNA, 2HBS.
-- Fresszelle in `bilder/zelle` (`tier-*`, `mikro-tier-*`, `fresszelle`): Datensatz jrc_macrophage-2 von [OpenOrganelle](https://openorganelle.janelia.org/), HHMI Janelia, COSEM Project Team, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), über registry.opendata.aws/janelia-cosem (abgerufen am 23.12.2026). Zugeschnitten, eingefärbt, teils neu berechnet.
+- Fresszelle in `bilder/zelle` (`schnitt-tier-*`, `grau-tier-*`, `fresszelle`): Datensatz jrc_macrophage-2 von [OpenOrganelle](https://openorganelle.janelia.org/), HHMI Janelia, COSEM Project Team, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), über registry.opendata.aws/janelia-cosem (abgerufen am 23.12.2026). Zugeschnitten, eingefärbt, teils neu berechnet.
 - `bilder/zelle/chloroplast.webp`: Tabakblatt, Kirk Czymmek u. a., Danforth Plant Science Center, [EMPIAR-11831](https://doi.org/10.6019/EMPIAR-11831), CC0. Zugeschnitten.
-- Pflanzenzelle in `bilder/zelle` (`pflanze-*`, `mikro-pflanze-*`): eigene Berechnung (`tools/zelle-modell/pflanze.py`).
+- Pflanzenzelle in `bilder/zelle` (`schnitt-pflanze-*`, `grau-pflanze-*`): eigene Berechnung (`tools/zelle-modell/`), Studiolicht `studio_small_09` von Poly Haven, CC0.
 
 - `bilder/weltkarte-relief.jpg`: eigene Karte (Skript `tools/weltkarte-relief.py`). Höhen und Meerestiefen: Tilezen/Mapzen Terrain Tiles (ETOPO1, NOAA; GMTED2010 und SRTM, courtesy of the U.S. Geological Survey; weitere Quellen: github.com/tilezen/joerd, docs/attribution.md). Küsten: Natural Earth, gemeinfrei.
 ## Präsentation Allergie (`biologie/klasse-9/gesundheit/allergie/bilder/`, 24.12.2026)
@@ -97,7 +97,7 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 ## Präsentationen Nervensystem (`biologie/klasse-9/nervensystem/`, 24.12.2026)
 
 - `bilder/nervenzelle/` (`ganz`, `nah`, `krank`, `faser`): eigenes Computermodell, mit Blender gerendert (`tools/nervenzelle-modell/`). Zellkörper und Dendriten in `ganz` sind Messdaten einer echten menschlichen Nervenzelle: H01, Harvard University und Google, CC BY 4.0, Zelle 1304599410, bearbeitet. Axon, Hülle und Endknöpfchen nachgebaut. Studiolicht: `studio_small_09` von Poly Haven, CC0.
-- Im Ordner `biologie/klasse-9/nervensystem/bilder/`: Fotos von Flickr (CC BY 2.0, über Open Images), aufbereitet mit `tools/nervensystem-bilder/`: Elfmeter, Hand, Herd, Dose, Kamera, Klassenraum, Domino, Auge, Iris. `synapse-em` und `nervenfasern-em`: Elektronenmikroskop, H01, Harvard University und Google, CC BY 4.0, Ausschnitt und Kontrast bearbeitet. `lineal`: eigene Zeichnung mit Holzoberfläche `ash_veneer` von Poly Haven, CC0.
+- Im Ordner `biologie/klasse-9/nervensystem/bilder/`: Fotos von Flickr (CC BY 2.0, über Open Images), aufbereitet mit `tools/nervensystem-bilder/`: Elfmeter, Hand, Herd, Dose, Kamera, Klassenraum, Domino, Auge, Iris. `synapse-em` und `nervenfasern-em`: Elektronenmikroskop, H01, Harvard University und Google, CC BY 4.0, Ausschnitt und Kontrast bearbeitet. `fang-lineal`: eigene Zeichnung mit Holzoberfläche `ash_veneer` von Poly Haven, CC0.
 - Fotos und Grafiken von Wikimedia Commons im selben Ordner, verkleinert. Urheber, Lizenz und Adresse je Bild: `biologie/klasse-9/nervensystem/quelle/bilder.json`. `nervensystem.webp` (OpenStax, CC BY 4.0): Beschriftung entfernt, gespiegelt.
 
 ## Daten der Diagramme (`daten/`, 24.12.2026, Rechenweg `tools/klimadaten.py`)
@@ -119,3 +119,17 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 - Höhen in `daten/spree-lauf.json`: Copernicus DEM GLO-30, [Copernicus](https://spacedata.copernicus.eu/), über Amazon Open Data (`copernicus-dem-30m`). Je Punkt das Minimum im Umkreis von etwa 200 m, flussabwärts laufendes Minimum.
 - Kennzahlen im Text (Länge 382 km, Einzugsgebiet rund 10 100 km², mittlerer Abfluss 38 m³/s am Pegel Sophienwerder und 22 m³/s am Pegel Mühlendamm, Fließgeschwindigkeiten 50/17/9 cm je Sekunde, nutzbarer Stauraum der Talsperre Spremberg 42,7 Mio. m³): veröffentlichte Angaben, im Text der Seite genannt.
 - Das Abflussmodell ist eigene Arbeit. Flächen der Abschnitte, Abflussbeiwerte und Rückhaltezeiten sind geschätzt und auf der Seite als Modell gekennzeichnet.
+
+## Präsentationen Risikoräume (`geografie/klasse-7/risikoraeume/`, 24.12.2026)
+
+- Im Ordner `geografie/klasse-7/risikoraeume/bilder/`: Fotos von Flickr (CC BY 2.0, über Open Images) und Wikimedia Commons, zugeschnitten mit `tools/risikoraeume-bilder/`. Urheber, Lizenz und Adresse je Bild: `geografie/klasse-7/risikoraeume/quelle/bilder.json`.
+- `karte-europa`, `karte-sizilien`, `karte-jangtse`: eigene Karten. Höhen und Meerestiefen: Tilezen/Mapzen Terrain Tiles (ETOPO1, NOAA; GMTED2010 und SRTM, courtesy of the U.S. Geological Survey; weitere Quellen: github.com/tilezen/joerd, docs/attribution.md). Küsten, Grenzen, Flüsse: Natural Earth, gemeinfrei.
+- `regen-winter`, `regen-sommer`: eigene Karten. Niederschlag und Wind: ERA5, Mittel 1990 bis 2019. Enthält veränderte Informationen des Copernicus Climate Change Service; weder die Europäische Kommission noch ECMWF haften für die Nutzung. Höhen wie oben.
+- `schnitt-*`: Ausschnitte aus dem eigenen Monsun-Modell (`tools/monsun-modell/`), Landfarben Sentinel-2, ESA WorldCover, CC BY 4.0.
+- Diagramme Mumbai, Cherrapunji, Kalkutta: eigene Zeichnungen, Werte gerundet nach GHCN-Daily, NOAA National Centers for Environmental Information.
+- Buchbilder in `monsun-indien/praesentation/bilder/` und `jangtse-hochwasser/bilder/`: Diercke Geographie 7/8, Westermann. Keine freie Lizenz, auf Wunsch von Felix im Portal, Seite steht am Bild.
+
+## Präsentationen Migration (`geografie/klasse-8/migration/`, 24.12.2026)
+
+- Im Ordner `geografie/klasse-8/migration/bilder/`: Fotos von Flickr (CC BY 2.0, über Open Images), zum Teil zugeschnitten mit `tools/pyramiden/fotos.py`. Urheber, Lizenz und Adresse je Bild: `geografie/klasse-8/migration/quelle/bilder.json`.
+- Bevölkerungspyramiden auf den Folien: eigene Zeichnung. Daten: United Nations, World Population Prospects 2024, CC BY 3.0 IGO.
