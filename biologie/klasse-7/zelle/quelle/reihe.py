@@ -156,7 +156,7 @@ def _linie(x, y, px, py):
 
 def zellbild(welt):
     """Bild der Zelle im SVG, welt: pflanze oder tier"""
-    return '<image href="%s" x="0" y="0" width="1600" height="900"/>' % ("../../bilder/modell-pflanzenzelle.webp" if welt == "pflanze" else GARDEN + "zelle/tier-3.webp")
+    return '<image href="%s" x="0" y="0" width="1600" height="900"/>' % ("../../bilder/modell-%s.webp" % ("pflanzenzelle" if welt == "pflanze" else "tierzelle-raum"))
 
 
 def zellziffern(welt, nummern, name):
