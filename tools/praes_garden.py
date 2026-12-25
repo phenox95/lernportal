@@ -119,18 +119,19 @@ def bild(pfad, w, h, alt, cls=""):
     return '<img%s src="%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async">' % ((' class="%s"' % cls) if cls else "", pfad, w, h, e(alt))
 
 
-def seite(pfad, titel, beschreibung, folien, speicher, fach="bio", stil="", skript="", messen=False, ueben=False, direkt=False, zurueck="../", zurueck_text="Zur Stundenseite"):
+def seite(pfad, titel, beschreibung, folien, speicher, fach="bio", stil="", skript="", messen=False, ueben=False, direkt=False, spiel=True, zurueck="../", zurueck_text="Zur Stundenseite"):
     """Schreibt <pfad>/praesentation/index.html. pfad = Stundenordner ab Repo-Wurzel, speicher = Schlüssel für localStorage
     (Fragen, eure Frage). stil und skript: nur für Dinge, die allein diese Stunde braucht.
     messen=True lädt assets/js/messen.js (Reaktionstest am Board, Klassenmessung, Vermuten und Prüfen, Gruppenwerte per QR-Code).
     ueben=True lädt assets/garden/praes-ueben.js (Karten ablegen, Wahlfragen, richtig oder falsch, Stammbäume).
     direkt=True schreibt <pfad>/index.html, für Präsentationen, die selbst die Stundenadresse sind (ohne Ordner praesentation/).
+    spiel=False: Präsentation ohne Begriffe und Belohnungsspiele (kein Unterricht, zum Beispiel ein AG-Vorschlag).
     zurueck, zurueck_text: Ziel und Text des Links unten links."""
     pfad = pfad.strip("/")
     ziel = os.path.join(REPO, pfad, "index.html" if direkt else "praesentation/index.html")
     root = "../" * (pfad.count("/") + (1 if direkt else 2))
     m = re.search(r'<script type="application/json" id="lp-spiel-daten">.*?</script>', open(ziel, encoding="utf-8").read(), re.S) if os.path.exists(ziel) else None
-    if not m:
+    if not m and spiel:
         raise SystemExit("lp-spiel-daten fehlt in " + ziel)
     html = """<!DOCTYPE html>
 <html lang="de">
@@ -172,7 +173,7 @@ def seite(pfad, titel, beschreibung, folien, speicher, fach="bio", stil="", skri
        "messen_css": '<link rel="stylesheet" href="%sassets/css/messen.css">\n' % root if messen else "",
        "ueben_css": '<link rel="stylesheet" href="%sassets/garden/praes-ueben.css">\n' % root if ueben else "",
        "ueben_js": '<script src="%sassets/garden/praes-ueben.js" defer></script>\n' % root if ueben else "",
-       "messen_js": '<script src="%sassets/js/messen.js" defer></script>\n' % root if messen else "", "spiel": m.group(0)}
+       "messen_js": '<script src="%sassets/js/messen.js" defer></script>\n' % root if messen else "", "spiel": m.group(0) if m else ""}
     open(ziel, "w", encoding="utf-8").write(html)
     minuten = sum(int(x) for x in re.findall(r'class="pr-zeit" data-min="(\d+)"', html))
     print("%s: %d Folien, %d Minuten." % (os.path.relpath(ziel, REPO), len(folien), minuten))
