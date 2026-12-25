@@ -119,6 +119,11 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 - `blut-rund`, `blut-sichel`, `dna-stueck`, `haemoglobin`: Ausschnitte aus den eigenen Bildern in `bilder/genmutation/`. DNA (1BNA) und Hämoglobin (2HBS) aus der Protein Data Bank (CC0), die Blutzellen sind nachgebaut.
 - `karte-laktose.webp`: eigene Karte, Umrisse und Relief aus Natural Earth (gemeinfrei), Klassen nach Schulbuch, schematisch. Rechenweg: `biologie/klasse-10/genetik/hundezuchtverein/quelle/karte-laktose.py`.
 
+## Modell Alterspyramide (`werkzeuge/bevoelkerung/`, 25.12.2026, Rechenweg `tools/bevoelkerung-modell/daten.py`)
+
+- `daten/bevoelkerung.json`: World Population Prospects 2019, United Nations Population Division, [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/deed.de). Textfassungen aus dem R-Paket `wpp2019` über den CRAN-Spiegel bei GitHub. Zehn Länder, 21 Altersgruppen, Fünf-Jahres-Schritte von 1950 bis 2100, Werte in Tausend, auf Tausend gerundet.
+- Die eigene Vorausberechnung auf der Seite ist eigene Arbeit. Überlebensanteile und Geburten je Frau werden aus denselben UN-Zahlen abgelesen, das steht auf der Seite.
+
 ## Modell Hochwasser an der Spree (`werkzeuge/hochwasser/`, 25.12.2026, Rechenweg `tools/spree-modell/lauf.py`)
 
 - Flusslauf in `werkzeuge/hochwasser/lauf.js`: Natural Earth, 10 m, `ne_10m_rivers_europe`, gemeinfrei. Die Abschnitte mit dem Namen „Spree“ wurden verbunden, an der Mündung in die Havel abgeschnitten und alle 2 km neu abgetastet.
