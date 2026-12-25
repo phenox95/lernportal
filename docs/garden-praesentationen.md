@@ -36,4 +36,4 @@ Zuerst die Reihen, die nach den Ferien weitergehen.
 
 Die Präsentationen der Pakete 9 bis 12 liegen nicht im Ordner `praesentation/`, sondern sind selbst die Seite der Stunde (`<stunde>/index.html`). Die Adresse bleibt, das Skript ruft dafür `seite(…, direkt=True)` auf. Ohne Begriffe und Belohnungsspiele (AG-Vorschlag) kommt `spiel=False` dazu. Alte Präsentationen findet man mit `grep -rl lp-pres --include=index.html .`.
 
-Danach fehlt noch die Vorlage `vorlage/praesentation/`. `biologie/klasse-8/zelle/fotosynthese-1/praesentation/` ist nur eine Weiterleitung und bleibt.
+Die Vorlage `vorlage/praesentation/` ist seit 25.12.2026 ebenfalls im Garden-Stil, geschrieben von `vorlage/quelle/praesentation.py`. `biologie/klasse-8/zelle/fotosynthese-1/praesentation/` ist nur eine Weiterleitung und bleibt.
