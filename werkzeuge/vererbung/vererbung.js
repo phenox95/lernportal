@@ -102,5 +102,5 @@
   el("vb-zwei").addEventListener("click", function () { if (!zelle) return; vergleich = wuerfeln(); zahl++; male(); text(); });
   el("vb-leer").addEventListener("click", function () { zelle = null; vergleich = null; zahl = 0; el("vb-zwei").disabled = true; male(); text(); });
   function groesse() { var b = C.clientWidth; if (!b) return; var d = Math.min(2, window.devicePixelRatio || 1); C.width = Math.round(b * d); C.height = Math.round(C.width * .62); male(); }
-  window.addEventListener("resize", groesse); groesse(); text();
+  window.addEventListener("resize", groesse); zelle = wuerfeln(); zahl = 1; el("vb-zwei").disabled = false; groesse(); text();   /* die erste Eizelle liegt schon da */
 })();
