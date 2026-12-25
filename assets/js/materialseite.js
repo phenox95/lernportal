@@ -1,12 +1,13 @@
 /* Lernportal – Materialseite pro Thema.
    Liest den eigenen Eintrag aus projects.json (Feld "dateien") und zeigt die Dateien in Gruppen.
-   Einbinden mit defer, NACH material.js. Quelle der Wahrheit ist projects.json, die Dateiliste steht nirgends sonst. */
+   Seite im Garden-Stil, geschrieben von tools/stundenseiten.py. Quelle der Wahrheit ist projects.json, die Dateiliste steht nirgends sonst. */
 (() => {
   "use strict";
 
   const body = document.body;
   const main = document.querySelector("main");
-  if (!body || !main) return;
+  const inhalt = document.getElementById("sts-inhalt");
+  if (!body || !main || !inhalt) return;
 
   const root = /^(\.\.\/|\.\/)+$/.test(body.dataset.root || "") ? body.dataset.root : "../";
 
@@ -90,7 +91,8 @@
   }
 
   function meldung(text, mitLink) {
-    main.replaceChildren();
+    inhalt.className = "rahmen sts-inhalt";
+    inhalt.replaceChildren();
     const box = neu("div", "ms-meldung");
     box.appendChild(neu("p", "", text));
     if (mitLink) {
@@ -98,48 +100,55 @@
       a.href = root;
       box.appendChild(a);
     }
-    main.appendChild(box);
+    inhalt.appendChild(box);
   }
 
-  /* Kopf aktualisieren: material.js hat die Leiste schon gebaut, hier nur Texte und Fachfarbe setzen */
-  function kopfSetzen(eintrag) {
-    const titel = String(eintrag.title || "").trim() || "Material";
+  /* Kopf der Seite (tools/stundenseiten.py): Weg zurück, Fach, Klasse, Reihe und Titel */
+  const VORSATZ = /^.*?\bStunde\s+\d+\s*:\s*/i;
+  function kopfSetzen(eintrag, themenfelder) {
+    const titel = String(eintrag.title || "").trim().replace(VORSATZ, "") || "Material";
     const fach = eintrag.subject === "Biologie" || eintrag.subject === "Geografie" ? eintrag.subject : "";
     const klasse = String(eintrag.grade || "").trim();
-    document.title = titel + " – Lernportal";
-    if (fach) body.dataset.subject = fach; else delete body.dataset.subject;
-    const zahlen = (klasse.match(/\d+/g) || []).map(Number);
-    body.dataset.dichte = zahlen.length && zahlen.every(n => n >= 9) ? "9-10" : "7-8";
-    const klassen = ["lp-bio", "lp-geo"];
-    document.querySelectorAll(".lp-kopf, .lp-titelblock").forEach(el => {
-      el.classList.remove(...klassen);
-      if (fach) el.classList.add(fach === "Biologie" ? "lp-bio" : "lp-geo");
-    });
-    const h1 = document.querySelector(".lp-haupttitel");
-    if (h1) h1.textContent = titel;
-    const block = document.querySelector(".lp-titelblock-text");
-    if (block) {
-      let meta = block.querySelector(".lp-meta");
-      if (!meta) { meta = neu("p", "lp-meta"); block.prepend(meta); }
-      meta.replaceChildren();
-      if (fach) meta.appendChild(neu("span", "lp-fach", fach));
-      if (fach && klasse) meta.appendChild(document.createTextNode(" "));
-      if (klasse) meta.appendChild(neu("span", "", klasse));
-      /* Reihe und Stundennummer (Feld folge), wie in der Liste der Themenfeld-Seite */
-      const reihe = String(eintrag.reihe || "").trim();
-      if (reihe) {
-        const nr = Number.isFinite(eintrag.folge) ? " · Nr. " + eintrag.folge : "";
-        if (meta.childNodes.length) meta.appendChild(document.createTextNode(" "));
-        const ziel = reiheLink(eintrag);
-        if (ziel) {
-          const a = neu("a", "lp-reihe", "Reihe " + reihe + nr);
-          a.href = ziel;
-          a.setAttribute("aria-label", "Reihe " + reihe + nr + ": alle Stunden der Reihe zeigen");
-          meta.appendChild(a);
-        } else meta.appendChild(neu("span", "lp-reihe", "Reihe " + reihe + nr));
-      }
-      meta.hidden = !fach && !klasse && !reihe;
+    document.title = titel + ": Lernportal";
+    main.classList.remove("fach-bio", "fach-geo");
+    if (fach) main.classList.add(fach === "Biologie" ? "fach-bio" : "fach-geo");
+    document.getElementById("sts-titel").textContent = titel;
+    const meta = document.getElementById("sts-meta");
+    meta.replaceChildren();
+    const uebersicht = reiheLink(eintrag);
+    if (uebersicht) {
+      const liste = themenfelder && Array.isArray(themenfelder[fach]) ? themenfelder[fach] : [];
+      const tf = liste.find(t => t && String(t.nr) === String(eintrag.themenfeld));
+      const a = neu("a", "", "Zurück zu „" + (tf && (tf.kurz || tf.titel) || "Themenfeld " + eintrag.themenfeld) + "“");
+      a.href = uebersicht;
+      meta.appendChild(a);
     }
+    const nr = String(eintrag.reihe || "").trim() && Number.isFinite(eintrag.folge) ? "Reihe " + eintrag.reihe + ", Nr. " + eintrag.folge : "";
+    meta.appendChild(neu("span", "sts-wo", [fach, klasse, nr, String(eintrag.dauer || "").trim()].filter(Boolean).join(" · ")));
+  }
+
+  /* Große Knöpfe im Kopf: jede Präsentation der Stunde, dazu Link und QR-Code */
+  function startSetzen(praesentationen) {
+    const box = document.getElementById("sts-start");
+    box.replaceChildren();
+    praesentationen.forEach(d => {
+      const pdf = typVon(d.url) === "pdf";
+      const a = neu("a", "", praesentationen.length > 1 || pdf ? d.titel : "Präsentation öffnen");
+      a.href = d.url;
+      if (pdf) { a.target = "_blank"; a.rel = "noopener"; }
+      box.appendChild(a);
+    });
+    const teilen = neu("button", "", "Link und QR-Code");
+    teilen.type = "button";
+    teilen.addEventListener("click", () => {
+      const oeffnen = () => window.LPTeilen && window.LPTeilen.open({ opener: teilen });
+      if (window.LPTeilen) { oeffnen(); return; }
+      const s = document.createElement("script");
+      s.src = root + "assets/js/teilen.js";
+      s.onload = oeffnen;
+      document.head.appendChild(s);
+    });
+    box.appendChild(teilen);
   }
 
   function zeile(datei) {
@@ -190,7 +199,7 @@
 
   /* Weiter und zurück in der Reihe: Nachbarn mit gleichem Fach, Themenfeld und Reihe, nach Feld "folge".
      Einträge, die schon als Datei einer anderen Seite gelten (Lernmodul einer Stunde), und Suchsel zählen nicht als eigene Stunde. */
-  function reihenNav(eintrag, alle) {
+  function reihenNav(eintrag, alle, rechts) {
     const reihe = String(eintrag.reihe || "").trim();
     if (!reihe || !Number.isFinite(eintrag.folge)) return;
     const teil = new Set();
@@ -205,7 +214,6 @@
     if (!vor && !nach && !uebersicht) return;
     const nav = neu("nav", "ms-reihe");
     nav.setAttribute("aria-label", "Reihe " + reihe);
-    const VORSATZ = /^.*?\bStunde\s+\d+\s*:\s*/i;
     const kurz = p => String(p.title || "").replace(VORSATZ, "");
     const schritt = (p, richtung) => {
       const a = neu("a", "ms-reihe-schritt ms-reihe-" + richtung);
@@ -223,7 +231,7 @@
       nav.appendChild(a);
     }
     nav.appendChild(nach ? schritt(nach, "nach") : neu("span", "ms-reihe-leer"));
-    main.appendChild(nav);
+    rechts.appendChild(nav);
   }
 
   /* Querbezüge (optional): Felder "verweise" und "bne" in projects.json, Titel der Ziele aus bne.json */
@@ -253,7 +261,7 @@
     }
     return [...aus.values()];
   }
-  function querbezuege(eintrag, alle, bne) {
+  function querbezuege(eintrag, alle, bne, rechts) {
     const ziele = Array.isArray(bne && bne.ziele) ? bne.ziele : [];
     const nrs = bneNummern(eintrag), rel = verwandte(eintrag, alle);
     if (!nrs.length && !rel.length) return;
@@ -290,7 +298,7 @@
       });
       abschnitt.appendChild(ul);
     }
-    main.appendChild(abschnitt);
+    rechts.appendChild(abschnitt);
   }
 
   /* Aktuell dazu (optional): Meldungen aus nachrichten.json, deren Feld "material" diesen Pfad enthält, höchstens 3, neueste zuerst */
@@ -298,7 +306,7 @@
   function datumLang(d) {
     return /^\d{4}-\d{2}-\d{2}$/.test(d || "") ? new Date(d + "T12:00:00").toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" }) : "";
   }
-  function aktuell(eintrag, meldungen) {
+  function aktuell(eintrag, meldungen, rechts) {
     const ich = normPfad(eintrag.path);
     const passend = (Array.isArray(meldungen) ? meldungen : [])
       .filter(n => n && n.sichtbar !== false && typeof n.titel === "string" && n.titel.trim()
@@ -336,11 +344,11 @@
     alle.href = root + "nachrichten/";
     mehr.appendChild(alle);
     abschnitt.appendChild(mehr);
-    main.appendChild(abschnitt);
+    rechts.appendChild(abschnitt);
   }
 
-  function zeigen(eintrag, alle, bne, meldungen) {
-    kopfSetzen(eintrag);
+  function zeigen(eintrag, alle, bne, meldungen, themenfelder) {
+    kopfSetzen(eintrag, themenfelder);
     const roh = Array.isArray(eintrag.dateien) ? eintrag.dateien : [];
     const dateien = roh.map(d => {
       if (!d || typeof d !== "object" || d.sichtbar === false) return null;
@@ -350,10 +358,14 @@
       return { titel, url, art: d.art, gruppe: gruppeVon(d.art), stufe: stufeVon(d.stufe) };
     }).filter(Boolean);
 
-    main.replaceChildren();
+    startSetzen(dateien.filter(d => d.gruppe === "stunde"));
+    /* links die Dateien, rechts Reihe, Verbindungen und Meldungen */
+    const links = neu("div", "sts-links"), rechts = neu("div", "sts-rechts");
+    inhalt.replaceChildren();
     if (!dateien.length) { meldung("Zu diesem Thema gibt es noch keine Dateien.", true); return; }
 
     GRUPPEN.forEach(g => {
+      if (g.id === "stunde") return;                      // steht als Knopf im Kopf
       const inGruppe = dateien.filter(d => d.gruppe === g.id);
       if (!inGruppe.length) return;
       const abschnitt = neu("section", "ms-gruppe");
@@ -364,38 +376,37 @@
       ul.setAttribute("aria-labelledby", h.id);
       inGruppe.forEach(d => ul.appendChild(zeile(d)));
       abschnitt.appendChild(ul);
-      main.appendChild(abschnitt);
+      links.appendChild(abschnitt);
     });
 
-    reihenNav(eintrag, Array.isArray(alle) ? alle : []);
+    reihenNav(eintrag, Array.isArray(alle) ? alle : [], rechts);
 
-    querbezuege(eintrag, Array.isArray(alle) ? alle : [], bne);
+    querbezuege(eintrag, Array.isArray(alle) ? alle : [], bne, rechts);
 
-    aktuell(eintrag, meldungen);
+    aktuell(eintrag, meldungen, rechts);
 
     if (dateien.some(d => d.gruppe === "ueben")) {
       const hinweis = neu("aside", "lp-hilfe ms-hinweis");
       hinweis.appendChild(neu("span", "lp-label", "Hinweis"));
       hinweis.appendChild(neu("p", "", "Dein Ergebnis bleibt nur auf diesem Gerät. Es wird nirgends gespeichert oder verschickt."));
-      main.appendChild(hinweis);
+      links.appendChild(hinweis);
     }
 
-    const adresse = location.origin + location.pathname.replace(/index\.html?$/i, "");
-    const fuss = neu("p", "ms-adresse");
-    fuss.appendChild(document.createTextNode("Diese Seite: "));
-    fuss.appendChild(neu("span", "ms-url", /^https?:/.test(location.protocol) ? adresse : location.pathname));
-    main.appendChild(fuss);
+    if (links.childNodes.length) inhalt.appendChild(links);
+    if (rechts.childNodes.length) inhalt.appendChild(rechts);
+    inhalt.className = "rahmen sts-inhalt" + (links.childNodes.length && rechts.childNodes.length ? " sts-zwei" : "");
   }
 
   Promise.all([
     fetch(root + "projects.json").then(r => { if (!r.ok) throw new Error("projects.json nicht ladbar"); return r.json(); }),
     fetch(root + "bne.json").then(r => (r.ok ? r.json() : {})).catch(() => ({})),
-    fetch(root + "nachrichten.json").then(r => (r.ok ? r.json() : {})).catch(() => ({}))
+    fetch(root + "nachrichten.json").then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch(root + "themenfelder.json").then(r => (r.ok ? r.json() : {})).catch(() => ({}))
   ])
-    .then(([daten, bne, nachrichten]) => {
+    .then(([daten, bne, nachrichten, themenfelder]) => {
       const eintrag = Array.isArray(daten) ? eigenerEintrag(daten) : null;
       if (!eintrag) { meldung("Zu dieser Seite gibt es keinen Eintrag in der Materialliste.", true); return; }
-      zeigen(eintrag, daten, bne, nachrichten && Array.isArray(nachrichten.eintraege) ? nachrichten.eintraege : []);
+      zeigen(eintrag, daten, bne, nachrichten && Array.isArray(nachrichten.eintraege) ? nachrichten.eintraege : [], themenfelder);
     })
     .catch(() => meldung("Die Materialien konnten nicht geladen werden.", true));
 })();
