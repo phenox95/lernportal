@@ -9,12 +9,14 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "quelle"))
 import reihe as R  # noqa: E402  (setzt den Pfad zu tools/)
 from praes_garden import auftrag, folie, fragenfeld, kopfzeile, schritte, selbst, titel  # noqa: E402
-from praes_uebung import FRAGE, aussagen, karte, knoepfe, schreib, ziel, zwei  # noqa: E402
+from praes_uebung import FRAGE, folge, schreib, zwei  # noqa: E402
 
 F = R.FOTOS
 ZEITEN = "Längen: gesundheit.gv.at · Zeiten: Nandhra u. a. (2023), Journal of Clinical Medicine 12, 5272"
 
-STIL = """.kb-gross { display: grid; grid-template-columns: 720px minmax(0, 1fr); grid-gap: 40px; align-items: center; }
+STIL = """.kb-folge .ub-schritt { font-size: 24px; min-height: 92px; }
+.kb-reise .ge-zwei img { display: block; width: 100%; height: 230px; object-fit: cover; }
+.kb-gross { display: grid; grid-template-columns: 720px minmax(0, 1fr); grid-gap: 40px; align-items: center; }
 .kb-gross img { display: block; width: 720px; height: auto; max-height: 494px; object-fit: cover; object-position: 50% 100%; }
 .kb-gross p { margin: 0 0 18px; font-size: 32px; line-height: 1.4; }
 .kb-fotos { display: grid; grid-template-columns: repeat(3, 1fr); grid-gap: 14px; margin: 0 0 14px; }
@@ -46,11 +48,9 @@ FOTOS = (("A", "dickdarm-innen", "Rosa, glatte Wand mit vielen feinen roten Ader
 FOLIEN = [
     titel(R.PHASE, "Die Kamera im Bauch", "Stoffwechsel, Stunde 2", F.figur("wandtafel", "Alte Zeichnung von Magen und Darm in feinen grauen Linien auf gelbem Papier.", "Eine Wandtafel für den Unterricht, über 100 Jahre alt.", "pr-titel-foto").replace("Foto:", "Wandtafel:")),
 
-    folie("Do Now", kopfzeile("Do Now", 3, "allein, ins Heft"), "Was weißt du noch über den Magen?",
-          auftrag("→", "<b>Entscheide</b>: richtig oder falsch? <b>Begründe</b> die falsche Aussage in einem Satz.", "●○○ D–E") +
-          aussagen([("Die Muskeln im Magen mischen das Essen mit Magensaft.", True, "Die Muskelschicht knetet das Essen."),
-                    ("Pepsin zerlegt Fett.", False, "Pepsin ist ein Enzym und zerlegt Eiweiße."),
-                    ("Vom Magen fließt der Brei in den Dünndarm.", True, "Er fließt durch den Magenausgang.")]) +
+    folie("Do Now", kopfzeile("Do Now", 3, "allein, ins Heft"), "Was passiert im Magen?",
+          auftrag("→", "<b>Ordne</b> die Sätze. Schreibe die Zahlen 1 bis 4 in der richtigen Reihenfolge auf.", "●○○ D–E") +
+          '<div class="kb-folge">' + folge([(3, "Pepsin zerlegt Eiweiße in kleinere Teile."), (1, "Das Essen kommt in den Magen."), (4, "Der Brei fließt in den Dünndarm."), (2, "Muskeln mischen das Essen mit Magensaft.")], "grid-template-columns:1fr 1fr", True) + '</div>' +
           '<p class="pr-tipp">Du darfst dir die Aufgabe vorlesen lassen.</p>', "ge-dicht"),
 
     folie("Impuls, Röntgenbild", kopfzeile("Impuls", 1, "alle, erst still schauen"), "Schaut genau hin",
@@ -68,42 +68,41 @@ FOLIEN = [
         '<div style="height:14px"></div>' + schreib("Unsere Schätzung", "Der Weg ist etwa … Meter lang.", 72),
         '<p class="pr-hilfe" style="margin-top:0"><b>Satzbausteine:</b><br>Zuerst kommt die Kamera in …<br>Danach kommt sie in …<br>Am Ende …</p>', "minmax(0,1fr) 340px"), "ge-dicht sw-gross"),
 
-    folie("Erarbeitung 1", kopfzeile("Erarbeitung", 9, "zu zweit"), "Wo hat die Kamera fotografiert?", FRAGE + zwei(
+    folie("Erarbeitung 1", kopfzeile("Erarbeitung", 8, "zu zweit"), "Wo hat die Kamera fotografiert?", FRAGE + zwei(
         auftrag(2, "<b>Ordne</b> den Zahlen in M1 die Organe <b>zu</b>. Fahre den Weg mit dem Finger nach.", "●○○ E") +
         auftrag(3, "<b>Ordne</b> die Fotos A, B und C einem Organ <b>zu</b>. <b>Begründe</b> mit M3.", "●●○ E") +
         '<div class="kb-fotos">' + "".join('<figure>%s<figcaption>%s</figcaption></figure>' % (F.img(n, a), b) for b, n, a in FOTOS) + '</div>' +
         '<p class="pr-hilfe" style="margin:0"><b>Satzbaustein:</b> Foto … zeigt …, weil man … sieht.</p>',
         R.verdauung(zahlen=True, breite="-190 -20 1500 1660"), "minmax(0,1fr) 450px") + R.nachweis("verdauung", "dickdarm-innen", "magen-innen", "duenndarm-innen"), "ge-dicht sw-gross"),
 
-    folie("Erarbeitung 2", kopfzeile("Erarbeitung", 8, "zu viert, dann zu zweit"), "Wie lang ist der Weg?", FRAGE + zwei(
-        auftrag(4, "<b>Stellt</b> den Weg mit einer Schnur <b>dar</b>. Klebt nach jedem Organ ein Stück Klebeband auf die Schnur.", "●●○ E") +
-        auftrag(5, "<b>Vergleicht</b> die Schnur mit eurer Körpergröße und mit eurer Schätzung.", "●●○ E") +
-        auftrag(6, "<b>Erkläre</b> mit M2, warum der Dünndarm so lang ist.", "●●● F"),
-        '<table class="kb-werte"><tr><th>Organ</th><th>Länge</th></tr><tr><td>Speiseröhre</td><td>etwa 25 cm</td></tr><tr><td>Magen</td><td>etwa 25 cm</td></tr><tr><td>Dünndarm</td><td>etwa 4 m</td></tr><tr><td>Dickdarm</td><td>etwa 1,5 m</td></tr></table>'
-        '<p class="pr-hilfe"><b>Ihr braucht:</b> 6 m Schnur, Klebeband, Maßband</p><p class="pr-hilfe" style="margin-bottom:0"><b>Wortspeicher:</b> Zot-ten · Nähr-stof-fe · auf-neh-men</p>', "minmax(0,1fr) 420px") + R.nachweis(ZEITEN), "ge-dicht sw-gross"),
+    folie("Funkspruch", kopfzeile("Erarbeitung", 9, "5 Gruppen, je 1 Organ"), "Hier spricht die Kapsel", FRAGE + zwei(
+        auftrag(4, "<b>Stellt</b> euer Organ mit einer Schnur <b>dar</b>. Schneidet die Schnur auf die richtige Länge.", "●●○ E") +
+        auftrag(5, "<b>Verfasst</b> einen Funkspruch der Kapsel aus eurem Organ. Nutzt M2.", "●●○ E") +
+        '<p class="pr-hilfe" style="margin-bottom:0"><b>So kann der Funkspruch klingen:</b><br>Hier spricht die Kapsel. Ich bin jetzt in …<br>Um mich herum sehe ich …<br>Hier passiert gerade …<br>Ich bleibe etwa … Dann geht es weiter in …</p>',
+        '<table class="kb-werte"><tr><th>Gruppe</th><th>Länge</th></tr><tr><td>Mund</td><td>kurz, ein Knoten</td></tr><tr><td>Speiseröhre</td><td>etwa 25 cm</td></tr><tr><td>Magen</td><td>etwa 25 cm</td></tr><tr><td>Dünndarm</td><td>etwa 4 m</td></tr><tr><td>Dickdarm</td><td>etwa 1,5 m</td></tr></table>'
+        '<p class="pr-hilfe" style="margin-bottom:0"><b>Ihr braucht:</b> Schnur, Schere, Maßband, Klebeband</p>', "minmax(0,1fr) 420px") + R.nachweis(ZEITEN), "ge-dicht sw-gross"),
 
-    folie("Übung", kopfzeile("Sicherung", 4, "alle, am Board"), "Was passiert wo?",
-          '<div data-ablegen>' + auftrag("→", "<b>Ordne</b> jeder Aufgabe das passende Organ <b>zu</b>.", "●●○ E") + '<div class="kb-paare">' +
-          "".join('<div><p>%s</p>%s</div>' % (t, ziel(w, "Feld: " + t)) for t, w in (
-              ("zerkleinert das Essen und macht es feucht", "Mund"), ("drückt das Essen in Wellen nach unten", "Speiseröhre"), ("mischt das Essen mit Magensaft", "Magen"), ("nimmt Nährstoffe ins Blut auf", "Dünndarm"), ("nimmt vor allem Wasser auf", "Dickdarm"))) +
-          '</div><div class="ub-vorrat">' + "".join(karte(w) for w in ("Dünndarm", "Mund", "Dickdarm", "Magen", "Speiseröhre")) + '</div>' + knoepfe(True) + '</div>', "ge-dicht"),
+    folie("Reise", kopfzeile("Vorstellung", 7, "alle, im Stehen"), "Die Kapsel reist durch die Klasse", FRAGE + zwei(
+        R.saetze(("Klebt die Schnüre in der richtigen Reihenfolge aneinander.", "Stellt euch an euer Organ.", "Gebt die Kapsel von Gruppe zu Gruppe weiter.", "Wer die Kapsel hat, liest den Funkspruch vor.")) +
+        auftrag(6, "<b>Notiere</b> beim Zuhören zu jedem Organ, was dort passiert.", "●○○ E") +
+        auftrag(7, "<b>Erkläre</b>, warum der Dünndarm so lang ist.", "●●● F"),
+        '<div>' + F.img("kapsel", "Die Kapsel mit der Kamera neben einem Lineal.") + '</div><p class="pr-hilfe" style="margin-bottom:0"><b>Wortspeicher:</b> Zot-ten · Nähr-stof-fe · auf-neh-men</p>', "minmax(0,1fr) 420px") + R.nachweis("kapsel"), "ge-dicht sw-gross kb-reise"),
 
-    folie("Sicherung", kopfzeile("Sicherung", 5, "alle, ins Heft"), "", '<h2>Der Weg der Nahrung</h2>' + FRAGE + zwei(R.verdauung(), '<ol class="pr-schritte">' + schritte((
+    folie("Sicherung", kopfzeile("Sicherung", 4, "alle, ins Heft"), "", '<h2>Der Weg der Nahrung</h2>' + FRAGE + zwei(R.verdauung(), '<ol class="pr-schritte">' + schritte((
         ("Was passiert im Mund?", "Mund", "Zähne zerkleinern das Essen. Speichel macht es feucht."),
         ("Was macht die Speiseröhre?", "Speiseröhre", "Muskeln drücken das Essen zum Magen."),
         ("Was macht der Magen?", "Magen", "Er mischt das Essen mit Magensaft."),
         ("Was macht der Dünndarm?", "Dünndarm", "Zotten nehmen Nährstoffe ins Blut auf."),
         ("Was macht der Dickdarm?", "Dickdarm", "Er nimmt Wasser auf. Der Rest verlässt den Körper durch den After."))) + '</ol>', "620px minmax(0,1fr)") + R.nachweis("verdauung"), "ge-dicht kb-weg", "data-aufbau"),
 
-    folie("Transfer", kopfzeile("Transfer", 4, "zu zweit, dann alle"), "Essen ohne Schwerkraft",
+    folie("Transfer", kopfzeile("Transfer", 3, "zu zweit, dann alle"), "Essen ohne Schwerkraft",
           '<div class="kb-iss"><div>' + F.img("iss-essen", "Ein roter Tisch in der Raumstation. Essen in Tüten klebt mit Bändern am Tisch, damit es nicht wegfliegt.") + '</div><div>' +
           '<p class="pr-impuls" style="margin:0 0 20px;font-size:29px">In der Raumstation ISS schwebt alles. Das Essen ist am Tisch festgeklebt.</p>' +
-          auftrag(7, "<b>Begründe</b>: Warum kommt das Essen dort trotzdem im Magen an?", "●●○ F") + schreib("Unsere Begründung", "Das Essen kommt im Magen an, weil …", 120) + '</div></div>' + R.nachweis("iss-essen"), "ge-dicht sw-gross"),
+          auftrag(8, "<b>Begründe</b>: Warum kommt das Essen dort trotzdem im Magen an?", "●●○ F") + schreib("Unsere Begründung", "Das Essen kommt im Magen an, weil …", 120) + '</div></div>' + R.nachweis("iss-essen"), "ge-dicht sw-gross"),
 
-    folie("Reflexion", kopfzeile("Reflexion", 2, "allein"), "Ich kann …", FRAGE + selbst((
-        "Ich kann den Weg der Nahrung durch den Körper <b>beschreiben</b>.",
-        "Ich kann den Organen ihre Aufgaben <b>zuordnen</b>.",
-        "Ich kann <b>erklären</b>, warum der Dünndarm so lang ist."))),
+    folie("Reflexion", kopfzeile("Reflexion", 1, "allein, dann zu zweit"), "Ein Satz für zu Hause", FRAGE +
+          auftrag("→", "<b>Beschreibe</b> in 1 oder 2 Sätzen, was heute die größte Überraschung war. Lies sie deinem Nachbarn oder deiner Nachbarin vor.", "●○○ E") +
+          schreib("Mein Satz", "Mich hat überrascht, dass …", 180), "ge-dicht sw-gross"),
 ]
 
 SPIEL = {"titel": "Der Weg der Nahrung", "geprueft": False, "paare": [
