@@ -51,14 +51,14 @@ FOLIEN = [
         auftrag(1, "<b>Stelle</b> eine Vermutung <b>auf</b>: Wie kommt die Luft in die Lunge?", "●○○ E") + schreib("Unsere Vermutung", "Die Luft kommt in die Lunge, weil …", 130),
         '<p class="pr-hilfe" style="margin-top:0"><b>Achte darauf:</b><br>Welche Hand bewegt sich?<br>Bewegt sie sich beim Einatmen nach außen oder nach innen?</p>', "minmax(0,1fr) 380px"), "ge-dicht sw-gross"),
 
-    folie("Tüfteln", kopfzeile("Tüftelauftrag", 13, "zu viert"), "Füllt den Ballon, ohne zu pusten", FRAGE + zwei(
+    folie("Tüfteln", kopfzeile("Tüftelauftrag", 12, "zu viert"), "Füllt den Ballon, ohne zu pusten", FRAGE + zwei(
         auftrag(2, "<b>Entwickelt</b> ein Gerät: Ein Ballon hängt in der Flasche. Er füllt sich mit Luft. Niemand pustet.", "●●○ F") +
         '<ol class="lp-regeln"><li>Benutzt nur die Sachen aus eurer Tüte.</li><li>Ihr braucht nicht alles.</li><li>Fertig seid ihr, wenn es <b>3-mal hintereinander</b> klappt.</li></ol>' +
         auftrag(3, "<b>Zeichnet</b> euer Gerät und beschriftet es.", "●○○ E"),
         '<p class="pr-hilfe" style="margin:0"><b>In der Tüte:</b><br>1 Flasche ohne Boden<br>2 Ballons<br>1 Schere<br>Klebeband<br>1 Strohhalm<br>1 Stück Schnur<br>1 Gummiring</p>', "minmax(0,1fr) 340px") +
         '<div class="lp-hilfen">' + kurz("Hängt einen Ballon in den Flaschenhals. Stülpt seinen Rand über die Öffnung.", "Tipp 1, nach 3 Minuten") + kurz("Der Boden der Flasche muss dicht sein. Aber er muss sich bewegen können.", "Tipp 2, nach 6 Minuten") + kurz("Schneidet den zweiten Ballon auf. Spannt ihn unten über die Flasche und klebt ihn fest. Zieht daran.", "Tipp 3, nach 8 Minuten") + '</div>', "ge-dicht sw-gross"),
 
-    folie("Vergleich", kopfzeile("Erarbeitung", 7, "zu zweit"), "Was ist was in deinem Körper?", FRAGE + zwei(
+    folie("Vergleich", kopfzeile("Erarbeitung", 6, "zu zweit"), "Was ist was in deinem Körper?", FRAGE + zwei(
         '<div data-ablegen>' + auftrag(4, "<b>Ordne</b> jedem Teil vom Gerät ein Teil vom Körper <b>zu</b>. Lies M2.", "●●○ E") + '<div class="lp-paare">' +
         "".join('<div><p>%s</p>%s</div>' % (t, ziel(w, "Feld: " + t)) for t, w in (("Flasche", "Brustkorb"), ("Öffnung", "Luftröhre"), ("Ballon", "Lunge"), ("Ballonhaut", "Zwerchfell"))) +
         '</div><div class="ub-vorrat">' + "".join(karte(w) for w in ("Lunge", "Zwerchfell", "Brustkorb", "Luftröhre")) + '</div>' + knoepfe(True) + '</div>', R.mrt(), "minmax(0,1fr) 640px") + R.nachweis("mrt-aus"), "ge-dicht sw-gross"),
@@ -71,7 +71,7 @@ FOLIEN = [
         '<p class="pr-hilfe" style="margin:0"><b>Danach:</b> Alle üben den Kommentar zu zweit. Eine Person atmet, die andere Person spricht.</p>', "1fr 1fr"), "ge-dicht sw-gross"),
 
     folie("Sicherung", kopfzeile("Sicherung", 4, "alle, ins Heft"), "So kommt die Luft in die Lunge", FRAGE + '<div data-ablegen>' + auftrag(6, "<b>Ergänzt</b> den Merksatz. Zwei Wörter passen nicht.", "●●○ E") +
-          '<p class="lp-satz">Beim Einatmen zieht sich das %s zusammen und geht nach %s. Im Brustkorb ist mehr %s. Die Lunge wird %s. Darum strömt %s hinein.</p>' % tuple(ziel(w, "Lücke %d" % (i + 1)) for i, w in enumerate(("Zwerchfell", "unten", "Platz", "größer", "Luft"))) +
+          '<p class="lp-satz mi-satz">Beim Einatmen zieht sich das %s zusammen und geht nach %s. Im Brustkorb ist mehr %s. Die Lunge wird %s. Darum strömt %s hinein.</p>' % tuple(ziel(w, "Lücke %d" % (i + 1)) for i, w in enumerate(("Zwerchfell", "unten", "Platz", "größer", "Luft"))) +
           '<div class="ub-vorrat">' + "".join(karte(w) for w in ("größer", "Herz", "Luft", "unten", "Zwerchfell", "kleiner", "Platz")) + '</div>' + knoepfe(True) + '</div>', "ge-dicht"),
 
     folie("Transfer", kopfzeile("Transfer", 4, "zu viert"), "Was passiert bei einem Loch?", FRAGE + zwei(
