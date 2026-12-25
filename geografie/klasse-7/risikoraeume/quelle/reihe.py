@@ -87,5 +87,10 @@ def saeulen(werte, bis, schritt, alt, w=640, h=400, namen=MONATE, kurz_=None, zw
     return "".join(s) + '<path d="M%d %dH%d" stroke="#1d2e28" stroke-width="2.5"/></svg>' % (li, h - un, w - 12)
 
 
-def zeige(ordner, titel, beschreibung, folien, stil="", skript=""):
-    seite(ORDNER + ordner, titel, beschreibung, folien, "praes-g7-" + ordner, fach="geo", stil=STIL % stil, skript=skript, ueben=True)
+def zeige(ordner, titel, beschreibung, folien, stil="", skript="", direkt=False):
+    """direkt=True: ältere Stunden, deren Präsentation selbst unter <ordner>/index.html liegt (Pfade eine Ebene kürzer)"""
+    dazu = {}
+    if direkt:
+        folien = [f.replace("../../../../../assets/", "../../../../assets/").replace("../../bilder/", "../bilder/") for f in folien]
+        dazu = dict(direkt=True, zurueck="../../../", zurueck_text="Zu Geografie")
+    seite(ORDNER + ordner, titel, beschreibung, folien, "praes-g7-" + ordner, fach="geo", stil=STIL % stil, skript=skript, ueben=True, **dazu)
