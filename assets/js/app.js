@@ -16,11 +16,11 @@
     "Interaktiv": INTERACTIVE
   };
   /* Welche Filterart eine Datei aus "dateien" (Feld art) mitbringt */
-  const DATEI_FILTER = { "prasentation": "Präsentation", "arbeitsblatt": "Arbeitsblatt", "ubung": "Interaktiv", "spiel": "Interaktiv" };
+  const DATEI_FILTER = { "prasentation": "Präsentation", "arbeitsblatt": "Arbeitsblatt", "ubung": "Interaktiv", "lernweg": "Interaktiv", "spiel": "Interaktiv" };
   /* Reihenfolge und Wortformen der Inhaltsangabe in der Kartenzeile */
   const DATEI_ARTEN = [
     ["prasentation", "Präsentation", "Präsentationen"], ["arbeitsblatt", "Arbeitsblatt", "Arbeitsblätter"],
-    ["ubung", "Übung", "Übungen"], ["spiel", "Spiel", "Spiele"], ["hilfe", "Hilfe", "Hilfen"]
+    ["ubung", "Übung", "Übungen"], ["lernweg", "Lernweg", "Lernwege"], ["spiel", "Spiel", "Spiele"], ["hilfe", "Hilfe", "Hilfen"]
   ];
 
   /* Symbole: lokal als Inline-SVG, keine externen Dateien */
@@ -901,7 +901,9 @@
     const tf = tfList(fach).find(t => t.nr === params.get("nr"));
     const back = $("#tf-back");
     back.href = root + fach.toLowerCase() + "/";
-    back.lastChild.textContent = fach;
+    back.textContent = "Zurück zu " + fach;
+    const main = document.querySelector("main");
+    main.classList.add(fach === "Biologie" ? "fach-bio" : "fach-geo");
     $("#tf-eyebrow").textContent = fach + (tf ? " · Klasse " + tf.klassen : "");
     document.body.dataset.subject = fach;
     if (tf) document.body.dataset.tf = tf.slug;
@@ -910,14 +912,22 @@
       list.innerHTML = '<p class="empty-message">Dieses Themenfeld gibt es nicht. Bitte die Fachseite öffnen.</p>';
       return;
     }
-    document.title = tf.kurz + " – Lernportal";
-    $("#tf-icon").innerHTML = icon(tf.icon, 28);
-    $("#tf-icon").dataset.tfFach = fach; $("#tf-icon").dataset.tfNr = tf.nr;
+    document.title = tf.kurz + ": Lernportal";
+    /* Foto im Kopf mit Bildzeile (themenfelder.json, Feld bild), ohne Foto bleibt der Kopf einspaltig */
+    const bild = $("#tf-bild");
+    if (tf.bild) {
+      const img = document.createElement("img");
+      img.src = root + tf.bild.pfad; img.alt = tf.bild.alt; img.width = tf.bild.breite; img.height = tf.bild.hoehe;
+      const zeile = document.createElement("figcaption");
+      zeile.innerHTML = tf.bild.zeile;
+      bild.replaceChildren(img, zeile);
+    } else bild.remove();
     $("#tf-title").textContent = tf.kurz;
     $("#tf-full").textContent = tf.nr + " " + tf.titel + [tf.verbund, tf.hinweis].filter(Boolean).map(x => " · " + x).join("");
     const items = projects.filter(p => isVisible(p) && p.subject === fach && themeOf(p) === tfLabel(tf));
     counter.textContent = items.length ? countText(stundenZahl(items)) : "";
     list.innerHTML = items.length ? reihenListe(items) : '<p class="empty-message">Für dieses Themenfeld gibt es noch kein Material.</p>';
+    list.classList.add("fertig");
     /* Höhe der klebenden Kopfleiste merken (die Sprungleiste klebt darunter) und Schalter „Kompakt“ */
     kompaktSchalter();
     window.addEventListener("resize", () => {
@@ -926,6 +936,9 @@
     });
     renderVerbindungen(tf, fach, items);
     initThemenfeldAktuell(tf, fach);
+    /* „Zurück“ aus einer Präsentation führt zu #st-<reihe>-<nr>: Die Liste entsteht erst jetzt, darum hier zur Stunde springen */
+    const stunde = location.hash.startsWith("#st-") && document.getElementById(location.hash.slice(1));
+    if (stunde) setTimeout(() => stunde.scrollIntoView({ block: "start" }), 0);
     /* Verweis auf die Begriffe des Themenfelds (begriffe/), nur wenn ein Eintrag geprüfte Begriffe hat (Feld begriffe: true) */
     const begriffe = $("#tf-begriffe"), begriffeLink = $("#tf-begriffe-link");
     if (begriffe && begriffeLink && items.some(p => p.begriffe === true)) {
