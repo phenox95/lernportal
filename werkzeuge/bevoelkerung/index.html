@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alterspyramide: Wie alt ist ein Land?</title>
+<link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.json">
+<script src="../../assets/garden/offline.js" defer></script>
+<meta name="description" content="Echte Zahlen der Vereinten Nationen: Alterspyramiden von 1950 bis 2100 für zehn Länder, vergleichen und selbst weiterrechnen.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/garden/garden.css">
+<script src="../../assets/garden/garden.js"></script>
+<link rel="stylesheet" href="../../assets/garden/modell.css">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="../../">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="../../">Start</a><a href="../../biologie/">Biologie</a><a href="../../geografie/">Geografie</a><a href="../../alle/">Material</a><a href="../../bne/">Nachhaltigkeit</a><a href="../../nachrichten/">Nachrichten</a><a href="../../begriffe/">Begriffe</a><a href="../../kalender/">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="../../">Start</a></li><li><a href="../../biologie/">Biologie</a></li><li><a href="../../geografie/">Geografie</a></li><li><a href="../../alle/">Material</a></li><li><a href="../../bne/">Nachhaltigkeit</a></li><li><a href="../../nachrichten/">Nachrichten</a></li><li><a href="../../begriffe/">Begriffe</a></li><li><a href="../../kalender/">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" data-werkzeug="bevoelkerung">
+<section class="titel rahmen" aria-labelledby="h-wz">
+  <p class="klein neben"><a href="../../geografie/">Geografie</a>, Klasse 9 und 10, Bevölkerung</p>
+  <h1 id="h-wz">Wie alt ist ein Land?</h1>
+  <p class="lead">Die Pyramide zeigt, wie viele Menschen in einem Land wie alt sind. Du kannst die Jahre von 1950 bis 2100 ablaufen lassen, zwei Länder vergleichen und selbst weiterrechnen.</p>
+</section>
+<section class="abschnitt rahmen passt passt-modell" aria-labelledby="h-au1">
+  <h2 id="h-au1">Pyramide und Modell</h2>
+  <div class="mb-paar bv-paar">
+  <div class="mb-links">
+    <h3>Altersaufbau</h3>
+    <canvas id="bv-bild" class="bv-bild" width="820" height="700" role="img" aria-label="Alterspyramide: links die Männer, rechts die Frauen, unten die jungen Altersgruppen, oben die alten."></canvas>
+    <p class="klein neben">Daten: World Population Prospects 2019, United Nations Population Division, CC BY 3.0 IGO. Bis 2020 gemessen und geschätzt, ab 2025 Vorausberechnung (mittlere Variante). Rechenweg: <code>tools/bevoelkerung-modell/daten.py</code>.</p>
+  </div>
+  <div class="mb-rechts">
+    <h3>Stelle ein</h3>
+    <p class="bv-regler"><label for="bv-land">Land</label><select id="bv-land"></select></p>
+    <p class="bv-regler"><label for="bv-vergleich">Vergleichen mit</label><select id="bv-vergleich"><option value="">kein Vergleich</option></select></p>
+    <p class="bv-regler"><label for="bv-jahr">Jahr</label><input type="range" id="bv-jahr" min="0" max="30" step="1" value="14"><output id="bv-jahr-wert">2020</output></p>
+    <p class="bv-tun"><button type="button" class="knopf" id="bv-ab">Jahre abspielen</button></p>
+    <p class="bv-tun" role="group" aria-label="Was gezeigt wird"><button type="button" class="knopf" data-modus="echt" aria-pressed="true">Echte Zahlen</button><button type="button" class="knopf" data-modus="eigen" aria-pressed="false">Selbst rechnen</button></p>
+    <div id="bv-eigen" hidden>
+      <p class="mass klein">Ab 2020 rechnest du selbst weiter. Die Überlebensraten jeder Altersgruppe kommen aus den echten Zahlen. Die UN rechnet für dieses Land mit <b id="bv-grund">1,6</b> Kindern je Frau.</p>
+      <p class="bv-regler"><label for="bv-kinder">Kinder je Frau</label><input type="range" id="bv-kinder" min="0.8" max="3.5" step="0.1" value="1.6"><output id="bv-kinder-wert">1,6</output></p>
+      <p class="bv-regler"><label for="bv-zu">Zuwanderung zusätzlich</label><input type="range" id="bv-zu" min="0" max="600" step="25" value="0"><output id="bv-zu-wert">0 je Jahr</output></p>
+    </div>
+    <p class="bv-text" id="bv-text" aria-live="polite"></p>
+    <ul class="bv-legende">
+      <li><b>Pyramide:</b> unten breit, oben schmal. Viele Kinder, wenige alte Menschen.</li>
+      <li><b>Glocke:</b> die Mitte ist am breitesten. Die Kinderzahl ist gesunken.</li>
+      <li><b>Urne:</b> unten schmaler als in der Mitte. Es werden weniger Kinder geboren, als für die Größe der Elterngeneration nötig wäre.</li>
+    </ul>
+  </div>
+  </div>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-au2">
+  <h2 id="h-au2">Aufgaben</h2>
+  <ol class="au-aufg">
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Beschreibe</b> die Form der Pyramide von Deutschland im Jahr 2020. <b>Nenne</b> die Altersgruppe mit den meisten Menschen.</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Lies ab</b>, wie viel Prozent der Menschen in Nigeria unter 15 Jahre alt sind. <b>Vergleiche</b> mit Japan.</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span>Spiele die Jahre für Deutschland ab. <b>Beschreibe</b>, wie sich die Form von 1950 bis 2020 ändert.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Ordne</b> drei Länder den drei Formen Pyramide, Glocke und Urne zu. <b>Begründe</b> jede Zuordnung mit einer Zahl aus dem Kasten.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span>Stelle Deutschland 2020 ein und vergleiche mit Deutschland 1950. <b>Erkläre</b> die Einbuchtungen bei den heute über 75-Jährigen und bei den heute 45- bis 55-Jährigen.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Vergleiche</b> Nigeria 2020 und Nigeria 2100. <b>Beschreibe</b>, was sich ändert, und <b>nenne</b> eine Folge für die Schulen des Landes.</li>
+    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span>Schalte auf „Selbst rechnen“. <b>Prüfe</b>, wie viele Kinder je Frau nötig wären, damit Deutschland 2100 noch 80 Millionen Menschen hat. <b>Erkläre</b>, warum eine Änderung so lange braucht, bis man sie sieht.</li>
+    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Vergleiche</b> zwei Wege zu derselben Einwohnerzahl: mehr Kinder oder mehr Zuwanderung. <b>Beurteile</b> beide und <b>nenne</b> je zwei Punkte, die dafür und dagegen sprechen.</li>
+    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Entwickle</b> aus dem Modell drei Aussagen darüber, was eine alternde Bevölkerung für Renten, Pflege und Arbeitsmarkt bedeutet. <b>Begründe</b> jede mit einer Zahl.</li>
+  </ol>
+  <details class="au-hilfe"><summary>Wörter und Satzanfänge</summary><p class="mass"><b>Al-ters-py-ra-mi-de:</b> Ein Bild des Altersaufbaus. Links die Männer, rechts die Frauen, unten die Jüngsten.<br><b>Al-ters-grup-pe:</b> Alle Menschen, die zum Beispiel 20 bis 24 Jahre alt sind.<br><b>Ge-bur-ten-zif-fer:</b> Wie viele Kinder eine Frau im Leben im Mittel bekommt.<br><b>Al-ten-quo-ti-ent:</b> Wie viele Menschen ab 65 auf 100 Menschen zwischen 15 und 64 kommen.<br><b>Vor-aus-be-rech-nung:</b> Eine Rechnung für die Zukunft. Sie beruht auf Annahmen und kann anders kommen.<br><b>Zu-wan-de-rung:</b> Menschen ziehen aus anderen Ländern zu.</p><p class="mass">Die Pyramide von … ist unten breit, weil …<br>In … sind … Prozent der Menschen jünger als 15 Jahre, in … nur … Prozent.<br>Wenn die Kinderzahl steigt, dann … erst nach etwa … Jahren, weil …</p></details>
+  <p class="klein neben mass"><b>Das ist ein Modell.</b> Echt sind alle Zahlen bis 2020 und die Vorausberechnung der UN bis 2100 (mittlere Variante). Wenn du „Selbst rechnen“ wählst, rechnet die Seite ab 2020 in Fünf-Jahres-Schritten weiter: Jede Altersgruppe rückt auf, dabei bleibt ein Teil übrig. Dieser Anteil ist aus den echten Zahlen des Landes abgelesen. Die Geburten hängen an der Zahl der Frauen zwischen 15 und 49 und an deinem Regler. Mit dem Regler gibst du <b>zusätzliche</b> Zuwanderung dazu; sie wird auf die 15- bis 44-Jährigen verteilt. Die Wanderung, mit der die UN rechnet, steckt schon in den abgelesenen Anteilen. Bei 0 kommt die eigene Rechnung deshalb ungefähr auf die UN-Zahlen heraus. Die Kinderzahl je Frau ist mit einer Faustformel aus den Daten geschätzt. Das Modell zeigt Richtungen und Größenordnungen, es ist keine amtliche Vorausberechnung.</p>
+</section>
+<script src="../../assets/garden/modell.js"></script>
+<script src="bevoelkerung.js"></script>
+</main>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="../../stunden/">Alle Stunden</a></li><li><a href="../../alle/">Alle Materialien</a></li><li><a href="../../werkzeuge/karteikasten/">Karteikasten</a></li><li><a href="../../labor/begriffe-sprachen/">Begriffe in Familiensprachen</a></li><li><a href="../../suchsel/">Suchsel</a></li><li><a href="../../labor/">Labor</a></li></ul>
+    <ul class="klein"><li><a href="../../hilfe/">Hilfe</a></li><li><a href="../../fuer-lehrkraefte/">Für Lehrkräfte</a></li><li><a href="../../werkzeuge/quellenblatt/">Quellenblatt</a></li><li><a href="../../impressum/">Impressum</a></li><li><a href="../../datenschutz/">Datenschutz</a></li><li><a href="../../assets/garden/LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>

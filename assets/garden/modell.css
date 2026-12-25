@@ -122,3 +122,16 @@ main .au-wahl{margin-top:var(--space-md)}
 .bz-wahl .knopf[aria-pressed="true"]{border-bottom:3px solid var(--color-accent);color:var(--color-accent)}
 .bz-text{margin:var(--space-xs) 0;min-height:3.4em;max-width:none}.bz-werte{margin-top:var(--space-xs)}
 .bz-zelle{width:52%;padding-left:.6rem}.bz-balken{display:block;height:1rem;background:#1F4A8C}
+
+/* Alterspyramide */
+.bv-paar .mb-links h3{float:none}
+.bv-bild{display:block;width:100%;height:auto;aspect-ratio:1.171;background:#F3F5E9;margin:0 0 var(--space-xs)}
+.bv-regler{margin:0 0 var(--space-xs);max-width:none;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem}
+.bv-regler label{flex:1 1 9rem;font-size:.95em}
+.bv-regler input[type=range]{flex:1 1 9rem;min-width:7rem}
+.bv-regler select{flex:1 1 9rem}
+.bv-regler output{flex:0 0 auto;font-weight:600;min-width:5rem}
+.bv-tun{margin:0 0 var(--space-xs);max-width:none}.bv-tun .knopf{margin:0 var(--space-xs) var(--space-xs) 0}
+.bv-text{margin:var(--space-xs) 0;min-height:7em;max-width:none}
+.bv-legende{list-style:none;margin:var(--space-sm) 0 0;padding:0;max-width:none}
+.bv-legende li{margin:0 0 .35rem;font-size:.95em;line-height:1.4}
