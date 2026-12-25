@@ -23,4 +23,4 @@ Ein Feld mischt seine Bodenarten, danach zweimal Kastenfilter (Radius 2 und 1 Fe
 wärmer sind als die Wiese (Klimaanalyse 2022, Umweltatlas Berlin, Karte 04.10.2). Nachts sind Wiesen am kühlsten, große Seen am wärmsten.
 Annahmen: 30 Grad um 14 Uhr und 14 Grad um 4 Uhr auf der Wiese, dazwischen gleitender Übergang.
 
-Umbauen: Pinsel mit 7 Feldern Durchmesser, höchstens 400 Felder (16 km²). Umgebaute Flächen zeigen echte Stücke des Satellitenbilds.
+Umbauen: Pinsel mit 7 Feldern Durchmesser, höchstens 1000 Felder (40 km²). Umgebaute Flächen liegen über der Wärmekarte, mit echtem Muster aus dem Satellitenbild und einem Umriss in der Farbe der Bodenart, damit man das Gemalte sofort sieht.

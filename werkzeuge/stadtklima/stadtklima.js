@@ -12,7 +12,7 @@
   var TAG = [-3, 3, -4, 0], NACHT = [2, 4.7, 5.5, 0];
   var NAME = ["Wald", "Häuser und Asphalt", "See", "Wiese"], FARBE = ["#2F6B2B", "#A6382A", "#2A62A0", "#8A7A1C"];
   var start = [], feld = [], i, k, neu = new Int8Array(N), ALT = {}, JETZT = {}, zeit = 0, werkzeug = -1, sicht = "warm", uhr = null, vorher = 0;
-  var BUDGET = 400, verbraucht = 0, mess = null, zieht = false, letzt = null, sat = new Image(), satDa = false;   /* 400 Felder = 16 km2 */
+  var BUDGET = 1000, verbraucht = 0, mess = null, zieht = false, letzt = null, zeiger = null, sat = new Image(), satDa = false;   /* 1000 Felder = 40 km2 */
   for (k = 0; k < 4; k++) start.push(new Float32Array(N));
   for (i = 0; i < N; i++) { var s = 0; for (k = 0; k < 3; k++) { var v = parseInt(D.d.charAt(i * 3 + k), 16) / 15; start[k][i] = v; s += v; } if (s > 1) for (k = 0; k < 3; k++) start[k][i] /= s; start[3][i] = Math.max(0, 1 - s); }
   function kopie() { feld = []; for (var k = 0; k < 4; k++) feld.push(new Float32Array(start[k])); neu = new Int8Array(N); verbraucht = 0; }
@@ -42,15 +42,23 @@
   function muster() {                                                        /* gespiegelt, damit keine Kanten entstehen */
     for (var k = 0; k < 4; k++) { var p = PROBE[k], n = p[2], c = document.createElement("canvas"), x = c.getContext("2d"), a, b; c.width = c.height = n * 2; for (a = 0; a < 2; a++) for (b = 0; b < 2; b++) { x.save(); x.translate(a ? 2 * n : 0, b ? 2 * n : 0); x.scale(a ? -1 : 1, b ? -1 : 1); x.drawImage(sat, p[0] - n / 2, p[1] - n / 2, n, n, 0, 0, n, n); x.restore(); } MUSTER[k] = c; }
   }
-  function maleUmbau() {
-    var k, i, u = umbau.getContext("2d"), t, d, da;
-    umbau.width = tmp.width = C.width; umbau.height = tmp.height = C.height; if (!satDa) return;
-    for (k = 0; k < 4; k++) {
-      d = mg.createImageData(B, H); da = false;
-      for (i = 0; i < N; i++) if (neu[i] === k + 1) { d.data[i * 4 + 3] = 255; da = true; }
-      if (!da) continue;
-      mg.putImageData(d, 0, 0); t = tmp.getContext("2d"); t.globalCompositeOperation = "source-over"; t.clearRect(0, 0, tmp.width, tmp.height);
-      t.drawImage(maske, 0, 0, tmp.width, tmp.height); t.globalCompositeOperation = "source-in"; t.save(); t.scale(tmp.width / 1824, tmp.width / 1824); t.fillStyle = t.createPattern(MUSTER[k], "repeat"); t.fillRect(0, 0, 1824, 1504); t.restore();
+  var rand = document.createElement("canvas");
+  function flaeche(z, k) {                                                    /* gemalte Felder als Form: k = Bodenart, -1 = alle */
+    var d = mg.createImageData(B, H), da = false, i, t = z.getContext("2d");
+    for (i = 0; i < N; i++) if (neu[i] && (k < 0 || neu[i] === k + 1)) { d.data[i * 4 + 3] = 255; da = true; }
+    t.globalCompositeOperation = "source-over"; t.clearRect(0, 0, z.width, z.height); if (!da) return null;
+    mg.putImageData(d, 0, 0); t.drawImage(maske, 0, 0, z.width, z.height); t.globalCompositeOperation = "source-in"; return t;
+  }
+  function maleUmbau() {                                                      /* umbau = Fuellung mit echtem Muster, rand = Umriss in der Farbe der Bodenart */
+    var k, i, w, u = umbau.getContext("2d"), o = rand.getContext("2d"), t, W = C.width;
+    umbau.width = tmp.width = rand.width = W; umbau.height = tmp.height = rand.height = C.height;
+    function ring(dicke) { for (i = 0; i < 12; i++) { w = i / 12 * 6.2832; o.drawImage(tmp, Math.cos(w) * dicke, Math.sin(w) * dicke); } }
+    for (k = 0; k < 4; k++) if ((t = flaeche(tmp, k))) { t.fillStyle = "#FFFFFF"; t.fillRect(0, 0, W, C.height); ring(W / 130); }
+    for (k = 0; k < 4; k++) if ((t = flaeche(tmp, k))) { t.fillStyle = FARBE[k]; t.fillRect(0, 0, W, C.height); ring(W / 260); }
+    if (flaeche(tmp, -1)) { o.globalCompositeOperation = "destination-out"; o.drawImage(tmp, 0, 0); o.globalCompositeOperation = "source-over"; }
+    for (k = 0; k < 4; k++) if ((t = flaeche(tmp, k))) {
+      t.fillStyle = FARBE[k]; t.fillRect(0, 0, W, C.height);
+      if (MUSTER[k]) { t.save(); t.scale(W / 1824, W / 1824); t.globalAlpha = .78; t.fillStyle = t.createPattern(MUSTER[k], "repeat"); t.fillRect(0, 0, 1824, 1504); t.restore(); }
       u.drawImage(tmp, 0, 0);
     }
   }
@@ -62,11 +70,13 @@
   }
   function male() {
     var W = C.width, HH = C.height, i, c, x, y, d = bild.data;
-    g.globalAlpha = 1; if (satDa) { g.drawImage(sat, 0, 0, W, HH); g.drawImage(umbau, 0, 0); } else { g.fillStyle = "#DDE0D3"; g.fillRect(0, 0, W, HH); }
+    g.globalAlpha = 1; if (satDa) { g.drawImage(sat, 0, 0, W, HH); } else { g.fillStyle = "#DDE0D3"; g.fillRect(0, 0, W, HH); }
     if (sicht === "warm") {
       for (i = 0; i < N; i++) { c = ton(abstand(JETZT.t[i], JETZT.n[i], zeit)); d[i * 4] = c[0]; d[i * 4 + 1] = c[1]; d[i * 4 + 2] = c[2]; d[i * 4 + 3] = 255; }
       kg.putImageData(bild, 0, 0); g.imageSmoothingEnabled = true; g.globalAlpha = .74; g.drawImage(klein, 0, 0, W, HH); g.globalAlpha = 1;
     }
+    g.globalAlpha = sicht === "warm" ? .72 : 1; g.drawImage(umbau, 0, 0); g.globalAlpha = 1; g.drawImage(rand, 0, 0);
+    if (zeiger && werkzeug >= 0) { x = (zeiger.i + .5) / B * W; y = (zeiger.j + .5) / H * HH; g.strokeStyle = "#FFF"; g.lineWidth = W / 150; g.beginPath(); g.arc(x, y, W * 3.5 / B, 0, 6.3); g.stroke(); g.strokeStyle = FARBE[werkzeug]; g.lineWidth = W / 300; g.stroke(); }
     var nur = C.clientWidth < 420;
     for (i = 0; i < ORTE.length; i++) { if (nur && i > 3) break; x = ox(ORTE[i][1]); y = oy(ORTE[i][2]); if (mess && Math.abs((mess.i + .5) / B * W - x) < W * .2 && Math.abs((mess.j + .5) / H * HH - y) < HH * .06) continue; g.fillStyle = "#0A1A10"; g.strokeStyle = "#FBFCF6"; g.lineWidth = W / 500; g.beginPath(); g.arc(x, y, W / 190, 0, 6.3); g.fill(); g.stroke(); schild(ORTE[i][0], x + W / 60, y); }
     if (mess) {
@@ -98,7 +108,8 @@
       for (k = 0; k < 4; k++) if (feld[k][i] > .15) z.push([feld[k][i], Math.round(feld[k][i] * 100) + " % " + NAME[k]]);
       z.sort(function (a, b) { return b[0] - a[0]; }); for (k = 0; k < z.length; k++) z[k] = z[k][1];
       t = "<b>Hier sind es " + komma(grad(JETZT, i, zeit)) + " °C.</b> Das ist " + (Math.abs(m) < .3 ? "etwa so warm wie" : komma(Math.abs(m)) + " Grad " + (m < 0 ? "kühler als" : "wärmer als")) + " eine Wiese im Umland. Am Boden: " + z.join(", ") + ".";
-    } else t = "<b>Tippe auf die Karte.</b> Dann misst du dort die Temperatur.";
+    } else t = werkzeug < 0 ? "<b>Tippe auf die Karte.</b> Dann misst du dort die Temperatur." : "<b>Ziehe mit dem Finger oder der Maus über die Karte.</b> So malst du: " + NAME[werkzeug] + ".";
+    if (werkzeug >= 0 && verbraucht >= BUDGET) t = "<b>Deine Fläche ist aufgebraucht.</b> Drücke „Von vorn“, dann kannst du neu malen.";
     el("sk-text").innerHTML = t;
     var n = 0, s = [0, 0, 0, 0]; for (i = 0; i < N; i++) if (neu[i]) { n++; s[0] += ALT.t[i]; s[1] += JETZT.t[i]; s[2] += ALT.n[i]; s[3] += JETZT.n[i]; }
     el("sk-folge").hidden = !n; el("sk-rest").textContent = komma((BUDGET - verbraucht) * .04) + " km²"; el("sk-balken").style.width = (100 - verbraucht / BUDGET * 100) + "%";
@@ -112,7 +123,8 @@
   function ort(ev) { var b = C.getBoundingClientRect(); return { i: Math.max(0, Math.min(B - 1, Math.floor((ev.clientX - b.left) / b.width * B))), j: Math.max(0, Math.min(H - 1, Math.floor((ev.clientY - b.top) / b.height * H))) }; }
   function strich(p) { var n = letzt ? Math.max(Math.abs(p.i - letzt.i), Math.abs(p.j - letzt.j), 1) : 1, a, etwas = false; for (a = 1; a <= n; a++) etwas = kreis(Math.round(letzt ? letzt.i + (p.i - letzt.i) * a / n : p.i), Math.round(letzt ? letzt.j + (p.j - letzt.j) * a / n : p.j), 3, werkzeug) || etwas; letzt = p; mess = p; if (etwas) { rechne(); maleUmbau(); } alles(); }
   C.addEventListener("pointerdown", function (ev) { var p = ort(ev); if (werkzeug < 0) { mess = p; alles(); return; } zieht = true; letzt = null; try { C.setPointerCapture(ev.pointerId); } catch (e) { } strich(p); });
-  C.addEventListener("pointermove", function (ev) { if (zieht) strich(ort(ev)); });
+  C.addEventListener("pointermove", function (ev) { if (werkzeug < 0) return; zeiger = ort(ev); if (zieht) strich(zeiger); else male(); });
+  C.addEventListener("pointerleave", function () { zeiger = null; male(); });
   function los() { zieht = false; letzt = null; } C.addEventListener("pointerup", los); C.addEventListener("pointercancel", los);
   C.addEventListener("keydown", function (ev) {                              /* mit der Tastatur messen und bauen */
     var r = { ArrowLeft: [-3, 0], ArrowRight: [3, 0], ArrowUp: [0, -3], ArrowDown: [0, 3] }[ev.key]; if (!mess) mess = { i: 107, j: 87 };
@@ -120,7 +132,7 @@
     else if ((ev.key === "Enter" || ev.key === " ") && werkzeug >= 0) { ev.preventDefault(); letzt = null; strich(mess); letzt = null; }
   });
   function gruppe(sel, tun) { var L = document.querySelectorAll(sel), i; for (i = 0; i < L.length; i++) (function (b) { b.addEventListener("click", function () { for (var j = 0; j < L.length; j++) L[j].setAttribute("aria-pressed", L[j] === b ? "true" : "false"); tun(b); }); })(L[i]); }
-  gruppe("[data-pinsel]", function (b) { werkzeug = +b.getAttribute("data-pinsel"); C.style.touchAction = werkzeug < 0 ? "auto" : "none"; });
+  gruppe("[data-pinsel]", function (b) { werkzeug = +b.getAttribute("data-pinsel"); C.style.touchAction = werkzeug < 0 ? "auto" : "none"; C.style.cursor = werkzeug < 0 ? "crosshair" : "none"; zeiger = null; if (werkzeug >= 0) mess = null; alles(); });
   gruppe("[data-sicht]", function (b) { sicht = b.getAttribute("data-sicht"); el("sk-leiste").style.visibility = sicht === "warm" ? "visible" : "hidden"; male(); });
   var BEISPIEL = { feld: [106, 112, 6, 1, 1.25], wald: [96, 96, 8, 0, 1], see: [120, 98, 8, 2, 1] };
   var bb = document.querySelectorAll("[data-beispiel]");
