@@ -39,13 +39,20 @@ Fließgeschwindigkeit (veröffentlicht: im Mittel 50 cm/s, zwischen Cottbus und 
 3. **Laufen**: Flussabwärts wird die Welle verzögert (Länge durch Geschwindigkeit) und
    abgeflacht (Speicher). Die Welle läuft anderthalbmal so schnell wie das Wasser selbst.
 4. **Talsperre Spremberg**: hält alles über 45 m³/s zurück, bis der eingestellte freie
-   Platz voll ist, und lässt danach langsam ab. Nutzbarer Stauraum in echt: 42,7 Mio. m³.
+   Platz voll ist, und lässt danach langsam ab. In echt: Gesamtstauraum 38,47 Mio. m³, davon
+   17,40 Mio. m³ Hochwasser-Rückhalteraum (Landesamt für Umwelt Brandenburg). Der Regler
+   startet deshalb bei 17 und geht bis 38.
 5. **Spreewald**: als Binnendelta ein starker Speicher (110 h). Mit offenem Umflutkanal
    läuft das Wasser daran vorbei (18 h), die Welle wird höher und kommt früher an.
 6. **Wasserstand**: Faustformel aus dem Abfluss, der Stand wächst mit der Wurzel aus dem
    Verhältnis zum mittleren Abfluss.
 
-Prüfen ohne Seite: `node /tmp/hwtest.js` baut den Rechenteil nach (siehe Kommentar dort).
+Prüfen ohne Seite: `node tools/spree-modell/pruefen.js` schneidet den Rechenteil aus der Datei
+und gibt für acht Fälle Scheitel, Tag und Wasserstand an allen Pegeln aus.
+
+**Vergleich mit dem Hochwasser im Juni 2013** (Darstellung des Hochwassers 2013, FGG Elbe):
+Spremberg 146 m³/s am 5./6. Juni, Lübben rund 90 m³/s am 12. Juni, Leibsch rund 59 m³/s etwa
+zwei Tage später. Für Berlin fehlt ein solcher Vergleichswert.
 
 ## Grenzen
 

@@ -35,7 +35,7 @@
   ];
 
   var lauf = null, Q = null, pegelId = "koepenick", stunde = 0, laeuft = false, uhr = 0;
-  var regen = 60, siegel = 10, talsperre = 25, spreewald = 1;
+  var regen = 60, siegel = 10, talsperre = 17, spreewald = 1;
 
   /* ---------- Rechnen ---------- */
   function leer() { return new Float64Array(STD); }
@@ -47,7 +47,7 @@
   }
   function schiebe(a, std) {                /* reine Verzoegerung */
     var y = leer(), s = Math.round(std), i;
-    for (i = 0; i < STD; i++) { var j2 = i - s; y[i] = (j2 >= 0 && j2 < STD) ? a[j2] : 0; }
+    for (i = 0; i < STD; i++) { var j2 = i - s; y[i] = j2 < 0 ? 0 : a[Math.min(j2, STD - 1)]; }
     return y;
   }
   function plus(a, b) { var y = leer(), i; for (i = 0; i < STD; i++) y[i] = a[i] + b[i]; return y; }
@@ -125,6 +125,9 @@
   function komma(x, n) { return x.toFixed(n).replace(".", ","); }
   function tagtext(t) { var d = Math.floor(t / 24), h = t % 24; return "Tag " + (d + 1) + ", " + h + " Uhr"; }
 
+  var BAND = ["#B9C2A8", "#E3DCC3", "#A9C29F", "#D5DBE3", "#E3C0B8"];       /* Farben der Abschnitte, gleich in modell.css */
+  function abschnittAn(km) { for (var i = 0; i < ABS.length; i++) if (km < ABS[i].km1) return i; return ABS.length - 1; }
+
   function maleKarte() {
     var W = KARTE.width, H = KARTE.height, i;
     gk.fillStyle = HELL; gk.fillRect(0, 0, W, H);
@@ -134,10 +137,9 @@
     var rand = 34, kx = (W - 2 * rand) / (lo1 - lo0), ky = (H - 2 * rand - 40) / (la1 - la0), k = Math.min(kx, ky);
     function X(lo) { return rand + (lo - lo0) * k + (W - 2 * rand - (lo1 - lo0) * k) / 2; }
     function Y(la) { return H - rand - 40 - (la - la0) * k; }
-    /* Hoehenband als Untergrund: je hoeher, desto dunkler der Streifen am Rand */
+    /* Breites Band als Untergrund: Farbe des Flussabschnitts, wie in der Legende */
     for (i = 0; i < p.length - 1; i++) {
-      var h = lauf.hoehe[i], s = Math.max(0, Math.min(1, (h - 25) / 260));
-      gk.strokeStyle = "rgba(90,110,80," + (0.12 + 0.62 * s) + ")";
+      gk.strokeStyle = BAND[abschnittAn(i * lauf.schritt_km)];
       gk.lineWidth = 20; gk.lineCap = "round";
       gk.beginPath(); gk.moveTo(X(p[i][0]), Y(p[i][1])); gk.lineTo(X(p[i + 1][0]), Y(p[i + 1][1])); gk.stroke();
     }
@@ -156,7 +158,7 @@
       gk.beginPath(); gk.arc(X(q[0]), Y(q[1]), 4.5, 0, 6.2832); gk.fill();
       var links = q[0] > 13.9;
       gk.textAlign = links ? "right" : "left";
-      gk.fillText(o.name, X(q[0]) + (links ? -10 : 10), Y(q[1]));
+      gk.fillText(o.name + ", " + Math.round(lauf.hoehe[o.nr]) + " m", X(q[0]) + (links ? -16 : 16), Y(q[1]));
     }
     gk.textAlign = "left";
     gk.fillStyle = FG; gk.font = "16px Andika, Verdana, sans-serif";
@@ -214,7 +216,7 @@
     gq.beginPath(); gq.moveTo(l, Y(pg.mq)); gq.lineTo(W - r, Y(pg.mq)); gq.stroke();
     gq.setLineDash([]);
     gq.textAlign = "left"; gq.fillStyle = BLAU;
-    gq.fillText("normaler Abfluss " + pg.mq + " m³/s", l + 8, Y(pg.mq) - 12);
+    gq.fillText("normaler Abfluss etwa " + pg.mq + " m³/s", l + 8, Y(pg.mq) - 12);
     /* Ganglinie */
     gq.strokeStyle = FG; gq.lineWidth = 2.6; gq.beginPath();
     for (i = 0; i < STD; i++) { var x = X(i), y = Y(d.q[i] + d.mq); if (i === 0) gq.moveTo(x, y); else gq.lineTo(x, y); }
@@ -236,7 +238,7 @@
     var jetzt = Q[pg.id].q[stunde] + pg.mq, jetztH = stand(pg.id, stunde);
     var t = "<b>" + pg.name + "</b><br>";
     t += "Jetzt (" + tagtext(stunde) + "): " + komma(jetzt, 0) + " m³/s, Wasserstand " + komma(jetztH, 2) + " m über normal.<br>";
-    t += "Höchster Stand: " + komma(s.q, 0) + " m³/s am Tag " + Math.round(tage + 1) + ", also " + komma(tage, 1) + " Tage nach dem Beginn des Regens. Das Wasser steht dann " + komma(hoehe, 2) + " m höher als sonst.";
+    t += "Höchster Stand: " + komma(s.q, 0) + " m³/s am Tag " + (Math.floor(tage) + 1) + ", also " + komma(tage, 1) + " Tage nach dem Beginn des Regens. Das Wasser steht dann " + komma(hoehe, 2) + " m höher als sonst.";
     if (hoehe > 1.5) t += "<br><b>Beim Höchststand tritt die Spree über die Ufer.</b> Uferwege, Wiesen und Keller stehen unter Wasser.";
     else if (hoehe > 0.8) t += "<br>Beim Höchststand stehen die Wiesen am Ufer unter Wasser.";
     el("hw-text").innerHTML = t;
@@ -278,10 +280,10 @@
   });
   el("hw-neu").addEventListener("click", function () {
     stopp();
-    regen = 60; siegel = 10; talsperre = 25; spreewald = 1; stunde = 0;
+    regen = 60; siegel = 10; talsperre = 17; spreewald = 1; stunde = 0;
     el("hw-regen").value = 60; el("hw-regen-wert").textContent = "60 mm";
     el("hw-siegel").value = 10; el("hw-siegel-wert").textContent = "10 %";
-    el("hw-talsperre").value = 25; el("hw-talsperre-wert").textContent = "25 Mio. m³";
+    el("hw-talsperre").value = 17; el("hw-talsperre-wert").textContent = "17 Mio. m³";
     el("hw-zeit").value = 0; el("hw-zeit-wert").textContent = tagtext(0);
     for (var j = 0; j < knoepfe.length; j++) knoepfe[j].setAttribute("aria-pressed", knoepfe[j].getAttribute("data-wald") === "natur" ? "true" : "false");
     neu();

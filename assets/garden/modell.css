@@ -126,6 +126,7 @@ main .au-wahl{margin-top:var(--space-md)}
 
 /* Hochwasser Spree */
 .hw-paar .mb-links h3{float:none}
+.hw-tun .knopf[aria-pressed="true"]{border-bottom:3px solid var(--color-accent);color:var(--color-accent)}
 .hw-bild{display:block;width:100%;height:auto;background:#F3F5E9;margin:0 0 var(--space-xs)}
 #hw-karte{aspect-ratio:1.171}#hw-kurve{aspect-ratio:3}
 .hw-regler{margin:0 0 var(--space-xs);max-width:none;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem}
@@ -139,4 +140,4 @@ main .au-wahl{margin-top:var(--space-md)}
 .hw-legende{list-style:none;margin:var(--space-sm) 0 0;padding:0;max-width:none}
 .hw-legende li{margin:0 0 .35rem;font-size:.95em;line-height:1.4}
 .hw-ring{display:inline-block;width:.9rem;height:.9rem;border-radius:.2rem;vertical-align:-.1rem;margin-right:.4rem}
-.hw-berg{background:#6E7B5A}.hw-sand{background:#C8BFA0}.hw-wald{background:#3C6B2F}.hw-stadt{background:#B4645A}
+.hw-ring{border:1px solid #6B7268}.hw-berg{background:#B9C2A8}.hw-sand{background:#E3DCC3}.hw-wald{background:#A9C29F}.hw-mitte{background:#D5DBE3}.hw-stadt{background:#E3C0B8}
