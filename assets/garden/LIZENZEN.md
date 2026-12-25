@@ -22,6 +22,11 @@
 - `bilder/erde-0.webp` bis `erde-5.webp`, `bilder/erde-film.*`, `bilder/filme/jahreszeiten.*`, `platten.*` (bis 24.12.2026), `synapse.*` (WebM, MP4, Start- und Endbild): eigene Filme und Bilder, mit Blender 5.3 (GPL, Ausgabe frei nutzbar) gerendert. Skripte auf dem Entwurfs-Branch unter `entwuerfe/konzept-5-garden/werkzeug/blender/` (`erde-film.py`, `jahreszeiten-film.py`, `platten-film.py`, `synapse-film.py`, `film_post.py`), mit ffmpeg kodiert. Keine Personen.
 - Erdoberfläche (Erdfilm, Jahreszeiten): NASA Visible Earth, Blue Marble „Whole world - land and oceans 12000.jpg“, gemeinfrei (NASA Goddard Space Flight Center), https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans_12000.jpg. Relief und Glanz: Natural Earth ne_50m_land, gemeinfrei.
 - `bilder/filme/jahreszeiten.mp4`, `jahreszeiten-start.webp`, `jahreszeiten-ende.webp` (24.12.2026): eigener Film, selbst berechnet (`tools/jahreszeiten-modell/`). Erdoberfläche je Monat: NASA Earth Observatory, Blue Marble Next Generation mit Topografie und Meerestiefe, 2004, gemeinfrei.
+- `bilder/vererbung/film-meiose.mp4`, `film-start.webp`, `film-ende.webp` (24.12.2026): eigener Film, selbst berechnet (`tools/vererbung-modell/`). Die Längen der Chromosomen im Modell auf der Seite stammen aus dem Referenzgenom GRCh38 (Ensembl, Datei `Homo_sapiens.GRCh38.dna.toplevel.fa.gz.fai`, frei nutzbar, Apache-2.0-Hinweis siehe Ensembl). Alles andere ist von uns gezeichnet. Keine Personen.
+
+- `bilder/enzym/film-enzym.mp4`, `film-start.webp`, `film-ende.webp` (24.12.2026): eigener Film, selbst berechnet (`tools/enzym-modell/`). Das Enzym ist die menschliche Alpha-Amylase aus der Proteindatenbank (PDBe, frei nutzbar, CC0): 3OLD (Alpha-Amylase der Bauchspeicheldrüse mit Zuckerketten in der Spalte, Maurus u. a.). Die Stärkekette ist aus den gemessenen Traubenzucker-Ringen dieser Struktur verlängert. Bewegung, Farben und das Entfalten bei Hitze sind von uns ergänzt. Keine Personen.
+
+- `bilder/nahrungsnetz/*.webp` (24.12.2026): 16 Fotos von iNaturalist, alle in Deutschland aufgenommen, quadratisch zugeschnitten, keine Personen erkennbar. Stieleiche (Quercus robur): Alexis Tinker-Tsavalas, CC BY 4.0, Beobachtung 49814252 · Wiesen-Lieschgras (Phleum pratense): Alexis Tinker-Tsavalas, CC BY 4.0, Beobachtung 50644794 · Brennnessel (Urtica dioica): T. Pedro Hafermann, CC0 1.0, Beobachtung 35445856 · Reh (Capreolus capreolus): Stuart, CC0 1.0, Beobachtung 200422513 · Feldmaus (Microtus arvalis): Manuel Schwarz, CC BY 4.0, Beobachtung 52704519 · Raupe des Tagpfauenauges (Aglais io): Harald Schnöde (Schnde), CC0 1.0, Beobachtung 305782154 · Blattläuse (Aphididae): Alexis Tinker-Tsavalas, CC BY 4.0, Beobachtung 81401813 · Heuschrecke (Chorthippus): Holger Braun, CC BY 4.0, Beobachtung 317038158 · Regenwurm (Lumbricus terrestris): Jonas V., CC BY 4.0, Beobachtung 320521216 · Marienkäfer (Coccinella septempunctata): Alexis Tinker-Tsavalas, CC BY 4.0, Beobachtung 65335444 · Blaumeise (Cyanistes caeruleus): Leonard Wägele, CC0 1.0, Beobachtung 36865636 · Kreuzspinne (Araneus diadematus): Frank, CC BY 4.0, Beobachtung 180097686 · Igel (Erinaceus europaeus): Christoph Moning, CC BY 4.0, Beobachtung 37985862 · Rotfuchs (Vulpes vulpes): Kai Löhr, CC BY 4.0, Beobachtung 408993564 · Mäusebussard (Buteo buteo): Christoph Moning, CC BY 4.0, Beobachtung 192097624 · Hallimasch (Armillaria): ahabo, CC BY 4.0, Beobachtung 139248254.
 - `bilder/blutzucker/film-blutzucker.mp4`, `film-start.webp`, `film-ende.webp`, `zelle-innen.webp` (24.12.2026): eigener Film, selbst berechnet (`tools/blutzucker-modell/`). Die Eiweiße sind gemessene Strukturen aus der Proteindatenbank (PDBe, frei nutzbar, CC0): 6PXV (Insulin-Empfänger mit vier Insulin, Uchikawa u. a.), 4ZXB (Insulin-Empfänger, Lage der Teile, Croll u. a.), 7WSM (Zucker-Tor GLUT4 des Menschen, Yuan u. a.), 1IR3 (innerer Teil des Empfängers, Hubbard u. a.), Bausteindatei GLC (Traubenzucker). Zellhaut, Bewegung und Farben sind von uns ergänzt. Keine Personen.
 - `bilder/filme/fotosynthese.*` (23.12.2026): eigener Film, gezeichnet und berechnet, Teilchen mit Blender 5.3 gerendert, keine Fotos. Ton vollständig berechnet (`ton.py`), keine fremden Aufnahmen. Skripte: `tools/film-fotosynthese/`.
 - `bilder/filme/wald-atom.*` (23.12.2026): eigener Film, steht unter CC BY-SA 4.0. Fotos, zugeschnitten und als Kamerafahrt bearbeitet: Wald von Gianluca Congi (iNaturalist, Beobachtung 291016921, CC BY-SA 4.0), Rotbuche von jamie-aa (iNaturalist, Beobachtung 302399720, CC BY 4.0), Blatt von Gerd Eichmann (Wikimedia Commons, „Baden-Baden-Fagus sylvatica-34-Rot-Buche-Blatt-2012-gje.jpg“, CC BY-SA 4.0). Tiefe der Fotos geschätzt mit Depth Anything V2 small (Apache 2.0). Zelle mit Blender 5.3, Chloroplast, Molekül und Atom mit numpy selbst gezeichnet, keine fremden Mikroskopbilder. Eiweiße, Farbstoffe und Fette der Membran aus der Protein Data Bank (CC0 1.0): 5XNL (Fotosystem II mit Lichtsammlern, Erbse), 5L8R (Fotosystem I, Erbse), 6RQF (Cytochrom b6f, Spinat), 6FKF (ATP-Synthase, Spinat), 1RCX (Rubisco, Spinat), 1AG6 (Plastocyanin, Spinat). Das gezeigte Chlorophyll a stammt aus 5XNL, die Wasserstoff-Atome sind ergänzt. Ton vollständig berechnet (`ton.py`). Skripte: `tools/film-wald-atom/`.
@@ -99,6 +104,7 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 - `bilder/nervenzelle/` (`ganz`, `nah`, `krank`, `faser`): eigenes Computermodell, mit Blender gerendert (`tools/nervenzelle-modell/`). Zellkörper und Dendriten in `ganz` sind Messdaten einer echten menschlichen Nervenzelle: H01, Harvard University und Google, CC BY 4.0, Zelle 1304599410, bearbeitet. Axon, Hülle und Endknöpfchen nachgebaut. Studiolicht: `studio_small_09` von Poly Haven, CC0.
 - Im Ordner `biologie/klasse-9/nervensystem/bilder/`: Fotos von Flickr (CC BY 2.0, über Open Images), aufbereitet mit `tools/nervensystem-bilder/`: Elfmeter, Hand, Herd, Dose, Kamera, Klassenraum, Domino, Auge, Iris. `synapse-em` und `nervenfasern-em`: Elektronenmikroskop, H01, Harvard University und Google, CC BY 4.0, Ausschnitt und Kontrast bearbeitet. `fang-lineal`: eigene Zeichnung mit Holzoberfläche `ash_veneer` von Poly Haven, CC0.
 - Fotos und Grafiken von Wikimedia Commons im selben Ordner, verkleinert. Urheber, Lizenz und Adresse je Bild: `biologie/klasse-9/nervensystem/quelle/bilder.json`. `nervensystem.webp` (OpenStax, CC BY 4.0): Beschriftung entfernt, gespiegelt.
+- Teil 2 der Reihe: `lupe`, `fenster`, `pupille-gross`, `briefkasten`, `funke`, `handy`, `mikroskop` von Flickr (CC BY 2.0, über Open Images), Nachweis in `bilder.json`. `papier-scharf`, `papier-unscharf`, `fenster-kopf`: aus `fenster` berechnet (um 180 Grad gedreht, auf Papier gelegt), Foto Brady Wahl, CC BY 2.0. Das Schema der Nervenzelle zeichnet `schema()` in `quelle/reihe.py`.
 
 ## Daten der Diagramme (`daten/`, 24.12.2026, Rechenweg `tools/klimadaten.py`)
 
@@ -117,6 +123,25 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 
 - Eigener Film, mit eigenem Strahlenrechner berechnet (`tools/platten-modell/`), ersetzt die Blender-Fassung vom 21.12.2026. Höhen von Meeresboden und Anden: Terrain Tiles (AWS Open Data; SRTM, GMTED2010 und ETOPO1, U.S. Geological Survey und NOAA). Farben des Landes: © ESA WorldCover project 2021, enthält veränderte Copernicus-Sentinel-Daten (2021), verarbeitet vom ESA-WorldCover-Konsortium, CC BY 4.0. Erdinneres, Magma und Aschewolke: schematisch, eigene Berechnung.
 
+## Modell Alterspyramide (`werkzeuge/bevoelkerung/`, 25.12.2026, Rechenweg `tools/bevoelkerung-modell/daten.py`)
+
+- `daten/bevoelkerung.json`: World Population Prospects 2019, United Nations Population Division, [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/deed.de). Textfassungen aus dem R-Paket `wpp2019` über den CRAN-Spiegel bei GitHub. Zehn Länder, 21 Altersgruppen, Fünf-Jahres-Schritte von 1950 bis 2100, Werte in Tausend, auf Tausend gerundet.
+- Die eigene Vorausberechnung auf der Seite ist eigene Arbeit. Überlebensanteile und Geburten je Frau werden aus denselben UN-Zahlen abgelesen, das steht auf der Seite.
+
+## Modell Hochwasser an der Spree (`werkzeuge/hochwasser/`, 25.12.2026, Rechenweg `tools/spree-modell/lauf.py`)
+
+- Flusslauf in `werkzeuge/hochwasser/lauf.js`: Natural Earth, 10 m, `ne_10m_rivers_europe`, gemeinfrei. Die Abschnitte mit dem Namen „Spree“ wurden verbunden, an der Mündung in die Havel abgeschnitten und alle 2 km neu abgetastet.
+- Höhen in `werkzeuge/hochwasser/lauf.js`: Copernicus DEM GLO-30, [Copernicus](https://spacedata.copernicus.eu/), über Amazon Open Data (`copernicus-dem-30m`). Je Punkt das Minimum im Umkreis von etwa 200 m, flussabwärts laufendes Minimum.
+- `bilder/hochwasser/spree.webp`: Satellitenmosaik Sentinel-2 aus ESA WorldCover 2021, © ESA WorldCover project, enthält veränderte Copernicus-Sentinel-Daten (2021), CC BY 4.0, mit Relief aus dem Copernicus DEM GLO-30. Eigene Bearbeitung.
+- `bilder/hochwasser/wiese-*.webp` und `kai-*.webp`: eigene Rechnung mit Blender (`tools/spree-modell/ufer.py`). Bäume, Sträucher, Gras, Bank, Laterne und Oberflächen von [Poly Haven](https://polyhaven.com/), CC0.
+- Kennzahlen im Text (Länge 382 km, Einzugsgebiet rund 10 100 km², mittlerer Abfluss 38 m³/s am Pegel Sophienwerder und 22 m³/s am Pegel Mühlendamm, Fließgeschwindigkeiten 50/17/9 cm je Sekunde, nutzbarer Stauraum der Talsperre Spremberg 42,7 Mio. m³): veröffentlichte Angaben, im Text der Seite genannt.
+- Das Abflussmodell ist eigene Arbeit. Flächen der Abschnitte, Abflussbeiwerte und Rückhaltezeiten sind geschätzt und auf der Seite als Modell gekennzeichnet.
+
+## Herz und Blutkreislauf (`bilder/herz/`, 24.12.2026)
+
+- Herz, Klappen, Adern, Lunge, Gehirn, Leber, Darm, Nieren und Oberschenkelmuskel: 3D-Vorlagen aus der Human Reference Atlas 3D Reference Object Library (HuBMAP, Visible Human Male; Gehirn: Allen Institute; Dickdarm: SBU), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), https://github.com/hubmapconsortium/ccf-3d-reference-object-library. Verändert: aufgeschnitten, eingefärbt, Bewegung ergänzt, mit Blender gerechnet (`tools/herz-modell/`). Taschenklappen und Blutzellen: eigenes Computermodell.
+- Studiolicht: Poly Haven, CC0. Blutmengen im Modell: OpenStax, Anatomy and Physiology, Kapitel 20.4, CC BY 4.0.
+
 ## Präsentationen Risikoräume (`geografie/klasse-7/risikoraeume/`, 24.12.2026)
 
 - Im Ordner `geografie/klasse-7/risikoraeume/bilder/`: Fotos von Flickr (CC BY 2.0, über Open Images) und Wikimedia Commons, zugeschnitten mit `tools/risikoraeume-bilder/`. Urheber, Lizenz und Adresse je Bild: `geografie/klasse-7/risikoraeume/quelle/bilder.json`.
@@ -130,3 +155,32 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 
 - Im Ordner `geografie/klasse-8/migration/bilder/`: Fotos von Flickr (CC BY 2.0, über Open Images), zum Teil zugeschnitten mit `tools/pyramiden/fotos.py`. Urheber, Lizenz und Adresse je Bild: `geografie/klasse-8/migration/quelle/bilder.json`.
 - Bevölkerungspyramiden auf den Folien: eigene Zeichnung. Daten: United Nations, World Population Prospects 2024, CC BY 3.0 IGO.
+
+## Präsentationen Geografie 9 und 10 (`geografie/klasse-9/bilder/`, `geografie/klasse-10/globalisierung/bilder/`, 24.12.2026)
+
+- Fotos von Flickr (CC BY 2.0, über Open Images), zugeschnitten mit `tools/geo9-10-bilder/fotos.py`. Urheber, Lizenz und Adresse je Bild: `quelle/bilder.json` in `geografie/klasse-9/` und `geografie/klasse-10/globalisierung/`.
+- `weg-der-jacke.webp`: eigene Karte (`tools/weltkarte-relief.py`). Höhen: Terrain Tiles (AWS Open Data, Mapzen), Küsten: Natural Earth, gemeinfrei.
+- Aralsee: Landsat 5 und 8, USGS/NASA, gemeinfrei. Stromdaten November 2026: Bundesnetzagentur | SMARD.de, CC BY 4.0, eigene Zeichnung.
+
+## Präsentationen Die Zelle (`biologie/klasse-7/zelle/bilder/`, 24.12.2026)
+
+- Fotos von Flickr (CC BY 2.0), iNaturalist (CC BY 4.0) und Wikimedia Commons (Wasserpest: Toony, CC BY-SA 3.0; Blattquerschnitt: Mnolf, CC BY-SA 3.0; Seerose im Querschnitt: Berkshire Community College, CC0; Priestleys Buch: Wellcome Collection, CC BY 4.0), zugeschnitten mit `tools/zelle-bilder/fotos.py`. Urheber, Lizenz und Adresse je Bild: `biologie/klasse-7/zelle/quelle/bilder.json`. Der Ausschnitt der Wasserpest steht ebenfalls unter CC BY-SA 3.0.
+- Kork und Mikroskop: Robert Hooke, Micrographia, 1665, gemeinfrei.
+- `minze`, `maus`, `kerze-an`, `kerze-aus`: aus den Fotos freigestellt mit `tools/zelle-bilder/` (Modell U-2-Net, Apache 2.0). Bei `kerze-aus` ist die Flamme entfernt.
+- Blattquerschnitt und Seerosenblatt in `fotosynthese-4/praesentation/bilder/`: eigene Zeichnungen, `tools/zelle-bilder/blattschnitt.py`.
+- Pflanzenzelle: eigene Berechnung. Tierzelle: OpenOrganelle, HHMI Janelia, CC BY 4.0.
+- Ältere Stunden (25.12.2026): `haus`, `ziegelwand`, `ziegel-nah`, `haut`, `papier`, `zwiebel`, `zwiebeln-rot`, `himalaya` von Flickr (CC BY 2.0, über Open Images); `schraubenalge-100`, `schraubenalge-400` von Luka S., iNaturalist (CC0); `muskelgewebe` von Nephron, Wikimedia Commons (CC BY-SA 3.0); `blutzelle-rem` vom NCI Frederick (gemeinfrei). Nachweis je Bild in `bilder.json`, Zuschnitt: `tools/zelle-bilder/fotos_alt.py`.
+- `assets/garden/bilder/zelle/zwiebelhaut-4x`, `-10x`, `-40x`: Foto der roten Zwiebel von Adrian J. Hunter, CC BY-SA 3.0. `40x` ist ein Ausschnitt, `10x` und `4x` sind aus dem verkleinerten Foto zusammengesetzt (`tools/zelle-bilder/zwiebelhaut.py`), unter derselben Lizenz.
+- Fotos in `kennzeichen-des-lebendigen/bilder/`: Nachweise stehen auf den Folien. Virus: eigenes Modell. Zeichnungen in `zwiebelzellen-mikroskopieren/quelle/`: eigene (`tools/zelle-bilder/praeparat.py`).
+- Schulbuchbilder in den Ordnern `praesentation/bilder/` waren schon vorher auf den Folien und bleiben mit ihrer Quellenzeile.
+
+## Präsentationen Gesundheit (`biologie/klasse-9/gesundheit/bilder/`, 24.12.2026)
+
+- Fotos von Flickr (CC BY 2.0) und Wikimedia Commons (gemeinfrei oder CC BY 2.0), zugeschnitten mit `tools/gesundheit-bilder/fotos.py`. Urheber, Lizenz und Adresse je Bild: `biologie/klasse-9/gesundheit/quelle/bilder.json`.
+- Gedächtniszelle, Virus und Antikörper auf den Impfen-Folien: eigene Modelle aus `assets/garden/bilder/impfung/`.
+- Schema der Herdenimmunität und Säulen: eigene Zeichnungen, `biologie/klasse-9/gesundheit/quelle/impfen.py`.
+
+## Themenfeld-Seiten (`bilder/themenfelder/`)
+
+- `meerechse.webp`: Foto Rob Foster, CC BY 4.0, https://www.inaturalist.org/observations/198861828
+- `europa-relief.webp`: eigene Karte (`tools/weltkarte-relief.py`, Zoom 5, Ausschnitt -14,64,45,35, danach in der Breite auf 1280 x 983 gestaucht). Quellen wie `weltkarte-relief.jpg`.

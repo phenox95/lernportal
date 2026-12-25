@@ -2,485 +2,279 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Impfen, Folgestunde: Masern in den USA. Schätzfrage, Impfquote und Ausbruch-Simulation, Quellencheck, Elimination, Debatte Runde 2 mit Zusatzkarten per QR-Code.">
-<link rel="icon" href="../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../../../assets/favicon/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../../../../assets/favicon/apple-touch-icon.png">
-<title>Impfen – Fortsetzung USA</title>
-<link rel="stylesheet" href="../../../../../assets/css/material.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation-design.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation.css">
-<script src="../../../../../assets/js/prefs.js"></script>
-<script src="../../../../../assets/js/material.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impfen: Masern in den USA (Bio 9)</title>
+<meta name="description" content="Präsentation Biologie Klasse 9, Folgestunde zum Impfen: Masern in den USA, Impfquote, Quellencheck und Debatte Runde 2.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-lernen.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-ueben.css">
+<script src="../../../../../assets/garden/garden.js"></script>
 <style>
-/* Aussehen: gemeinsames Präsentationsdesign (praesentation-design.css, Fach Biologie = Grün).
-   Hier nur, was diese Stunde zusätzlich braucht. Orange als Text ist abgedunkelt (--ot), damit es lesbar bleibt. */
-:root{--green:var(--g);--orange:var(--o);--ot:#B3560A;--blue:var(--b);--lg:var(--mint);--lo:#FDF0D8;--line:#9FB3AA;--lgrey:#B9C3BF;--onacc:#fff;--muted:var(--grey)}
-.slide{background:#fff}
-.slide.dark{background:var(--dk)}
-.slide.dark h1{color:#fff}
-.slide.dark .card{color:var(--ink)}
-.slide.dark .hint,.slide.dark .muted{color:#D5E8DF}
-.card{border-radius:20px;background:var(--lg);padding:30px 36px}
-.card.o{background:var(--lo)}
-.abs{position:absolute}
-.q{font-size:34px;line-height:1.35}
-.who{font-size:22px;font-weight:700;color:var(--green)}
-.who.o{color:var(--ot)}
-.hl{color:var(--green);font-weight:700}
-button{font-family:inherit}
-.tmr{position:absolute;right:64px;top:40px;width:104px;height:104px;border-radius:50%;background:var(--y);color:var(--ink);font-weight:700;font-size:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:0;cursor:pointer;line-height:1.2;touch-action:manipulation}
-.tmr small{display:block;font-size:13px;font-weight:400;color:var(--ink)}
-.btn{background:var(--green);color:#fff;border:0;border-radius:12px;padding:10px 20px;font-size:20px;font-weight:700;cursor:pointer;min-height:48px;touch-action:manipulation}
-.btn.sec{background:var(--lg);color:var(--ink);border:2px solid var(--line)}
-.btn.o{background:var(--y);color:var(--ink)}
-.btn:disabled{opacity:.45;cursor:default}
-.step{display:flex;align-items:center;gap:18px;font-size:24px;margin:0 0 20px}
-.num{width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;font-size:22px}
-.num.o{background:var(--y);color:var(--ink)}
-.rule{font-size:23px;margin:0 0 18px;line-height:1.3}
-.rule b{color:var(--ot);margin-right:10px}
-.leg{display:flex;align-items:center;gap:14px;font-size:22px;margin-bottom:12px}
-.cell{width:44px;height:44px;border:2px solid var(--green);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;flex:none}
-.cG{background:var(--green);color:#fff} .cU{background:var(--o);color:var(--ink);border-color:var(--o)} .cN{border:4px solid var(--ink)}
-table{border-collapse:collapse;width:100%;font-size:22px}
-th{background:var(--green);color:#fff;padding:12px;font-size:22px}
-td{border:1.5px solid var(--line);padding:0 12px;height:66px;text-align:center}
-td:first-child{background:var(--lg);text-align:left;font-weight:700;font-size:19px}
-td[contenteditable]{outline:none;font-size:28px;color:var(--ot);font-weight:700}
-td[contenteditable]:focus{background:var(--lo)}
-.rnd{width:376px;height:200px;border-radius:20px;background:var(--lg);padding:22px 28px;position:absolute;top:150px}
-.rnd.o{background:var(--lo)}
-.rnd h3{color:var(--green);margin:0 0 4px;font-size:28px}
-.rnd .t{font-size:24px;font-weight:700;color:var(--ot);margin-bottom:6px}
-.rnd p{margin:0;font-size:22px;line-height:1.3}
-.rolebtn{display:flex;align-items:center;gap:12px;font-size:22px;position:absolute;top:390px;background:var(--lg);border:2px solid var(--line);border-radius:16px;padding:10px 18px 10px 10px;cursor:pointer;color:var(--ink);font-weight:700;min-height:68px;touch-action:manipulation}
-.rolebtn .num{width:48px;height:48px;font-size:24px}
-.hint{font-size:19px;color:var(--grey)}
-.rolle{position:absolute;top:392px;width:270px;height:216px;display:flex;flex-direction:column;align-items:center;gap:8px}
-.rolle .rolebtn{position:static;width:100%;justify-content:flex-start}
-.qr{width:140px;height:140px;background:#fff;border:2px solid var(--line);border-radius:10px;padding:9px}
-.qr svg{display:block;width:100%;height:100%}
-/* Fortschrittsbalken (wie in der Vorlage) */
-#nav{position:absolute;left:0;bottom:0;height:6px;width:100%;background:rgba(0,0,0,.08);z-index:6}
-#nav i{display:block;height:100%;width:0;background:var(--y);transition:width .25s}
-/* Blätterpfeile für das Board: groß, in beiden unteren Ecken, ohne Wischen oder Tastatur bedienbar */
-.pfeil{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));z-index:30;width:84px;height:84px;border-radius:50%;border:4px solid #fff;background:var(--dk);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;touch-action:manipulation;box-shadow:0 6px 18px -6px rgba(0,0,0,.5)}
-.pfeil.l{left:max(12px,env(safe-area-inset-left))}.pfeil.r{right:max(12px,env(safe-area-inset-right));background:var(--y);color:var(--ink);border-color:var(--ink)}
-.pfeil svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
-.pfeil:active:not(:disabled){transform:scale(.95)}
-.pfeil:disabled{opacity:.2;cursor:default}
-.pfeil:focus-visible{outline:4px solid var(--b);outline-offset:3px}
-/* Fußzeile mittig zwischen den Pfeilen */
-#fuss{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:14px;align-items:center;z-index:30;font-size:17px;color:#fff;background:rgba(26,43,36,.78);border-radius:12px;padding:4px 6px 4px 14px}
-#fuss button{border:0;border-radius:10px;background:rgba(255,255,255,.18);color:#fff;font-size:16px;font-weight:700;padding:0 14px;min-height:44px;cursor:pointer}
-#notes{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:#1A2B24;color:#fff;padding:16px 110px calc(16px + env(safe-area-inset-bottom,0px));font-size:17px;line-height:1.45;border-top:3px solid var(--y);display:none;z-index:2000}
-#notes.on{display:block}
-#notes b{color:var(--y)}
-/* Impuls */
-.w{cursor:pointer;border-radius:6px;padding:0 2px;transition:background .12s}
-.w.mark{background:var(--y);color:var(--ink)}
-/* Spielfeld */
-#grid{display:grid;grid-template-columns:repeat(5,100px);grid-auto-rows:100px;gap:6px}
-.gc{border:2px solid var(--green);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px;font-weight:700;cursor:pointer;user-select:none;position:relative;background:#fff;color:var(--ink)}
-.gc.G{background:var(--lg)}
-.gc.N{border:5px solid var(--ink)}
-.gc.inf{background:var(--o);color:var(--ink);border-color:var(--o)}
-.gc small{font-size:18px;font-weight:700;line-height:1;color:inherit}
-.gc .ci{position:absolute;top:2px;left:6px;font-size:13px;color:var(--grey);font-weight:400}
-.gc.inf .ci{color:var(--ink)}
-.stat{font-size:24px;margin:0 0 8px}
-.stat b{font-size:34px;color:var(--ot);margin-left:8px}
-.seg{display:flex;gap:8px;margin-bottom:14px}
-.seg button{flex:1}
-.seg button.on{background:var(--green);color:#fff;border-color:var(--green)}
-/* Labor */
-#dots{display:grid;grid-template-columns:repeat(10,22px);gap:4px}
-#dots i{width:22px;height:22px;border-radius:50%;background:var(--green)}
-#dots i.U{background:var(--lgrey)} #dots i.I{background:var(--o)}
-input[type=range]{width:100%;accent-color:var(--green);height:32px}
-.lab label{display:block;font-size:20px;font-weight:700;margin:8px 0 0}
-/* Blitzlicht */
-.bar-area{display:flex;gap:18px;align-items:flex-end;height:230px;margin-top:6px}
-.bcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
-.bcol .bar{width:100%;border-radius:10px 10px 0 0;min-height:6px;transition:height .25s}
-.bcol .n{font-size:34px;font-weight:700;margin-bottom:4px}
-.bl{display:flex;gap:8px;margin-top:8px}
-.bl button{flex:1;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;font-size:22px;font-weight:700;min-height:48px;cursor:pointer}
-.bl button.p{background:var(--green);color:#fff;border-color:var(--green)}
-.lbl{font-size:20px;font-weight:700;text-align:center;margin-top:8px;min-height:52px}
-/* Exit */
-.chk{display:flex;align-items:center;gap:18px;font-size:25px;margin-bottom:8px;cursor:pointer;user-select:none}
-.box{width:44px;height:44px;border:3px solid var(--green);border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff}
-.chk.on .box{background:var(--green)}
-/* Aufdecken */
-.rv.hide{filter:blur(9px);cursor:pointer;user-select:none}
-.rv{cursor:pointer;transition:filter .2s}
-/* Rollenkarten */
-.modal{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:20;padding:40px}
-.modal.on{display:flex}
-.mcard{background:#fff;border:3px solid var(--green);border-radius:22px;padding:26px 38px;width:900px;max-height:640px;overflow:auto;font-size:21px;line-height:1.35;position:relative}
-.mclose{position:absolute;right:18px;top:14px;border:0;background:var(--lg);color:var(--ink);border-radius:10px;font-size:20px;font-weight:700;padding:8px 14px;cursor:pointer;min-height:44px}
-.mcard h2{color:var(--green);margin:0 0 6px;font-size:34px}
-.mcard h4{margin:10px 0 3px;font-size:20px;color:var(--ot)}
-.mcard ul{margin:0;padding-left:26px}
-.mcard li{margin-bottom:4px}
-svg text{font-family:Andika,Verdana,sans-serif}
+.ge-dicht h2 { font-size: 44px; margin: 2px 0 16px; }
+.ge-dicht .pr-auftrag { max-width: none; font-size: 22px; line-height: 1.32; margin-bottom: 10px; }
+.ge-dicht .pr-nr { width: auto; min-width: 32px; padding-right: 8px; font-size: 26px; }
+.ge-dicht .pr-niveau { margin-top: 1px; font-size: 17px; }
+.ge-dicht .pr-hilfe { max-width: none; margin-top: 10px; padding: 10px 16px; font-size: 20px; line-height: 1.35; }
+.ge-dicht .pr-tipp { font-size: 18px; margin-top: 8px; }
+.ge-zwei { display: grid; grid-gap: 32px; -webkit-align-items: start; align-items: start; }
+.ge-text { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.38; }
+.ge-text h3 { margin: 0 0 8px; font-size: 24px; }
+.ge-text p { margin: 0 0 8px; }
+.ge-text p:last-child { margin-bottom: 0; }
+.ge-kette { margin: 0; font-size: 20px; }
+.pr-nachweis.ge-fest { position: static; margin-top: 10px; }
+.pr-folie sup { font-size: .65em; line-height: 0; }
+.pr-dunkel .ge-text { background: rgba(255, 255, 255, .09); color: var(--color-tinte-ink); }
+.pr-dunkel .ge-text b, .pr-dunkel .ge-text h3 { color: var(--color-tinte-kopf); }
+.mi-wort { white-space: nowrap; }
+.mi-satz { margin: 14px 0 6px; font-size: 27px; line-height: 2.25; color: var(--color-ink); }
+.mi-satz .ub-ziel { display: inline-block; min-width: 190px; height: 50px; margin: 0 4px; vertical-align: middle; line-height: 1.3; }
+.mi-satz .ub-ziel .ub-karte { width: 100%; min-height: 46px; padding: 2px 10px; text-align: center; font-weight: 700; }
+html.lp-lesen-schmal .pr-folie .mi-satz .ub-ziel.ub-ziel { min-width: 130px !important; }
+html.lp-lesen-schmal .pr-titelfolie h1 { font-size: 44px !important; }
 
-/* Zusätzlich in der Folgestunde */
-.hid{display:none}
-.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font-size:21px;line-height:1.3;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:10px 16px;margin-bottom:10px;cursor:pointer;min-height:56px;touch-action:manipulation}
-.opt .mk{width:38px;height:38px;border-radius:50%;border:3px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px}
-.opt.ok{border-color:var(--green);background:var(--lg)} .opt.ok .mk{background:var(--green);color:#fff;border-color:var(--green)}
-.opt.no{border-color:var(--o);background:var(--lo)} .opt.no .mk{background:var(--o);color:var(--ink);border-color:var(--o)}
-.tfr{display:flex;align-items:center;gap:16px;margin-bottom:12px;padding:10px 16px;border-radius:14px;background:var(--lg)}
-.tfr .tx{flex:1;font-size:22px;line-height:1.3}
-.tfr .bt{display:flex;gap:8px;flex:none}
-.tfr .bt button{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;font-size:18px;font-weight:700;padding:6px 14px;cursor:pointer;min-height:48px;touch-action:manipulation}
-.tfr .bt button.sel{background:var(--green);color:#fff;border-color:var(--green)}
-.tfr .fb{width:300px;font-size:17px;line-height:1.25;color:var(--grey);flex:none;min-height:46px}
-.tfr.r{background:var(--lg)} .tfr.w{background:var(--lo)}
-.dg{display:grid;grid-template-columns:repeat(10,17px);gap:3px;margin:6px 0}
-.dg i{width:17px;height:17px;border-radius:50%;background:var(--green)}
-.dg i.U{background:var(--lgrey)} .dg i.I{background:var(--o)}
-.sim b.big{font-size:26px;color:var(--ot)}
+.ze-foto img { display: block; width: 100%; height: auto; }
+.ze-foto p { margin: 0; padding: 6px 12px; background: var(--color-paper-2); font-size: 21px; font-weight: 700; }
+.pr-dunkel .ze-foto p { background: rgba(255, 255, 255, .09); color: var(--color-tinte-kopf); }
+.ze-prueft { margin-top: 14px; }
+.ze-prueft summary { font-size: 21px; font-weight: 700; cursor: pointer; }
+.ze-prueft .ub-haken { min-height: 44px; padding-top: 7px; padding-bottom: 7px; font-size: 20px; }
+.ze-prueft .ub-haken::before { top: 8px; }
+.ze-frei { min-height: 34px; }
+.ub-deck { display: block; width: 100%; min-height: 40px; padding: 4px 8px; background: var(--color-druck-papier); text-align: left; }
+.ub-deck.offen { background: none; }
+.pr-tab .ub-deck { font-size: inherit; }
+.gl-zeilen { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.36; }
+.gl-zeilen p { max-width: none; margin: 0 0 9px; }
+.gl-zeilen p:last-child { margin-bottom: 0; }
+.ze-gl { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-items: center; align-items: center; margin: 14px 0; font-size: 24px; font-weight: 700; }
+.ze-gl > * { margin: 4px 10px 4px 0; }
+.ze-gl i { font-style: normal; font-size: 28px; color: #1F6A19; }
+.ze-gl .ub-ziel { display: inline-block; min-width: 196px; height: 52px; }
+.ze-gl .ub-ziel .ub-karte, .ze-ueber .ub-ziel .ub-karte { width: 100%; min-height: 0; height: 100%; margin: 0; padding: 0 6px; text-align: center; font-weight: 700; }
+.ze-ueber { position: relative; background: #fff; }
+.ze-ueber > img, .ze-ueber > svg { display: block; width: 100%; height: auto; }
+.ze-ueber .ub-ziel { position: absolute; height: 40px; min-height: 0; padding: 0; margin: -20px 0 0; background: #fff; }
+.ze-ueber .ub-ziel .ub-karte { font-size: 19px; }
+.ze-weiss { padding: 8px; background: #fff; }
+.ze-weiss > img, .ze-weiss > svg { display: block; width: 100%; height: auto; }
+.ze-text { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.38; }
+.ze-text p { max-width: none; margin: 0 0 9px; }
+.ze-text p:last-child { margin-bottom: 0; }
+.ze-vor { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin-top: 10px; }
+.ze-vor .knopf { margin-right: 14px; min-height: 42px; padding: 4px 16px; font-size: 18px; }
+.ze-vor .pr-tipp { margin: 0; }
+html.lp-lesen-schmal .pr-folie .ze-ueber .ub-ziel.ub-ziel { height: 26px !important; margin-top: -13px !important; min-width: 0 !important; }
+html.lp-lesen-schmal .pr-folie .ze-gl .ub-ziel.ub-ziel { min-width: 190px !important; }
+html.lp-lesen-schmal .pr-folie .ze-ueber .ub-ziel .ub-karte { min-height: 0; padding: 0; font-size: 11px; line-height: 1; }
+html.lp-lesen-schmal .pr-folie .ub-deck { min-height: 34px; padding: 2px 4px; }
+
+.gs-zitat { margin: 0; padding: 22px 28px; background: rgba(255, 255, 255, .09); font-size: 31px; line-height: 1.35; color: var(--color-tinte-kopf); }
+.gs-zitat small { display: block; margin-bottom: 8px; font-size: 20px; font-weight: 700; color: #F2B21B; }
+.gs-zitate { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: 24px; }
+.gs-zitate .ze-foto img { height: 300px; object-fit: cover; }
+.gs-vier { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-gap: 14px; }
+.gs-drei { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 16px; }
+.gs-korb > p { margin: 0 0 6px; font-size: 20px; font-weight: 700; }
+.gs-korb .ub-ziel { display: block; min-height: 150px; padding: 8px; }
+.gs-korb .ub-ziel .ub-karte { width: 100%; min-height: 42px; margin: 0 0 6px; padding: 4px 10px; font-size: 18px; line-height: 1.25; }
+.gs-pool .ub-karte { min-height: 44px; padding: 5px 14px; font-size: 19px; line-height: 1.25; text-align: left; }
+.gs-tab { width: 100%; border-collapse: collapse; }
+.gs-tab th, .gs-tab td { padding: 6px 10px 6px 0; border-bottom: 2px solid var(--color-line, #c9d0bf); font-size: 20px; text-align: left; vertical-align: middle; }
+.gs-tab .ub-schreib { font-size: 20px; }
+.ze-foto img[src*="freunde"] { object-position: 50% 14%; }
+.gs-zahl { display: grid; grid-gap: 12px; }
+.gs-zahl > div { position: relative; }
+.gs-zahl .ub-zahl { display: block; width: 100%; min-height: 104px; padding: 8px 12px; background: var(--color-paper-2); font-size: 20px; line-height: 1.25; color: var(--color-ink); }
+.gs-zahl .ub-anz { display: block; min-height: 48px; font-size: 38px; font-weight: 700; line-height: 48px; color: #1F6A19; }
+.gs-zahl .ub-anz:empty::after { content: "0"; }
+.gs-zahl .ub-minus { position: absolute; right: 0; top: 0; }
+.gs-eins > div { display: -webkit-flex; display: flex; }
+.gs-eins .ub-haken { width: auto; -webkit-flex: 1; flex: 1; margin-right: 10px; padding: 8px 10px; min-height: 52px; border: 2px solid var(--color-ink); background: #fff; font-size: 22px; text-align: center; }
+html.lp-lesen-schmal .pr-folie .gs-zahl.gs-zahl { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+html.lp-lesen-schmal .pr-folie .gs-zitate.gs-zitate, html.lp-lesen-schmal .pr-folie .gs-drei.gs-drei { grid-template-columns: minmax(0, 1fr) !important; }
+html.lp-lesen-schmal .pr-folie .gs-vier.gs-vier { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+html.lp-lesen-schmal .pr-folie .gs-korb .ub-ziel.ub-ziel { min-height: 64px !important; }
+html.lp-lesen-schmal .pr-folie .gs-zitat { font-size: 21px; }
+
+.im-stufen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-gap: 16px; margin-top: 16px; }
+.im-stufe { background: var(--color-paper-2); }
+.im-stufe > div { height: 170px; overflow: hidden; background: #fff; text-align: center; }
+.im-stufe img { display: block; width: 100%; height: 170px; object-fit: cover; }
+.im-stufe .im-zelle { display: inline-block; width: 78px; height: 78px; margin: 46px 1px 0; object-fit: contain; }
+.im-stufe .im-zelle.gross { width: 132px; height: 132px; margin-top: 19px; }
+.im-stufe p { margin: 0; padding: 10px 14px 14px; font-size: 20px; line-height: 1.32; }
+.im-wort { padding: 0 2px; cursor: pointer; }
+.im-wort.an { background: #F2B21B; color: #072311; }
+.im-impuls .ze-foto img { height: 225px; }
+.im-regeln { margin: 0; padding: 0; list-style: none; }
+.im-regeln li { position: relative; margin: 0 0 10px; padding: 12px 16px 12px 66px; background: var(--color-paper-2); font-size: 24px; line-height: 1.35; }
+.im-regeln li > b:first-child { position: absolute; left: 20px; top: 8px; font-size: 30px; color: var(--color-accent); }
+.im-legende { display: -webkit-flex; display: flex; margin: 0 0 14px; font-size: 20px; }
+.im-legende span { margin-right: 18px; white-space: nowrap; }
+.im-legende b { display: inline-block; width: 40px; height: 40px; margin-right: 8px; border: 2px solid var(--color-accent); font-size: 22px; line-height: 36px; text-align: center; }
+.im-legende .G { background: #DDEBD2; }
+.im-legende .U { background: #fff; }
+.im-legende .N { border: 5px solid var(--color-ink); line-height: 30px; }
+.im-spiel { display: grid; grid-template-columns: 560px minmax(0, 1fr); grid-gap: 44px; }
+.im-gitter { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: 104px; grid-gap: 8px; }
+.im-feld { position: relative; padding: 0; border: 2px solid var(--color-accent); border-radius: 0; background: #fff; font: inherit; color: var(--color-ink); cursor: pointer; }
+.im-feld b { display: block; font-size: 36px; line-height: 1.1; }
+.im-feld small { position: absolute; left: 6px; top: 3px; font-size: 14px; }
+.im-feld i { display: block; font-size: 20px; font-style: normal; font-weight: 700; line-height: 1.1; }
+.im-feld.G { background: #DDEBD2; }
+.im-feld.N { border: 6px solid var(--color-ink); }
+.im-feld.krank { background: #F2B21B; }
+.im-feld.frisch { -webkit-animation: im-auf 500ms ease-out; animation: im-auf 500ms ease-out; }
+@-webkit-keyframes im-auf { from { background: #fff; } }
+@keyframes im-auf { from { background: #fff; } }
+.im-knoepfe { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: 0 0 12px; }
+.im-knoepfe .knopf { min-height: 50px; margin: 0 10px 8px 0; padding: 6px 18px; font-size: 20px; }
+.im-knoepfe .knopf[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
+.im-zufall { visibility: hidden; margin: 0 0 10px; }
+.im-zufall label, .im-labor label { display: block; font-size: 20px; font-weight: 700; }
+.im-regler { display: block; width: 100%; height: 36px; margin: 0; -webkit-accent-color: var(--color-accent); accent-color: var(--color-accent); }
+.im-stand { margin: 0 0 4px; padding-bottom: 4px; border-bottom: 2px solid var(--color-rule); font-size: 22px; }
+.im-stand b { float: right; font-size: 32px; line-height: 1; color: var(--color-ink); }
+.im-melde { min-height: 58px; margin: 10px 0 0; font-size: 22px; line-height: 1.3; color: var(--color-ink); }
+.im-labor { padding: 14px 20px; background: var(--color-paper-2); }
+.im-labor h3 { margin: 0 0 8px; font-size: 25px; }
+.im-punkte { display: grid; grid-template-columns: repeat(10, 22px); grid-gap: 5px; }
+.im-punkte i, .im-l i { display: block; width: 22px; height: 22px; box-sizing: border-box; border-radius: 50%; background: #1F6A19; }
+.im-punkte i.U, .im-l i.U { border: 3px solid #1F6A19; background: #fff; }
+.im-punkte i.K, .im-l i.K { border: 4px solid #072311; background: #F2B21B; }
+.im-l { display: block; margin-bottom: 6px; font-size: 18px; line-height: 22px; }
+.im-l i { float: left; margin-right: 10px; }
+.im-neben { display: grid; grid-template-columns: 265px minmax(0, 1fr); grid-gap: 24px; }
+.im-erg { margin: 8px 0 0; font-size: 18px; line-height: 1.35; }
+.im-erg b { font-size: 24px; color: var(--color-ink); }
+.im-tab th, .im-tab td { padding: 6px 10px; font-size: 22px; }
+.im-tab .ub-schreib { min-height: 44px !important; padding: 6px 12px; font-size: 24px; }
+.im-drei { padding: 10px 18px; margin: 0 0 10px; background: var(--color-paper-2); font-size: 20px; line-height: 1.32; }
+.im-drei b { font-size: 23px; }
+.im-drei em { display: block; font-style: normal; color: var(--color-ink); }
+.im-urteil .ub-aussage { grid-template-columns: minmax(0, 1fr) var(--breit, 350px); padding: 8px 0; }
+.im-urteil .ub-aussage .ub-satz { font-size: 21px; line-height: 1.3; }
+.im-urteil .ub-aussage .ub-grund { grid-column: 1 / 2; font-size: 18px; }
+.im-urteil .ub-aussage .ub-jn { grid-column: 2 / 3; grid-row: 1 / 3; }
+.im-urteil .ub-jn button { min-width: 104px; min-height: 46px; margin-left: 6px; padding: 2px 10px; font-size: 19px; }
+.im-runden { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 16px; margin-bottom: 16px; }
+.im-runde { padding: 10px 18px 12px; background: var(--color-paper-2); font-size: 20px; line-height: 1.3; }
+.im-runde h3 { margin: 0; font-size: 24px; }
+.im-runde .pr-zeit { font-size: 20px; }
+.im-runde p { margin: 4px 0 0; }
+.im-rollen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-gap: 16px; margin-top: 12px; }
+.im-rolle { padding: 12px; background: var(--color-paper-2); text-align: center; }
+.im-rolle h3 { margin: 0 0 8px; font-size: 22px; }
+.im-rolle .pr-qr-block { width: 150px; margin: 0 auto; font-size: 16px; }
+.im-rolle .pr-qr-block .pr-qr { width: 150px; height: 150px; margin-bottom: 2px; }
+.im-rolle .ub-buch summary { padding: 6px 16px; }
+.im-karte { overflow: auto; max-height: 560px; font-size: 21px; line-height: 1.36; text-align: left; }
+.im-karte .rk { --lg: #E3EAD9; --ink: #072311; --g: #1F6A19; }
+.im-karte .rk > *, .im-karte .rk p, .im-karte .rk li { max-width: none; }
+.im-karte .rk-pos, .im-karte .rk-arg, .im-karte .rk-bel, .im-karte .rk-frage, .im-karte .rk-tag { border-radius: 0; }
+.im-karte .rk-tipp summary { display: list-item; min-height: 0; padding: 4px 0; border: 0; list-style: disclosure-closed inside; }
+.im-karte .rk-pool { font-size: 20px; }
+.im-blitz { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 14px; }
+.im-bz { text-align: center; font-size: 20px; }
+.im-saeul { position: relative; height: 222px; border-bottom: 3px solid var(--color-ink); }
+.im-saeul div { position: absolute; left: 0; right: 0; bottom: 0; }
+.im-saeul b { display: block; font-size: 36px; line-height: 1.2; color: var(--color-ink); }
+.im-saeul i { display: block; height: 4px; background: #1F6A19; -webkit-transition: height 250ms; transition: height 250ms; }
+.im-bz:nth-child(2) i { background: #F2B21B; }
+.im-bz:nth-child(3) i { background: #1F5F7A; }
+.im-bz p { margin: 8px 0; font-weight: 700; color: var(--color-ink); }
+.im-bz .knopf { min-width: 62px; min-height: 48px; margin: 0 4px; padding: 0; font-size: 26px; }
+.im-blitze h3 { margin: 0 0 8px; font-size: 26px; }
+.im-blitze.ge-zwei { grid-gap: 56px; }
+.im-geschafft { visibility: hidden; margin: 10px 0 0; font-size: 30px; font-weight: 700; color: var(--color-accent); }
+.im-auftrag .pr-auftrag { font-size: 28px; }
+.im-tafel .ub-deck { margin: 0 0 7px; padding: 7px 14px; font-size: 21px; line-height: 1.3; }
+.im-tafel .ub-deck.offen { background: var(--color-paper-2); }
+.im-tafel h3 { margin: 0 0 8px; font-size: 25px; }
+.im-tafel .im-fazit { margin-top: 6px; }
+.im-tafel .im-fazit .ub-deck { font-size: 27px; font-weight: 700; }
+.im-tafel .im-fazit .ub-deck.offen { background: #072311; color: #fff; }
+.im-eingabe { display: -webkit-flex; display: flex; }
+.im-eingabe input { -webkit-flex: 1; flex: 1; min-width: 0; min-height: 52px; margin-right: 10px; padding: 4px 14px; border: 2px solid var(--color-ink); border-radius: 0; background: #fff; font: inherit; font-size: 21px; color: var(--color-ink); }
+.im-liste { height: 340px; margin-top: 12px; overflow: auto; }
+.im-arg { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; max-width: none; margin: 0 0 8px; padding: 8px 8px 8px 16px; background: var(--color-paper-2); font-size: 21px; line-height: 1.3; }
+.im-arg span { -webkit-flex: 1; flex: 1; }
+.im-arg button { min-width: 84px; min-height: 48px; margin-left: 12px; border: 2px solid var(--color-ink); border-radius: 0; background: #fff; font: inherit; font-weight: 700; color: var(--color-ink); cursor: pointer; }
+.im-wert { font-size: 44px; font-weight: 700; line-height: 1.2; color: var(--color-ink); }
+.im-auf { visibility: hidden; }
+.im-auf p { margin: 0 0 6px; padding: 8px 16px; background: var(--color-paper-2); font-size: 20px; }
+.im-svg { display: block; width: 100%; height: auto; }
+.im-vergleich { display: grid; grid-template-columns: repeat(2, 265px); grid-gap: 24px; }
+.im-vergleich h4 { margin: 0 0 8px; font-size: 20px; }
+.im-reihe .im-l { display: inline-block; margin: 8px 18px 0 0; }
+.im-foto300 .ze-foto img { height: 300px; object-fit: cover; }
+html.lp-lesen .im-zufall { visibility: visible; }
+html.lp-lesen .im-karte { max-height: none; }
+html.lp-lesen-schmal .pr-folie .im-stufen.im-stufen, html.lp-lesen-schmal .pr-folie .im-rollen.im-rollen { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-gap: 10px !important; }
+html.lp-lesen-schmal .pr-folie .im-stufe img, html.lp-lesen-schmal .pr-folie .im-stufe > div { height: 110px !important; }
+html.lp-lesen-schmal .pr-folie .im-stufe .im-zelle.im-zelle { width: 46px !important; height: 46px !important; margin: 32px 1px 0 !important; }
+html.lp-lesen-schmal .pr-folie .im-stufe .im-zelle.gross { width: 84px !important; height: 84px !important; margin-top: 13px !important; }
+html.lp-lesen-schmal .pr-folie .im-spiel.im-spiel, html.lp-lesen-schmal .pr-folie .im-runden.im-runden, html.lp-lesen-schmal .pr-folie .im-neben.im-neben, html.lp-lesen-schmal .pr-folie .im-vergleich.im-vergleich { grid-template-columns: minmax(0, 1fr) !important; }
+html.lp-lesen-schmal .pr-folie .im-gitter.im-gitter { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; grid-auto-rows: 64px !important; grid-gap: 5px !important; }
+html.lp-lesen-schmal .pr-folie .im-punkte.im-punkte { grid-template-columns: repeat(10, 22px) !important; grid-gap: 5px !important; }
+html.lp-lesen-schmal .pr-folie .im-feld b { font-size: 22px; }
+html.lp-lesen-schmal .pr-folie .im-feld i { font-size: 13px; }
+html.lp-lesen-schmal .pr-folie .im-feld small { font-size: 10px; }
+html.lp-lesen-schmal .pr-folie .im-blitz.im-blitz { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; grid-gap: 8px !important; }
+html.lp-lesen-schmal .pr-folie .im-bz .knopf { min-width: 42px; margin: 0 1px; }
+html.lp-lesen-schmal .pr-folie .im-bz p { font-size: 15px; }
+html.lp-lesen-schmal .pr-folie .im-legende { -webkit-flex-wrap: wrap; flex-wrap: wrap; }
+html.lp-lesen-schmal .pr-folie .im-legende b { width: 34px; height: 34px; line-height: 30px; }
+html.lp-lesen-schmal .pr-folie .im-legende .N { line-height: 24px; }
+html.lp-lesen-schmal .pr-folie .im-urteil .ub-aussage.ub-aussage { grid-template-columns: minmax(0, 1fr) !important; }
+html.lp-lesen-schmal .pr-folie .im-urteil .ub-aussage .ub-jn { grid-column: 1; grid-row: auto; margin-top: 6px; text-align: left; }
+html.lp-lesen-schmal .pr-folie .im-urteil .ub-jn button { min-width: 0; margin: 0 5px 0 0; font-size: 16px; }
+html.lp-lesen-schmal .pr-folie .im-liste { height: auto; }
+html.lp-lesen-schmal .pr-folie .im-rolle .pr-qr-block .pr-qr { display: none; }
+html.lp-lesen-schmal .pr-folie .im-rolle .pr-qr-block { width: auto; }
+html.lp-lesen-schmal .pr-folie .im-karte { font-size: 17px; }
+
+.im-bus { margin-top: 14px; }
+.im-bus .ze-foto img, .im-buse .ze-foto img { height: 160px; object-fit: cover; object-position: 50% 82%; }
+.im-kopf { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; -webkit-align-items: center; align-items: center; max-width: none; margin: 0 0 8px; font-size: 25px; }
+.im-kopf .knopf { min-height: 48px; padding: 4px 16px; font-size: 20px; }
+.im-vergleich .im-punkte { grid-template-columns: repeat(10, 20px); grid-gap: 5px; }
+.im-vergleich .im-punkte i { width: 20px; height: 20px; }
+.im-buse .ze-foto img { height: 110px; object-position: 50% 60%; }
+.im-weit .im-urteil .ub-aussage .ub-satz { font-size: 24px; }
+.im-weit .im-urteil .ub-aussage { padding: 13px 0; }
 </style>
 </head>
-<body class="lp-pres" data-root="../../../../../" data-title="Impfen – Fortsetzung USA" data-subject="Biologie" data-grade="Klasse 9">
-<div id="buehne"><div id="stage">
-
-<!-- 1 Do Now + Argumentesammler -->
-<section class="slide" data-min="5">
-  <h1>Do Now</h1>
-  <button class="tmr" data-timer="180" title="Timer starten">3 Min.<small>Start</small></button>
-  <div class="card abs" style="left:64px;top:160px;width:520px;height:330px;display:flex;align-items:center">
-    <div class="q" style="font-size:30px"><span class="hl">Nenne</span> ein Argument einer anderen Rolle aus Runde 1, das dich überzeugt hat, und <span class="hl">begründe</span>, warum.</div>
-  </div>
-  <div class="abs muted" style="left:64px;top:520px;font-size:20px">Schreibe ins Heft. Du darfst dir die Aufgabe vorlesen lassen.</div>
-  <div class="abs" style="left:630px;top:150px;width:586px">
-    <div style="font-size:26px;font-weight:700;color:var(--green);margin-bottom:8px">Argumente aus Runde 1</div>
-    <div style="display:flex;gap:10px"><input id="qin" type="text" placeholder="Argument eintippen …" maxlength="140" aria-label="Argument eintippen" style="width:410px"><button class="btn" id="qadd">Hinzufügen</button></div>
-    <div id="qlist" style="margin-top:14px;height:340px"></div>
-  </div>
-</section>
-
-<!-- 2 Schätzfrage USA -->
-<section class="slide" data-film data-folge data-min="4">
-  <h1>Masern in den USA</h1>
-  <div class="card abs" style="left:64px;top:150px;width:520px;height:450px">
-    <div class="q" style="font-size:27px"><span class="hl">Schätze:</span> Wie viele bestätigte Masernfälle gab es 2026 bis Mitte November in den USA?</div>
-    <input type="range" id="gs" min="0" max="10000" step="100" value="2000" style="margin-top:22px" aria-label="Schätzung">
-    <div style="font-size:44px;font-weight:700;color:var(--b);margin:6px 0 14px"><span id="gv">2.000</span></div>
-    <button class="btn o" id="gres">Auflösen</button>
-    <div id="gmsg2" style="font-size:21px;line-height:1.35;margin-top:14px"></div>
-  </div>
-  <div class="abs" style="left:620px;top:150px;width:596px">
-    <svg viewBox="0 0 596 360" width="596" height="360" role="img" aria-label="Säulendiagramm: Schätzung, Masernfälle USA 2025 und 2026">
-      <line x1="30" y1="320" x2="590" y2="320" stroke="var(--line)" stroke-width="2"/>
-      <g id="bars"></g>
-    </svg>
-    <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px" id="chips" class="hid"></div>
-  </div>
-</section>
-
-<!-- 3 Labor -->
-<section class="slide" data-min="4">
-  <h1>Quote 92,4 %, Ziel 95 %</h1>
-  <div class="card abs" style="left:64px;top:150px;width:520px;height:440px">
-    <div style="font-size:24px;font-weight:700;color:var(--green)">MMR-Impfquote Kindergartenkinder USA 2025/26</div>
-    <svg viewBox="0 0 480 130" width="460" height="125" role="img" aria-label="Impfquote 92,4 Prozent, Ziel 95 Prozent">
-      <rect x="10" y="50" width="460" height="30" rx="8" fill="var(--lgrey)"/>
-      <rect x="10" y="50" width="425" height="30" rx="8" fill="var(--green)"/>
-      <line x1="447" y1="38" x2="447" y2="92" stroke="var(--o)" stroke-width="4"/>
-      <text x="435" y="30" font-size="20" font-weight="700" text-anchor="end" fill="var(--green)">92,4 %</text>
-      <text x="470" y="116" font-size="19" font-weight="700" text-anchor="end" fill="var(--ot)">Ziel 95 %</text>
-    </svg>
-    <div style="font-size:22px;line-height:1.4;margin-top:6px">Der Wert klingt hoch. Vor Ort können einzelne Gemeinden aber viel niedriger liegen. <span class="hl">Starte die Simulation:</span> Was ändert sich zwischen 92 % und 95 %?</div>
-  </div>
-  <div class="card abs sim" style="left:620px;top:126px;width:596px;height:496px;padding:12px 26px">
-    <div style="font-size:26px;font-weight:700;color:var(--green)">Ausbruch-Simulation</div>
-    <div style="font-size:18px;line-height:1.35;margin:4px 0 8px"><b>1 Person ist krank.</b> Jede Person kennt 18 andere. Nur <b>Ungeimpfte</b> stecken sich an und geben die Krankheit weiter.</div>
-    <button class="btn o" id="simgo">Ausbruch starten</button>
-    <div style="display:flex;gap:22px;margin-top:6px">
-      <div><div style="font-size:19px;font-weight:700">92 % geimpft (USA)</div><div class="dg" id="d92"></div><div id="r92" style="font-size:18px;line-height:1.3"></div></div>
-      <div><div style="font-size:19px;font-weight:700">95 % geimpft (Ziel)</div><div class="dg" id="d95"></div><div id="r95" style="font-size:18px;line-height:1.3"></div></div>
-    </div>
-    <div style="font-size:16px;margin-top:2px"><span style="color:var(--green)">●</span> geimpft &nbsp;<span style="color:var(--lgrey)">●</span> ungeimpft, gesund &nbsp;<span style="color:var(--o)">●</span> erkrankt</div>
-  </div>
-</section>
-
-<!-- 4 Quellencheck -->
-<section class="slide" data-min="3">
-  <h1>Quellencheck</h1>
-  <div class="abs" style="left:64px;top:150px;width:520px;font-size:25px;line-height:1.4">
-    <div class="card" style="margin-bottom:18px"><b class="hl">Quelle A</b> (CDC, Anfang November): <b>4</b> Todesfälle durch Masern in den USA 2026.</div>
-    <div class="card o"><b style="color:var(--ot)">Quelle B</b> (CNN, 13. November): <b>10</b> Todesfälle durch Masern in den USA 2026.</div>
-  </div>
-  <div class="abs" style="left:630px;top:150px;width:586px">
-    <div style="font-size:25px;font-weight:700;margin-bottom:12px">Welche Gründe sind möglich? Tippe an.</div>
-    <div id="mc"></div>
-  </div>
-</section>
-
-<!-- 5 Elimination -->
-<section class="slide" data-min="3">
-  <h1>Was heißt „Elimination“?</h1>
-  <div class="abs" id="tf" style="left:64px;top:150px;width:1152px"></div>
-</section>
-
-<!-- 6 Runde 2 -->
-<section class="slide" data-min="6">
-  <h1>Debatte: Runde 2</h1>
-  <button class="tmr" data-timer="360" title="Timer starten">6 Min.<small>Start</small></button>
-  <div class="abs" style="left:64px;top:150px;width:1000px;font-size:26px;line-height:1.4">Jede Rolle erhält zwei neue Belege aus den USA. <b class="hl">Scanne den Code deiner Rolle</b> oder tippe sie an, lies die Karte und nutze sie in der Diskussion.</div>
-  <div class="rolle" style="left:64px;top:262px"><button class="rolebtn" data-role="A"><span class="num">A</span>Mutter</button><div class="qr" data-qr="A" role="img" aria-label="QR-Code zur Zusatzkarte A"></div></div>
-  <div class="rolle" style="left:358px;top:262px"><button class="rolebtn" data-role="B"><span class="num">B</span>Kinderärztin</button><div class="qr" data-qr="B" role="img" aria-label="QR-Code zur Zusatzkarte B"></div></div>
-  <div class="rolle" style="left:652px;top:262px"><button class="rolebtn" data-role="C"><span class="num">C</span>Vater von Mia</button><div class="qr" data-qr="C" role="img" aria-label="QR-Code zur Zusatzkarte C"></div></div>
-  <div class="rolle" style="left:946px;top:262px"><button class="rolebtn" data-role="D"><span class="num">D</span>Jurist</button><div class="qr" data-qr="D" role="img" aria-label="QR-Code zur Zusatzkarte D"></div></div>
-  <div class="abs" style="left:64px;top:520px;font-size:24px;font-weight:700;color:var(--ot)">Argumente statt Meinungen. Ausreden lassen. Bezieht euch auf die Zahlen.</div>
-  <div class="modal" id="rmodal"><div class="mcard" id="rcard"></div></div>
-</section>
-
-<!-- 7 Runde 3 + Blitzlicht -->
-<section class="slide" data-min="7">
-  <h1>Runde 3 und Blitzlicht</h1>
-  <button class="tmr" data-timer="240" title="Timer starten">4 Min.<small>Start</small></button>
-  <div class="abs" style="left:64px;top:130px;width:1000px;font-size:23px;line-height:1.3"><b class="hl">Einigt euch in der Gruppe:</b> Pflicht, keine Pflicht oder eine andere Lösung? Nennt einen Fakt als Grund.</div>
-  <div class="abs" id="bz1" style="left:64px;top:190px;width:560px"></div>
-  <div class="abs" id="bz2" style="left:660px;top:190px;width:556px"></div>
-</section>
-
-<!-- 8 Tafelbild -->
-<section class="slide" data-min="6">
-  <h1>Herdenimmunität</h1>
-  <svg class="abs" style="right:64px;top:18px" viewBox="0 0 150 130" width="190" height="165" role="img" aria-label="Eine nicht impfbare Person in der Mitte, umgeben von geimpften Personen"><g id="ppl"></g></svg>
-  <div class="card abs" style="left:64px;top:190px;width:560px;height:390px;font-size:25px;line-height:1.35">
-    <ul style="margin:0;padding-left:28px">
-      <li class="rv hide" style="margin-bottom:12px">Viele Menschen sind geimpft, der Erreger findet kaum Ansteckungswege.</li>
-      <li class="rv hide" style="margin-bottom:12px">Auch Menschen, die nicht geimpft werden können, sind geschützt.</li>
-      <li class="rv hide" style="margin-bottom:12px">Masern: etwa 95 % Geimpfte nötig (RKI).</li>
-      <li class="rv hide">USA: 92,4 % bei Kindergartenkindern, viele Ausbrüche.</li>
-    </ul>
-  </div>
-  <div class="card o abs" style="left:656px;top:190px;width:560px;height:390px;font-size:25px;line-height:1.35">
-    <p class="rv hide" style="margin:0 0 14px"><b class="hl">Pro:</b> Schutz für Schwache, hohe Quote nötig</p>
-    <p class="rv hide" style="margin:0 0 14px"><b style="color:var(--ot)">Contra:</b> Selbstbestimmung, Sorge vor Nebenwirkungen</p>
-    <p class="rv hide" style="margin:0 0 14px"><b>Rahmen:</b> keine Zwangsimpfung, aber Nachweispflicht</p>
-    <p class="rv hide" style="margin:0"><b>Zahlen prüfen:</b> Wer zählt? Wann? Was zählt als Fall?</p>
-  </div>
-  <div class="abs rv hide" style="left:110px;top:602px;font-size:30px;font-weight:700;color:var(--green)">Impfen schützt mich und andere.</div>
-  <div class="abs hint" style="left:700px;top:606px">Tippe auf unscharfe Stellen zum Aufdecken.</div>
-</section>
-
-<!-- 9 Exit -->
-<section class="slide" data-min="7">
-  <h1>Exit-Ticket</h1>
-  <button class="tmr" data-timer="420" title="Timer starten">7 Min.<small>Start</small></button>
-  <div class="card abs" style="left:64px;top:150px;width:1152px;height:230px;display:flex;align-items:center">
-    <div class="q" style="font-size:32px"><span class="hl">Beurteile</span>, ob eine Impfpflicht gegen Masern in Schulen gerechtfertigt ist. Begründe mit dem Begriff <b>Herdenimmunität</b> und nutze ein Beispiel aus den USA als Beleg.</div>
-  </div>
-  <div class="abs" style="left:64px;top:402px;width:700px" id="chks"></div>
-  <div class="abs" id="done" style="left:800px;top:430px;font-size:40px;font-weight:700;color:var(--green);display:none">✔ Geschafft!</div>
-  <div class="abs muted" style="left:800px;top:500px;width:416px;font-size:19px;line-height:1.35">Satzbausteine: In den USA zeigt sich, dass … · Deshalb halte ich eine Impfpflicht für (nicht) gerechtfertigt, weil … · Ein Gegenargument ist …, aber …</div>
-</section>
-
-<div id="nav"><i></i></div>
-</div></div>
-
-<button class="pfeil l" id="bPrev" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-<button class="pfeil r" id="bNext" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
-<div id="fuss"><span id="cnt"></span><button id="bNotes" type="button">Notizen (N)</button></div>
-<div id="notes"></div>
-
-<script src="../../impfen/assets/rollen.js"></script>
-<script src="../../../../../assets/js/qrcode.js"></script>
-<script>
-(function(){
-  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
-  var slides=$$('.slide'), cur=0, stage=$('#stage'), buehne=$('#buehne'), notes=$('#notes'), cnt=$('#cnt'), balken=$('#nav i');
-  function fit(){var s=Math.min(buehne.clientWidth/1280,buehne.clientHeight/720);stage.style.transform='translate(-50%,-50%) scale('+s+')';}
-  window.addEventListener('resize',fit);fit();
-  function show(i,fromHash){
-    cur=Math.max(0,Math.min(slides.length-1,i));
-    slides.forEach(function(s,k){s.classList.toggle('on',k===cur);});
-    notes.innerHTML='<b>Lehrkraft, Folie '+(cur+1)+':</b> '+(slides[cur].getAttribute('data-note')||'');
-    cnt.textContent=(cur+1)+' / '+slides.length;
-    balken.style.width=((cur+1)/slides.length*100)+'%';
-    $('#bPrev').disabled=cur===0;$('#bNext').disabled=cur===slides.length-1;
-    stopTimer();
-    if(!fromHash){try{history.replaceState(null,'','#folie'+(cur+1));}catch(e){}}
-  }
-  function fromHash(){var m=/^#folie(\d+)$/.exec(location.hash);show(m?parseInt(m[1],10)-1:0,true);}
-  function go(d){show(cur+d);}
-  $('#bNext').onclick=function(){go(1)}; $('#bPrev').onclick=function(){go(-1)};
-  $('#bNotes').onclick=function(){notes.classList.toggle('on')};
-  function typing(t){return t&&(t.isContentEditable||/^(INPUT|TEXTAREA)$/.test(t.tagName));}
-  document.addEventListener('keydown',function(e){
-    if(typing(e.target)||e.ctrlKey||e.metaKey||e.altKey)return;
-    var k=e.key;
-    if(k==='Escape'){$$('.modal').forEach(function(m){m.classList.remove('on')});return;}
-    if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();go(1);}
-    else if(k==='ArrowLeft'||k==='PageUp'){go(-1);}
-    else if(k==='n'||k==='N'){notes.classList.toggle('on');}
-    else if(k==='Home'){show(0);}else if(k==='End'){show(slides.length-1);}
-  });
-  var sx=null;
-  document.addEventListener('touchstart',function(e){sx=typing(e.target)||e.target.closest('input,button,.modal,#qlist,.opt,.tfr')?null:e.touches[0].clientX;},{passive:true});
-  document.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>80)go(dx<0?1:-1);sx=null;},{passive:true});
-
-  /* Timer */
-  var tmr=null, activeBtn=null, orig='';
-  function fmt(s){var m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r;}
-  function stopTimer(){if(tmr){clearInterval(tmr);tmr=null;}if(activeBtn){activeBtn.innerHTML=orig;activeBtn=null;}}
-  $$('[data-timer]').forEach(function(b){
-    b.addEventListener('click',function(){
-      if(activeBtn===b){stopTimer();return;}
-      stopTimer();
-      var left=parseInt(b.getAttribute('data-timer'),10);
-      activeBtn=b;orig=b.innerHTML;
-      function paint(){b.innerHTML=fmt(left)+'<small>läuft</small>';}
-      paint();
-      tmr=setInterval(function(){left--;if(left<0){var o=orig;stopTimer();b.innerHTML='Ende<small>Zeit</small>';setTimeout(function(){b.innerHTML=o;},3000);return;}paint();},1000);
-    });
-  });
-
-  /* 1 Argumentesammler */
-  var qs=[];
-  function renderQ(){
-    var l=$('#qlist');l.innerHTML='';
-    qs.slice().sort(function(a,b){return b.v-a.v||a.id-b.id;}).forEach(function(q){
-      var d=document.createElement('div');d.className='qc';
-      var t=document.createElement('span');t.className='t';t.textContent=q.t;
-      var v=document.createElement('button');v.textContent='👍 '+q.v;v.setAttribute('aria-label','Zustimmung');v.onclick=function(){q.v++;renderQ();};
-      d.appendChild(t);d.appendChild(v);l.appendChild(d);
-    });
-  }
-  function addQ(){var i=$('#qin'),t=i.value.trim();if(!t)return;qs.push({id:qs.length,t:t,v:0});i.value='';renderQ();i.focus();}
-  $('#qadd').onclick=addQ;$('#qin').addEventListener('keydown',function(e){if(e.key==='Enter')addQ();});
-
-  /* 2 Schätzfrage */
-  var gs=$('#gs');
-  function fm(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
-  gs.oninput=function(){$('#gv').textContent=fm(gs.value);};
-  $('#gres').onclick=function(){
-    var g=parseInt(gs.value,10),data=[['Deine Schätzung',g,'var(--b)'],['2025 (ganzes Jahr)',2289,'var(--lgrey)'],['2026 (bis 12.11.)',5412,'var(--o)']];
-    var mx=Math.max(g,5412,1),h='';
-    data.forEach(function(d,i){var bh=Math.max(4,d[1]/mx*250),x=60+i*180;
-      h+='<rect x="'+x+'" y="'+(320-bh)+'" width="120" height="'+bh+'" rx="8" fill="'+d[2]+'"/><text x="'+(x+60)+'" y="'+(312-bh)+'" font-size="26" font-weight="700" text-anchor="middle" fill="var(--ink)">'+fm(d[1])+'</text><text x="'+(x+60)+'" y="346" font-size="16" font-weight="700" text-anchor="middle" fill="var(--ink)">'+d[0]+'</text>';});
-    $('#bars').innerHTML=h;
-    var c=$('#chips');c.classList.remove('hid');
-    c.innerHTML='<div class="card" style="padding:8px 18px;font-size:20px"><b class="hl">43</b> neue Ausbrüche 2026 (CDC, Stand 12.11.)</div><div class="card o" style="padding:8px 18px;font-size:20px"><b style="color:var(--ot)">96 %</b> der Fälle: ungeimpft oder Impfstatus unbekannt</div>';
-    var diff=Math.abs(g-5412);
-    $('#gmsg2').innerHTML=diff<=500?'Sehr nah dran!':(g<5412?'Es sind mehr: <b>5.412</b> Fälle. Das ist der höchste Wert seit 1991.':'Es sind weniger: <b>5.412</b> Fälle. Das ist trotzdem der höchste Wert seit 1991.');
-  };
-
-  /* 3 Labor */
-  var N=100;
-  function outbreak(q,k){
-    var V=Math.round(q/100*N),vac=new Array(N).fill(false),idx=[],i;
-    for(i=0;i<N;i++)idx.push(i);
-    for(i=N-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=idx[i];idx[i]=idx[j];idx[j]=t;}
-    for(i=0;i<V;i++)vac[idx[i]]=true;
-    var adj=[];for(i=0;i<N;i++)adj.push([]);
-    for(i=0;i<N;i++)for(var c=0;c<k;c++){var o=Math.floor(Math.random()*(N-1));if(o>=i)o++;adj[i].push(o);adj[o].push(i);}
-    var un=[];for(i=0;i<N;i++)if(!vac[i])un.push(i);
-    var sick=new Array(N).fill(false),count=0;
-    if(un.length){var s=un[Math.floor(Math.random()*un.length)];sick[s]=true;count=1;var qu=[s];
-      while(qu.length){var x=qu.shift();adj[x].forEach(function(y){if(!vac[y]&&!sick[y]){sick[y]=true;count++;qu.push(y);}});}}
-    return {vac:vac,sick:sick,count:count,un:un.length};
-  }
-  function draw(q,dId,rId){
-    var r=outbreak(q,18),d=$(dId);d.innerHTML='';
-    for(var i=0;i<N;i++){var e=document.createElement('i');e.className=r.vac[i]?'':(r.sick[i]?'I':'U');d.appendChild(e);}
-    var sum=0;for(var m=0;m<100;m++)sum+=outbreak(q,18).count;
-    $(rId).innerHTML='Hier: <b>'+r.count+'</b> von 100 krank<br>Im Schnitt: <b class="big">'+(sum/100).toFixed(1)+'</b>';
-    return sum/100;
-  }
-  function sim(){var a=draw(92,'#d92','#r92'),b=draw(95,'#d95','#r95');window.__sim=[a,b];}
-  $('#simgo').onclick=sim;sim();
-
-  /* 4 Quellencheck */
-  var mcs=[
-    ['Die Zahlen stammen aus verschiedenen Zeitpunkten.',true,'Ja. Die Meldung vom 13. November ist neuer als die CDC-Zahl von Anfang November.'],
-    ['Die CDC prüft Todesfälle noch und zählt anders als die Bundesstaaten.',true,'Ja. Die CDC bestätigt Todesfälle erst nach Prüfung. Das dauert.'],
-    ['Eine der Quellen hat sich die Zahl ausgedacht.',false,'Nein. Beide Quellen sind seriös. Unterschiede kommen meist von Zeitpunkt und Zählweise.'],
-    ['Masern-Todesfälle gibt es in den USA nicht.',false,'Nein. Mehrere Todesfälle sind belegt, auch bei Kindern.']
-  ];
-  var mh=$('#mc');
-  mcs.forEach(function(m){
-    var b=document.createElement('button');b.className='opt';b.innerHTML='<span class="mk"></span><span>'+m[0]+'</span>';
-    var fb=document.createElement('div');fb.style.cssText='font-size:18px;color:var(--grey);margin:-4px 0 10px 52px;display:none';fb.textContent=m[2];
-    b.onclick=function(){b.classList.add(m[1]?'ok':'no');b.querySelector('.mk').textContent=m[1]?'✓':'✗';fb.style.display='block';};
-    mh.appendChild(b);mh.appendChild(fb);
-  });
-
-  /* 5 Elimination */
-  var tfs=[
-    ['„Elimination“ bedeutet: Es gibt keinen einzigen Masernfall mehr.',false,'Falsch. Einzelne, eingeschleppte Fälle sind möglich. Entscheidend ist, ob sich ein Virusstamm im Land dauerhaft verbreitet.'],
-    ['Ein Land verliert den Status, wenn ein Virusstamm 12 Monate lang im Land weitergegeben wird.',true,'Richtig. Das ist das Kriterium.'],
-    ['Kanada und Großbritannien haben den Status schon verloren.',true,'Richtig, laut Berichten im vergangenen Jahr.'],
-    ['Die USA haben den Status laut Medienberichten verloren. Offiziell steht die Bekanntgabe noch aus.',true,'Richtig, nach Medienberichten von Mitte November. Die offizielle Bekanntgabe kann sich inzwischen geändert haben.']
-  ];
-  var th=$('#tf');
-  tfs.forEach(function(t){
-    var d=document.createElement('div');d.className='tfr';
-    d.innerHTML='<div class="tx">'+t[0]+'</div><div class="bt"><button>stimmt</button><button>stimmt nicht</button></div><div class="fb"></div>';
-    var bs=d.querySelectorAll('button');
-    [true,false].forEach(function(val,i){bs[i].onclick=function(){bs[0].classList.remove('sel');bs[1].classList.remove('sel');bs[i].classList.add('sel');var ok=(val===t[1]);d.classList.remove('r','w');d.classList.add(ok?'r':'w');d.querySelector('.fb').textContent=(ok?'✓ ':'✗ ')+t[2];};});
-    th.appendChild(d);
-  });
-
-  /* 6 Rollen: Zusatzinfos (Texte in ../impfen/assets/rollen.js, Handyseite ../impfen/rolle/?r=A&s=2) */
-  
-  $$('.qr').forEach(function(h){
-    try{var url=new URL('../../impfen/rolle/?r='+h.getAttribute('data-qr')+'&s=2',location.href).href;var q=qrcode(0,'M');q.addData(url);q.make();h.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});h.title=url;}catch(e){h.textContent='QR nicht verfügbar';}
-  });
-  function openRole(k){
-    var c=window.impfRolleKarte(k,true);if(!c)return;
-    $('#rcard').innerHTML='<button class="mclose" id="rclose">✕ Schließen</button><h2>'+c.titel+'</h2>'+c.html;
-    $('#rmodal').classList.add('on');$('#rclose').onclick=function(){$('#rmodal').classList.remove('on');};
-  }
-  $$('.rolebtn').forEach(function(b){b.onclick=function(){openRole(b.getAttribute('data-role'));};});
-  $('#rmodal').onclick=function(e){if(e.target===this)this.classList.remove('on');};
-
-  /* 7 Blitzlicht */
-  function bz(host,title){
-    var opts=[['Impfpflicht ja','var(--green)'],['keine Pflicht','var(--o)'],['andere Lösung','var(--b)']],cnts=[0,0,0];
-    host.innerHTML='<div style="font-size:26px;font-weight:700;color:var(--green)">'+title+'</div><div class="bar-area"></div><div class="bl-wrap"></div>';
-    var area=host.querySelector('.bar-area'),wrap=host.querySelector('.bl-wrap');
-    var cols=opts.map(function(o){var c=document.createElement('div');c.className='bcol';c.innerHTML='<div class="n">0</div><div class="bar" style="background:'+o[1]+';height:6px"></div>';area.appendChild(c);return c;});
-    var row=document.createElement('div');row.style.display='flex';row.style.gap='18px';wrap.appendChild(row);
-    opts.forEach(function(o,i){
-      var c=document.createElement('div');c.style.flex='1';
-      c.innerHTML='<div class="lbl">'+o[0]+'</div><div class="bl"><button class="p" aria-label="plus eins">+</button><button aria-label="minus eins">−</button></div>';
-      var b=c.querySelectorAll('button');b[0].onclick=function(){cnts[i]++;redraw();};b[1].onclick=function(){cnts[i]=Math.max(0,cnts[i]-1);redraw();};row.appendChild(c);
-    });
-    function redraw(){var mx=Math.max.apply(null,cnts.concat([1]));cols.forEach(function(c,i){c.querySelector('.n').textContent=cnts[i];c.querySelector('.bar').style.height=Math.max(6,cnts[i]/mx*150)+'px';});}
-  }
-  bz($('#bz1'),'Nach Runde 1 (letzte Stunde)');bz($('#bz2'),'Jetzt nach Runde 3');
-
-  /* 9 Checkliste */
-  var items=['Ich habe mich für eine Position entschieden.','Ich habe Herdenimmunität erklärt.','Ich habe ein Beispiel aus den USA als Beleg genannt.','Ich habe ein Gegenargument ernst genommen.'];
-  var host=$('#chks');
-  items.forEach(function(t){var d=document.createElement('div');d.className='chk';d.setAttribute('role','checkbox');d.setAttribute('aria-checked','false');d.tabIndex=0;d.innerHTML='<span class="box"></span><span>'+t+'</span>';
-    function tg(){d.classList.toggle('on');var on=d.classList.contains('on');d.setAttribute('aria-checked',on);d.querySelector('.box').textContent=on?'✓':'';$('#done').style.display=$$('.chk.on',host).length===items.length?'block':'none';}
-    d.onclick=tg;d.onkeydown=function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();tg();}};host.appendChild(d);});
-
-  /* 8 Aufdecken + Herdenbild */
-  $$('.rv').forEach(function(el){el.onclick=function(){el.classList.toggle('hide');};});
-  var pg=$('#ppl'),html='';
-  for(var r=0;r<3;r++)for(var c=0;c<3;c++){
-    var mid=(r===1&&c===1),x=34+c*40,y=8+r*40,fill=mid?'var(--o)':'var(--green)';
-    html+='<g><circle cx="'+x+'" cy="'+(y+6)+'" r="7" fill="'+fill+'"/><rect x="'+(x-9)+'" y="'+(y+15)+'" width="18" height="16" rx="7" fill="'+fill+'"/></g>';
-  }
-  html+='<rect x="57" y="45" width="34" height="40" rx="12" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/>';
-  pg.innerHTML=html;
-
-  window.addEventListener('hashchange',fromHash);fromHash();
-})();
-</script>
-<!-- Spielinhalte für die Belohnungsspiele (Memory, Quiz, Zuordnen, Wortsalat). Nur Inhalte dieser Stunde. -->
+<body class="pr-body pr-bio" data-speicher="praes-b9-gs-impfen-usa" data-root="../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Biologie, Klasse 9, Gesundheit und Krankheit</span></p><h1>Impfen: Masern in den USA</h1><p class="pr-lead">Folgestunde</p></div><figure class="pr-titel-foto"><img src="../../bilder/schulbus.webp" width="1024" height="691" alt="Gelber Schulbus in den USA" loading="lazy" decoding="async"><figcaption>Schulbus in den USA. Foto: Kevin Dooley, CC BY 2.0, <a href="https://www.flickr.com/photos/pagedooley/2474926476" rel="noopener">Flickr</a></figcaption></figure></section>
+<section class="pr-folie ge-dicht" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, ins Heft</span></p><h2>Was hat dich überzeugt?</h2><div class="im-auftrag"><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Nenne</b> ein Argument einer anderen Rolle aus Runde 1, das dich überzeugt hat. <b>Begründe</b>, warum.<span class="pr-niveau">●●○ F</span></span></p></div><p class="pr-hilfe"><b>Rollen:</b> Mutter · Kinderärztin · Vater von Mia · Jurist</p><p class="pr-tipp">Du arbeitest allein und leise. Du darfst dir die Aufgabe vorlesen lassen.</p></section>
+<section class="pr-folie ge-dicht" aria-label="Argumente sammeln"><p class="pr-phase"><span>Argumente sammeln</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle</span></p><h2>Argumente aus Runde 1</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Nennt</b> eure Argumente. <b>Stimmt</b> den überzeugenden Argumenten zu (antippen).<span class="pr-niveau">●○○ E</span></span></p><div data-argumente><p class="im-eingabe"><input type="text" maxlength="140" aria-label="Argument eintippen" placeholder="Argument eintippen …"><button type="button" class="knopf voll im-dazu">Dazu</button></p><div class="im-liste"></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Schätzfrage"><p class="pr-phase"><span>Schätzfrage</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">allein, dann alle</span></p><h2>Masern in den USA</h2><div data-im-schaetzen><div class="ge-zwei" style="grid-template-columns:480px minmax(0,1fr)"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Schätze</b>: Wie viele bestätigte Masernfälle gab es 2026 bis Mitte November in den USA?<span class="pr-niveau">●○○ E</span></span></p><input type="range" class="im-regler" min="0" max="10000" step="100" value="2000" aria-label="Schätzung"><p class="im-wert">2.000</p><p class="im-knoepfe" style="margin-top:8px"><button type="button" class="knopf voll im-los">Auflösen</button></p><p class="im-melde" role="status"></p><div class="im-bus"><div class="ze-foto"><img src="../../bilder/schulbus.webp" width="1024" height="691" alt="Gelber Schulbus in den USA" loading="lazy" decoding="async"></div></div><p class="pr-nachweis ge-fest">Foto: Kevin Dooley, CC BY 2.0, <a href="https://www.flickr.com/photos/pagedooley/2474926476" rel="noopener">Flickr</a></p></div><div><svg class="im-svg" viewBox="0 0 570 312" role="img" aria-label="Säulen: deine Schätzung, Masernfälle in den USA 2025 und 2026"><g font-family="Andika, sans-serif" fill="#072311"><rect class="im-saeule" x="30" y="267" width="130" height="3" fill="#1F5F7A"/><text class="im-zahl" x="95" y="255" font-size="28" font-weight="700" text-anchor="middle">?</text><text x="95" y="300" font-size="19" text-anchor="middle">Deine Schätzung</text><rect class="im-saeule" x="220" y="267" width="130" height="3" fill="#8A9484"/><text class="im-zahl" x="285" y="255" font-size="28" font-weight="700" text-anchor="middle">?</text><text x="285" y="300" font-size="19" text-anchor="middle">2025, ganzes Jahr</text><rect class="im-saeule" x="410" y="267" width="130" height="3" fill="#F2B21B"/><text class="im-zahl" x="475" y="255" font-size="28" font-weight="700" text-anchor="middle">?</text><text x="475" y="300" font-size="19" text-anchor="middle">2026, bis 12.11.</text><path d="M10 271 H560" stroke="#072311" stroke-width="3"/></g></svg><div class="im-auf"><p><b>43</b> neue Ausbrüche 2026 (CDC, Stand 12.11.)</p><p><b>96 %</b> der Fälle: ungeimpft oder Impfstatus unbekannt</p></div></div></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Impfquote"><p class="pr-phase"><span>Erarbeitung, Impfquote</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">alle</span></p><h2>Quote 92,4 %, Ziel 95 %</h2><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 600px"><div><p style="margin:0 0 6px;font-size:19px"><b>Masern-Impfquote bei Kindergartenkindern, USA 2025/26</b></p><svg class="im-svg" viewBox="0 0 490 150" role="img" aria-label="Skala von 80 bis 100 Prozent: Impfquote 92,4 Prozent, Ziel 95 Prozent"><g font-family="Andika, sans-serif" fill="#072311"><rect x="10" y="50" width="460" height="38" fill="#fff" stroke="#072311" stroke-width="2"/><rect x="10" y="50" width="285" height="38" fill="#1F6A19"/><path d="M355 38 V100" stroke="#A8452E" stroke-width="6"/><text x="295" y="32" font-size="25" font-weight="700" text-anchor="end">92,4 %</text><text x="343" y="32" font-size="25" font-weight="700" fill="#A8452E">Ziel 95 %</text><path d="M10 88 V98" stroke="#072311" stroke-width="2"/><text x="10" y="122" font-size="18" text-anchor="start">80 %</text><path d="M125 88 V98" stroke="#072311" stroke-width="2"/><text x="125" y="122" font-size="18" text-anchor="middle">85 %</text><path d="M240 88 V98" stroke="#072311" stroke-width="2"/><text x="240" y="122" font-size="18" text-anchor="middle">90 %</text><path d="M470 88 V98" stroke="#072311" stroke-width="2"/><text x="470" y="122" font-size="18" text-anchor="end">100 %</text></g></svg><p class="pr-tipp" style="margin:0 0 14px">Die Skala beginnt bei 80 %.</p><p style="margin:0 0 14px;font-size:21px">Der Wert klingt hoch. Vor Ort können einzelne Gemeinden aber viel niedriger liegen.</p><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Starte</b> die Simulation mehrmals. <b>Beschreibe</b>, was sich zwischen 92 % und 95 % ändert.<span class="pr-niveau">●●○ F</span></span></p><div class="im-buse"><div class="ze-foto"><img src="../../bilder/schulbusse.webp" width="1024" height="768" alt="Viele gelbe Schulbusse auf einem Parkplatz, von oben" loading="lazy" decoding="async"></div></div><p class="pr-nachweis ge-fest">Foto: James Brennan, CC BY 2.0, <a href="https://www.flickr.com/photos/james_brennan/19767662239" rel="noopener">Flickr</a></p></div><div><div data-im-vergleich class="im-labor"><p class="im-kopf"><b>Simulation: Ausbruch</b><button type="button" class="knopf voll im-los">Ausbruch starten</button></p><p style="margin:0 0 10px;font-size:19px;line-height:1.35"><b>1 Person ist krank.</b> Jede Person kennt 18 andere. Nur Ungeimpfte stecken sich an und geben die Krankheit weiter.</p><div class="im-vergleich"><div data-quote="92"><h4>92 % geimpft (USA)</h4><div class="im-punkte"></div><p class="im-erg">Hier: <b class="im-l1"></b> von 100 krank<br>Im Schnitt: <b class="im-l2"></b></p></div><div data-quote="95"><h4>95 % geimpft (Ziel)</h4><div class="im-punkte"></div><p class="im-erg">Hier: <b class="im-l1"></b> von 100 krank<br>Im Schnitt: <b class="im-l2"></b></p></div></div><p class="im-reihe" style="margin:0"><span class="im-l"><i></i>geimpft</span><span class="im-l"><i class="U"></i>ungeimpft, gesund</span><span class="im-l"><i class="K"></i>erkrankt</span></p></div></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Quellencheck"><p class="pr-phase"><span>Erarbeitung, Quellen</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">zu zweit</span></p><h2>Quellencheck: Warum 4, warum 10?</h2><div class="ge-zwei" style="grid-template-columns:340px minmax(0,1fr)"><div><div class="im-drei"><b>Quelle A</b> (CDC, Anfang November)<br><b style="font-size:40px;line-height:1.2">4</b> Todesfälle durch Masern in den USA 2026</div><div class="im-drei"><b>Quelle B</b> (CNN, 13. November)<br><b style="font-size:40px;line-height:1.2">10</b> Todesfälle durch Masern in den USA 2026</div></div><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Prüfe</b>: Welche Gründe für den Unterschied sind möglich?<span class="pr-niveau">●●○ F</span></span></p><div data-jn class="im-urteil" style="--breit:270px"><div class="ub-aussage" data-a="möglich"><p class="ub-satz">Die Zahlen stammen aus verschiedenen Zeitpunkten.</p><p class="ub-jn"><button type="button" data-w="möglich" aria-pressed="false">möglich</button><button type="button" data-w="nicht möglich" aria-pressed="false">nicht möglich</button></p><p class="ub-grund">Die Meldung vom 13. November ist neuer als die CDC-Zahl von Anfang November.</p></div><div class="ub-aussage" data-a="möglich"><p class="ub-satz">Die CDC prüft Todesfälle noch und zählt anders als die Bundesstaaten.</p><p class="ub-jn"><button type="button" data-w="möglich" aria-pressed="false">möglich</button><button type="button" data-w="nicht möglich" aria-pressed="false">nicht möglich</button></p><p class="ub-grund">Die CDC bestätigt Todesfälle erst nach Prüfung. Das dauert.</p></div><div class="ub-aussage" data-a="nicht möglich"><p class="ub-satz">Eine der Quellen hat sich die Zahl ausgedacht.</p><p class="ub-jn"><button type="button" data-w="möglich" aria-pressed="false">möglich</button><button type="button" data-w="nicht möglich" aria-pressed="false">nicht möglich</button></p><p class="ub-grund">Beide Quellen sind seriös. Unterschiede kommen meist von Zeitpunkt und Zählweise.</p></div><div class="ub-aussage" data-a="nicht möglich"><p class="ub-satz">Masern-Todesfälle gibt es in den USA nicht.</p><p class="ub-jn"><button type="button" data-w="möglich" aria-pressed="false">möglich</button><button type="button" data-w="nicht möglich" aria-pressed="false">nicht möglich</button></p><p class="ub-grund">Mehrere Todesfälle sind belegt, auch bei Kindern.</p></div><div class="ub-knoepfe"><button type="button" class="knopf voll ub-pruefen">Prüfen</button><button type="button" class="knopf ub-neu">Neu</button><button type="button" class="knopf ub-loesen">Lösung</button><span class="ub-stand" role="status"></span></div></div><p class="pr-tipp">CDC: Gesundheitsbehörde der USA. CNN: Nachrichtensender.</p></div></div></section>
+<section class="pr-folie ge-dicht im-weit" aria-label="Elimination"><p class="pr-phase"><span>Erarbeitung, Begriff</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle</span></p><h2>Was heißt „Elimination“?</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Entscheide</b>: Stimmt die Aussage?<span class="pr-niveau">●●○ F</span></span></p><div data-jn class="im-urteil" style="--breit:280px"><div class="ub-aussage" data-a="stimmt nicht"><p class="ub-satz">„Elimination“ bedeutet: Es gibt keinen einzigen Masernfall mehr.</p><p class="ub-jn"><button type="button" data-w="stimmt" aria-pressed="false">stimmt</button><button type="button" data-w="stimmt nicht" aria-pressed="false">stimmt nicht</button></p><p class="ub-grund">Einzelne, eingeschleppte Fälle sind möglich. Entscheidend ist, ob sich ein Virusstamm im Land dauerhaft verbreitet.</p></div><div class="ub-aussage" data-a="stimmt"><p class="ub-satz">Ein Land verliert den Status, wenn ein Virusstamm 12 Monate lang im Land weitergegeben wird.</p><p class="ub-jn"><button type="button" data-w="stimmt" aria-pressed="false">stimmt</button><button type="button" data-w="stimmt nicht" aria-pressed="false">stimmt nicht</button></p><p class="ub-grund">Das ist das Kriterium.</p></div><div class="ub-aussage" data-a="stimmt"><p class="ub-satz">Kanada und Großbritannien haben den Status schon verloren.</p><p class="ub-jn"><button type="button" data-w="stimmt" aria-pressed="false">stimmt</button><button type="button" data-w="stimmt nicht" aria-pressed="false">stimmt nicht</button></p><p class="ub-grund">Das haben beide Länder vor den USA erlebt.</p></div><div class="ub-aussage" data-a="stimmt"><p class="ub-satz">Die USA haben den Status im November 2026 verloren.</p><p class="ub-jn"><button type="button" data-w="stimmt" aria-pressed="false">stimmt</button><button type="button" data-w="stimmt nicht" aria-pressed="false">stimmt nicht</button></p><p class="ub-grund">Das hat die Gesundheitsorganisation für Amerika (PAHO) bekannt gegeben. Vorher galten Masern dort 26 Jahre lang als eliminiert.</p></div><div class="ub-knoepfe"><button type="button" class="knopf voll ub-pruefen">Prüfen</button><button type="button" class="knopf ub-neu">Neu</button><button type="button" class="knopf ub-loesen">Lösung</button><span class="ub-stand" role="status"></span></div></div><p class="pr-tipp">Quelle zu den USA: CNBC, 17.11.2026, über die Bekanntgabe der PAHO.</p></section>
+<section class="pr-folie ge-dicht" aria-label="Debatte Runde 2"><p class="pr-phase"><span>Transfer, Runde 2</span><button type="button" class="pr-zeit" data-min="6" aria-label="6 Minuten. Antippen startet die Uhr.">6 Min.</button><span class="pr-form">Gruppen zu viert</span></p><h2>Debatte: Runde 2</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Lies</b> die Karte deiner Rolle. Sie hat zwei neue Belege aus den USA. <b>Diskutiert</b> mit den neuen Belegen.<span class="pr-niveau">●●● F–G</span></span></p><p class="pr-tipp">Scanne den Code deiner Rolle oder tippe auf „Karte zeigen“.</p><div class="im-rollen"><div class="im-rolle"><h3>A: Mutter</h3><div class="pr-qr-block"><div class="pr-qr" data-qr="https://phenox95.github.io/lernportal/biologie/klasse-9/gesundheit/impfen/rolle/?r=A&amp;s=2" role="img" aria-label="QR-Code: Karte A am Handy"></div><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/gesundheit/impfen/rolle/?r=A&amp;s=2" target="_blank" rel="noopener">Karte A am Handy</a></div><details class="ub-buch"><summary>Karte zeigen</summary><div class="ub-buch-flaeche" role="dialog" aria-label="Rolle A, Runde 2: Mutter"><div class="ub-buch-kopf"><b>Rolle A, Runde 2: Mutter</b><button type="button" class="knopf ub-buch-zu">Schließen</button></div><div class="im-karte" data-im-karte="A2"></div></div></details></div><div class="im-rolle"><h3>B: Kinderärztin</h3><div class="pr-qr-block"><div class="pr-qr" data-qr="https://phenox95.github.io/lernportal/biologie/klasse-9/gesundheit/impfen/rolle/?r=B&amp;s=2" role="img" aria-label="QR-Code: Karte B am Handy"></div><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/gesundheit/impfen/rolle/?r=B&amp;s=2" target="_blank" rel="noopener">Karte B am Handy</a></div><details class="ub-buch"><summary>Karte zeigen</summary><div class="ub-buch-flaeche" role="dialog" aria-label="Rolle B, Runde 2: Kinderärztin"><div class="ub-buch-kopf"><b>Rolle B, Runde 2: Kinderärztin</b><button type="button" class="knopf ub-buch-zu">Schließen</button></div><div class="im-karte" data-im-karte="B2"></div></div></details></div><div class="im-rolle"><h3>C: Vater von Mia</h3><div class="pr-qr-block"><div class="pr-qr" data-qr="https://phenox95.github.io/lernportal/biologie/klasse-9/gesundheit/impfen/rolle/?r=C&amp;s=2" role="img" aria-label="QR-Code: Karte C am Handy"></div><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/gesundheit/impfen/rolle/?r=C&amp;s=2" target="_blank" rel="noopener">Karte C am Handy</a></div><details class="ub-buch"><summary>Karte zeigen</summary><div class="ub-buch-flaeche" role="dialog" aria-label="Rolle C, Runde 2: Vater von Mia"><div class="ub-buch-kopf"><b>Rolle C, Runde 2: Vater von Mia</b><button type="button" class="knopf ub-buch-zu">Schließen</button></div><div class="im-karte" data-im-karte="C2"></div></div></details></div><div class="im-rolle"><h3>D: Jurist</h3><div class="pr-qr-block"><div class="pr-qr" data-qr="https://phenox95.github.io/lernportal/biologie/klasse-9/gesundheit/impfen/rolle/?r=D&amp;s=2" role="img" aria-label="QR-Code: Karte D am Handy"></div><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/gesundheit/impfen/rolle/?r=D&amp;s=2" target="_blank" rel="noopener">Karte D am Handy</a></div><details class="ub-buch"><summary>Karte zeigen</summary><div class="ub-buch-flaeche" role="dialog" aria-label="Rolle D, Runde 2: Jurist"><div class="ub-buch-kopf"><b>Rolle D, Runde 2: Jurist</b><button type="button" class="knopf ub-buch-zu">Schließen</button></div><div class="im-karte" data-im-karte="D2"></div></div></details></div></div><p class="pr-hilfe"><b>Regeln:</b> Argumente statt Meinungen. Ausreden lassen. Bezieht euch auf die Zahlen.</p></section>
+<section class="pr-folie ge-dicht" aria-label="Runde 3 und Blitzlicht"><p class="pr-phase"><span>Urteil, Runde 3</span><button type="button" class="pr-zeit" data-min="7" aria-label="7 Minuten. Antippen startet die Uhr.">7 Min.</button><span class="pr-form">Gruppen, dann alle</span></p><h2>Runde 3 und Blitzlicht</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Einigt</b> euch in der Gruppe (4 Min.): Pflicht, keine Pflicht oder andere Lösung? <b>Nennt</b> einen Fakt als Grund.<span class="pr-niveau">●●● G</span></span></p><div class="ge-zwei im-blitze" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><h3>Nach Runde 1 (letzte Stunde)</h3><div class="im-blitz" data-blitz="nachher"><div class="im-bz"><div class="im-saeul"><div><b>0</b><i></i></div></div><p>Impfpflicht ja</p><button type="button" class="knopf voll im-plus" aria-label="Impfpflicht ja: eins mehr">+</button><button type="button" class="knopf im-minus" aria-label="Impfpflicht ja: eins weniger">−</button></div><div class="im-bz"><div class="im-saeul"><div><b>0</b><i></i></div></div><p>keine Pflicht</p><button type="button" class="knopf voll im-plus" aria-label="keine Pflicht: eins mehr">+</button><button type="button" class="knopf im-minus" aria-label="keine Pflicht: eins weniger">−</button></div><div class="im-bz"><div class="im-saeul"><div><b>0</b><i></i></div></div><p>andere Lösung</p><button type="button" class="knopf voll im-plus" aria-label="andere Lösung: eins mehr">+</button><button type="button" class="knopf im-minus" aria-label="andere Lösung: eins weniger">−</button></div></div></div><div><h3>Jetzt nach Runde 3</h3><div class="im-blitz" data-blitz="ende"><div class="im-bz"><div class="im-saeul"><div><b>0</b><i></i></div></div><p>Impfpflicht ja</p><button type="button" class="knopf voll im-plus" aria-label="Impfpflicht ja: eins mehr">+</button><button type="button" class="knopf im-minus" aria-label="Impfpflicht ja: eins weniger">−</button></div><div class="im-bz"><div class="im-saeul"><div><b>0</b><i></i></div></div><p>keine Pflicht</p><button type="button" class="knopf voll im-plus" aria-label="keine Pflicht: eins mehr">+</button><button type="button" class="knopf im-minus" aria-label="keine Pflicht: eins weniger">−</button></div><div class="im-bz"><div class="im-saeul"><div><b>0</b><i></i></div></div><p>andere Lösung</p><button type="button" class="knopf voll im-plus" aria-label="andere Lösung: eins mehr">+</button><button type="button" class="knopf im-minus" aria-label="andere Lösung: eins weniger">−</button></div></div></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Tafelbild"><p class="pr-phase"><span>Sicherung, Tafelbild</span><button type="button" class="pr-zeit" data-min="6" aria-label="6 Minuten. Antippen startet die Uhr.">6 Min.</button><span class="pr-form">alle</span></p><h2>Herdenimmunität</h2><div data-aufdeck class="im-tafel ub-voll"><div class="ge-zwei" style="grid-template-columns:290px repeat(2,minmax(0,1fr));grid-gap:24px"><div><svg class="im-svg" viewBox="0 0 370 330" role="img" aria-label="Schema: 25 Menschen, 24 sind geimpft. In der Mitte steht eine Person, die nicht geimpft werden kann. Zwei Erkrankte am Rand können niemanden anstecken."><g transform="translate(95 46) scale(1.0)"><circle cx="0" cy="-17" r="11" fill="#1F6A19" stroke="none" stroke-width="3"/><path d="M-19 24 V12 C-19 -1 -10 -4 0 -4 S19 -1 19 12 V24Z" fill="#1F6A19" stroke="none" stroke-width="3"/></g><g transform="translate(157 46) scale(1.0)"><circle cx="0" cy="-17" r="11" fill="#1F6A19" stroke="none" stroke-width="3"/><path d="M-19 24 V12 C-19 -1 -10 -4 0 -4 S19 -1 19 12 V24Z" fill="#1F6A19" stroke="none" stroke-width="3"/></g><g transform="translate(219 46) scale(1.0)"><circle cx="0" cy="-17" r="11" fill="#1F6A19" stroke="none" stroke-width="3"/><path d="M-19 24 V12 C-19 -1 -10 -4 0 -4 S19 -1 19 12 V24Z" fill="#1F6A19" stroke="none" stroke-width="3"/></g><g transform="translate(281 46) scale(1.0)"><circle cx="0" cy="-17" r="11" fill="#1F6A19" stroke="none" stroke-width="3"/><path d="M-19 24 V12 C-19 -1 -10 -4 0 -4 S19 -1 19 12 V24Z" fill="#1F6A19" stroke="none" stroke-width="3"/></g><g transform="translate(343 46) scale(1.0)"><circle cx="0" cy="-17" r="11" fill="#1F6A19" stroke="none" stroke-width="3"/><path d="M-19 24 V12 C-19 -1 -10 -4 0 -4 S19 -1 19 12 V24Z" fill="#1F6A19" stroke="none" stroke-width="3"/></g><g transform="translate(95 108) scale(1.0)"><circle cx="0" cy="-17" r="11" fill="#1F6A19" stroke="none" stroke-width="3"/><path d="M-19 24 V12 C-19 -1 -10 -4 0 -4 S19 -1 19 12 V24Z" fill="#1F6A19" stroke="none" stroke-width="3"/></g><g transform="translate(157 108) scale(1.0)"><circle cx="0" cy="-17" r="11" fill="#1F6A19" stroke="none" stroke-width="3"/><path d="M-19 24 V12 C-19 -1 -10 -4 0 -4 S19 -1 19 12 V24Z" fill="#1F6A19" stroke="none" stroke-width="3"/></g><g transform="translate(219 108) scale(1.0)"><circle cx="0" cy="-17" r="11" fill="#1F6A19" stroke="none" stroke-width="3"/><path d="M-19 24 V12 C-19 -1 -10 -4 0 -4 S19 -1 19 12 V24Z" fill="#1F6A19" stroke="none" stroke-width="3"/></g><g transform="translate(281 108) scale(1.0)"><circle cx="0" cy="-17" r="11" fill="#1F6A19" stroke="none" stroke-width="3"/><path d="M-19 24 V12 C-19 -1 -10 -4 0 -4 S19 -1 19 12 V24Z" fill="#1F6A19" stroke="none" stroke-width="3"/></g><g transform="translate(343 108) scale(1.0)"><circle cx="0" cy="-17" r="11" fill="#1F6A19" stroke="none" stroke-width="3"/><path d="M-19 24 V12 C-19 -1 -10 -4 0 -4 S19 -1 19 12 V24Z" fill="#1F6A19" stroke="none" stroke-width="3"/></g><g transform="translate(95 170) scale(1.0)"><circle cx="0" cy="-17" r="11" fill="#1F6A19" stroke="none" stroke-width="3"/><path d="M-19 24 V12 C-19 -1 -10 -4 0 -4 S19 -1 19 12 V24Z" fill="#1F6A19" stroke="none" stroke-width="3"/></g><g transform="translate(157 170) scale(1.0)"><circle cx="0" cy="-17" r="11" fill="#1F6A19" stroke="none" stroke-width="3"/><path d="M-19 24 V12 C-19 -1 -10 -4 0 -4 S19 -1 19 12 V24Z" fill="#1F6A19" stroke="none" stroke-width="3"/></g><g transform="translate(219 170) scale(1.0)"><circle cx="0" cy="-17" r="11" fill="#fff" stroke="#072311" stroke-width="3"/><path d="M-19 24 V12 C-19 -1 -10 -4 0 -4 S19 -1 19 12 V24Z" fill="#fff" stroke="#072311" stroke-width="3"/></g><g transform="translate(281 170) scale(1.0)"><circle cx="0" cy="-17" r="11" fill="#1F6A19" stroke="none" stroke-width="3"/><path d="M-19 24 V12 C-19 -1 -10 -4 0 -4 S19 -1 19 12 V24Z" fill="#1F6A19" stroke="none" stroke-width="3"/></g><g transform="translate(343 170) scale(1.0)"><circle cx="0" cy="-17" r="11" fill="#1F6A19" stroke="none" stroke-width="3"/><path d="M-19 24 V12 C-19 -1 -10 -4 0 -4 S19 -1 19 12 V24Z" fill="#1F6A19" stroke="none" stroke-width="3"/></g><g transform="translate(95 232) scale(1.0)"><circle cx="0" cy="-17" r="11" fill="#1F6A19" stroke="none" stroke-width="3"/><path d="M-19 24 V12 C-19 -1 -10 -4 0 -4 S19 -1 19 12 V24Z" fill="#1F6A19" stroke="none" stroke-width="3"/></g><g transform="translate(157 232) scale(1.0)"><circle cx="0" cy="-17" r="11" fill="#1F6A19" stroke="none" stroke-width="3"/><path d="M-19 24 V12 C-19 -1 -10 -4 0 -4 S19 -1 19 12 V24Z" fill="#1F6A19" stroke="none" stroke-width="3"/></g><g transform="translate(219 232) scale(1.0)"><circle cx="0" cy="-17" r="11" fill="#1F6A19" stroke="none" stroke-width="3"/><path d="M-19 24 V12 C-19 -1 -10 -4 0 -4 S19 -1 19 12 V24Z" fill="#1F6A19" stroke="none" stroke-width="3"/></g><g transform="translate(281 232) scale(1.0)"><circle cx="0" cy="-17" r="11" fill="#1F6A19" stroke="none" stroke-width="3"/><path d="M-19 24 V12 C-19 -1 -10 -4 0 -4 S19 -1 19 12 V24Z" fill="#1F6A19" stroke="none" stroke-width="3"/></g><g transform="translate(343 232) scale(1.0)"><circle cx="0" cy="-17" r="11" fill="#1F6A19" stroke="none" stroke-width="3"/><path d="M-19 24 V12 C-19 -1 -10 -4 0 -4 S19 -1 19 12 V24Z" fill="#1F6A19" stroke="none" stroke-width="3"/></g><g transform="translate(95 294) scale(1.0)"><circle cx="0" cy="-17" r="11" fill="#1F6A19" stroke="none" stroke-width="3"/><path d="M-19 24 V12 C-19 -1 -10 -4 0 -4 S19 -1 19 12 V24Z" fill="#1F6A19" stroke="none" stroke-width="3"/></g><g transform="translate(157 294) scale(1.0)"><circle cx="0" cy="-17" r="11" fill="#1F6A19" stroke="none" stroke-width="3"/><path d="M-19 24 V12 C-19 -1 -10 -4 0 -4 S19 -1 19 12 V24Z" fill="#1F6A19" stroke="none" stroke-width="3"/></g><g transform="translate(219 294) scale(1.0)"><circle cx="0" cy="-17" r="11" fill="#1F6A19" stroke="none" stroke-width="3"/><path d="M-19 24 V12 C-19 -1 -10 -4 0 -4 S19 -1 19 12 V24Z" fill="#1F6A19" stroke="none" stroke-width="3"/></g><g transform="translate(281 294) scale(1.0)"><circle cx="0" cy="-17" r="11" fill="#1F6A19" stroke="none" stroke-width="3"/><path d="M-19 24 V12 C-19 -1 -10 -4 0 -4 S19 -1 19 12 V24Z" fill="#1F6A19" stroke="none" stroke-width="3"/></g><g transform="translate(343 294) scale(1.0)"><circle cx="0" cy="-17" r="11" fill="#1F6A19" stroke="none" stroke-width="3"/><path d="M-19 24 V12 C-19 -1 -10 -4 0 -4 S19 -1 19 12 V24Z" fill="#1F6A19" stroke="none" stroke-width="3"/></g><g transform="translate(26 108) scale(1.0)"><circle cx="0" cy="-17" r="11" fill="#F2B21B" stroke="#072311" stroke-width="3"/><path d="M-19 24 V12 C-19 -1 -10 -4 0 -4 S19 -1 19 12 V24Z" fill="#F2B21B" stroke="#072311" stroke-width="3"/></g><path d="M50 108 H68" stroke="#072311" stroke-width="4"/><path d="M71 91 V125" stroke="#A8452E" stroke-width="6"/><g transform="translate(26 232) scale(1.0)"><circle cx="0" cy="-17" r="11" fill="#F2B21B" stroke="#072311" stroke-width="3"/><path d="M-19 24 V12 C-19 -1 -10 -4 0 -4 S19 -1 19 12 V24Z" fill="#F2B21B" stroke="#072311" stroke-width="3"/></g><path d="M50 232 H68" stroke="#072311" stroke-width="4"/><path d="M71 215 V249" stroke="#A8452E" stroke-width="6"/><rect x="191" y="137" width="56" height="64" fill="none" stroke="#072311" stroke-width="3" stroke-dasharray="7 5"/></svg><p class="im-erg"><span class="im-l"><i></i>geimpft</span><span class="im-l"><i class="U" style="border-color:#072311"></i>kann nicht geimpft werden</span><span class="im-l"><i class="K"></i>erkrankt</span></p></div><div><h3>So wirkt sie</h3><button type="button" class="ub-deck" aria-label="Antwort zeigen"><span class="ub-darunter">Viele Menschen sind geimpft, der Erreger findet kaum Ansteckungswege.</span></button><button type="button" class="ub-deck" aria-label="Antwort zeigen"><span class="ub-darunter">Auch Menschen, die nicht geimpft werden können, sind geschützt.</span></button><button type="button" class="ub-deck" aria-label="Antwort zeigen"><span class="ub-darunter">Masern: etwa 95 % Geimpfte nötig (RKI).</span></button><button type="button" class="ub-deck" aria-label="Antwort zeigen"><span class="ub-darunter">USA: 92,4 % bei Kindergartenkindern, viele Ausbrüche.</span></button></div><div><h3>Impfpflicht</h3><button type="button" class="ub-deck" aria-label="Antwort zeigen"><span class="ub-darunter"><b>Pro:</b> Schutz für Schwache, hohe Quote nötig</span></button><button type="button" class="ub-deck" aria-label="Antwort zeigen"><span class="ub-darunter"><b>Contra:</b> Selbstbestimmung, Sorge vor Nebenwirkungen</span></button><button type="button" class="ub-deck" aria-label="Antwort zeigen"><span class="ub-darunter"><b>Rahmen:</b> keine Zwangsimpfung, aber Nachweispflicht</span></button><button type="button" class="ub-deck" aria-label="Antwort zeigen"><span class="ub-darunter"><b>Zahlen prüfen:</b> Wer zählt? Wann? Was zählt als Fall?</span></button></div></div><div class="im-fazit"><button type="button" class="ub-deck" aria-label="Antwort zeigen"><span class="ub-darunter">Impfen schützt mich und andere.</span></button></div><div class="ub-knoepfe"><button type="button" class="knopf ub-alle">Alles zeigen</button><button type="button" class="knopf ub-neu">Verdecken</button></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Exit-Ticket"><p class="pr-phase"><span>Exit-Ticket</span><button type="button" class="pr-zeit" data-min="7" aria-label="7 Minuten. Antippen startet die Uhr.">7 Min.</button><span class="pr-form">allein</span></p><h2>Ist eine Impfpflicht gerechtfertigt?</h2><div class="im-auftrag"><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Beurteile</b>, ob eine Impfpflicht gegen Masern in Schulen gerechtfertigt ist. <b>Begründe</b> mit dem Begriff Herdenimmunität und nutze ein Beispiel aus den USA als Beleg.<span class="pr-niveau">●●● G</span></span></p></div><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 470px"><div><div data-im-fertig><div data-haken><button type="button" class="ub-haken" aria-pressed="false">Ich habe mich für eine Position entschieden.</button><button type="button" class="ub-haken" aria-pressed="false">Ich habe Herdenimmunität erklärt.</button><button type="button" class="ub-haken" aria-pressed="false">Ich habe ein Beispiel aus den USA als Beleg genannt.</button><button type="button" class="ub-haken" aria-pressed="false">Ich habe ein Gegenargument ernst genommen.</button></div><p class="im-geschafft" role="status">✓ Geschafft!</p></div></div><div><p class="pr-hilfe"><b>Satzbausteine:</b><br>In den USA zeigt sich, dass …<br>Deshalb halte ich eine Impfpflicht für (nicht) gerechtfertigt, weil …<br>Ein Gegenargument ist …, aber …</p></div></div></section>
+</div>
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../assets/garden/praes.js" defer></script>
 <script type="application/json" id="lp-spiel-daten">
 {
  "geprueft": true,
@@ -498,7 +292,10 @@ svg text{font-family:Andika,Verdana,sans-serif}
  "spiele": ["memory", "quiz", "zuordnen"]
 }
 </script>
-<script src="../../../../../assets/js/impulsfilm.js" defer></script>
-<script src="../../../../../assets/js/praesentation.js" defer></script>
+<script src="../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../assets/garden/praes-extra.js" defer></script>
+<script src="../../impfen/assets/rollen.js" defer></script>
+<script src="../../impfen/assets/praes-impfen.js" defer></script>
+<script src="../../../../../assets/garden/praes-ueben.js" defer></script>
 </body>
 </html>

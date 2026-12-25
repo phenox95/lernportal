@@ -1,301 +1,102 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../../assets/favicon/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../../../assets/favicon/apple-touch-icon.png">
-<title>Urlaub auf dem Vulkan – Tourismus am Ätna</title>
-<meta name="description" content="Doppelstunde Geografie Klasse 7: Chancen und Risiken des Tourismus am Ätna, Partnerpuzzle und begründetes Urteil.">
-<link rel="stylesheet" href="../../../../assets/css/material.css">
-<link rel="stylesheet" href="../../../../assets/css/praesentation-design.css">
-<link rel="stylesheet" href="../../../../assets/css/praesentation.css">
-<script src="../../../../assets/js/prefs.js"></script>
-<script src="../../../../assets/js/material.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urlaub auf dem Vulkan: Tourismus am Ätna (Geo 7)</title>
+<meta name="description" content="Präsentation Geografie Klasse 7: Den Ätna auf der Karte finden, Chancen und Risiken des Tourismus sammeln und beurteilen.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../assets/garden/praes-lernen.css">
+<link rel="stylesheet" href="../../../../assets/garden/praes-ueben.css">
+<script src="../../../../assets/garden/garden.js"></script>
 <style>
-/* Aussehen (Farben, Schrift, Folien, Überschriften, Aufgaben, Hilfen, Kästen) steht in praesentation-design.css, Fach Geografie = Rostrot.
-   Hier nur, was diese Stunde zusätzlich braucht. */
-#nav{position:absolute;left:0;bottom:0;height:6px;width:100%;background:rgba(0,0,0,.08);z-index:6}
-#nav i{display:block;height:100%;width:0;background:var(--y);transition:width .25s}
-#notiz{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;padding:14px 28px;font-size:17px;line-height:1.45;max-height:34vh;overflow:auto;display:none;z-index:2000}
-#notiz.an{display:block}
-.mint{background:var(--mint);border-radius:16px}
-.lead.s{font-size:28px;margin:0 0 12px}.shilfe.sm{font-size:20px;padding:12px 16px}
-.split{display:grid;grid-template-columns:1.15fr 1fr;gap:36px;align-items:start}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.show-no{display:none}.show-no.show{display:block}
-.bildkarte{position:relative;border-radius:14px;overflow:hidden;border:3px solid var(--g);background:#000}
-.bildkarte img{display:block;width:100%;height:100%;object-fit:cover}
-.bildkarte .cap{position:absolute;left:0;bottom:0;background:rgba(43,33,30,.85);color:#fff;padding:6px 16px;font-size:20px}
-.bildkarte.fehlt{background:var(--mint);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
-.bildkarte.fehlt img{display:none}
-.bildkarte.fehlt:before{content:attr(data-fehlt);color:var(--ink);font-size:22px}
-.dark .bildkarte{border-color:#fff}
-.chips .chip{background:var(--g);color:#fff}
-.wahlen{display:flex;gap:14px;flex-wrap:wrap}
-.wahl{font-family:inherit;font-size:26px;font-weight:700;background:#fff;border:3px solid var(--g);border-radius:14px;min-height:56px;padding:8px 22px;cursor:pointer;color:var(--ink);touch-action:manipulation}
-.wahl.an{background:var(--g);color:#fff}
-.wahl:focus-visible,.b:focus-visible{outline:4px solid var(--y);outline-offset:3px}
-.b.sec.hell{background:#fff;color:var(--g);border:3px solid var(--g)}
-.eingabe{background:#fff;border:3px solid var(--g);border-radius:14px;padding:18px 24px;font-size:28px;line-height:1.4;min-height:140px;outline:none;color:var(--ink)}
-.eingabe:empty:before{content:attr(data-ph);color:var(--grey)}
-.eingabe:focus{border-color:var(--y)}
-.pos{position:relative;margin:10px 0 0}
-.pos .linie{position:relative;height:110px;border:3px solid var(--g);border-radius:14px;background:#fff;cursor:crosshair;overflow:hidden}
-.pos .linie:before{content:"";position:absolute;left:24px;right:24px;top:55px;height:6px;background:var(--ink)}
-.pos .ende{position:absolute;top:6px;font-weight:700;font-size:24px}
-.pos .ende.l{left:22px}.pos .ende.r{right:22px}
-.pos .m{position:absolute;top:50px;transform:translateX(-50%);font-size:32px;font-weight:700;line-height:1;color:var(--g);pointer-events:none}
-.pos .m.alt{color:var(--grey);top:20px;opacity:.9}
-.pos .tools{display:flex;gap:12px;margin-top:14px;align-items:center}
-.pos .tools small{font-size:20px}
-.bq{font-size:14px;line-height:1.35;margin:10px 0 0;color:inherit;opacity:.85}
-.bq a{color:inherit}
-.tab h2{background:var(--g);color:#fff;border-radius:12px 12px 0 0;padding:10px 18px;font-size:26px}
-.tab .eingabe{border-radius:0 0 12px 12px;min-height:270px;font-size:24px;border-top:0}
-.deko{position:absolute;display:block;pointer-events:none}
-.deko.rund{border-radius:14px;border:3px solid var(--g);pointer-events:auto}
-.zeit{position:absolute;left:64px;right:64px;bottom:44px}
-.onDark{font-size:26px;margin-top:22px}
-@media print{#nav,#notiz{display:none}}
+.ge-dicht h2 { font-size: 44px; margin: 2px 0 16px; }
+.ge-dicht .pr-auftrag { max-width: none; font-size: 22px; line-height: 1.32; margin-bottom: 10px; }
+.ge-dicht .pr-nr { width: auto; min-width: 32px; padding-right: 8px; font-size: 26px; }
+.ge-dicht .pr-niveau { margin-top: 1px; font-size: 17px; }
+.ge-dicht .pr-hilfe { max-width: none; margin-top: 10px; padding: 10px 16px; font-size: 20px; line-height: 1.35; }
+.ge-dicht .pr-tipp { font-size: 18px; margin-top: 8px; }
+.ge-zwei { display: grid; grid-gap: 32px; -webkit-align-items: start; align-items: start; }
+.ge-text { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.38; }
+.ge-text h3 { margin: 0 0 8px; font-size: 24px; }
+.ge-text p { margin: 0 0 8px; }
+.ge-text p:last-child { margin-bottom: 0; }
+.ge-kette { margin: 0; font-size: 20px; }
+.pr-nachweis.ge-fest { position: static; margin-top: 10px; }
+.pr-folie sup { font-size: .65em; line-height: 0; }
+.pr-dunkel .ge-text { background: rgba(255, 255, 255, .09); color: var(--color-tinte-ink); }
+.pr-dunkel .ge-text b, .pr-dunkel .ge-text h3 { color: var(--color-tinte-kopf); }
+.ri-foto img { display: block; width: 100%; height: auto; }
+.ri-bild { position: relative; }
+.ri-bild img { display: block; width: 100%; height: auto; }
+.ri-bild svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.ri-meldung { padding: 20px 26px; background: rgba(255, 255, 255, .09); }
+.ri-meldung p { margin: 0; font-size: 22px; line-height: 1.35; color: var(--color-tinte-ink); }
+.ri-meldung .ri-zahl { margin: 6px 0; font: 700 44px/1.15 Andika, sans-serif; color: var(--color-sonne); }
+.ri-meldung .ri-ort { font-weight: 700; color: var(--color-tinte-kopf); }
+.ri-meldung small { display: block; margin-top: 8px; font-size: 15px; line-height: 1.35; }
+.ri-meldung a { color: inherit; }
+.pr-dunkel h3 { margin: 0 0 8px; font-size: 26px; color: var(--color-tinte-kopf); }
+.ri-tab .pr-tab .ub-schreib { min-height: 50px; padding: 4px 10px; font-size: 19px; }
+.ri-tab .pr-tab thead th { font-size: 22px; }
+.ri-tab .pr-tab td { padding: 5px 8px; }
+
+.to-karte .ub-treffer { height: 480px; }
+.to-karte .ub-treffer img { height: 480px; object-fit: cover; }
+.to-schritt { font-size: 25px !important; }
+.to-schritt small { display: block; font-size: 19px; color: var(--color-muted); }
+.to-bild img { display: block; width: 100%; height: auto; }
+.to-gruppen { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 16px; }
+.to-gruppen img { display: block; width: 100%; height: 178px; object-fit: cover; }
+.to-gruppen p { margin: 8px 0 0; font-size: 23px; line-height: 1.3; }
+.to-spalten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: 36px; }
+.to-spalten h3 { margin: 0 0 8px; font-size: 27px; }
+.to-spalten .ub-punkte { min-height: 250px; }
+.to-schafe { display: grid; grid-template-columns: repeat(3, 1fr); grid-gap: 10px; width: 720px; }
+.to-schafe .ub-zahl { position: relative; display: block; width: 100%; }
+.to-schafe img { display: block; width: 100%; height: 158px; object-fit: cover; }
+.to-schafe .to-nr { position: absolute; left: 0; top: 0; width: 36px; height: 36px; background: #fff; color: var(--color-ink); font-size: 22px; font-weight: 700; line-height: 36px; text-align: center; }
+.to-schafe .ub-anz { position: absolute; right: 6px; bottom: 6px; min-width: 44px; height: 44px; box-sizing: border-box; padding: 0 8px; border-radius: 22px; background: var(--color-accent); color: #fff; font-size: 26px; font-weight: 700; line-height: 44px; text-align: center; }
+.to-schafe .ub-anz:empty { display: none; }
+.to-nw { font-size: 12px !important; line-height: 1.3 !important; }
+html.lp-lesen-schmal .pr-folie .to-schafe { width: auto; }
+html.lp-lesen-schmal .pr-folie .to-schafe img { height: 96px; }
+html.lp-lesen-schmal .pr-folie .to-spalten { grid-template-columns: 1fr !important; }
+html.lp-lesen-schmal .pr-folie .to-spalten .ub-punkte { min-height: 60px; }
 </style>
-<style>/* Ich kann (wie stunde.css) */
-.ik-lead{font-size:24px;margin:0 0 12px}.sb{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;background:var(--mint);border-radius:14px;padding:10px 16px;margin-bottom:12px}.sb .t{font-size:24px;line-height:1.3}.sb .st{display:flex;gap:8px}.sb button{font:500 20px Andika,Verdana,sans-serif;min-width:150px;min-height:50px;border:2px solid var(--g);background:#fff;color:var(--dk);border-radius:12px;cursor:pointer;touch-action:manipulation}.sb button.an{background:var(--g);color:#fff}.sb button:nth-child(2).an{background:var(--y);color:var(--ink);border-color:var(--y)}.sb button:nth-child(3).an{background:var(--o,#E67E22);color:var(--ink);border-color:var(--o,#E67E22)}
-.slide>.phase[data-ph]{position:relative;z-index:1}</style>
-<style>/* Phasenschild ohne Platzbedarf */.slide .phase[data-ph]{position:absolute;top:10px;left:64px;margin:0;z-index:2}</style>
 </head>
-<body class="lp-pres" data-root="../../../../" data-title="Urlaub auf dem Vulkan – Tourismus am Ätna" data-subject="Geografie" data-grade="Klasse 7">
-<noscript><p class="lp-noscript"><a href="../../../../">Zurück zum Portal</a> · Diese Seite benötigt JavaScript für die vollständige Darstellung.</p></noscript>
-<div id="buehne">
-<div id="stage">
-
-<!-- 1 Do Now -->
-<section class="slide" data-min="3">
-  <p class="phase" data-ph="dn">Einstieg · Do Now</p>
-  <h1>Do Now: Erinnerst du dich?</h1><span class="badge">3 Min. · allein</span>
-  <div class="split" style="grid-template-columns:1fr 250px;align-items:stretch">
-    <div class="mint pad" style="margin:0">
-      <p class="lead s" style="margin-bottom:14px">Aussage aus der letzten Stunde:<br><b>„Am Ätna kann man keine Landwirtschaft betreiben. Die Lava zerstört alles.“</b></p>
-      <p class="task"><span class="snr">1</span><span><b>Erkläre</b>, warum die Aussage nicht ganz stimmt. <b>Nenne</b> eine Chance und ein Risiko für die Landwirtschaft am Ätna.</span><span></span></p>
-    </div>
-    <img class="deko rund" src="bilder/kleinkind-muede.jpg" alt="Eine Katze gähnt mit weit offenem Maul." style="position:static;width:250px;height:100%;max-height:250px;object-fit:cover;align-self:start">
-  </div>
-  <div class="shilfe sm" style="margin-top:22px">Du darfst dir die Aufgabe vorlesen lassen.</div>
-  <p class="bq">Foto (Ausschnitt): <a href="https://www.flickr.com/photos/michael_baltic/3133548286" rel="noopener">michael_baltic, Flickr</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.de" rel="noopener">CC BY 2.0</a></p>
-  <p style="margin-top:22px"><button class="b" data-reveal="l1">Lösung zeigen</button></p>
-  <div class="shilfe show-no" id="l1" style="margin-top:16px"><b>Chance:</b> Asche und Lava machen den Boden fruchtbar. Seit über 2 000 Jahren wird dort angebaut.<br><b>Risiko:</b> Ausbrüche können Felder und Häuser zerstören.</div>
-</section>
-
-<!-- 2 Impuls -->
-<section class="slide dark" data-film data-folge data-min="3">
-  <p class="phase" data-ph="im">Einstieg · Impuls</p>
-  <h1>Zwei Fotos, ein Berg</h1><span class="badge">3 Min. · Plenum</span>
-  <div class="row2" style="height:380px">
-    <div class="bildkarte" data-fehlt="Bild fehlt: bilder/foto-a.jpg"><img src="bilder/foto-a.jpg" alt="Viele Busse und Autos stehen auf einem Parkplatz am Ätna. Wolken hängen über dem Hang."><div class="cap">Foto A</div></div>
-    <div class="bildkarte" data-fehlt="Bild fehlt: bilder/foto-b.jpg"><img src="bilder/foto-b.jpg" alt="Ein Haus steckt bis zum Dach in erstarrter Lava."><div class="cap">Foto B</div></div>
-  </div>
-  <p class="onDark" style="margin-top:20px">Was fällt euch auf? Was überrascht euch?</p>
-  <p class="bq" style="color:#E6D3C8;padding-left:40px">Fotos (Ausschnitte): A <a href="https://www.flickr.com/photos/geographyalltheway_photos/8154167103" rel="noopener">Richard Allaway, Flickr</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.de" rel="noopener">CC BY 2.0</a> · B <a href="https://commons.wikimedia.org/wiki/File:House_in_Etna_lava.jpg" rel="noopener">„House in Etna lava“, Alle, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.de" rel="noopener">CC BY-SA 2.0</a></p>
-</section>
-
-<!-- 3 Fragenentwicklung -->
-<section class="slide" data-min="4">
-  <p class="phase" data-ph="im">Einstieg · Fragenentwicklung</p>
-  <h1>Eure Fragen</h1><span class="badge">4 Min. · Plenum</span>
-  <div data-fragenfeld data-impulse="Was fällt euch auf?|Was passt für euch nicht zusammen?|Was überrascht euch?|Welche Frage stellt sich euch?"></div>
-</section>
-
-<!-- 4 Lokalisierung -->
-<section class="slide" data-min="3">
-  <p class="phase" data-ph="er">Erarbeitung</p>
-  <h1>Wo liegt der Ätna?</h1><span class="badge">3 Min. · Plenum</span>
-  <div class="split" style="grid-template-columns:1.2fr 400px;align-items:start">
-    <div>
-      <p class="task"><span class="snr">1</span><span><b>Lokalisiere</b> den Ätna. <b>Nenne</b> Land, Insel und Meer.</span><i class="lvl">D–E</i></p>
-      <div class="wahlen" id="wahlen">
-        <button class="wahl" data-t="Land: Italien">Land?</button>
-        <button class="wahl" data-t="Insel: Sizilien">Insel?</button>
-        <button class="wahl" data-t="Meer: Mittelmeer">Meer?</button>
-      </div>
-      <p style="margin-top:20px"><button class="b sec hell" data-reveal="mk">Ätna auf der Karte zeigen</button></p>
-      <div class="bildkarte" style="width:470px;height:212px;margin-top:16px"><img src="bilder/europa-karte.jpg" alt="Politische Karte von Europa mit Staaten und Meeren"><div class="cap">Europa (politisch)</div></div>
-    </div>
-    <div class="bildkarte" style="width:400px;height:470px" data-fehlt="Bild fehlt: bilder/karte-sizilien.jpg"><img src="bilder/karte-sizilien.jpg" alt="Reliefkarte von Sizilien"><div id="mk" class="show-no" style="position:absolute;left:76.2%;top:38.6%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--g);border:4px solid #fff"></div><div class="cap">Sizilien (Relief)</div></div>
-  </div>
-  <p class="bq" style="padding-left:70px">Karten: eigene Zeichnung. Daten: Natural Earth (gemeinfrei); Höhen: Terrain Tiles (Mapzen, SRTM, ETOPO1 und andere).</p>
-</section>
-
-<!-- 5 Spontanurteil -->
-<section class="slide" data-min="3">
-  <p class="phase" data-ph="er">Erarbeitung · Spontanurteil</p>
-  <h1>Urlaub auf dem Vulkan?</h1><span class="badge">3 Min. · Plenum</span>
-  <div class="split" style="grid-template-columns:1fr 1fr;align-items:center">
-    <div class="bildkarte" style="height:270px" data-fehlt="Bild fehlt: bilder/aetna-stadt.jpg"><img src="bilder/aetna-stadt.jpg" alt="Blick über die Dächer von Catania am Abend. Im Hintergrund steht der Ätna."><div class="cap">Der Ätna über einer Stadt in Sizilien</div></div>
-    <div><p class="lead">Würdet ihr hier Urlaub machen? Setzt ein Kreuz.</p><p class="bq">Foto (Ausschnitt): <a href="https://www.flickr.com/photos/domfell/15012034128" rel="noopener">dom fellowes, Flickr</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.de" rel="noopener">CC BY 2.0</a></p></div>
-  </div>
-  <div class="pos" data-id="v1"><div class="linie"><span class="ende l">Risiko</span><span class="ende r">Chance</span></div><div class="tools"><button class="b sec hell" data-reset="v1">Kreuze löschen</button><small>Klick auf die Linie setzt ein Kreuz.</small></div></div>
-</section>
-
-<!-- 6 Aufgabe -->
-<section class="slide" data-min="4">
-  <p class="phase" data-ph="er">Erarbeitung</p>
-  <h1>Partnerpuzzle</h1><span class="badge">4 Min. · Plenum</span>
-  <p class="task big"><span class="snr">1</span><span><b>Einzelarbeit.</b> Gruppe A: Chancen (M1–M4). Gruppe B: Risiken (M4–M7). <b>Entnimm</b> 3–4 Stichpunkte.</span><span></span></p>
-  <p class="task big"><span class="snr">2</span><span><b>Vierergruppe.</b> <b>Erkläre</b> deine Stichpunkte. <b>Ergänze</b> die andere Spalte.</span><span></span></p>
-  <p class="task big"><span class="snr">3</span><span><b>Urteil.</b> <b>Beurteile</b> den Tourismus am Ätna. Kreuz auf der Linie und Begründung.</span><span></span></p>
-  <div class="shilfe">Arbeitsblatt in drei Niveaus: ●○○ · ●●○ · ●●● . Nimm das Blatt, das zu dir passt.</div>
-</section>
-
-<!-- 7 Einzelphase -->
-<section class="slide" data-min="12">
-  <p class="phase" data-ph="er">Erarbeitung</p>
-  <h1>Allein am Material</h1><span class="badge">12 Min. · allein</span>
-  <div class="mint pad">
-    <p class="task big" style="margin:0"><span class="snr">1</span><span><b>Entnimm</b> deinem Material 3–4 Stichpunkte.<br>Gruppe A: Chancen (M1–M4) · Gruppe B: Risiken (M4–M7)</span><span></span></p>
-  </div>
-  <div class="shilfe"><b>Tipp:</b> Markiere pro Absatz 1–2 Schlüsselwörter. Du darfst dir den Text vorlesen lassen.</div>
-  <div class="shilfe" style="margin-top:24px;background:#fff;border:3px dashed var(--g)"><b>Fertig?</b> Sprinteraufgabe 4: <b>Entwickle</b> zwei Regeln für Touristen am Ätna.</div>
-  <img class="deko" src="bilder/icon-stift.svg" alt="" style="right:64px;top:120px;width:72px;height:72px">
-</section>
-
-<!-- 8 Vierergruppe -->
-<section class="slide" data-min="12">
-  <p class="phase" data-ph="er">Erarbeitung</p>
-  <h1>Erklärt euch eure Spalten</h1><span class="badge">12 Min. · Vierergruppe</span>
-  <div class="mint pad">
-    <p class="task big"><span class="snr">1</span><span>Reihum: Jede Person <b>erklärt</b> ihre Stichpunkte.</span><span></span></p>
-    <p class="task big"><span class="snr">2</span><span><b>Ergänzt</b> die andere Spalte in eurer Tabelle.</span><span></span></p>
-    <p class="task big" style="margin:0"><span class="snr">3</span><span><b>Vergleicht</b>: Welche zwei Punkte sind für euch am wichtigsten?</span><span></span></p>
-  </div>
-  <img class="deko" src="bilder/icon-paar.svg" alt="" style="right:64px;top:380px;width:96px;height:96px">
-  <img class="deko" src="bilder/icon-gruppe.svg" alt="" style="right:180px;top:380px;width:96px;height:96px">
-</section>
-
-<!-- 9 Sicherung -->
-<section class="slide" data-min="10">
-  <p class="phase" data-ph="si">Sicherung</p>
-  <h1>Die große Tabelle</h1><span class="badge">10 Min. · Plenum</span>
-  <div class="row2 tab">
-    <div><h2>Chancen</h2><div class="eingabe" contenteditable="true" id="tc" data-ph="Stichpunkte der Klasse …"></div></div>
-    <div><h2>Risiken</h2><div class="eingabe" contenteditable="true" id="tr" data-ph="Stichpunkte der Klasse …"></div></div>
-  </div>
-  <div style="display:flex;gap:18px;align-items:center;margin-top:16px"><button class="b sec hell" id="loes">Lösungsvorschlag einblenden</button><p class="fb" style="color:var(--ink)">Bleibt ihr bei eurer ersten Meinung?</p></div>
-</section>
-
-<!-- 10 Urteil -->
-<section class="slide" data-min="10">
-  <p class="phase" data-ph="er">Transfer · Urteil</p>
-  <h1>Chance oder Risiko?</h1><span class="badge">10 Min. · Plenum</span>
-  <p class="task big"><span class="snr">1</span><span><b>Beurteile</b> den Tourismus am Ätna. Setze dein Kreuz neu und <b>begründe</b> mit zwei Punkten aus der Tabelle.</span><span></span></p>
-  <div class="pos" data-id="v2" data-alt="v1"><div class="linie"><span class="ende l">Risiko</span><span class="ende r">Chance</span></div><div class="tools"><button class="b sec hell" data-reset="v2">Kreuze löschen</button><button class="b sec hell" data-altschalter="1">Anfang ein/aus</button><small>Grau = Spontanurteil vom Anfang</small></div></div>
-  <div class="shilfe" style="margin-top:22px;font-size:22px"><b>Satzbausteine:</b> Ich sehe den Tourismus eher als Chance / Risiko, weil … · Ein wichtiger Punkt ist … · Dagegen spricht, dass …</div>
-</section>
-
-<!-- 11 Hefteintrag -->
-<section class="slide" data-min="5">
-  <p class="phase" data-ph="si">Sicherung</p>
-  <h1>Das schreibe ich ins Heft</h1><span class="badge">5 Min. · allein</span>
-  <p class="task big"><span class="snr">1</span><span><b>Beschreibe</b> in zwei bis drei Sätzen den Tourismus am Ätna.</span><span></span></p>
-  <div class="mint pad"><p class="lead" style="margin:0">Der Tourismus am Ätna ist eine <b>Chance</b>, weil … <br>Er ist aber auch ein <b>Risiko</b>, weil … <br>Ich beurteile ihn eher als …, weil …</p></div>
-</section>
-
-<!-- 12 Abschlussrunde -->
-<section class="slide" data-min="2">
-<p class="phase" data-ph="re">Reflexion · Selbsteinschätzung</p>
-  <h1>Ich kann …</h1><span class="badge">2 Min. · allein</span>
-<div data-selbst><p class="ik-lead">Tippe an, wie sicher du dich fühlst. Das ist nur für dich.</p><div class="sb"><span class="t">Ich kann die Lage des Ätna auf der Karte <b>beschreiben</b>.</span><span class="st"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></span></div><div class="sb"><span class="t">Ich kann Chancen und Risiken des Tourismus am Ätna <b>nennen</b>.</span><span class="st"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></span></div><div class="sb"><span class="t">Ich kann <b>beurteilen</b>, ob der Tourismus am Ätna eher Chance oder Risiko ist.</span><span class="st"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></span></div></div>
-</section>
-<section class="slide" data-min="5">
-  <p class="phase" data-ph="re">Reflexion</p>
-  <h1>Abschlussrunde</h1><span class="badge">5 Min. · Plenum</span>
-  <p class="lead" style="max-width:760px">Ordne dich einem Bild zu und begründe deine Entscheidung. Wähle dann einen Satzanfang und beende ihn.</p>
-  <div class="chips" style="max-width:700px">
-    <span class="chip">Heute habe ich gelernt, dass …</span>
-    <span class="chip">Schwer war für mich …</span>
-    <span class="chip">Ich frage mich noch …</span>
-  </div>
-  <img class="deko rund" src="bilder/feedback-schafe.jpg" alt="Neun nummerierte Fotos. 1: Eine kleine Herde schaut her. 2: Ein Schaf mit Hörnern, ganz nah. 3: Zwei Schafe gehen nebeneinander. 4: Ein Schaf steht allein am Wasser. 5: Ein Schaf schaut zurück. 6: Ein Lamm schaut neugierig. 7: Ein schwarzes Schaf frisst. 8: Mehrere Schafe ruhen sich aus. 9: Ein Schaf steht mit Lämmern auf der Wiese." style="right:64px;top:215px;width:318px;height:340px;object-fit:cover">
-  <p class="bq" style="max-width:700px">Fotos (Ausschnitte, Flickr, <a href="https://creativecommons.org/licenses/by/2.0/deed.de" rel="noopener">CC BY 2.0</a>): 1 <a href="https://www.flickr.com/photos/petermore/5573089757" rel="noopener">peter.more</a>, 2 <a href="https://www.flickr.com/photos/amsterdame/4356154551" rel="noopener">Helen Olney</a>, 3 <a href="https://www.flickr.com/photos/kurmis/154991380" rel="noopener">Oliver Kurmis</a>, 4 <a href="https://www.flickr.com/photos/14548166@N03/3023786686" rel="noopener">Kačka a Ondra</a>, 5 <a href="https://www.flickr.com/photos/ptc24/20407995139" rel="noopener">Peter Corbett</a>, 6 <a href="https://www.flickr.com/photos/brownpau/5675747352" rel="noopener">brownpau</a>, 7 <a href="https://www.flickr.com/photos/tyrian123/3147557274" rel="noopener">JoshBerglund19</a>, 8 <a href="https://www.flickr.com/photos/atoach/7576832920" rel="noopener">Tim Green</a>, 9 <a href="https://www.flickr.com/photos/arg_flickr/16977629375" rel="noopener">Andrew</a></p>
-</section>
-
-<div id="nav"><i></i></div>
-<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
+<body class="pr-body pr-geo" data-speicher="praes-g7-aetna-tourismus" data-root="../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Geografie, Klasse 7, Risikoräume</span></p><h1>Urlaub auf dem Vulkan</h1><p class="pr-lead">Tourismus am Ätna</p></div><figure class="pr-titel-foto"><img src="bilder/krater.webp" width="1024" height="618" alt="Ein Krater am Hang des Ätna. Davor stehen Busse, viele Autos und Häuser." loading="lazy" decoding="async"><figcaption>Foto: Bernt Rostad, CC BY 2.0, <a href="https://www.flickr.com/photos/brostad/14068048864" rel="noopener">Flickr</a>, Ausschnitt</figcaption></figure></section>
+<section class="pr-folie ge-dicht" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein</span></p><h2>Erinnerst du dich?</h2><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 330px"><div><p style="margin:0 0 6px;font-size:22px">Aussage aus der letzten Stunde:</p><p class="pr-gross" style="margin:0 0 18px"><b>„Am Ätna kann man keine Landwirtschaft betreiben. Die Lava zerstört alles.“</b></p><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Erkläre</b>, warum die Aussage nicht ganz stimmt.<span class="pr-niveau">●●○ E</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Nenne</b> eine Chance und ein Risiko für die Landwirtschaft am Ätna.<span class="pr-niveau">●○○ D</span></span></p><p class="pr-tipp">Du darfst dir die Aufgabe vorlesen lassen.</p><details class="pr-loesung ub-kurz"><summary>Lösung zeigen</summary><p><b>Chance:</b> Asche und Lava machen den Boden fruchtbar. Seit über 2 000 Jahren wird dort angebaut.<br><b>Risiko:</b> Ausbrüche können Felder und Häuser zerstören.</p></details></div><div><div class="to-bild"><img src="bilder/katze.webp" width="640" height="640" alt="Eine Katze gähnt mit weit offenem Maul." loading="lazy" decoding="async"></div><p class="pr-nachweis ge-fest">Foto: michael_baltic, CC BY 2.0, <a href="https://www.flickr.com/photos/michael_baltic/3133548286" rel="noopener">Flickr</a></p></div></div></section>
+<section class="pr-folie pr-dunkel ge-dicht" aria-label="Impuls" data-aufbau data-einfach><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle</span></p><h2>Zwei Fotos, ein Berg</h2><div class="pr-halb"><div class="pr-schritt" data-s="1"><h3>Foto A</h3><div class="to-bild"><img src="bilder/busse.webp" width="1024" height="680" alt="Viele Busse und Autos stehen auf einem Parkplatz am Ätna. Wolken hängen über dem Hang." loading="lazy" decoding="async"></div></div><div class="pr-schritt" data-s="2"><h3>Foto B</h3><div class="ri-foto" style="max-height:360px;overflow:hidden"><img src="../bilder/aetna-haus.webp" width="1252" height="910" alt="Ein Haus steckt bis zum Dach in erstarrter Lava." loading="lazy" decoding="async"></div></div></div><p class="pr-gross pr-schritt" data-s="3" style="margin:14px 0 0">Was fällt euch auf? Was überrascht euch?</p><p class="pr-nachweis ge-fest">Foto: Richard Allaway, CC BY 2.0, <a href="https://www.flickr.com/photos/geographyalltheway_photos/8154167103" rel="noopener">Flickr</a> · Foto: Alle, CC BY-SA 2.0, <a href="https://commons.wikimedia.org/wiki/File:House_in_Etna_lava.jpg" rel="noopener">Wikimedia Commons</a>, Ausschnitt</p></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was fällt euch auf?|Was passt für euch nicht zusammen?|Was überrascht euch?|Welche Frage stellt sich euch?">Was fällt euch auf?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie ge-dicht" aria-label="Karte"><p class="pr-phase"><span>Erarbeitung</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle</span></p><h2>Wo liegt der Ätna?</h2><div class="to-karte"><div data-treffer class="ub-neben" style="grid-template-columns:709px minmax(0,1fr)" data-fragen="[{&quot;f&quot;:&quot;&lt;b&gt;Lokalisiere&lt;/b&gt; das Land, in dem der Ätna liegt. &lt;span class=\&quot;pr-niveau\&quot;&gt;●○○ D–E&lt;/span&gt;&quot;,&quot;n&quot;:&quot;Italien&quot;,&quot;z&quot;:[[51.92,79.3,2.8],[37.69,61.9,2.6],[42.69,61.1,3],[43.27,69.8,2.6],[47.31,74.4,2.6],[52.69,85.6,1.9],[48.27,90.7,2.8],[38.65,81.6,2.2],[45.58,70.6,2.6],[49.62,77.5,2.4],[43.27,57.0,1.7],[55.77,80.8,1.2]],&quot;t&quot;:&quot;Land: Italien.&quot;,&quot;b&quot;:0},{&quot;f&quot;:&quot;&lt;b&gt;Lokalisiere&lt;/b&gt; die Insel, auf der der Ätna liegt. &lt;span class=\&quot;pr-niveau\&quot;&gt;●○○ D–E&lt;/span&gt;&quot;,&quot;n&quot;:&quot;Sizilien&quot;,&quot;z&quot;:[[48.27,90.7,2.9]],&quot;t&quot;:&quot;Insel: Sizilien.&quot;,&quot;b&quot;:0},{&quot;f&quot;:&quot;&lt;b&gt;Lokalisiere&lt;/b&gt; das Meer rund um die Insel. &lt;span class=\&quot;pr-niveau\&quot;&gt;●○○ D–E&lt;/span&gt;&quot;,&quot;n&quot;:&quot;Mittelmeer&quot;,&quot;z&quot;:[[56.73,95.7,5],[31.73,82.0,4.6],[44.23,83.4,3],[23.08,89.3,3.2],[70.19,100.6,3],[81.73,100.6,3.4],[46.15,97.8,2.8],[32.69,89.3,2.6],[57.69,87.4,1.8],[62.5,98.5,3.6],[75.96,100.9,3]],&quot;t&quot;:&quot;Meer: Mittelmeer. Weiter zur Karte von Sizilien.&quot;,&quot;b&quot;:0},{&quot;f&quot;:&quot;&lt;b&gt;Lokalisiere&lt;/b&gt; den Ätna auf der Insel. &lt;b&gt;Nenne&lt;/b&gt; danach Land, Insel und Meer. &lt;span class=\&quot;pr-niveau\&quot;&gt;●○○ D–E&lt;/span&gt;&quot;,&quot;n&quot;:&quot;Ätna&quot;,&quot;z&quot;:[[75.5,41.2,5.6]],&quot;t&quot;:&quot;Genau: Der Ätna liegt in Italien, auf der Insel Sizilien, im Mittelmeer.&quot;,&quot;b&quot;:1}]"><div class="ub-treffer"><img data-b="0" class="an" src="../bilder/karte-europa.webp" width="1600" height="1140" alt="Reliefkarte von Europa mit Staatsgrenzen, ohne Namen" loading="lazy" decoding="async"><img data-b="1" src="../bilder/karte-sizilien.webp" width="1400" height="948" alt="Reliefkarte von Sizilien, ohne Namen" loading="lazy" decoding="async"></div><div><p class="ub-frage" aria-live="polite"></p><span class="ub-stand" role="status"></span><div class="ub-knoepfe"><button type="button" class="knopf voll ub-weiter">Weiter</button><button type="button" class="knopf ub-loesen">Lösung</button><button type="button" class="knopf ub-neu">Neu</button></div><p class="pr-nachweis ge-fest">Karte: eigene Rechnung. Höhen: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a> (SRTM, GMTED2010, ETOPO1), Umrisse: Natural Earth</p></div></div></div></section>
+<section class="pr-folie" aria-label="Spontanurteil"><p class="pr-phase"><span>Erarbeitung, Spontanurteil</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle</span></p><h2>Urlaub auf dem Vulkan?</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 470px"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Beurteile</b> spontan: Würdet ihr hier Urlaub machen? Setzt ein Kreuz.<span class="pr-niveau">●●○ E</span></span></p><div data-linie="spontan"><p class="ub-enden"><span>Risiko</span><span>Chance</span></p><div class="ub-linie" role="button" tabindex="0" aria-label="Positionslinie von Risiko bis Chance"></div><div class="ub-knoepfe"><button type="button" class="knopf ub-rueck">Rückgängig</button><button type="button" class="knopf ub-neu">Kreuze löschen</button><span class="ub-wieviel"></span></div></div></div><div><div class="ri-foto"><img src="../bilder/aetna-catania.webp" width="1024" height="577" alt="Blick über die Dächer von Catania am Abend. Im Hintergrund steht der Ätna." loading="lazy" decoding="async"></div><p style="margin:6px 0 0;font-size:19px">Der Ätna über einer Stadt in Sizilien</p><p class="pr-nachweis ge-fest">Foto: dom fellowes, CC BY 2.0, <a href="https://www.flickr.com/photos/domfell/15012034128" rel="noopener">Flickr</a></p></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Partnerpuzzle"><p class="pr-phase"><span>Erarbeitung</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">alle</span></p><h2>Partnerpuzzle</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 500px"><div><div data-haken="eins"><button type="button" class="ub-haken to-schritt"><small>1 · Allein</small><b>Entnimm</b> deinem Material 3–4 Stichpunkte. <span class="pr-niveau">●○○ D–E</span></button><button type="button" class="ub-haken to-schritt"><small>2 · Vierergruppe</small><b>Erkläre</b> deine Stichpunkte. <b>Ergänze</b> die andere Spalte. <span class="pr-niveau">●●○ E</span></button><button type="button" class="ub-haken to-schritt"><small>3 · Urteil</small><b>Beurteile</b> den Tourismus am Ätna. Kreuz auf der Linie und Begründung. <span class="pr-niveau">●●● F</span></button></div></div><div><div class="to-gruppen"><div><img src="bilder/schnee.webp" width="1024" height="638" alt="Straße durch schwarze Lava, dahinter der verschneite Ätna" loading="lazy" decoding="async"><p><b>Gruppe A</b><br>Chancen: M1–M4</p></div><div><img src="bilder/schild.webp" width="1024" height="683" alt="Warnschild am Ätna mit Ausrufezeichen: cenere vulcanica, Vulkanasche" loading="lazy" decoding="async"><p><b>Gruppe B</b><br>Risiken: M4–M7</p></div></div><p class="pr-nachweis ge-fest">Foto: gnuckx, CC BY 2.0, <a href="https://www.flickr.com/photos/gnuckx/3495549201" rel="noopener">Flickr</a>, Ausschnitt · Foto: Richard Allaway, CC BY 2.0, <a href="https://www.flickr.com/photos/geographyalltheway_photos/8154170335" rel="noopener">Flickr</a></p><p class="pr-hilfe" style="margin-top:12px">Arbeitsblatt in drei Niveaus: ●○○ · ●●○ · ●●●. Nimm das Blatt, das zu dir passt.</p></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Einzelphase"><p class="pr-phase"><span>Erarbeitung</span><button type="button" class="pr-zeit" data-min="12" aria-label="12 Minuten. Antippen startet die Uhr.">12 Min.</button><span class="pr-form">allein</span></p><h2>Allein am Material</h2><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 520px"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Entnimm</b> deinem Material 3–4 Stichpunkte.<span class="pr-niveau">●○○ D–E</span></span></p><p style="margin:0 0 16px;font-size:24px;line-height:1.4"><b>Gruppe A:</b> Chancen (M1–M4)<br><b>Gruppe B:</b> Risiken (M4–M7)</p><p class="pr-hilfe"><b>Tipp:</b> Markiere pro Absatz 1–2 Schlüsselwörter. Du darfst dir den Text vorlesen lassen.</p><p class="pr-hilfe"><b>Fertig?</b> Sprinteraufgabe 4: <b>Entwickle</b> zwei Regeln für Touristen am Ätna. <span class="pr-niveau">●●● F</span></p></div><div><div class="to-bild"><img src="bilder/seilbahn.webp" width="1024" height="683" alt="Bergstation der Seilbahn am Ätna, ringsum schwarze Lava und Nebel" loading="lazy" decoding="async"></div><p style="margin:6px 0 0;font-size:19px">Oben am Ätna: die Bergstation der Seilbahn</p><p class="pr-nachweis ge-fest">Foto: Richard Allaway, CC BY 2.0, <a href="https://www.flickr.com/photos/geographyalltheway_photos/8154182646" rel="noopener">Flickr</a></p></div></div></section>
+<section class="pr-folie" aria-label="Vierergruppe"><p class="pr-phase"><span>Erarbeitung</span><button type="button" class="pr-zeit" data-min="12" aria-label="12 Minuten. Antippen startet die Uhr.">12 Min.</button><span class="pr-form">Vierergruppe</span></p><h2>Erklärt euch eure Spalten</h2><div data-haken="eins"><button type="button" class="ub-haken to-schritt">Reihum: Jede Person <b>erklärt</b> ihre Stichpunkte. <span class="pr-niveau">●●○ E</span></button><button type="button" class="ub-haken to-schritt"><b>Ergänzt</b> die andere Spalte in eurer Tabelle. <span class="pr-niveau">●○○ D</span></button><button type="button" class="ub-haken to-schritt"><b>Vergleicht</b>: Welche zwei Punkte sind für euch am wichtigsten? <span class="pr-niveau">●●○ E</span></button></div><p class="pr-hilfe" style="margin-top:22px"><b>Satzbausteine:</b> In meinem Material steht, dass … · Das ist eine Chance, weil … · Das ist ein Risiko, weil …</p></section>
+<section class="pr-folie ge-dicht" aria-label="Sicherung"><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="10" aria-label="10 Minuten. Antippen startet die Uhr.">10 Min.</button><span class="pr-form">alle</span></p><h2>Die große Tabelle</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div class="to-spalten" data-sammeln><div class="ub-spalte" data-tipps="[&quot;Hunderttausende Besucher, Einnahmen&quot;,&quot;Arbeitsplätze in Hotels, Gaststätten, Reisebüros&quot;,&quot;Orte rund um den Vulkan verdienen mit&quot;,&quot;weniger Abhängigkeit von Landwirtschaft&quot;,&quot;Angebote im Sommer und im Winter&quot;]"><h3>Chancen</h3><div class="ub-punkte"></div><p class="ub-eingabe"><input type="text" aria-label="Stichpunkt zu Chancen" placeholder="Stichpunkt eintippen"><button type="button" class="ub-plus" aria-label="Chance hinzufügen">+</button></p><button type="button" class="knopf ub-tipp">Lösungsvorschlag</button></div><div class="ub-spalte" data-tipps="[&quot;Ausbrüche, Explosionen, heiße Lava&quot;,&quot;Ausbrüche werden stärker&quot;,&quot;Wanderunfälle, Stürze&quot;,&quot;giftige Gase&quot;,&quot;Kälte und Wetter in der Höhe&quot;,&quot;Hilfe kann zu spät kommen (2008)&quot;]"><h3>Risiken</h3><div class="ub-punkte"></div><p class="ub-eingabe"><input type="text" aria-label="Stichpunkt zu Risiken" placeholder="Stichpunkt eintippen"><button type="button" class="ub-plus" aria-label="Risiko hinzufügen">+</button></p><button type="button" class="knopf ub-tipp">Lösungsvorschlag</button></div></div><p class="pr-tipp">Bleibt ihr bei eurer ersten Meinung?</p></section>
+<section class="pr-folie ge-dicht" aria-label="Urteil"><p class="pr-phase"><span>Transfer, Urteil</span><button type="button" class="pr-zeit" data-min="10" aria-label="10 Minuten. Antippen startet die Uhr.">10 Min.</button><span class="pr-form">alle</span></p><h2>Chance oder Risiko?</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Beurteile</b> den Tourismus am Ätna. Setze dein Kreuz neu und <b>begründe</b> mit zwei Punkten aus der Tabelle.<span class="pr-niveau">●●● F</span></span></p><div data-linie="urteil" data-alt="spontan"><p class="ub-enden"><span>Risiko</span><span>Chance</span></p><div class="ub-linie" role="button" tabindex="0" aria-label="Positionslinie von Risiko bis Chance"></div><div class="ub-knoepfe"><button type="button" class="knopf ub-alt" aria-pressed="true">Anfang ein/aus</button><button type="button" class="knopf ub-rueck">Rückgängig</button><button type="button" class="knopf ub-neu">Kreuze löschen</button><span class="ub-wieviel"></span></div></div><p class="pr-hilfe"><b>Satzbausteine:</b> Ich sehe den Tourismus eher als Chance / Risiko, weil … · Ein wichtiger Punkt ist … · Dagegen spricht, dass …</p></section>
+<section class="pr-folie" aria-label="Hefteintrag"><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="5" aria-label="5 Minuten. Antippen startet die Uhr.">5 Min.</button><span class="pr-form">allein</span></p><h2>Das schreibe ich ins Heft</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Beschreibe</b> in zwei bis drei Sätzen den Tourismus am Ätna.<span class="pr-niveau">●●○ E</span></span></p><div class="pr-hilfe" style="margin-top:20px;padding:22px 28px;font-size:29px;line-height:1.75">Der Tourismus am Ätna ist eine <b>Chance</b>, weil …<br>Er ist aber auch ein <b>Risiko</b>, weil …<br>Ich beurteile ihn eher als …, weil …</div></section>
+<section class="pr-folie" aria-label="Selbsteinschätzung"><p class="pr-phase"><span>Reflexion</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">allein</span></p><h2>Ich kann …</h2><p class="pr-tipp">Tippe an, wie sicher du dich fühlst. Das ist nur für dich.</p><div class="pr-selbst"><div class="pr-selbst-zeile"><p>Ich kann die Lage des Ätna auf der Karte <b>beschreiben</b>.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div><div class="pr-selbst-zeile"><p>Ich kann Chancen und Risiken des Tourismus am Ätna <b>nennen</b>.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div><div class="pr-selbst-zeile"><p>Ich kann <b>beurteilen</b>, ob der Tourismus am Ätna eher Chance oder Risiko ist.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Abschlussrunde"><p class="pr-phase"><span>Reflexion</span><button type="button" class="pr-zeit" data-min="5" aria-label="5 Minuten. Antippen startet die Uhr.">5 Min.</button><span class="pr-form">alle</span></p><h2>Welches Schaf bist du?</h2><div data-zaehlen="zahl"><div class="ge-zwei" style="grid-template-columns:720px minmax(0,1fr)"><div><div class="to-schafe ub-raster-3"><div><button type="button" class="ub-zahl" aria-label="Bild 1 wählen"><img src="../bilder/schaf-1.webp" width="600" height="400" alt="Ein Lamm schaut dich neugierig an." loading="lazy" decoding="async"><span class="to-nr">1</span><span class="ub-anz"></span></button></div><div><button type="button" class="ub-zahl" aria-label="Bild 2 wählen"><img src="../bilder/schaf-2.webp" width="600" height="400" alt="Ein dunkles Schaf mit weit offenen Augen." loading="lazy" decoding="async"><span class="to-nr">2</span><span class="ub-anz"></span></button></div><div><button type="button" class="ub-zahl" aria-label="Bild 3 wählen"><img src="../bilder/schaf-3.webp" width="600" height="400" alt="Ein Lamm schaut hinter einem Kasten hervor." loading="lazy" decoding="async"><span class="to-nr">3</span><span class="ub-anz"></span></button></div><div><button type="button" class="ub-zahl" aria-label="Bild 4 wählen"><img src="../bilder/schaf-4.webp" width="600" height="400" alt="Zwei Lämmer stehen neben einem umgefallenen Eimer." loading="lazy" decoding="async"><span class="to-nr">4</span><span class="ub-anz"></span></button></div><div><button type="button" class="ub-zahl" aria-label="Bild 5 wählen"><img src="../bilder/schaf-5.webp" width="600" height="400" alt="Ein Schaf mit Hörnern zeigt die Zähne." loading="lazy" decoding="async"><span class="to-nr">5</span><span class="ub-anz"></span></button></div><div><button type="button" class="ub-zahl" aria-label="Bild 6 wählen"><img src="../bilder/schaf-6.webp" width="600" height="400" alt="Ein schwarzes Schaf steht allein, die weißen stehen weit weg." loading="lazy" decoding="async"><span class="to-nr">6</span><span class="ub-anz"></span></button></div><div><button type="button" class="ub-zahl" aria-label="Bild 7 wählen"><img src="../bilder/schaf-7.webp" width="600" height="400" alt="Zwei Schafe lehnen die Köpfe aneinander." loading="lazy" decoding="async"><span class="to-nr">7</span><span class="ub-anz"></span></button></div><div><button type="button" class="ub-zahl" aria-label="Bild 8 wählen"><img src="../bilder/schaf-8.webp" width="600" height="400" alt="Eine ganze Herde schaut in die Kamera." loading="lazy" decoding="async"><span class="to-nr">8</span><span class="ub-anz"></span></button></div><div><button type="button" class="ub-zahl" aria-label="Bild 9 wählen"><img src="../bilder/schaf-9.webp" width="600" height="400" alt="Ein Lamm liegt müde im Gras." loading="lazy" decoding="async"><span class="to-nr">9</span><span class="ub-anz"></span></button></div></div></div><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Ordne</b> dich einem Bild zu und <b>begründe</b> deine Entscheidung.<span class="pr-niveau">●○○ D</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Wähle</b> einen Satzanfang und beende ihn.<span class="pr-niveau">●○○ D</span></span></p><p class="pr-hilfe">Heute habe ich gelernt, dass …<br>Schwer war für mich …<br>Ich frage mich noch …</p><div class="ub-knoepfe"><button type="button" class="knopf ub-rueck">Rückgängig</button><button type="button" class="knopf ub-neu">Zähler leeren</button></div><p class="pr-nachweis ge-fest to-nw">Fotos (Ausschnitte, CC BY 2.0, Flickr): 1 <a href="https://www.flickr.com/photos/fiskfisk/878569964" rel="noopener">Mats Lindh</a>, 2 <a href="https://www.flickr.com/photos/pinkmoose/2173744423" rel="noopener">Anthony Easton</a>, 3 <a href="https://www.flickr.com/photos/xlibber/17363256192" rel="noopener">xlibber</a>, 4 <a href="https://www.flickr.com/photos/usdagov/8723729224" rel="noopener">U.S. Department of Agriculture</a>, 5 <a href="https://www.flickr.com/photos/kevinkrejci/4814690614" rel="noopener">Kevin Krejci</a>, 6 <a href="https://www.flickr.com/photos/tupwanders/3566538964" rel="noopener">tup wanders</a>, 7 <a href="https://www.flickr.com/photos/pictureclara/4085021600" rel="noopener">Clara S.</a>, 8 <a href="https://www.flickr.com/photos/dhwright/13578407475" rel="noopener">David Wright</a>, 9 <a href="https://www.flickr.com/photos/botheredbybees/1419241651" rel="noopener">Peter Shanks</a></p></div></div></div></section>
 </div>
-</div>
-<div id="notiz"></div>
-
-<script>
-(function(){
-  var buehne=document.getElementById('buehne'),stage=document.getElementById('stage'),notiz=document.getElementById('notiz'),balken=document.querySelector('#nav i');
-  var slides=[].slice.call(document.querySelectorAll('.slide')),cur=0,votes={v1:[],v2:[]},altAn=true;
-  function fit(){var s=Math.min(buehne.clientWidth/1280,buehne.clientHeight/720);stage.style.transform='translate(-50%,-50%) scale('+s+')'}
-  // fehlende Bilder: Hinweis statt leerer Fläche
-  [].forEach.call(document.querySelectorAll('.bildkarte img'),function(img){
-    function weg(){img.parentNode.classList.add('fehlt')}
-    img.addEventListener('error',weg);
-    if(img.complete&&img.naturalWidth===0)weg();
-  });
-  function show(n){
-    cur=Math.max(0,Math.min(slides.length-1,n));
-    slides.forEach(function(s,i){s.classList.toggle('on',i===cur)});
-    balken.style.width=((cur+1)/slides.length*100)+'%';
-    document.getElementById('zur').disabled=cur===0;document.getElementById('vor').disabled=cur===slides.length-1;
-    notiz.textContent=slides[cur].getAttribute('data-notes')||'';
-    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
-    renderAll();
-  }
-  function tippt(t){return t&&(t.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(t.tagName))}
-  document.addEventListener('keydown',function(e){
-    if(tippt(e.target)||e.ctrlKey||e.metaKey||e.altKey)return;
-    if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&e.target.tagName!=='BUTTON')){e.preventDefault();show(cur+1)}
-    else if(e.key==='ArrowLeft'||e.key==='PageUp'){show(cur-1)}
-    else if(e.key==='n'||e.key==='N'){notiz.classList.toggle('an')}
-    else if(e.key==='f'||e.key==='F'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(x){}}
-  });
-  document.getElementById('vor').onclick=function(){show(cur+1)};
-  document.getElementById('zur').onclick=function(){show(cur-1)};
-
-  document.addEventListener('click',function(e){
-    var r=e.target.closest('[data-reveal]');
-    if(r){document.getElementById(r.getAttribute('data-reveal')).classList.toggle('show')}
-    var rs=e.target.closest('[data-reset]');
-    if(rs){votes[rs.getAttribute('data-reset')]=[];renderAll()}
-    if(e.target.closest('[data-altschalter]')){altAn=!altAn;renderAll()}
-    var ch=e.target.closest('#wahlen .wahl');
-    if(ch){ch.classList.toggle('an');ch.textContent=ch.classList.contains('an')?ch.getAttribute('data-t'):ch.getAttribute('data-t').split(':')[0]+'?'}
-  });
-
-  function renderPos(p){
-    var id=p.getAttribute('data-id'),alt=p.getAttribute('data-alt'),lin=p.querySelector('.linie');
-    [].forEach.call(lin.querySelectorAll('.m'),function(m){m.remove()});
-    if(alt&&altAn){votes[alt].forEach(function(x){var m=document.createElement('span');m.className='m alt';m.textContent='✕';m.style.left=x+'%';lin.appendChild(m)})}
-    votes[id].forEach(function(x){var m=document.createElement('span');m.className='m';m.textContent='✕';m.style.left=x+'%';lin.appendChild(m)});
-  }
-  function renderAll(){[].forEach.call(document.querySelectorAll('.pos'),renderPos)}
-  [].forEach.call(document.querySelectorAll('.pos'),function(p){
-    p.querySelector('.linie').addEventListener('click',function(e){
-      var r=this.getBoundingClientRect();
-      var x=(e.clientX-r.left)/r.width*100;
-      votes[p.getAttribute('data-id')].push(Math.max(3,Math.min(97,x)));renderAll();
-    });
-  });
-
-  document.getElementById('loes').onclick=function(){
-    document.getElementById('tc').innerHTML='Hunderttausende Besucher, Einnahmen<br>Arbeitsplätze in Hotels, Gaststätten, Reisebüros<br>Orte rund um den Vulkan verdienen mit<br>weniger Abhängigkeit von Landwirtschaft<br>Angebote im Sommer und im Winter';
-    document.getElementById('tr').innerHTML='Ausbrüche, Explosionen, heiße Lava<br>Ausbrüche werden stärker<br>Wanderunfälle, Stürze<br>giftige Gase<br>Kälte und Wetter in der Höhe<br>Hilfe kann zu spät kommen (2008)';
-  };
-
-  window.addEventListener('resize',fit);fit();
-  function ausHash(){var h=parseInt((location.hash||'').replace('#',''),10);show(isNaN(h)?0:h-1)}
-  window.addEventListener('hashchange',ausHash);
-  ausHash();
-})();
-</script>
-<!-- Spielinhalte für die Belohnungsspiele (Memory, Quiz, Zuordnen, Wortsalat). ENTWURF: bitte fachlich gegenlesen.
-     Jedes Paar: ["Begriff", "kurze Erklärung", "Silben (optional)"]. Mindestens 4 Paare, besser 8. Nur Inhalte dieser Stunde. -->
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../../../">Zu Geografie</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../assets/garden/praes.js" defer></script>
 <script type="application/json" id="lp-spiel-daten">
 {
  "geprueft": true,
@@ -312,9 +113,8 @@
  ]
 }
 </script>
-<script>/* Ich kann: eine Stufe je Zeile, nichts wird gespeichert */
-[].forEach.call(document.querySelectorAll("[data-selbst] .sb"),function(z){[].forEach.call(z.querySelectorAll("button"),function(b){b.addEventListener("click",function(){[].forEach.call(z.querySelectorAll("button"),function(x){x.classList.remove("an");x.setAttribute("aria-pressed","false")});b.classList.add("an");b.setAttribute("aria-pressed","true");b.blur()})})});</script>
-<script src="../../../../assets/js/impulsfilm.js" defer></script>
-<script src="../../../../assets/js/praesentation.js" defer></script>
+<script src="../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../assets/garden/praes-extra.js" defer></script>
+<script src="../../../../assets/garden/praes-ueben.js" defer></script>
 </body>
 </html>

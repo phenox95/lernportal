@@ -50,3 +50,26 @@ body{background:var(--color-paper);color:var(--color-ink);font-size:1.0625rem}
 .mat-neu .tf-abschnitt.zu .tf-abschnitt-titel a{pointer-events:none}
 .mat-neu .tf-abschnitt.zu .tf-abschnitt-titel a span{text-decoration:none!important}
 }
+
+/* Themenfeld-Seite (themenfeld/): Kopf aus stundenseite.css, darunter Reihen und Stunden */
+.tf-seite .sts-bild img{height:14rem}
+.tf-seite .sts-kopf-innen{min-height:14rem}
+.tf-lang{margin:.75rem 0 0;max-width:30em;font-size:1.1875rem;line-height:1.5;color:var(--color-accent-ink)}
+@media(min-width:56em){.tf-seite .sts-bild img{height:18rem}.tf-seite .sts-kopf-innen{min-height:25rem}}
+.tf-seite .wrap{padding-top:1.5rem;padding-bottom:4rem}
+.tf-seite .tf-verbindungen{margin-top:0}
+.tf-seite .vn-details{border-color:var(--color-ink)}
+.tf-seite .vn-summary .vn-titel,.tf-seite .reihe-titel{font-family:var(--font-display);font-weight:600;letter-spacing:0}
+.tf-seite .vn-summary .vn-titel{font-size:1.375rem}
+.tf-seite #project-list .reihe-titel{font-size:1.75rem}
+.tf-seite .vn-count,.tf-seite .reihe-zahl,.tf-seite .vn-sub,.tf-seite .vn-legende,.tf-seite .vn-grund,.tf-seite .stunde-mehr summary{font-size:1rem}
+.tf-seite .vn-mitte,.tf-seite .vn-knoten,.tf-seite .vn-knoten .tf-icon,.tf-seite .empty-message{border-radius:2px}
+.tf-seite .bg-knopf{display:inline-block;box-sizing:border-box;min-height:2.75rem;padding:.5rem 1.1rem;border:2px solid var(--color-ink);border-radius:2px;background:none;color:var(--color-ink);font-weight:700;font-size:1.0625rem;line-height:1.5;text-decoration:none}
+.tf-seite .row-title{font-size:1.125rem}
+.tf-seite #tf-aktuell h2{font-family:var(--font-display);font-weight:600;font-size:1.75rem}
+.tf-seite #project-list.fertig{min-height:0}
+.tf-seite #tf-aktuell{margin-top:3rem}
+.tf-seite #tf-aktuell a{text-decoration:none}
+.tf-seite #tf-aktuell a .row-title,.tf-seite #tf-aktuell p a{text-decoration:underline;text-underline-offset:.2em}
+.mat-neu.tf-seite .wrap{max-width:var(--container)}
+.tf-seite .woche-hinweis,.tf-seite #tf-aktuell .row-meta,.tf-seite .news-ein,.tf-seite .news-ziele{font-size:1rem}
