@@ -9,7 +9,6 @@
 - Seiten, `werkzeuge.js` und `werkzeuge-mehr.js`: eigene Arbeit, übernommen aus Entwurf 5 mit `tools/garden-uebernehmen.py`. Alle Bilder sind im Browser gezeichnet (SVG), keine Fotos, keine Personen.
 - Erdbebenkarte: Daten aus `daten/erdbeben.json` (U.S. Geological Survey, Earthquake Hazards Program, US-Public-Domain). Küsten: Natural Earth, ne_110m_land, gemeinfrei. Plattengrenzen: Peter Bird (2003), An updated digital model of plate boundaries, Aufbereitung fraxen/tectonicplates, Open Data Commons Attribution License 1.0.
 - Weltzeit-Uhr: Küsten aus Natural Earth (gemeinfrei), wie `daten/weltkarte.json`.
-- Klimadiagramm Berlin: gerundete Beispielwerte, keine amtlichen Messwerte.
 - Mikroskop: Übungsbild Zwiebelhaut als eigene Zeichnung, Zellmaße als typische Schätzwerte (220 bis 360 µm lang).
 
 ### Etappe 2 (21.12.2026)
@@ -110,7 +109,7 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 
 ## Daten der Diagramme (`daten/`, 24.12.2026, Rechenweg `tools/klimadaten.py`)
 
-- `klimaorte.json` und Potsdam in `klimastreifen.json`: GHCN-Daily, NOAA National Centers for Environmental Information (Menne u. a. 2012, doi:10.7289/V5D21VHZ). Mittel aus Tageswerten, eigene Berechnung.
+- `werkzeuge/klimadiagramm/orte.js` und Potsdam in `klimastreifen.json`: GHCN-Daily, NOAA National Centers for Environmental Information (Menne u. a. 2012, doi:10.7289/V5D21VHZ). Mittel aus Tageswerten, eigene Berechnung.
 - Erde in `klimastreifen.json`: NASA GISS, GISTEMP v4, gemeinfrei, über github.com/datasets/global-temp.
 - `laender-co2.json`: Our World in Data, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), github.com/owid/co2-data. Ursprung: Global Carbon Budget; Bolt und van Zanden, Maddison Project Database 2023. Auswahl, Rundung, Umrechnung je Person. Kleine Weltkarte: Natural Earth, gemeinfrei, vereinfacht.
 - Farben der Klimastreifen: ColorBrewer (Cynthia Brewer, Apache 2.0), Idee der Klimastreifen: Ed Hawkins, University of Reading.
@@ -186,3 +185,18 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 
 - `meerechse.webp`: Foto Rob Foster, CC BY 4.0, https://www.inaturalist.org/observations/198861828
 - `europa-relief.webp`: eigene Karte (`tools/weltkarte-relief.py`, Zoom 5, Ausschnitt -14,64,45,35, danach in der Breite auf 1280 x 983 gestaucht). Quellen wie `weltkarte-relief.jpg`.
+
+## Klimadiagramm (`werkzeuge/klimadiagramm/bilder/`, 25.12.2026)
+
+- `welt-01.webp` bis `welt-12.webp`: NASA Blue Marble Next Generation 2004, ein Bild je Monat, gemeinfrei (NASA Earth Observatory, Reto Stöckli). Verkleinert und leicht aufgehellt mit `tools/klimadiagramm-karten.py`.
+- Fotos von Wikimedia Commons, auf 840 x 560 zugeschnitten:
+  - `spitzbergen.webp`: Bernt Rostad, CC BY 2.0, File:Adventfjorden,_Svalbard.jpg
+  - `jakutsk.webp`: Ilya Varlamov, CC BY-SA 3.0, File:Yakutia_-_DSC_5456.jpg (Werchojansker Gebirge)
+  - `berlin.webp`: Daderot, gemeinfrei, File:Berlin_Tiergarten_vista_-_IMG_8375.JPG
+  - `newyork.webp`: Christian David, CC BY-SA 4.0, File:Bethesda_Terrace_and_432_Park_Avenue_from_the_Lake,_Central_Park,_Manhattan,_New_York.jpg
+  - `malaga.webp`: Juan Pablo Olmo, CC BY 2.0, File:Montes_de_Málaga_14.jpg
+  - `tamanrasset.webp`: Joachim Himmeröder, CC BY-SA 2.0 DE, File:Iharen.jpg
+  - `cayenne.webp`: Jonathan Rochet, CC BY-SA 4.0, File:Fromager_Saül.jpg (Saül)
+  - `darwin.webp`: Dietmar Rabich, CC BY-SA 4.0, File:Kakadu_National_Park_(AU),_Marrakai_Road_--_2019_--_3765.jpg
+  - `alice.webp`: ogwen, CC BY-SA 3.0, File:MacDonnell_Ranges,_April_2004_02.jpg
+  - `perth.webp`: Gnangarra, CC BY 2.5 AU, File:JFNP_050626_Gnangarra-5.jpg (John Forrest National Park)

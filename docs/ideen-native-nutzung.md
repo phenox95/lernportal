@@ -535,7 +535,7 @@ Alle unter `labor/`, im Browser getestet (Kamera, Standort, Sensoren und Spracha
 | `zaehlbogen/` | Bio 3.2 | Zählen, QR, Summe der Gruppen. Rundlauf getestet |
 | `lesedarstellung/` | Querschnitt | Größe, Zeilen- und Textabstand, Hintergrund, Schrift, nur im Browser gemerkt |
 | `warming/` | Geo 3.6 | Beispielreihe **künstlich erzeugt**, eigene Daten einfügbar |
-| `klimadiagramm/` | Geo 3.3, 3.6 | Beispielwerte für Berlin **gerundet und nicht amtlich** |
+| `klimadiagramm/` | Geo 3.3, 3.6 | Echte Messwerte von zehn Orten, Mittel 1991 bis 2020 (GHCN-Daily, NOAA) |
 | `streuplot/` | Geo 3.4, 3.7 | Beispielländer **erfunden** |
 | `quellenblatt/` | Medienbildung | TULLU-Vermerk, sechs Lizenzfälle als Vereinfachung, keine Rechtsberatung |
 | `hilfen/` und `assets/js/hilfen.js` | Querschnitt | Drei Hilfestufen zum Aufdecken |
