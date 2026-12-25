@@ -119,6 +119,15 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 - `blut-rund`, `blut-sichel`, `dna-stueck`, `haemoglobin`: Ausschnitte aus den eigenen Bildern in `bilder/genmutation/`. DNA (1BNA) und Hämoglobin (2HBS) aus der Protein Data Bank (CC0), die Blutzellen sind nachgebaut.
 - `karte-laktose.webp`: eigene Karte, Umrisse und Relief aus Natural Earth (gemeinfrei), Klassen nach Schulbuch, schematisch. Rechenweg: `biologie/klasse-10/genetik/hundezuchtverein/quelle/karte-laktose.py`.
 
+## Modell Hochwasser an der Spree (`werkzeuge/hochwasser/`, 25.12.2026, Rechenweg `tools/spree-modell/lauf.py`)
+
+- Flusslauf in `werkzeuge/hochwasser/lauf.js`: Natural Earth, 10 m, `ne_10m_rivers_europe`, gemeinfrei. Die Abschnitte mit dem Namen „Spree“ wurden verbunden, an der Mündung in die Havel abgeschnitten und alle 2 km neu abgetastet.
+- Höhen in `werkzeuge/hochwasser/lauf.js`: Copernicus DEM GLO-30, [Copernicus](https://spacedata.copernicus.eu/), über Amazon Open Data (`copernicus-dem-30m`). Je Punkt das Minimum im Umkreis von etwa 200 m, flussabwärts laufendes Minimum.
+- `bilder/hochwasser/spree.webp`: Satellitenmosaik Sentinel-2 aus ESA WorldCover 2021, © ESA WorldCover project, enthält veränderte Copernicus-Sentinel-Daten (2021), CC BY 4.0, mit Relief aus dem Copernicus DEM GLO-30. Eigene Bearbeitung.
+- `bilder/hochwasser/wiese-*.webp` und `kai-*.webp`: eigene Rechnung mit Blender (`tools/spree-modell/ufer.py`). Bäume, Sträucher, Gras, Bank, Laterne und Oberflächen von [Poly Haven](https://polyhaven.com/), CC0.
+- Kennzahlen im Text (Länge 382 km, Einzugsgebiet rund 10 100 km², mittlerer Abfluss 38 m³/s am Pegel Sophienwerder und 22 m³/s am Pegel Mühlendamm, Fließgeschwindigkeiten 50/17/9 cm je Sekunde, nutzbarer Stauraum der Talsperre Spremberg 42,7 Mio. m³): veröffentlichte Angaben, im Text der Seite genannt.
+- Das Abflussmodell ist eigene Arbeit. Flächen der Abschnitte, Abflussbeiwerte und Rückhaltezeiten sind geschätzt und auf der Seite als Modell gekennzeichnet.
+
 ## Herz und Blutkreislauf (`bilder/herz/`, 24.12.2026)
 
 - Herz, Klappen, Adern, Lunge, Gehirn, Leber, Darm, Nieren und Oberschenkelmuskel: 3D-Vorlagen aus der Human Reference Atlas 3D Reference Object Library (HuBMAP, Visible Human Male; Gehirn: Allen Institute; Dickdarm: SBU), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de), https://github.com/hubmapconsortium/ccf-3d-reference-object-library. Verändert: aufgeschnitten, eingefärbt, Bewegung ergänzt, mit Blender gerechnet (`tools/herz-modell/`). Taschenklappen und Blutzellen: eigenes Computermodell.
