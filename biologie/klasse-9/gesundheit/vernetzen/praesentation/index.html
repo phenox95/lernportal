@@ -1,156 +1,151 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../../../assets/favicon/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../../../../assets/favicon/apple-touch-icon.png">
-<title>Gesundheit – Krankheit – Stunde 7: Gesundheit vernetzen</title>
-<meta name="description" content="Biologie Klasse 9, Themenfeld 3.5 Gesundheit – Krankheit: Abschlussstunde. Do Now Gesund leben, Impuls vier Krankmeldungen, Fragenentwicklung, vier Fälle zuordnen, Maßnahmen zuordnen, Lernlandkarte, Sicherung, Reflexion.">
-<link rel="stylesheet" href="../../../../../assets/css/material.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation-design.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation.css">
-<link rel="stylesheet" href="../../../../../assets/css/stunde.css">
-<script src="../../../../../assets/js/prefs.js"></script>
-<script src="../../../../../assets/js/material.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gesundheit vernetzen (Bio 9)</title>
+<meta name="description" content="Präsentation Biologie Klasse 9: Woher Krankheiten kommen und was schützt, Abschluss der Reihe Gesundheit und Krankheit.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-lernen.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-ueben.css">
+<script src="../../../../../assets/garden/garden.js"></script>
 <style>
-.aus{border:2px solid var(--g);border-radius:14px;background:#fff;padding:16px 16px;font-size:24px;line-height:1.35}
-.aus .wer{display:block;font-size:20px;color:var(--grey);margin-bottom:4px;font-weight:500}
-.aus .sym{display:block;font-size:34px;margin:2px 0 10px}
-.aus .um{display:block;font-size:22px;line-height:1.35;color:var(--ink2)}
-.ablauf{display:grid;gap:6px}
-.ablauf .karte{padding:10px 16px}
-.ablauf .karte p{margin:0;font-size:20px;line-height:1.3}
-.lf{font-size:30px;line-height:1.35;font-weight:500}
-.lk{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:10px 0}
-.lk span{border:2px solid var(--g);border-radius:12px;background:#fff;padding:8px 6px;text-align:center;font-size:20px}
-.lk span.mitte{background:var(--tint)}
+.ge-dicht h2 { font-size: 44px; margin: 2px 0 16px; }
+.ge-dicht .pr-auftrag { max-width: none; font-size: 22px; line-height: 1.32; margin-bottom: 10px; }
+.ge-dicht .pr-nr { width: auto; min-width: 32px; padding-right: 8px; font-size: 26px; }
+.ge-dicht .pr-niveau { margin-top: 1px; font-size: 17px; }
+.ge-dicht .pr-hilfe { max-width: none; margin-top: 10px; padding: 10px 16px; font-size: 20px; line-height: 1.35; }
+.ge-dicht .pr-tipp { font-size: 18px; margin-top: 8px; }
+.ge-zwei { display: grid; grid-gap: 32px; -webkit-align-items: start; align-items: start; }
+.ge-text { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.38; }
+.ge-text h3 { margin: 0 0 8px; font-size: 24px; }
+.ge-text p { margin: 0 0 8px; }
+.ge-text p:last-child { margin-bottom: 0; }
+.ge-kette { margin: 0; font-size: 20px; }
+.pr-nachweis.ge-fest { position: static; margin-top: 10px; }
+.pr-folie sup { font-size: .65em; line-height: 0; }
+.pr-dunkel .ge-text { background: rgba(255, 255, 255, .09); color: var(--color-tinte-ink); }
+.pr-dunkel .ge-text b, .pr-dunkel .ge-text h3 { color: var(--color-tinte-kopf); }
+.mi-wort { white-space: nowrap; }
+.mi-satz { margin: 14px 0 6px; font-size: 27px; line-height: 2.25; color: var(--color-ink); }
+.mi-satz .ub-ziel { display: inline-block; min-width: 190px; height: 50px; margin: 0 4px; vertical-align: middle; line-height: 1.3; }
+.mi-satz .ub-ziel .ub-karte { width: 100%; min-height: 46px; padding: 2px 10px; text-align: center; font-weight: 700; }
+html.lp-lesen-schmal .pr-folie .mi-satz .ub-ziel.ub-ziel { min-width: 130px !important; }
+html.lp-lesen-schmal .pr-titelfolie h1 { font-size: 44px !important; }
+
+.ze-foto img { display: block; width: 100%; height: auto; }
+.ze-foto p { margin: 0; padding: 6px 12px; background: var(--color-paper-2); font-size: 21px; font-weight: 700; }
+.pr-dunkel .ze-foto p { background: rgba(255, 255, 255, .09); color: var(--color-tinte-kopf); }
+.ze-prueft { margin-top: 14px; }
+.ze-prueft summary { font-size: 21px; font-weight: 700; cursor: pointer; }
+.ze-prueft .ub-haken { min-height: 44px; padding-top: 7px; padding-bottom: 7px; font-size: 20px; }
+.ze-prueft .ub-haken::before { top: 8px; }
+.ze-frei { min-height: 34px; }
+.ub-deck { display: block; width: 100%; min-height: 40px; padding: 4px 8px; background: var(--color-druck-papier); text-align: left; }
+.ub-deck.offen { background: none; }
+.pr-tab .ub-deck { font-size: inherit; }
+.gl-zeilen { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.36; }
+.gl-zeilen p { max-width: none; margin: 0 0 9px; }
+.gl-zeilen p:last-child { margin-bottom: 0; }
+.ze-gl { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-items: center; align-items: center; margin: 14px 0; font-size: 24px; font-weight: 700; }
+.ze-gl > * { margin: 4px 10px 4px 0; }
+.ze-gl i { font-style: normal; font-size: 28px; color: #1F6A19; }
+.ze-gl .ub-ziel { display: inline-block; min-width: 196px; height: 52px; }
+.ze-gl .ub-ziel .ub-karte, .ze-ueber .ub-ziel .ub-karte { width: 100%; min-height: 0; height: 100%; margin: 0; padding: 0 6px; text-align: center; font-weight: 700; }
+.ze-ueber { position: relative; background: #fff; }
+.ze-ueber > img, .ze-ueber > svg { display: block; width: 100%; height: auto; }
+.ze-ueber .ub-ziel { position: absolute; height: 40px; min-height: 0; padding: 0; margin: -20px 0 0; background: #fff; }
+.ze-ueber .ub-ziel .ub-karte { font-size: 19px; }
+.ze-weiss { padding: 8px; background: #fff; }
+.ze-weiss > img, .ze-weiss > svg { display: block; width: 100%; height: auto; }
+.ze-text { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.38; }
+.ze-text p { max-width: none; margin: 0 0 9px; }
+.ze-text p:last-child { margin-bottom: 0; }
+.ze-vor { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin-top: 10px; }
+.ze-vor .knopf { margin-right: 14px; min-height: 42px; padding: 4px 16px; font-size: 18px; }
+.ze-vor .pr-tipp { margin: 0; }
+html.lp-lesen-schmal .pr-folie .ze-ueber .ub-ziel.ub-ziel { height: 26px !important; margin-top: -13px !important; min-width: 0 !important; }
+html.lp-lesen-schmal .pr-folie .ze-gl .ub-ziel.ub-ziel { min-width: 190px !important; }
+html.lp-lesen-schmal .pr-folie .ze-ueber .ub-ziel .ub-karte { min-height: 0; padding: 0; font-size: 11px; line-height: 1; }
+html.lp-lesen-schmal .pr-folie .ub-deck { min-height: 34px; padding: 2px 4px; }
+
+.gs-zitat { margin: 0; padding: 22px 28px; background: rgba(255, 255, 255, .09); font-size: 31px; line-height: 1.35; color: var(--color-tinte-kopf); }
+.gs-zitat small { display: block; margin-bottom: 8px; font-size: 20px; font-weight: 700; color: #F2B21B; }
+.gs-zitate { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: 24px; }
+.gs-zitate .ze-foto img { height: 300px; object-fit: cover; }
+.gs-vier { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-gap: 14px; }
+.gs-drei { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 16px; }
+.gs-korb > p { margin: 0 0 6px; font-size: 20px; font-weight: 700; }
+.gs-korb .ub-ziel { display: block; min-height: 150px; padding: 8px; }
+.gs-korb .ub-ziel .ub-karte { width: 100%; min-height: 42px; margin: 0 0 6px; padding: 4px 10px; font-size: 18px; line-height: 1.25; }
+.gs-pool .ub-karte { min-height: 44px; padding: 5px 14px; font-size: 19px; line-height: 1.25; text-align: left; }
+.gs-tab { width: 100%; border-collapse: collapse; }
+.gs-tab th, .gs-tab td { padding: 6px 10px 6px 0; border-bottom: 2px solid var(--color-line, #c9d0bf); font-size: 20px; text-align: left; vertical-align: middle; }
+.gs-tab .ub-schreib { font-size: 20px; }
+.ze-foto img[src*="freunde"] { object-position: 50% 14%; }
+.gs-zahl { display: grid; grid-gap: 12px; }
+.gs-zahl > div { position: relative; }
+.gs-zahl .ub-zahl { display: block; width: 100%; min-height: 104px; padding: 8px 12px; background: var(--color-paper-2); font-size: 20px; line-height: 1.25; color: var(--color-ink); }
+.gs-zahl .ub-anz { display: block; min-height: 48px; font-size: 38px; font-weight: 700; line-height: 48px; color: #1F6A19; }
+.gs-zahl .ub-anz:empty::after { content: "0"; }
+.gs-zahl .ub-minus { position: absolute; right: 0; top: 0; }
+.gs-eins > div { display: -webkit-flex; display: flex; }
+.gs-eins .ub-haken { width: auto; -webkit-flex: 1; flex: 1; margin-right: 10px; padding: 8px 10px; min-height: 52px; border: 2px solid var(--color-ink); background: #fff; font-size: 22px; text-align: center; }
+html.lp-lesen-schmal .pr-folie .gs-zahl.gs-zahl { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+html.lp-lesen-schmal .pr-folie .gs-zitate.gs-zitate, html.lp-lesen-schmal .pr-folie .gs-drei.gs-drei { grid-template-columns: minmax(0, 1fr) !important; }
+html.lp-lesen-schmal .pr-folie .gs-vier.gs-vier { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+html.lp-lesen-schmal .pr-folie .gs-korb .ub-ziel.ub-ziel { min-height: 64px !important; }
+html.lp-lesen-schmal .pr-folie .gs-zitat { font-size: 21px; }
+
+.ve-fall .ze-foto img { height: 300px; object-fit: cover; }
+.ve-fall .ze-foto p { padding: 12px 16px; font-size: 24px; }
+.ve-fall .ze-foto p span { display: block; font-size: 30px; }
+.ve-fall .ze-foto p small { display: block; font-size: 19px; font-weight: 400; }
+.ve-kopf .ze-foto img { height: 96px; object-fit: cover; }
+.ve-pool { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-gap: 8px; }
+.ve-pool .ub-karte { width: 100%; margin: 0; text-align: center; }
+.ve-netz { position: relative; margin: 4px 0 14px; }
+.ve-netz svg { display: block; width: 100%; height: auto; }
+.ve-tafel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-gap: 14px; }
+.ve-tafel .ze-foto img { height: 150px; object-fit: cover; }
+.ve-tafel .ze-foto p { font-size: 20px; }
+.ve-text { margin: 0; padding: 0 12px 12px; background: var(--color-paper-2); font-size: 18px; line-height: 1.35; }
+.ve-fazit { margin-top: 14px; padding: 10px 18px; background: #072311; }
+.ve-fazit p { margin: 0; font-size: 22px; color: #fff; }
+html.lp-lesen-schmal .pr-folie .ve-pool.ve-pool, html.lp-lesen-schmal .pr-folie .ve-tafel.ve-tafel { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+html.lp-lesen-schmal .pr-folie .ve-kopf .ze-foto img { height: 110px !important; }
+html.lp-lesen-schmal .pr-folie .ve-fall .ze-foto img { height: 120px !important; }
+html.lp-lesen-schmal .pr-folie .ve-fall .ze-foto p { padding: 8px; font-size: 16px; }
+html.lp-lesen-schmal .pr-folie .ve-fall .ze-foto p span { font-size: 17px; -webkit-hyphens: auto; hyphens: auto; }
 </style>
 </head>
-<body class="lp-pres" data-root="../../../../../" data-title="Gesundheit – Krankheit – Stunde 7: Gesundheit vernetzen" data-subject="Biologie" data-grade="Klasse 9">
-<noscript><p style="padding:1rem;font-size:1rem;background:#fff">Diese Präsentation braucht JavaScript. Bitte aktiviere es im Browser.</p></noscript>
-<div id="buehne">
-<div id="stage">
-
-<section class="slide">
-<p class="phase">Themenfeld 3.5 · Gesundheit – Krankheit</p>
-<h1 class="k" style="font-size:60px;margin-top:140px">Gesundheit vernetzen</h1>
-<p class="lead">Biologie · Jahrgang 9 · Stunde 7 · Abschluss der Reihe</p>
-</section>
-
-<section class="slide" data-min="3">
-<p class="phase" data-ph="dn">Do Now · Wiederholung</p>
-<h1 class="k" role="heading" aria-level="2">Gesund leben</h1>
-<span class="badge">3 Min. · Einzelarbeit · Heft</span>
-<p class="task"><span class="snr">1</span><span><b>Erkläre</b> in zwei bis drei Sätzen, warum gesund leben das Risiko senkt, aber nicht vollständig schützt.</span></p>
-<div class="wort"><span>Ri-si-ko</span><span>Er-ban-la-gen</span><span>Um-welt</span></div>
-<p class="tip">Schreibe in dein Heft. Du arbeitest allein und leise. Die Anweisung darfst du dir vorlesen lassen.</p>
-<div style="margin-top:16px"><button class="b lz" data-zeige>Beispiel zeigen</button></div>
-<div class="lsg-box" style="margin-top:12px"><div class="mint pad"><p>Schlaf, Bewegung und Hygiene stärken den Körper und senken das Risiko. Es schützt aber nicht vollständig, weil Erbanlagen, Alter und Zufall mitspielen. Auch wer vorsichtig ist, kann sich anstecken.</p></div></div>
-</section>
-
-<section class="slide" data-film data-folge data-min="2">
-<p class="phase" data-ph="im">Impuls</p>
-<h1 class="k" role="heading" aria-level="2">Vier Krankmeldungen</h1>
-<span class="badge">2 Min. · Plenum · erst still schauen</span>
-<div class="grid4" style="margin-top:26px">
-<div class="aus"><span class="wer">Mia (14)</span><span class="sym">Grippe</span><span class="um">fehlt heute</span></div>
-<div class="aus"><span class="wer">Linh (14)</span><span class="sym">Heuschnupfen</span><span class="um">fehlt heute</span></div>
-<div class="aus"><span class="wer">Deniz (15)</span><span class="sym">Erkältung</span><span class="um">fehlt heute</span></div>
-<div class="aus"><span class="wer">Jonas (13)</span><span class="sym">Asthma</span><span class="um">fehlt heute</span></div>
+<body class="pr-body pr-bio" data-speicher="praes-b9-gs-vernetzen" data-root="../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Biologie, Klasse 9, Gesundheit und Krankheit</span></p><h1>Gesundheit vernetzen</h1><p class="pr-lead">Stunde 7, Abschluss der Reihe</p></div><figure class="pr-titel-foto"><img src="../../bilder/birkenpollen.webp" width="768" height="576" alt="Birkenzweig, aus dem Kätzchen fliegt Pollen" loading="lazy" decoding="async"><figcaption>Pollen der Birke. Foto: NTNU, Faculty of Natural Sciences and Technology, CC BY 2.0, <a href="https://www.flickr.com/photos/92416586@N05/14160017336" rel="noopener">Flickr</a>, Ausschnitt</figcaption></figure></section>
+<section class="pr-folie ge-dicht" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, ins Heft</span></p><h2>Gesund leben</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Erkläre</b> in zwei bis drei Sätzen, warum gesund leben das Risiko senkt, aber nicht vollständig schützt.<span class="pr-niveau">●●○ F</span></span></p><p class="pr-hilfe"><b>Wortspeicher:</b> <span class="mi-wort">Ri-si-ko</span> · <span class="mi-wort">Erb-an-la-gen</span> · <span class="mi-wort">Um-welt</span></p><p class="pr-tipp">Du arbeitest allein und leise. Du darfst dir die Aufgabe vorlesen lassen.</p><details class="pr-loesung ub-kurz"><summary>Beispiel zeigen</summary><p>Schlaf, Bewegung und Hygiene stärken den Körper und senken das Risiko. Es schützt aber nicht vollständig, weil Erbanlagen, Alter und Zufall mitspielen. Auch wer vorsichtig ist, kann sich anstecken.</p></details></section>
+<section class="pr-folie ge-dicht pr-dunkel" aria-label="Impuls"><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle, erst still schauen</span></p><h2>Vier Krankmeldungen</h2><div class="gs-vier ve-fall"><div class="ze-foto"><img src="../../bilder/taschentuecher.webp" width="1024" height="768" alt="Box mit Taschentüchern" loading="lazy" decoding="async"><p>Mia (14)<span>Grippe</span><small>fehlt heute</small></p></div><div class="ze-foto"><img src="../../bilder/birkenpollen.webp" width="768" height="576" alt="Birkenzweig, aus dem Kätzchen fliegt Pollen" loading="lazy" decoding="async"><p>Linh (14)<span>Heuschnupfen</span><small>fehlt heute</small></p></div><div class="ze-foto"><img src="../../bilder/wecker.webp" width="912" height="683" alt="Wecker in der Nacht: 4:12 Uhr" loading="lazy" decoding="async"><p>Deniz (15)<span>Erkältung</span><small>fehlt heute</small></p></div><div class="ze-foto"><img src="../../bilder/inhalator.webp" width="752" height="900" alt="Blaues Asthmaspray" loading="lazy" decoding="async"><p>Jonas (13)<span>Asthma</span><small>fehlt heute</small></p></div></div><p class="pr-nachweis ge-fest">Fotos: <a href="https://www.flickr.com/photos/typicalgenius/2387799278" rel="noopener">Jeremy Tenenbaum</a> · <a href="https://www.flickr.com/photos/92416586@N05/14160017336" rel="noopener">NTNU, Faculty of Natural Sciences and Technology</a> · <a href="https://www.flickr.com/photos/schnappischnap/8969004201" rel="noopener">Benjamin Watson</a> · <a href="https://www.flickr.com/photos/wheatfields/3027302566" rel="noopener">allispossible.org.uk</a>, CC BY 2.0, Flickr</p></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was fällt euch auf?|Was haben die vier gemeinsam, was nicht?|Woher kommt jede dieser Krankheiten? Was wisst ihr schon?|Welche Frage stellt sich euch?">Was fällt euch auf?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie ge-dicht" aria-label="M1"><p class="pr-phase"><span>Erarbeitung 1, M1</span><button type="button" class="pr-zeit" data-min="12" aria-label="12 Minuten. Antippen startet die Uhr.">12 Min.</button><span class="pr-form">allein, dann zu zweit</span></p><h2>Was steckt hinter den Krankmeldungen?</h2><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 420px"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Lies</b> M1 auf dem Arbeitsblatt. <b>Markiere</b> in jedem der vier Fälle ein Schlüsselwort.<span class="pr-niveau">●○○ E</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Ordne</b> jeden Fall einer Ursache <b>zu</b> (A1). Du darfst mehrere Kreuze setzen.<span class="pr-niveau">●○○ E</span></span></p><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Begründe</b> deine Zuordnung für Deniz und Jonas mit je einem Beleg aus M1 (A2).<span class="pr-niveau">●●○ F</span></span></p><p class="pr-auftrag"><span class="pr-nr">4</span><span><b>Vergleiche</b> deine Lösung mit deinem Partner oder deiner Partnerin (3 Min.).<span class="pr-niveau">●●○ F</span></span></p><p class="pr-hilfe">Du darfst dir M1 vorlesen lassen. <b>Hilfen:</b> Wortspeicher und Satzbausteine auf dem Blatt.</p></div><div><div class="ze-foto"><img src="../../bilder/schimmel.webp" width="1024" height="708" alt="Dunkle Schimmelflecken an der Decke eines Zimmers" loading="lazy" decoding="async"><p>Eine Wohnung mit Schimmel an der Decke</p></div><p class="pr-nachweis ge-fest">Foto: GSW Immobilien, CC BY 2.0, <a href="https://www.flickr.com/photos/82188336@N02/7531048992" rel="noopener">Flickr</a>, Ausschnitt</p></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Maßnahmen"><p class="pr-phase"><span>Sicherung 1</span><button type="button" class="pr-zeit" data-min="5" aria-label="5 Minuten. Antippen startet die Uhr.">5 Min.</button><span class="pr-form">am Board</span></p><h2>Welche Maßnahme passt zu welchem Fall?</h2><div data-ablegen><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Ordne</b> jede Maßnahme dem Fall <b>zu</b>, bei dem sie am meisten hilft.<span class="pr-niveau">●●○ E–F</span></span></p><div class="ub-vorrat gs-pool ve-pool"><button type="button" class="ub-karte" data-w="Mia">Grippeimpfung</button><button type="button" class="ub-karte" data-w="Linh">Allergietest beim Arzt</button><button type="button" class="ub-karte" data-w="Deniz">Mehr Schlaf</button><button type="button" class="ub-karte" data-w="Mia">Hände waschen</button><button type="button" class="ub-karte" data-w="Linh">Pollen meiden, Medikament nehmen</button><button type="button" class="ub-karte" data-w="Deniz">Stress abbauen</button><button type="button" class="ub-karte" data-w="Jonas">Schimmel entfernen lassen</button><button type="button" class="ub-karte" data-w="Jonas">Zimmer regelmäßig lüften</button></div><div style="height:12px"></div><div class="gs-vier ve-kopf"><div class="gs-korb"><div class="ze-foto"><img src="../../bilder/taschentuecher.webp" width="1024" height="768" alt="Box mit Taschentüchern" loading="lazy" decoding="async"><p>Mia: Erreger</p></div><span class="ub-ziel" data-ok="Mia" tabindex="0" role="button" aria-label="Mia: Erreger" data-viele style="min-height:116px"></span></div><div class="gs-korb"><div class="ze-foto"><img src="../../bilder/birkenpollen.webp" width="768" height="576" alt="Birkenzweig, aus dem Kätzchen fliegt Pollen" loading="lazy" decoding="async"><p>Linh: Allergie</p></div><span class="ub-ziel" data-ok="Linh" tabindex="0" role="button" aria-label="Linh: Allergie" data-viele style="min-height:116px"></span></div><div class="gs-korb"><div class="ze-foto"><img src="../../bilder/wecker.webp" width="912" height="683" alt="Wecker in der Nacht: 4:12 Uhr" loading="lazy" decoding="async"><p>Deniz: Lebensweise</p></div><span class="ub-ziel" data-ok="Deniz" tabindex="0" role="button" aria-label="Deniz: Lebensweise" data-viele style="min-height:116px"></span></div><div class="gs-korb"><div class="ze-foto"><img src="../../bilder/inhalator.webp" width="752" height="900" alt="Blaues Asthmaspray" loading="lazy" decoding="async"><p>Jonas: Umwelt</p></div><span class="ub-ziel" data-ok="Jonas" tabindex="0" role="button" aria-label="Jonas: Umwelt" data-viele style="min-height:116px"></span></div></div><div class="ub-knoepfe"><button type="button" class="knopf voll ub-pruefen">Prüfen</button><button type="button" class="knopf ub-neu">Neu</button><button type="button" class="knopf ub-loesen">Lösung</button><span class="ub-stand" role="status"></span></div></div><p class="pr-tipp">Hände waschen hilft auch Deniz. Warum?</p><p class="pr-nachweis ge-fest">Fotos: <a href="https://www.flickr.com/photos/typicalgenius/2387799278" rel="noopener">Jeremy Tenenbaum</a> · <a href="https://www.flickr.com/photos/92416586@N05/14160017336" rel="noopener">NTNU, Faculty of Natural Sciences and Technology</a> · <a href="https://www.flickr.com/photos/schnappischnap/8969004201" rel="noopener">Benjamin Watson</a> · <a href="https://www.flickr.com/photos/wheatfields/3027302566" rel="noopener">allispossible.org.uk</a>, CC BY 2.0, Flickr</p></section>
+<section class="pr-folie ge-dicht" aria-label="Lernlandkarte"><p class="pr-phase"><span>Erarbeitung 2</span><button type="button" class="pr-zeit" data-min="9" aria-label="9 Minuten. Antippen startet die Uhr.">9 Min.</button><span class="pr-form">zu zweit</span></p><h2>Unsere Lernlandkarte zur Reihe</h2><div class="ve-netz"><svg viewBox="0 0 1120 260" role="img" aria-label="Neun Begriffe: Gesundheit, Erreger, Infektion, Immunsystem, Impfung, Allergie, Lebensweise, Umwelt, Risiko. Beispiel: ein Pfeil von Impfung zu Immunsystem mit dem Verb trainiert"><g font-family="Andika, sans-serif" font-size="25" font-weight="700" text-anchor="middle"><path d="M345 180 V94" stroke="#1F6A19" stroke-width="5"/><path d="M333 98 L345 78 L357 98Z" fill="#1F6A19"/><text x="357" y="138" text-anchor="start" font-size="21" fill="#1F6A19">trainiert</text><rect x="465" y="102" width="190" height="56" fill="#072311" stroke="#072311" stroke-width="3"/><text x="560" y="139" fill="#fff">Gesundheit</text><rect x="35" y="22" width="190" height="56" fill="#fff" stroke="#072311" stroke-width="3"/><text x="130" y="59" fill="#072311">Erreger</text><rect x="35" y="182" width="190" height="56" fill="#fff" stroke="#072311" stroke-width="3"/><text x="130" y="219" fill="#072311">Infektion</text><rect x="250" y="22" width="190" height="56" fill="#fff" stroke="#072311" stroke-width="3"/><text x="345" y="59" fill="#072311">Immunsystem</text><rect x="250" y="182" width="190" height="56" fill="#fff" stroke="#072311" stroke-width="3"/><text x="345" y="219" fill="#072311">Impfung</text><rect x="680" y="22" width="190" height="56" fill="#fff" stroke="#072311" stroke-width="3"/><text x="775" y="59" fill="#072311">Allergie</text><rect x="680" y="182" width="190" height="56" fill="#fff" stroke="#072311" stroke-width="3"/><text x="775" y="219" fill="#072311">Lebensweise</text><rect x="895" y="22" width="190" height="56" fill="#fff" stroke="#072311" stroke-width="3"/><text x="990" y="59" fill="#072311">Umwelt</text><rect x="895" y="182" width="190" height="56" fill="#fff" stroke="#072311" stroke-width="3"/><text x="990" y="219" fill="#072311">Risiko</text></g></svg></div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Verbinde</b> die neun Begriffe auf dem Blatt mit mindestens 6 Pfeilen. <b>Beschrifte</b> jeden Pfeil mit einem Verb (A3).<span class="pr-niveau">●●○ F</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Erkläre</b> mit deiner Karte, warum Deniz sich leichter ansteckt als eine ausgeschlafene Mitschülerin (A4).<span class="pr-niveau">●●○ F</span></span></p><p class="pr-hilfe"><b>Verben:</b> löst aus · schützt vor · trainiert · schwächt · erhöht · senkt</p><p class="pr-tipp">Beispiel: Impfung → trainiert → Immunsystem. Wer fertig ist, bearbeitet A5.</p></section>
+<section class="pr-folie ge-dicht" aria-label="Tafelbild" data-aufbau data-einfach><p class="pr-phase"><span>Sicherung 2</span><button type="button" class="pr-zeit" data-min="5" aria-label="5 Minuten. Antippen startet die Uhr.">5 Min.</button><span class="pr-form">alle</span></p><h2>Wodurch werden wir krank, was schützt uns?</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Vergleiche</b> deine Lernlandkarte mit dem Tafelbild. <b>Ergänze</b> sie.<span class="pr-niveau">●●○ F</span></span></p><div class="ve-tafel"><div class="pr-schritt" data-s="1"><div class="ze-foto"><img src="../../bilder/salmonellen.webp" width="960" height="805" alt="Salmonellen (rot) an menschlichen Zellen" loading="lazy" decoding="async"><p>1 Erreger, Infektion</p></div><p class="ve-text">Das Immunsystem wehrt Erreger ab. Impfung trainiert es. Hygiene hält Erreger fern.</p></div><div class="pr-schritt" data-s="2"><div class="ze-foto"><img src="../../bilder/birkenpollen.webp" width="768" height="576" alt="Birkenzweig mit Pollen" loading="lazy" decoding="async"><p>2 Allergie</p></div><p class="ve-text">Das Immunsystem überreagiert auf einen harmlosen Stoff. Schutz: Allergen meiden, Arzt fragen.</p></div><div class="pr-schritt" data-s="3"><div class="ze-foto"><img src="../../bilder/wecker.webp" width="912" height="683" alt="Wecker in der Nacht: 4:12 Uhr" loading="lazy" decoding="async"><p>3 Lebensweise</p></div><p class="ve-text">Schlafmangel und Dauerstress schwächen die Abwehr. Das Risiko für eine Infektion steigt.</p></div><div class="pr-schritt" data-s="4"><div class="ze-foto"><img src="../../bilder/schimmel.webp" width="1024" height="708" alt="Schimmelflecken an der Decke" loading="lazy" decoding="async"><p>4 Umwelt, Anlagen</p></div><p class="ve-text">Schimmel, Luft und Erbanlagen beeinflussen die Gesundheit. Schutz: Wohnung lüften, Vorsorge nutzen.</p></div></div><div class="pr-schritt ve-fazit" data-s="5"><p><b>Fazit:</b> Meist wirken mehrere Ursachen zusammen. Deniz: Erreger und Schlafmangel. Gesund leben senkt das Risiko.</p></div><p class="pr-nachweis ge-fest">Foto: Rocky Mountain Laboratories, NIAID, NIH, gemeinfrei, <a href="https://commons.wikimedia.org/wiki/File:SalmonellaNIAID.jpg" rel="noopener">Wikimedia Commons</a> · Foto: NTNU, Faculty of Natural Sciences and Technology, CC BY 2.0, <a href="https://www.flickr.com/photos/92416586@N05/14160017336" rel="noopener">Flickr</a>, Ausschnitt · Foto: Benjamin Watson, CC BY 2.0, <a href="https://www.flickr.com/photos/schnappischnap/8969004201" rel="noopener">Flickr</a>, Ausschnitt · Foto: GSW Immobilien, CC BY 2.0, <a href="https://www.flickr.com/photos/82188336@N02/7531048992" rel="noopener">Flickr</a>, Ausschnitt</p></section>
+<section class="pr-folie ge-dicht" aria-label="Zurück zur Frage"><p class="pr-phase"><span>Reflexion</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">alle, dann allein</span></p><h2>Zurück zu unserer Frage</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Erkläre</b> mündlich: Krankheiten haben verschiedene Ursachen, zum Beispiel … Deshalb helfen verschiedene Maßnahmen, zum Beispiel …<span class="pr-niveau">●●○ F</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Nenne</b> auf einem Zettel einen Zusammenhang aus der Reihe, der dir neu war.<span class="pr-niveau">●○○ E</span></span></p><div style="height:18px"></div><div class="pr-selbst"><div class="pr-selbst-zeile"><p>Ich kann drei Ursachen von Krankheiten <b>unterscheiden</b>.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div><div class="pr-selbst-zeile"><p>Ich kann <b>erklären</b>, wie Impfung, Hygiene und Lebensweise zusammenhängen.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div></div><p class="pr-tipp">Hausaufgabe (freiwillig): A5 auf dem Arbeitsblatt.</p></section>
 </div>
-</section>
-
-<section class="slide" data-min="4">
-<p class="phase" data-ph="im">Fragenentwicklung</p>
-<h1 class="k" role="heading" aria-level="2">Welche Fragen stellen sich euch?</h1>
-<span class="badge">4 Min. · Plenum</span>
-<div data-fragenfeld data-impulse="Was fällt euch auf?|Was haben die vier gemeinsam, was nicht?|Woher kommt jede dieser Krankheiten? Was wisst ihr schon?|Welche Frage stellt sich euch?"></div>
-</section>
-
-<section class="slide" data-min="12">
-<p class="phase" data-ph="er">Erarbeitung I</p>
-<h1 class="k" role="heading" aria-level="2">M1: Was steckt hinter den Krankmeldungen?</h1>
-<span class="badge">12 Min. · Einzelarbeit, dann Partnerarbeit</span>
-<p class="task"><span class="snr">1</span><span><b>Lies</b> M1 auf dem Arbeitsblatt. <b>Markiere</b> in jedem der vier Fälle ein Schlüsselwort.</span></p>
-<p class="task"><span class="snr">2</span><span><b>Ordne</b> jeden Fall einer Ursache zu (A1). Du darfst mehrere Kreuze setzen. Jonas ist der vierte Fall.</span><i class="lvl">E</i></p>
-<p class="task"><span class="snr">3</span><span><b>Begründe</b> deine Zuordnung für Deniz und Jonas mit je einem Beleg aus M1 (A2).</span><i class="lvl">F</i></p>
-<p class="task"><span class="snr">4</span><span><b>Vergleiche</b> deine Lösung mit deinem Partner oder deiner Partnerin (3 Min.).</span></p>
-<div class="mint pad" style="font-size:24px;line-height:1.4;margin-top:10px">Du darfst dir M1 vorlesen lassen.<br>Hilfen: Wortspeicher und Satzbausteine auf dem Blatt.</div>
-</section>
-
-<section class="slide" data-min="5">
-<p class="phase" data-ph="si">Sicherung I</p>
-<h1 class="k" role="heading" aria-level="2">Welche Maßnahme passt zu welchem Fall?</h1>
-<span class="badge">5 Min. · am Board</span>
-<div data-sortieren>
-<p class="task s"><span class="snr">1</span><span><b>Ordne</b> jede Maßnahme dem Fall zu, bei dem sie am meisten hilft.</span><i class="lvl">E–F</i></p>
-<div class="pool" style="min-height:70px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
-<div class="ks klein" data-ziel="mia"><span>Grippeimpfung</span></div>
-<div class="ks klein" data-ziel="linh"><span>Allergietest beim Arzt</span></div>
-<div class="ks klein" data-ziel="deniz"><span>Mehr Schlaf</span></div>
-<div class="ks klein" data-ziel="mia"><span>Hände waschen</span></div>
-<div class="ks klein" data-ziel="linh"><span>Pollen meiden, Medikament nehmen</span></div>
-<div class="ks klein" data-ziel="deniz"><span>Stress abbauen</span></div>
-<div class="ks klein" data-ziel="jonas"><span>Schimmel entfernen lassen</span></div>
-<div class="ks klein" data-ziel="jonas"><span>Zimmer regelmäßig lüften</span></div>
-</div>
-<div class="zonen d3" style="grid-template-columns:repeat(4,1fr);margin-top:8px">
-<div class="zone" data-z="mia" style="min-height:110px"><h3 style="font-size:20px">Mia: Erreger</h3><div class="inh" style="min-height:40px"></div></div>
-<div class="zone" data-z="linh" style="min-height:110px"><h3 style="font-size:20px">Linh: Allergie</h3><div class="inh" style="min-height:40px"></div></div>
-<div class="zone" data-z="deniz" style="min-height:110px"><h3 style="font-size:20px">Deniz: Lebensweise</h3><div class="inh" style="min-height:40px"></div></div>
-<div class="zone" data-z="jonas" style="min-height:110px"><h3 style="font-size:20px">Jonas: Umwelt</h3><div class="inh" style="min-height:40px"></div></div>
-</div>
-<div class="ctl" style="margin-top:6px"><button class="b chk">Prüfen</button><button class="b sec rst">Neu</button><span class="fb"></span></div>
-</div>
-<p class="tip">Karten antippen oder ziehen, dann „Prüfen“. Hände waschen hilft auch Deniz. Warum?</p>
-</section>
-
-<section class="slide" data-min="9">
-<p class="phase" data-ph="er">Erarbeitung II</p>
-<h1 class="k" role="heading" aria-level="2">Unsere Lernlandkarte zur Reihe</h1>
-<span class="badge">9 Min. · Partnerarbeit</span>
-<div class="lk"><span>Gesundheit</span><span>Erreger</span><span>Infektion</span><span>Immunsystem</span><span>Impfung</span><span>Allergie</span><span>Lebensweise</span><span>Umwelt</span><span>Risiko</span></div>
-<p class="task s"><span class="snr">1</span><span><b>Verbinde</b> die neun Begriffe auf dem Blatt mit mindestens 6 Pfeilen. <b>Beschrifte</b> jeden Pfeil mit einem Verb (A3).</span><i class="lvl">F</i></p>
-<p class="task s"><span class="snr">2</span><span><b>Erkläre</b> mit deiner Karte, warum Deniz sich leichter ansteckt als eine ausgeschlafene Mitschülerin (A4).</span><i class="lvl">F</i></p>
-<p class="tip">Beispiel für einen Pfeil: Impfung → trainiert → Immunsystem. Verben im Wortspeicher: löst aus, schützt vor, trainiert, schwächt, erhöht, senkt.</p>
-<p class="tip">Wer fertig ist, bearbeitet A5.</p>
-</section>
-
-<section class="slide" data-min="5">
-<p class="phase" data-ph="si">Sicherung II</p>
-<h1 class="k" role="heading" aria-level="2">Wodurch werden wir krank, was schützt uns?</h1>
-<span class="badge">5 Min. · Plenum</span>
-<p class="task s"><span class="snr">1</span><span><b>Vergleiche</b> deine Lernlandkarte mit dem Tafelbild. <b>Ergänze</b> sie.</span></p>
-<div data-aufbau class="ablauf">
-<div class="karte" data-s="1"><p><b>① Erreger → Infektion.</b> Das Immunsystem wehrt Erreger ab. Impfung trainiert es. Hygiene hält Erreger fern.</p></div>
-<div class="karte" data-s="2"><p><b>② Allergie.</b> Das Immunsystem überreagiert auf einen harmlosen Stoff. Schutz: Allergen meiden, Arzt fragen.</p></div>
-<div class="karte" data-s="3"><p><b>③ Lebensweise.</b> Schlafmangel und Dauerstress schwächen die Abwehr. Das Risiko für eine Infektion steigt.</p></div>
-<div class="karte" data-s="4"><p><b>④ Umwelt und Anlagen.</b> Schimmel, Luft und Erbanlagen beeinflussen die Gesundheit. Schutz: Wohnung lüften, Vorsorge nutzen.</p></div>
-<div class="karte" data-s="5"><p><b>Fazit:</b> Meist wirken mehrere Ursachen zusammen. Deniz: Erreger und Schlafmangel. Gesund leben senkt das Risiko.</p></div>
-</div>
-<p class="tip" style="margin-top:12px">Pfeil nach rechts zeigt den nächsten Schritt.</p>
-</section>
-
-<section class="slide" data-min="4">
-<p class="phase" data-ph="re">Reflexion</p>
-<h1 class="k" role="heading" aria-level="2">Zurück zu unserer Frage</h1>
-<span class="badge">4 Min. · Plenum, dann allein</span>
-<div class="mint pad"><p class="lf" data-leitfrage></p></div>
-<p class="task" style="margin-top:10px"><span class="snr">1</span><span><b>Erkläre</b> mündlich: Krankheiten haben verschiedene Ursachen, zum Beispiel … Deshalb helfen verschiedene Maßnahmen, zum Beispiel …</span></p>
-<p class="task"><span class="snr">2</span><span><b>Nenne</b> auf einem Zettel einen Zusammenhang aus der Reihe, der dir neu war.</span></p>
-<div data-selbst><div class="sb"><span class="t">Ich kann drei Ursachen von Krankheiten <b>unterscheiden</b>.</span><span class="st"><button aria-pressed="false">kann ich</button><button aria-pressed="false">fast</button><button aria-pressed="false">noch nicht</button></span></div><div class="sb"><span class="t">Ich kann <b>erklären</b>, wie Impfung, Hygiene und Lebensweise zusammenhängen.</span><span class="st"><button aria-pressed="false">kann ich</button><button aria-pressed="false">fast</button><button aria-pressed="false">noch nicht</button></span></div></div>
-<p class="tip">Hausaufgabe (freiwillig): A5 auf dem Arbeitsblatt.</p>
-</section>
-
-<div id="nummer"></div>
-<div id="nav"><i></i></div>
-<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
-</div>
-</div>
-
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../assets/garden/praes.js" defer></script>
 <script type="application/json" id="lp-spiel-daten">
 {
  "geprueft": true,
@@ -169,8 +164,8 @@
  "spiele": ["memory", "quiz"]
 }
 </script>
-<script src="../../../../../assets/js/stunde.js" defer></script>
-<script src="../../../../../assets/js/impulsfilm.js" defer></script>
-<script src="../../../../../assets/js/praesentation.js" defer></script>
+<script src="../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../assets/garden/praes-extra.js" defer></script>
+<script src="../../../../../assets/garden/praes-ueben.js" defer></script>
 </body>
 </html>
