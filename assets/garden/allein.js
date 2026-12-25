@@ -10,7 +10,7 @@
   function laden() { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
   function sichern(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) { /* ohne Speicher geht alles, nur ohne Merken */ } }
   function mischen(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  function zahl(t) { t = String(t).replace(/\s/g, "").replace(",", "."); return /^-?\d*\.?\d+$/.test(t) ? parseFloat(t) : NaN; }
+  function zahl(t) { t = String(t).replace(/\s/g, "").replace(",", ".").replace(/^[−–]/, "-"); return /^-?\d*\.?\d+$/.test(t) ? parseFloat(t) : NaN; }
   function komma(n, st) { return n.toFixed(st).replace(".", ","); }
 
   /* ---------- Startseite: „Hier weitermachen“ ---------- */
@@ -159,7 +159,7 @@
     function zeig() {
       var x = parseInt(regler.value, 10), d = Math.abs(x - soll);
       regler.disabled = true; k.hidden = true; malen3(true); loesen();
-      sag((d <= 5 ? "Sehr nah dran! " : d <= 15 ? "Nicht schlecht. " : "Überrascht? ") + "Du hast " + x + " geschätzt. Richtig sind etwa " + soll + ".", d <= 15 ? "gut" : "nochmal");
+      sag((d <= 5 ? "Sehr nah dran! " : d <= 15 ? "Nicht schlecht. " : "Überrascht? ") + "Du hast " + x + " geschätzt. " + (regler.getAttribute("data-richtig") || "Richtig sind etwa " + soll + "."), d <= 15 ? "gut" : "nochmal");
     }
     var k = knopf("Schätzung festlegen", "knopf voll", function () { st.w[key] = parseInt(regler.value, 10); zeig(); merken(); });
     p.appendChild(k); w.insertBefore(p, auf);

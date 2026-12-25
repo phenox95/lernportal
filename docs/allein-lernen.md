@@ -25,7 +25,10 @@ Die Sprache bleibt einfach, der Denkschritt wird schwerer. Der Einstieg ist in j
 Beispiele für Aufgabe 4:
 
 - Klasse 7, „Zwei Beben, ein Rätsel“: zwei Beben in Taiwan vergleichen, einen Vorschlag begründen.
+- Klasse 7, „Woraus wächst ein Baum?“: eine historische Deutung beurteilen, einen fairen Versuch planen.
+- Klasse 8, „Welches Land ist das?“: Gelerntes auf Katar übertragen, eine falsche Aussage beurteilen.
 - Klasse 9, „Fängst du den Schein?“: Startregel im Sprint, echter Fall mit widersprüchlichen Daten.
+- Klasse 9, „Wenn der Wind schläft“: Annahmen und Auftraggeber zweier Studien prüfen, einen Vorschlag mit Kriterien entwickeln.
 - Klasse 10, „Wer verträgt Milch?“: zwei Hypothesen mit Befunden prüfen, Sicherheit des Ergebnisses beurteilen.
 
 ## Technik
@@ -34,3 +37,11 @@ Beispiele für Aufgabe 4:
 - Der Stand liegt in `localStorage` unter `garden.allein`, nur auf dem Gerät. Die Startseite zeigt daraus „Hier weitermachen“.
 - In `projects.json` als erste Datei der Stunde eintragen, `"art": "Lernweg"`.
 - Die Seite ist öffentlich: Lösungen nur so, dass die SuS sie selbst per Knopf öffnen. Keine Lehrkrafthinweise.
+
+## Zusätze seit Dezember 2026
+
+- `data-richtig="…"` am Schieber ersetzt den Satz „Richtig sind etwa N.“, zum Beispiel wenn die Lösung fast 0 ist.
+- `.al-hundert.al-felder` zeigt Kästchen statt Gläser.
+- `.al-mini` für kleine Zeichnungen auf Kettenkarten (Pyramiden ordnen).
+- `.al-breit-tab` für Tabellen mit viel Text, `.al-lang` für Textfelder im Auftrag.
+- Zahlenfelder mit negativem Ergebnis ohne `inputmode`, sonst fehlt auf dem iPhone das Minus.
