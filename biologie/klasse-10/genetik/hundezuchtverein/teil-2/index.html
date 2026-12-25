@@ -1,269 +1,134 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Hundezuchtverein, Teil 2 (Bio 10)</title>
+<meta name="description" content="Präsentation Biologie Klasse 10: Hypothesen zum langhaarigen Welpen, Münzmodell, 20 Würfe, Klassenergebnis, Mendels Zahlen und die Stichprobe.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../../../assets/favicon/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../../../../assets/favicon/apple-touch-icon.png">
-<title>Der Hundezuchtverein – Teil 2: Hypothesen und Münzmodell</title>
-<meta name="description" content="Biologie Klasse 10, Themenfeld Genetik: Hypothesen zum Zuchtbuch, Münzmodell für Erbanlagen, Münzwurf mit Klassentabelle, Beurteilen des Modells.">
-<link rel="stylesheet" href="../../../../../assets/css/material.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation-design.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation.css">
-<link rel="stylesheet" href="../../../../../assets/css/stunde.css">
-<script src="../../../../../assets/js/prefs.js"></script>
-<script src="../../../../../assets/js/material.js" defer></script>
+<link rel="preload" href="../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-lernen.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-ueben.css">
+<script src="../../../../../assets/garden/garden.js"></script>
 <style>
-.slide.hz-r{padding-right:132px}.slide.hz-r .badge{right:132px}
-.slide.hz-f .fragen-liste{height:150px}
-.hz-card{border:3px solid var(--g);border-radius:16px;padding:10px 16px;background:#fff}
-.hz-card h2{margin:0 0 6px;font-size:24px;color:var(--dk)}
-.hz-k{min-height:46px;background:#fff;border:3px dashed var(--g);border-radius:14px;padding:8px 12px;font-size:22px;line-height:1.35;outline:none}
-.hz-k:focus-visible,.hz-in:focus-visible{outline:3px solid var(--y);outline-offset:2px}
-.hz-l{display:block;font-weight:700;font-size:19px;margin:8px 0 3px;color:var(--grey)}
-.hz-h{margin:10px 0 0;font-size:22px;line-height:1.35;background:var(--mint);border-radius:12px;padding:10px 16px;display:none}
-.hz-h.on{display:block}
-.slide.zeigt .hz-over,.hz-h.on.hz-over{display:block}
-.hz-over{position:absolute;left:110px;right:110px;top:592px;z-index:8;box-shadow:0 6px 24px rgba(0,0,0,.3);border:3px solid var(--g);background:#fff;font-size:20px;line-height:1.3;padding:8px 14px;margin:0}
-.hz-circ{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--dk);color:#fff;font-weight:700;font-size:20px;margin-right:8px;flex:none}
-.hz-circ.o{background:var(--o);color:var(--ink)}
-.hz-fig{margin:0;text-align:center}.hz-fig figcaption{font-size:24px;font-weight:700;margin-top:8px;min-height:36px}
-.hz-fig figcaption.hid{visibility:hidden}
-.hz-big{font-size:96px;font-weight:700;color:var(--g);min-width:2.2em;text-align:center;line-height:1}
-.hz-coin{width:92px;height:92px;border-radius:50%;border:5px solid var(--ink);background:#fff;display:grid;place-items:center;font-size:46px;font-weight:700;color:var(--ink)}
-.hz-coin.l{background:repeating-linear-gradient(135deg,#fff 0 7px,rgba(var(--fach-rgb),.28) 7px 9px)}
-.hz-coin.fl{animation:hzflip .55s ease}
-@keyframes hzflip{0%{transform:rotateY(0)}50%{transform:rotateY(540deg) scale(1.15)}100%{transform:rotateY(1080deg)}}
-.hz-o{border:3px solid var(--ink);border-radius:12px;padding:6px 14px;text-align:center;font-size:24px;font-weight:700;background:#fff;color:var(--ink)}
-.hz-o small{display:block;font-size:16px;color:var(--grey);font-weight:400}
-.hz-o.lang{border-style:double;border-width:6px;background:repeating-linear-gradient(135deg,#fff 0 7px,rgba(var(--fach-rgb),.28) 7px 9px)}
-.hz-o.hit{box-shadow:0 0 0 5px var(--y)}
-.hz-in{width:7em;font:700 28px Andika,Verdana,sans-serif;padding:6px 12px;border:3px solid var(--ink);border-radius:12px}
-.hz-tally{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}
-.hz-tc{border:2px solid #c9d3ce;border-radius:10px;padding:2px 2px;text-align:center;font-size:17px;min-height:56px;background:#fff;line-height:1.2}
-.hz-tc.s{border-color:var(--ink)}
-.hz-tc.lang{border:5px double var(--ink);background:repeating-linear-gradient(135deg,#fff 0 7px,rgba(var(--fach-rgb),.28) 7px 9px);font-weight:700}
-.hz-tc i{display:block;font-style:normal;font-size:15px;color:var(--grey)}
-.hz-kz{font-size:38px;font-weight:700;color:var(--g);line-height:1}
-.hz-st{background:var(--mint);border-radius:14px;padding:10px 14px;font-size:20px;line-height:1.25}
-.hz-tab{display:grid;grid-template-columns:1fr 1fr;gap:3px 22px}
-.hz-tab div{display:flex;align-items:center;gap:8px;font-size:18px}
-.hz-tab span{width:5em}
-.hz-tab input{width:4.5em;font:18px Andika,Verdana,sans-serif;padding:1px 8px;border:2px solid var(--ink);border-radius:8px}
-.hz-strich{border-collapse:collapse;width:100%;font-size:19px}.hz-strich th,.hz-strich td{border-bottom:2px solid #c9d3ce;padding:5px 8px;text-align:left}.hz-strich td[data-s]{font-family:monospace;letter-spacing:.06em;font-weight:700}.hz-strich td[data-n]{text-align:center;font-weight:700;width:3.6em}
-.hz-qr{position:absolute;left:110px;right:140px;top:150px;z-index:9;display:flex;gap:24px;align-items:center;background:#fff;border:4px solid var(--g);border-radius:20px;padding:20px 24px;box-shadow:0 8px 30px rgba(0,0,0,.35)}.hz-qr[hidden]{display:none}.hz-qr svg{width:300px;height:300px;flex:none;background:#fff}
-.hz-cv{width:100%;display:block;background:#fff;border:2px solid #c9d3ce;border-radius:12px}
-.hz-ch{display:block;width:100%;text-align:left;font:inherit;font-size:26px;border:3px solid #c9d3ce;border-radius:14px;background:#fff;padding:12px 16px;cursor:pointer;color:var(--ink);touch-action:manipulation}
-.hz-ch[aria-pressed=true]{border:6px double var(--ink);padding:9px 13px;background:repeating-linear-gradient(135deg,#fff 0 9px,rgba(var(--fach-rgb),.28) 9px 11px)}
-.hz-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.hz-moderation{font-size:34px;font-weight:700;color:var(--dk)}
-.hz-prog{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.hz-prog div{border:3px solid var(--line,#c9d3ce);border-radius:14px;padding:10px 14px;font-size:22px;display:flex;align-items:center;gap:10px}
-.hz-prog div.heute{border-color:var(--g);background:var(--mint)}
-.hz-prog div.next{background:var(--dk);color:#fff;border-color:var(--dk)}
+.ge-dicht h2 { font-size: 44px; margin: 2px 0 16px; }
+.ge-dicht .pr-auftrag { max-width: none; font-size: 22px; line-height: 1.32; margin-bottom: 10px; }
+.ge-dicht .pr-nr { width: auto; min-width: 32px; padding-right: 8px; font-size: 26px; }
+.ge-dicht .pr-niveau { margin-top: 1px; font-size: 17px; }
+.ge-dicht .pr-hilfe { max-width: none; margin-top: 10px; padding: 10px 16px; font-size: 20px; line-height: 1.35; }
+.ge-dicht .pr-tipp { font-size: 18px; margin-top: 8px; }
+.ge-zwei { display: grid; grid-gap: 32px; -webkit-align-items: start; align-items: start; }
+.ge-text { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.38; }
+.ge-text h3 { margin: 0 0 8px; font-size: 24px; }
+.ge-text p { margin: 0 0 8px; }
+.ge-text p:last-child { margin-bottom: 0; }
+.ge-kette { margin: 0; font-size: 20px; }
+.pr-nachweis.ge-fest { position: static; margin-top: 10px; }
+.pr-folie sup { font-size: .65em; line-height: 0; }
+.pr-dunkel .ge-text { background: rgba(255, 255, 255, .09); color: var(--color-tinte-ink); }
+.pr-dunkel .ge-text b, .pr-dunkel .ge-text h3 { color: var(--color-tinte-kopf); }
+
+.t2-hilfen { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-gap: 20px; margin: 12px 0 6px; }
+.t2-hilfen .pr-loesung { margin-top: 0 !important; }
+.t2-fotos { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 20px; margin: 0 0 14px; }
+.t2-fotos figure { margin: 0; }
+.t2-fotos img { display: block; width: 100%; height: auto; }
+.t2-fotos figcaption { visibility: hidden; margin-top: 8px; font-size: 24px; line-height: 1.3; }
+.t2-fotos.an figcaption { visibility: visible; }
+.t2-still { display: inline-block; min-width: 90px; font-size: 40px; font-weight: 700; line-height: 1; text-align: center; vertical-align: middle; }
+.t2-zwei { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 24px; margin: 6px 0 12px; }
+.t2-zwei h3 { margin: 0 0 8px; font-size: 24px; }
+.t2-zwei .ub-schreib { margin-bottom: 8px; }
+.t2-name { margin: 0 0 4px; font-size: 18px; color: var(--color-muted); }
+/* Münzen: Kopf = K, Zahl = l */
+.t2-muenzen { display: -webkit-flex; display: flex; -webkit-justify-content: center; justify-content: center; margin: 12px 0 14px; }
+.t2-muenze { width: 138px; height: 138px; margin: 0 16px; }
+.t2-muenze svg { display: block; width: 100%; height: 100%; }
+.t2-muenze.wirf { -webkit-animation: t2-wurf .6s ease; animation: t2-wurf .6s ease; }
+@-webkit-keyframes t2-wurf { 0% { -webkit-transform: none; } 50% { -webkit-transform: translateY(-40px) scaleX(.05); } 100% { -webkit-transform: none; } }
+@keyframes t2-wurf { 0% { transform: none; } 25% { transform: translateY(-30px) scaleX(.05); } 50% { transform: translateY(-44px) scaleX(1); } 75% { transform: translateY(-24px) scaleX(.05); } 100% { transform: none; } }
+.t2-aus { display: grid; grid-template-columns: repeat(4, 1fr); grid-gap: 14px; margin: 12px 0 8px; }
+.t2-aus > div { display: grid; grid-template-columns: 74px minmax(0, 1fr); grid-gap: 12px; -webkit-align-items: center; align-items: center; padding: 8px; border: 3px solid transparent; background: var(--color-paper-2); font-size: 19px; line-height: 1.25; }
+.t2-aus > div.an { border-color: var(--color-accent); background: var(--color-paper-3); }
+.t2-aus img { display: block; width: 74px; height: 74px; }
+.t2-aus b { display: block; font-size: 28px; }
+.t2-tun { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-items: center; align-items: center; margin: 0 0 12px; font-size: 20px; }
+.t2-tun > * { margin: 0 14px 6px 0 !important; }
+.t2-tun input[type="number"] { width: 84px; min-height: 48px; padding: 0 8px; border: 2px solid var(--color-ink); border-radius: 0; background: var(--color-druck-papier); font: inherit; font-size: 24px; text-align: center; color: var(--color-ink); }
+.t2-tun button:disabled { opacity: .4; cursor: default; }
+.t2-welpen { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); grid-gap: 6px; margin: 0; padding: 0; list-style: none; }
+.t2-welpen li { height: 110px; box-sizing: border-box; border: 2px dashed var(--color-rule-2); font-size: 16px; line-height: 1.25; text-align: center; color: var(--color-muted); }
+.t2-welpen li.voll { border: 0; color: var(--color-ink); }
+.t2-welpen li.lang { background: var(--color-ink); color: var(--color-paper); }
+.t2-welpen li b { display: block; font-size: 18px; }
+.t2-welpen img { display: block; width: 66px; height: 66px; margin: 0 auto; }
+.t2-welpen .leer { display: block; margin-top: 40px; }
+.t2-liste { width: 100%; border-collapse: collapse; font-size: 19px; line-height: 1.3; }
+.t2-liste th, .t2-liste td { height: 44px; padding: 2px 8px; border-bottom: 1px solid var(--color-rule-2); text-align: left; }
+.t2-liste td:nth-child(2) { letter-spacing: 1px; font-weight: 700; }
+.t2-liste td:last-child, .t2-liste th:last-child { text-align: right; }
+.t2-qr { position: absolute; left: 50%; top: 90px; width: 620px; margin-left: -310px; padding: 26px 30px; box-sizing: border-box; border: 3px solid var(--color-ink); background: var(--color-paper); z-index: 5; }
+.t2-qr[hidden] { display: none; }
+.t2-paare { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 6px 18px; }
+.t2-paare label { display: grid; grid-template-columns: minmax(0, 1fr) 72px; -webkit-align-items: center; align-items: center; font-size: 19px; }
+.t2-paare input { width: 72px; min-height: 42px; box-sizing: border-box; padding: 0 6px; border: 2px solid var(--color-ink); border-radius: 0; background: var(--color-druck-papier); font: inherit; font-size: 20px; text-align: center; color: var(--color-ink); }
+.t2-bild { display: block; width: 100%; height: auto; font-family: Andika, sans-serif; }
+.t2-werte { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-gap: 14px; margin: 8px 0 0; }
+.t2-werte p { margin: 0; padding: 8px 14px; background: var(--color-paper-2); font-size: 18px; line-height: 1.3; }
+.t2-werte b { display: block; font-size: 34px; line-height: 1.15; }
+.t2-balken { display: grid; grid-template-columns: 74.74fr 25.26fr; margin: 12px 0 6px; font-size: 24px; font-weight: 700; text-align: center; }
+.t2-balken span { padding: 12px 4px; }
+.t2-balken span:first-child { background: #3F7A2C; color: #fff; }
+.t2-balken span:last-child { background: #E2C25A; color: #16181A; }
+.t2-gross { margin: 0; font-size: 58px; font-weight: 700; line-height: 1.1; }
+.t2-folge { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 20px; margin: 0 0 16px; }
+.t2-folge button { min-height: 104px; padding: 10px 20px; border: 3px solid var(--color-ink); border-radius: 0; background: var(--color-paper); font: inherit; font-size: 24px; line-height: 1.3; text-align: left; color: var(--color-ink); cursor: pointer; }
+.t2-folge button b { display: block; font-size: 30px; }
+.t2-folge button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
+.pr-folie .pr-loesung.ub-kurz p { max-width: none; }
+html.lp-lesen-schmal .pr-folie .t2-hilfen, html.lp-lesen-schmal .pr-folie .t2-fotos, html.lp-lesen-schmal .pr-folie .t2-zwei, html.lp-lesen-schmal .pr-folie .t2-folge { grid-template-columns: 1fr !important; }
+html.lp-lesen-schmal .pr-folie .t2-aus { grid-template-columns: 1fr 1fr !important; }
+html.lp-lesen-schmal .pr-folie .t2-aus > div { grid-template-columns: 1fr !important; }
+html.lp-lesen-schmal .pr-folie .t2-welpen { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+html.lp-lesen-schmal .pr-folie .t2-welpen img { width: 56px; height: 56px; }
+html.lp-lesen-schmal .pr-folie .t2-muenze { width: 104px; height: 104px; }
+html.lp-lesen-schmal .pr-folie .t2-qr { position: static; width: auto; margin: 0; }
+html.lp-lesen-schmal .pr-folie .t2-werte { grid-template-columns: 1fr !important; }
+html.lp-lesen-schmal .pr-folie .t2-paare { grid-template-columns: 1fr !important; }
+html.lp-lesen-schmal .pr-folie .t2-gross { font-size: 40px; }
+@media (prefers-reduced-motion: reduce) { .t2-muenze.wirf { -webkit-animation: none !important; animation: none !important; } }
 </style>
 </head>
-<body class="lp-pres" data-root="../../../../../" data-title="Der Hundezuchtverein – Teil 2" data-subject="Biologie" data-grade="Klasse 10">
-<noscript><p class="lp-noscript"><a href="../../../../../">Zurück zum Portal</a> · Diese Seite benötigt JavaScript für die vollständige Darstellung.</p></noscript>
-<div id="buehne">
-<div id="stage">
-
-<!-- 1 DO NOW -->
-<section class="slide" data-min="3">
-<p class="phase" data-ph="dn">Einstieg · Do Now · Wiederholung der Spielstunde</p>
-<h1 class="k">Das Zuchtbuch</h1>
-<span class="badge">3 Min. · allein</span>
-<p class="task big"><span class="snr">1</span><span><b>Erkläre</b>, warum das Zuchtbuch allein nicht zeigt, ob die Anlage für langes Fell verloren ist.</span><i class="lvl">E–G</i></p>
-<p class="shilfe">Logbuch Seite 4, Feld „Do Now“. Ohne Hilfe und ohne Gespräch. Die Anweisung darf dir jemand vorlesen.</p>
-<div class="hz-row" style="margin-top:18px"><button class="b" data-hilfe>Hilfe Stufe 1 zeigen</button><button class="b lz" data-zeige>Abgleich zeigen</button></div>
-<div class="hz-h" data-stufen style="font-size:24px"><span data-s>Wohin schauen: Begriffskarte, Logbuch Seite 1.</span><span data-s>Wie vorgehen: Trenne, was im Zuchtbuch steht (Fell der Tiere), von dem, was in den Tieren steckt.</span><span data-s>Teilergebnis: Das Zuchtbuch zeigt nur das ______ der Tiere.</span></div>
-<div class="lsg-box" style="margin-top:16px"><div class="grid2"><div class="hz-card"><h2>Das sieht man</h2>Das Fell der Tiere: kurz oder lang. Die Zahlen der Würfe.</div><div class="hz-card"><h2>Das sieht man nicht</h2>Was in den Tieren steckt. Ob eine Anlage da ist, die das Fell nicht zeigt.</div></div></div>
-</section>
-
-<!-- 2 IMPULS -->
-<section class="slide dark" data-film data-folge>
-<p class="phase" data-ph="im">Einstieg · Impuls</p>
-<h1 class="k">Das Foto</h1>
-<span class="badge">2 Min. · Plenum</span>
-<div class="grid2" style="gap:24px">
-<figure class="hz-fig"><div class="frame white"><img src="img/eltern.jpg" alt="Ein kurzhaariger Hund, steht für beide Elterntiere"></div><figcaption class="cap hid">Beide Elterntiere: kurzhaarig</figcaption></figure>
-<figure class="hz-fig"><div class="frame white"><img src="img/wurf.jpg" alt="Ein neuer Wurf Welpen, ein Welpe hat langes Fell"></div><figcaption class="cap hid">Der neue Wurf</figcaption></figure>
+<body class="pr-body pr-bio" data-speicher="praes-b10-ge-teil-2" data-root="../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Biologie, Klasse 10, Genetik</span></p><h1>Der Hunde&shy;zuchtverein</h1><p class="pr-lead">Teil 2: Vom Zuchtbuch zum Münzwurf</p></div><figure class="pr-titel-foto"><img src="../../bilder/dackel-kurz.webp" width="800" height="625" alt="Ein Dackel mit kurzem, rotbraunem Fell sitzt auf einer Treppe." loading="lazy" decoding="async"><figcaption>Foto: Howard Young, CC BY 2.0, <a href="https://www.flickr.com/photos/94798824@N00/4025601923" rel="noopener">Flickr</a>, Ausschnitt</figcaption></figure></section>
+<section class="pr-folie" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, Logbuch Seite 4</span></p><h2>Das Zuchtbuch</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Erkläre</b>, warum das Zuchtbuch allein nicht zeigt, ob die Anlage für langes Fell verloren ist.<span class="pr-niveau">●●○ E–G</span></span></p><p class="pr-tipp">Feld „Do Now“. Du arbeitest ohne Gespräch. Du darfst dir die Aufgabe vorlesen lassen.</p><div class="t2-hilfen" data-einzeln><details class="pr-loesung ub-kurz"><summary>Hilfe 1: Wohin schauen</summary><p>Begriffskarte, Logbuch Seite 1.</p></details><details class="pr-loesung ub-kurz"><summary>Hilfe 2: Vorgehen</summary><p>Trenne, was im Zuchtbuch steht (Fell der Tiere), von dem, was in den Tieren steckt.</p></details><details class="pr-loesung ub-kurz"><summary>Hilfe 3: Teilergebnis</summary><p>Das Zuchtbuch zeigt nur das ______ der Tiere.</p></details></div><details class="pr-loesung ub-kurz"><summary>Abgleich</summary><div class="t2-zwei" style="margin-top:12px"><div class="ge-text" style="font-size:23px"><h3>Das sieht man</h3>Das Fell der Tiere: kurz oder lang. Die Zahlen der Würfe.</div><div class="ge-text" style="font-size:23px"><h3>Das sieht man nicht</h3>Was in den Tieren steckt. Ob eine Anlage da ist, die das Fell nicht zeigt.</div></div></details></section>
+<section class="pr-folie pr-dunkel ge-dicht" aria-label="Impuls"><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle</span></p><h2>Das Foto</h2><div class="t2-fotos"><figure><img src="img/eltern.jpg" width="900" height="491" alt="Ein kurzhaariger Hund, steht für beide Elterntiere"><figcaption>Beide Elterntiere: kurzhaarig</figcaption></figure><figure><img src="img/wurf.jpg" width="900" height="491" alt="Ein neuer Wurf Welpen, ein Welpe hat langes Fell"><figcaption>Der neue Wurf</figcaption></figure></div><div class="ub-knoepfe"><button type="button" class="knopf voll" id="t2-stille">20 Sekunden Stille</button><span class="t2-still" id="t2-sek" role="timer">20</span><button type="button" class="knopf" id="t2-unter">Bildunterschriften zeigen</button></div><p class="pr-gross" style="margin:12px 0 0">Was fällt euch auf?</p><p class="pr-nachweis ge-fest">Beide Fotos sind KI-Bilder.</p></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was fällt euch auf?|Was überrascht euch?|Was wollt ihr herausfinden?|Welche Frage stellt sich euch?">Was fällt euch auf?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div><div style="margin-top:14px"><p class="t2-name">Das fällt uns auf (Logbuch Seite 4, Abschnitt „Impuls und Frage“)</p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Das fällt uns auf (Logbuch Seite 4, Abschnitt „Impuls und Frage“)" data-platzhalter="" style="min-height:64px"></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Hypothesen"><p class="pr-phase"><span>Erarbeitung I</span><button type="button" class="pr-zeit" data-min="6" aria-label="6 Minuten. Antippen startet die Uhr.">6 Min.</button><span class="pr-form">zu zweit</span></p><h2>Hypothesen formulieren</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Formuliere</b> zwei Hypothesen (H1, H2) zu eurer Frage. <b>Gib</b> je eine Vorhersage an: Was passiert, wenn man zwei Welpen aus M2 (Zuchtbuch) verpaart?<span class="pr-niveau">●●○ F</span></span></p><div class="t2-zwei"><div class="ge-text"><h3>H1</h3><p class="t2-name">Hypothese 1</p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Hypothese 1" data-platzhalter="" style="min-height:56px"></div><p class="t2-name">Vorhersage zu H1</p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Vorhersage zu H1" data-platzhalter="" style="min-height:48px"></div></div><div class="ge-text"><h3>H2</h3><p class="t2-name">Hypothese 2</p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Hypothese 2" data-platzhalter="" style="min-height:56px"></div><p class="t2-name">Vorhersage zu H2</p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Vorhersage zu H2" data-platzhalter="" style="min-height:48px"></div></div></div><p class="pr-tipp">Hypothese = prüfbare Vermutung: „Wenn …, dann …“. Erweiterung: dritte Hypothese, die ein Ergebnis ausschließt.</p><div data-einzeln><div class="t2-hilfen" data-einzeln><details class="pr-loesung ub-kurz"><summary>Hilfe 1: Wohin schauen</summary><p>Auf das Foto. Beide Elterntiere kurzhaarig, ein Welpe langhaarig.</p></details><details class="pr-loesung ub-kurz"><summary>Hilfe 2: Vorgehen</summary><p>Überlege zwei Erklärungen. Bei der ersten fehlt die Anlage. Bei der zweiten ist sie da, aber man sieht sie nicht.</p></details><details class="pr-loesung ub-kurz"><summary>Hilfe 3: Teilergebnis</summary><p>H1: Die Anlage für langes Fell ist ______. Dann haben alle Welpen ______ Fell.</p></details></div><details class="pr-loesung ub-kurz"><summary>Abgleich</summary><p><b>H1:</b> Die Anlage für langes Fell ist verloren. Dann haben alle Welpen kurzes Fell. · <b>H2:</b> Die Anlage ist da, aber man sieht sie nicht. Dann können langhaarige Welpen auftreten.</p></details></div></section>
+<section class="pr-folie ge-dicht" aria-label="Modell"><p class="pr-phase"><span>Modell M4</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle</span></p><h2>Das Modell: Münzen statt Hunde</h2><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 520px"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span>Jeder Welpe bekommt von jedem Elterntier eine Anlage.</span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span>Jedes Elterntier hat zwei Anlagen und gibt davon eine weiter, zufällig.</span></p><p class="pr-auftrag"><span class="pr-nr">3</span><span>Anlage <b>K</b> = kurzes Fell, Anlage <b>l</b> = langes Fell.</span></p><p class="pr-auftrag"><span class="pr-nr">4</span><span>Langes Fell zeigt ein Welpe nur, wenn er <b>zweimal l</b> hat.</span></p><p class="pr-tipp" style="font-size:20px">Ein Modell ist eine vereinfachte Nachbildung, die man testen kann.</p></div><div><div class="ge-text" style="text-align:center"><h3>Zwei Münzen = ein Welpe</h3><p>Kopf = K, Zahl = l</p><div class="t2-muenzen"><div class="t2-muenze" id="t2-m1"></div><div class="t2-muenze" id="t2-m2"></div></div><div class="t2-tun" style="-webkit-justify-content:center;justify-content:center;margin:0"><button type="button" class="knopf voll" id="t2-wirf">Werfen</button><label><input type="checkbox" id="t2-wuerfel" style="width:22px;height:22px;vertical-align:-3px"> Würfel (1–3 = K, 4–6 = l)</label></div><p id="t2-res" role="status" style="min-height:32px;margin:4px 0 0;font-size:24px"></p></div></div></div><div class="t2-aus"><div data-o="KK"><img src="../../bilder/kopf-kurz.webp" width="420" height="420" alt="Hund, kurzes Fell" loading="lazy" decoding="async"><span><b>K K</b>kurzhaarig</span></div><div data-o="Kl"><img src="../../bilder/kopf-kurz.webp" width="420" height="420" alt="Hund, kurzes Fell" loading="lazy" decoding="async"><span><b>K l</b>kurzhaarig</span></div><div data-o="lK"><img src="../../bilder/kopf-kurz.webp" width="420" height="420" alt="Hund, kurzes Fell" loading="lazy" decoding="async"><span><b>l K</b>kurzhaarig</span></div><div data-o="ll"><img src="../../bilder/kopf-lang.webp" width="420" height="420" alt="Hund, langes Fell" loading="lazy" decoding="async"><span><b>l l</b>langhaarig</span></div></div><p class="pr-nachweis ge-fest">Foto: Howard Young, CC BY 2.0, <a href="https://www.flickr.com/photos/howardoyoung/4272305744" rel="noopener">Flickr</a>, Ausschnitt · Foto: Howard Young, CC BY 2.0, <a href="https://www.flickr.com/photos/howardoyoung/4342904161" rel="noopener">Flickr</a>, Ausschnitt</p></section>
+<section class="pr-folie ge-dicht" aria-label="Münzwurf"><p class="pr-phase"><span>Erarbeitung II</span><button type="button" class="pr-zeit" data-min="8" aria-label="8 Minuten. Antippen startet die Uhr.">8 Min.</button><span class="pr-form">zu zweit, Logbuch Seite 5</span></p><h2>Münzwurf: 20 Welpen</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Leite</b> aus M4 <b>ab</b>, wie viele von 20 Welpen langes Fell haben. Schreibe die Zahl auf, bevor ihr werft. <b>Wirf</b> dann beide Münzen 20-mal. <b>Trage</b> euer Ergebnis an der Tafel ein.<span class="pr-niveau">●●○ F</span></span></p><div class="t2-tun"><label>Meine Vorhersage: <input id="t2-vor" type="number" min="0" max="20" inputmode="numeric"></label><button type="button" class="knopf voll" id="t2-eins" disabled>Ein Welpe</button><button type="button" class="knopf" id="t2-alle" disabled>Alle 20</button><button type="button" class="knopf" id="t2-neu">Neu</button><span class="ub-stand" id="t2-hinweis" role="status"></span></div><div class="ge-zwei t2-eng" style="grid-template-columns:750px minmax(0,1fr)"><div><ul class="t2-welpen" id="t2-welpen"></ul></div><div><table class="t2-liste"><tr><th>Münzen</th><th>Strichliste</th><th>Anzahl</th></tr><tr><td>K und K</td><td data-s="KK"></td><td data-n="KK">0</td></tr><tr><td>K und l</td><td data-s="Kl"></td><td data-n="Kl">0</td></tr><tr><td>l und K</td><td data-s="lK"></td><td data-n="lK">0</td></tr><tr><td><b>l und l</b> (lang)</td><td data-s="ll"></td><td data-n="ll">0</td></tr></table></div></div><p id="t2-zahl" style="margin:12px 0 10px;font-size:21px"></p><div class="t2-tun" style="margin:0"><button type="button" class="knopf voll" id="t2-ab" disabled>Ergebnis in die Klassentabelle</button><button type="button" class="knopf" id="t2-qrauf">Handy-Münzwurf (QR)</button></div><p class="pr-nachweis ge-fest">Foto: Howard Young, CC BY 2.0, <a href="https://www.flickr.com/photos/howardoyoung/4272305744" rel="noopener">Flickr</a>, Ausschnitt · Foto: Howard Young, CC BY 2.0, <a href="https://www.flickr.com/photos/howardoyoung/4342904161" rel="noopener">Flickr</a>, Ausschnitt</p><div class="t2-qr" id="t2-qr" hidden><h3 style="margin:0 0 6px;font-size:26px">Münzwurf auf dem Handy</h3><div class="pr-qr-block"><div class="pr-qr" data-qr="https://phenox95.github.io/lernportal/uebungen/b10-genetik-hundezuchtverein-muenzwurf/" role="img" aria-label="QR-Code: Münzwurf öffnen"></div><a href="https://phenox95.github.io/lernportal/uebungen/b10-genetik-hundezuchtverein-muenzwurf/" target="_blank" rel="noopener">Münzwurf öffnen</a></div><p style="font-size:20px">Scanne den Code mit der Kamera. Es wird nichts gespeichert oder gesendet.</p><button type="button" class="knopf" id="t2-qrzu">Schließen</button></div></section>
+<section class="pr-folie ge-dicht" aria-label="Klassenergebnis"><p class="pr-phase"><span>Auswertung</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">alle</span></p><h2>Klassenergebnis: Welpen mit langem Fell</h2><div class="ge-zwei" style="grid-template-columns:360px minmax(0,1fr)"><div><div class="t2-paare"><label>Paar 1<input type="number" min="0" max="20" inputmode="numeric" aria-label="Paar 1, Welpen mit langem Fell"></label><label>Paar 2<input type="number" min="0" max="20" inputmode="numeric" aria-label="Paar 2, Welpen mit langem Fell"></label><label>Paar 3<input type="number" min="0" max="20" inputmode="numeric" aria-label="Paar 3, Welpen mit langem Fell"></label><label>Paar 4<input type="number" min="0" max="20" inputmode="numeric" aria-label="Paar 4, Welpen mit langem Fell"></label><label>Paar 5<input type="number" min="0" max="20" inputmode="numeric" aria-label="Paar 5, Welpen mit langem Fell"></label><label>Paar 6<input type="number" min="0" max="20" inputmode="numeric" aria-label="Paar 6, Welpen mit langem Fell"></label><label>Paar 7<input type="number" min="0" max="20" inputmode="numeric" aria-label="Paar 7, Welpen mit langem Fell"></label><label>Paar 8<input type="number" min="0" max="20" inputmode="numeric" aria-label="Paar 8, Welpen mit langem Fell"></label><label>Paar 9<input type="number" min="0" max="20" inputmode="numeric" aria-label="Paar 9, Welpen mit langem Fell"></label><label>Paar 10<input type="number" min="0" max="20" inputmode="numeric" aria-label="Paar 10, Welpen mit langem Fell"></label><label>Paar 11<input type="number" min="0" max="20" inputmode="numeric" aria-label="Paar 11, Welpen mit langem Fell"></label><label>Paar 12<input type="number" min="0" max="20" inputmode="numeric" aria-label="Paar 12, Welpen mit langem Fell"></label><label>Paar 13<input type="number" min="0" max="20" inputmode="numeric" aria-label="Paar 13, Welpen mit langem Fell"></label><label>Paar 14<input type="number" min="0" max="20" inputmode="numeric" aria-label="Paar 14, Welpen mit langem Fell"></label></div><div class="ub-knoepfe"><button type="button" class="knopf" id="t2-bsp">Beispielklasse</button><button type="button" class="knopf" id="t2-weg">Leeren</button></div></div><div><div id="t2-saeulen"><svg class="t2-bild" viewBox="0 0 700 300" role="img" aria-label="Säulendiagramm: Welpen mit langem Fell je Paar"><path d="M40 266.0H690" style="stroke:#C9C8B8;stroke-width:1.5"/><text x="32" y="272.0" style="font-size:17px;text-anchor:end;fill:#16181A">0</text><path d="M40 225.7H690" style="stroke:#C9C8B8;stroke-width:1.5"/><text x="32" y="231.7" style="font-size:17px;text-anchor:end;fill:#16181A">2</text><path d="M40 185.3H690" style="stroke:#C9C8B8;stroke-width:1.5"/><text x="32" y="191.3" style="font-size:17px;text-anchor:end;fill:#16181A">4</text><path d="M40 145.0H690" style="stroke:#C9C8B8;stroke-width:1.5"/><text x="32" y="151.0" style="font-size:17px;text-anchor:end;fill:#16181A">6</text><path d="M40 104.7H690" style="stroke:#C9C8B8;stroke-width:1.5"/><text x="32" y="110.7" style="font-size:17px;text-anchor:end;fill:#16181A">8</text><path d="M40 64.3H690" style="stroke:#C9C8B8;stroke-width:1.5"/><text x="32" y="70.3" style="font-size:17px;text-anchor:end;fill:#16181A">10</text><path d="M40 24.0H690" style="stroke:#C9C8B8;stroke-width:1.5"/><text x="32" y="30.0" style="font-size:17px;text-anchor:end;fill:#16181A">12</text><g><rect x="50" y="266" width="32" height="0" style="fill:#1D5C2E"/><text x="66" y="288" style="font-size:16px;text-anchor:middle;fill:#4C524D">1</text><text class="w" x="66" y="0" style="font-size:17px;font-weight:700;text-anchor:middle;fill:#16181A"></text></g><g><rect x="96" y="266" width="32" height="0" style="fill:#1D5C2E"/><text x="112" y="288" style="font-size:16px;text-anchor:middle;fill:#4C524D">2</text><text class="w" x="112" y="0" style="font-size:17px;font-weight:700;text-anchor:middle;fill:#16181A"></text></g><g><rect x="142" y="266" width="32" height="0" style="fill:#1D5C2E"/><text x="158" y="288" style="font-size:16px;text-anchor:middle;fill:#4C524D">3</text><text class="w" x="158" y="0" style="font-size:17px;font-weight:700;text-anchor:middle;fill:#16181A"></text></g><g><rect x="188" y="266" width="32" height="0" style="fill:#1D5C2E"/><text x="204" y="288" style="font-size:16px;text-anchor:middle;fill:#4C524D">4</text><text class="w" x="204" y="0" style="font-size:17px;font-weight:700;text-anchor:middle;fill:#16181A"></text></g><g><rect x="234" y="266" width="32" height="0" style="fill:#1D5C2E"/><text x="250" y="288" style="font-size:16px;text-anchor:middle;fill:#4C524D">5</text><text class="w" x="250" y="0" style="font-size:17px;font-weight:700;text-anchor:middle;fill:#16181A"></text></g><g><rect x="280" y="266" width="32" height="0" style="fill:#1D5C2E"/><text x="296" y="288" style="font-size:16px;text-anchor:middle;fill:#4C524D">6</text><text class="w" x="296" y="0" style="font-size:17px;font-weight:700;text-anchor:middle;fill:#16181A"></text></g><g><rect x="326" y="266" width="32" height="0" style="fill:#1D5C2E"/><text x="342" y="288" style="font-size:16px;text-anchor:middle;fill:#4C524D">7</text><text class="w" x="342" y="0" style="font-size:17px;font-weight:700;text-anchor:middle;fill:#16181A"></text></g><g><rect x="372" y="266" width="32" height="0" style="fill:#1D5C2E"/><text x="388" y="288" style="font-size:16px;text-anchor:middle;fill:#4C524D">8</text><text class="w" x="388" y="0" style="font-size:17px;font-weight:700;text-anchor:middle;fill:#16181A"></text></g><g><rect x="418" y="266" width="32" height="0" style="fill:#1D5C2E"/><text x="434" y="288" style="font-size:16px;text-anchor:middle;fill:#4C524D">9</text><text class="w" x="434" y="0" style="font-size:17px;font-weight:700;text-anchor:middle;fill:#16181A"></text></g><g><rect x="464" y="266" width="32" height="0" style="fill:#1D5C2E"/><text x="480" y="288" style="font-size:16px;text-anchor:middle;fill:#4C524D">10</text><text class="w" x="480" y="0" style="font-size:17px;font-weight:700;text-anchor:middle;fill:#16181A"></text></g><g><rect x="510" y="266" width="32" height="0" style="fill:#1D5C2E"/><text x="526" y="288" style="font-size:16px;text-anchor:middle;fill:#4C524D">11</text><text class="w" x="526" y="0" style="font-size:17px;font-weight:700;text-anchor:middle;fill:#16181A"></text></g><g><rect x="556" y="266" width="32" height="0" style="fill:#1D5C2E"/><text x="572" y="288" style="font-size:16px;text-anchor:middle;fill:#4C524D">12</text><text class="w" x="572" y="0" style="font-size:17px;font-weight:700;text-anchor:middle;fill:#16181A"></text></g><g><rect x="602" y="266" width="32" height="0" style="fill:#1D5C2E"/><text x="618" y="288" style="font-size:16px;text-anchor:middle;fill:#4C524D">13</text><text class="w" x="618" y="0" style="font-size:17px;font-weight:700;text-anchor:middle;fill:#16181A"></text></g><g><rect x="648" y="266" width="32" height="0" style="fill:#1D5C2E"/><text x="664" y="288" style="font-size:16px;text-anchor:middle;fill:#4C524D">14</text><text class="w" x="664" y="0" style="font-size:17px;font-weight:700;text-anchor:middle;fill:#16181A"></text></g><path d="M40 165.2H690" style="stroke:#C4561A;stroke-width:4;stroke-dasharray:12 8"/><text x="688" y="18" style="font-size:17px;font-weight:700;text-anchor:end;fill:#A84310">gestrichelt: Erwartung 5</text></svg></div><div class="t2-werte"><p><b id="t2-s">0</b><span id="t2-sn">Summe</span></p><p><b id="t2-a">–</b>Anteil</p><p><b id="t2-str">–</b>Streuung</p></div></div></div><div style="height:14px"></div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Vergleiche</b> deine Vorhersage mit deinem Ergebnis und dein Ergebnis mit der Klassensumme (Modell: ≈ 25 %, ≈ 5 von 20).<span class="pr-niveau">●●○ F</span></span></p><p id="t2-vergleich" role="status" style="margin:0 0 0 40px;font-size:20px"></p></section>
+<section class="pr-folie ge-dicht" aria-label="Mendel"><p class="pr-phase"><span>Auswertung, Mendel</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle</span></p><h2>Mendel hat gezählt</h2><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 540px"><div><h3 style="margin:0 0 10px;font-size:26px">Gregor Mendel, Mönch in Brünn, um 1860</h3><ul class="ge-text" style="margin:0;padding:16px 22px 16px 42px;font-size:22px"><li style="margin-bottom:10px">Damals dachte man: Die Merkmale der Eltern mischen sich.</li><li style="margin-bottom:10px">Mendel kreuzte Erbsen und zählte Tausende Pflanzen.</li><li style="margin-bottom:10px">Erste Generation: alle Erbsen rund. Zweite Generation: auch runzlige.</li><li style="margin-bottom:10px">Seine Erklärung: Jede Pflanze hat zwei Anlagen und gibt eine zufällig weiter. <b>Das ist euer Münzmodell.</b></li></ul></div><div><img style="width:100%;height:210px;object-fit:cover" src="../../bilder/erbsen.webp" width="1024" height="683" alt="Offene Schoten mit runden, grünen Erbsen" loading="lazy" decoding="async"><p class="t2-gross" style="margin-top:14px">5474 : 1850</p><p style="margin:2px 0 0;font-size:20px">runde : runzlige Erbsen (zweite Generation)</p><div class="t2-balken" data-lese-fest><span>rund</span><span>runzlig</span></div><p style="margin:0;font-size:26px"><b>1850 von 7324 ≈ 25 %</b></p><p class="pr-nachweis ge-fest">Foto: A Thomas McPunk, CC BY 2.0, <a href="https://www.flickr.com/photos/126763824@N06/18674529740" rel="noopener">Flickr</a></p></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Stichprobe"><p class="pr-phase"><span>Auswertung, Stichprobe</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle</span></p><h2>Wie viel sagt eine Stichprobe?</h2><div class="ub-knoepfe" style="margin-top:0"><button type="button" class="knopf" data-stich="20">20 Welpen</button><button type="button" class="knopf" data-stich="100">100</button><button type="button" class="knopf" data-stich="1000">1000</button><button type="button" class="knopf" data-stich="7324">7324 (Mendel)</button><button type="button" class="knopf" data-stich="10000">10 000</button></div><svg class="t2-bild" viewBox="0 0 1130 330" role="img" aria-label="Liniendiagramm: Anteil der langhaarigen Welpen bei wachsender Zahl von Welpen"><path d="M66 296.0H1120" style="stroke:#C9C8B8;stroke-width:1.5"/><text x="58" y="302.0" style="font-size:17px;text-anchor:end;fill:#16181A">0 %</text><path d="M66 239.6H1120" style="stroke:#C9C8B8;stroke-width:1.5"/><text x="58" y="245.6" style="font-size:17px;text-anchor:end;fill:#16181A">10 %</text><path d="M66 183.2H1120" style="stroke:#C9C8B8;stroke-width:1.5"/><text x="58" y="189.2" style="font-size:17px;text-anchor:end;fill:#16181A">20 %</text><path d="M66 155.0H1120" style="stroke:#C9C8B8;stroke-width:1.5"/><text x="58" y="161.0" style="font-size:17px;text-anchor:end;fill:#16181A">25 %</text><path d="M66 126.8H1120" style="stroke:#C9C8B8;stroke-width:1.5"/><text x="58" y="132.8" style="font-size:17px;text-anchor:end;fill:#16181A">30 %</text><path d="M66 70.4H1120" style="stroke:#C9C8B8;stroke-width:1.5"/><text x="58" y="76.4" style="font-size:17px;text-anchor:end;fill:#16181A">40 %</text><path d="M66 14.0H1120" style="stroke:#C9C8B8;stroke-width:1.5"/><text x="58" y="20.0" style="font-size:17px;text-anchor:end;fill:#16181A">50 %</text><path d="M66 155H1120" style="stroke:#C4561A;stroke-width:4;stroke-dasharray:14 9"/><path id="t2-linie" style="fill:none;stroke:#1D5C2E;stroke-width:4;stroke-linejoin:round"/><text x="66" y="322" style="font-size:17px;fill:#16181A">1</text><text id="t2-ende" x="1120" y="322" style="font-size:17px;text-anchor:end;fill:#16181A"></text></svg><p id="t2-stichtext" role="status" style="margin:8px 0 14px;font-size:21px">Gestrichelte Linie: 25 %, der Erwartungswert des Modells.</p><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Vergleiche</b> den Anteil bei Mendel mit eurer Klassensumme. Wer liegt näher an 25 %?<span class="pr-niveau">●●○ F</span></span></p><p id="t2-mendel" style="margin:0 0 0 40px;font-size:20px"></p></section>
+<section class="pr-folie ge-dicht" aria-label="Modell beurteilen"><p class="pr-phase"><span>Sicherung, Logbuch</span><button type="button" class="pr-zeit" data-min="8" aria-label="8 Minuten. Antippen startet die Uhr.">8 Min.</button><span class="pr-form">allein</span></p><h2>Beurteilt das Modell</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Beurteile</b>, wo das Münzmodell von einem echten Wurf abweicht. <b>Nenne</b> mindestens zwei Gründe.<span class="pr-niveau">●●● F–G</span></span></p><div class="t2-zwei"><div><h3>Zufall</h3><p class="t2-name" style="color:var(--color-ink)">Warum weichen einzelne Paare von eurer Vorhersage ab?</p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Zufall" data-platzhalter="" style="min-height:92px"></div><details class="pr-loesung ub-kurz"><summary>Hilfe</summary><p>Vergleiche kleinstes und größtes Ergebnis mit 5.</p></details></div><div><h3>Zahlen</h3><p class="t2-name" style="color:var(--color-ink)">Wie sicher ist ein Ergebnis aus nur 20 Würfen?</p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Zahlen" data-platzhalter="" style="min-height:92px"></div><details class="pr-loesung ub-kurz"><summary>Hilfe</summary><p>Vergleiche 20 Welpen mit 1000 Welpen (Folie Stichprobe).</p></details></div></div><p class="pr-auftrag"><span class="pr-nr">E</span><span><b>Erweiterung:</b> <b>Nenne</b>, was das Münzmodell weglässt, das bei echten Hunden eine Rolle spielt. <b>Entwickle</b> eine Verbesserung des Modells und <b>beurteile</b>, ob sie sich lohnt.<span class="pr-niveau">●●● G–H</span></span></p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Erweiterung" data-platzhalter="" style="min-height:56px"></div><p class="pr-tipp">Im Logbuch gibt es ein Feld für Zufall und kleine Zahlen. Der Merksatz folgt am Stundenende.</p></section>
+<section class="pr-folie ge-dicht" aria-label="Transfer"><p class="pr-phase"><span>Transfer</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein</span></p><h2>Welche Hypothese stützt das Ergebnis?</h2><div class="t2-folge"><button type="button" aria-pressed="false"><b>H1</b>Die Anlage für langes Fell ist verloren.</button><button type="button" aria-pressed="false"><b>H2</b>Die Anlage ist da, aber man sieht sie nicht.</button></div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Entscheide</b>, welche Hypothese das Ergebnis der Klasse stützt, und <b>begründe</b> in einem Satz.<span class="pr-niveau">●●○ F</span></span></p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Begründung" data-platzhalter="Das Ergebnis stützt H …, weil …" style="min-height:60px"></div><details class="pr-loesung ub-kurz"><summary>An den Zahlen prüfen</summary><p id="t2-pruef"></p></details><div style="height:14px"></div><p class="pr-auftrag"><span class="pr-nr">E</span><span><b>Begründe</b>, warum das Münzmodell allein H2 nicht beweist. <b>Prüfe</b> mit der Merkkarte (Logbuch Seite 1): Was folgt daraus? Was folgt daraus nicht? Welche andere Erklärung bleibt?<span class="pr-niveau">●●● G–H</span></span></p></section>
+<section class="pr-folie ge-dicht" aria-label="Merksatz"><p class="pr-phase"><span>Merksatz, Reflexion</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle, Logbuch Seite 5</span></p><h2>Im Zuchtlabor erzeugt ihr selbst Daten</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Schreibe</b> den Merksatz zuerst selbst. <b>Vergleicht</b> danach und <b>ergänzt</b>.<span class="pr-niveau">●●○ F</span></span></p><div class="t2-zwei"><div><p class="t2-name">Merksatz</p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Merksatz" data-platzhalter="" style="min-height:84px"></div></div><div><p class="t2-name">Ergänzt nach dem Vergleich</p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Ergänzt nach dem Vergleich" data-platzhalter="" style="min-height:84px"></div></div></div><p style="margin:0 0 8px;font-size:22px"><b>Blitzlicht</b> (bei Zeitnot nur eine Frage)</p><div class="t2-zwei"><div><p class="t2-name">Was ist euch heute klarer geworden?</p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Was ist euch heute klarer geworden?" data-platzhalter="" style="min-height:60px"></div></div><div><p class="t2-name">Was ist noch offen?</p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Was ist noch offen?" data-platzhalter="" style="min-height:60px"></div></div></div><p class="ge-text" style="margin:0"><b>Ausblick:</b> Passen eure Daten aus dem Zuchtlabor zu unserer Klassensumme? Im Zuchtbuch (Teil 2) stehen 40 Welpen aus solchen Verpaarungen. Das klärt Teil 3 im Spiel.</p><p class="pr-tipp">Spielstand-Code im Logbuch Seite 3 (Feld T1) notiert? Abgabe in der Spielstunde. Hausaufgabe: keine.</p></section>
 </div>
-<div class="hz-row" style="margin-top:16px"><button class="b" id="hzStGo">20 Sekunden Stille</button><span class="hz-big" id="hzSt" style="color:var(--y);font-size:72px">20</span><button class="b sec" id="hzCap">Bildunterschriften zeigen</button><span style="flex:1"></span><span class="hz-moderation" style="color:#fff">Was fällt euch auf?</span></div>
-<p class="tip" style="color:#cfe;padding-left:84px">Beide Fotos sind KI-Bilder.</p>
-</section>
-
-<!-- 3 FRAGENENTWICKLUNG -->
-<section class="slide hz-f" data-min="3">
-<p class="phase" data-ph="im">Einstieg · Fragenentwicklung</p>
-<h1 class="k">Welche Frage stellt sich euch?</h1>
-<span class="badge">3 Min. · Plenum</span>
-<div data-fragenfeld></div>
-<span class="hz-l" style="margin-top:4px">Das fällt uns auf (Logbuch Seite 4, Abschnitt „Impuls und Frage“)</span><div class="hz-k" contenteditable="true" aria-label="Das fällt uns auf" style="min-height:44px"></div>
-</section>
-
-<!-- 4 HYPOTHESEN -->
-<section class="slide" data-min="6">
-<p class="phase" data-ph="er">Erarbeitung 1 · Hypothesen</p>
-<h1 class="k">Hypothesen formulieren</h1>
-<span class="badge">6 Min. · Paare</span>
-<p class="task"><span class="snr">1</span><span><b>Formuliere</b> in Paaren zwei Hypothesen (H1, H2) zu eurer Frage. <b>Gib</b> je eine Vorhersage an: Was passiert, wenn man zwei Welpen aus M2 (Zuchtbuch) verpaart?</span><i class="lvl">F</i></p>
-<div class="grid2">
-<div class="hz-card"><h2><span class="hz-circ">H1</span>Hypothese 1</h2><span class="hz-l" style="margin-top:2px">Hypothese</span><div class="hz-k" contenteditable="true" aria-label="Hypothese 1"></div><span class="hz-l">Vorhersage</span><div class="hz-k" contenteditable="true" aria-label="Vorhersage 1"></div></div>
-<div class="hz-card"><h2><span class="hz-circ o">H2</span>Hypothese 2</h2><span class="hz-l">Hypothese</span><div class="hz-k" contenteditable="true" aria-label="Hypothese 2"></div><span class="hz-l">Vorhersage</span><div class="hz-k" contenteditable="true" aria-label="Vorhersage 2"></div></div>
-</div>
-<div class="hz-row" style="margin-top:8px"><button class="b" data-hilfe>Hilfe Stufe 1 zeigen</button><button class="b lz" data-zeige>Abgleich zeigen</button></div>
-<p class="tip" style="font-size:18px;margin:6px 0 0 80px">Hypothese = prüfbare Vermutung: „Wenn …, dann …“ · Erweiterung: dritte Hypothese, die ein Ergebnis ausschließt.</p>
-<div class="hz-h hz-over" data-stufen><span data-s>Wohin schauen: Auf das Foto. Beide Elterntiere kurzhaarig, ein Welpe langhaarig.</span><span data-s>Wie vorgehen: Überlege zwei Erklärungen. Bei der ersten fehlt die Anlage, bei der zweiten ist sie da, aber man sieht sie nicht.</span><span data-s>Teilergebnis: H1: Die Anlage für langes Fell ist ______. Dann haben alle Welpen ______ Fell.</span></div>
-<div class="lsg-box hz-st hz-over"><b>H1:</b> Die Anlage für langes Fell ist verloren. → Alle Welpen haben kurzes Fell. · <b>H2:</b> Die Anlage ist da, aber man sieht sie nicht. → Langhaarige Welpen können auftreten.</div>
-</section>
-
-<!-- 5 MODELL -->
-<section class="slide" data-min="2">
-<p class="phase" data-ph="er">Modell M4</p>
-<h1 class="k">Das Modell: Münzen statt Hunde</h1>
-<span class="badge">2 Min. · Plenum</span>
-<div class="split eq2">
-<div>
-<p class="task"><span class="snr">1</span><span>Jeder Welpe bekommt von jedem Elterntier eine Anlage.</span></p>
-<p class="task"><span class="snr">2</span><span>Jedes Elterntier hat zwei Anlagen und gibt davon eine weiter, zufällig.</span></p>
-<p class="task"><span class="snr">3</span><span>Anlage <b>K</b> = kurzes Fell, Anlage <b>l</b> = langes Fell.</span></p>
-<p class="task"><span class="snr">4</span><span>Langes Fell zeigt ein Welpe nur, wenn er <b>zweimal l</b> hat.</span></p>
-<p class="tip">Ein Modell ist eine vereinfachte Nachbildung, die man testen kann.</p>
-</div>
-<div class="hz-card" style="background:var(--dk);border-color:var(--dk);color:#fff;text-align:center">
-<h2 style="color:#fff">Zwei Münzen = ein Welpe</h2>
-<p style="margin:0">Kopf = K · Zahl = l</p>
-<div class="hz-row" style="justify-content:center;margin:12px 0"><div class="hz-coin" id="hzC1">?</div><div class="hz-coin" id="hzC2">?</div></div>
-<div class="hz-row" style="justify-content:center"><button class="b" style="background:var(--y);color:var(--ink)" id="hzThrow">Werfen</button><label style="font-size:18px"><input type="checkbox" id="hzDice"> Würfel (1–3 = K, 4–6 = l)</label></div>
-<p style="margin:10px 0 0;min-height:1.6em;font-size:24px" id="hzRes">&nbsp;</p>
-</div>
-</div>
-<div class="hz-row" style="margin-top:14px;justify-content:center" id="hzOuts">
-<div class="hz-o" data-o="KK">K K<small>kurzhaarig</small></div><div class="hz-o" data-o="Kl">K l<small>kurzhaarig</small></div><div class="hz-o" data-o="lK">l K<small>kurzhaarig</small></div><div class="hz-o lang" data-o="ll">l l<small><b>langhaarig</b></small></div>
-</div>
-</section>
-
-<!-- 6 MÜNZWURF -->
-<section class="slide" data-min="8">
-<p class="phase" data-ph="er">Erarbeitung 2 · Münzwurf</p>
-<h1 class="k">Münzwurf: 20 Welpen</h1>
-<span class="badge">8 Min. · Paare</span>
-<p class="task" style="font-size:22px;margin-bottom:8px"><span class="snr">1</span><span><b>Leite</b> aus M4 <b>ab</b>, wie viele von 20 Welpen langes Fell haben, und schreibe die Zahl auf, bevor ihr werft. <b>Wirf</b> dann beide Münzen 20-mal. <b>Trage</b> euer Ergebnis an der Tafel ein.</span><i class="lvl">F</i></p>
-<div class="hz-row" style="margin-bottom:10px"><label for="hzPred" style="font-weight:700;font-size:22px">Meine Vorhersage (0 bis 20):</label><input class="hz-in" id="hzPred" type="number" min="0" max="20"><button class="b" id="hzOne" disabled>Ein Welpe werfen</button><button class="b sec" id="hzAll" disabled>Alle 20</button><button class="b sec" id="hzReset">Neu beginnen</button><span id="hzHint" class="sr" hidden></span></div>
-<div class="hz-row" style="align-items:flex-start;gap:20px">
-<div style="flex:1.7;min-width:0"><div class="hz-tally" id="hzTally"></div></div>
-<div style="flex:1;min-width:0"><table class="hz-strich" id="hzStrich"><tr><th>Münzen</th><th>Strichliste</th><th>Anzahl</th></tr>
-<tr><td>K und K</td><td data-s="KK"></td><td data-n="KK">0</td></tr>
-<tr><td>K und l</td><td data-s="Kl"></td><td data-n="Kl">0</td></tr>
-<tr><td>l und K</td><td data-s="lK"></td><td data-n="lK">0</td></tr>
-<tr><td><b>l und l</b> (lang)</td><td data-s="ll"></td><td data-n="ll"><b>0</b></td></tr></table></div>
-</div>
-<p class="hz-st" style="font-size:22px;margin:10px 0 0"><b id="hzN">0</b> geworfen · <b id="hzL">0</b> mit langem Fell · Anteil <b id="hzP">–</b> · Abstand zur Vorhersage <b id="hzD">–</b></p>
-<div style="margin-top:8px"><button class="b" id="hzSend" disabled style="margin-left:90px">Ergebnis in die Klassentabelle</button> <button class="b sec" id="hzQrBtn" type="button">Handy-Münzwurf (QR)</button> <span class="tip">Logbuch Seite 5, Abschnitt „Münzwurf“</span></div>
-<div class="hz-qr" id="hzQr" hidden><div id="hzQrCode" aria-label="QR-Code zum Münzwurf auf dem Handy"></div><div><b style="font-size:24px">Münzwurf auf dem Handy</b><p style="margin:6px 0;font-size:20px">Scanne den Code mit der Kamera. Es wird nichts gespeichert oder gesendet.</p><p id="hzQrUrl" style="margin:0 0 10px;font-size:17px;word-break:break-all;color:var(--grey)"></p><button class="b sec" id="hzQrZu" type="button">Schließen</button></div></div>
-</section>
-
-<!-- 7 KLASSENERGEBNIS -->
-<section class="slide hz-r" data-min="4">
-<p class="phase" data-ph="er">Auswertung</p>
-<h1 class="k">Klassenergebnis: Welpen mit langem Fell</h1>
-<span class="badge">4 Min. · Plenum</span>
-<div class="split" style="grid-template-columns:1fr 1.25fr;gap:28px">
-<div>
-<div class="hz-tab" id="hzCtab"></div>
-<div class="hz-row" style="margin-top:8px"><button class="b sec" id="hzSim">Beispielklasse</button><button class="b sec" id="hzClr">Leeren</button></div>
-</div>
-<div>
-<canvas class="hz-cv" id="hzChart" height="200" style="height:200px"></canvas>
-<div class="grid3" style="margin-top:10px;gap:12px"><div class="hz-st"><div class="hz-kz" id="hzS">0</div><span id="hzSN">Summe</span></div><div class="hz-st"><div class="hz-kz" id="hzCP">–</div>Anteil</div><div class="hz-st"><div class="hz-kz" id="hzMM">–</div>Streuung</div></div>
-</div>
-</div>
-<p class="task" style="font-size:21px;margin:8px 0 0;padding-left:0"><span class="snr">1</span><span><b>Vergleiche</b> deine Vorhersage mit deinem Ergebnis und dein Ergebnis mit der Klassensumme (Modell: ≈ 25 %, ≈ 5 von 20).</span></p>
-<p class="fb" id="hzCmp" style="font-size:19px;margin:2px 0 0;padding-left:44px"></p>
-</section>
-
-<!-- 8 MENDEL -->
-<section class="slide hz-r" data-min="2">
-<p class="phase" data-ph="er">Auswertung · Mendel</p>
-<h1 class="k">Mendel hat gezählt</h1>
-<span class="badge">2 Min. · Plenum</span>
-<div class="split eq2">
-<div class="hz-card" style="background:var(--mint);border-color:var(--mint)"><h2>Gregor Mendel, Mönch in Brünn, um 1860</h2>
-<p class="task" style="font-size:22px;margin:0 0 8px;grid-template-columns:24px 1fr"><span class="snr">•</span><span>Damals dachte man: Die Merkmale der Eltern mischen sich.</span></p>
-<p class="task" style="font-size:22px;margin:0 0 8px;grid-template-columns:24px 1fr"><span class="snr">•</span><span>Mendel kreuzte Erbsen und zählte Tausende Pflanzen.</span></p>
-<p class="task" style="font-size:22px;margin:0 0 8px;grid-template-columns:24px 1fr"><span class="snr">•</span><span>Erste Generation: alle Erbsen rund. Zweite Generation: auch runzlige.</span></p>
-<p class="task" style="font-size:22px;margin:0;grid-template-columns:24px 1fr"><span class="snr">•</span><span>Seine Erklärung: Jede Pflanze hat zwei Anlagen und gibt eine zufällig weiter. <b>Das ist euer Münzmodell.</b></span></p></div>
-<div class="hz-card" style="background:var(--dk);border-color:var(--dk);color:#fff;text-align:center"><div class="hz-big" style="color:#fff;font-size:64px;min-width:0">5474 : 1850</div><div style="font-size:22px">runde : runzlige Erbsen (zweite Generation)</div>
-<div style="display:flex;height:50px;border:3px solid #fff;border-radius:8px;overflow:hidden;margin:16px 0 8px;color:var(--ink)"><div style="flex:5474;background:#fff;display:grid;place-items:center;font-weight:700;font-size:22px">rund</div><div style="flex:1850;background:repeating-linear-gradient(135deg,#fff 0 7px,rgba(var(--fach-rgb),.45) 7px 9px);display:grid;place-items:center;font-weight:700;font-size:20px;border-left:3px solid var(--ink)"><span style="background:#fff;padding:0 6px;border-radius:6px">runzlig</span></div></div>
-<b style="font-size:28px">1850 von 7324 ≈ 25 %</b></div>
-</div>
-</section>
-
-<!-- 9 STICHPROBE -->
-<section class="slide hz-r" data-min="2">
-<p class="phase" data-ph="er">Auswertung · Stichprobe</p>
-<h1 class="k">Wie viel sagt eine Stichprobe?</h1>
-<span class="badge">2 Min. · Plenum</span>
-<div class="hz-row" id="hzBigN" style="margin-bottom:10px"><button class="b" data-n="20">20 Welpen</button><button class="b" data-n="100">100</button><button class="b" data-n="1000">1000</button><button class="b" data-n="7324">7324 (Mendel)</button><button class="b" data-n="10000">10 000</button></div>
-<canvas class="hz-cv" id="hzLC" height="230" style="height:230px"></canvas>
-<p class="shilfe" id="hzLT" style="margin:8px 0 0 0;font-size:20px;padding:8px 14px">Gestrichelte Linie: 25 %, der Erwartungswert des Modells.</p>
-<p class="task" style="font-size:21px;margin:8px 0 0"><span class="snr">1</span><span><b>Vergleiche</b> den Anteil bei Mendel mit eurer Klassensumme. Wer liegt näher an 25 %? <span id="hzM" style="font-weight:700"></span></span></p>
-</section>
-
-<!-- 10 BEURTEILEN -->
-<section class="slide" data-min="8">
-<p class="phase" data-ph="si">Sicherung · Logbuch</p>
-<h1 class="k">Beurteilt das Modell</h1>
-<span class="badge">8 Min. · allein</span>
-<p class="task"><span class="snr">1</span><span><b>Beurteile</b>, wo das Münzmodell von einem echten Wurf abweicht. <b>Nenne</b> mindestens zwei Gründe.</span><i class="lvl">F–G</i></p>
-<div class="grid2">
-<div class="hz-card"><h2>Zufall</h2>Warum weichen einzelne Paare von eurer Vorhersage ab?<div class="hz-k" contenteditable="true" style="margin-top:8px;min-height:80px" aria-label="Zufall"></div><p class="tip" style="margin-top:6px">Hilfe: Vergleiche kleinstes und größtes Ergebnis mit 5.</p></div>
-<div class="hz-card"><h2>Zahlen</h2>Wie sicher ist ein Ergebnis aus nur 20 Würfen?<div class="hz-k" contenteditable="true" style="margin-top:8px;min-height:80px" aria-label="Zahlen"></div><p class="tip" style="margin-top:6px">Hilfe: Vergleiche 20 Welpen mit 1000 Welpen (Folie Stichprobe).</p></div>
-</div>
-<p class="task" style="margin-top:12px;font-size:22px"><span class="snr">E</span><span><b>Erweiterung:</b> <b>Nenne</b>, was das Münzmodell weglässt, das bei echten Hunden eine Rolle spielt. <b>Entwickle</b> eine Verbesserung des Modells und <b>beurteile</b>, ob sie sich lohnt.</span><i class="lvl">G–H</i></p>
-<div class="hz-k" contenteditable="true" aria-label="Erweiterung" style="min-height:50px"></div>
-<p class="tip" style="padding-left:84px;margin-top:4px;font-size:16px">Im Logbuch gibt es ein Feld für Zufall und kleine Zahlen. Der Merksatz folgt am Stundenende.</p>
-</section>
-
-<!-- 11 TRANSFER -->
-<section class="slide" data-min="3">
-<p class="phase" data-ph="si">Transfer</p>
-<h1 class="k">Welche Hypothese stützt das Ergebnis?</h1>
-<span class="badge">3 Min. · allein</span>
-<div class="grid2" style="margin-bottom:12px">
-<button class="hz-ch" data-h="H1" aria-pressed="false"><span class="hz-circ">H1</span>Die Anlage für langes Fell ist verloren.</button>
-<button class="hz-ch" data-h="H2" aria-pressed="false"><span class="hz-circ o">H2</span>Die Anlage ist da, aber man sieht sie nicht.</button>
-</div>
-<p class="task"><span class="snr">1</span><span><b>Entscheide</b>, welche Hypothese das Ergebnis der Klasse stützt, und <b>begründe</b> in einem Satz. Satzbaustein: Das Ergebnis stützt H …, weil …</span><i class="lvl">F</i></p>
-<div class="hz-k" contenteditable="true" aria-label="Begründung"></div>
-<div class="hz-st" style="margin-top:12px;font-size:22px"><b>Prüfe an den Zahlen:</b> <span id="hzT">Trage zuerst ein Klassenergebnis ein.</span></div>
-<p class="task" style="margin-top:10px;font-size:20px"><span class="snr">E</span><span><b>Begründe</b>, warum das Münzmodell allein H2 nicht beweist. <b>Prüfe</b> mit der Merkkarte (Logbuch Seite 1): Was folgt daraus? Was folgt daraus nicht? Welche andere Erklärung bleibt?</span><i class="lvl">G–H</i></p>
-</section>
-
-<!-- 12 REFLEXION -->
-<section class="slide dark" data-min="2">
-<p class="phase" data-ph="re">Merksatz · Reflexion · Ausblick</p>
-<h1 class="k">Im Zuchtlabor erzeugt ihr selbst Daten.</h1>
-<span class="badge">2 Min. · Plenum</span>
-<p class="lead" style="font-size:24px;margin-bottom:12px">Passen sie zu unserer Klassensumme? Im Zuchtbuch (Teil 2) stehen 40 Welpen aus solchen Verpaarungen. Das klärt Teil 3 im Spiel.</p>
-<div class="hz-card" style="background:#fff;color:var(--ink)"><b>Schreibe</b> den Merksatz zuerst selbst. Vergleicht danach im Plenum und ergänzt. <span class="tip" style="margin:0">Logbuch Seite 5, Abschnitt „Merksatz“</span>
-<div class="grid2" style="margin-top:4px"><div><span class="hz-l">Merksatz</span><div class="hz-k" contenteditable="true" aria-label="Merksatz" style="min-height:60px"></div></div><div><span class="hz-l">Ergänzt nach dem Vergleich</span><div class="hz-k" contenteditable="true" aria-label="Ergänzt nach dem Vergleich" style="min-height:60px"></div></div></div></div>
-<div class="hz-card" style="background:#fff;color:var(--ink);margin-top:12px"><b>Blitzlicht</b> (bei Zeitnot nur eine Frage): Was ist euch heute klarer geworden? Was ist noch offen?
-<div class="grid2" style="margin-top:4px"><div><div class="hz-k" contenteditable="true" aria-label="Klarer geworden" style="min-height:44px"></div></div><div><div class="hz-k" contenteditable="true" aria-label="Noch offen" style="min-height:44px"></div></div></div></div>
-<p class="tip" style="color:#cfe;padding-left:84px">Spielstand-Code im Logbuch Seite 3 (Feld T1) notiert? Abgabe in der Spielstunde. Hausaufgabe: keine.</p>
-</section>
-
-<div id="nummer"></div>
-<div id="nav"><i></i></div>
-<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
-</div>
-</div>
-
-<!-- Spielinhalte für die Belohnungsspiele (Memory, Quiz, Zuordnen, Wortsalat). Nur Inhalte dieser Stunde. -->
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../../../../">Zu Biologie</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../assets/garden/praes.js" defer></script>
 <script type="application/json" id="lp-spiel-daten">
 {
  "titel": "Hypothesen und Münzmodell",
@@ -281,81 +146,98 @@
  "spiele": ["memory", "quiz"]
 }
 </script>
+<script src="../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../assets/garden/praes-extra.js" defer></script>
 <script>
-(function(){
-"use strict";
-var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
-/* Hilfe in Stufen */
-$$("[data-hilfe]").forEach(function(b){var sec=b.closest(".slide"),box=$("[data-stufen]",sec),st=$$("[data-s]",box),n=0;
- st.forEach(function(s){s.style.display="none";s.style.marginBottom="4px"});
- b.onclick=function(){if(n<st.length){box.classList.add("on");st.forEach(function(s){s.style.display="none"});st[n].style.display="block";n++}b.textContent=n<st.length?"Hilfe Stufe "+(n+1)+" zeigen":"Alle Stufen offen";if(n>=st.length)b.disabled=true}});
-/* Impuls */
-var stT=null;$("#hzStGo").onclick=function(){if(stT)return;var s=20;$("#hzSt").textContent=s;stT=setInterval(function(){s--;$("#hzSt").textContent=s>0?s:"Los";if(s<=0){clearInterval(stT);stT=null}},1000)};
-$("#hzCap").onclick=function(){var c=$$(".cap"),hid=c[0].classList.contains("hid");c.forEach(function(x){x.classList.toggle("hid",!hid)});this.textContent=hid?"Bildunterschriften verbergen":"Bildunterschriften zeigen"};
-/* Modell */
-function die(){return 1+Math.floor(Math.random()*6)}
-function pup(dice){var a,b;if(dice){a=die()<=3?"K":"l";b=die()<=3?"K":"l"}else{a=Math.random()<.5?"K":"l";b=Math.random()<.5?"K":"l"}return{a:a,b:b,lang:a==="l"&&b==="l"}}
-$("#hzThrow").onclick=function(){var r=pup($("#hzDice").checked);
- [["#hzC1",r.a],["#hzC2",r.b]].forEach(function(p){var c=$(p[0]);c.classList.remove("fl");void c.offsetWidth;c.classList.add("fl");c.classList.toggle("l",p[1]==="l");setTimeout(function(){c.textContent=p[1]},275)});
- var key=r.a+r.b;$$("#hzOuts .hz-o").forEach(function(o){o.classList.toggle("hit",o.dataset.o===key)});
- $("#hzRes").innerHTML="<b>"+r.a+" "+r.b+"</b> → "+(r.lang?"<b>langhaarig</b>":"kurzhaarig")};
-/* Münzwurf */
-var W={n:0,l:0,arr:[]},tally=$("#hzTally");
-function build(){tally.innerHTML="";for(var i=0;i<20;i++){var d=document.createElement("div");d.className="hz-tc";d.innerHTML=(i+1)+"<i>–</i>";tally.appendChild(d)}}
-function strich(){["KK","Kl","lK","ll"].forEach(function(k){var c=W.arr.filter(function(x){return x===k}).length,s="";for(var i=1;i<=c;i++){s+="I";if(i%5===0)s+=" "}$('[data-s="'+k+'"]').textContent=s;$('[data-n="'+k+'"]').textContent=c})}
-function stats(){strich();$("#hzN").textContent=W.n;$("#hzL").textContent=W.l;$("#hzP").textContent=W.n?Math.round(W.l/W.n*100)+" %":"–";var p=parseInt($("#hzPred").value,10);$("#hzD").textContent=(W.n===20&&!isNaN(p))?Math.abs(W.l-p):"–";$("#hzSend").disabled=W.n<20}
-function enable(){var v=$("#hzPred").value,ok=v!==""&&+v>=0&&+v<=20;$("#hzOne").disabled=!ok||W.n>=20;$("#hzAll").disabled=!ok||W.n>=20;$("#hzHint").textContent=ok?(W.n>=20?"20 Welpen geworfen.":"Bereit."):"Erst Vorhersage eintragen (0 bis 20)."}
-function one(){if(W.n>=20)return;var r=pup($("#hzDice").checked),c=tally.children[W.n];c.classList.add("s");c.innerHTML=(W.n+1)+"<i>"+r.a+" "+r.b+"</i>"+(r.lang?"lang":"kurz");if(r.lang){c.classList.add("lang");W.l++}W.arr.push(r.a+r.b);W.n++;stats()}
-$("#hzPred").addEventListener("input",function(){enable();stats();cmp()});
-$("#hzOne").onclick=function(){one();enable()};$("#hzAll").onclick=function(){while(W.n<20)one();enable()};
-$("#hzReset").onclick=function(){W={n:0,l:0,arr:[]};build();stats();enable()};build();enable();
-/* Klassentabelle */
-var ct=$("#hzCtab"),cin=[];
-for(var i=0;i<14;i++){var r=document.createElement("div");r.innerHTML="<span>Paar "+(i+1)+"</span>";var inp=document.createElement("input");inp.type="number";inp.min=0;inp.max=20;inp.setAttribute("aria-label","Paar "+(i+1)+", Welpen mit langem Fell");inp.addEventListener("input",refresh);r.appendChild(inp);ct.appendChild(r);cin.push(inp)}
-function vals(){return cin.map(function(e){return e.value===""?null:Math.max(0,Math.min(20,parseInt(e.value,10)))}).filter(function(v){return v!==null&&!isNaN(v)})}
-function bin(n){var c=0;for(var i=0;i<n;i++)if(Math.random()<.5&&Math.random()<.5)c++;return c}
-$("#hzSend").onclick=function(){var k=cin.findIndex(function(e){return e.value===""});cin[k<0?0:k].value=W.l;refresh()};
-$("#hzSim").onclick=function(){cin.forEach(function(e){e.value=bin(20)});refresh()};
-$("#hzClr").onclick=function(){cin.forEach(function(e){e.value=""});refresh()};
-var gc="#0F6E56",oc="#E67E22";function farben(){gc=getComputedStyle(document.body).getPropertyValue("--g").trim()||gc}
-function cv(el){farben();var d=window.devicePixelRatio||1,w=el.clientWidth||600;if(!el.dataset.h)el.dataset.h=el.getAttribute("height");var h=parseInt(el.dataset.h,10);el.style.height=h+"px";el.width=Math.round(w*d);el.height=Math.round(h*d);var g=el.getContext("2d");g.setTransform(d,0,0,d,0,0);return{g:g,w:w,h:h}}
-function cmp(){var pred=parseInt($("#hzPred").value,10),t="";if(!isNaN(pred)&&W.n===20)t+="Deine Vorhersage: "+pred+" · dein Ergebnis: "+W.l+". ";var v=vals();if(v.length)t+="Klassenanteil: "+$("#hzCP").textContent+", Modell erwartet ≈ 25 %.";$("#hzCmp").textContent=t}
-function draw(){var v=vals(),n=v.length,s=v.reduce(function(a,b){return a+b},0);
- $("#hzS").textContent=s;$("#hzSN").textContent=n?"Summe von "+(n*20)+" Welpen":"Summe";$("#hzCP").textContent=n?(Math.round(s/(n*20)*1000)/10).toString().replace(".",",")+" %":"–";$("#hzMM").textContent=n?Math.min.apply(null,v)+"–"+Math.max.apply(null,v):"–";
- var o=cv($("#hzChart")),g=o.g,pl=34,pb=26,pt=14,pw=o.w-pl-10,ph=o.h-pb-pt,mx=12;if(o.w<50)return;
- g.font="15px Andika, sans-serif";g.strokeStyle="#C9D3CE";g.lineWidth=1;g.fillStyle="#1A2B24";
- for(var y=0;y<=mx;y+=2){var yy=pt+ph-ph*y/mx;g.beginPath();g.moveTo(pl,yy);g.lineTo(pl+pw,yy);g.stroke();g.fillText(y,6,yy+5)}
- var bw=pw/14*.7;for(var i=0;i<14;i++){var x=pl+pw/14*i+pw/14*.15;g.fillStyle="#5B6A63";g.fillText(i+1,x+bw/2-6,o.h-6);var val=cin[i].value===""?null:Math.min(20,+cin[i].value);if(val!==null){var bh=ph*Math.min(val,mx)/mx;g.fillStyle=gc;g.fillRect(x,pt+ph-bh,bw,bh);g.fillStyle="#1A2B24";g.fillText(val,x+bw/2-6,pt+ph-bh-4)}}
- var y5=pt+ph-ph*5/mx;g.strokeStyle=oc;g.lineWidth=3;g.setLineDash([8,5]);g.beginPath();g.moveTo(pl,y5);g.lineTo(pl+pw,y5);g.stroke();g.setLineDash([]);g.fillStyle=oc;g.font="bold 15px Andika, sans-serif";g.fillText("gestrichelt: Erwartung 5",pl+pw-215,pt+2);cmp()}
-function mendel(){var v=vals(),n=v.length,s=v.reduce(function(a,b){return a+b},0),m=1850/7324*100,f=function(x){return(Math.round(x*10)/10).toString().replace(".",",")};var t="Mendel: "+f(m)+" %, "+f(Math.abs(m-25))+" Prozentpunkte von 25 % entfernt.";if(n){var c=s/(n*20)*100;t+=" Eure Klasse: "+f(c)+" %, "+f(Math.abs(c-25))+" Prozentpunkte entfernt."}else t+=" Trage zuerst die Klassenergebnisse ein.";var e=$("#hzM");if(e)e.textContent=t}
-function refresh(){draw();upT();mendel()}
-/* Stichprobe */
-$$("#hzBigN [data-n]").forEach(function(b){b.onclick=function(){var N=+b.dataset.n,c=0,pts=[];for(var i=1;i<=N;i++){if(Math.random()<.5&&Math.random()<.5)c++;pts.push(c/i)}
- var o=cv($("#hzLC")),g=o.g,pl=52,pr=12,pt=12,pb=28,pw=o.w-pl-pr,ph=o.h-pt-pb;if(o.w<50)return;g.font="16px Andika, sans-serif";g.strokeStyle="#C9D3CE";g.lineWidth=1;g.fillStyle="#5B6A63";
- [0,.25,.5].forEach(function(f){var yy=pt+ph-ph*f/.5;g.beginPath();g.moveTo(pl,yy);g.lineTo(pl+pw,yy);g.stroke();g.fillText(Math.round(f*100)+" %",6,yy+5)});
- g.strokeStyle=oc;g.lineWidth=3;g.setLineDash([8,5]);var y25=pt+ph-ph*.25/.5;g.beginPath();g.moveTo(pl,y25);g.lineTo(pl+pw,y25);g.stroke();g.setLineDash([]);
- g.strokeStyle=gc;g.lineWidth=3;g.beginPath();pts.forEach(function(p,i){var x=pl+pw*(N===1?0:i/(N-1)),y=pt+ph-ph*Math.min(p,.5)/.5;if(i)g.lineTo(x,y);else g.moveTo(x,y)});g.stroke();
- g.fillStyle="#1A2B24";g.fillText("1",pl,o.h-6);g.fillText(N+" Welpen",pl+pw-90,o.h-6);
- $("#hzLT").innerHTML="Nach <b>"+N+"</b> Welpen: <b>"+(Math.round(pts[N-1]*1000)/10).toString().replace(".",",")+" %</b> mit langem Fell ("+c+" Welpen). Je mehr Welpen, desto näher an 25 %, aber nie garantiert genau."}});
-/* Transfer */
-$$("[data-h]").forEach(function(b){b.onclick=function(){var on=b.getAttribute("aria-pressed")==="true";$$("[data-h]").forEach(function(o){o.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed",String(!on))}});
-function upT(){var v=vals(),s=v.reduce(function(a,b){return a+b},0),n=v.length,el=$("#hzT");if(!n){el.textContent="Trage zuerst ein Klassenergebnis ein.";return}
- el.innerHTML="Klasse: <b>"+s+"</b> langhaarige Welpen von <b>"+(n*20)+"</b>. H1 sagt 0 voraus: "+(s>0?"passt <b>nicht</b>.":"passt.")+" H2 sagt voraus, dass langhaarige Welpen auftreten können: "+(s>0?"passt.":"passt nicht.")+" Das Münzmodell setzt die Anlage voraus. Es zeigt, was H2 vorhersagt, und beweist es nicht."}
-/* QR-Code zum Handy-Münzwurf (lokal erzeugt, nichts wird gesendet) */
-(function(){var btn=$("#hzQrBtn"),box=$("#hzQr");if(!btn)return;
- btn.onclick=function(){if(!box.hidden){box.hidden=true;return}
-  var url;try{url=new URL("../muenzwurf/",location.href).href}catch(e){url=""}
-  $("#hzQrUrl").textContent=url;var t=$("#hzQrCode");
-  try{var q=window.qrcode(0,"M");q.addData(url);q.make();t.innerHTML=q.createSvgTag({cellSize:8,margin:32,scalable:true})}catch(e){t.textContent="QR-Code nicht verfügbar. Adresse: "+url}
-  box.hidden=false};
- $("#hzQrZu").onclick=function(){box.hidden=true}})();
-mendel();window.addEventListener("resize",draw);window.addEventListener("load",draw);
-$$(".slide").forEach(function(s){new MutationObserver(function(){if(s.classList.contains("on")&&(s.contains($("#hzChart"))||s.contains($("#hzLC"))))draw()}).observe(s,{attributes:true,attributeFilter:["class"]})});
-})();
+document.addEventListener("DOMContentLoaded", function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function alle(s) { return [].slice.call(document.querySelectorAll(s)); }
+  function wort(x) { return x.toString().replace(".", ","); }
+  function eins(x) { return wort(Math.round(x * 10) / 10); }
+  var FOTO = "../../bilder/kopf-", i;
+  /* Impuls: 20 Sekunden Stille, Bildunterschriften */
+  var uhr = null, fotos = document.querySelector(".t2-fotos");
+  $("t2-stille").addEventListener("click", function () { if (uhr) return; var s = 20; $("t2-sek").textContent = s; uhr = setInterval(function () { s--; $("t2-sek").textContent = s > 0 ? s : "Los"; if (s <= 0) { clearInterval(uhr); uhr = null; } }, 1000); });
+  $("t2-unter").addEventListener("click", function () { var an = fotos.className.indexOf(" an") < 0; fotos.className = "t2-fotos" + (an ? " an" : ""); this.textContent = an ? "Bildunterschriften verbergen" : "Bildunterschriften zeigen"; });
+  /* Münzen */
+  function seite(buchstabe) {
+    var K = buchstabe === "K", l = buchstabe === "l";
+    return '<svg viewBox="0 0 140 140" aria-hidden="true"><defs><radialGradient id="t2-r" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#F4F1E8"/><stop offset=".55" stop-color="#C4C0B3"/><stop offset="1" stop-color="#7E7A6E"/></radialGradient><radialGradient id="t2-g" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#FBE9A9"/><stop offset=".55" stop-color="#D9AE49"/><stop offset="1" stop-color="#94691C"/></radialGradient></defs>' +
+      '<circle cx="70" cy="70" r="67" fill="url(#t2-r)" stroke="#5F5B50" stroke-width="2"/><circle cx="70" cy="70" r="60" fill="none" stroke="#8E8A7C" stroke-width="3" stroke-dasharray="2 4"/><circle cx="70" cy="70" r="48" fill="url(#t2-g)" stroke="#8A641D" stroke-width="2"/>' +
+      '<text x="70" y="' + (K || l ? 82 : 92) + '" text-anchor="middle" font-size="60" font-weight="700" fill="#3A2A08">' + buchstabe + "</text>" + (K || l ? '<text x="70" y="106" text-anchor="middle" font-size="18" font-weight="700" fill="#3A2A08">' + (K ? "Kopf" : "Zahl") + "</text>" : "") + "</svg>";
+  }
+  function anlage() { return $("t2-wuerfel").checked ? (1 + Math.floor(Math.random() * 6) <= 3 ? "K" : "l") : Math.random() < .5 ? "K" : "l"; }
+  ["t2-m1", "t2-m2"].forEach(function (id) { $(id).innerHTML = seite("?"); });
+  $("t2-wirf").addEventListener("click", function () {
+    var a = anlage(), b = anlage(), wuerfel = $("t2-wuerfel").checked;
+    [["t2-m1", a], ["t2-m2", b]].forEach(function (p) { var m = $(p[0]); m.className = "t2-muenze"; void m.offsetWidth; m.className = "t2-muenze wirf"; setTimeout(function () { m.innerHTML = wuerfel ? seite(p[1]).replace(/Kopf/, "1–3").replace(/Zahl/, "4–6") : seite(p[1]); }, 300); });
+    alle(".t2-aus > div").forEach(function (o) { o.className = o.getAttribute("data-o") === a + b ? "an" : ""; });
+    $("t2-res").innerHTML = "<b>" + a + " " + b + "</b>: " + (a + b === "ll" ? "<b>langhaarig</b>" : "kurzhaarig");
+  });
+  /* 20 Welpen */
+  var W = [], welpen = $("t2-welpen"), vor = $("t2-vor");
+  function lang(liste) { return liste.filter(function (x) { return x === "ll"; }).length; }
+  function vermutung() { var v = parseInt(vor.value, 10); return v >= 0 && v <= 20 ? v : null; }
+  function leer() { W = []; welpen.innerHTML = ""; for (i = 1; i <= 20; i++) welpen.innerHTML += '<li><span class="leer">' + i + "</span></li>"; stand(); }
+  function stand() {
+    var n = W.length, l = lang(W), v = vermutung();
+    ["KK", "Kl", "lK", "ll"].forEach(function (k) {
+      var c = W.filter(function (x) { return x === k; }).length, s = "", j; for (j = 1; j <= c; j++) s += "I" + (j % 5 ? "" : " ");
+      document.querySelector('[data-s="' + k + '"]').textContent = s; document.querySelector('[data-n="' + k + '"]').textContent = c;
+    });
+    $("t2-zahl").innerHTML = "<b>" + n + "</b> geworfen, <b>" + l + "</b> mit langem Fell. Anteil: <b>" + (n ? Math.round(l / n * 100) + " %" : "–") + "</b>. Abstand zur Vorhersage: <b>" + (n === 20 && v !== null ? Math.abs(l - v) : "–") + "</b>";
+    $("t2-eins").disabled = $("t2-alle").disabled = v === null || n >= 20; $("t2-ab").disabled = n < 20;
+    $("t2-hinweis").textContent = v === null ? "Erst Vorhersage eintragen (0 bis 20)." : n >= 20 ? "20 Welpen geworfen." : "Bereit.";
+    vergleich();
+  }
+  function wurf() { if (W.length >= 20) return; var g = anlage() + anlage(), li = welpen.children[W.length], f = g === "ll" ? "lang" : "kurz"; W.push(g); li.className = "voll " + f; li.innerHTML = '<img src="' + FOTO + f + '.webp" alt="" width="66" height="66"><b>' + g.charAt(0) + " " + g.charAt(1) + "</b>" + f; }
+  vor.addEventListener("input", stand);
+  $("t2-eins").addEventListener("click", function () { wurf(); stand(); });
+  $("t2-alle").addEventListener("click", function () { while (W.length < 20) wurf(); stand(); });
+  $("t2-neu").addEventListener("click", leer);
+  $("t2-qrauf").addEventListener("click", function () { $("t2-qr").hidden = !$("t2-qr").hidden; });
+  $("t2-qrzu").addEventListener("click", function () { $("t2-qr").hidden = true; });
+  /* Klassentabelle */
+  var felder = alle(".t2-paare input"), saeulen = alle("#t2-saeulen g");
+  function werte() { return felder.map(function (f) { return f.value === "" || isNaN(+f.value) ? null : Math.max(0, Math.min(20, parseInt(f.value, 10))); }); }
+  function echte() { return werte().filter(function (v) { return v !== null; }); }
+  function summe(v) { return v.reduce(function (a, b) { return a + b; }, 0); }
+  function zufall(n) { var c = 0; while (n--) if (Math.random() < .25) c++; return c; }
+  function vergleich() {
+    var t = "", v = vermutung(), e = echte();
+    if (v !== null && W.length === 20) t = "Deine Vorhersage: " + v + ", dein Ergebnis: " + lang(W) + ". ";
+    if (e.length) t += "Klassenanteil: " + eins(summe(e) / e.length * 5) + " %, Modell erwartet ≈ 25 %.";
+    $("t2-vergleich").textContent = t;
+  }
+  function klasse() {
+    var v = echte(), n = v.length, s = summe(v), m = 1850 / 7324 * 100, t;
+    $("t2-s").textContent = s; $("t2-sn").textContent = n ? "Summe von " + n * 20 + " Welpen" : "Summe"; $("t2-a").textContent = n ? eins(s / n * 5) + " %" : "–"; $("t2-str").textContent = n ? Math.min.apply(null, v) + "–" + Math.max.apply(null, v) : "–";
+    werte().forEach(function (w, j) { var h = w === null ? 0 : 242 * Math.min(w, 12) / 12, r = saeulen[j].querySelector("rect"), z = saeulen[j].querySelector(".w"); r.setAttribute("height", h); r.setAttribute("y", 266 - h); z.textContent = w === null ? "" : w; z.setAttribute("y", h > 24 ? 266 - h + 20 : 266 - h - 6); z.style.fill = h > 24 ? "#fff" : "#16181A"; });
+    t = "Mendel: " + eins(m) + " %, " + eins(Math.abs(m - 25)) + " Prozentpunkte von 25 % entfernt. ";
+    $("t2-mendel").textContent = t + (n ? "Eure Klasse: " + eins(s / n * 5) + " %, " + eins(Math.abs(s / n * 5 - 25)) + " Prozentpunkte entfernt." : "Trage zuerst die Klassenergebnisse ein.");
+    $("t2-pruef").innerHTML = n ? "Klasse: <b>" + s + "</b> langhaarige Welpen von <b>" + n * 20 + "</b>. H1 sagt 0 voraus: " + (s ? "passt <b>nicht</b>." : "passt.") + " H2 sagt voraus, dass langhaarige Welpen auftreten können: " + (s ? "passt." : "passt nicht.") + " Das Münzmodell setzt die Anlage voraus. Es zeigt, was H2 vorhersagt, und beweist es nicht." : "Trage zuerst ein Klassenergebnis ein.";
+    vergleich();
+  }
+  felder.forEach(function (f) { f.addEventListener("input", klasse); });
+  $("t2-ab").addEventListener("click", function () { var k = 0; while (k < 14 && felder[k].value !== "") k++; felder[k < 14 ? k : 0].value = lang(W); klasse(); $("t2-hinweis").textContent = "Eingetragen bei Paar " + (k < 14 ? k + 1 : 1) + "."; });
+  $("t2-bsp").addEventListener("click", function () { felder.forEach(function (f) { f.value = zufall(20); }); klasse(); });
+  $("t2-weg").addEventListener("click", function () { felder.forEach(function (f) { f.value = ""; }); klasse(); });
+  /* Stichprobe */
+  alle("[data-stich]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var N = +b.getAttribute("data-stich"), c = 0, d = "", j, teil = Math.max(1, Math.floor(N / 700));
+      for (j = 1; j <= N; j++) { if (Math.random() < .25) c++; if (j % teil === 0 || j === N || j < 60) d += (d ? "L" : "M") + (66 + 1054 * (j - 1) / (N - 1)).toFixed(1) + " " + (296 - 282 * Math.min(c / j, .5) / .5).toFixed(1); }
+      $("t2-linie").setAttribute("d", d); $("t2-ende").textContent = N + " Welpen";
+      alle("[data-stich]").forEach(function (x) { x.className = "knopf" + (x === b ? " voll" : ""); });
+      $("t2-stichtext").innerHTML = "Nach <b>" + N + "</b> Welpen: <b>" + eins(c / N * 100) + " %</b> mit langem Fell (" + c + " Welpen). Je mehr Welpen, desto näher an 25 %, aber nie garantiert genau.";
+    });
+  });
+  /* Hypothese wählen */
+  alle(".t2-folge button").forEach(function (b) { b.addEventListener("click", function () { var an = b.getAttribute("aria-pressed") === "true"; alle(".t2-folge button").forEach(function (o) { o.setAttribute("aria-pressed", "false"); }); b.setAttribute("aria-pressed", String(!an)); }); });
+  leer(); klasse();
+});
 </script>
-<script src="../../../../../assets/js/qrcode.js"></script>
-<script src="../../../../../assets/js/stunde.js" defer></script>
-<script src="../../../../../assets/js/impulsfilm.js" defer></script>
-<script src="../../../../../assets/js/praesentation.js" defer></script>
+<script src="../../../../../assets/garden/praes-ueben.js" defer></script>
 </body>
 </html>

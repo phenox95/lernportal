@@ -64,6 +64,11 @@
     "folge": 1,
     "dateien": [
       {
+        "titel": "Allein lernen: Fängst du den Schein? (15 bis 20 Minuten)",
+        "pfad": "biologie/klasse-9/nervensystem/reiz-reaktion/allein/",
+        "art": "Lernweg"
+      },
+      {
         "titel": "Präsentation zur Stunde",
         "pfad": "biologie/klasse-9/nervensystem/reiz-reaktion/praesentation/",
         "art": "Präsentation"
@@ -3727,5 +3732,28 @@
     "subject": "Geografie",
     "grade": "Klasse 7/8",
     "datum": "2026-12-25"
+    },
+    {
+    "title": "Stoffwechsel – Stunde 1: Der Fall St. Martin",
+    "description": "1825 hängt ein Arzt Essen an einem Seidenfaden durch ein Loch in den Magen von Alexis St. Martin. Nach 2 Stunden ist fast alles weg. Die SuS entwickeln daraus ihre Frage, planen selbst einen Versuch zum Magensaft, vergleichen ihn mit dem echten Versuch und erklären, was Muskeln, Säure und Pepsin im Magen tun. Arbeitsblatt in zwei Fassungen. Stichwörter: Magen, Verdauung, Magensaft, Salzsäure, Enzym, Pepsin, Eiweiß, Experiment.",
+    "type": "Materialseite",
+    "path": "biologie/klasse-7/stoffwechsel/loch-im-magen/",
+    "subject": "Biologie",
+    "grade": "Klasse 7",
+    "themenfeld": "3.3",
+    "reihe": "Stoffwechsel",
+    "folge": 1,
+    "dauer": "45 Min.",
+    "niveau": "D–G",
+    "datum": "2026-12-25",
+    "sichtbar": true,
+    "dateien": [
+      { "titel": "Präsentation zur Stunde", "pfad": "biologie/klasse-7/stoffwechsel/loch-im-magen/praesentation/", "art": "Präsentation" },
+      { "titel": "Arbeitsblatt: Der Fall St. Martin", "pfad": "biologie/klasse-7/stoffwechsel/loch-im-magen/arbeitsblatt-loch-im-magen-basis.pdf", "art": "Arbeitsblatt", "stufe": 1 },
+      { "titel": "Arbeitsblatt: Der Fall St. Martin", "pfad": "biologie/klasse-7/stoffwechsel/loch-im-magen/arbeitsblatt-loch-im-magen.pdf", "art": "Arbeitsblatt", "stufe": 2 }
+    ],
+    "verweise": [
+      { "pfad": "biologie/klasse-7/stoffwechsel/suchsel-verdauung/", "grund": "Fachwörter zur Verdauung üben." }
+    ]
   }
 ]
