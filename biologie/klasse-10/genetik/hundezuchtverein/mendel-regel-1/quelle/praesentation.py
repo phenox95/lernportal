@@ -84,7 +84,7 @@ html.lp-lesen-schmal .pr-folie .m1-weg, html.lp-lesen-schmal .pr-folie .m1-drei 
 html.lp-lesen-schmal .pr-folie .m1-weg small { margin-bottom: 6px; }
 html.lp-lesen-schmal .pr-folie .m1-paar { grid-template-columns: 110px minmax(0, 1fr) !important; }
 html.lp-lesen-schmal .pr-folie .m1-paar img { width: 110px; height: 100px; }
-html.lp-lesen-schmal .pr-folie .m1-paar .mal { grid-column: 1 / -1; line-height: 1; }
+html.lp-lesen-schmal .pr-folie .m1-paar .mal, html.lp-lesen-schmal .pr-folie .m1-eltern > span { grid-column: 1 / -1 !important; line-height: 1; }
 html.lp-lesen-schmal .pr-folie .m1-ab { grid-template-columns: 1fr !important; }
 html.lp-lesen-schmal .pr-folie .m1-plaetze { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
 html.lp-lesen-schmal .pr-folie .m1-plaetze li { min-height: 130px; font-size: 14px; }

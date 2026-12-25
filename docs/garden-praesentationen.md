@@ -31,7 +31,7 @@ Zuerst die Reihen, die nach den Ferien weitergehen.
 | 8 | Bio 9 Gesundheit (7): Gesund oder krank, Impfen (3), LEK-Rückgabe, Gesund leben, Vernetzen. Gleiche Folien der drei Impfen-Präsentationen stehen nur einmal in `biologie/klasse-9/gesundheit/quelle/impfen.py` | umgebaut, 24.12.2026 |
 | 9 | Bio 9 Nervensystem, Teil 2 (4): Bild im Auge, Mikroskopie, Synapse im Modell, Macht Ablenkung langsamer | umgebaut, 24.12.2026 |
 | 10 | Bio 7 Zelle, ältere Stunden (6): Kennzeichen des Lebendigen, Mikroskopieren leicht gemacht, Mikroskopische Zeichnung, Zelldifferenzierung, Zellen bei Tieren, Zwiebelzellen mikroskopieren | umgebaut, 25.12.2026 |
-| 11 | Mendel 1 und Hundezuchtverein Teil 2 (Bio 10), Wald als Zeitzeuge (Bio 8) | offen |
+| 11 | Mendel 1 und Hundezuchtverein Teil 2 (Bio 10), Wald als Zeitzeuge (Bio 8) | umgebaut, 25.12.2026 |
 | 12 | Geografie, ältere Stunden (5): Globalisierung als Netz, Ätna-Tourismus, Vulkanausbruch, Escape Climate Change, Heizen und Verkehr | offen |
 
 Die Präsentationen der Pakete 9 bis 12 liegen nicht im Ordner `praesentation/`, sondern sind selbst die Seite der Stunde (`<stunde>/index.html`). Die Adresse bleibt, das Skript ruft dafür `seite(…, direkt=True)` auf. Alte Präsentationen findet man mit `grep -rl lp-pres --include=index.html .`.
