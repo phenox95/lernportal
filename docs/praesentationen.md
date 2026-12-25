@@ -225,6 +225,9 @@ Zu einer Stunde gehört eine Begleitansicht für die Lehrkraft (iPad): Folienvor
 
 - Die Datei ist eine Hülle mit Passwortfeld. Der Inhalt ist mit AES-256-GCM verschlüsselt (Schlüssel per PBKDF2, 600000 Runden). Ohne Passwort ist im Quelltext nichts lesbar. Die Hülle trägt `noindex`.
 - Kein Link in Navigation, Kalender oder `projects.json`.
+- **Aussehen im Garden-Design (seit 25.12.2026):** Gestaltung und Bedienung stehen öffentlich in `assets/garden/begleit.css` und `assets/garden/begleit.js`. Diese beiden Dateien enthalten nie Inhalte einer Stunde. Hülle, Übersicht und entschlüsselte Ansicht laden sie über relative Pfade, deshalb schreibt `lehrkraft-verschluesseln.mjs` die Zieldatei direkt an ihren Platz im Repository.
+- **Aufbau einer Ansicht:** Leiste mit Phasenwahl, Restzeit, Start/Pause und Gesamtzeit. Danach je ein Abschnitt `.lb-teil` mit `data-name` und `data-min`: zuerst der Überblick (Leitfrage, Lernziele, Material, Stolpersteine), dann die Phasen. Jede Phase zeigt ihre Folien als Bild (WebP, 960 × 540), einmal zu Beginn und einmal mit aufgedeckten Lösungen, dazu Impulse, Ablauf, Hilfen, Lösungen und erwartete Antworten. „Folie N öffnen“ springt zur Folie in der Präsentation.
+- **Wenn sich eine Präsentation ändert** (Folien, Minuten, Knöpfe), die Begleitansicht im selben Arbeitsgang neu bauen. Sonst zeigt sie alte Folien.
 - Das Passwort steht **nie** im Repository. Erzeugen: `LP_PASSWORT='…' node tools/lehrkraft-verschluesseln.mjs quelle.html <stunde>/lehrkraft/index.html`. Die unverschlüsselte Quelle liegt nicht im Repository.
 - Klassenarbeiten und Erwartungshorizonte gehören auch verschlüsselt nicht ins Portal. Lehrkrafthinweise nicht mehr in `data-notes` schreiben.
 
