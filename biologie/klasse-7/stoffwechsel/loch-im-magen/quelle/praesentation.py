@@ -76,23 +76,30 @@ FOLIEN = [
 
     fragenfeld(3, ["Was fällt euch auf?", "Was überrascht euch?", "Was wollt ihr herausfinden?"]),
 
-    folie("Vermutung", kopfzeile("Vermutung und Planung", 8, "allein, dann zu zweit"), "Was vermutet ihr?", FRAGE + zwei(
-        auftrag(1, "<b>Stelle</b> eine Vermutung <b>auf</b>.", "●○○ E") + schreib("Unsere Vermutung", "Wir vermuten, dass …, weil …", 72) +
-        '<div style="height:14px"></div>' + auftrag(2, "<b>Beschreibe</b> mit M1, was nach 1 Stunde und nach 2 Stunden passiert ist.", "●○○ E") +
-        auftrag(3, "Im leeren Magen findet der Arzt eine klare Flüssigkeit: den <b>Magensaft</b>. <b>Plane</b> einen Versuch: Wie prüft er, ob der Magensaft allein das Fleisch auflöst?", "●●○ F") + schreib("Unser Versuch", "Unser Versuch: …", 90),
-        '<p class="pr-hilfe" style="margin-top:0"><b>Das hat der Arzt:</b><br>ein Glas mit Korken<br>warmes Wasser<br>ein Stück gekochtes Fleisch<br>Magensaft<br>eine Uhr</p><p class="pr-hilfe"><b>Satzbausteine:</b><br>Ich lege … in …<br>Ich warte … Stunden.<br>Ich beobachte, ob …</p>', "minmax(0,1fr) 340px"), "ge-dicht sw-gross"),
+    folie("Akte 1", kopfzeile("Fallakte, Teil 1", 8, "zu viert"), "Akte 1: Essen am Seidenfaden", FRAGE + R.rollen((
+        ("Vorlesen", "Du liest die Akte laut vor."), ("Schreiben", "Du schreibst das Ergebnis der Gruppe auf."), ("Zeit", "Du achtest auf die Uhr. Jede Person kommt dran."), ("Zweifeln", "Du fragst immer: Woher wissen wir das?"))) + zwei(
+        auftrag(1, "<b>Stelle</b> eine Vermutung <b>auf</b>.", "●○○ E") +
+        auftrag(2, "<b>Beschreibe</b> mit M1, was nach 1 Stunde und nach 2 Stunden passiert ist.", "●○○ E") +
+        auftrag(3, "Im Magen ist eine klare Flüssigkeit: der <b>Magensaft</b>. <b>Plane</b> einen Versuch: Löst der Magensaft allein das Fleisch auf?", "●●○ F"),
+        '<p class="pr-hilfe" style="margin:0"><b>Das hat der Arzt:</b><br>ein Glas mit Korken<br>warmes Wasser<br>gekochtes Fleisch<br>Magensaft<br>eine Uhr</p>', "minmax(0,1fr) 340px"), "ge-dicht sw-gross"),
 
-    folie("Erarbeitung", kopfzeile("Erarbeitung", 12, "zu zweit"), "Was passiert im Glas und im Magen?", FRAGE + zwei(
-        '<p class="pr-hilfe" style="margin-top:0"><b>So lest ihr M3:</b><br>Eine Person liest 2 Sätze vor. Die andere Person sagt in einem Satz, worum es geht. Dann wechselt ihr.</p>' +
-        auftrag(4, "<b>Vergleiche</b> das Fleisch im Glas und im Magen. Nutze M2.", "●●○ E") +
-        auftrag(5, "<b>Erkläre</b> mit M3, warum sich das Fleisch im Magen schneller auflöst als im Glas.", "●●● F"),
-        '<p class="pr-hilfe" style="margin-top:0"><b>Wortspeicher:</b> Ma-gen-saft · Salz-säu-re · Pep-sin · En-zym · Ei-weiß · ver-dau-en</p><p class="pr-hilfe"><b>Satzbausteine:</b><br>Im Glas dauert es …<br>Im Magen dauert es …<br>Der Grund ist, dass …</p>', "minmax(0,1fr) 380px") + R.nachweis(QUELLE), "ge-dicht sw-gross"),
+    folie("Akte 2", kopfzeile("Fallakte, Teil 2", 5, "zu viert"), "Akte 2: Das Fleisch im Glas", FRAGE + zwei(
+        '<p class="pr-impuls" style="margin:0 0 20px;font-size:29px">Der Arzt hat den Versuch wirklich gemacht. Dreht jetzt das Blatt um. Lest M2.</p>' +
+        auftrag(4, "<b>Vergleiche</b> das Fleisch im Glas und im Magen.", "●●○ E") + schreib("Unser Vergleich", "Gleich ist … Anders ist …", 110),
+        '<p class="pr-hilfe" style="margin-top:0"><b>Wechselt die Rollen.</b></p><p class="pr-hilfe" style="margin:0"><b>Satzbausteine:</b><br>Im Glas dauert es …<br>Im Magen dauert es …</p>', "minmax(0,1fr) 380px") + R.nachweis(QUELLE), "ge-dicht sw-gross"),
 
-    folie("Übung", kopfzeile("Sicherung", 4, "alle, am Board"), "Wer macht was im Magen?",
-          '<div data-ablegen>' + auftrag("→", "<b>Ordne</b> jeder Aufgabe das passende Wort <b>zu</b>.", "●●○ E") + '<div class="lm-paare">' +
-          "".join('<div><p>%s</p>%s</div>' % (t, ziel(w, "Feld: " + t)) for t, w in (
-              ("knetet das Essen und mischt es mit Magensaft", "Muskelschicht"), ("tötet viele Keime ab", "Salzsäure"), ("zerlegt Eiweiße in kleinere Teile", "Pepsin"), ("schützt die Magenwand vor der Säure", "Schleim"), ("lässt den Brei in den Dünndarm", "Magenausgang"))) +
-          '</div><div class="ub-vorrat">' + "".join(karte(w) for w in ("Pepsin", "Magenausgang", "Schleim", "Salzsäure", "Muskelschicht")) + '</div>' + knoepfe(True) + '</div>', "ge-dicht"),
+    folie("Akte 3", kopfzeile("Fallakte, Teil 3", 7, "zu viert"), "Akte 3: Ein Blick in den Magen", FRAGE + zwei(
+        auftrag(5, "<b>Erkläre</b> mit M3, warum sich das Fleisch im Magen schneller auflöst als im Glas.", "●●● F") +
+        '<p class="pr-hilfe"><b>So lest ihr M3:</b><br>Eine Person liest 2 Sätze vor. Die nächste Person sagt in einem Satz, worum es geht. Dann wechselt ihr.</p>' +
+        '<p class="pr-hilfe" style="margin-bottom:0"><b>Zweifeln:</b> Zeigt in der Akte die Stelle, die eure Erklärung beweist.</p>',
+        '<p class="pr-hilfe" style="margin:0"><b>Wortspeicher:</b><br>Ma-gen-saft<br>Salz-säu-re<br>Pep-sin<br>En-zym<br>Ei-weiß<br>ver-dau-en</p>', "minmax(0,1fr) 380px") + R.nachweis(QUELLE), "ge-dicht sw-gross"),
+
+    folie("Beweis", kopfzeile("Sicherung", 4, "alle, im Stehen"), "Aufstehen oder sitzen bleiben?",
+          auftrag("→", "<b>Entscheide</b>: Stimmt der Satz? Dann steh auf. <b>Begründe</b> mit der Akte.", "●●○ E") +
+          aussagen([("Magensaft löst Fleisch auch ohne den Magen auf.", True, "Akte 2: Im Glas war das Fleisch nach 10 Stunden ganz aufgelöst."),
+                    ("Im Glas geht es genauso schnell wie im Magen.", False, "Akte 2: Im Magen dauert es 2 Stunden, im Glas 10 Stunden."),
+                    ("Die Magenwand verdaut sich nicht selbst, weil Schleim sie schützt.", True, "Akte 3: Schleim schützt die Magenwand vor der Säure."),
+                    ("Die Salzsäure zerlegt das Eiweiß in kleine Teile.", False, "Akte 3: Das macht das Enzym Pepsin.")]), "ge-dicht"),
 
     folie("Sicherung", kopfzeile("Sicherung", 5, "alle, ins Heft"), "", '<h2>Das passiert im Magen</h2>' + FRAGE + zwei(R.magen() + '<div class="lm-innen">' + F.img("magen-innen", "Foto aus dem Inneren eines Magens: rosa, glatte Haut mit einer dunklen Öffnung.") + '<p>Foto aus einem echten Magen: Die dunkle Öffnung ist der Magenausgang.</p></div>', '<ol class="pr-schritte">' + schritte((
         ("Was macht die Muskelschicht?", "Kneten", "Die Muskeln mischen das Essen mit Magensaft."),

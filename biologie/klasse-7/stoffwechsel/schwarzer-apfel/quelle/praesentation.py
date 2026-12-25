@@ -8,8 +8,8 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "quelle"))
 import reihe as R  # noqa: E402  (setzt den Pfad zu tools/)
-from praes_garden import auftrag, folie, fragenfeld, kopfzeile, schritte, selbst, titel  # noqa: E402
-from praes_uebung import FRAGE, aussagen, karte, knoepfe, schreib, ziel, zwei  # noqa: E402
+from praes_garden import auftrag, folie, fragenfeld, kopfzeile, loesung, schritte, selbst, titel  # noqa: E402
+from praes_uebung import FRAGE, schreib, zwei  # noqa: E402
 
 F = R.FOTOS
 ESSEN = (("kartoffel", "Kartoffel"), ("brot", "Brot"), ("kaese", "Käse"), ("chips", "Chips"), ("gurke", "Gurke"))
@@ -47,11 +47,10 @@ html.lp-lesen-schmal .pr-folie .sa-essen img { width: 90px !important; height: 9
 FOLIEN = [
     titel(R.PHASE, "Der schwarze Apfel", "Stoffwechsel, Stunde 3", F.figur("chips", "Viele goldgelbe Kartoffelchips.", "Was steckt eigentlich in Chips?", "pr-titel-foto")),
 
-    folie("Do Now", kopfzeile("Do Now", 3, "allein, ins Heft"), "Was weißt du noch über den Weg der Nahrung?",
-          auftrag("→", "<b>Entscheide</b>: richtig oder falsch? <b>Begründe</b> die falsche Aussage in einem Satz.", "●○○ D–E") +
-          aussagen([("Muskeln drücken das Essen durch die Speiseröhre.", True, "Darum kommt das Essen auch ohne Schwerkraft im Magen an."),
-                    ("Der Dickdarm nimmt die meisten Nährstoffe auf.", False, "Das macht der Dünndarm. Der Dickdarm nimmt vor allem Wasser auf."),
-                    ("Der Dünndarm ist länger als der Dickdarm.", True, "Der Dünndarm ist etwa 4 Meter lang.")]) +
+    folie("Do Now", kopfzeile("Do Now", 3, "allein, ins Heft"), "Hier stimmt etwas nicht",
+          auftrag("→", "In diesem Reisebericht sind 2 Fehler. <b>Berichtige</b> sie im Heft.", "●○○ D–E") +
+          R.saetze(("Zuerst ist die Kapsel im Mund.", "Muskeln drücken sie durch die Speiseröhre in den Dickdarm.", "Dort mischen Muskeln alles mit Magensaft.", "Dann kommt der Dünndarm. Er ist etwa 40 cm lang.", "Dort kommen die Nährstoffe in das Blut.")) +
+          loesung("Die Speiseröhre führt in den <b>Magen</b>. Der Dünndarm ist etwa <b>4 m</b> lang.") +
           '<p class="pr-tipp">Du darfst dir die Aufgabe vorlesen lassen.</p>', "ge-dicht"),
 
     folie("Impuls", kopfzeile("Impuls", 2, "alle, erst still schauen"), "Schaut genau hin",
@@ -61,30 +60,30 @@ FOLIEN = [
 
     fragenfeld(3, ["Was fällt euch auf?", "Was überrascht euch?", "Was wollt ihr herausfinden?"]),
 
-    folie("Vermutung", kopfzeile("Vermutung", 3, "allein, dann zu zweit"), "Was steckt in diesem Essen?", FRAGE +
+    folie("Der Fall", kopfzeile("Der Fall", 3, "zu viert"), "Wer war nachts in der Küche?", FRAGE +
+          '<p class="pr-impuls" style="margin:0 0 16px;font-size:27px">Auf dem Küchenboden liegen feine Krümel. Das ist <b>Probe X</b>. Sie stammt von einem dieser 5 Lebensmittel.</p>'
           '<ul class="sa-essen">' + "".join('<li>%s%s</li>' % (F.img(n, ""), t) for n, t in ESSEN) + '</ul>' + zwei(
         auftrag(1, "<b>Stelle</b> Vermutungen <b>auf</b>: Welches Essen enthält Stärke? Welches Essen enthält Fett? Kreuze in M1 an.", "●○○ E"),
         '<p class="pr-hilfe" style="margin-top:0"><b>Das ist neu:</b><br>Die braune Flüssigkeit heißt <b>Iodlösung</b>. Sie färbt Stärke blau-schwarz.</p>', "minmax(0,1fr) 440px") + R.nachweis(*[n for n, _ in ESSEN]), "ge-dicht sw-gross"),
 
-    folie("Versuch", kopfzeile("Erarbeitung", 14, "zu viert"), "Zwei Versuche, fünf Lebensmittel", FRAGE + auftrag(2, "<b>Untersucht</b> jedes Lebensmittel auf Fett und auf Stärke. <b>Notiert</b> eure Beobachtungen in M1.", "●●○ E") + zwei(
-        '<div class="sa-test"><b class="t">A Fettprobe</b><ol><li>Reibt jedes Lebensmittel auf Papier.</li><li>Tropft daneben einen Tropfen Wasser.</li><li>Lasst das Papier 5 Minuten trocknen.</li><li>Haltet es gegen das Licht: Bleibt ein Fleck?</li></ol></div>',
-        '<div class="sa-test"><b class="t">B Stärkeprobe</b><ol><li>Legt von jedem Lebensmittel ein neues Stück auf den Teller.</li><li>Gebt 1 Tropfen Iodlösung darauf.</li><li>Wartet 1 Minute.</li><li>Welche Farbe seht ihr?</li></ol></div>', "1fr 1fr") +
-        '<p class="pr-hilfe" style="margin-bottom:0"><b>Sicherheit:</b> Schutzbrille auf. Nichts essen. Iodlösung macht Flecken. Danach Hände waschen.</p>', "ge-dicht sw-gross"),
+    folie("Labor", kopfzeile("Labor", 14, "zu viert, 2 Teams"), "Zwei Teams, ein Labor", FRAGE + auftrag(2, "<b>Untersucht</b> die 5 Lebensmittel und Probe X. <b>Notiert</b> eure Beobachtungen in M1.", "●●○ E") + zwei(
+        '<div class="sa-test"><b class="t">Team A: Fettprobe</b><ol><li>Reibt jede Probe auf Papier.</li><li>Tropft daneben einen Tropfen Wasser.</li><li>Lasst das Papier 5 Minuten trocknen.</li><li>Haltet es gegen das Licht: Bleibt ein Fleck?</li></ol></div>',
+        '<div class="sa-test"><b class="t">Team B: Stärkeprobe</b><ol><li>Legt von jeder Probe etwas auf den Teller.</li><li>Gebt 1 Tropfen Iodlösung darauf.</li><li>Wartet 1 Minute.</li><li>Welche Farbe seht ihr?</li></ol></div>', "1fr 1fr") +
+        '<p class="pr-hilfe" style="margin-bottom:0"><b>Danach:</b> Erklärt dem anderen Team eure Ergebnisse. <b>Sicherheit:</b> Schutzbrille auf. Nichts essen. Iodlösung macht Flecken. Danach Hände waschen.</p>', "ge-dicht sw-gross"),
 
-    folie("Auswertung", kopfzeile("Auswertung", 6, "zu zweit"), "Was sagen eure Ergebnisse?", FRAGE + zwei(
-        auftrag(3, "<b>Beschreibe</b>, welches Essen Stärke enthält und welches Essen Fett enthält.", "●○○ E") +
+    folie("Gutachten", kopfzeile("Auswertung", 7, "zu viert"), "Euer Gutachten zu Probe X", FRAGE + zwei(
+        auftrag(3, "<b>Beurteilt</b>: Von welchem Lebensmittel stammt Probe X? Begründet mit beiden Versuchen.", "●●○ F") +
         auftrag(4, "<b>Vergleiche</b> eure Ergebnisse mit M2. Wo passen sie, wo nicht?", "●●○ E") +
         auftrag(5, "<b>Erkläre</b>, warum ihr bei der Fettprobe auch Wasser auf das Papier tropft.", "●●● F"),
         '<table class="sa-werte"><tr><th>in 100 g</th><th>Kohlenhydrate</th><th>Fett</th><th>Eiweiß</th></tr>' + "".join('<tr><td>%s</td><td>%d g</td><td>%d g</td><td>%d g</td></tr>' % w for w in WERTE) + '</table>'
         '<p class="pr-hilfe" style="margin:0">Stärke gehört zu den <b>Kohlenhydraten</b>.</p>', "minmax(0,1fr) 540px") + R.nachweis("Werte gerundet nach Bosch BKK, Nährwert-ABC"), "ge-dicht sw-gross"),
 
-    folie("Übung", kopfzeile("Sicherung", 3, "alle, am Board"), "Was steckt wo drin?",
-          '<div data-ablegen>' + auftrag("→", "<b>Ordne</b> jedes Lebensmittel <b>zu</b>.", "●●○ E") + '<div class="sa-paare">' +
-          "".join('<div><p>%s</p>%s</div>' % (t, ziel(w, "Feld: " + t, viele=True)) for t, w in (
-              ("viel Stärke, kaum Fett", "staerke"), ("viel Fett, keine Stärke", "fett"), ("viel Stärke und viel Fett", "beides"), ("kaum Stärke und kaum Fett", "keins"))) +
-          '</div><div class="ub-vorrat">' + "".join(karte(t, w) for t, w in (("Käse", "fett"), ("Kartoffel", "staerke"), ("Gurke", "keins"), ("Chips", "beides"), ("Brot", "staerke"))) + '</div>' + knoepfe(True) + '</div>', "ge-dicht"),
+    folie("Kreuzverhör", kopfzeile("Sicherung", 4, "2 Gruppen vorn, dann alle"), "Das Kreuzverhör", FRAGE + zwei(
+        auftrag("→", "<b>Prüft</b> das Gutachten: Eine Gruppe stellt es vor. Eine andere Gruppe fragt nach.", "●●○ F") +
+        R.saetze(("Woher wisst ihr, dass Fett darin ist?", "Welche Farbe hatte die Iodlösung?", "Welches Lebensmittel könnt ihr ausschließen? Warum?", "Wie sicher seid ihr?")),
+        '<p class="pr-hilfe" style="margin-top:0"><b>So antwortet ihr:</b><br>Wir haben beobachtet, dass …<br>Das zeigt, dass …<br>Es kann nicht … sein, weil …</p><p class="pr-hilfe" style="margin-bottom:0"><b>Alle anderen:</b> Daumen hoch, wenn euch der Beweis überzeugt.</p>', "minmax(0,1fr) 440px"), "ge-dicht sw-gross"),
 
-    folie("Sicherung", kopfzeile("Sicherung", 5, "alle, ins Heft"), "", '<h2>Die drei Nährstoffe</h2>' + FRAGE + '<ol class="pr-schritte">' + schritte((
+    folie("Sicherung", kopfzeile("Sicherung", 4, "alle, ins Heft"), "", '<h2>Die drei Nährstoffe</h2>' + FRAGE + '<ol class="pr-schritte">' + schritte((
         ("Wozu brauchen wir Kohlenhydrate?", "Kohlenhydrate", "Sie liefern schnell Energie. Beispiele sind Stärke und Zucker."),
         ("Wozu brauchen wir Fette?", "Fette", "Sie liefern sehr viel Energie. Der Körper kann sie speichern."),
         ("Wozu brauchen wir Eiweiße?", "Eiweiße", "Der Körper baut daraus zum Beispiel Muskeln."),
@@ -98,7 +97,7 @@ FOLIEN = [
 
     folie("Reflexion", kopfzeile("Reflexion", 1, "allein"), "Ich kann …", FRAGE + selbst((
         "Ich kann Stärke und Fett in Lebensmitteln <b>untersuchen</b>.",
-        "Ich kann meine Beobachtungen mit einer Tabelle <b>vergleichen</b>.",
+        "Ich kann mit Beobachtungen <b>beurteilen</b>, was eine Probe enthält.",
         "Ich kann <b>erklären</b>, warum der Apfel schwarz wird."))),
 ]
 

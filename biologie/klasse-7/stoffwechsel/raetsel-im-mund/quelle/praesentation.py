@@ -8,8 +8,8 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "quelle"))
 import reihe as R  # noqa: E402  (setzt den Pfad zu tools/)
-from praes_garden import auftrag, bild, folie, fragenfeld, kopfzeile, schritte, selbst, titel  # noqa: E402
-from praes_uebung import FRAGE, aussagen, folge, schreib, zwei  # noqa: E402
+from praes_garden import auftrag, bild, folie, fragenfeld, kopfzeile, loesung, schritte, selbst, titel  # noqa: E402
+from praes_uebung import FRAGE, schreib, zwei  # noqa: E402
 
 F = R.FOTOS
 FILM = "../../../../../assets/garden/bilder/enzym/"
@@ -46,12 +46,12 @@ html.lp-lesen-schmal .pr-folie .rm-gross img, html.lp-lesen-schmal .pr-folie .rm
 FOLIEN = [
     titel(R.PHASE, "Das Rätsel im Mund", "Stoffwechsel, Stunde 4", F.figur("brot", "Mehrere Scheiben Brot.", "Ein ganz normales Stück Brot.", "pr-titel-foto")),
 
-    folie("Do Now", kopfzeile("Do Now", 3, "allein, ins Heft"), "Was weißt du noch über Nährstoffe?",
-          auftrag("→", "<b>Entscheide</b>: richtig oder falsch? <b>Begründe</b> die falsche Aussage in einem Satz.", "●○○ D–E") +
-          aussagen([("Iodlösung färbt Stärke blau-schwarz.", True, "So haben wir Stärke in Kartoffel, Brot und Chips gefunden."),
-                    ("Käse enthält viel Stärke.", False, "Käse enthält viel Fett und Eiweiß, aber keine Stärke."),
-                    ("Stärke gehört zu den Kohlenhydraten.", True, "Auch Zucker gehört zu den Kohlenhydraten.")]) +
-          '<p class="pr-tipp">Du darfst dir die Aufgabe vorlesen lassen.</p>', "ge-dicht"),
+    folie("Do Now", kopfzeile("Do Now", 3, "allein, ins Heft"), "Erkläre es einem kleinen Kind",
+          '<div class="rm-gross"><div>' + F.img("kartoffel", "Eine Kartoffel.") + '</div><div>' +
+          auftrag("→", "Eine Kartoffel wird mit Iodlösung schwarz. <b>Erkläre</b> das in 2 Sätzen.", "●○○ D–E") +
+          '<p class="pr-hilfe"><b>Benutze diese Wörter:</b><br>Iod-lö-sung · Stär-ke · blau-schwarz</p>' +
+          loesung("In der Kartoffel ist viel Stärke. Iodlösung färbt Stärke blau-schwarz.") +
+          '<p class="pr-tipp">Du darfst dir die Aufgabe vorlesen lassen.</p></div></div>' + R.nachweis("kartoffel"), "ge-dicht sw-gross"),
 
     folie("Impuls", kopfzeile("Impuls", 2, "allein, ganz still"), "Kaue und schmecke genau hin",
           '<div class="rm-gross"><div>' + F.img("brot", "Mehrere Scheiben Brot.") + '</div><div><p>Nimm ein kleines Stück Brot in den Mund.</p><p>Kaue es <b>1 Minute</b> lang. Schlucke noch nicht.</p>'
@@ -63,17 +63,22 @@ FOLIEN = [
         auftrag(1, "<b>Stelle</b> eine Vermutung <b>auf</b>: Warum hat sich der Geschmack vom Brot verändert?", "●○○ E") + schreib("Unsere Vermutung", "Der Geschmack ändert sich, weil …", 150),
         '<p class="pr-hilfe" style="margin-top:0"><b>Das hilft dir:</b><br>Im Brot ist viel <b>Stärke</b>. Stärke schmeckt nicht süß.<br>Beim Kauen kommt <b>Speichel</b> dazu.</p>', "minmax(0,1fr) 420px"), "ge-dicht sw-gross"),
 
-    folie("Versuch", kopfzeile("Erarbeitung", 8, "zu viert"), "Was macht Speichel mit Stärke?", FRAGE + auftrag(2, "<b>Untersucht</b>, was Speichel mit Stärke macht. <b>Notiert</b> die Farben in M1.", "●●○ E") + zwei(
+    folie("Versuch", kopfzeile("Erarbeitung", 7, "zu viert"), "Was macht Speichel mit Stärke?", FRAGE + auftrag(2, "<b>Untersucht</b>, was Speichel mit Stärke macht. <b>Notiert</b> die Farben in M1.", "●●○ E") + zwei(
         '<ol class="rm-test"><li>Füllt in Glas A und Glas B gleich viel Stärke-Wasser.</li><li>Gebt in jedes Glas 1 Tropfen Iodlösung.</li><li>Gebt in Glas A 1 Löffel Wasser.</li><li>Gebt in Glas B 1 Löffel Speichel.</li><li>Rührt um. Benutzt für jedes Glas einen eigenen Löffel.</li></ol>',
         '<table class="rm-werte"><tr><th>Zeit</th><th>Glas A: Wasser</th><th>Glas B: Speichel</th></tr>' + "".join('<tr><td>%s</td><td></td><td></td></tr>' % t for t in ("sofort", "nach 5 Min.", "nach 10 Min.")) + '</table>', "minmax(0,1fr) 540px") +
         '<p class="pr-hilfe" style="margin-bottom:0"><b>Sicherheit:</b> Schutzbrille auf. Nichts essen oder trinken. Nur eine Person gibt Speichel und fasst Glas B an. Danach Hände waschen.</p>', "ge-dicht sw-gross"),
 
-    folie("Film", kopfzeile("Erarbeitung", 8, "alle, dann zu zweit"), "Ein Blick in den Speichel", FRAGE + zwei(
+    folie("Film", kopfzeile("Erarbeitung", 3, "alle"), "Ein Blick in den Speichel", FRAGE + zwei(
         '<div class="rm-film"><video src="' + FILM + 'film-enzym.mp4#t=0,19" poster="' + FILM + 'film-start.webp" width="1440" height="810" muted playsinline controls preload="metadata" aria-label="Film ohne Ton: Eine orange Stärkekette legt sich in die Spalte eines grauen Enzyms. Das Enzym schneidet kleine gelbe Stücke ab."></video></div>'
         '<p style="margin:10px 0 0;font-size:23px"><b>Grau:</b> Amylase · <b>Orange:</b> Stärke · <b>Gelb:</b> Zucker</p>',
         auftrag(3, "<b>Beschreibe</b>, was im Film mit der Stärke passiert.", "●○○ E") +
-        auftrag(4, "<b>Ordne</b> den Bildern in M3 die Sätze <b>zu</b>. Lest dafür M2.", "●●○ E") +
+        '<p class="pr-hilfe"><b>Neu:</b> Im Speichel ist die <b>Amylase</b>. Sie ist ein <b>Enzym</b>. Ein Enzym zerlegt andere Stoffe.</p>'
         '<p class="pr-hilfe" style="margin-bottom:0"><b>Wortspeicher:</b> En-zym · A-my-la-se · Spei-chel · Stär-ke · Zu-cker</p>', "660px minmax(0,1fr)") + R.nachweis(MODELL), "ge-dicht sw-gross"),
+
+    folie("Spiel", kopfzeile("Erarbeitung", 8, "zu viert"), "Jetzt seid ihr die Amylase", FRAGE + auftrag(4, "<b>Stellt</b> die Arbeit der Amylase <b>dar</b>. <b>Notiert</b> in M3, wie viele Stücke Zucker entstehen.", "●●○ E") + R.rollen((
+        ("Stärke", "Du hängst 20 Büroklammern zu einer Kette zusammen und hältst sie fest."), ("Amylase", "Du trennst mit geschlossenen Augen immer 2 Klammern zusammen ab. Das ist 1 Stück Zucker."), ("Uhr", "Du stoppst 20 Sekunden: Start und Stopp."), ("Zählen", "Du zählst die Stücke und schreibst sie auf."))) + zwei(
+        '<ol class="rm-test" style="margin-bottom:0"><li><b>Runde 1:</b> eine Amylase arbeitet.</li><li><b>Runde 2:</b> zwei Amylasen arbeiten gleichzeitig.</li><li><b>Runde 3:</b> eine Amylase arbeitet. In der Kette hängen auch Gummiringe. Sie bleiben hängen.</li></ol>',
+        '<p class="pr-hilfe" style="margin:0"><b>Eure Gläser:</b> Schaut nach 5 und nach 10 Minuten auf die Farben.</p>', "minmax(0,1fr) 430px"), "ge-dicht sw-gross"),
 
     folie("Auswertung", kopfzeile("Auswertung", 5, "zu viert, dann zu zweit"), "Was ist in Glas B passiert?", FRAGE + zwei(
         auftrag(5, "<b>Vergleicht</b> die Farben in Glas A und Glas B.", "●●○ E") +
@@ -81,10 +86,6 @@ FOLIEN = [
         auftrag(7, "<b>Begründet</b>, warum ihr auch Glas A braucht.", "●●● F") +
         '<p class="pr-hilfe" style="margin-bottom:0"><b>Satzbaustein:</b> In Glas B wird die Farbe heller, weil …</p>',
         R.speicheldruesen(), "minmax(0,1fr) 640px") + R.nachweis("speicheldruesen"), "ge-dicht sw-gross"),
-
-    folie("Übung", kopfzeile("Sicherung", 3, "alle, am Board"), "Wie arbeitet die Amylase?",
-          '<div class="rm-folge">' + auftrag("→", "<b>Ordne</b> die Bilder. Tippe sie der Reihe nach an.", "●●○ E") +
-          folge([(n, amylase(n) + BILDER[n][1]) for n in (3, 1, 2)], "grid-template-columns:repeat(3,minmax(0,1fr))", True) + '</div>' + R.nachweis("Bilder aus dem Film"), "ge-dicht"),
 
     folie("Sicherung", kopfzeile("Sicherung", 4, "alle, ins Heft"), "", '<h2>Verdauung beginnt im Mund</h2>' + FRAGE + zwei(
         '<ol class="pr-schritte">' + schritte((
@@ -101,7 +102,7 @@ FOLIEN = [
 
     folie("Reflexion", kopfzeile("Reflexion", 1, "allein"), "Ich kann …", FRAGE + selbst((
         "Ich kann <b>untersuchen</b>, was Speichel mit Stärke macht.",
-        "Ich kann <b>beschreiben</b>, wie die Amylase arbeitet.",
+        "Ich kann mit Büroklammern <b>darstellen</b>, wie die Amylase arbeitet.",
         "Ich kann <b>erklären</b>, warum Brot beim Kauen süß wird."))),
 ]
 

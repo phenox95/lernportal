@@ -3,34 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Energiebilanz der Erde</title>
+<title>Energiebilanz der Erde: Warum wird es wärmer?</title>
 <link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/favicon/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
 <link rel="manifest" href="../../manifest.json">
 <script src="../../assets/garden/offline.js" defer></script>
-<meta name="description" content="Die Sonne schickt Energie, die Erde gibt Wärme ab. Was passiert mit der Temperatur, wenn mehr Eis da ist oder mehr CO₂?">
+<meta name="description" content="Sonnenlicht kommt an, Wärme geht weg. CO₂, Eis und Sonne verändern, die Zeit laufen lassen und mit echten Messwerten seit 1850 vergleichen.">
 <meta name="robots" content="noindex">
 <link rel="preload" href="../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/garden/garden.css">
 <script src="../../assets/garden/garden.js"></script>
-<style>
-/* labor/labor.css aus dem Portal, auf .lab-portal begrenzt */
-.lab-portal{--dk:#0B4F3C;--g:#0F6E56;--mint:#E8F3EC;--y:#F4B400;--b:#1F6BA5;--ink:#1A2B24;--grey:#5B6A63;--bg:#fff}.lab-portal *{box-sizing:border-box}.lab-portal{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Andika,Verdana,system-ui,sans-serif}.lab-portal{max-width:980px;margin:0 auto;padding:20px 16px 60px}.lab-portal h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:.3em 0 .4em;color:var(--dk)}.lab-portal h2{font-size:24px;margin:1.4em 0 .4em;color:var(--dk)}.lab-portal .zurueck{display:inline-block;min-height:44px;padding:10px 0;color:var(--g);font-weight:700}.lab-portal .kasten{background:var(--mint);border-radius:14px;padding:14px 18px;margin:12px 0}.lab-portal .kasten.warn{border-left:6px solid var(--y)}.lab-portal button,.lab-portal .b{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:12px;border:0;background:var(--g);color:#fff;cursor:pointer}.lab-portal button.sek{background:transparent;color:var(--g);border:2px solid var(--g)}.lab-portal button:focus-visible,.lab-portal a:focus-visible,.lab-portal input:focus-visible,.lab-portal select:focus-visible{outline:3px solid var(--y);outline-offset:2px}.lab-portal .material{border:2px solid var(--g);border-radius:14px;padding:14px 18px;margin:12px 0}.lab-portal .quelle{font-size:14px;color:var(--grey)}
-@media (prefers-reduced-motion:reduce){.lab-portal *{animation:none!important;transition:none!important}}
-
-.lab-portal .regler{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:12px 0}.lab-portal .regler label{display:block;font-weight:700}.lab-portal input[type=range]{width:100%}.lab-portal .erg{font-size:clamp(34px,8vw,56px);font-weight:700;color:var(--dk)}.lab-portal .tw{overflow-x:auto}.lab-portal table{border-collapse:collapse;width:100%;max-width:640px}.lab-portal th,.lab-portal td{padding:6px 10px;border-bottom:1px solid #8aa59a55;text-align:left}
-.eb{position:relative;padding-top:68.9%;overflow:hidden;background:#8fc0e0;background:-webkit-linear-gradient(top,#0d1a33 0,#1f4a80 14%,#7fb4da 38%,#dcebf2 70%);background:linear-gradient(to bottom,#0d1a33 0,#1f4a80 14%,#7fb4da 38%,#dcebf2 70%)}.eb-l{position:absolute;left:0;right:0;bottom:0;height:56.45%}.lab-portal .eb canvas{position:absolute;left:0;top:0;width:100%;height:100%;border:0;background:transparent}.eb:before{content:"";position:absolute;left:0;right:0;top:0;height:78%;background:url(../../assets/garden/bilder/kueste/himmel.webp) 40% 100%/auto 70% repeat-x}.eb:after{content:"";position:absolute;left:0;right:0;top:0;height:78%;background:-webkit-linear-gradient(top,#0b1530 12%,rgba(20,50,100,.85) 30%,rgba(40,90,150,0) 75%);background:linear-gradient(to bottom,#0b1530 12%,rgba(20,50,100,.85) 30%,rgba(40,90,150,0) 75%)}.eb-l,.lab-portal .eb svg{z-index:1}.lab-portal .eb svg{position:absolute;top:0;left:0;width:100%;height:100%}.eb-fluss{-webkit-animation:eb 1.4s linear infinite;animation:eb 1.4s linear infinite}@-webkit-keyframes eb{to{stroke-dashoffset:-28}}@keyframes eb{to{stroke-dashoffset:-28}}.eb-t{margin:.6rem 0 0}.eb-t b{font-size:1.75rem;margin-left:.3rem}.lab-portal .eb-tab{min-width:0;width:100%}.lab-portal .eb-tab th{background:none;font-weight:400;font-size:1rem}.lab-portal .eb-tab td{text-align:right;white-space:nowrap;font-weight:700}.eb-tab i{display:inline-block;width:1.6rem;height:1.6rem;margin-right:.4rem;border:2px solid currentColor;border-radius:50%;text-align:center;line-height:1.35rem;font-style:normal;font-weight:700}
-</style>
-<link rel="stylesheet" href="../../assets/garden/labor-haut.css">
+<link rel="stylesheet" href="../../assets/garden/modell.css">
 </head>
 <body>
 <a class="sprung" href="#inhalt">Zum Inhalt</a>
 <header class="kopf">
   <div class="rahmen">
     <a class="marke" href="../../">Lernportal <span>Bio und Geo</span></a>
-    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="../../">Start</a><a href="../../biologie/">Biologie</a><a href="../../geografie/" aria-current="page">Geografie</a><a href="../../alle/">Material</a><a href="../../bne/">Nachhaltigkeit</a><a href="../../nachrichten/">Nachrichten</a><a href="../../begriffe/">Begriffe</a><a href="../../kalender/">Kalender</a></nav>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="../../">Start</a><a href="../../biologie/">Biologie</a><a href="../../geografie/">Geografie</a><a href="../../alle/">Material</a><a href="../../bne/">Nachhaltigkeit</a><a href="../../nachrichten/">Nachrichten</a><a href="../../begriffe/">Begriffe</a><a href="../../kalender/">Kalender</a></nav>
     <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
     <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
   </div>
@@ -38,58 +30,68 @@
 <div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="../../">Start</a></li><li><a href="../../biologie/">Biologie</a></li><li><a href="../../geografie/">Geografie</a></li><li><a href="../../alle/">Material</a></li><li><a href="../../bne/">Nachhaltigkeit</a></li><li><a href="../../nachrichten/">Nachrichten</a></li><li><a href="../../begriffe/">Begriffe</a></li><li><a href="../../kalender/">Kalender</a></li></ul></nav></div></div>
 <div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
 
-<main id="inhalt" class="lab-w" data-werkzeug="energiebilanz">
+<main id="inhalt" class="mn-kurz" data-werkzeug="energiebilanz">
 <section class="titel rahmen" aria-labelledby="h-wz">
-  <p class="klein neben"><a href="../../geografie/">Geografie</a>, Modell, Klimawandel</p>
-  <div class="titel-text"><div><h1 id="h-wz">Energiebilanz der Erde</h1><p class="lead" style="margin-top:1.25rem">Die Sonne schickt Energie, die Erde gibt Wärme ab. Was passiert mit der Temperatur, wenn mehr Eis da ist oder mehr CO₂?</p></div><aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so">So arbeitest du</b></p><p class="klein">Lies zuerst die Aufgabe im Kasten. Vermute, dann probiere aus. Die Seite rechnet nur auf deinem Gerät und speichert nichts.</p></aside></div>
+  <p class="klein neben"><a href="../../geografie/">Geografie</a>, Klasse 9 und 10, Klimawandel</p>
+  <h1 id="h-wz">Warum wird die Erde wärmer?</h1>
+  <p class="lead">Die Sonne schickt Energie. Die Erde gibt Wärme ab. Verändere CO₂, Eis oder Sonne und lass die Zeit laufen.</p>
 </section>
-<div class="lab-rahmen rahmen passt passt-werkzeug"><div class="lab-portal" data-fach="geo">
-<div class="kasten"><b>Systeme erschließen (Modelle nutzen, Stufe F bis G):</b> <b>Sage vorher</b>, wie die Temperatur sich ändert, wenn die Erde mehr Sonnenlicht zurückwirft (z. B. mehr Eis) oder wenn die Atmosphäre mehr Wärme zurückhält (mehr Treibhausgase). <b>Verändere</b> die Regler, <b>beschreibe</b> die Wirkung und <b>erkläre</b> sie mit Energie, die ankommt und abgeht. <b>Beurteile</b> die Grenzen des Modells.</div>
-<div class="passt-tisch">
-<div class="passt-vor">
-<div class="regler">
-<div><label for="a">Rückstrahlung der Erde (Albedo): <output id="ao"></output></label><input type="range" id="a" min="0.15" max="0.55" step="0.01" value="0.30"></div>
-<div><label for="e">Wärme, die die Atmosphäre zurückhält: <output id="eo"></output></label><input type="range" id="e" min="0.5" max="0.95" step="0.01" value="0.78"></div>
-<div><label for="s">Sonneneinstrahlung (W/m² am Rand der Atmosphäre): <output id="so"></output></label><input type="range" id="s" min="1300" max="1420" step="1" value="1361"></div>
-</div>
-<div class="leiste" style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><button type="button" class="sek" id="r1">Ausgangslage</button><button type="button" class="sek" id="r2">Mehr Treibhausgase</button><button type="button" class="sek" id="r3">Mehr Eis (Albedo hoch)</button></div>
-</div>
-<div class="passt-bild">
-<div class="eb" id="eb"><div class="eb-l"><canvas aria-hidden="true"></canvas></div><svg viewBox="0 0 900 620" role="img" aria-label="Landschaft mit Pfeilen für Sonnenlicht und Wärme. Die Zahlen stehen in der Tabelle."></svg></div>
-<p class="eb-t">Mittlere Temperatur der Erde im Modell: <b id="T" aria-live="polite"></b></p>
-<p class="klein neben">Je breiter der Pfeil, desto mehr Energie. Eigenes Modell, kein echter Ort. Mit Blender gerendert, Bäume, Oberflächen und Himmel von Poly Haven (CC0).</p>
-</div>
-<div class="passt-nach">
-<table class="eb-tab"><tbody>
-<tr><th><i>1</i> Sonnenlicht kommt an</th><td id="w1"></td></tr>
-<tr><th><i>2</i> Licht wird zurückgeworfen</th><td id="w2"></td></tr>
-<tr><th><i>3</i> Der Boden gibt Wärme ab</th><td id="w3"></td></tr>
-<tr><th><i>4</i> Wärme kommt aus der Luft zurück</th><td id="w4"></td></tr>
-<tr><th><i>5</i> Wärme geht ins Weltall</th><td id="w5"></td></tr>
-<tr><th>Temperatur ohne Atmosphäre (Vergleich)</th><td id="T0"></td></tr></tbody></table>
-<p id="bil"></p>
-</div></div>
-<p class="kasten warn"><b>Modell (Ein-Schicht-Atmosphäre):</b> Die Erde nimmt Sonnenenergie auf und strahlt Wärme ab. Eine Schicht Atmosphäre hält einen Teil der Wärme zurück. Das Modell kennt keine Wolken, keine Meere, keine Jahreszeiten und keine Rückkopplungen und zeigt das Prinzip, nicht eine Vorhersage. Die Ausgangswerte (Albedo 0,30, Rückhalt 0,78) sind gerundete Näherungen, die ein Mittel von etwa 15 Grad Celsius ergeben.</p>
+<section class="abschnitt rahmen passt passt-modell" aria-labelledby="h-au1">
+  <h2 id="h-au1" class="vh">Energiebilanz der Erde</h2>
+  <div class="mb-paar mb-neu en-paar">
+  <div class="mb-links">
+    <p class="mn-knoepfe" role="group" aria-label="Was möchtest du tun?"><button type="button" class="knopf" data-modus="probe" aria-pressed="true">Ausprobieren</button><button type="button" class="knopf" data-modus="echt" aria-pressed="false">Seit 1850 nachrechnen</button></p>
+    <div class="en-bild"><div class="en-grund"><canvas id="en-land" aria-hidden="true"></canvas></div><canvas id="en-licht" role="img" aria-label="Küste mit Bergen, darüber Luft mit Treibhausgasen und das Weltall. Gelbes Sonnenlicht kommt an, ein Teil wird zurückgeworfen. Rote Wärme steigt vom Boden auf, ein Teil kommt aus der Luft zurück. Rechts steht ein Thermometer. Die Zahlen stehen in der Tabelle."></canvas></div>
+    <div class="au-regler en-uhr"><button type="button" class="knopf voll" id="en-ab">Zeit laufen lassen</button><label for="en-zeit">Zeit: <output id="en-zeit-wert">nach 0 Jahren</output><input type="range" id="en-zeit" min="0" max="200" step="1" value="0"></label></div>
+    <canvas id="en-kurve" role="img" aria-label="Kurve: Unterschied der Temperatur über die Jahre. Der Text rechts beschreibt den Stand."></canvas>
+  </div>
+  <div class="mb-rechts">
+    <div data-nur="probe">
+      <p class="hw-regler"><label for="en-co2">CO₂ in der Luft</label><output id="en-co2-wert">280 ppm</output><input type="range" id="en-co2" min="180" max="1120" step="10" value="280"></p>
+      <p class="hw-regler"><label for="en-a">Licht, das Eis, Wolken und Boden zurückwerfen</label><output id="en-a-wert">30 %</output><input type="range" id="en-a" min="27" max="33" step="0.5" value="30"></p>
+      <p class="hw-regler"><label for="en-s">Stärke der Sonne</label><output id="en-s-wert">1361 W/m²</output><input type="range" id="en-s" min="1340" max="1382" step="3" value="1361"></p>
+      <p class="mn-knoepfe" role="group" aria-label="Beispiele"><button type="button" class="knopf" id="en-r2">CO₂ verdoppeln</button><button type="button" class="knopf" id="en-r3">Mehr Eis</button><button type="button" class="knopf" id="en-r1">Von vorn</button></p>
+    </div>
+    <div data-nur="echt" hidden>
+      <p class="en-frage"><b>Wie geht es nach 2025 weiter?</b> Wähle, was mit dem CO₂ in der Luft passiert.</p>
+      <p class="mn-knoepfe" role="group" aria-label="CO₂ nach 2025"><button type="button" class="knopf" data-pfad="weiter" aria-pressed="true">Es steigt wie bisher</button><button type="button" class="knopf" data-pfad="gleich" aria-pressed="false">Es bleibt gleich</button><button type="button" class="knopf" data-pfad="sinkt" aria-pressed="false">Es sinkt langsam</button></p>
+      <p class="klein en-zeichen"><i class="en-rot"></i>Modell <i class="en-blau"></i>gemessen <i class="en-grau"></i>nach 2025</p>
+    </div>
+    <p class="en-wahl"><label><input type="checkbox" id="en-v" checked> Verstärkung durch Wasserdampf und Eis mitrechnen</label></p>
+    <p class="en-text" id="en-text" aria-live="polite"></p>
+    <div class="en-waage"><p><span>Energie kommt an und bleibt</span><b id="en-rein"></b></p><div class="en-rinne"><i class="en-b1" id="en-b1"></i></div><p><span>Wärme geht ins Weltall</span><b id="en-raus"></b></p><div class="en-rinne"><i class="en-b2" id="en-b2"></i></div></div>
+    <table class="eb-werte en-werte"><tbody>
+      <tr><th scope="row"><i>1</i>Sonnenlicht kommt an</th><td id="en-w1"></td></tr>
+      <tr><th scope="row"><i>2</i>Licht wird zurückgeworfen</th><td id="en-w2"></td></tr>
+      <tr><th scope="row"><i>3</i>Der Boden strahlt Wärme ab</th><td id="en-w3"></td></tr>
+      <tr><th scope="row"><i>4</i>So viel davon halten Treibhausgase zurück</th><td id="en-w4"></td></tr>
+      <tr><th scope="row"><i>5</i>Wärme geht ins Weltall</th><td id="en-w5"></td></tr>
+      <tr><th scope="row"><b>Mittlere Temperatur der Erde</b></th><td id="en-grad"></td></tr></tbody></table>
+  </div>
+  </div>
+</section>
+<section class="abschnitt rahmen" aria-labelledby="h-au2">
+  <h2 id="h-au2">Aufgaben</h2>
+  <ol class="au-aufg">
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span><b>Ordne</b> die Nummern 1 bis 5 im Bild der Tabelle zu. <b>Nenne</b> für jeden Strom, ob es Sonnenlicht oder Wärme ist.</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span>Drücke „CO₂ verdoppeln“. <b>Vermute</b>, wie viel wärmer es wird. Tippe deine Vermutung in die Kurve. Lass dann die Zeit laufen und <b>beschreibe</b> die Kurve.</li>
+    <li><span class="niv" aria-label="Niveau 1 von 3">●○○</span>Drücke „Mehr Eis“. <b>Beschreibe</b>, was mit dem Sonnenlicht und mit der Temperatur passiert.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Erkläre</b>, warum die Temperatur steigt, obwohl die Sonne nicht stärker scheint. Benutze die Wörter Sonnenlicht, Wärme und Treibhausgase.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Erkläre</b>, warum es nach dem Verdoppeln nicht sofort wärmer wird. Benutze das Wort Meer.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span>Wähle „Seit 1850 nachrechnen“. <b>Vergleiche</b> die rote Kurve mit den blauen Messpunkten. <b>Nenne</b> eine Zeit, in der beide gut passen, und eine Zeit, in der sie nicht gut passen.</li>
+    <li><span class="niv" aria-label="Niveau 2 von 3">●●○</span><b>Vergleiche</b> die drei Wege nach 2025. <b>Nenne</b> für jeden Weg die Temperatur im Jahr 2100.</li>
+    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span>Schalte die Verstärkung aus und rechne seit 1850. <b>Vergleiche</b> mit den Messpunkten. <b>Erkläre</b>, was das über Wasserdampf und Eis zeigt.</li>
+    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span>Jemand sagt: „Die Sonne ist schuld an der Erwärmung.“ Stelle CO₂ auf 280 ppm. <b>Ermittle</b>, wie viel stärker die Sonne scheinen müsste, damit es in 200 Jahren etwa 1,3 °C wärmer wird. In echt hat sich die Sonne seit 1850 im Mittel um weniger als 1 W/m² geändert. <b>Beurteile</b> die Aussage.</li>
+    <li><span class="niv" aria-label="Niveau 3 von 3">●●●</span><b>Beurteile</b>, was dieses Modell gut zeigt und was es nicht zeigen kann. <b>Nenne</b> je zwei Punkte.</li>
+  </ol>
+  <details class="au-hilfe"><summary>Wörter und Satzanfänge</summary><p class="mass"><b>E-ner-gie-bi-lanz:</b> Der Vergleich von Energie, die ankommt, und Energie, die weggeht.<br><b>W/m²:</b> Watt pro Quadratmeter. So viel Energie kommt in jeder Sekunde auf 1 Quadratmeter an. 1 W/m² klingt wenig. Auf der ganzen Erde ist das sehr viel.<br><b>ppm:</b> Teile pro Million. 280 ppm heißt: Von 1 Million Luftteilchen sind 280 CO₂.<br><b>Treib-haus-ga-se:</b> Gase in der Luft, die Wärme aufhalten, zum Beispiel CO₂, Wasserdampf und Methan. Sonnenlicht lassen sie durch.<br><b>Gleich-ge-wicht:</b> Es geht so viel weg, wie ankommt.<br><b>Ver-stär-kung:</b> Die Erwärmung sorgt selbst für noch mehr Erwärmung. Wärmere Luft enthält mehr Wasserdampf. Wasserdampf ist auch ein Treibhausgas. Und wo Eis schmilzt, wird weniger Licht zurückgeworfen.</p><p class="mass">Mehr CO₂ hält … zurück. Deshalb geht … ins Weltall.<br>Es kommt mehr Energie an, als …, deshalb …<br>Das Meer braucht lange, weil …</p></details>
+  <p class="klein neben mass"><b>Das ist ein Modell.</b> Es rechnet mit nur einer Temperatur für die ganze Erde. Es kennt keine Jahreszeiten, keine Wolkenänderungen, kein Wetter und keine einzelnen Länder. Die Werte stehen im Sachstandsbericht des Weltklimarats (IPCC 2021, Kapitel 7): Verdoppelt sich das CO₂, fehlen zuerst 3,9 W/m² Wärme beim Weggehen. Auf lange Zeit wird es dann etwa 3 °C wärmer, wahrscheinlich 2,5 bis 4 °C. Die Ausgangslage ist etwa 13,7 °C mit 280 ppm CO₂. Die Nummern 3 und 4 sind vereinfacht: In echt strahlt die Luft noch viel mehr Wärme hin und her, und der Boden gibt auch Wärme durch Verdunstung und warme Luft ab. Nummer 4 ist nur der Unterschied zwischen 3 und 5. Den nennt man Treibhauseffekt. Der Überschuss ist im Bild stark vergrößert, die Balken beginnen bei 200 W/m². Schnee und Eis im Bild sind nur ein Zeichen, kein Messwert.</p>
+  <p class="klein neben mass"><b>Seit 1850:</b> Das Modell rechnet nur mit CO₂. Andere Treibhausgase wärmen zusätzlich, Staub und Ruß aus Abgasen kühlen. Beides hebt sich zum Teil auf. Vulkane fehlen auch. Nach 2025 gilt: „steigt wie bisher“ sind 2,6 ppm mehr im Jahr, „sinkt langsam“ ist 1 ppm weniger im Jahr. Das CO₂ sinkt erst, wenn wir fast nichts mehr ausstoßen.</p>
+  <p class="klein neben mass"><b>Daten:</b> CO₂ aus „Indicators of Global Climate Change“ (Forster und andere), Temperatur von NOAA GlobalTemp, verglichen mit dem Mittel 1850 bis 1900. Werte für 2025 sind vorläufig. <b>Bild:</b> Eigenes Modell, kein echter Ort. Mit Blender gerendert, Bäume, Oberflächen und Himmel von Poly Haven (CC0).</p>
+</section>
 <script src="../../assets/js/kueste.js"></script>
-<script src="../../assets/js/energiebild.js"></script>
-<script>
-(function(){
- function $(i){return document.getElementById(i)}
- var EB=Energiebild($('eb'),'../../assets/garden/bilder/kueste/');
- var SIG=5.670374e-8;function c(x){return String(Math.round(x*10)/10).replace('.',',')}
- function rechne(){var a=+$('a').value,e=+$('e').value,S=+$('s').value;
-  var in_=S*(1-a)/4,T=Math.pow(in_/(SIG*(1-e/2)),0.25),T0=Math.pow(in_/SIG,0.25);
-  $('ao').textContent=String(a).replace('.',',');$('eo').textContent=String(e).replace('.',',');$('so').textContent=S;
-  var bo=in_/(1-e/2),w=[S/4,S/4*a,bo,bo*e/2,in_];
-  $('T').textContent=c(T-273.15)+' °C';w.forEach(function(x,i){$('w'+(i+1)).textContent=Math.round(x)+' W/m²'});$('T0').textContent=c(T0-273.15)+' °C';
-  $('bil').innerHTML='<b>Gleichgewicht:</b> '+Math.round(w[0])+' W/m² kommen an. '+Math.round(w[1])+' W/m² Licht und '+Math.round(w[0])+' − '+Math.round(w[1])+' = '+(Math.round(w[0])-Math.round(w[1]))+' W/m² Wärme gehen wieder ins Weltall.';
-  EB.zeige({albedo:a,rueckhalt:e,sonne:w[0],zurueck:w[1],boden:w[2],gegen:w[3],durch:bo*(1-e)})}
- ['a','e','s'].forEach(function(i){$(i).oninput=rechne});
- function set(a,e,s){$('a').value=a;$('e').value=e;$('s').value=s;rechne()}
- $('r1').onclick=function(){set(0.30,0.78,1361)};$('r2').onclick=function(){set(0.30,0.84,1361)};$('r3').onclick=function(){set(0.38,0.78,1361)};rechne();
-})();
-</script>
-</div></div>
+<script src="daten.js"></script>
+<script src="energie.js"></script>
 </main>
 <footer class="fuss">
   <div class="rahmen">
