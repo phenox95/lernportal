@@ -131,6 +131,13 @@ main .au-wahl{margin-top:var(--space-md)}
 .bz-text{margin:var(--space-xs) 0;min-height:3.4em;max-width:none}.bz-werte{margin-top:var(--space-xs)}
 .bz-zelle{width:52%;padding-left:.6rem}.bz-balken{display:block;height:1rem;background:#1F4A8C}
 
+/* Vererbung */
+.vb-paar .mb-links h3{float:none}.vb-paar .bfilm-bild{width:100%}
+.vb-bild{display:block;width:100%;height:auto;aspect-ratio:1.61;background:#F3F5E9}
+.vb-tun{margin:var(--space-xs) 0 0;max-width:none}.vb-tun .knopf{margin:0 var(--space-sm) var(--space-xs) 0}
+.vb-text{margin:var(--space-xs) 0 0;min-height:5em;max-width:none}
+.vb-m{color:#A3240F;font-weight:700}.vb-v{color:#1F4A8C;font-weight:700}
+
 /* Enzyme */
 .ez-bild{display:block;width:100%;height:auto;aspect-ratio:1.39;background:#F3F5E9}
 .ez-wahl{margin:0 0 var(--space-xs);max-width:none}.ez-wahl .knopf{margin:0 var(--space-xs) var(--space-xs) 0}
@@ -145,6 +152,8 @@ main .au-wahl{margin-top:var(--space-md)}
 .mn-knoepfe .knopf[aria-pressed="true"]{border-bottom:3px solid var(--color-accent);color:var(--color-accent)}
 @media (min-width:44em){.mb-paar.mb-neu:not(.mb-drei){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-column-gap:var(--space-lg);align-items:start;width:94vw;max-width:104rem;margin-left:50%;transform:translateX(-50%)}.mb-paar.mb-neu:not(.mb-drei) .mb-links{display:block}.mb-paar.mb-neu>div+div{margin-top:0}}
 @media (min-width:62em){.mn-kurz .lead{max-width:none}.mn-kurz .passt{padding-top:var(--space-md)}.passt-modell .mb-neu h3{float:none;min-height:0;line-height:1.3;margin:0 0 var(--space-xs)}.passt-modell .mb-neu .mb-links h3{margin-right:0}}
+@media (min-width:62em){#vb-bild{max-width:max(calc((100vh - 33rem) * 1.613),22rem)}}
+
 @media (min-width:62em){#ez-bild{max-width:max(calc((100vh - 32rem) * 1.387),22rem)}}
 
 
