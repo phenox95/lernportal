@@ -70,3 +70,4 @@
 .pr-folie .km-ein input, .pr-folie .qs-hand input { border-radius: 0; }
 .pr-folie input[type="range"] { accent-color: var(--color-accent); }
 @media (prefers-reduced-motion: reduce) { .pr-folie[data-einfach] .pr-schritt { -webkit-transition: none; transition: none; } }
+.pr-dunkel .pr-niveau { color: var(--color-tinte-ink); }

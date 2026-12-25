@@ -121,3 +121,8 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 - `schnitt-*`: Ausschnitte aus dem eigenen Monsun-Modell (`tools/monsun-modell/`), Landfarben Sentinel-2, ESA WorldCover, CC BY 4.0.
 - Diagramme Mumbai, Cherrapunji, Kalkutta: eigene Zeichnungen, Werte gerundet nach GHCN-Daily, NOAA National Centers for Environmental Information.
 - Buchbilder in `monsun-indien/praesentation/bilder/` und `jangtse-hochwasser/bilder/`: Diercke Geographie 7/8, Westermann. Keine freie Lizenz, auf Wunsch von Felix im Portal, Seite steht am Bild.
+
+## Präsentationen Migration (`geografie/klasse-8/migration/`, 24.12.2026)
+
+- Im Ordner `geografie/klasse-8/migration/bilder/`: Fotos von Flickr (CC BY 2.0, über Open Images), zum Teil zugeschnitten mit `tools/pyramiden/fotos.py`. Urheber, Lizenz und Adresse je Bild: `geografie/klasse-8/migration/quelle/bilder.json`.
+- Bevölkerungspyramiden auf den Folien: eigene Zeichnung. Daten: United Nations, World Population Prospects 2024, CC BY 3.0 IGO.
