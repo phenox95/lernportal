@@ -18,7 +18,7 @@ def nachweis(*namen):
         if " " in n:
             return n
         t = FOTOS.nachweis(n)
-        for w, namen in (("Zeichnung:", ("magen-schnitt",)), ("Wandtafel:", ("wandtafel", "verdauung", "verdauung-grau")), ("Röntgenbild:", ("roentgen",))):
+        for w, namen in (("Zeichnung:", ("magen-schnitt", "speicheldruesen")), ("Wandtafel:", ("wandtafel", "verdauung", "verdauung-grau")), ("Röntgenbild:", ("roentgen",))):
             if n in namen:
                 t = t.replace("Foto:", w, 1)
         return t
@@ -39,6 +39,23 @@ def magen(pfad="../../bilder/magen-schnitt.webp", farbe="currentColor", groesse=
             '<image href="%s" x="0" y="0" width="1440" height="942"/>' % pfad +
             "".join('<path d="M%d %dL%d %d" stroke="%s" stroke-width="4" fill="none"/><circle cx="%d" cy="%d" r="8" fill="%s"/><text x="%d" y="%d" text-anchor="%s" font-size="%d" font-weight="700" fill="%s">%s</text>'
                     % (a + b + (farbe,) + b + (farbe, x, y, art, groesse, farbe, t)) for t, x, y, art, a, b in TEILE) + '</svg>')
+
+
+# Speicheldrüsen: Text, Lage des Textes, Ankerart, Linie von, Linie bis (Maße des Bildes 960 × 829)
+DRUESEN_MUND = (("Ohrspeicheldrüse", -20, 560, "end", (-8, 548), (215, 480)),
+                ("Unterkieferdrüse", -20, 760, "end", (-8, 748), (425, 655)),
+                ("Unterzungendrüse", 820, 640, "start", (808, 628), (650, 628)),
+                ("Zunge", 820, 480, "start", (808, 470), (600, 548)))
+
+
+def speicheldruesen(pfad="../../bilder/speicheldruesen.webp", farbe="#111", groesse=50):
+    """Speicheldrüsen im Kopf (Gray’s Anatomy, 1918), gelb eingefärbt, mit deutscher Beschriftung"""
+    rand = round(groesse * 9.4) + 30
+    breit = rand + 850 + round(groesse * 9.4)
+    return ('<svg class="sw-druesen" viewBox="%d 0 %d 829" role="img" aria-label="Kopf von der Seite, Wange geöffnet. Drei Speicheldrüsen sind gelb: vor dem Ohr, unter dem Unterkiefer und unter der Zunge.">'
+            '<rect x="%d" y="0" width="%d" height="829" fill="#fff"/><image href="%s" x="0" y="0" width="960" height="829"/>' % (-rand, breit, -rand, breit, pfad) +
+            "".join('<path d="M%d %dL%d %d" stroke="%s" stroke-width="4" fill="none"/><circle cx="%d" cy="%d" r="8" fill="%s"/><text x="%d" y="%d" text-anchor="%s" font-size="%d" font-weight="700" fill="%s">%s</text>'
+                    % (a + b + (farbe,) + b + (farbe, x, y, art, groesse, farbe, t)) for t, x, y, art, a, b in DRUESEN_MUND) + '</svg>')
 
 
 # Weg der Nahrung: Name, Lage des Textes, Ankerart, Linie von, Linie bis (Maße des Bildes 1128 × 1588)
