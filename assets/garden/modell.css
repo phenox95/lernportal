@@ -130,3 +130,11 @@ main .au-wahl{margin-top:var(--space-md)}
 .bz-wahl .knopf[aria-pressed="true"]{border-bottom:3px solid var(--color-accent);color:var(--color-accent)}
 .bz-text{margin:var(--space-xs) 0;min-height:3.4em;max-width:none}.bz-werte{margin-top:var(--space-xs)}
 .bz-zelle{width:52%;padding-left:.6rem}.bz-balken{display:block;height:1rem;background:#1F4A8C}
+
+/* Neue Modelle: Bild links, Regler und Erklaerung rechts, schon ab kleinen Tablets */
+.mb-neu h3{margin:0 0 var(--space-xs)}.mb-neu input[type=range]{accent-color:var(--color-accent)}.mn-knoepfe{margin:0 0 var(--space-xs);max-width:none}.mn-knoepfe .knopf{margin:0 var(--space-sm) .2rem 0}
+.mn-knoepfe .knopf[aria-pressed="true"]{border-bottom:3px solid var(--color-accent);color:var(--color-accent)}
+@media (min-width:44em){.mb-paar.mb-neu:not(.mb-drei){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-column-gap:var(--space-lg);align-items:start;width:94vw;max-width:104rem;margin-left:50%;transform:translateX(-50%)}.mb-paar.mb-neu:not(.mb-drei) .mb-links{display:block}.mb-paar.mb-neu>div+div{margin-top:0}}
+@media (min-width:62em){.mn-kurz .lead{max-width:none}.mn-kurz .passt{padding-top:var(--space-md)}.passt-modell .mb-neu h3{float:none;min-height:0;line-height:1.3;margin:0 0 var(--space-xs)}.passt-modell .mb-neu .mb-links h3{margin-right:0}}
+@media (min-width:62em){.mb-paar.mb-neu.he-paar:not(.mb-drei){grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.passt-modell .he-paar .bfilm-bild,.passt-modell .he-paar .au-bild{max-width:max(calc((100vh - 35rem) * 1.778),26rem)}}
+@media (min-width:62em){.passt-modell .mb-neu.he-paar .mb-links h3{float:left;line-height:2.75rem}}

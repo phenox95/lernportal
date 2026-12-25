@@ -113,12 +113,18 @@ def innen(b,p=None,ganz=1.):
             iy,ix=np.clip(Y.astype(int),0,H-1),np.clip(X.astype(int),0,W-1); fehl=np.clip(r*.75-dd[iy,ix],0,6)*(~vo); X=X+gx[iy,ix]*fehl; Y=Y+gy[iy,ix]*fehl
         nei=np.abs((q[:,3]/np.pi)%2-1)*(NEI-1); o=np.argsort(r); male(B,M,SP,X[o],Y[o],r[o],nei.astype(np.int64)[o],q[o,4],FARB[q[o,7].astype(int)],(q[:,5]*ganz)[o],vo[o])
     return auf(B,glas(A,K,TA))
-def aussen(b):
-    x=(b%1)*12; k=int(x); return auf(hg,lies('au2/%03d.png'%(k*16))*(1-x+k)+lies('au2/%03d.png'%((k+1)%12*16))*(x-k))
+AU={}
+def aussen(b,zoom=1.):
+    """Herz von aussen. Die Bilder zeigen 1,25-mal so viel wie das Filmbild (1800x1012); zoom 0,8 = alles, 1 = genau passend zum Schnitt."""
+    def au(k):
+        if k not in AU: AU[k]=lies('au3/%03d.png'%(k%12*16))
+        return AU[k]
+    x=(b%1)*12; k=int(x); g=au(k)*(1-x+k)+au(k+1)*(x-k); h,w=g.shape[:2]
+    return auf(hg,cv2.warpAffine(g,np.float32([[zoom,0,W/2-zoom*w/2],[0,zoom,H/2-zoom*h/2]]),(W,H),flags=cv2.INTER_AREA if zoom<1 else cv2.INTER_LINEAR))
 FPS=24; T1,T2=80,118; T2b=T2+15*24; T3=T2b+8*24; T4=T3+100   # aussen, oeffnen, Zeitlupe mit Erklaerung, Zeitlupe mit Weg, echtes Tempo
 _ph=PI([0,3,5.5,9.5,11.5,15],[0,.145,.232,.53,.60,1])   # die wichtigen Stellen laufen langsamer
 def bild(n):
-    if n<T1: return aussen(n/20.)
+    if n<T1: q=np.clip((n-14)/(T1-16),0,1); return aussen(n/20.,.8+.2*q*q*(3-2*q))
     if n<T2:   # Vorderseite verblasst von links nach rechts
         f=(n-T1)/(T2-T1); a=aussen(0); c=innen(.86+.14*f); g=np.clip((f*1.35-(xx-380)/760)/.3,0,1)[...,None]; g=g*g*(3-2*g); return a*(1-g)+c*g
     if n<T2b: return innen(float(_ph((n-T2)/24)))
