@@ -126,6 +126,7 @@ main .au-wahl{margin-top:var(--space-md)}
 
 /* Alterspyramide */
 .bv-paar .mb-links h3{float:none}
+.bv-tun .knopf[aria-pressed="true"]{border-bottom:3px solid var(--color-accent);color:var(--color-accent)}
 .bv-bild{display:block;width:100%;height:auto;aspect-ratio:1.171;background:#F3F5E9;margin:0 0 var(--space-xs)}
 .bv-regler{margin:0 0 var(--space-xs);max-width:none;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem}
 .bv-regler label{flex:1 1 9rem;font-size:.95em}

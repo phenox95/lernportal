@@ -33,6 +33,10 @@ Ab 2020 in Fünf-Jahres-Schritten:
 3. **Zuwanderung**: der Regler gibt *zusätzliche* Menschen dazu, verteilt auf 15 bis 44 Jahre.
 4. Kinder je Frau ≈ 7 mal der abgelesene Faktor (sieben Altersgruppen zwischen 15 und 49).
 
-Mit Regler 0 kommt die eigene Rechnung nahe an die UN-Vorausberechnung heran
-(Deutschland 2070: 72 Mio. gegenüber 77 Mio. der UN, Anteil ab 65 Jahren 30,3 % gegenüber 30,6 %).
-Die Abweichung entsteht durch feste Raten und die Rundung der Kinderzahl.
+Die offene Gruppe 100+ sammelt die 95- bis 99-Jährigen und die, die schon 100 waren.
+Beide bekommen denselben Anteil, sonst würden Menschen doppelt gezählt.
+
+Die Kinderzahl bleibt bis 2100 gleich, bei der UN ändert sie sich. Deshalb weichen beide
+Rechnungen mit der Zeit voneinander ab (Prüfung: `node tools/bevoelkerung-modell/pruefen.js`):
+Deutschland 2050 79 gegenüber 80 Mio., 2100 65 gegenüber 75 Mio.; Nigeria 2100 1 609
+gegenüber 733 Mio., weil die UN dort von 5,4 auf 2,3 Kinder sinkt. Das steht auch auf der Seite.

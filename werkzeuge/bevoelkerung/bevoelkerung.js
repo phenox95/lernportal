@@ -21,6 +21,7 @@
 
   /* ---------- eigene Vorausberechnung ---------- */
   function frauen1549(f) { var s = 0, k; for (k = 3; k <= 9; k++) s += f[k]; return s; }
+  function jeFrau(t) { return (D.daten[land].M[0][t + 1] + D.daten[land].F[0][t + 1]) / frauen1549(reihe(land, "F", t)); }
   function raten() {
     /* Ueberlebensrate je Altersgruppe aus den echten Zahlen: Wie viele der Gruppe k
        sind fuenf Jahre spaeter in Gruppe k+1? Mittel ueber die Jahre 2020 bis 2050. */
@@ -30,14 +31,16 @@
         z = 0; w = 0;
         for (t = i0; t < i0 + 6; t++) {
           var vor = D.daten[land][x][k][t], nach = D.daten[land][x][Math.min(k + 1, n - 1)][t + 1];
+          /* Die letzte Gruppe (100+) ist offen: Sie sammelt die 95- bis 99-Jaehrigen UND die, die schon 100 waren.
+             Beide bekommen deshalb denselben Anteil, sonst wuerden Menschen doppelt gezaehlt. */
+          if (k >= n - 2) vor = D.daten[land][x][n - 2][t] + D.daten[land][x][n - 1][t];
           if (vor > 0) { z += Math.min(1.25, nach / vor); w++; }
         }
         s[x].push(w ? z / w : 0.9);
       }
     }
-    /* Geburten je Frau zwischen 15 und 49, aus dem UN-Lauf abgelesen */
-    var f = reihe(land, "F", i0), kinder0 = (D.daten[land]["M"][0][i0 + 1] + D.daten[land]["F"][0][i0 + 1]) / frauen1549(f);
-    return { s: s, b: kinder0 };
+    /* Kinder unter 5 je Frau zwischen 15 und 49, aus dem UN-Lauf abgelesen: heute und am Ende */
+    return { s: s, b: jeFrau(i0), ende: jeFrau(D.jahre.length - 2) };
   }
   function rechne() {
     var i0 = D.jahre.indexOf(2020), r = raten(), n = D.alter.length;
@@ -136,7 +139,7 @@
     t += "Unter 15 Jahren: " + komma(100 * u15 / ges, 1) + " %. 65 Jahre und älter: " + komma(100 * ue65 / ges, 1) + " %.<br>";
     t += "Auf 100 Menschen im Alter von 15 bis 64 kommen " + Math.round(100 * ue65 / arbeit) + " Menschen ab 65.<br>";
     t += "Die Hälfte der Menschen ist jünger als etwa " + komma(mitte, 0) + " Jahre.";
-    if (jahr() > 2020) t += "<br><i>" + (modus === "eigen" ? "Das hast du selbst gerechnet." : "Das ist eine Vorausberechnung der UN, keine Messung.") + "</i>";
+    if (jahr() > 2020) t += "<br><i>" + (modus === "eigen" ? "Das hast du selbst gerechnet." : "Das ist eine Vorausberechnung der UN von 2019, keine Messung.") + "</i>";
     el("bv-text").innerHTML = t;
   }
   function neu() { if (modus === "eigen") rechne(); male(); text(); }
@@ -145,7 +148,7 @@
   function regler(id, f) { var e = el(id); if (e) e.addEventListener("input", function () { f(parseFloat(e.value)); neu(); }); }
   regler("bv-jahr", function (v) { jahrNr = Math.round(v); el("bv-jahr-wert").textContent = D ? jahr() + "" : ""; });
   regler("bv-kinder", function (v) { kinder = v; el("bv-kinder-wert").textContent = komma(v, 1); });
-  regler("bv-zu", function (v) { zuwanderung = v; el("bv-zu-wert").textContent = Math.round(v) + " 000 je Jahr"; });
+  regler("bv-zu", function (v) { zuwanderung = v; el("bv-zu-wert").textContent = (v ? Math.round(v) + " 000" : "0") + " je Jahr"; });
 
   function setzeLand(name) {
     land = name;
@@ -153,7 +156,10 @@
     grundKinder = r.b * 7;                       /* Faustformel: sieben Altersgruppen zwischen 15 und 49 */
     kinder = Math.round(grundKinder * 10) / 10;
     el("bv-kinder").value = kinder; el("bv-kinder-wert").textContent = komma(kinder, 1);
-    el("bv-grund").textContent = komma(grundKinder, 1);
+    el("bv-grund").textContent = komma(grundKinder, 1); el("bv-ende").textContent = komma(r.ende * 7, 1);
+    /* In die ganze Welt kann niemand zuwandern */
+    var welt = name === "Welt"; el("bv-zu").disabled = welt;
+    if (welt) { zuwanderung = 0; el("bv-zu").value = 0; el("bv-zu-wert").textContent = "0 je Jahr"; }
   }
   el("bv-land").addEventListener("change", function () { setzeLand(this.value); neu(); });
   el("bv-vergleich").addEventListener("change", function () { vergleich = this.value; neu(); });
