@@ -195,3 +195,6 @@ html.lp-lesen-schmal .pr-folie .ub-voll th, html.lp-lesen-schmal .pr-folie .ub-v
 html.lp-lesen-schmal .pr-folie .ub-voll th { font-size: 15px !important; }
 html.lp-lesen-schmal .pr-folie .ub-raster-3 .ze-foto p { padding-left: 4px; padding-right: 4px; font-size: 14px !important; -webkit-hyphens: auto; hyphens: auto; }
 html.lp-lesen-schmal .pr-folie .ub-lupe img { height: 100% !important; }
+/* Handy: Kopfzeile bricht als Ganzes um, „5 Min.“ bleibt zusammen */
+html.lp-lesen-schmal .pr-folie .pr-phase.pr-phase { -webkit-flex-direction: row !important; flex-direction: row !important; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-items: baseline !important; align-items: baseline !important; }
+html.lp-lesen-schmal .pr-folie .pr-phase .pr-zeit { width: auto !important; white-space: nowrap; }
