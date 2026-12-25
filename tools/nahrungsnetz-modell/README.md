@@ -10,7 +10,7 @@ Beobachtungsnummer, Urheber und Lizenz stehen in `fotos.json` und in
 Keine Personen und keine Kennzeichen sind zu sehen.
 
 ## Rechnung (werkzeuge/nahrungsnetz/nahrungsnetz.js)
-16 Arten, 25 Pfeile. Jede Art startet bei 100.
+16 Arten, 24 Pfeile. Jede Art startet bei 100.
 
 Damit am Anfang nichts von selbst wächst oder schrumpft, wird der Nahrungsfluss
 von unten nach oben verteilt:
@@ -26,5 +26,10 @@ von unten nach oben verteilt:
 
 So ist der Start ein echtes Gleichgewicht, jede Art hat eine positive
 Sterberate, und jede Lücke erzeugt eine Kette, die man am Netz ablesen kann.
-Geprüft wurde jede der 16 Arten einzeln (siehe Kommentar im Pull Request).
+
+4. Jede Tierart erneuert ihren Bestand gleich schnell (`UMSATZ = 2` mal im Jahr). Ohne
+   diesen Schritt überlebten Tiere weit oben im Netz jahrzehntelang ohne Nahrung: Der
+   Marienkäfer stand 30 Jahre ohne Blattläuse noch bei 48 Prozent. Jetzt verschwindet er.
+
+Alle 16 Arten einzeln prüfen: `node tools/nahrungsnetz-modell/pruefen.js`.
 Die Zahlen sind keine Vorhersage, sondern zeigen die Richtung.

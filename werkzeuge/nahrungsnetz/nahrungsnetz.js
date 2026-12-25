@@ -12,7 +12,7 @@
     ["fuchs", "Rotfuchs", 1.8, 3, "tier"], ["meise", "Blaumeise", 3.2, 3, "tier"], ["bussard", "Mäusebussard", 4.6, 3, "tier"]];
   /* Wer frisst wen: [Beute, Räuber] */
   var P = [["gras", "heuschrecke"], ["gras", "reh"], ["gras", "maus"], ["brennnessel", "reh"], ["brennnessel", "raupe"], ["brennnessel", "blattlaus"],
-    ["eiche", "raupe"], ["eiche", "blattlaus"], ["eiche", "maus"], ["eiche", "regenwurm"], ["eiche", "pilz"],
+    ["eiche", "raupe"], ["eiche", "blattlaus"], ["eiche", "regenwurm"], ["eiche", "pilz"],
     ["blattlaus", "marienkaefer"], ["blattlaus", "spinne"], ["heuschrecke", "spinne"], ["heuschrecke", "igel"], ["heuschrecke", "bussard"],
     ["raupe", "meise"], ["raupe", "igel"], ["spinne", "meise"], ["blattlaus", "meise"], ["regenwurm", "igel"], ["regenwurm", "bussard"],
     ["maus", "fuchs"], ["maus", "bussard"], ["igel", "fuchs"]];
@@ -23,10 +23,10 @@
     pilz: "Der Hallimasch zersetzt totes Holz. So kommen die Stoffe zurück in den Boden.",
     regenwurm: "Der Regenwurm frisst totes Laub. Er ist ein Zersetzer und selbst Beute.",
     heuschrecke: "Die Heuschrecke frisst Gras. Sie ist ein Pflanzenfresser.",
-    reh: "Das Reh frisst Gras, Kräuter und junge Blätter. Erwachsene Rehe frisst hier kein Tier.",
-    raupe: "Die Raupe des Tagpfauenauges frisst Brennnessel-Blätter.",
+    reh: "Das Reh frisst Gras, Kräuter und junge Blätter. In diesem Netz hat es keinen Feind. In Brandenburg jagt es der Wolf.",
+    raupe: "Raupen fressen Blätter. Das Foto zeigt Raupen vom Tagpfauenauge, sie fressen Brennnesseln. Andere Raupen leben an der Eiche.",
     blattlaus: "Blattläuse saugen Saft aus Pflanzen. Sie vermehren sich sehr schnell.",
-    maus: "Die Feldmaus frisst Samen, Gras und Eicheln. Sie ist die wichtigste Beute im Netz.",
+    maus: "Die Feldmaus frisst Gräser, Kräuter und Samen. Sie ist die wichtigste Beute im Netz.",
     spinne: "Die Kreuzspinne fängt Insekten im Netz. Sie ist ein Fleischfresser.",
     marienkaefer: "Ein Marienkäfer frisst am Tag bis zu 50 Blattläuse.",
     igel: "Der Igel frisst Würmer, Raupen und Insekten.",
@@ -40,7 +40,7 @@
   var N = {}, N0 = {}, FRISST = {}, FEINDE = {}, i, k;
   for (i = 0; i < A.length; i++) { FRISST[A[i][0]] = []; FEINDE[A[i][0]] = []; }
   for (i = 0; i < P.length; i++) { FRISST[P[i][1]].push(P[i][0]); FEINDE[P[i][0]].push(P[i][1]); }
-  var e = 0.55, r = 2.4, K = 160, D = 0.7, TEIL = 0.6, AR = {}, sterb = {}, dicht = {};
+  var e = 0.55, r = 2.4, K = 160, D = 0.7, TEIL = 0.6, AR = {}, sterb = {}, dicht = {}, eile = {}, UMSATZ = 2;
   function art(k) { for (var i = 0; i < A.length; i++) if (A[i][0] === k) return A[i]; }
   /* Gleichgewicht: Jede Art startet bei 100 und bleibt dort, solange nichts fehlt.
      Dazu wird der Nahrungsfluss von unten nach oben verteilt: Was eine Art gewinnt,
@@ -67,6 +67,9 @@
     }
     for (i = 0; i < A.length; i++) {
       k = A[i][0];
+      /* Tempo: Jede Tierart erneuert ihren Bestand gleich schnell (UMSATZ mal im Jahr). Ohne das
+         wuerden Tiere weit oben im Netz jahrzehntelang ohne Nahrung ueberleben. Das Gleichgewicht aendert sich nicht. */
+      eile[k] = art(k)[4] === "pflanze" ? 1 : UMSATZ * 100 / gewinn[k];
       if (art(k)[4] === "pflanze") { sterb[k] = 0; dicht[k] = 0; continue; }
       s = (FEINDE[k].length ? (1 - TEIL) : 1) * gewinn[k];     /* Rest: Sterben */
       sterb[k] = (1 - D) * s / 100; dicht[k] = D * s / 10000;
@@ -84,7 +87,7 @@
       if (art(k)[4] === "pflanze") zu = r * x * (1 - x / K);
       else for (j = 0; j < FRISST[k].length; j++) zu += e * AR[k][FRISST[k][j]] * N[FRISST[k][j]] * x;
       for (j = 0; j < FEINDE[k].length; j++) ab += AR[FEINDE[k][j]][k] * N[FEINDE[k][j]] * x;
-      neu[k] = Math.max(0, x + dt * (zu - ab - sterb[k] * x));
+      neu[k] = Math.max(0, x + dt * eile[k] * (zu - ab - sterb[k] * x));
       if (neu[k] < 0.8) neu[k] = 0;
       if (neu[k] > 400) neu[k] = 400;
     }
