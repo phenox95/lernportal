@@ -112,3 +112,12 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 - Im Ordner `biologie/klasse-10/genetik/bilder/`: Fotos von Flickr (CC BY 2.0, über Open Images) und iNaturalist (CC BY 4.0), zugeschnitten mit `tools/genetik-bilder/`. Urheber, Lizenz und Adresse je Bild: `biologie/klasse-10/genetik/quelle/bilder.json`. `obst-rot-gruen.webp`: dasselbe Foto wie `obst.webp`, Farben umgerechnet nach Machado u. a. (2009).
 - `blut-rund`, `blut-sichel`, `dna-stueck`, `haemoglobin`: Ausschnitte aus den eigenen Bildern in `bilder/genmutation/`. DNA (1BNA) und Hämoglobin (2HBS) aus der Protein Data Bank (CC0), die Blutzellen sind nachgebaut.
 - `karte-laktose.webp`: eigene Karte, Umrisse und Relief aus Natural Earth (gemeinfrei), Klassen nach Schulbuch, schematisch. Rechenweg: `biologie/klasse-10/genetik/hundezuchtverein/quelle/karte-laktose.py`.
+
+## Präsentationen Risikoräume (`geografie/klasse-7/risikoraeume/`, 24.12.2026)
+
+- Im Ordner `geografie/klasse-7/risikoraeume/bilder/`: Fotos von Flickr (CC BY 2.0, über Open Images) und Wikimedia Commons, zugeschnitten mit `tools/risikoraeume-bilder/`. Urheber, Lizenz und Adresse je Bild: `geografie/klasse-7/risikoraeume/quelle/bilder.json`.
+- `karte-europa`, `karte-sizilien`, `karte-jangtse`: eigene Karten. Höhen und Meerestiefen: Tilezen/Mapzen Terrain Tiles (ETOPO1, NOAA; GMTED2010 und SRTM, courtesy of the U.S. Geological Survey; weitere Quellen: github.com/tilezen/joerd, docs/attribution.md). Küsten, Grenzen, Flüsse: Natural Earth, gemeinfrei.
+- `regen-winter`, `regen-sommer`: eigene Karten. Niederschlag und Wind: ERA5, Mittel 1990 bis 2019. Enthält veränderte Informationen des Copernicus Climate Change Service; weder die Europäische Kommission noch ECMWF haften für die Nutzung. Höhen wie oben.
+- `schnitt-*`: Ausschnitte aus dem eigenen Monsun-Modell (`tools/monsun-modell/`), Landfarben Sentinel-2, ESA WorldCover, CC BY 4.0.
+- Diagramme Mumbai, Cherrapunji, Kalkutta: eigene Zeichnungen, Werte gerundet nach GHCN-Daily, NOAA National Centers for Environmental Information.
+- Buchbilder in `monsun-indien/praesentation/bilder/` und `jangtse-hochwasser/bilder/`: Diercke Geographie 7/8, Westermann. Keine freie Lizenz, auf Wunsch von Felix im Portal, Seite steht am Bild.

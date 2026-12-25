@@ -1,183 +1,88 @@
-<!doctype html>
-<!-- Gestaltung nach dem Skill "unslop" von Damir Sokolovsky (@heydamir), CC BY 4.0, https://github.com/heydamir/unslop -->
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../../../assets/favicon/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../../../../assets/favicon/apple-touch-icon.png">
-<title>Erdbeben – Stunde 5: Die Erdbebenkonferenz</title>
-<meta name="description" content="Geografie Klasse 7, Leben in Risikoräumen: Die Erdbebenkonferenz. Rollenspiel in drei Runden (Statements, Diskussion, Priorisieren), Auswertung, Tafelbild und Hefteintrag.">
-<link rel="stylesheet" href="../../../../../assets/css/material.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation-design.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation.css">
-<link rel="stylesheet" href="../../../../../assets/css/stunde.css">
-<script src="../../../../../assets/js/prefs.js"></script>
-<script src="../../../../../assets/js/material.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Erdbebenkonferenz (Geo 7)</title>
+<meta name="description" content="Präsentation Geografie Klasse 7: Rollenspiel Erdbebenkonferenz in Tokio, Maßnahmen ordnen und beurteilen.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-lernen.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-ueben.css">
+<script src="../../../../../assets/garden/garden.js"></script>
 <style>
-/* Aussehen steht in praesentation-design.css (Fach Geografie = Rostrot). Hier nur, was diese Stunde zusätzlich braucht. */
-.ct{font-weight:500;font-size:24px;color:var(--dk);margin:0 0 8px}
-.mint ol{margin:4px 0 0;padding-left:32px;font-size:24px;line-height:1.5}
-.gross{font-size:40px;font-weight:500;line-height:1.2;margin:4px 0 10px}
-.dkcard{background:var(--dk);color:#fff;border-radius:16px;padding:22px 28px}
-.dkcard .ct{color:#fff}
-.dkcard .gross{font-size:38px;margin-bottom:0}
-.drei{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.drei .mint p{font-size:26px}
-.drei .gross{font-size:36px;color:var(--g)}
-.drei small{display:block;margin-top:10px;font-weight:500;color:var(--dk)}
-.lueck.breit{min-width:430px}
-.satz{font-size:34px;font-weight:500;margin:12px 0}
-.zonen.zwei{grid-template-columns:1fr 1fr}
-.zone h3{font-size:24px}
+.ge-dicht h2 { font-size: 44px; margin: 2px 0 16px; }
+.ge-dicht .pr-auftrag { max-width: none; font-size: 22px; line-height: 1.32; margin-bottom: 10px; }
+.ge-dicht .pr-nr { width: auto; min-width: 32px; padding-right: 8px; font-size: 26px; }
+.ge-dicht .pr-niveau { margin-top: 1px; font-size: 17px; }
+.ge-dicht .pr-hilfe { max-width: none; margin-top: 10px; padding: 10px 16px; font-size: 20px; line-height: 1.35; }
+.ge-dicht .pr-tipp { font-size: 18px; margin-top: 8px; }
+.ge-zwei { display: grid; grid-gap: 32px; -webkit-align-items: start; align-items: start; }
+.ge-text { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.38; }
+.ge-text h3 { margin: 0 0 8px; font-size: 24px; }
+.ge-text p { margin: 0 0 8px; }
+.ge-text p:last-child { margin-bottom: 0; }
+.ge-kette { margin: 0; font-size: 20px; }
+.pr-nachweis.ge-fest { position: static; margin-top: 10px; }
+.pr-folie sup { font-size: .65em; line-height: 0; }
+.pr-dunkel .ge-text { background: rgba(255, 255, 255, .09); color: var(--color-tinte-ink); }
+.pr-dunkel .ge-text b, .pr-dunkel .ge-text h3 { color: var(--color-tinte-kopf); }
+.ri-foto img { display: block; width: 100%; height: auto; }
+.ri-bild { position: relative; }
+.ri-bild img { display: block; width: 100%; height: auto; }
+.ri-bild svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.ri-meldung { padding: 20px 26px; background: rgba(255, 255, 255, .09); }
+.ri-meldung p { margin: 0; font-size: 22px; line-height: 1.35; color: var(--color-tinte-ink); }
+.ri-meldung .ri-zahl { margin: 6px 0; font: 700 44px/1.15 Andika, sans-serif; color: var(--color-sonne); }
+.ri-meldung .ri-ort { font-weight: 700; color: var(--color-tinte-kopf); }
+.ri-meldung small { display: block; margin-top: 8px; font-size: 15px; line-height: 1.35; }
+.ri-meldung a { color: inherit; }
+.pr-dunkel h3 { margin: 0 0 8px; font-size: 26px; color: var(--color-tinte-kopf); }
+.ri-tab .pr-tab .ub-schreib { min-height: 50px; padding: 4px 10px; font-size: 19px; }
+.ri-tab .pr-tab thead th { font-size: 22px; }
+.ri-tab .pr-tab td { padding: 5px 8px; }
+
+.to-liste { margin: 0; padding: 0 0 0 34px; font-size: 25px; line-height: 1.4; }
+.to-liste li { margin: 0 0 8px; }
+.to-runden { display: -webkit-flex; display: flex; margin: 24px 0 0; padding: 0; list-style: none; }
+.to-runden li { -webkit-flex: 1; flex: 1; margin-right: 16px; padding: 16px 20px; border-top: 5px solid var(--color-accent); background: var(--color-paper-2); font-size: 23px; line-height: 1.3; }
+.to-runden b { display: block; font: 600 28px/1.2 var(--font-display, serif); color: var(--color-ink); }
+.to-haken { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: 0 36px; margin: 12px 0 22px; }
+.to-felder { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: 24px; }
+.to-felder h3 { margin: 0 0 8px; font-size: 26px; }
+.to-felder .ub-ziel { display: block; min-height: 190px; padding: 10px; }
+.to-felder .ub-ziel .ub-karte { margin: 0 8px 8px 0; }
 </style>
 </head>
-<body class="lp-pres" data-root="../../../../../" data-title="Erdbeben – Stunde 5: Die Erdbebenkonferenz" data-subject="Geografie" data-grade="Klasse 7">
-<noscript><p class="lp-noscript"><a href="../../../../../">Zurück zum Portal</a> · Diese Präsentation benötigt JavaScript für die vollständige Darstellung.</p></noscript>
-<div id="buehne">
-<div id="stage">
-
-<!-- 1 Do Now -->
-<section class="slide" data-min="3">
-<p class="phase">Einstieg · Do Now · Wiederholung</p>
-<h1 class="k">Do Now: Eure Rolle</h1>
-<span class="badge">3 Min. · allein, schriftlich</span>
-<div class="mint pad">
-<p class="task"><span class="snr">a)</span><span><b>Nenne</b> deine Rolle. <span class="lueck breit" contenteditable="true" aria-label="Rolle"></span></span><i class="lvl">D</i></p>
-<p class="task"><span class="snr">b)</span><span><b>Nenne</b> deine Forderung. <span class="lueck breit" contenteditable="true" aria-label="Forderung"></span></span><i class="lvl">D</i></p>
-<p class="task"><span class="snr">c)</span><span><b>Nenne</b> ein Argument für deine Forderung. <span class="lueck breit" contenteditable="true" aria-label="Argument"></span></span><i class="lvl">E</i></p>
+<body class="pr-body pr-geo" data-speicher="praes-g7-erdbeben-tokio-2" data-root="../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Geografie, Klasse 7, Risikoräume</span></p><h1 style="font-size:84px">Die Erdbeben­konferenz</h1><p class="pr-lead">Erdbeben, Stunde 5</p></div><figure class="pr-titel-foto"><img src="../../bilder/tokio-meer.webp" width="1024" height="375" alt="Blick über Tokio: Häuser bis zum Horizont." loading="lazy" decoding="async"><figcaption>Foto: Dick Thomas Johnson, CC BY 2.0, <a href="https://www.flickr.com/photos/31029865@N06/6841169603" rel="noopener">Flickr</a>, Ausschnitt</figcaption></figure></section>
+<section class="pr-folie" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, schriftlich</span></p><h2>Eure Rolle</h2><p class="pr-auftrag"><span class="pr-nr">a</span><span><b>Nenne</b> deine Rolle.<br><span class="ub-luecke" contenteditable="true" role="textbox" aria-label="Rolle" style="min-width:560px"></span><span class="pr-niveau">●○○ D</span></span></p><p class="pr-auftrag"><span class="pr-nr">b</span><span><b>Nenne</b> deine Forderung.<br><span class="ub-luecke" contenteditable="true" role="textbox" aria-label="Forderung" style="min-width:860px"></span><span class="pr-niveau">●○○ D</span></span></p><p class="pr-auftrag"><span class="pr-nr">c</span><span><b>Nenne</b> ein Argument für deine Forderung.<br><span class="ub-luecke" contenteditable="true" role="textbox" aria-label="Argument" style="min-width:860px"></span><span class="pr-niveau">●●○ E</span></span></p><p class="pr-tipp">Du arbeitest allein und leise. Du darfst dir die Aufgabe vorlesen lassen.</p></section>
+<section class="pr-folie" aria-label="Aufbau"><p class="pr-phase"><span>Erarbeitung, Konferenz</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle</span></p><h2>Die Konferenz beginnt</h2><div class="pr-halb"><div class="ge-text"><h3>Raum einrichten</h3><ol class="to-liste"><li>Stuhlkreis bilden.</li><li>Namensschilder aufstellen.</li><li>Spielende sitzen in der Mitte.</li><li>Beobachter sitzen dahinter.</li></ol></div><div><h3 style="margin:0 0 8px;font-size:26px">Der Gouverneur lädt ein</h3><p class="pr-gross">Wie schützen wir Tokio vor dem nächsten starken Beben?</p></div></div><ol class="to-runden"><li><b>Runde 1 · Statements</b>8 Min.</li><li><b>Runde 2 · Diskussion</b>9 Min.</li><li><b>Runde 3 · Priorisieren</b>5 Min.</li></ol></section>
+<section class="pr-folie" aria-label="Runde 1"><p class="pr-phase"><span>Erarbeitung, Rollenspiel</span><button type="button" class="pr-zeit" data-min="8" aria-label="8 Minuten. Antippen startet die Uhr.">8 Min.</button><span class="pr-form">Rollenspiel</span></p><h2>Runde 1: Statements</h2><p class="pr-auftrag"><span class="pr-nr">→</span><span><b>Hake</b> ab, wenn die Rolle gesprochen hat. Jede Rolle hat höchstens 1 Minute.<span class="pr-niveau">●○○ D</span></span></p><div class="to-haken" data-haken><button type="button" class="ub-haken">1 &nbsp;Geologen</button><button type="button" class="ub-haken">2 &nbsp;Seismologen</button><button type="button" class="ub-haken">3 &nbsp;Bauingenieure</button><button type="button" class="ub-haken">4 &nbsp;Stadtverwaltung</button><button type="button" class="ub-haken">5 &nbsp;Caritas International</button><button type="button" class="ub-haken">6 &nbsp;Bürgerinitiative</button></div><p class="pr-hilfe"><b>Beobachter:</b> <b>Kreuze</b> auf dem Bogen die Kriterien 1 bis 3 an und <b>notiere</b> Stichpunkte. ●●○ E</p></section>
+<section class="pr-folie" aria-label="Runde 2"><p class="pr-phase"><span>Erarbeitung, Rollenspiel</span><button type="button" class="pr-zeit" data-min="9" aria-label="9 Minuten. Antippen startet die Uhr.">9 Min.</button><span class="pr-form">Rollenspiel</span></p><h2>Runde 2: Diskussion</h2><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 500px"><div><h3 style="margin:0 0 8px;font-size:26px">Frage des Gouverneurs</h3><p class="pr-gross">Was soll zuerst passieren, und wer bezahlt es?</p><div class="ge-text"><h3>Gesprächsregeln</h3><ol class="to-liste"><li>Wir lassen andere ausreden.</li><li>Wir nennen einen Grund.</li><li>Wir gehen auf das Argument der anderen ein.</li></ol></div></div><div><div class="ri-foto"><img src="../../bilder/tokio-meer.webp" width="1024" height="375" alt="Blick über Tokio: dicht stehende Häuser bis zum Horizont." loading="lazy" decoding="async"></div><p class="pr-nachweis ge-fest">Foto: Dick Thomas Johnson, CC BY 2.0, <a href="https://www.flickr.com/photos/31029865@N06/6841169603" rel="noopener">Flickr</a>, Ausschnitt</p></div></div></section>
+<section class="pr-folie" aria-label="Runde 3"><p class="pr-phase"><span>Erarbeitung, Rollenspiel</span><button type="button" class="pr-zeit" data-min="5" aria-label="5 Minuten. Antippen startet die Uhr.">5 Min.</button><span class="pr-form">Rollenspiel</span></p><h2>Runde 3: Priorisieren</h2><div class="ge-text"><h3>So geht es</h3><ol class="to-liste"><li>Die Maßnahmenkarten hängen an der Tafel.</li><li>Alle (auch die Beobachter) kleben 3 Punkte.</li><li>Die drei Karten mit den meisten Punkten gewinnen.</li></ol></div><p class="pr-tipp">Mehrere Punkte auf dieselbe Karte sind erlaubt.</p></section>
+<section class="pr-folie pr-dunkel" aria-label="Entrollen"><p class="pr-phase"><span>Sicherung, Entrollen</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle</span></p><h2>Wieder du selbst</h2><p style="margin:0 0 10px;font-size:26px">Alle Spielenden sagen:</p><p class="pr-gross pr-sonne" style="font-size:52px">Ich bin wieder …</p><p class="pr-gross">Name nennen, Rolle ablegen, Namensschild umdrehen.</p></section>
+<section class="pr-folie" aria-label="Auswertung"><p class="pr-phase"><span>Sicherung, Auswertung</span><button type="button" class="pr-zeit" data-min="6" aria-label="6 Minuten. Antippen startet die Uhr.">6 Min.</button><span class="pr-form">alle</span></p><h2>Was haben wir gesehen?</h2><p class="pr-auftrag"><span class="pr-nr">a</span><span><b>Berichte</b> als Beobachterin oder Beobachter: Welche Rolle hast du beobachtet?<span class="pr-niveau">●○○ D–E</span></span></p><p class="pr-auftrag"><span class="pr-nr">b</span><span><b>Nenne</b> das überzeugendste Argument, das du gehört hast.<span class="pr-niveau">●●○ E</span></span></p><p class="pr-auftrag"><span class="pr-nr">c</span><span><b>Beschreibe</b>, welche Gruppe nachgegeben hat und wobei.<span class="pr-niveau">●●○ E</span></span></p><p class="pr-hilfe"><b>Spielende:</b> Wie war es, in der Rolle zu sprechen? Was fiel schwer?</p></section>
+<section class="pr-folie ge-dicht" aria-label="Tafelbild"><p class="pr-phase"><span>Sicherung, Tafelbild</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">alle</span></p><h2>Beben und Schaden</h2><div data-ablegen><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Ordne</b> jede Maßnahme dem passenden Feld zu und <b>begründe</b> deine Entscheidung.<span class="pr-niveau">●●○ E</span></span></p><div class="ub-vorrat"><button type="button" class="ub-karte" data-w="Frühwarnsystem">Frühwarnsystem</button><button type="button" class="ub-karte" data-w="Evakuierung">Evakuierung</button><button type="button" class="ub-karte" data-w="Erdbebensichere Häuser">Erdbebensichere Häuser</button><button type="button" class="ub-karte" data-w="Notunterkünfte">Notunterkünfte</button><button type="button" class="ub-karte" data-w="Notfallpläne und Übungen">Notfallpläne und Übungen</button><button type="button" class="ub-karte" data-w="Hilfe beim Umzug">Hilfe beim Umzug</button><button type="button" class="ub-karte" data-w="Medizinische Hilfe">Medizinische Hilfe</button></div><div class="to-felder"><div><h3>Das Beben verhindern</h3><span class="ub-ziel" data-ok="-" tabindex="0" role="button" aria-label="Feld: Das Beben verhindern" data-viele></span></div><div><h3>Den Schaden verringern</h3><span class="ub-ziel" data-ok="Frühwarnsystem|Evakuierung|Erdbebensichere Häuser|Notunterkünfte|Notfallpläne und Übungen|Hilfe beim Umzug|Medizinische Hilfe" tabindex="0" role="button" aria-label="Feld: Den Schaden verringern" data-viele></span></div></div><div class="ub-knoepfe"><button type="button" class="knopf ub-neu">Zurücksetzen</button><span class="pr-tipp" style="margin:0">Ziehe die Karte oder tippe sie an, dann das Feld.</span></div></div></section>
+<section class="pr-folie" aria-label="Hefteintrag"><p class="pr-phase"><span>Transfer</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">allein</span></p><h2>Hefteintrag</h2><p class="pr-auftrag"><span class="pr-nr">a</span><span><b>Erkläre</b>, warum man Erdbeben nicht verhindern kann.<span class="pr-niveau">●●○ E</span></span></p><p class="pr-auftrag"><span class="pr-nr">b</span><span><b>Nenne</b> zwei Maßnahmen, die den Schaden verringern.<span class="pr-niveau">●○○ D</span></span></p><p class="pr-auftrag"><span class="pr-nr">+</span><span><b>Fertig?</b> <b>Beurteile</b>, welche Maßnahme für Tokio am wichtigsten ist. Nutze die Kriterien Wirkung, Kosten und Zeit.<span class="pr-niveau">●●● F</span></span></p><p class="pr-hilfe"><b>Satzbausteine:</b> Ein Erdbeben entsteht, weil … · Deshalb können wir nur … · Zum Beispiel hilft …</p></section>
+<section class="pr-folie" aria-label="Selbsteinschätzung"><p class="pr-phase"><span>Reflexion</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">allein</span></p><h2>Ich kann …</h2><p class="pr-tipp">Tippe an, wie sicher du dich fühlst. Das ist nur für dich.</p><div class="pr-selbst"><div class="pr-selbst-zeile"><p>Ich kann <b>erklären</b>, warum man Erdbeben nicht verhindern kann.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div><div class="pr-selbst-zeile"><p>Ich kann zwei Maßnahmen <b>nennen</b>, die den Schaden verringern.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div><div class="pr-selbst-zeile"><p>Ich kann das Argument einer anderen Rolle <b>wiedergeben</b>.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div></div></section>
+<section class="pr-folie" aria-label="Exit-Ticket"><p class="pr-phase"><span>Reflexion</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">allein</span></p><h2>Exit-Ticket</h2><p class="pr-auftrag"><span class="pr-nr">→</span><span><b>Vervollständige</b> den Satz:<span class="pr-niveau">●○○ D</span></span></p><p class="pr-satz" style="margin-bottom:14px">Nach der Konferenz denke ich über Tokio …</p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Exit-Ticket" data-platzhalter="Hier schreiben" style="min-height:130px"></div></section>
 </div>
-<div class="shilfe" style="margin-top:20px">Still und allein. Du darfst dir die Aufgabe von deiner Nachbarin oder deinem Nachbarn vorlesen lassen.</div>
-</section>
-
-<!-- 2 Aufbau und Ablauf -->
-<section class="slide" data-min="2">
-<p class="phase">Erarbeitung · Konferenz</p>
-<h1 class="k">Die Konferenz beginnt</h1>
-<span class="badge">2 Min. · Plenum</span>
-<div class="split" style="grid-template-columns:1fr 1fr">
-<div class="mint pad"><div class="ct">Raum einrichten</div><ol><li>Stuhlkreis bilden.</li><li>Namensschilder aufstellen.</li><li>Spielende sitzen in der Mitte.</li><li>Beobachter sitzen dahinter.</li></ol></div>
-<div class="dkcard"><div class="ct">Der Gouverneur lädt ein</div><p class="gross">Wie schützen wir Tokio vor dem nächsten starken Beben?</p></div>
-</div>
-<div class="drei" style="margin-top:20px">
-<div class="mint pad" style="padding:12px 18px"><div class="ct" style="margin:0">Runde 1 · Statements</div><small>8 Min.</small></div>
-<div class="mint pad" style="padding:12px 18px"><div class="ct" style="margin:0">Runde 2 · Diskussion</div><small>9 Min.</small></div>
-<div class="mint pad" style="padding:12px 18px"><div class="ct" style="margin:0">Runde 3 · Priorisieren</div><small>5 Min.</small></div>
-</div>
-</section>
-
-<!-- 4 Runde 1 -->
-<section class="slide" data-min="8">
-<p class="phase">Erarbeitung · Rollenspiel</p>
-<h1 class="k">Runde 1: Statements</h1>
-<span class="badge">8 Min. · Rollenspiel</span>
-<div data-checkliste>
-<p class="lead s"><b>Hake</b> ab, wenn die Rolle gesprochen hat. Jede Rolle hat höchstens 1 Minute.</p>
-<div class="grid2" style="gap:14px 22px"><div class="cp">1 Geologen</div><div class="cp">2 Seismologen</div><div class="cp">3 Bauingenieure</div><div class="cp">4 Stadtverwaltung</div><div class="cp">5 Caritas International</div><div class="cp">6 Bürgerinitiative</div></div>
-<p class="cz"></p>
-</div>
-<div class="shilfe" style="margin-top:18px"><b>Beobachter:</b> <b>Kreuze</b> auf dem Bogen die Kriterien 1–3 an und <b>notiere</b> Stichpunkte.</div>
-</section>
-
-<!-- 5 Runde 2 -->
-<section class="slide" data-min="9">
-<p class="phase">Erarbeitung · Rollenspiel</p>
-<h1 class="k">Runde 2: Diskussion</h1>
-<span class="badge">9 Min. · Rollenspiel</span>
-<div class="split" style="grid-template-columns:1fr 1fr">
-<div class="dkcard"><div class="ct">Frage des Gouverneurs</div><p class="gross">Was soll zuerst passieren, und wer bezahlt es?</p></div>
-<div class="mint pad"><div class="ct">Gesprächsregeln</div><ol><li>Wir lassen andere ausreden.</li><li>Wir nennen einen Grund.</li><li>Wir gehen auf das Argument der anderen ein.</li></ol></div>
-</div>
-</section>
-
-<!-- 6 Runde 3 -->
-<section class="slide" data-min="5">
-<p class="phase">Erarbeitung · Rollenspiel</p>
-<h1 class="k">Runde 3: Priorisieren</h1>
-<span class="badge">5 Min. · Rollenspiel</span>
-<div class="mint pad"><div class="ct">So geht es</div><ol><li>Die Maßnahmenkarten hängen an der Tafel.</li><li>Alle (auch die Beobachter) kleben 3 Punkte.</li><li>Die drei Karten mit den meisten Punkten gewinnen.</li></ol></div>
-<div class="shilfe" style="margin-top:20px">Mehrere Punkte auf dieselbe Karte sind erlaubt.</div>
-</section>
-
-<!-- 7 Entrollen -->
-<section class="slide" data-min="2">
-<p class="phase">Sicherung · Entrollen</p>
-<h1 class="k">Wieder du selbst</h1>
-<span class="badge">2 Min. · Plenum</span>
-<div class="mint pad"><div class="ct">Alle Spielenden sagen</div><p class="satz">Ich bin wieder …</p><p class="lead s" style="margin:0">Name nennen, Rolle ablegen, Namensschild umdrehen.</p></div>
-</section>
-
-<!-- 8 Auswertung -->
-<section class="slide" data-min="6">
-<p class="phase">Sicherung · Auswertung</p>
-<h1 class="k">Was haben wir gesehen?</h1>
-<span class="badge">6 Min. · Plenum</span>
-<div class="split" style="grid-template-columns:1.4fr 1fr">
-<div class="mint pad">
-<p class="task"><span class="snr">a)</span><span><b>Berichte</b> als Beobachterin oder Beobachter: Welche Rolle hast du beobachtet?</span><i class="lvl">D–E</i></p>
-<p class="task"><span class="snr">b)</span><span><b>Nenne</b> das überzeugendste Argument, das du gehört hast.</span><i class="lvl">E</i></p>
-<p class="task"><span class="snr">c)</span><span><b>Beschreibe</b>, welche Gruppe nachgegeben hat und wobei.</span><i class="lvl">E</i></p>
-</div>
-<div class="mint pad"><div class="ct">Spielende</div><p style="font-size:24px;line-height:1.4;margin:0">Wie war es, in der Rolle zu sprechen? Was fiel schwer?</p></div>
-</div>
-</section>
-
-<!-- 9 Tafelbild -->
-<section class="slide" data-min="4">
-<p class="phase">Sicherung · Tafelbild</p>
-<h1 class="k">Beben und Schaden</h1>
-<span class="badge">4 Min. · Plenum</span>
-<div data-sortieren>
-<p class="task s"><span class="snr">1</span><span><b>Ordne</b> jede Maßnahme dem passenden Feld zu und <b>begründe</b> deine Entscheidung.</span><i class="lvl">E</i></p>
-<div class="pool" style="min-height:64px"><div class="ks"><span>Frühwarnsystem</span></div><div class="ks"><span>Evakuierung</span></div><div class="ks"><span>Erdbebensichere Häuser</span></div><div class="ks"><span>Notunterkünfte</span></div><div class="ks"><span>Notfallpläne und Übungen</span></div><div class="ks"><span>Hilfe beim Umzug</span></div><div class="ks"><span>Medizinische Hilfe</span></div></div>
-<div class="zonen zwei"><div class="zone" data-z="a"><h3>Das Beben verhindern</h3><div class="inh"></div></div><div class="zone" data-z="b"><h3>Den Schaden verringern</h3><div class="inh"></div></div></div>
-<div style="margin-top:10px;display:flex;gap:20px;align-items:center"><button class="b sec rst">Zurücksetzen</button><span class="tip" style="margin:0">Karte ziehen oder antippen, dann das Feld antippen.</span></div>
-</div>
-</section>
-
-<!-- 10 Transfer -->
-<section class="slide" data-min="4">
-<p class="phase">Transfer · Hefteintrag</p>
-<h1 class="k">Hefteintrag</h1>
-<span class="badge">4 Min. · allein</span>
-<div class="split" style="grid-template-columns:1.3fr 1fr">
-<div>
-<div class="mint pad">
-<p class="task"><span class="snr">a)</span><span><b>Erkläre</b>, warum man Erdbeben nicht verhindern kann.</span><i class="lvl">E</i></p>
-<p class="task"><span class="snr">b)</span><span><b>Nenne</b> zwei Maßnahmen, die den Schaden verringern.</span><i class="lvl">D</i></p>
-</div>
-<div class="shilfe" style="margin-top:20px;background:#fff;border:2px dashed var(--g)"><b>Fertig?</b> <b>Beurteile</b>, welche Maßnahme für Tokio am wichtigsten ist. Nutze die Kriterien Wirkung, Kosten und Zeit. <i class="lvl" style="margin-left:8px">F</i></div>
-</div>
-<div class="shilfe"><b>Satzbausteine</b><br>Ein Erdbeben entsteht, weil …<br>Deshalb können wir nur …<br>Zum Beispiel hilft …</div>
-</div>
-</section>
-
-<!-- 11 Reflexion -->
-<section class="slide" data-min="2">
-<p class="phase">Reflexion · Selbsteinschätzung</p>
-<h1 class="k">Ich kann …</h1>
-<span class="badge">2 Min. · allein</span>
-<div data-selbst><p class="lead s" style="margin-bottom:12px">Tippe an, wie sicher du dich fühlst. Das ist nur für dich.</p><div class="sb"><span class="t">Ich kann <b>erklären</b>, warum man Erdbeben nicht verhindern kann.</span><span class="st"><button aria-pressed="false">kann ich</button><button aria-pressed="false">fast</button><button aria-pressed="false">noch nicht</button></span></div><div class="sb"><span class="t">Ich kann zwei Maßnahmen <b>nennen</b>, die den Schaden verringern.</span><span class="st"><button aria-pressed="false">kann ich</button><button aria-pressed="false">fast</button><button aria-pressed="false">noch nicht</button></span></div><div class="sb"><span class="t">Ich kann das Argument einer anderen Rolle <b>wiedergeben</b>.</span><span class="st"><button aria-pressed="false">kann ich</button><button aria-pressed="false">fast</button><button aria-pressed="false">noch nicht</button></span></div></div>
-</section>
-
-<section class="slide" data-min="2">
-<p class="phase">Reflexion</p>
-<h1 class="k">Exit-Ticket</h1>
-<span class="badge">2 Min. · allein</span>
-<p class="lead"><b>Vervollständige</b> den Satz:</p>
-<p class="satz">Nach der Konferenz denke ich über Tokio …</p>
-<div class="kasten" contenteditable="true" aria-label="Exit-Ticket" style="min-height:200px"></div>
-</section>
-
-<div id="nummer"></div>
-<div id="nav"><i></i></div>
-<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
-</div>
-</div>
-
-<!-- Spielinhalte für die Belohnungsspiele (Memory, Quiz, Zuordnen, Wortsalat). Nur Inhalte dieser Stunde. -->
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../assets/garden/praes.js" defer></script>
 <script type="application/json" id="lp-spiel-daten">
 {
  "titel": "Erdbeben: Die Erdbebenkonferenz",
@@ -195,7 +100,8 @@
  "spiele": ["memory", "quiz", "zuordnen"]
 }
 </script>
-<script src="../../../../../assets/js/stunde.js" defer></script>
-<script src="../../../../../assets/js/praesentation.js" defer></script>
+<script src="../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../assets/garden/praes-extra.js" defer></script>
+<script src="../../../../../assets/garden/praes-ueben.js" defer></script>
 </body>
 </html>
