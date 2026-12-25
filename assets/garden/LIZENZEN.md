@@ -2,7 +2,7 @@
 
 - Code und Gestaltung: Portal-Fassung von Entwurf 5 „Garden“ (Branch `entwurf/konzept-5-garden`), eigene Arbeit für dieses Portal.
 - Schriften: Vollkorn 600 (The Vollkorn Project Authors) und Atkinson Hyperlegible Next (Braille Institute), beide SIL Open Font License 1.1, Lizenztexte in `schrift/`. Andika kommt aus `assets/fonts/`.
-- `bilder/aquarium/`: eigene Bilder, mit Blender (GPL, Ausgabe frei nutzbar) aus `entwuerfe/konzept-5-garden/werkzeug/blender/riff.py` und `fische.py` gerendert.
+- `bilder/aquarium/` (Lärmampel, Riff „Echt“): Fotos von iNaturalist, alle CC BY 4.0, freigestellt, gedreht, Farben angepasst; aus dem Riff-Foto wurden kleine Fische entfernt (Weg: `tools/aquarium-fische/`). Clownfisch: 呂一起 (Lyu yi-chi), https://www.inaturalist.org/observations/153814254; Paletten-Doktorfisch: Jim Moore, https://www.inaturalist.org/observations/254019216; Fähnchen-Falterfisch: Darren Obbard, https://www.inaturalist.org/observations/263423438; Imperator-Kaiserfisch: Pauline Walsh Jacobson, https://www.inaturalist.org/observations/146563429; Juwelen-Fahnenbarsch: Pauline Walsh Jacobson, https://www.inaturalist.org/observations/146562903; Sattel-Spitzkopfkugelfisch: Pauline Walsh Jacobson, https://www.inaturalist.org/observations/189854433; Zwergbarsch: desertnaturalist, https://www.inaturalist.org/observations/331950327; Halfterfisch: Bill Levine, https://www.inaturalist.org/observations/178743854; Gelber Segelflossen-Doktorfisch: Will Sides, https://www.inaturalist.org/observations/100468491; Picasso-Drückerfisch: Mike Bowie, https://www.inaturalist.org/observations/293633713; Korallenriff: Ryan McMinds, https://www.inaturalist.org/observations/5606697.
 
 ## Werkzeuge (`werkzeuge/`, ab 21.12.2026)
 
