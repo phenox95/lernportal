@@ -51,6 +51,8 @@
 .pos .m.alt{color:var(--grey);top:20px;opacity:.9}
 .pos .tools{display:flex;gap:12px;margin-top:14px;align-items:center}
 .pos .tools small{font-size:20px}
+.bq{font-size:14px;line-height:1.35;margin:10px 0 0;color:inherit;opacity:.85}
+.bq a{color:inherit}
 .tab h2{background:var(--g);color:#fff;border-radius:12px 12px 0 0;padding:10px 18px;font-size:26px}
 .tab .eingabe{border-radius:0 0 12px 12px;min-height:270px;font-size:24px;border-top:0}
 .deko{position:absolute;display:block;pointer-events:none}
@@ -78,9 +80,10 @@
       <p class="lead s" style="margin-bottom:14px">Aussage aus der letzten Stunde:<br><b>„Am Ätna kann man keine Landwirtschaft betreiben. Die Lava zerstört alles.“</b></p>
       <p class="task"><span class="snr">1</span><span><b>Erkläre</b>, warum die Aussage nicht ganz stimmt. <b>Nenne</b> eine Chance und ein Risiko für die Landwirtschaft am Ätna.</span><span></span></p>
     </div>
-    <img class="deko rund" src="bilder/kleinkind-muede.jpg" alt="Ein müdes Kleinkind mit zerzausten Haaren sitzt mit geschlossenen Augen am Tisch." style="position:static;width:250px;height:100%;max-height:250px;object-fit:cover;align-self:start">
+    <img class="deko rund" src="bilder/kleinkind-muede.jpg" alt="Eine Katze gähnt mit weit offenem Maul." style="position:static;width:250px;height:100%;max-height:250px;object-fit:cover;align-self:start">
   </div>
   <div class="shilfe sm" style="margin-top:22px">Du darfst dir die Aufgabe vorlesen lassen.</div>
+  <p class="bq">Foto (Ausschnitt): <a href="https://www.flickr.com/photos/michael_baltic/3133548286" rel="noopener">michael_baltic, Flickr</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.de" rel="noopener">CC BY 2.0</a></p>
   <p style="margin-top:22px"><button class="b" data-reveal="l1">Lösung zeigen</button></p>
   <div class="shilfe show-no" id="l1" style="margin-top:16px"><b>Chance:</b> Asche und Lava machen den Boden fruchtbar. Seit über 2 000 Jahren wird dort angebaut.<br><b>Risiko:</b> Ausbrüche können Felder und Häuser zerstören.</div>
 </section>
@@ -90,11 +93,11 @@
   <p class="phase" data-ph="im">Einstieg · Impuls</p>
   <h1>Zwei Fotos, ein Berg</h1><span class="badge">3 Min. · Plenum</span>
   <div class="row2" style="height:380px">
-    <div class="bildkarte" data-fehlt="Bild fehlt: bilder/foto-a.jpg"><img src="bilder/foto-a.jpg" alt="Zwei Busse fahren vor dem Ätna durch Schnee"><div class="cap">Foto A</div></div>
-    <div class="bildkarte" data-fehlt="Bild fehlt: bilder/foto-b.jpg"><img src="bilder/foto-b.jpg" alt="Ein Haus ist fast ganz von erstarrter Lava bedeckt"><div class="cap">Foto B</div></div>
+    <div class="bildkarte" data-fehlt="Bild fehlt: bilder/foto-a.jpg"><img src="bilder/foto-a.jpg" alt="Viele Busse und Autos stehen auf einem Parkplatz am Ätna. Wolken hängen über dem Hang."><div class="cap">Foto A</div></div>
+    <div class="bildkarte" data-fehlt="Bild fehlt: bilder/foto-b.jpg"><img src="bilder/foto-b.jpg" alt="Ein Haus steckt bis zum Dach in erstarrter Lava."><div class="cap">Foto B</div></div>
   </div>
   <p class="onDark" style="margin-top:20px">Was fällt euch auf? Was überrascht euch?</p>
-  <small style="color:#E6D3C8">Fotos: Quelle aus der Originalfolie ergänzen</small>
+  <p class="bq" style="color:#E6D3C8;padding-left:40px">Fotos (Ausschnitte): A <a href="https://www.flickr.com/photos/geographyalltheway_photos/8154167103" rel="noopener">Richard Allaway, Flickr</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.de" rel="noopener">CC BY 2.0</a> · B <a href="https://commons.wikimedia.org/wiki/File:House_in_Etna_lava.jpg" rel="noopener">„House in Etna lava“, Alle, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.de" rel="noopener">CC BY-SA 2.0</a></p>
 </section>
 
 <!-- 3 Fragenentwicklung -->
@@ -119,8 +122,9 @@
       <p style="margin-top:20px"><button class="b sec hell" data-reveal="mk">Ätna auf der Karte zeigen</button></p>
       <div class="bildkarte" style="width:470px;height:212px;margin-top:16px"><img src="bilder/europa-karte.jpg" alt="Politische Karte von Europa mit Staaten und Meeren"><div class="cap">Europa (politisch)</div></div>
     </div>
-    <div class="bildkarte" style="width:400px;height:470px" data-fehlt="Bild fehlt: bilder/karte-sizilien.jpg"><img src="bilder/karte-sizilien.jpg" alt="Reliefkarte von Sizilien"><div id="mk" class="show-no" style="position:absolute;left:79.7%;top:32%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--g);border:4px solid #fff"></div><div class="cap">Sizilien (Relief)</div></div>
+    <div class="bildkarte" style="width:400px;height:470px" data-fehlt="Bild fehlt: bilder/karte-sizilien.jpg"><img src="bilder/karte-sizilien.jpg" alt="Reliefkarte von Sizilien"><div id="mk" class="show-no" style="position:absolute;left:76.2%;top:38.6%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--g);border:4px solid #fff"></div><div class="cap">Sizilien (Relief)</div></div>
   </div>
+  <p class="bq" style="padding-left:70px">Karten: eigene Zeichnung. Daten: Natural Earth (gemeinfrei); Höhen: Terrain Tiles (Mapzen, SRTM, ETOPO1 und andere).</p>
 </section>
 
 <!-- 5 Spontanurteil -->
@@ -128,8 +132,8 @@
   <p class="phase" data-ph="er">Erarbeitung · Spontanurteil</p>
   <h1>Urlaub auf dem Vulkan?</h1><span class="badge">3 Min. · Plenum</span>
   <div class="split" style="grid-template-columns:1fr 1fr;align-items:center">
-    <div class="bildkarte" style="height:270px" data-fehlt="Bild fehlt: bilder/aetna-stadt.jpg"><img src="bilder/aetna-stadt.jpg" alt="Der Ätna raucht über einer Stadt"><div class="cap">Der Ätna über einer Stadt in Sizilien</div></div>
-    <p class="lead">Würdet ihr hier Urlaub machen? Setzt ein Kreuz.</p>
+    <div class="bildkarte" style="height:270px" data-fehlt="Bild fehlt: bilder/aetna-stadt.jpg"><img src="bilder/aetna-stadt.jpg" alt="Blick über die Dächer von Catania am Abend. Im Hintergrund steht der Ätna."><div class="cap">Der Ätna über einer Stadt in Sizilien</div></div>
+    <div><p class="lead">Würdet ihr hier Urlaub machen? Setzt ein Kreuz.</p><p class="bq">Foto (Ausschnitt): <a href="https://www.flickr.com/photos/domfell/15012034128" rel="noopener">dom fellowes, Flickr</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.de" rel="noopener">CC BY 2.0</a></p></div>
   </div>
   <div class="pos" data-id="v1"><div class="linie"><span class="ende l">Risiko</span><span class="ende r">Chance</span></div><div class="tools"><button class="b sec hell" data-reset="v1">Kreuze löschen</button><small>Klick auf die Linie setzt ein Kreuz.</small></div></div>
 </section>
@@ -177,7 +181,7 @@
     <div><h2>Chancen</h2><div class="eingabe" contenteditable="true" id="tc" data-ph="Stichpunkte der Klasse …"></div></div>
     <div><h2>Risiken</h2><div class="eingabe" contenteditable="true" id="tr" data-ph="Stichpunkte der Klasse …"></div></div>
   </div>
-  <div style="display:flex;gap:18px;align-items:center;margin-top:16px"><button class="b sec hell" id="loes">Lösungsvorschlag einblenden</button><p class="fb" style="color:var(--ink)">Bleibt ihr bei eurer ersten Meinung?</p><img src="bilder/change-your-mind.jpg" alt="Grafik mit der englischen Aufschrift „Change your mind“" style="height:56px;width:56px;margin-left:auto;border-radius:10px"></div>
+  <div style="display:flex;gap:18px;align-items:center;margin-top:16px"><button class="b sec hell" id="loes">Lösungsvorschlag einblenden</button><p class="fb" style="color:var(--ink)">Bleibt ihr bei eurer ersten Meinung?</p></div>
 </section>
 
 <!-- 10 Urteil -->
@@ -212,7 +216,8 @@
     <span class="chip">Schwer war für mich …</span>
     <span class="chip">Ich frage mich noch …</span>
   </div>
-  <img class="deko rund" src="bilder/feedback-schafe.jpg" alt="Raster mit neun nummerierten Schaf-Fotos: zum Beispiel ein Schaf mit herausgestreckter Zunge, ein Lamm mit geschlossenen Augen, ein Schaf mit Eimer auf dem Kopf." style="right:64px;top:215px;width:318px;height:340px;object-fit:cover">
+  <img class="deko rund" src="bilder/feedback-schafe.jpg" alt="Neun nummerierte Fotos. 1: Eine kleine Herde schaut her. 2: Ein Schaf mit Hörnern, ganz nah. 3: Zwei Schafe gehen nebeneinander. 4: Ein Schaf steht allein am Wasser. 5: Ein Schaf schaut zurück. 6: Ein Lamm schaut neugierig. 7: Ein schwarzes Schaf frisst. 8: Mehrere Schafe ruhen sich aus. 9: Ein Schaf steht mit Lämmern auf der Wiese." style="right:64px;top:215px;width:318px;height:340px;object-fit:cover">
+  <p class="bq" style="max-width:700px">Fotos (Ausschnitte, Flickr, <a href="https://creativecommons.org/licenses/by/2.0/deed.de" rel="noopener">CC BY 2.0</a>): 1 <a href="https://www.flickr.com/photos/petermore/5573089757" rel="noopener">peter.more</a>, 2 <a href="https://www.flickr.com/photos/amsterdame/4356154551" rel="noopener">Helen Olney</a>, 3 <a href="https://www.flickr.com/photos/kurmis/154991380" rel="noopener">Oliver Kurmis</a>, 4 <a href="https://www.flickr.com/photos/14548166@N03/3023786686" rel="noopener">Kačka a Ondra</a>, 5 <a href="https://www.flickr.com/photos/ptc24/20407995139" rel="noopener">Peter Corbett</a>, 6 <a href="https://www.flickr.com/photos/brownpau/5675747352" rel="noopener">brownpau</a>, 7 <a href="https://www.flickr.com/photos/tyrian123/3147557274" rel="noopener">JoshBerglund19</a>, 8 <a href="https://www.flickr.com/photos/atoach/7576832920" rel="noopener">Tim Green</a>, 9 <a href="https://www.flickr.com/photos/arg_flickr/16977629375" rel="noopener">Andrew</a></p>
 </section>
 
 <div id="nav"><i></i></div>
