@@ -180,6 +180,8 @@ for f, liste in tf.items():
         if t.get("slug") in slugs:
             err(f"themenfelder.json {f}: slug „{t['slug']}“ doppelt")
         slugs.add(t.get("slug"))
+        if t.get("bild") and (not (ROOT / t["bild"].get("pfad", "")).is_file() or not t["bild"].get("alt") or not t["bild"].get("zeile")):
+            err(f"themenfelder.json {f} {t.get('nr')}: bild braucht vorhandene Datei, alt und zeile (Bildnachweis)")
 
 # Themenfeld-Verbindungen (optional): bezuege = [{fach, nr, grund}]
 for f, liste in tf.items():

@@ -151,3 +151,8 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 - Fotos von Flickr (CC BY 2.0) und Wikimedia Commons (gemeinfrei oder CC BY 2.0), zugeschnitten mit `tools/gesundheit-bilder/fotos.py`. Urheber, Lizenz und Adresse je Bild: `biologie/klasse-9/gesundheit/quelle/bilder.json`.
 - Gedächtniszelle, Virus und Antikörper auf den Impfen-Folien: eigene Modelle aus `assets/garden/bilder/impfung/`.
 - Schema der Herdenimmunität und Säulen: eigene Zeichnungen, `biologie/klasse-9/gesundheit/quelle/impfen.py`.
+
+## Themenfeld-Seiten (`bilder/themenfelder/`)
+
+- `meerechse.webp`: Foto Rob Foster, CC BY 4.0, https://www.inaturalist.org/observations/198861828
+- `europa-relief.webp`: eigene Karte (`tools/weltkarte-relief.py`, Zoom 5, Ausschnitt -14,64,45,35, danach in der Breite auf 1280 x 983 gestaucht). Quellen wie `weltkarte-relief.jpg`.
