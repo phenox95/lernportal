@@ -99,6 +99,7 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 - `bilder/nervenzelle/` (`ganz`, `nah`, `krank`, `faser`): eigenes Computermodell, mit Blender gerendert (`tools/nervenzelle-modell/`). Zellkörper und Dendriten in `ganz` sind Messdaten einer echten menschlichen Nervenzelle: H01, Harvard University und Google, CC BY 4.0, Zelle 1304599410, bearbeitet. Axon, Hülle und Endknöpfchen nachgebaut. Studiolicht: `studio_small_09` von Poly Haven, CC0.
 - Im Ordner `biologie/klasse-9/nervensystem/bilder/`: Fotos von Flickr (CC BY 2.0, über Open Images), aufbereitet mit `tools/nervensystem-bilder/`: Elfmeter, Hand, Herd, Dose, Kamera, Klassenraum, Domino, Auge, Iris. `synapse-em` und `nervenfasern-em`: Elektronenmikroskop, H01, Harvard University und Google, CC BY 4.0, Ausschnitt und Kontrast bearbeitet. `fang-lineal`: eigene Zeichnung mit Holzoberfläche `ash_veneer` von Poly Haven, CC0.
 - Fotos und Grafiken von Wikimedia Commons im selben Ordner, verkleinert. Urheber, Lizenz und Adresse je Bild: `biologie/klasse-9/nervensystem/quelle/bilder.json`. `nervensystem.webp` (OpenStax, CC BY 4.0): Beschriftung entfernt, gespiegelt.
+- Teil 2 der Reihe: `lupe`, `fenster`, `pupille-gross`, `briefkasten`, `funke`, `handy`, `mikroskop` von Flickr (CC BY 2.0, über Open Images), Nachweis in `bilder.json`. `papier-scharf`, `papier-unscharf`, `fenster-kopf`: aus `fenster` berechnet (um 180 Grad gedreht, auf Papier gelegt), Foto Brady Wahl, CC BY 2.0. Das Schema der Nervenzelle zeichnet `schema()` in `quelle/reihe.py`.
 
 ## Daten der Diagramme (`daten/`, 24.12.2026, Rechenweg `tools/klimadaten.py`)
 
@@ -126,3 +127,27 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 
 - Im Ordner `geografie/klasse-8/migration/bilder/`: Fotos von Flickr (CC BY 2.0, über Open Images), zum Teil zugeschnitten mit `tools/pyramiden/fotos.py`. Urheber, Lizenz und Adresse je Bild: `geografie/klasse-8/migration/quelle/bilder.json`.
 - Bevölkerungspyramiden auf den Folien: eigene Zeichnung. Daten: United Nations, World Population Prospects 2024, CC BY 3.0 IGO.
+
+## Präsentationen Geografie 9 und 10 (`geografie/klasse-9/bilder/`, `geografie/klasse-10/globalisierung/bilder/`, 24.12.2026)
+
+- Fotos von Flickr (CC BY 2.0, über Open Images), zugeschnitten mit `tools/geo9-10-bilder/fotos.py`. Urheber, Lizenz und Adresse je Bild: `quelle/bilder.json` in `geografie/klasse-9/` und `geografie/klasse-10/globalisierung/`.
+- `weg-der-jacke.webp`: eigene Karte (`tools/weltkarte-relief.py`). Höhen: Terrain Tiles (AWS Open Data, Mapzen), Küsten: Natural Earth, gemeinfrei.
+- Aralsee: Landsat 5 und 8, USGS/NASA, gemeinfrei. Stromdaten November 2026: Bundesnetzagentur | SMARD.de, CC BY 4.0, eigene Zeichnung.
+
+## Präsentationen Die Zelle (`biologie/klasse-7/zelle/bilder/`, 24.12.2026)
+
+- Fotos von Flickr (CC BY 2.0), iNaturalist (CC BY 4.0) und Wikimedia Commons (Wasserpest: Toony, CC BY-SA 3.0; Blattquerschnitt: Mnolf, CC BY-SA 3.0; Seerose im Querschnitt: Berkshire Community College, CC0; Priestleys Buch: Wellcome Collection, CC BY 4.0), zugeschnitten mit `tools/zelle-bilder/fotos.py`. Urheber, Lizenz und Adresse je Bild: `biologie/klasse-7/zelle/quelle/bilder.json`. Der Ausschnitt der Wasserpest steht ebenfalls unter CC BY-SA 3.0.
+- Kork und Mikroskop: Robert Hooke, Micrographia, 1665, gemeinfrei.
+- `minze`, `maus`, `kerze-an`, `kerze-aus`: aus den Fotos freigestellt mit `tools/zelle-bilder/` (Modell U-2-Net, Apache 2.0). Bei `kerze-aus` ist die Flamme entfernt.
+- Blattquerschnitt und Seerosenblatt in `fotosynthese-4/praesentation/bilder/`: eigene Zeichnungen, `tools/zelle-bilder/blattschnitt.py`.
+- Pflanzenzelle: eigene Berechnung. Tierzelle: OpenOrganelle, HHMI Janelia, CC BY 4.0.
+- Ältere Stunden (25.12.2026): `haus`, `ziegelwand`, `ziegel-nah`, `haut`, `papier`, `zwiebel`, `zwiebeln-rot`, `himalaya` von Flickr (CC BY 2.0, über Open Images); `schraubenalge-100`, `schraubenalge-400` von Luka S., iNaturalist (CC0); `muskelgewebe` von Nephron, Wikimedia Commons (CC BY-SA 3.0); `blutzelle-rem` vom NCI Frederick (gemeinfrei). Nachweis je Bild in `bilder.json`, Zuschnitt: `tools/zelle-bilder/fotos_alt.py`.
+- `assets/garden/bilder/zelle/zwiebelhaut-4x`, `-10x`, `-40x`: Foto der roten Zwiebel von Adrian J. Hunter, CC BY-SA 3.0. `40x` ist ein Ausschnitt, `10x` und `4x` sind aus dem verkleinerten Foto zusammengesetzt (`tools/zelle-bilder/zwiebelhaut.py`), unter derselben Lizenz.
+- Fotos in `kennzeichen-des-lebendigen/bilder/`: Nachweise stehen auf den Folien. Virus: eigenes Modell. Zeichnungen in `zwiebelzellen-mikroskopieren/quelle/`: eigene (`tools/zelle-bilder/praeparat.py`).
+- Schulbuchbilder in den Ordnern `praesentation/bilder/` waren schon vorher auf den Folien und bleiben mit ihrer Quellenzeile.
+
+## Präsentationen Gesundheit (`biologie/klasse-9/gesundheit/bilder/`, 24.12.2026)
+
+- Fotos von Flickr (CC BY 2.0) und Wikimedia Commons (gemeinfrei oder CC BY 2.0), zugeschnitten mit `tools/gesundheit-bilder/fotos.py`. Urheber, Lizenz und Adresse je Bild: `biologie/klasse-9/gesundheit/quelle/bilder.json`.
+- Gedächtniszelle, Virus und Antikörper auf den Impfen-Folien: eigene Modelle aus `assets/garden/bilder/impfung/`.
+- Schema der Herdenimmunität und Säulen: eigene Zeichnungen, `biologie/klasse-9/gesundheit/quelle/impfen.py`.

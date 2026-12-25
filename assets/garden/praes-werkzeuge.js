@@ -420,7 +420,7 @@ var GARDEN_BASIS = (document.currentScript && document.currentScript.src || "").
      ===================================================================== */
   const tim = panelBauen("timer", "Timer", 60, 300);
   let rest = 300, gesamt = 300, uhr = null, ende = 0, audio = null;
-  const MIN_RE = /^\s*(\d+)\s*Min\./;
+  const MIN_RE = /^\s*(\d+(?:,\d+)?)\s*Min\./;
   const anzeige = neu("div", "lp-pr-zeit", "05:00");
   const status = neu("p", "lp-pr-hinweis", "");
   status.setAttribute("aria-live", "polite");
@@ -536,7 +536,7 @@ var GARDEN_BASIS = (document.currentScript && document.currentScript.src || "").
     if (el.children.length) return;
     const m = MIN_RE.exec(el.textContent);
     if (!m) return;
-    const c = { el, orig: el.textContent, sek: +m[1] * 60 };
+    const c = { el, orig: el.textContent, sek: Math.round(m[1].replace(",", ".") * 60) };
     chips.push(c);
     el.classList.add("lp-pr-minuten");
     el.setAttribute("aria-label", "Timer starten: " + m[1] + " Minuten");
