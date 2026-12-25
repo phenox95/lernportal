@@ -19,9 +19,11 @@
 
 ### Etappe 3: Filme (`filme/`, 21.12.2026)
 
-- `bilder/erde-0.webp` bis `erde-5.webp`, `bilder/erde-film.*`, `bilder/filme/jahreszeiten.*` (bis 24.12.2026), `platten.*`, `synapse.*` (WebM, MP4, Start- und Endbild): eigene Filme und Bilder, mit Blender 5.3 (GPL, Ausgabe frei nutzbar) gerendert. Skripte auf dem Entwurfs-Branch unter `entwuerfe/konzept-5-garden/werkzeug/blender/` (`erde-film.py`, `jahreszeiten-film.py`, `platten-film.py`, `synapse-film.py`, `film_post.py`), mit ffmpeg kodiert. Keine Personen.
+- `bilder/erde-0.webp` bis `erde-5.webp`, `bilder/erde-film.*`, `bilder/filme/jahreszeiten.*`, `platten.*` (bis 24.12.2026), `synapse.*` (WebM, MP4, Start- und Endbild): eigene Filme und Bilder, mit Blender 5.3 (GPL, Ausgabe frei nutzbar) gerendert. Skripte auf dem Entwurfs-Branch unter `entwuerfe/konzept-5-garden/werkzeug/blender/` (`erde-film.py`, `jahreszeiten-film.py`, `platten-film.py`, `synapse-film.py`, `film_post.py`), mit ffmpeg kodiert. Keine Personen.
 - Erdoberfläche (Erdfilm, Jahreszeiten): NASA Visible Earth, Blue Marble „Whole world - land and oceans 12000.jpg“, gemeinfrei (NASA Goddard Space Flight Center), https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans_12000.jpg. Relief und Glanz: Natural Earth ne_50m_land, gemeinfrei.
 - `bilder/filme/jahreszeiten.mp4`, `jahreszeiten-start.webp`, `jahreszeiten-ende.webp` (24.12.2026): eigener Film, selbst berechnet (`tools/jahreszeiten-modell/`). Erdoberfläche je Monat: NASA Earth Observatory, Blue Marble Next Generation mit Topografie und Meerestiefe, 2004, gemeinfrei.
+- `werkzeuge/stadtklima/daten.js` und `assets/garden/bilder/stadtklima/berlin.webp` (25.12.2026): Landbedeckung (Anteile je Feld von 200 mal 200 Metern) und Satellitenbild von Berlin aus **ESA WorldCover 10 m, 2021, v200** und dem zugehörigen Sentinel-2-Mosaik (© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, CC BY 4.0), Farben bearbeitet, Rechenweg `tools/stadtklima-modell/`. Keine Personen.
+
 - `bilder/vererbung/film-meiose.mp4`, `film-start.webp`, `film-ende.webp` (24.12.2026): eigener Film, selbst berechnet (`tools/vererbung-modell/`). Die Längen der Chromosomen im Modell auf der Seite stammen aus dem Referenzgenom GRCh38 (Ensembl, Datei `Homo_sapiens.GRCh38.dna.toplevel.fa.gz.fai`, frei nutzbar, Apache-2.0-Hinweis siehe Ensembl). Alles andere ist von uns gezeichnet. Keine Personen.
 
 - `bilder/enzym/film-enzym.mp4`, `film-start.webp`, `film-ende.webp` (24.12.2026): eigener Film, selbst berechnet (`tools/enzym-modell/`). Das Enzym ist die menschliche Alpha-Amylase aus der Proteindatenbank (PDBe, frei nutzbar, CC0): 3OLD (Alpha-Amylase der Bauchspeicheldrüse mit Zuckerketten in der Spalte, Maurus u. a.). Die Stärkekette ist aus den gemessenen Traubenzucker-Ringen dieser Struktur verlängert. Bewegung, Farben und das Entfalten bei Hitze sind von uns ergänzt. Keine Personen.
@@ -118,6 +120,10 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 - Im Ordner `biologie/klasse-10/genetik/bilder/`: Fotos von Flickr (CC BY 2.0, über Open Images) und iNaturalist (CC BY 4.0), zugeschnitten mit `tools/genetik-bilder/`. Urheber, Lizenz und Adresse je Bild: `biologie/klasse-10/genetik/quelle/bilder.json`. `obst-rot-gruen.webp`: dasselbe Foto wie `obst.webp`, Farben umgerechnet nach Machado u. a. (2009).
 - `blut-rund`, `blut-sichel`, `dna-stueck`, `haemoglobin`: Ausschnitte aus den eigenen Bildern in `bilder/genmutation/`. DNA (1BNA) und Hämoglobin (2HBS) aus der Protein Data Bank (CC0), die Blutzellen sind nachgebaut.
 - `karte-laktose.webp`: eigene Karte, Umrisse und Relief aus Natural Earth (gemeinfrei), Klassen nach Schulbuch, schematisch. Rechenweg: `biologie/klasse-10/genetik/hundezuchtverein/quelle/karte-laktose.py`.
+
+## Film Plattentektonik, neu (`bilder/filme/platten*`, 24.12.2026)
+
+- Eigener Film, mit eigenem Strahlenrechner berechnet (`tools/platten-modell/`), ersetzt die Blender-Fassung vom 21.12.2026. Höhen von Meeresboden und Anden: Terrain Tiles (AWS Open Data; SRTM, GMTED2010 und ETOPO1, U.S. Geological Survey und NOAA). Farben des Landes: © ESA WorldCover project 2021, enthält veränderte Copernicus-Sentinel-Daten (2021), verarbeitet vom ESA-WorldCover-Konsortium, CC BY 4.0. Erdinneres, Magma und Aschewolke: schematisch, eigene Berechnung.
 
 ## Modell Alterspyramide (`werkzeuge/bevoelkerung/`, 25.12.2026, Rechenweg `tools/bevoelkerung-modell/daten.py`)
 
