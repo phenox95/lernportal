@@ -111,6 +111,7 @@ def nachweis(*namen):
 
 # Kernmethoden der Reihe: (Name, drei Schritte). Die Karte sieht in jeder Stunde gleich aus.
 METHODEN = {
+    "detektive": ("Geo-Detektive in 3 Schritten", (("Spuren sammeln", "Untersuche deine Akte allein. Schreibe die Werte und die Spur auf."), ("Spuren tauschen", "Berichte deiner Gruppe. Die anderen schreiben mit."), ("Fall lösen", "Verbindet alle Spuren. Begründet eure Lösung."))),
     "versuch": ("Versuch in 3 Schritten", (("Vermuten", "Was wird passieren? Schreibe es auf, bevor du anfängst."), ("Messen", "Ändere nur 1 Sache. Miss immer gleich. Schreibe jeden Wert sofort auf."), ("Erklären", "Was zeigen die Werte? Vergleiche sie mit deiner Vermutung."))),
     "gefuege": ("Wirkungsgefüge in 3 Schritten", (("Karten finden", "Was verändert sich? Schreibe jede Veränderung auf 1 Karte."), ("Pfeile legen", "Ein Pfeil zeigt von der Ursache zur Folge."), ("Vorlesen", "Lies jeden Pfeil als Satz: „Weil …, …“ Passt der Satz? Dann bleibt der Pfeil."))),
 }
