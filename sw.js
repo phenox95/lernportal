@@ -11,12 +11,12 @@
    Abschalten: VERSION ändern leert den Speicher. Soll der Offline-Speicher ganz weg, siehe docs/betrieb.md. */
 "use strict";
 
-const VERSION = "lp-2";
+const VERSION = "lp-3";
 const MAX = 400;                           // höchstens so viele Kopien, danach fallen die ältesten weg (knapper Speicher auf Schulgeräten)
 const WARTEN = 4000;                       // Millisekunden, danach bei Seitenaufrufen die gespeicherte Kopie
 const START = ["./", "offline.html", "assets/css/styles.css", "assets/css/themenfarben.css", "assets/js/prefs.js", "assets/js/nav.js", "assets/js/app.js",
   "assets/garden/garden.css", "assets/garden/material.css", "assets/garden/garden.js", "assets/garden/live.js", "assets/garden/start.js", "assets/fonts/andika-regular.woff2",
-  "projects.json", "themenfelder.json", "bne.json", "impuls.json", "nachrichten.json", "assets/favicon/favicon.svg"];
+  "projects.json", "modelle.json", "themenfelder.json", "bne.json", "impuls.json", "nachrichten.json", "assets/favicon/favicon.svg"];
 
 self.addEventListener("install", event => {
   /* Start-Dateien einzeln ablegen: fehlt eine, scheitert nicht die ganze Einrichtung */

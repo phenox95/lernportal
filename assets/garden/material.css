@@ -123,3 +123,13 @@ body{background:var(--color-paper);color:var(--color-ink);font-size:1.0625rem}
 .tfn-nr{width:2.25rem}
 }
 @media print{.tfn-wahl{display:none}.tfn-bereich[hidden]{display:block!important}}
+
+/* Karten mit Bild (modelle.json): Themenseite, Suche, Modelle und Filme */
+.tfn-karte.mit-bild{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:0;text-decoration:none;color:var(--color-ink)}
+.tfn-karte.mit-bild img{display:block;-webkit-flex:none;flex:none;width:7.5rem;height:5.5rem;object-fit:cover}
+.tfn-karte.mit-bild .tfn-karte-text{display:block;min-width:0;padding:.6rem .9rem}
+.tfn-karte.mit-bild .tfn-titel{font-size:1.125rem;line-height:1.3}
+.tfn-suche{margin:1.5rem 0 .75rem;font-size:1.5rem}
+@media (min-width:40em){.tfn-karte.mit-bild{display:block}.tfn-karte.mit-bild img{width:100%;height:auto}.tfn-karte.mit-bild .tfn-karte-text{padding:.8rem 1rem 1rem}}
+.mat-neu .filters[hidden]{display:none}
+.mat-filter-knopf{min-height:2.75rem;margin:.25rem 0 0;padding:.4rem 1rem;border:2px solid var(--color-ink);border-radius:2px;background:none;color:var(--color-ink);font:700 1rem/1.4 var(--font-body);cursor:pointer}

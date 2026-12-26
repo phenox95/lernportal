@@ -19,6 +19,7 @@
     { id: "start", titel: "Start", pfad: "", symbol: "start", nurUnten: true },
     { id: "biologie", titel: "Biologie", pfad: "biologie/", symbol: "blatt", ort: "leiste" },
     { id: "geografie", titel: "Geografie", pfad: "geografie/", symbol: "erde", ort: "leiste" },
+    { id: "modelle", titel: "Modelle und Filme", pfad: "modelle/", ort: "mehr" },
     { id: "alle", titel: "Alle Materialien", kurz: "Alle", pfad: "alle/", symbol: "stapel", ort: "leiste" },
     { id: "fakten", titel: "Fakten-Check", kurz: "Fakten", pfad: "fakten/", symbol: "fakten", ort: "leiste" },
     { id: "kalender", titel: "Kalender", pfad: "kalender/", ort: "mehr" },

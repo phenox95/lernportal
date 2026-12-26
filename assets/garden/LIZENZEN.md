@@ -213,3 +213,7 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
   - `darwin.webp`: Dietmar Rabich, CC BY-SA 4.0, File:Kakadu_National_Park_(AU),_Marrakai_Road_--_2019_--_3765.jpg
   - `alice.webp`: ogwen, CC BY-SA 3.0, File:MacDonnell_Ranges,_April_2004_02.jpg
   - `perth.webp`: Gnangarra, CC BY 2.5 AU, File:JFNP_050626_Gnangarra-5.jpg (John Forrest National Park)
+
+## Vorschaubilder der Modelle und Filme (`bilder/modelle/`, 26.12.2026)
+
+480 x 270 px, Ausschnitte aus den eigenen Modellen, Filmen und Werkzeugen des Portals. Die Quellen stehen jeweils beim Original oben und auf der Seite des Modells. Fotos darin: `kreuzung.webp` aus `bilder/labrador/` (schwarz: Peter M. Chapman, CC BY-SA 3.0; braun: Teamlabrador, gemeinfrei), `phet-selektion.webp` und `raeuber-beute.webp` aus `bilder/wiese/`, `nahrungsnetz.webp` aus `bilder/nahrungsnetz/`. `farbmesser.webp`, `hoerbereich.webp` und `seismograph.webp` sind eigene Zeichnungen.
