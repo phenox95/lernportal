@@ -1490,7 +1490,7 @@ var GARDEN_BASIS = (document.currentScript && document.currentScript.src || "").
     if (gp.inhalt.firstChild) return;
     const f = document.createElement("iframe");
     f.className = "lp-pr-iframe"; f.title = "Gruppen losen mit Sitzplan";
-    f.src = "werkzeug-gruppen.html?eingebettet=1";   // Garden: Kopie von interaktiv/gruppen
+    f.src = GARDEN_BASIS + "../../interaktiv/gruppen/?eingebettet=1";
     gp.inhalt.appendChild(f);
   };
 
