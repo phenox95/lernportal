@@ -167,6 +167,114 @@
     if (st.w[key] != null) { regler.value = st.w[key]; zeig(); } else malen3(false);
   });
 
+  /* ---------- Einstiege und Übungen, die sich abwechseln (Dezember 2026) ----------
+     Mit data-einstieg gehört der Baustein zum Rätsel: Danach erscheint data-nach-wette, nichts wird bewertet. */
+  function einstieg(w) {
+    var nach = w.hasAttribute("data-einstieg") && haupt.querySelector("[data-nach-wette]"), key = "e-" + w.id;
+    if (nach && !st.w[key]) nach.hidden = true;
+    return { war: !!st.w[key], fertig: function () { if (nach) { nach.hidden = false; st.w[key] = 1; merken(); } else geloest(w); } };
+  }
+
+  /* Bild antippen: Punkte mit data-ziel auf dem Bild, Suchaufträge in .al-suche. Jeder falsche Punkt erklärt sich selbst (data-text). */
+  $$("[data-tippbild]", haupt).forEach(function (w) {
+    var punkte = $$(".al-punkt", w), fragen = $$(".al-suche > li", w), sag = rm(w), e = einstieg(w), i = 0, ruhe = "";
+    punkte.forEach(function (p, n) {
+      p.type = "button"; p.textContent = n + 1; p.setAttribute("aria-label", "Punkt " + (n + 1));
+      p.addEventListener("click", function () {
+        if (i >= fragen.length) return;
+        var f = fragen[i];
+        if (p.getAttribute("data-ziel") !== f.getAttribute("data-ziel")) { sag(p.getAttribute("data-text"), "nochmal"); return; }
+        p.className = "al-punkt gut"; p.disabled = true; f.className = "gut"; i++;
+        f.appendChild(neu("b", "", " Punkt " + (n + 1)));
+        ruhe = f.getAttribute("data-gut") || "Richtig.";
+        zeig();
+      });
+    });
+    function zeig() {
+      fragen.forEach(function (f, n) { f.hidden = n > i; });
+      if (i < fragen.length) { sag(ruhe, ruhe && "gut"); return; }
+      sag(ruhe + " " + (w.getAttribute("data-gut") || ""), "gut"); e.fertig();
+    }
+    if (e.war && w.hasAttribute("data-einstieg")) {
+      fragen.forEach(function (f) { punkte.forEach(function (p) { if (p.getAttribute("data-ziel") === f.getAttribute("data-ziel")) p.click(); }); });
+    } else zeig();
+  });
+
+  /* Vorhersagen: zu jedem Ding eine von zwei Antworten (data-wahl="weg|noch da"), dann auflösen */
+  $$("[data-vorhersage]", haupt).forEach(function (w) {
+    var li = $$(".al-dinge > li", w), namen = w.getAttribute("data-wahl").split("|"), sag = rm(w), e = einstieg(w), los = w.hasAttribute("data-einstieg"), p = neu("p", "al-knoepfe");
+    li.forEach(function (x) {
+      var d = neu("div", "al-zweier"); x.__b = namen.map(function (n, j) {
+        var b = knopf(n, " ", function () { x.__w = j; x.__b.forEach(function (y, k) { y.setAttribute("aria-pressed", k === j ? "true" : "false"); }); sag(""); });
+        b.setAttribute("aria-pressed", "false"); b.setAttribute("aria-label", x.querySelector("b").textContent + ": " + n); d.appendChild(b); return b;
+      });
+      x.appendChild(d);
+    });
+    var k = knopf(w.getAttribute("data-knopf") || "Auflösen", "knopf voll", function () {
+      if (li.some(function (x) { return x.__w == null; })) { sag("Lege dich zuerst bei allen fest.", "nochmal"); return; }
+      aufloesen();
+    });
+    p.appendChild(k); w.insertBefore(p, w.querySelector(".al-rm"));
+    function aufloesen() {
+      var gut = 0;
+      li.forEach(function (x) {
+        var soll = parseInt(x.getAttribute("data-soll"), 10), ok = x.__w === soll;
+        if (ok) gut++;
+        if (!ok && !los) { x.__b[x.__w].setAttribute("aria-pressed", "false"); x.__w = null; }
+        if (ok || los) {
+          x.setAttribute("data-offen", ""); x.__b.forEach(function (b, j) { b.disabled = true; b.className = j === soll ? "gut" : ""; });
+        }
+        var t = x.querySelector(".al-warum"); if (!t) { t = neu("span", "al-warum"); x.appendChild(t); }
+        t.textContent = ok || los ? x.getAttribute("data-warum") : x.getAttribute("data-tipp");
+      });
+      if (los) { k.hidden = true; sag(w.getAttribute("data-gut"), "gut"); e.fertig(); return; }
+      if (gut === li.length) { k.hidden = true; sag(w.getAttribute("data-gut"), "gut"); e.fertig(); }
+      else sag(gut + " von " + li.length + " stimmen. Lies die Tipps und entscheide dort neu.", "nochmal");
+    }
+    if (los && e.war) { li.forEach(function (x) { x.__w = parseInt(x.getAttribute("data-soll"), 10); x.__b[x.__w].setAttribute("aria-pressed", "true"); }); aufloesen(); }
+  });
+
+  /* Fehlertext: falsche Sätze antippen. data-falsch ist der berichtigte Satz, data-warum gehört zu richtigen Sätzen. */
+  $$("[data-fehlertext]", haupt).forEach(function (w) {
+    var s = $$(".al-satz", w), falsch = s.filter(function (x) { return x.hasAttribute("data-falsch"); }), sag = rm(w), da = 0;
+    s.forEach(function (x) {
+      x.type = "button";
+      x.addEventListener("click", function () {
+        if (!x.hasAttribute("data-falsch")) { sag("Dieser Satz stimmt. " + (x.getAttribute("data-warum") || ""), "nochmal"); return; }
+        var alt = x.textContent, d = neu("del", "", alt); x.textContent = ""; x.appendChild(d); x.appendChild(document.createTextNode(" ")); x.appendChild(neu("ins", "", x.getAttribute("data-falsch")));
+        x.className = "al-satz gut"; x.disabled = true; da++;
+        if (da < falsch.length) sag("Fehler gefunden. " + da + " von " + falsch.length + ".", "gut");
+        else { sag("Alle " + da + " Fehler gefunden. " + (w.getAttribute("data-gut") || ""), "gut"); geloest(w); }
+      });
+    });
+  });
+
+  /* Stoppuhr für kleine Versuche zu Hause: data-stoppuhr = Sekunden, data-phasen = [[ab Sekunde, "Ansage"], …] */
+  $$("[data-stoppuhr]", haupt).forEach(function (w) {
+    var ges = parseInt(w.getAttribute("data-stoppuhr"), 10), ph = JSON.parse(w.getAttribute("data-phasen")), e = einstieg(w), z = w.querySelector(".al-uhr"), sag = rm(w), takt, t0;
+    function stand(r) { z.textContent = r; }
+    function ende(t) { clearInterval(takt); takt = null; stand(0); k.textContent = "Noch einmal"; o.hidden = true; sag(t, "gut"); e.fertig(); }
+    var k = knopf("Uhr starten", "knopf voll", function () {
+      if (takt) { clearInterval(takt); takt = null; stand(ges); k.textContent = "Uhr starten"; sag(""); return; }
+      t0 = new Date().getTime(); k.textContent = "Abbrechen"; tick(); takt = setInterval(tick, 250);
+    }), o = knopf(w.getAttribute("data-ohne"), "knopf", function () { ende(w.getAttribute("data-ohne-text")); }), p = neu("p", "al-knoepfe"), zuletzt;
+    function tick() {
+      var s = Math.floor((new Date().getTime() - t0) / 1000), a = "";
+      if (s >= ges) { zuletzt = ""; ende(w.getAttribute("data-gut")); return; }
+      ph.forEach(function (x) { if (s >= x[0]) a = x[1]; });
+      stand(ges - s); if (a !== zuletzt) { zuletzt = a; sag(a); }
+    }
+    p.appendChild(k); p.appendChild(o); w.insertBefore(p, w.querySelector(".al-rm")); stand(ges);
+    if (e.war) { o.hidden = true; }
+  });
+
+  /* Enthüllen: Ein Knopf zeigt, was danach passiert ist */
+  $$("[data-enthuellen]", haupt).forEach(function (w) {
+    var n = w.querySelector(".al-danach"), e = einstieg(w), k = knopf(w.getAttribute("data-knopf"), "knopf voll", function () { n.hidden = false; k.parentNode.hidden = true; e.fertig(); }), p = neu("p", "al-knoepfe");
+    p.appendChild(k); n.hidden = true; w.insertBefore(p, w.querySelector(".al-vorhernach").nextSibling);
+    if (e.war) { n.hidden = false; p.hidden = true; }
+  });
+
   /* ---------- Stationen ansehen ---------- */
   $$("[data-stationen]", haupt).forEach(function (w) {
     var li = $$(".al-stationen > li", w), p = neu("div", "al-punkte"), i = 0, ges = {};
