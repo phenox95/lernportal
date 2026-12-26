@@ -59,8 +59,11 @@ Nicht jeder Lernweg beginnt mit einer Schätzfrage. Mit `data-einstieg` und eine
 - `data-fehlertext`: falsche Sätze antippen, der berichtigte Satz steht in `data-falsch`.
 - `data-stoppuhr`: kleiner Versuch zu Hause mit Ansagen. Immer mit Ausweg (`data-ohne`), wenn Material fehlt.
 - `data-enthuellen`: Ein Knopf zeigt das Bild danach.
+- `data-bildregler`: Ein Regler blättert durch die Bilder in `.al-film`, gesucht ist eine Stelle (`data-von`, `data-bis`).
+- `data-fehlertext` mit `data-treffer="Zucker gefunden."`: gesuchte Wörter sammeln statt Fehler.
+- `data-falten`: Band im Kasten, zeigt große Oberfläche auf wenig Platz (nur zum Ausprobieren).
 
-Beispiele: Stoffwechsel (Bio 7) Stunde 1 bis 4. Lernwege verraten die Lösung der Stunde nicht.
+Beispiele: Stoffwechsel (Bio 7), alle Stunden. Lernwege verraten die Lösung der Stunde nicht.
 
 ## „Zu Hause lernen“ (`zuhause/`)
 
