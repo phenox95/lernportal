@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Begriffe in Familiensprachen</title>
+<link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.json">
+<script src="../../assets/garden/offline.js" defer></script>
+<meta name="description" content="Fachbegriffe aus Biologie und Geografie mit einfacher Erklärung und dem Wort in 26 Sprachen.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/garden/garden.css">
+<script src="../../assets/garden/garden.js"></script>
+</head>
+<body data-root="../../">
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="../../">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="../../">Start</a><a href="../../biologie/">Biologie</a><a href="../../geografie/">Geografie</a><a href="../../modelle/">Modelle und Filme</a><a href="../../alle/">Material</a><a href="../../nachrichten/">Nachrichten</a><a href="../../begriffe/" aria-current="page">Begriffe</a><a href="../../kalender/">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="../../">Start</a></li><li><a href="../../biologie/">Biologie</a></li><li><a href="../../geografie/">Geografie</a></li><li><a href="../../modelle/">Modelle und Filme</a></li><li><a href="../../alle/">Material</a></li><li><a href="../../nachrichten/">Nachrichten</a></li><li><a href="../../begriffe/">Begriffe</a></li><li><a href="../../kalender/">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" class="wz-g sp-seite">
+<section class="titel rahmen" aria-labelledby="h-wz">
+  <div class="titel-text">
+    <div><h1 id="h-wz">Begriffe in Familien&shy;sprachen</h1><p class="lead" style="margin-top:1.25rem">Manchmal kennst du ein Fachwort schon, nur in einer anderen Sprache.</p></div>
+    <aside class="lm-g-legende" aria-labelledby="h-so"><p><b id="h-so">So arbeitest du</b></p>
+      <p class="klein">Wähle eine Sprache, die du verstehst oder lernen willst. Wähle dann ein Thema oder suche ein Wort. Deine Wahl und deine eigenen Wörter bleiben auf diesem Gerät.</p></aside>
+  </div>
+</section>
+
+<section class="abschnitt rahmen" aria-labelledby="h-sp">
+  <h2 class="vh" id="h-sp">Wörter nachschlagen</h2>
+  <noscript><p>Diese Seite braucht JavaScript.</p></noscript>
+  <div class="filter" id="sp-leiste" hidden>
+    <div class="filter-feld"><label for="sp-sprache"><b>Sprache</b></label><select id="sp-sprache"><option value="">Bitte wählen</option></select></div>
+    <div class="filter-feld"><label for="sp-thema"><b>Thema</b></label><select id="sp-thema"><option value="">Alle Themen</option><optgroup label="Biologie"><option value="B3.1">Zelle</option><option value="B3.2">Lebensräume</option><option value="B3.3">Stoffwechsel</option><option value="B3.4">Fortpflanzung</option><option value="B3.5">Gesundheit</option><option value="B3.6">Nervensystem</option><option value="B3.7">Genetik</option><option value="B3.8">Evolution</option></optgroup><optgroup label="Geografie"><option value="G3.1">Risikoräume</option><option value="G3.2">Migration</option><option value="G3.3">Vielfalt der Erde</option><option value="G3.4">Arm und Reich</option><option value="G3.5">Ressourcen</option><option value="G3.6">Klimawandel</option><option value="G3.7">Globalisierung</option><option value="G3.8">Europa</option></optgroup></select></div>
+    <div class="filter-feld bg-suche"><label for="sp-suche"><b>Wort suchen</b></label><input type="search" id="sp-suche" autocomplete="off" placeholder="Deutsch oder andere Sprache"></div>
+  </div>
+  <div class="sp-auswahl" id="sp-auswahl" hidden><p><b>Welche Sprache möchtest du sehen?</b></p><ul id="sp-knoepfe"></ul></div>
+  <div class="sp-hinweis" id="sp-hinweis" hidden><p><b>Vorsicht:</b> Diese Wörter hat noch keine Person geprüft, die die Sprache spricht. <span id="sp-zahl"></span></p></div>
+  <div class="sp-oben" id="sp-oben" hidden><p class="klein" id="sp-treffer" aria-live="polite"></p><button type="button" class="knopf" id="sp-druck">Liste drucken</button></div>
+  <ul class="sp-liste" id="sp-liste"></ul>
+  <button type="button" class="knopf voll sp-mehr" id="sp-mehr" hidden>Alle Wörter zeigen</button>
+  <p class="klein neben mass" id="sp-stimme"></p>
+</section>
+
+<section class="abschnitt rahmen" aria-labelledby="h-auf">
+  <h2 id="h-auf">Aufgaben</h2>
+  <div class="wz-g-aufgaben sp-aufgaben">
+  <section class="lm-g-aufgabe" aria-labelledby="a1"><p class="lm-g-kopf"><b id="a1">Aufgabe 1</b><span class="lm-g-niveau" title="Niveau Mindest">●○○</span></p><p class="lm-g-auftrag"><b>Nenne</b> 3 Begriffe aus eurem Thema auf Deutsch und in der gewählten Sprache.</p></section>
+  <section class="lm-g-aufgabe" aria-labelledby="a2"><p class="lm-g-kopf"><b id="a2">Aufgabe 2</b><span class="lm-g-niveau" title="Niveau Regel">●●○</span></p><p class="lm-g-auftrag"><b>Erkläre</b> 1 Begriff auf Deutsch in 2 Sätzen. Du darfst zuerst in einer anderen Sprache überlegen.</p><div class="lm-g-hilfe"><p class="lm-g-hilfe-titel">Satzbausteine</p><ul><li>… ist …</li><li>Man braucht …, damit …</li></ul></div></section>
+  <section class="lm-g-aufgabe" aria-labelledby="a3"><p class="lm-g-kopf"><b id="a3">Aufgabe 3</b><span class="lm-g-niveau" title="Niveau Erweiterung">●●●</span></p><p class="lm-g-auftrag"><b>Vergleiche</b> 1 Begriff in 3 Sprachen. Achte auf ähnliche Wortteile, zum Beispiel bei Fotosynthese.</p></section>
+  </div>
+  <details class="kk-so"><summary>Woher kommen die Wörter?</summary>
+    <p>Die meisten Wörter stammen aus <a href="https://www.wikidata.org/wiki/Wikidata:Main_Page" rel="noopener">Wikidata</a>, einer freien Datenbank (Lizenz CC0, Auszug vom Dezember 2026). Tippe auf „Quelle“, dann siehst du den Eintrag. Wikidata wird von Freiwilligen geschrieben. Fehler sind möglich.</p>
+    <p>Steht bei einem Wort <b>„Ohne Quelle“</b>, hat das Lernportal das Wort vorgeschlagen, weil es in Wikidata fehlt oder dort nicht passt. Steht dort <b>„Hier fehlt ein Wort“</b>, haben wir kein sicheres Wort gefunden.</p>
+    <p>Du kennst ein besseres Wort? Schreibe es unter „Mein Wort“ auf und sage es deiner Lehrkraft.</p></details>
+</section>
+</main>
+<script src="../../assets/garden/sprachen.js" defer></script>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="../../stunden/">Alle Stunden</a></li><li><a href="../../alle/">Alle Materialien</a></li><li><a href="../../werkzeuge/karteikasten/">Karteikasten</a></li><li><a href="../../labor/begriffe-sprachen/">Begriffe in Familiensprachen</a></li><li><a href="../../suchsel/">Suchsel</a></li><li><a href="../../bne/">Nachhaltigkeit</a></li></ul>
+    <ul class="klein"><li><a href="../../hilfe/">Hilfe</a></li><li><a href="../../fuer-lehrkraefte/">Für Lehrkräfte</a></li><li><a href="../../werkzeuge/quellenblatt/">Quellenblatt</a></li><li><a href="../../impressum/">Impressum</a></li><li><a href="../../datenschutz/">Datenschutz</a></li><li><a href="../../assets/garden/LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
+</body>
+</html>
