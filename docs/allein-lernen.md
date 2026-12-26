@@ -55,7 +55,7 @@ Beispiele für Aufgabe 4:
 Nicht jeder Lernweg beginnt mit einer Schätzfrage. Mit `data-einstieg` und einer `id` steht ein Baustein im Rätsel (Klasse `al-spielfeld`), danach erscheint `data-nach-wette`. Ohne `data-einstieg` ist er eine Aufgabe.
 
 - `data-tippbild`: Punkte (`.al-punkt` mit `data-ziel`, `data-text`) auf einem Bild, Suchaufträge in `.al-suche`. Jeder falsche Punkt erklärt, was er zeigt. Lage der Punkte immer am Bild prüfen.
-- `data-vorhersage` mit `data-wahl="A|B"`: zu jedem Ding eine von zwei Antworten, dann auflösen. `data-tipp` erscheint bei Fehlern, `data-warum` bei der Lösung.
+- `data-vorhersage` mit `data-wahl="A|B"`: zu jedem Ding eine von zwei bis vier Antworten, dann auflösen. Bei drei oder vier Antworten `al-flach` an die Liste (niedrigere Bilder), bei nur zwei Dingen `al-zweidinge`. `data-tipp` erscheint bei Fehlern, `data-warum` bei der Lösung.
 - `data-fehlertext`: falsche Sätze antippen, der berichtigte Satz steht in `data-falsch`.
 - `data-stoppuhr`: kleiner Versuch zu Hause mit Ansagen. Immer mit Ausweg (`data-ohne`), wenn Material fehlt.
 - `data-enthuellen`: Ein Knopf zeigt das Bild danach.
