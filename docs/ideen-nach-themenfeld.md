@@ -23,7 +23,7 @@ Stand: 17.11.2026. Dies ist die Sortierung des Ideenkatalogs ([ideen-native-nutz
 | **Bio 3.8** Evolution | nein | – | PhET 🟡 🔗 | Modell-Aufgabe 💡 |
 | **Geo 3.1** Risikoräume | ja (Klasse 7) | Karte ohne Karte ✅, Seismograf 🧪 | USGS 🟢, Natural Earth 🟢, Plattengrenzen 🟢, EONET 🟡 | echte Erdbebendaten holen |
 | **Geo 3.2** Migration | nein | Länder-Quiz ✅ | UNHCR 🟡, Weltbank 🟡, OWID 🟡 | sensibles Thema, Daten fehlen |
-| **Geo 3.3** Vielfalt der Erde | ja (Klasse 8, Stunden 1 und 2) | Länder-Quiz ✅, Klimadiagramm ✅ | DWD 🟢, Natural Earth 🟢 | Reihe im Aufbau |
+| **Geo 3.3** Vielfalt der Erde | ja (Klasse 8, Stunden 1 bis 3) | Länder-Quiz ✅, Klimadiagramm ✅ | DWD 🟢, Natural Earth 🟢 | Reihe im Aufbau |
 | **Geo 3.4** Armut und Reichtum | nein | – | Weltbank 🟡, OWID 🟡 | Streuplot-Baustein 💡 |
 | **Geo 3.5** Ressourcen | ja (Klasse 9) | – | SMARD 🟢, PEGELONLINE 🟡, Energy-Charts 🟡 | Strommix-Impuls 💡 |
 | **Geo 3.6** Klimawandel | ja (Klasse 9) | – | DWD 🟢, Open-Meteo 🟡, Copernicus 🟢 | Klimadiagramm Berlin 💡 |
@@ -158,7 +158,7 @@ Das am besten ausgestattete Themenfeld. Im Portal: Vulkanausbruch, Ätna (Landwi
 
 ### Geo 3.3 Vielfalt der Erde (7/8)
 
-Reihe „Vielfalt der Erde“ (Klasse 8) im Aufbau. Stunde 1: „Ort ohne Namen“ (Geo-Detektive mit Klimadiagrammen). Stunde 2: „Gleicher Tag, andere Welt“ (Versuch mit Licht und Winkel).
+Reihe „Vielfalt der Erde“ (Klasse 8) im Aufbau. Stunde 1: „Ort ohne Namen“ (Geo-Detektive mit Klimadiagrammen). Stunde 2: „Gleicher Tag, andere Welt“ (Versuch mit Licht und Winkel). Stunde 3: „Ein Dorf zieht um“ (Newtok, Permafrost, Wirkungsgefüge).
 
 | Baustein | Was | Status | Aufwand |
 |---|---|---|---|
