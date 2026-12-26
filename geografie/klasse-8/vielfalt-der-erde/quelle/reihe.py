@@ -10,7 +10,7 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.join(HIER, *[".."] * 4)
 sys.path.insert(0, os.path.join(REPO, "tools"))
 from praes_garden import Bilder, auftrag, e, folie, kopfzeile, seite  # noqa: E402,F401
-from praes_uebung import DICHT, FRAGE, SATZ, VORLESEN, deck, karte, knoepfe, kurz, merksatz, reiter, schreib, silben, ziel, zwei  # noqa: E402,F401
+from praes_uebung import DICHT, FRAGE, SATZ, VORLESEN, deck, karte, knoepfe, kurz, merksatz, reiter, schieber, schreib, silben, ziel, zwei  # noqa: E402,F401
 
 ORDNER = "geografie/klasse-8/vielfalt-der-erde/"
 PHASE = "Geografie, Klasse 8, Vielfalt der Erde"
@@ -112,6 +112,7 @@ def nachweis(*namen):
 # Kernmethoden der Reihe: (Name, drei Schritte). Die Karte sieht in jeder Stunde gleich aus.
 METHODEN = {
     "versuch": ("Versuch in 3 Schritten", (("Vermuten", "Was wird passieren? Schreibe es auf, bevor du anfängst."), ("Messen", "Ändere nur 1 Sache. Miss immer gleich. Schreibe jeden Wert sofort auf."), ("Erklären", "Was zeigen die Werte? Vergleiche sie mit deiner Vermutung."))),
+    "gefuege": ("Wirkungsgefüge in 3 Schritten", (("Karten finden", "Was verändert sich? Schreibe jede Veränderung auf 1 Karte."), ("Pfeile legen", "Ein Pfeil zeigt von der Ursache zur Folge."), ("Vorlesen", "Lies jeden Pfeil als Satz: „Weil …, …“ Passt der Satz? Dann bleibt der Pfeil."))),
 }
 
 
