@@ -129,8 +129,10 @@
   .al-dinge { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-gap: var(--space-sm); }
   .al-dinge.al-vier { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .al-dinge > li { padding: 0; border: 0; }
-  .al-dinge.al-lang2 b { min-height: 2.8em; }
+  .al-dinge.al-zweidinge { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .al-dinge.al-lang2 b { min-height: 3em; }
   .al-dinge > li > img, .al-dinge > li > svg { position: static; width: 100%; height: 8.5rem; margin-bottom: 4px; }
+  .al-dinge.al-flach > li > img { height: 6.5rem; }
   .al-zweier { display: block; }
   .al-zweier button { display: block; width: 100%; margin: 0 0 4px; }
 }
