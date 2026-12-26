@@ -2285,6 +2285,9 @@
         "pfad": "biologie/klasse-10/genetik/hundezuchtverein/mutagene/",
         "grund": "Vorstunde: Die Do Now wiederholt Körper- und Keimzellen aus Stunde 9."
       }
+    ],
+    "bne": [
+      3
     ]
   },
   {
@@ -2938,7 +2941,13 @@
         "stufe": 2
       }
     ],
-    "begriffe": true
+    "begriffe": true,
+    "verweise": [
+      {
+        "pfad": "biologie/klasse-10/genetik/hundezuchtverein/mutagene/",
+        "grund": "Gleicher Inhalt: Kopierfehler der DNA, Reparatur und Mutation. Die Stunde ergänzt Mutagene und den Unterschied zwischen Körper- und Keimzellen."
+      }
+    ]
   },
   {
     "title": "Monsun in Indien: Dasselbe Land, zwei Gesichter",
@@ -3150,7 +3159,11 @@
         "grund": "Pflanzen brauchen Wasser für die Fotosynthese. Baumwolle wächst in trockenen Gebieten nur mit Bewässerung. Deshalb braucht sie so viel Wasser."
       }
     ],
-    "begriffe": true
+    "begriffe": true,
+    "bne": [
+      6,
+      12
+    ]
   },
   {
     "title": "Doku: Fast Fashion – Nähen zum Überleben",
@@ -3182,7 +3195,11 @@
         "grund": "Gleiche Reihe: Die Jacke zeigt die ganze Produktionskette."
       }
     ],
-    "begriffe": false
+    "begriffe": false,
+    "bne": [
+      8,
+      12
+    ]
   },
   {
     "title": "Suchsel: Zelle und Mikroskop",
@@ -3912,7 +3929,10 @@
     "path": "werkzeuge/blutzucker/",
     "subject": "Biologie",
     "grade": "Klasse 9/10",
-    "datum": "2026-12-24"
+    "datum": "2026-12-24",
+    "bne": [
+      3
+    ]
   },
   {
     "title": "Modell: Wer frisst wen auf der Wiese am Waldrand?",
@@ -3921,7 +3941,16 @@
     "path": "werkzeuge/nahrungsnetz/",
     "subject": "Biologie",
     "grade": "Klasse 7/8",
-    "datum": "2026-12-24"
+    "datum": "2026-12-24",
+    "verweise": [
+      {
+        "pfad": "biologie/klasse-7/lebensraeume/suchsel-wald/",
+        "grund": "Nahrungskette, Nahrungsnetz, Produzent und Konsument aus dem Suchsel zum Ökosystem Wald lassen sich im Modell an einer Wiese am Waldrand ausprobieren."
+      }
+    ],
+    "bne": [
+      15
+    ]
   },
   {
     "title": "Stoffwechsel – Stunde 1: Der Fall St. Martin",
@@ -4029,7 +4058,13 @@
     "path": "werkzeuge/vererbung/",
     "subject": "Biologie",
     "grade": "Klasse 9/10",
-    "datum": "2026-12-24"
+    "datum": "2026-12-24",
+    "verweise": [
+      {
+        "pfad": "biologie/klasse-10/genetik/hundezuchtverein/mendel-regel-2/",
+        "grund": "Der Film zur Meiose zeigt, wie die Chromosomenpaare zufällig auf die Keimzellen verteilt werden. Darauf beruht die zweite Mendelsche Regel."
+      }
+    ]
   },
   {
     "title": "Modell: Hochwasser an der Spree",
@@ -4038,7 +4073,16 @@
     "path": "werkzeuge/hochwasser/",
     "subject": "Geografie",
     "grade": "Klasse 7/8",
-    "datum": "2026-12-25"
+    "datum": "2026-12-25",
+    "verweise": [
+      {
+        "pfad": "geografie/klasse-7/risikoraeume/jangtse-hochwasser/",
+        "grund": "Zwei Flüsse im Vergleich: Versiegelung und fehlender Platz für das Wasser verschärfen das Hochwasser am Jangtse, an der Spree lassen sie sich im Modell verstellen."
+      }
+    ],
+    "bne": [
+      11
+    ]
   },
   {
     "title": "Modell: Wie alt ist ein Land?",
@@ -4047,7 +4091,13 @@
     "path": "werkzeuge/bevoelkerung/",
     "subject": "Geografie",
     "grade": "Klasse 9/10",
-    "datum": "2026-12-25"
+    "datum": "2026-12-25",
+    "verweise": [
+      {
+        "pfad": "geografie/klasse-8/migration/pyramiden/",
+        "grund": "Die Pyramiden, die in der Stunde gelesen werden, lassen sich im Modell mit Zahlen der Vereinten Nationen über die Jahre ablaufen."
+      }
+    ]
   },
   {
     "title": "Stoffwechsel – Stunde 3: Der schwarze Apfel",
@@ -4101,7 +4151,10 @@
     "path": "werkzeuge/stadtklima/",
     "subject": "Geografie",
     "grade": "Klasse 9/10",
-    "datum": "2026-12-24"
+    "datum": "2026-12-24",
+    "bne": [
+      11
+    ]
   },
   {
     "title": "Stoffwechsel – Stunde 4: Das Rätsel im Mund",
@@ -4414,6 +4467,9 @@
         "pfad": "biologie/klasse-7/stoffwechsel/raum-207/",
         "grund": "Was die Zelle mit dem Zucker macht."
       }
+    ],
+    "bne": [
+      3
     ]
   }
 ]
