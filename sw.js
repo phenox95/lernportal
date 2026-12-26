@@ -11,7 +11,7 @@
    Abschalten: VERSION ändern leert den Speicher. Soll der Offline-Speicher ganz weg, siehe docs/betrieb.md. */
 "use strict";
 
-const VERSION = "lp-4";
+const VERSION = "lp-5";
 const MAX = 400;                           // höchstens so viele Kopien, danach fallen die ältesten weg (knapper Speicher auf Schulgeräten)
 const WARTEN = 4000;                       // Millisekunden, danach bei Seitenaufrufen die gespeicherte Kopie
 const START = ["./", "offline.html", "assets/css/styles.css", "assets/css/themenfarben.css", "assets/js/prefs.js", "assets/js/nav.js", "assets/js/app.js",
