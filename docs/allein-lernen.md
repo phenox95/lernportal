@@ -28,6 +28,8 @@ Beispiele für Aufgabe 4:
 - Klasse 7, „Woraus wächst ein Baum?“: eine historische Deutung beurteilen, einen fairen Versuch planen.
 - Klasse 7, „Warum rast dein Herz?“: zwei Herzen vergleichen, eine falsche Aussage beurteilen.
 - Klasse 7, „Warum zieht hier niemand weg?“: ein echter Streit um umgeleitete Lava, eine eigene Regel begründen.
+- Klasse 7, „Lebt dieser Stein?“: ein Bärtierchen nach 30 Jahren im Eis, eine Schlagzeile beurteilen, einen Versuch planen.
+- Klasse 7, „Tiere im Zahnbelag“: eigene Prüffragen entwickeln und drei Beiträge damit beurteilen.
 - Klasse 8, „Welches Land ist das?“: Gelerntes auf Katar übertragen, eine falsche Aussage beurteilen.
 - Klasse 9, „Fängst du den Schein?“: Startregel im Sprint, echter Fall mit widersprüchlichen Daten.
 - Klasse 9, „Wenn der Wind schläft“: Annahmen und Auftraggeber zweier Studien prüfen, einen Vorschlag mit Kriterien entwickeln.
@@ -48,6 +50,7 @@ Beispiele für Aufgabe 4:
 - `.al-hundert.al-felder` zeigt Kästchen statt Gläser.
 - `.al-mini` für kleine Zeichnungen auf Kettenkarten (Pyramiden ordnen).
 - `.al-breit-tab` für Tabellen mit viel Text, `.al-lang` für Textfelder im Auftrag.
+- Zahlenfelder verstehen „10000“, „10 000“ und „10.000“ als dieselbe Zahl.
 - Zahlenfelder mit negativem Ergebnis ohne `inputmode`, sonst fehlt auf dem iPhone das Minus.
 
 ## Einstiege und Aufgaben abwechseln (Dezember 2026)
@@ -63,7 +66,7 @@ Nicht jeder Lernweg beginnt mit einer Schätzfrage. Mit `data-einstieg` und eine
 - `data-fehlertext` mit `data-treffer="Zucker gefunden."`: gesuchte Wörter sammeln statt Fehler.
 - `data-falten`: Band im Kasten, zeigt große Oberfläche auf wenig Platz (nur zum Ausprobieren).
 
-Beispiele: Stoffwechsel (Bio 7), alle Stunden. Lernwege verraten die Lösung der Stunde nicht.
+Beispiele: Stoffwechsel (Bio 7), alle Stunden, und Zelle (Bio 7), Stunden 1 bis 5. Lernwege verraten die Lösung der Stunde nicht.
 
 ## „Zu Hause lernen“ (`zuhause/`)
 

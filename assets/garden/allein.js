@@ -10,7 +10,7 @@
   function laden() { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
   function sichern(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) { /* ohne Speicher geht alles, nur ohne Merken */ } }
   function mischen(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  function zahl(t) { t = String(t).replace(/\s/g, "").replace(",", ".").replace(/^[−–]/, "-"); return /^-?\d*\.?\d+$/.test(t) ? parseFloat(t) : NaN; }
+  function zahl(t) { t = String(t).replace(/\s/g, ""); if (/^[-−–]?[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, ""); t = t.replace(",", ".").replace(/^[−–]/, "-"); return /^-?\d*\.?\d+$/.test(t) ? parseFloat(t) : NaN; }
   function komma(n, st) { return n.toFixed(st).replace(".", ","); }
 
   /* ---------- Startseite: „Hier weitermachen“ ---------- */
