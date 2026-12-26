@@ -15,7 +15,7 @@ Stand: 17.11.2026. Dies ist die Sortierung des Ideenkatalogs ([ideen-native-nutz
 |---|---|---|---|---|
 | **Bio 3.1** Zelle | ja (Klasse 7 und 8) | Do Now ✅, Vorlesen ✅, Farbmesser 🧪 | – | Mikroskop vermessen 💡 |
 | **Bio 3.2** Lebensräume | ja (Klasse 8) | Räuber-Beute ✅ | GBIF 🟡, iNaturalist 🔴, Citizen Science | Schulhof-Zählung 💡 |
-| **Bio 3.3** Stoffwechsel | nein | Farbmesser 🧪 | – | **größte Lücke** |
+| **Bio 3.3** Stoffwechsel | ja (Klasse 7, Stunden 1 bis 9) | Farbmesser 🧪 | – | Reihe vollständig |
 | **Bio 3.4** Sexualität | nein | – | – | bewusst wenig Technik |
 | **Bio 3.5** Gesundheit | ja (Klasse 9) | Ergebnis-QR ✅ | RKI 🟡, UBA 🟢 | Modell gegen Daten 💡 |
 | **Bio 3.6** Nervensystem | ja (Klasse 9) | – | – | Reaktionstest, Hörbereich 💡 |
@@ -23,7 +23,7 @@ Stand: 17.11.2026. Dies ist die Sortierung des Ideenkatalogs ([ideen-native-nutz
 | **Bio 3.8** Evolution | nein | – | PhET 🟡 🔗 | Modell-Aufgabe 💡 |
 | **Geo 3.1** Risikoräume | ja (Klasse 7) | Karte ohne Karte ✅, Seismograf 🧪 | USGS 🟢, Natural Earth 🟢, Plattengrenzen 🟢, EONET 🟡 | echte Erdbebendaten holen |
 | **Geo 3.2** Migration | nein | Länder-Quiz ✅ | UNHCR 🟡, Weltbank 🟡, OWID 🟡 | sensibles Thema, Daten fehlen |
-| **Geo 3.3** Vielfalt der Erde | nein | Länder-Quiz ✅ | DWD 🟢, Natural Earth 🟢 | **starke Passung, nichts da** |
+| **Geo 3.3** Vielfalt der Erde | ja (Klasse 8, Stunden 1 bis 5) | Länder-Quiz ✅, Klimadiagramm ✅ | DWD 🟢, Natural Earth 🟢 | Reihe im Aufbau |
 | **Geo 3.4** Armut und Reichtum | nein | – | Weltbank 🟡, OWID 🟡 | Streuplot-Baustein 💡 |
 | **Geo 3.5** Ressourcen | ja (Klasse 9) | – | SMARD 🟢, PEGELONLINE 🟡, Energy-Charts 🟡 | Strommix-Impuls 💡 |
 | **Geo 3.6** Klimawandel | ja (Klasse 9) | – | DWD 🟢, Open-Meteo 🟡, Copernicus 🟢 | Klimadiagramm Berlin 💡 |
@@ -62,7 +62,7 @@ Bezug: Geo 3.3 (Klima- und Vegetationszonen), Geo 3.6 (Klimawandel verändert Le
 
 ### Bio 3.3 Stoffwechsel des Menschen (7/8)
 
-Im Portal und in der Recherche **kaum etwas**. Das ist die größte Lücke. Brauchbare Anknüpfungen:
+Im Portal seit 25.12.2026: Stunde 1 „Der Fall St. Martin“ (Magen), Stunde 2 „Die Kamera im Bauch“ (Weg der Nahrung), Stunde 3 „Der schwarze Apfel“ (Nährstoffe nachweisen), Stunde 4 „Das Rätsel im Mund“ (Speichel, Stärke, Enzyme), Stunde 5 „Riesig im Bauch“ (Dünndarm), Stunde 6 „Luft ohne Pumpe“ (Atmung), Stunde 7 „Fünf Liter“ (Herz und Blut), Stunde 8 „Raum 207“ (Zellatmung) und Stunde 9 „Süße Rechnung“ (Zucker im Alltag). Die Reihe ist damit vollständig. Jede Stunde hat eine eigene Methode: Fallakte, Funkspruch auf der Schnur, Labor mit Kreuzverhör, Enzym-Spiel, Papier-Rekord mit Sprechstunde, Tüftelauftrag mit Live-Kommentar, begehbarer Blutkreislauf, Mystery mit verdeckter Karte, Positionslinie mit Fishbowl. Brauchbare Anknüpfungen:
 
 | Baustein | Was | Status |
 |---|---|---|
@@ -158,13 +158,13 @@ Das am besten ausgestattete Themenfeld. Im Portal: Vulkanausbruch, Ätna (Landwi
 
 ### Geo 3.3 Vielfalt der Erde (7/8)
 
-Starke Passung, bisher nichts im Portal.
+Reihe „Vielfalt der Erde“ (Klasse 8) im Aufbau. Stunde 1: „Ort ohne Namen“ (Geo-Detektive mit Klimadiagrammen). Stunde 2: „Gleicher Tag, andere Welt“ (Versuch mit Licht und Winkel). Stunde 3: „Ein Dorf zieht um“ (Newtok, Permafrost, Wirkungsgefüge). Stunde 4: „26 von 31 Tagen“ (Regenwald, Stockwerke, Wasserkreislauf, Akten der Geo-Detektive). Stunde 5: „Dritte Ernte: null“ (armer Boden, Versuch mit Sand, Blumenerde und Tinte).
 
 | Baustein | Was | Status | Aufwand |
 |---|---|---|---|
 | **Länder-Quiz** | Orientieren, Welt und Kontinente | ✅ | – |
 | **Weltzeit-Uhr** | Gradnetz und Zeitzonen, `Intl`, offline | 💡 | S |
-| **Klimadiagramm aus Pipeline-Daten** | DWD-Station und Open-Meteo, mit Sprachgerüst („Die Temperatur steigt von … bis …“) | 💡 🟢 / 🟡 | M |
+| **Klimadiagramm aus Pipeline-Daten** | DWD-Station und Open-Meteo, mit Sprachgerüst („Die Temperatur steigt von … bis …“) | ✅ (`werkzeuge/klimadiagramm/`, Daten der NOAA) | M |
 | **Natural Earth ergänzen** | Flüsse, Seen, Städte, Klimazonen | 💡 🟢 | S |
 | **Projektionen vergleichen** | d3-geo (ISC), gleiche Daten in drei Projektionen. Nicht gemessen, Version prüfen | 💡 🟡 | M |
 | **Kompass, Schulhof-Maßstab, Schatten und Sonnenstand** | Geräte und Rechner für Orientieren und Methoden | 💡 | S bis M |

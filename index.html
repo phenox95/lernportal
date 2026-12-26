@@ -13,6 +13,7 @@
 <link rel="preload" href="assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/garden/garden.css">
+<link rel="stylesheet" href="assets/garden/allein.css">
 <script src="assets/garden/garden.js"></script>
 </head>
 <body data-root="./" data-live="start">
@@ -20,12 +21,12 @@
 <header class="kopf">
   <div class="rahmen">
     <a class="marke" href="./">Lernportal <span>Bio und Geo</span></a>
-    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="./" aria-current="page">Start</a><a href="biologie/">Biologie</a><a href="geografie/">Geografie</a><a href="alle/">Material</a><a href="bne/">Nachhaltigkeit</a><a href="nachrichten/">Nachrichten</a><a href="begriffe/">Begriffe</a><a href="kalender/">Kalender</a></nav>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="./" aria-current="page">Start</a><a href="biologie/">Biologie</a><a href="geografie/">Geografie</a><a href="modelle/">Modelle und Filme</a><a href="alle/">Material</a><a href="nachrichten/">Nachrichten</a><a href="begriffe/">Begriffe</a><a href="kalender/">Kalender</a></nav>
     <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
     <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
   </div>
 </header>
-<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="./">Start</a></li><li><a href="biologie/">Biologie</a></li><li><a href="geografie/">Geografie</a></li><li><a href="alle/">Material</a></li><li><a href="bne/">Nachhaltigkeit</a></li><li><a href="nachrichten/">Nachrichten</a></li><li><a href="begriffe/">Begriffe</a></li><li><a href="kalender/">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="./">Start</a></li><li><a href="biologie/">Biologie</a></li><li><a href="geografie/">Geografie</a></li><li><a href="modelle/">Modelle und Filme</a></li><li><a href="alle/">Material</a></li><li><a href="nachrichten/">Nachrichten</a></li><li><a href="begriffe/">Begriffe</a></li><li><a href="kalender/">Kalender</a></li></ul></nav></div></div>
 <div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
 <main id="inhalt" class="sx-start">
 <section class="rahmen sx-hero" aria-labelledby="h-start">
@@ -38,10 +39,16 @@
       </form>
       <div class="sx-treffer" id="sx-treffer" aria-live="polite" hidden></div>
   </div>
+  <nav class="zh-start" aria-labelledby="h-zuhause"><h2 id="h-zuhause">Zu Hause lernen</h2><a href="zuhause/#krank"><b>Ich war krank</b><span>Verpasste Stunden nachholen</span></a><a href="zuhause/#test"><b>Ich übe für den Test</b><span>Plan bis zum Test bekommen</span></a></nav>
 </section>
 
 <section class="sx-impuls-band" aria-labelledby="h-impuls">
   <div class="rahmen sx-impuls" id="sx-impuls"></div>
+</section>
+
+<section class="rahmen al-offen" id="al-offen" aria-labelledby="h-offen" hidden>
+  <h2 id="h-offen">Hier weitermachen</h2>
+  <ul class="sx-zuletzt-liste"></ul>
 </section>
 
 <section class="rahmen sx-zuletzt" id="sx-zuletzt" aria-labelledby="h-zuletzt" hidden>
@@ -51,16 +58,17 @@
 
 <div class="einstiege rahmen" id="sx-einstiege"></div>
 
-<section class="band sx-band" aria-labelledby="h-probieren">
-  <div class="rahmen">
-    <div class="abschnitt-kopf"><h2 id="h-probieren">Selbst ausprobieren</h2><p class="mass">Für Handy, Tablet und Tafel. Deine Eingaben bleiben auf deinem Gerät.</p></div>
-    <ul class="sx-karten"><li><a class="sx-karte" href="uebungen/b9-nervensystem-nervenzelle/"><span class="sx-karte-art klein">Lernmodul · Biologie · Kl. 9</span><span class="sx-karte-titel">Wie ist eine Nervenzelle gebaut?</span><span class="sx-karte-text">Antippen, zuordnen, ordnen. Du prüfst selbst.</span></a></li><li><a class="sx-karte" href="werkzeuge/kreuzung/"><span class="sx-karte-art klein">Werkzeug · Biologie · Kl. 10</span><span class="sx-karte-titel">Schwarz oder braun?</span><span class="sx-karte-text">Kreuzungsquadrat aufdecken und Welpen würfeln.</span></a></li><li><a class="sx-karte" href="werkzeuge/erdbebenkarte/"><span class="sx-karte-art klein">Werkzeug · Geografie · Kl. 7</span><span class="sx-karte-titel">Wo bebt die Erde?</span><span class="sx-karte-text">Erdbeben der letzten 30 Tage als Punkte.</span></a></li><li><a class="sx-karte" href="werkzeuge/weltzeit/"><span class="sx-karte-art klein">Werkzeug · Geografie · Kl. 7</span><span class="sx-karte-titel">Wie spät ist es in Tokio?</span><span class="sx-karte-text">Zeitzonen und die Nachtseite der Erde.</span></a></li><li><a class="sx-karte" href="werkzeuge/karteikasten/"><span class="sx-karte-art klein">Üben · beide Fächer</span><span class="sx-karte-titel">Karteikasten</span><span class="sx-karte-text">Begriffe aus deinen Stunden mit Abstand wiederholen.</span></a></li><li><a class="sx-karte" href="suchsel/"><span class="sx-karte-art klein">Üben · beide Fächer</span><span class="sx-karte-titel">Suchsel</span><span class="sx-karte-text">24 Rätsel mit den Fachwörtern der Stunden.</span></a></li></ul>
-  </div>
-</section>
-
 <section class="abschnitt kurz rahmen" aria-labelledby="h-klasse">
   <div class="abschnitt-kopf"><h2 id="h-klasse">Nach Klassenstufe</h2></div>
   <ul class="sx-stufen" id="sx-stufen"></ul>
+</section>
+
+<section class="band sx-band" aria-labelledby="h-probieren">
+  <div class="rahmen">
+    <div class="abschnitt-kopf"><h2 id="h-probieren">Selbst ausprobieren</h2><p class="mass">Für Handy, Tablet und Tafel. Deine Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="sx-karten"><li><a class="sx-karte" href="uebungen/b9-nervensystem-nervenzelle/"><span class="sx-karte-art klein">Lernmodul · Biologie · Kl. 9</span><span class="sx-karte-titel">Wie ist eine Nervenzelle gebaut?</span><span class="sx-karte-text">Antippen, zuordnen, ordnen. Du prüfst selbst.</span></a></li><li><a class="sx-karte" href="werkzeuge/kreuzung/"><span class="sx-karte-art klein">Werkzeug · Biologie · Kl. 10</span><span class="sx-karte-titel">Schwarz oder braun?</span><span class="sx-karte-text">Kreuzungsquadrat aufdecken und Welpen würfeln.</span></a></li><li><a class="sx-karte" href="werkzeuge/erdbebenkarte/"><span class="sx-karte-art klein">Werkzeug · Geografie · Kl. 7</span><span class="sx-karte-titel">Wo bebt die Erde?</span><span class="sx-karte-text">Erdbeben der letzten 30 Tage als Punkte.</span></a></li></ul>
+    <p class="sx-mehr"><a href="modelle/">Alle Modelle und Filme</a> · <a href="uebungen/">Übungen und Lernmodule</a></p>
+  </div>
 </section>
 
 <section class="abschnitt rahmen sx-aktuell" aria-labelledby="h-aktuell">
@@ -80,24 +88,14 @@
   </ul>
 </section>
 
-<section class="abschnitt rahmen sx-streifen" aria-labelledby="h-daten">
-  <div class="sx-streifen-kopf"><h2 id="h-daten">146 Jahre, 146 Streifen</h2>
-    <p class="mass">Jeder Streifen ist ein Jahr, von 1880 bis 2025. Die Farbe zeigt, wie warm es auf der ganzen Erde war. <a href="geografie/#h-klima">Abspielen und lesen</a></p></div>
-  <figure class="abb">
-    <img class="daten" src="assets/garden/bilder/streifen.svg" width="1000" height="100" alt="146 senkrechte Streifen. Links überwiegt Blau, ab etwa 1980 wird es immer roter. Die letzten Streifen sind dunkelrot.">
-    <div class="achse" aria-hidden="true"><span>1880</span><span>1950</span><span>2025</span></div>
-    <figcaption><span class="legende-farbe kalt" aria-hidden="true"></span>kühler als im Mittel 1951 bis 1980, <span class="legende-farbe warm" aria-hidden="true"></span>wärmer. Die wärmsten Jahre: 2024 (+1,28 °C), 2025 (+1,19 °C), 2023 (+1,17 °C).
-      <span class="quelle">Daten: NASA GISS, GISTEMP v4, gemeinfrei, über github.com/datasets/global-temp (CC BY 4.0). Farbskala nach Ed Hawkins.</span></figcaption>
-  </figure>
-</section>
-
 <div class="rahmen"><p class="sx-lehrkraft klein"><b>Sie unterrichten?</b> Alle Stunden mit QR-Code, eine Do Now aus der Vorstunde und Hinweise zum Board: <a href="fuer-lehrkraefte/">Für Lehrkräfte</a></p></div>
 </main>
 <script src="assets/garden/live.js" data-danach="start.js" defer></script>
+<script src="assets/garden/allein.js" defer></script>
 <footer class="fuss">
   <div class="rahmen">
     <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
-    <ul class="klein"><li><a href="stunden/">Alle Stunden</a></li><li><a href="alle/">Alle Materialien</a></li><li><a href="werkzeuge/karteikasten/">Karteikasten</a></li><li><a href="labor/begriffe-sprachen/">Begriffe in Familiensprachen</a></li><li><a href="suchsel/">Suchsel</a></li><li><a href="labor/">Labor</a></li></ul>
+    <ul class="klein"><li><a href="stunden/">Alle Stunden</a></li><li><a href="alle/">Alle Materialien</a></li><li><a href="werkzeuge/karteikasten/">Karteikasten</a></li><li><a href="labor/begriffe-sprachen/">Begriffe in Familiensprachen</a></li><li><a href="suchsel/">Suchsel</a></li><li><a href="bne/">Nachhaltigkeit</a></li></ul>
     <ul class="klein"><li><a href="hilfe/">Hilfe</a></li><li><a href="fuer-lehrkraefte/">Für Lehrkräfte</a></li><li><a href="werkzeuge/quellenblatt/">Quellenblatt</a></li><li><a href="impressum/">Impressum</a></li><li><a href="datenschutz/">Datenschutz</a></li><li><a href="assets/garden/LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
   </div>
 </footer>

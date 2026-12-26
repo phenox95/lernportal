@@ -1,5 +1,5 @@
 {
-  "quelle": "Rahmenlehrplan 1-10 Berlin-Brandenburg (2015), Teil C Biologie und Teil C Geografie, Kapitel Themen und Inhalte (RLP-Online, bildungsserver.berlin-brandenburg.de). Titel wörtlich übernommen. Der Ordnername (slug) ist nur eine Namensempfehlung für das Portal, kein RLP-Bestandteil. Das Feld bezuege (Verbindungen zwischen Themenfeldern) ist eine fachliche Zuordnung der Lehrkraft, kein RLP-Bestandteil. ENTWURF: bitte gegenlesen.",
+  "quelle": "Rahmenlehrplan 1-10 Berlin-Brandenburg (2015), Teil C Biologie und Teil C Geografie, Kapitel Themen und Inhalte (RLP-Online, bildungsserver.berlin-brandenburg.de). Titel wörtlich übernommen. Der Ordnername (slug) ist nur eine Namensempfehlung für das Portal, kein RLP-Bestandteil. Das Feld ansehen (Modelle, Filme und Werkzeuge zum Themenfeld) ist eine Zuordnung für das Portal, kein RLP-Bestandteil. Das Feld bezuege (Verbindungen zwischen Themenfeldern) ist eine fachliche Zuordnung der Lehrkraft, kein RLP-Bestandteil. ENTWURF: bitte gegenlesen.",
   "Biologie": [
     {
       "nr": "3.1",
@@ -18,6 +18,45 @@
           "fach": "Geografie",
           "nr": "3.5",
           "grund": "Papier besteht aus Zellwänden von Holzfasern: Holz ist ein nachwachsender Rohstoff, Altpapier spart Holz."
+        }
+      ],
+      "bild": {
+        "pfad": "biologie/klasse-7/zelle/bilder/wasserpest.webp",
+        "breite": 960,
+        "hoehe": 720,
+        "alt": "Zellen der Wasserpest unter dem Mikroskop",
+        "zeile": "Wasserpest unter dem Mikroskop. Foto: Toony, CC BY-SA 3.0, <a href=\"https://commons.wikimedia.org/wiki/File:Cellules_d%27Elod%C3%A9e.JPG\">Wikimedia Commons</a>, Ausschnitt"
+      },
+      "ansehen": [
+        {
+          "pfad": "werkzeuge/zelle/",
+          "art": "Modell",
+          "titel": "Schneide eine Zelle auf"
+        },
+        {
+          "pfad": "filme/wald-atom/",
+          "art": "Film",
+          "titel": "Was steckt alles in einem Wald?"
+        },
+        {
+          "pfad": "filme/fotosynthese/",
+          "art": "Film",
+          "titel": "Was macht das Blatt mit dem Licht?"
+        },
+        {
+          "pfad": "werkzeuge/mikroskop/",
+          "art": "Werkzeug",
+          "titel": "Wie groß ist eine Zelle?"
+        },
+        {
+          "pfad": "biologie/entdecken/#h-reise",
+          "art": "Zum Entdecken",
+          "titel": "Zoome vom Menschen bis zur DNA"
+        },
+        {
+          "pfad": "biologie/entdecken/#h-mitose",
+          "art": "Zum Entdecken",
+          "titel": "Wie teilt sich eine Zelle?"
         }
       ]
     },
@@ -39,6 +78,30 @@
           "nr": "3.6",
           "grund": "Der Klimawandel verändert Lebensräume und ihre Bewohner."
         }
+      ],
+      "bild": {
+        "pfad": "biologie/klasse-9/gesundheit/allergie/bilder/wiese.webp",
+        "breite": 1000,
+        "hoehe": 563,
+        "alt": "Eine blühende Wiese mit vielen bunten Blumen.",
+        "zeile": "Eine Blumenwiese. Foto: 4028mdk09, CC BY-SA 3.0, <a href=\"https://commons.wikimedia.org/wiki/File:Bl%C3%BChende_Blumenwiese.JPG\">Wikimedia Commons</a>, Ausschnitt"
+      },
+      "ansehen": [
+        {
+          "pfad": "werkzeuge/nahrungsnetz/",
+          "art": "Modell",
+          "titel": "Wer frisst wen?"
+        },
+        {
+          "pfad": "werkzeuge/raeuber-beute/",
+          "art": "Modell",
+          "titel": "Hasen und Füchse"
+        },
+        {
+          "pfad": "werkzeuge/zaehlbogen/",
+          "art": "Werkzeug",
+          "titel": "Was lebt auf der Wiese?"
+        }
       ]
     },
     {
@@ -54,6 +117,35 @@
           "nr": "3.4",
           "grund": "Ernährung und Hunger hängen mit Armut und Reichtum zusammen."
         }
+      ],
+      "bild": {
+        "pfad": "biologie/klasse-9/gesundheit/bilder/gemuese.webp",
+        "breite": 686,
+        "hoehe": 514,
+        "alt": "Frisches Gemüse in einem Korb",
+        "zeile": "Frisches Gemüse. Foto: ConstructionDealMkting, CC BY 2.0, <a href=\"https://www.flickr.com/photos/constructiondeal_marketing/4463639314\">Flickr</a>, Ausschnitt"
+      },
+      "ansehen": [
+        {
+          "pfad": "werkzeuge/enzyme/",
+          "art": "Modell",
+          "titel": "Enzyme: Temperatur und pH"
+        },
+        {
+          "pfad": "werkzeuge/herz/",
+          "art": "Modell",
+          "titel": "Das Herz und der Blutkreislauf"
+        },
+        {
+          "pfad": "werkzeuge/blutzucker/",
+          "art": "Modell",
+          "titel": "Blutzucker im Gleichgewicht"
+        },
+        {
+          "pfad": "werkzeuge/farbmesser/",
+          "art": "Werkzeug",
+          "titel": "Farben messen mit der Kamera"
+        }
       ]
     },
     {
@@ -63,7 +155,14 @@
       "slug": "sexualitaet",
       "hinweis": "Je nach Stundenvolumen auch in 9/10 möglich",
       "kurz": "Fortpflanzung",
-      "icon": "heart"
+      "icon": "heart",
+      "bild": {
+        "pfad": "biologie/klasse-7/zelle/bilder/strausseneier.webp",
+        "breite": 520,
+        "hoehe": 340,
+        "alt": "Mehrere große, helle Straußeneier auf trockenem Boden",
+        "zeile": "Straußeneier. Foto: JeffChristiansen, CC BY 2.0, <a href=\"https://www.flickr.com/photos/jeffchristiansen/13899272729\">Flickr</a>, Ausschnitt"
+      }
     },
     {
       "nr": "3.5",
@@ -83,6 +182,25 @@
           "nr": "3.7",
           "grund": "Krankheiten verbreiten sich über weltweite Verbindungen."
         }
+      ],
+      "bild": {
+        "pfad": "biologie/klasse-9/gesundheit/bilder/stethoskop.webp",
+        "breite": 1024,
+        "hoehe": 768,
+        "alt": "Bruststück eines Stethoskops, ganz nah",
+        "zeile": "Stethoskop. Foto: Tess Watson, CC BY 2.0, <a href=\"https://www.flickr.com/photos/tessawatson/383858154\">Flickr</a>"
+      },
+      "ansehen": [
+        {
+          "pfad": "werkzeuge/impfung/",
+          "art": "Modell",
+          "titel": "Der Körper erinnert sich"
+        },
+        {
+          "pfad": "biologie/entdecken/#h-abwehr",
+          "art": "Film",
+          "titel": "Wie fängt dein Körper ein Virus?"
+        }
       ]
     },
     {
@@ -91,7 +209,41 @@
       "klassen": "9/10",
       "slug": "nervensystem",
       "kurz": "Nervensystem",
-      "icon": "bolt"
+      "icon": "bolt",
+      "bild": {
+        "pfad": "biologie/klasse-9/nervensystem/bilder/iris.webp",
+        "breite": 909,
+        "hoehe": 768,
+        "alt": "Eine grün-braune Iris mit schwarzer Pupille, ganz nah.",
+        "zeile": "Die Iris im Auge, ganz nah. Foto: Look Into My Eyes, CC BY 2.0, <a href=\"https://www.flickr.com/photos/weirdcolor/3787838115\">Flickr</a>"
+      },
+      "ansehen": [
+        {
+          "pfad": "werkzeuge/auge/",
+          "art": "Modell",
+          "titel": "Das Auge"
+        },
+        {
+          "pfad": "werkzeuge/synapse/",
+          "art": "Modell",
+          "titel": "Die Synapse"
+        },
+        {
+          "pfad": "filme/synapse/",
+          "art": "Film",
+          "titel": "Wie kommt ein Signal über den Spalt?"
+        },
+        {
+          "pfad": "werkzeuge/reaktion/",
+          "art": "Werkzeug",
+          "titel": "Wie schnell reagierst du?"
+        },
+        {
+          "pfad": "werkzeuge/hoerbereich/",
+          "art": "Werkzeug",
+          "titel": "Wie hoch hörst du?"
+        }
+      ]
     },
     {
       "nr": "3.7",
@@ -99,7 +251,31 @@
       "klassen": "9/10",
       "slug": "genetik",
       "kurz": "Genetik",
-      "icon": "dna"
+      "icon": "dna",
+      "bild": {
+        "pfad": "assets/garden/bilder/mitose-zwiebelwurzel.webp",
+        "breite": 1280,
+        "hoehe": 819,
+        "alt": "Zellen einer Zwiebelwurzel unter dem Mikroskop. Einige teilen sich gerade, ihre Chromosomen sind als dunkle Fäden zu sehen.",
+        "zeile": "Zwiebelwurzel unter dem Mikroskop. Foto: Josef Reischig, CC BY-SA 3.0, <a href=\"https://commons.wikimedia.org/wiki/File:Mitosis_(261_13)_Pressed;_root_meristem_of_onion_(cells_in_prophase,_metaphase,_anaphase,_telophase).jpg\">Wikimedia Commons</a>"
+      },
+      "ansehen": [
+        {
+          "pfad": "werkzeuge/genmutation/",
+          "art": "Modell",
+          "titel": "Ein Buchstabe ändert alles"
+        },
+        {
+          "pfad": "werkzeuge/vererbung/",
+          "art": "Modell",
+          "titel": "Warum ist kein Kind wie das andere?"
+        },
+        {
+          "pfad": "werkzeuge/kreuzung/",
+          "art": "Modell",
+          "titel": "Schwarz oder braun?"
+        }
+      ]
     },
     {
       "nr": "3.8",
@@ -107,7 +283,21 @@
       "klassen": "9/10",
       "slug": "evolution",
       "kurz": "Evolution",
-      "icon": "tree"
+      "icon": "tree",
+      "bild": {
+        "pfad": "assets/garden/bilder/themenfelder/meerechse.webp",
+        "breite": 1024,
+        "hoehe": 683,
+        "alt": "Eine Meerechse mit Stacheln auf dem Rücken sitzt auf dunklem Lavagestein.",
+        "zeile": "Meerechse auf den Galápagos-Inseln. Foto: Rob Foster, CC BY 4.0, <a href=\"https://www.inaturalist.org/observations/198861828\">iNaturalist</a>"
+      },
+      "ansehen": [
+        {
+          "pfad": "werkzeuge/phet-selektion/",
+          "art": "Simulation",
+          "titel": "Warum ändert sich eine Population?"
+        }
+      ]
     }
   ],
   "Geografie": [
@@ -117,7 +307,56 @@
       "klassen": "7/8",
       "slug": "risikoraeume",
       "kurz": "Risikoräume",
-      "icon": "mountain"
+      "icon": "mountain",
+      "bild": {
+        "pfad": "geografie/klasse-7/risikoraeume/bilder/aetna-catania.webp",
+        "breite": 1024,
+        "hoehe": 577,
+        "alt": "Blick über die Dächer von Catania. Im Hintergrund steht der Ätna.",
+        "zeile": "Die Stadt Catania am Ätna. Foto: dom fellowes, CC BY 2.0, <a href=\"https://www.flickr.com/photos/domfell/15012034128\">Flickr</a>"
+      },
+      "ansehen": [
+        {
+          "pfad": "werkzeuge/vulkan/",
+          "art": "Modell",
+          "titel": "Der Ätna"
+        },
+        {
+          "pfad": "werkzeuge/erdbeben/",
+          "art": "Modell",
+          "titel": "Alarm für Tokio"
+        },
+        {
+          "pfad": "werkzeuge/monsun/",
+          "art": "Modell",
+          "titel": "Der Monsun"
+        },
+        {
+          "pfad": "werkzeuge/hochwasser/",
+          "art": "Modell",
+          "titel": "Hochwasser an der Spree"
+        },
+        {
+          "pfad": "filme/platten/",
+          "art": "Film",
+          "titel": "Wo entstehen Vulkane und Erdbeben?"
+        },
+        {
+          "pfad": "filme/erde/",
+          "art": "Film",
+          "titel": "Reise zum Erdmittelpunkt"
+        },
+        {
+          "pfad": "werkzeuge/erdbebenkarte/",
+          "art": "Werkzeug",
+          "titel": "Wo bebt die Erde?"
+        },
+        {
+          "pfad": "werkzeuge/seismograph/",
+          "art": "Werkzeug",
+          "titel": "Handy als Seismograf"
+        }
+      ]
     },
     {
       "nr": "3.2",
@@ -126,7 +365,21 @@
       "slug": "migration",
       "verbund": "Fächerverbund Gesellschaftswissenschaften",
       "kurz": "Migration",
-      "icon": "exchange"
+      "icon": "exchange",
+      "bild": {
+        "pfad": "geografie/klasse-8/migration/bilder/mumbai-bahnsteig.webp",
+        "breite": 774,
+        "hoehe": 625,
+        "alt": "Ein langer Bahnsteig in Mumbai. Viele Menschen warten auf den Zug.",
+        "zeile": "Bahnsteig in Mumbai, Indien. Foto: Jorge Láscar, CC BY 2.0, <a href=\"https://www.flickr.com/photos/jlascar/4558356869\">Flickr</a>, Ausschnitt"
+      },
+      "ansehen": [
+        {
+          "pfad": "werkzeuge/bevoelkerung/",
+          "art": "Modell",
+          "titel": "Wie alt ist ein Land?"
+        }
+      ]
     },
     {
       "nr": "3.3",
@@ -134,7 +387,51 @@
       "klassen": "7/8",
       "slug": "vielfalt-der-erde",
       "kurz": "Vielfalt der Erde",
-      "icon": "globe"
+      "icon": "globe",
+      "bild": {
+        "pfad": "assets/garden/bilder/yukon-delta.webp",
+        "breite": 720,
+        "hoehe": 540,
+        "alt": "Satellitenbild vom Delta des Yukon in Alaska. Der Fluss teilt sich in viele Arme und fließt ins Meer.",
+        "zeile": "Delta des Yukon in Alaska, aus dem All. Foto: NASA Earth Observatory mit Landsat-Daten des USGS, gemeinfrei, <a href=\"https://science.nasa.gov/earth/earth-observatory/yukon-delta-alaska-72762/\">Quelle</a>, Ausschnitt"
+      },
+      "ansehen": [
+        {
+          "pfad": "filme/jahreszeiten/",
+          "art": "Film",
+          "titel": "Warum gibt es Jahreszeiten?"
+        },
+        {
+          "pfad": "werkzeuge/klimadiagramm/",
+          "art": "Werkzeug",
+          "titel": "Klimadiagramm zeichnen"
+        },
+        {
+          "pfad": "werkzeuge/laenderquiz/",
+          "art": "Quiz",
+          "titel": "Wo liegt welches Land?"
+        },
+        {
+          "pfad": "werkzeuge/weltzeit/",
+          "art": "Werkzeug",
+          "titel": "Wie spät ist es in Tokio?"
+        },
+        {
+          "pfad": "werkzeuge/massstab/",
+          "art": "Werkzeug",
+          "titel": "Wie weit ist das in echt?"
+        },
+        {
+          "pfad": "werkzeuge/kompass/",
+          "art": "Werkzeug",
+          "titel": "Wo ist Norden?"
+        },
+        {
+          "pfad": "werkzeuge/schatten/",
+          "art": "Werkzeug",
+          "titel": "Wie lang ist dein Schatten?"
+        }
+      ]
     },
     {
       "nr": "3.4",
@@ -143,7 +440,14 @@
       "slug": "armut-reichtum",
       "verbund": "Fächerverbund Gesellschaftswissenschaften",
       "kurz": "Arm und Reich",
-      "icon": "scale"
+      "icon": "scale",
+      "ansehen": [
+        {
+          "pfad": "werkzeuge/streuplot/",
+          "art": "Diagramm",
+          "titel": "Haben reiche Länder mehr CO₂?"
+        }
+      ]
     },
     {
       "nr": "3.5",
@@ -151,7 +455,21 @@
       "klassen": "9/10",
       "slug": "ressourcen",
       "kurz": "Ressourcen",
-      "icon": "drop"
+      "icon": "drop",
+      "bild": {
+        "pfad": "geografie/klasse-9/ressourcen/erneuerbare-energien/bilder/wind-land.webp",
+        "breite": 1280,
+        "hoehe": 960,
+        "alt": "Drei Windräder hinter einem reifen Getreidefeld.",
+        "zeile": "Windpark Arnoldsweiler. Foto: Adl252, CC0, <a href=\"https://commons.wikimedia.org/wiki/File:Windpark_Arnoldsweiler_2025-06-16_01.jpg\">Wikimedia Commons</a>"
+      },
+      "ansehen": [
+        {
+          "pfad": "werkzeuge/strom/",
+          "art": "Werkzeug",
+          "titel": "Woher kommt der Strom nachts?"
+        }
+      ]
     },
     {
       "nr": "3.6",
@@ -159,7 +477,46 @@
       "klassen": "9/10",
       "slug": "klimawandel",
       "kurz": "Klimawandel",
-      "icon": "thermo"
+      "icon": "thermo",
+      "bild": {
+        "pfad": "assets/garden/bilder/start-aletsch.webp",
+        "breite": 1280,
+        "hoehe": 853,
+        "alt": "Der Aletschgletscher zieht sich als breiter Eisstrom durch ein Tal in den Alpen.",
+        "zeile": "Aletschgletscher in der Schweiz. Foto: JoachimKohler-HB, CC BY-SA 4.0, <a href=\"https://commons.wikimedia.org/wiki/File:Aletschgletscher,_Aletschwald_und_Wannenh%C3%B6rner_(2017).jpg\">Wikimedia Commons</a>"
+      },
+      "ansehen": [
+        {
+          "pfad": "werkzeuge/energiebilanz/",
+          "art": "Modell",
+          "titel": "Warum wird die Erde wärmer?"
+        },
+        {
+          "pfad": "werkzeuge/stadtklima/",
+          "art": "Modell",
+          "titel": "Warum ist es nachts in Berlin wärmer?"
+        },
+        {
+          "pfad": "werkzeuge/meeresspiegel-karte/",
+          "art": "Werkzeug",
+          "titel": "Welche Küsten gehen unter?"
+        },
+        {
+          "pfad": "werkzeuge/klimaszenarien/",
+          "art": "Werkzeug",
+          "titel": "Wie kommen wir zu 1,5 oder 2 Grad?"
+        },
+        {
+          "pfad": "werkzeuge/meeresspiegel/",
+          "art": "Modell",
+          "titel": "Was macht 1 Meter mehr Meer?"
+        },
+        {
+          "pfad": "werkzeuge/warming/",
+          "art": "Werkzeug",
+          "titel": "Mach deine eigenen Klimastreifen"
+        }
+      ]
     },
     {
       "nr": "3.7",
@@ -167,7 +524,21 @@
       "klassen": "9/10",
       "slug": "globalisierung",
       "kurz": "Globalisierung",
-      "icon": "network"
+      "icon": "network",
+      "bild": {
+        "pfad": "geografie/klasse-10/globalisierung/bilder/schiff.webp",
+        "breite": 1024,
+        "hoehe": 768,
+        "alt": "Containerschiff von oben auf dem Meer",
+        "zeile": "Containerschiff auf dem Weg. Foto: alan miles, CC BY 2.0, <a href=\"https://www.flickr.com/photos/alanrmiles/3312687965\">Flickr</a>"
+      },
+      "ansehen": [
+        {
+          "pfad": "werkzeuge/wirkungsgefuege/",
+          "art": "Werkzeug",
+          "titel": "Was hängt womit zusammen?"
+        }
+      ]
     },
     {
       "nr": "3.8",
@@ -176,7 +547,21 @@
       "slug": "europa",
       "verbund": "Fächerverbund Gesellschaftswissenschaften",
       "kurz": "Europa",
-      "icon": "flag"
+      "icon": "flag",
+      "bild": {
+        "pfad": "assets/garden/bilder/themenfelder/europa-relief.webp",
+        "breite": 1280,
+        "hoehe": 983,
+        "alt": "Reliefkarte von Europa mit Alpen, Pyrenäen, Karpaten und den Meeren.",
+        "zeile": "Höhen in Europa. Eigene Karte. Höhendaten: Tilezen/Mapzen (USGS, NOAA), Küsten: Natural Earth"
+      },
+      "ansehen": [
+        {
+          "pfad": "werkzeuge/laenderquiz/",
+          "art": "Quiz",
+          "titel": "Wo liegt welches Land?"
+        }
+      ]
     }
   ]
 }
