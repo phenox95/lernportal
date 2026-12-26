@@ -45,6 +45,8 @@
 .al-knoepfe .knopf { margin: 0 var(--space-md) var(--space-xs) 0; }
 .al-wahl { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-xs); margin: var(--space-sm) 0; padding: 0; list-style: none; }
 .al-wahl li { margin: 0; }
+/* Kurze Antworten nebeneinander, damit Bild und Knöpfe zusammen auf das iPad passen */
+@media (min-width: 52em) { .al-reihe { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .al-wahl button, .al-karte { display: block; width: 100%; min-height: 3rem; padding: var(--space-sm) var(--space-md); border: 2px solid var(--color-rule-2); border-radius: 2px; background: var(--color-druck-papier); color: var(--color-ink); font: inherit; text-align: left; cursor: pointer; }
 .al-wahl button[aria-pressed="true"] { border-color: var(--color-ink); background: var(--color-paper-3); font-weight: 700; }
 .al-wahl button.gut { border-color: var(--color-accent); background: var(--color-moos); }

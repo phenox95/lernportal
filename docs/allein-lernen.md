@@ -32,6 +32,8 @@ Beispiele für Aufgabe 4:
 - Klasse 7, „Tiere im Zahnbelag“: eigene Prüffragen entwickeln und drei Beiträge damit beurteilen.
 - Klasse 7, „Salat macht schlapp“: Streusalz und Straßenbäume, eine eigene Regel begründen.
 - Klasse 7, „Durch das Sieb“: eine eigene Regel für „ein Organismus“ entwickeln und an der Portugiesischen Galeere prüfen.
+- Klasse 7, „Tausend kleine Münder“: aus Museumsblättern auf die Luft von früher schließen und einen Versuch dazu planen.
+- Klasse 7, „Die Erde atmet“: das fehlende Kohlenstoffdioxid in „Biosphäre 2“ finden und einen neuen Versuch entwerfen.
 - Klasse 8, „Welches Land ist das?“: Gelerntes auf Katar übertragen, eine falsche Aussage beurteilen.
 - Klasse 9, „Fängst du den Schein?“: Startregel im Sprint, echter Fall mit widersprüchlichen Daten.
 - Klasse 9, „Wenn der Wind schläft“: Annahmen und Auftraggeber zweier Studien prüfen, einen Vorschlag mit Kriterien entwickeln.
@@ -68,7 +70,7 @@ Nicht jeder Lernweg beginnt mit einer Schätzfrage. Mit `data-einstieg` und eine
 - `data-fehlertext` mit `data-treffer="Zucker gefunden."`: gesuchte Wörter sammeln statt Fehler.
 - `data-falten`: Band im Kasten, zeigt große Oberfläche auf wenig Platz (nur zum Ausprobieren).
 
-Beispiele: Stoffwechsel (Bio 7), alle Stunden, und Zelle (Bio 7), Stunden 1 bis 9. Lernwege verraten die Lösung der Stunde nicht.
+Beispiele: Stoffwechsel (Bio 7), alle Stunden, und Zelle (Bio 7), Stunden 1 bis 15. Lernwege verraten die Lösung der Stunde nicht.
 
 ## „Zu Hause lernen“ (`zuhause/`)
 
