@@ -1875,8 +1875,7 @@ html { scroll-padding-top: 4rem; }
 .sx-start .einstiege { margin-top: var(--space-xl); }
 /* 19.12.: Kopf auf Tablets. Das Menü passte zwischen 62em und 80em nicht in die Zeile (Lesen rutschte raus, „Bio und Geo“ brach um). */
 .marke { white-space: nowrap; }
-@media (min-width: 62em) and (max-width: 69.99em) { .hauptnav { display: none; } .knopf-menue { display: inline-block; } }
-@media (min-width: 70em) and (max-width: 87.99em) { .marke span { display: none; } .hauptnav a { margin-left: 1.1rem; } }
+@media (min-width: 62em) and (max-width: 87.99em) { .marke span { display: none; } .hauptnav a { margin-left: 1.1rem; } }
 /* 19.12.: Vorschaubilder der Meldungen (Hotlink wie im echten Portal; fällt das Bild aus, bleibt das Kürzel) */
 .sx-meldung { grid-template-columns: 6.5rem minmax(0, 1fr); }
 .sx-quelle { position: relative; height: 4.5rem; overflow: hidden; background: var(--color-paper-2); }
@@ -2523,3 +2522,16 @@ html { scroll-padding-top: 4rem; }
   .sx-start .einstieg .tfliste li { margin: 0; break-inside: avoid; }
   .sx-start .einstieg .tfliste a { min-height: 2.75rem; }
 }
+/* 26.12.: kurze Kopfzeile, garden.js kurzesMenue(). Bis das Skript die Links verschoben hat, sind sie hier schon ausgeblendet. */
+.js-nav .hauptnav > a:first-child, .js-nav .hauptnav > a[href$="nachrichten/"], .js-nav .hauptnav > a[href$="begriffe/"], .js-nav .hauptnav > a[href$="kalender/"] { display: none; }
+.hauptnav { white-space: nowrap; }
+.nav-mehr { position: relative; display: inline-block; margin-left: var(--space-lg); }
+.nav-mehr-knopf { min-height: 2.75rem; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.nav-mehr-knopf::after { content: ""; display: inline-block; width: 0.45em; height: 0.45em; margin-left: 0.45em; vertical-align: 0.18em; border: solid currentColor; border-width: 0 2px 2px 0; -webkit-transform: rotate(45deg); transform: rotate(45deg); }
+.nav-mehr.offen .nav-mehr-knopf::after { vertical-align: -0.05em; -webkit-transform: rotate(225deg); transform: rotate(225deg); }
+.nav-mehr-knopf.ist-hier { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
+.nav-mehr-liste { display: none; position: absolute; z-index: 60; top: 100%; right: 0; min-width: 13rem; padding: var(--space-xs) 0; background: var(--color-paper); border: 1px solid var(--color-ink); border-radius: 2px; }
+.nav-mehr.offen .nav-mehr-liste { display: block; }
+.hauptnav .nav-mehr-liste a { display: block; margin: 0; padding: 0.6rem var(--space-md); min-height: 2.75rem; }
+/* Sehr große Schrift auf dem Tablet: Menü-Knopf statt Zeile */
+@media (max-width: 74.99em) { html[data-groesse="sehr-gross"] .hauptnav { display: none; } html[data-groesse="sehr-gross"] .knopf-menue { display: inline-block; } }
