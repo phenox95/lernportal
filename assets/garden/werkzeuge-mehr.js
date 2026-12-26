@@ -1,5 +1,5 @@
 /* Garden (Portal-Fassung aus Entwurf 5, geschrieben von tools/garden-uebernehmen.py): zweite Runde der Labor-Nachbauten (Vorlagen in labor/ im echten Portal).
-   Bausteine: Familiensprachen, Karteikasten, Quellenblatt. Werkzeuge: Kreuzungsquadrat, Mikroskop, Maßstab, Weltzeit.
+   Bausteine: Karteikasten, Quellenblatt. Werkzeuge: Kreuzungsquadrat, Mikroskop, Maßstab, Weltzeit.
    Jedes Werkzeug startet nur, wenn seine Elemente da sind. Gespeichert wird nur auf diesem Gerät. ES5 für alte Tafeln. */
 (function () {
   "use strict";
@@ -37,39 +37,6 @@
     var v = stimme(lang); if (!v) return;
     speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.rate = 0.9; speechSynthesis.speak(u);
   }
-
-  /* ================= 1 Begriffe in Familiensprachen ================= */
-  (function () {
-    var tb = $("sp-zeilen"), D = window.BEGRIFFE_SPRACHEN; if (!tb || !D) return;
-    var wahl = $("sp-sprache"), suche = $("sp-suche"), kopf = $("sp-kopf");
-    $("sp-leiste").hidden = false;
-    Object.keys(D.sprachen).forEach(function (k) { var o = document.createElement("option"); o.value = k; o.textContent = D.sprachen[k]; wahl.appendChild(o); });
-    var s0 = lesen(); if (s0.sprache && D.sprachen[s0.sprache]) wahl.value = s0.sprache;
-    function zeichnen() {
-      var l = wahl.value, q = suche.value.trim().toLowerCase(), eigen = (lesen().eigen || {})[l] || {}, rtl = l === "ar" || l === "fa";
-      kopf.textContent = D.sprachen[l]; leeren(tb);
-      D.begriffe.forEach(function (b) {
-        if (q && b.de.toLowerCase().indexOf(q) < 0 && (b[l] || "").toLowerCase().indexOf(q) < 0) return;
-        var tr = document.createElement("tr");
-        var a = document.createElement("th"); a.scope = "row"; a.textContent = b.de;
-        var c = document.createElement("td"); c.lang = l; if (rtl) c.dir = "rtl"; c.className = "sp-fremd"; c.textContent = b[l] || "–";
-        var m = document.createElement("td"); var inp = document.createElement("input"); inp.type = "text"; inp.className = "sp-eigen"; inp.lang = l; if (rtl) inp.dir = "rtl";
-        inp.setAttribute("aria-label", "Mein Wort für " + b.de); inp.value = eigen[b.de] || "";
-        inp.addEventListener("input", function () { speichern(function (s) { s.eigen = s.eigen || {}; s.eigen[l] = s.eigen[l] || {}; s.eigen[l][b.de] = inp.value; }); });
-        m.appendChild(inp);
-        var v = document.createElement("td"); v.className = "sp-vor";
-        if (stimme("de")) { var k1 = knopf("Deutsch"); k1.setAttribute("aria-label", b.de + " auf Deutsch vorlesen"); k1.addEventListener("click", function () { sagen(b.de, "de"); }); v.appendChild(k1); }
-        if (b[l] && stimme(l)) { var k2 = knopf(D.sprachen[l]); k2.setAttribute("aria-label", b[l] + " vorlesen"); k2.addEventListener("click", function () { sagen(b[l], l); }); v.appendChild(k2); }
-        tr.appendChild(a); tr.appendChild(c); tr.appendChild(m); tr.appendChild(v); tb.appendChild(tr);
-      });
-      if (!tb.firstChild) tb.innerHTML = '<tr><td colspan="4">Kein Begriff gefunden.</td></tr>';
-      $("sp-stimme").textContent = stimme(l) ? "" : "Dieses Gerät hat keine Stimme für " + D.sprachen[l] + ". Deshalb gibt es dafür keinen Vorlesen-Knopf.";
-    }
-    wahl.addEventListener("change", function () { speichern(function (s) { s.sprache = wahl.value; }); zeichnen(); });
-    suche.addEventListener("input", zeichnen);
-    zeichnen();
-    setTimeout(zeichnen, 800); /* Stimmen kommen auf manchen Geräten später */
-  })();
 
   /* ================= 2 Karteikasten (Leitner) ================= */
   (function () {
