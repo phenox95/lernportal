@@ -388,7 +388,7 @@ html.lp-lesen .lp-pr-stunden-lesen a { border: 2px solid var(--lp-linie, #e1e2dc
 .lp-pr-notizfeld { width: 100%; min-height: 9em; font: 17px/1.4 var(--font-body); border: 2px solid var(--lp-pr-ink); border-radius: 0; padding: 8px 10px; resize: vertical; box-sizing: border-box; }
 .lp-pr-rahmen { display: flex; flex-direction: column; height: 640px; }
 .lp-pr-rahmen .lp-pr-inhalt { flex: 1; min-height: 0; padding: 0; display: flex; }
-.lp-pr-iframe { flex: 1; width: 100%; height: 100%; border: 0; background: #fff; border-radius: 0 0 11px 11px; }
+.lp-pr-iframe { flex: 1; width: 100%; height: 100%; border: 0; background: #F3F5E9; }
 @media print { .lp-pr-mini, .lp-pr-blende { display: none !important; } }
 html.lp-lesen .lp-pr-mini, html.lp-lesen .lp-pr-blende { display: none !important; }
 
