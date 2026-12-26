@@ -42,6 +42,8 @@ Beispiele für Aufgabe 4:
 - Klasse 9, „Wer schützt Mia?“: einen Post mit richtigen Zahlen und falschem Schluss prüfen, Für und Wider abwägen.
 - Klasse 10, „Wer verträgt Milch?“: zwei Hypothesen mit Befunden prüfen, Sicherheit des Ergebnisses beurteilen.
 - Klasse 10, „Wie viel Wasser steckt in deiner Jeans?“: vier widersprüchliche Zahlen nach Zählweise und Interesse beurteilen, ein ehrliches Etikett entwickeln.
+- Klasse 10, „Die Katze ohne Schwanz“: zwei Zählungen mit zwei Erwartungen vergleichen, die Stichprobe beachten, eine Zucht nach eigenen Kriterien bewerten.
+- Klasse 10, „Die blaue Familie“: zwei Versionen einer Geschichte am Stammbaum prüfen und beide Quellen beurteilen.
 
 ## Technik
 - `assets/garden/allein.css` und `allein.js`. Fachinhalte stehen nur im HTML. Die Seite trägt `main[data-allein="kennung"][data-titel][data-pfad]`.
@@ -72,7 +74,7 @@ Nicht jeder Lernweg beginnt mit einer Schätzfrage. Mit `data-einstieg` und eine
 - `data-fehlertext` mit `data-treffer="Zucker gefunden."`: gesuchte Wörter sammeln statt Fehler.
 - `data-falten`: Band im Kasten, zeigt große Oberfläche auf wenig Platz (nur zum Ausprobieren).
 
-Beispiele: Stoffwechsel (Bio 7), alle Stunden, und Zelle (Bio 7), alle Stunden. Lernwege verraten die Lösung der Stunde nicht.
+Beispiele: Stoffwechsel (Bio 7), alle Stunden, Zelle (Bio 7), alle Stunden, und Hundezuchtverein (Bio 10), Stunden 2 bis 5. Lernwege verraten die Lösung der Stunde nicht.
 
 ## „Zu Hause lernen“ (`zuhause/`)
 
