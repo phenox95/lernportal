@@ -221,3 +221,5 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 ## Reihe Vielfalt der Erde (Geo 8, 26.12.2026)
 
 - `geografie/klasse-8/vielfalt-der-erde/bilder/` (26.12.2026): `akte-a.webp` bis `akte-d.webp`, `titel-berge.webp` und `weltkarte.webp` sind Kopien aus `werkzeuge/klimadiagramm/bilder/` (tamanrasset, cayenne, spitzbergen, malaga, alice, welt-07). Urheber und Lizenz stehen oben und in `../quelle/bilder.json`.
+- Stunde 2, ebenda: `tromsoe-maerz.webp` (Lars Tiede, CC BY-SA 2.0, Wikimedia Commons, File:March_Tromsø.jpg, Ausschnitt), `manaus-maerz.webp` (Ridiculopathy, CC0, Wikimedia Commons, Ausschnitt), `erde-maerz.webp` und `titel-erde.webp` (NASA Blue Marble Next Generation, März 2004, gemeinfrei, als Kugel mit Licht vom 20. März berechnet). Kugel auf den Arbeitsblättern: Küstenlinien aus `daten/weltkarte.json`.
+- Wetter am 20. März 2025: NOAA, Global Surface Summary of the Day (Tromsø-Langnes, Manaus-Ponta Pelada) und GHCN-Daily (Schneehöhe Tromsø).

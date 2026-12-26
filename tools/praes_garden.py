@@ -49,7 +49,7 @@ class Bilder:
         urheber = d["urheber"].replace(" (Diskussion)", "")
         if kurz:
             return "%s, %s" % (urheber, lizenz)
-        ort = "Flickr" if "flickr.com" in d["seite"] else "H01" if "h01-release" in d["seite"] else "iNaturalist" if "inaturalist.org" in d["seite"] else "GitHub" if "github.com" in d["seite"] else "Wikimedia Commons"
+        ort = "Flickr" if "flickr.com" in d["seite"] else "H01" if "h01-release" in d["seite"] else "iNaturalist" if "inaturalist.org" in d["seite"] else "GitHub" if "github.com" in d["seite"] else "NASA" if "nasa.gov" in d["seite"] else "Wikimedia Commons"
         return 'Foto: %s, %s, <a href="%s" rel="noopener">%s</a>%s' % (
             e(urheber), e(lizenz), e(d["seite"]), ort, (", " + e(d["bearbeitet"])) if d.get("bearbeitet") else "")
 

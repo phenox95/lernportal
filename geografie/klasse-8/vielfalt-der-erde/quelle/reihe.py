@@ -10,7 +10,7 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.join(HIER, *[".."] * 4)
 sys.path.insert(0, os.path.join(REPO, "tools"))
 from praes_garden import Bilder, auftrag, e, folie, kopfzeile, seite  # noqa: E402,F401
-from praes_uebung import DICHT, FRAGE, SATZ, VORLESEN, deck, karte, knoepfe, kurz, reiter, silben, ziel, zwei  # noqa: E402,F401
+from praes_uebung import DICHT, FRAGE, SATZ, VORLESEN, deck, karte, knoepfe, kurz, merksatz, reiter, schreib, silben, ziel, zwei  # noqa: E402,F401
 
 ORDNER = "geografie/klasse-8/vielfalt-der-erde/"
 PHASE = "Geografie, Klasse 8, Vielfalt der Erde"
@@ -24,6 +24,12 @@ STIL = "<style>\n" + DICHT + SATZ + """.vi-foto img, .vi-karte { display: block;
 .vi-dia { display: block; width: 100%; height: auto; background: #fbf8f0; }
 .vi-dia text { font-family: Andika, sans-serif; }
 .ge-text + .pr-auftrag { margin-top: 14px; }
+.vi-methode { border: 3px solid var(--color-accent); padding: 14px 20px 6px; }
+.vi-methode > p { margin: 0 0 10px; font-size: 22px; font-weight: 700; color: var(--color-accent); }
+.vi-methode ol { margin: 0; padding: 0; list-style: none; counter-reset: m; }
+.vi-methode li { position: relative; margin: 0 0 14px; padding-left: 54px; font-size: 21px; line-height: 1.32; counter-increment: m; }
+.vi-methode li::before { content: counter(m); position: absolute; left: 0; top: 2px; width: 38px; height: 38px; font: 700 24px/38px Andika, sans-serif; text-align: center; background: var(--color-accent); color: #fff; }
+.vi-methode li b { display: block; font-size: 25px; }
 """
 
 
@@ -103,5 +109,17 @@ def nachweis(*namen):
     return '<p class="pr-nachweis ge-fest">%s</p>' % " · ".join(n if " " in n else FOTOS.nachweis(n) for n in namen)
 
 
-def zeige(ordner, titel, beschreibung, folien, stil="", spiel=True):
-    seite(ORDNER + ordner, titel, beschreibung, [silben(f) for f in folien], "praes-g8-" + ordner, fach="geo", stil=STIL + stil + "</style>\n", ueben=True, spiel=spiel)
+# Kernmethoden der Reihe: (Name, drei Schritte). Die Karte sieht in jeder Stunde gleich aus.
+METHODEN = {
+    "versuch": ("Versuch in 3 Schritten", (("Vermuten", "Was wird passieren? Schreibe es auf, bevor du anfängst."), ("Messen", "Ändere nur 1 Sache. Miss immer gleich. Schreibe jeden Wert sofort auf."), ("Erklären", "Was zeigen die Werte? Vergleiche sie mit deiner Vermutung."))),
+}
+
+
+def methodenkarte(name):
+    """Methodenkarte für die Folie: Name der Methode und drei Schritte"""
+    n, schritte = METHODEN[name]
+    return '<div class="vi-methode"><p>Methode: %s</p><ol>%s</ol></div>' % (n, "".join("<li><b>%s</b>%s</li>" % s for s in schritte))
+
+
+def zeige(ordner, titel, beschreibung, folien, stil="", spiel=True, skript=""):
+    seite(ORDNER + ordner, titel, beschreibung, [silben(f) for f in folien], "praes-g8-" + ordner, fach="geo", stil=STIL + stil + "</style>\n", ueben=True, spiel=spiel, skript=skript)
