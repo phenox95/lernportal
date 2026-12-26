@@ -23,7 +23,7 @@ Stand: 17.11.2026. Dies ist die Sortierung des Ideenkatalogs ([ideen-native-nutz
 | **Bio 3.8** Evolution | nein | – | PhET 🟡 🔗 | Modell-Aufgabe 💡 |
 | **Geo 3.1** Risikoräume | ja (Klasse 7) | Karte ohne Karte ✅, Seismograf 🧪 | USGS 🟢, Natural Earth 🟢, Plattengrenzen 🟢, EONET 🟡 | echte Erdbebendaten holen |
 | **Geo 3.2** Migration | nein | Länder-Quiz ✅ | UNHCR 🟡, Weltbank 🟡, OWID 🟡 | sensibles Thema, Daten fehlen |
-| **Geo 3.3** Vielfalt der Erde | nein | Länder-Quiz ✅ | DWD 🟢, Natural Earth 🟢 | **starke Passung, nichts da** |
+| **Geo 3.3** Vielfalt der Erde | ja (Klasse 8, Stunde 1) | Länder-Quiz ✅, Klimadiagramm ✅ | DWD 🟢, Natural Earth 🟢 | Reihe im Aufbau |
 | **Geo 3.4** Armut und Reichtum | nein | – | Weltbank 🟡, OWID 🟡 | Streuplot-Baustein 💡 |
 | **Geo 3.5** Ressourcen | ja (Klasse 9) | – | SMARD 🟢, PEGELONLINE 🟡, Energy-Charts 🟡 | Strommix-Impuls 💡 |
 | **Geo 3.6** Klimawandel | ja (Klasse 9) | – | DWD 🟢, Open-Meteo 🟡, Copernicus 🟢 | Klimadiagramm Berlin 💡 |
@@ -158,13 +158,13 @@ Das am besten ausgestattete Themenfeld. Im Portal: Vulkanausbruch, Ätna (Landwi
 
 ### Geo 3.3 Vielfalt der Erde (7/8)
 
-Starke Passung, bisher nichts im Portal.
+Reihe „Vielfalt der Erde“ (Klasse 8) im Aufbau. Stunde 1: „Ort ohne Namen“ (Geo-Detektive mit Klimadiagrammen).
 
 | Baustein | Was | Status | Aufwand |
 |---|---|---|---|
 | **Länder-Quiz** | Orientieren, Welt und Kontinente | ✅ | – |
 | **Weltzeit-Uhr** | Gradnetz und Zeitzonen, `Intl`, offline | 💡 | S |
-| **Klimadiagramm aus Pipeline-Daten** | DWD-Station und Open-Meteo, mit Sprachgerüst („Die Temperatur steigt von … bis …“) | 💡 🟢 / 🟡 | M |
+| **Klimadiagramm aus Pipeline-Daten** | DWD-Station und Open-Meteo, mit Sprachgerüst („Die Temperatur steigt von … bis …“) | ✅ (`werkzeuge/klimadiagramm/`, Daten der NOAA) | M |
 | **Natural Earth ergänzen** | Flüsse, Seen, Städte, Klimazonen | 💡 🟢 | S |
 | **Projektionen vergleichen** | d3-geo (ISC), gleiche Daten in drei Projektionen. Nicht gemessen, Version prüfen | 💡 🟡 | M |
 | **Kompass, Schulhof-Maßstab, Schatten und Sonnenstand** | Geräte und Rechner für Orientieren und Methoden | 💡 | S bis M |

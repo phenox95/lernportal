@@ -217,3 +217,7 @@ Fotos von Wikimedia Commons, verkleinert. Urheber, Lizenz und Adresse je Bild: `
 ## Vorschaubilder der Modelle und Filme (`bilder/modelle/`, 26.12.2026)
 
 480 x 270 px, Ausschnitte aus den eigenen Modellen, Filmen und Werkzeugen des Portals. Die Quellen stehen jeweils beim Original oben und auf der Seite des Modells. Fotos darin: `kreuzung.webp` aus `bilder/labrador/` (schwarz: Peter M. Chapman, CC BY-SA 3.0; braun: Teamlabrador, gemeinfrei), `phet-selektion.webp` und `raeuber-beute.webp` aus `bilder/wiese/`, `nahrungsnetz.webp` aus `bilder/nahrungsnetz/`. `farbmesser.webp`, `hoerbereich.webp` und `seismograph.webp` sind eigene Zeichnungen.
+
+## Reihe Vielfalt der Erde (Geo 8, 26.12.2026)
+
+- `geografie/klasse-8/vielfalt-der-erde/bilder/` (26.12.2026): `akte-a.webp` bis `akte-d.webp`, `titel-berge.webp` und `weltkarte.webp` sind Kopien aus `werkzeuge/klimadiagramm/bilder/` (tamanrasset, cayenne, spitzbergen, malaga, alice, welt-07). Urheber und Lizenz stehen oben und in `../quelle/bilder.json`.
