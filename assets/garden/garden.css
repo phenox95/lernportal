@@ -2533,7 +2533,7 @@ html { scroll-padding-top: 4rem; }
 /* Sehr große Schrift auf dem Tablet: Menü-Knopf statt Zeile */
 @media (max-width: 74.99em) { html[data-groesse="sehr-gross"] .hauptnav { display: none; } html[data-groesse="sehr-gross"] .knopf-menue { display: inline-block; } }
 
-/* 48 Begriffe in Familiensprachen (werkzeuge/begriffe-sprachen/, sprachen.js) */
+/* 50 Begriffe in Familiensprachen (werkzeuge/begriffe-sprachen/, sprachen.js) */
 .sp-seite .filter { margin-bottom: 0; }
 .sp-auswahl ul { list-style: none; margin: var(--space-sm) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: var(--space-sm); }
 @media (min-width: 40em) { .sp-auswahl ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -2573,7 +2573,6 @@ html { scroll-padding-top: 4rem; }
 @media (min-width: 62em) { .sp-aufgaben { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 40em) { .sp-liste.kurz > li:nth-child(n+9) { display: none; } .sp-mehr:not([hidden]) { display: inline-block; } }
 @media print {
-  @page { margin: 10mm; }
   .sp-seite ~ .fuss, .sp-seite > .abschnitt + .abschnitt, .sp-seite .titel .lead, .sp-seite .lm-g-legende, .sp-seite .filter, .sp-seite .sp-oben button, .sp-seite .sp-tun .knopf, .sp-seite .sp-mehr, .sp-seite #sp-stimme { display: none !important; }
   .sp-seite, .sp-seite .rahmen { margin: 0; padding: 0; max-width: none; }
   .sp-seite h1 { font-size: 16pt; }
