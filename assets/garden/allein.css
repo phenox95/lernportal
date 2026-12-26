@@ -27,7 +27,7 @@
   .al-spiel-links { grid-template-rows: auto 1fr; }
   .al-spiel-links > .al-auftrag { grid-column: 2; grid-row: 1; }
   .al-spiel-links > [data-nach-wette] { grid-column: 2; grid-row: 2; margin-top: 0; }
-  .al-spiel-links > [data-schaetzen] { grid-column: 1; grid-row: 1 / span 2; }
+  .al-spiel-links > .al-spielfeld, .al-spiel-links > [data-schaetzen] { grid-column: 1; grid-row: 1 / span 2; }
 }
 .al-text { max-width: 38em; }
 .al-weiter { margin: var(--space-xl) 0 0; padding-top: var(--space-md); border-top: 1px solid var(--color-rule); }
@@ -95,6 +95,58 @@
 .al-muster ul { margin: var(--space-sm) 0 0; padding: 0; list-style: none; }
 .al-muster label { display: -webkit-flex; display: flex; -webkit-align-items: flex-start; align-items: flex-start; padding: var(--space-xs) 0; cursor: pointer; }
 .al-muster input { -webkit-flex: none; flex: none; width: 1.4rem; height: 1.4rem; margin-right: var(--space-xs); vertical-align: -.25em; accent-color: var(--color-accent); }
+
+/* Bild antippen */
+.al-tipp { position: relative; margin: 0; }
+.al-tipp > img, .al-tipp > svg { display: block; width: 100%; height: auto; }
+.al-tipp.al-hoch { max-width: 21rem; }
+.al-punkt { position: absolute; width: 2.75rem; height: 2.75rem; margin: -1.375rem 0 0 -1.375rem; padding: 0; border: 3px solid #fff; border-radius: 50%; background: #0b2413; color: #fff; font: inherit; font-weight: 700; line-height: 1; cursor: pointer; -ms-touch-action: manipulation; touch-action: manipulation; }
+.al-punkt.gut { background: var(--color-accent); }
+.al-suche { margin: var(--space-sm) 0 0; padding: 0; list-style: none; }
+.al-suche li { margin: 0; padding: var(--space-xs) 0; border-bottom: 1px solid var(--color-rule); }
+.al-suche li.gut { color: var(--color-muted); }
+.al-suche li.gut b { color: var(--color-accent); }
+@media (min-width: 52em) {
+  .al-aufgabe .al-nebenbild { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-gap: var(--space-lg); -webkit-align-items: start; align-items: start; }
+  .al-aufgabe .al-nebenbild .al-suche { margin-top: 0; }
+}
+
+/* Vorhersagen */
+.al-dinge { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-xs); margin: var(--space-sm) 0; padding: 0; list-style: none; }
+.al-dinge > li { position: relative; margin: 0; padding: 0 0 var(--space-xs) 6.2rem; min-height: 5.6rem; border-bottom: 1px solid var(--color-rule); }
+.al-dinge > li > img, .al-dinge > li > svg { position: absolute; left: 0; top: 0; width: 5.4rem; height: 5.4rem; object-fit: cover; }
+.al-dinge b { display: block; }
+.al-dinge .al-nach, .al-dinge > li[data-offen] .al-vor { display: none; }
+.al-dinge > li[data-offen] .al-nach { display: block; }
+.al-zweier { display: -webkit-flex; display: flex; margin: 4px 0 0; }
+.al-zweier button { -webkit-flex: 1 1 0; flex: 1 1 0; min-width: 0; min-height: 2.75rem; margin: 0 4px 0 0; padding: 2px 0; border: 2px solid var(--color-rule-2); border-radius: 2px; background: var(--color-druck-papier); color: var(--color-ink); font: inherit; font-size: .94em; cursor: pointer; }
+.al-zweier button[aria-pressed="true"] { border-color: var(--color-ink); background: var(--color-paper-3); font-weight: 700; }
+.al-zweier button.gut { border-color: var(--color-accent); background: var(--color-moos); font-weight: 700; }
+.al-zweier button[disabled] { color: var(--color-ink); cursor: default; }
+.al-zweier button[disabled][aria-pressed="true"]:not(.gut) { font-weight: 400; text-decoration: line-through; }
+.al-warum { display: block; margin: 4px 0 0; font-size: var(--text-sm); }
+@media (min-width: 52em) {
+  .al-dinge { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-gap: var(--space-sm); }
+  .al-dinge.al-vier { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .al-dinge > li { padding: 0; border: 0; }
+  .al-dinge.al-lang2 b { min-height: 2.8em; }
+  .al-dinge > li > img, .al-dinge > li > svg { position: static; width: 100%; height: 8.5rem; margin-bottom: 4px; }
+  .al-zweier { display: block; }
+  .al-zweier button { display: block; width: 100%; margin: 0 0 4px; }
+}
+
+/* Fehlertext */
+.al-satz { display: block; width: 100%; margin: 0 0 4px; padding: var(--space-xs) var(--space-sm); min-height: 2.75rem; border: 2px solid var(--color-rule-2); border-radius: 2px; background: var(--color-druck-papier); color: var(--color-ink); font: inherit; text-align: left; cursor: pointer; }
+.al-satz.gut { border-color: var(--color-accent); cursor: default; }
+.al-satz ins { display: block; font-weight: 700; text-decoration: none; }
+
+/* Stoppuhr, Enthüllen */
+.al-uhr { display: block; margin: var(--space-xs) 0; font-size: 4rem; line-height: 1.1; font-weight: 700; }
+.al-uhr-bild { display: block; width: 100%; height: 22vh; min-height: 9rem; max-height: 14rem; object-fit: cover; }
+.al-vorhernach { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-gap: var(--space-sm); }
+.al-vorhernach { margin-bottom: var(--space-sm); }
+.al-vorhernach figure { margin: 0; }
+.al-vorhernach img { display: block; width: 100%; height: auto; }
 
 /* Stationen ansehen */
 .al-station { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-md); }
