@@ -140,6 +140,11 @@
           "pfad": "werkzeuge/blutzucker/",
           "art": "Modell",
           "titel": "Blutzucker im Gleichgewicht"
+        },
+        {
+          "pfad": "werkzeuge/farbmesser/",
+          "art": "Werkzeug",
+          "titel": "Farben messen mit der Kamera"
         }
       ]
     },
@@ -400,6 +405,31 @@
           "pfad": "werkzeuge/klimadiagramm/",
           "art": "Werkzeug",
           "titel": "Klimadiagramm zeichnen"
+        },
+        {
+          "pfad": "werkzeuge/laenderquiz/",
+          "art": "Quiz",
+          "titel": "Wo liegt welches Land?"
+        },
+        {
+          "pfad": "werkzeuge/weltzeit/",
+          "art": "Werkzeug",
+          "titel": "Wie spät ist es in Tokio?"
+        },
+        {
+          "pfad": "werkzeuge/massstab/",
+          "art": "Werkzeug",
+          "titel": "Wie weit ist das in echt?"
+        },
+        {
+          "pfad": "werkzeuge/kompass/",
+          "art": "Werkzeug",
+          "titel": "Wo ist Norden?"
+        },
+        {
+          "pfad": "werkzeuge/schatten/",
+          "art": "Werkzeug",
+          "titel": "Wie lang ist dein Schatten?"
         }
       ]
     },
@@ -410,7 +440,14 @@
       "slug": "armut-reichtum",
       "verbund": "Fächerverbund Gesellschaftswissenschaften",
       "kurz": "Arm und Reich",
-      "icon": "scale"
+      "icon": "scale",
+      "ansehen": [
+        {
+          "pfad": "werkzeuge/streuplot/",
+          "art": "Diagramm",
+          "titel": "Haben reiche Länder mehr CO₂?"
+        }
+      ]
     },
     {
       "nr": "3.5",
@@ -468,6 +505,16 @@
           "pfad": "werkzeuge/klimaszenarien/",
           "art": "Werkzeug",
           "titel": "Wie kommen wir zu 1,5 oder 2 Grad?"
+        },
+        {
+          "pfad": "werkzeuge/meeresspiegel/",
+          "art": "Modell",
+          "titel": "Was macht 1 Meter mehr Meer?"
+        },
+        {
+          "pfad": "werkzeuge/warming/",
+          "art": "Werkzeug",
+          "titel": "Mach deine eigenen Klimastreifen"
         }
       ]
     },
@@ -484,7 +531,14 @@
         "hoehe": 768,
         "alt": "Containerschiff von oben auf dem Meer",
         "zeile": "Containerschiff auf dem Weg. Foto: alan miles, CC BY 2.0, <a href=\"https://www.flickr.com/photos/alanrmiles/3312687965\">Flickr</a>"
-      }
+      },
+      "ansehen": [
+        {
+          "pfad": "werkzeuge/wirkungsgefuege/",
+          "art": "Werkzeug",
+          "titel": "Was hängt womit zusammen?"
+        }
+      ]
     },
     {
       "nr": "3.8",
@@ -500,7 +554,14 @@
         "hoehe": 983,
         "alt": "Reliefkarte von Europa mit Alpen, Pyrenäen, Karpaten und den Meeren.",
         "zeile": "Höhen in Europa. Eigene Karte. Höhendaten: Tilezen/Mapzen (USGS, NOAA), Küsten: Natural Earth"
-      }
+      },
+      "ansehen": [
+        {
+          "pfad": "werkzeuge/laenderquiz/",
+          "art": "Quiz",
+          "titel": "Wo liegt welches Land?"
+        }
+      ]
     }
   ]
 }

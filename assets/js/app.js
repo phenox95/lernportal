@@ -234,6 +234,7 @@
   }
 
   let projects = [];
+  let modelle = [];
   let themenfelder = {};   // themenfelder.json (RLP-Themenfelder je Fach), optional
   let bneZiele = [];       // bne.json (17 Nachhaltigkeitsziele), optional
 
@@ -692,6 +693,20 @@
   const list = $("#project-list");
   const counter = $("#result-count");
 
+  /* Modelle, Filme und Werkzeuge stehen in modelle.json */
+  const modellZu = pfad => modelle.find(m => normPath(m.pfad) === normPath(pfad));
+  function modellKarte(pfad, titel, art) {
+    const m = modellZu(pfad);
+    return `<li><a class="tfn-karte${m ? " mit-bild" : ""}" href="${escapeHtml(resolvePath(pfad))}">${m ? `<img src="${escapeHtml(resolvePath(m.bild))}" width="480" height="270" alt="" loading="lazy">` : ""}<span class="tfn-karte-text"><span class="tfn-klein">${escapeHtml(m ? m.art : art || "Modell")}</span><span class="tfn-titel">${escapeHtml(titel)}</span></span></a></li>`;
+  }
+  function modelleSuchen() {
+    const worte = fold(state.query).split(/\s+/).filter(Boolean);
+    if (!worte.length || state.theme !== "Alle" || state.bne !== "Alle" || !(state.art === "Alle" || state.art === "Interaktiv")) return [];
+    const stufe = k => k === "7 bis 10" ? GRADES : k.split("/");
+    return modelle.filter(m => (state.subject === "Alle" || m.fach === state.subject) && (state.grade === "Alle" || stufe(m.klasse).includes(state.grade))
+      && worte.every(w => fold([m.titel, m.worte, m.fach, m.art].join(" ")).includes(w)));
+  }
+
   function renderList() {
     const visible = projects.filter(matches);
     const filtering = state.grade !== "Alle" || state.art !== "Alle" || state.theme !== "Alle" || state.bne !== "Alle" || state.query.trim() !== "";
@@ -705,6 +720,16 @@
     /* Ohne Suchwort: nach Themenfeld und Reihe gegliedert wie auf der Themenfeld-Seite. Mit Suchwort: flache Trefferliste. */
     const gegliedert = state.query.trim() === "" && visible.length > 0;
     counter.textContent = countText(gegliedert ? stundenZahl(visible) : visible.length);
+    /* Mit Suchwort: passende Modelle und Filme (modelle.json) mit Bild über der Trefferliste */
+    const treffer = page === "alle" ? modelleSuchen() : [];
+    const schon = new Set(treffer.map(m => normPath(m.pfad)));
+    const uebrig = treffer.length ? visible.filter(p => !schon.has(normPath(p.path))) : visible;
+    if (treffer.length) {
+      counter.textContent = countText(treffer.length + uebrig.length);
+      list.innerHTML = `<h2 class="tfn-suche">Modelle und Filme</h2><ul class="tfn-karten">${treffer.map(m => modellKarte(m.pfad, m.titel, m.art)).join("")}</ul>`
+        + (uebrig.length ? `<h2 class="tfn-suche">Stunden und Übungen</h2><div class="group">${uebrig.map(p => row(p, true, { beschreibung: true })).join("")}</div>` : "");
+      return;
+    }
     list.innerHTML = !visible.length
       ? '<p class="empty-message">Für diese Auswahl gibt es noch kein Material.</p>'
       : gegliedert ? gegliederteListe(visible)
@@ -857,7 +882,18 @@
 
     /* Suchwort aus der Startseite: alle/?q=Vulkan */
     const suchwort = (params.get("q") || "").trim();
-    if (page === "alle" && suchwort) { state.query = suchwort; $("#q").value = suchwort; }
+    if (page === "alle" && suchwort) {
+      state.query = suchwort; $("#q").value = suchwort;
+      /* Am Handy stehen nach einer Suche zuerst die Treffer, die Filter öffnet ein Knopf */
+      const filter = document.querySelector(".mat-neu .filters");
+      if (filter && window.matchMedia("(max-width: 40em)").matches) {
+        const knopf = document.createElement("button");
+        knopf.type = "button"; knopf.className = "mat-filter-knopf"; knopf.textContent = "Filter zeigen";
+        filter.hidden = true;
+        filter.before(knopf);
+        knopf.addEventListener("click", () => { filter.hidden = false; knopf.remove(); const erster = filter.querySelector("button"); if (erster) erster.focus(); });
+      }
+    }
 
     const gradeControl = $("#grade-control");
     const subjectControl = $("#subject-control");
@@ -1000,7 +1036,7 @@
     const bereiche = [
       { id: "stunden", name: "Stunden", n: stunden.length, html: reihen.join("") },
       { id: "ueben", name: "Üben", n: allein.length + lernchecks.length + uebungen.size + suchsel.length + begriffe.length, html: ueben.join("") },
-      { id: "ansehen", name: 'Modelle<span class="tfn-breit"> und Filme</span>', n: ansehen.size, html: `<ul class="tfn-karten">${[...ansehen].map(([pfad, [titel, art]]) => `<li><a class="tfn-karte" href="${escapeHtml(resolvePath(pfad))}"><span class="tfn-klein">${escapeHtml(art || "Modell")}</span><span class="tfn-titel">${escapeHtml(titel)}</span></a></li>`).join("")}</ul>` }
+      { id: "ansehen", name: 'Modelle<span class="tfn-breit"> und Filme</span>', n: ansehen.size, html: `<ul class="tfn-karten">${[...ansehen].map(([pfad, [titel, art]]) => modellKarte(pfad, titel, art)).join("")}</ul>` }
     ].filter(b => b.n);
     if (!bereiche.length) { list.innerHTML = '<p class="empty-message">Für dieses Themenfeld gibt es noch kein Material.</p>'; return; }
     list.innerHTML = `<div class="tfn-wahl" role="tablist" aria-label="Was suchst du?">${bereiche.map(b => `<button type="button" role="tab" id="wahl-${b.id}" aria-controls="${b.id}" data-b="${b.id}">${b.name} <span class="tfn-n">${b.n}</span></button>`).join("")}</div>
@@ -1272,9 +1308,11 @@
       return response.json();
     }),
     loadThemenfelder,
-    loadBne
+    loadBne,
+    page === "alle" || page === "themenfeld" ? fetch(root + "modelle.json").then(r => (r.ok ? r.json() : [])).catch(() => []) : []
   ])
-    .then(([data, tf, bne]) => {
+    .then(([data, tf, bne, mod]) => {
+      modelle = Array.isArray(mod) ? mod.filter(m => m && m.titel && safeFilePath(m.pfad) && safeFilePath(m.bild)) : [];
       projects = Array.isArray(data) ? data : [];
       themenfelder = tf && typeof tf === "object" ? tf : {};
       bneZiele = bne && Array.isArray(bne.ziele) ? bne.ziele.filter(z => z && Number.isInteger(z.nr) && z.kurz) : [];
