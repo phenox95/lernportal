@@ -251,3 +251,10 @@
 .zh-liste input { -webkit-flex: none; flex: none; width: 1.5rem; height: 1.5rem; margin: .1em var(--space-sm) 0 0; accent-color: var(--color-accent); }
 .zh-liste input:checked + span { color: var(--color-muted); }
 .zh-fuss { margin: 0 0 2.5rem; }
+.al-film { position: relative; max-width: 24rem; background: #000; }
+.al-film img { display: block; width: 100%; height: auto; }
+.al-film img + img { position: absolute; left: 0; top: 0; }
+@media (min-width: 44em) { .al-film { max-width: 36vh; } }
+.al-falten { margin: var(--space-sm) 0; }
+.al-falten svg { display: block; width: 100%; height: auto; background: var(--color-druck-papier); }
+.al-falten output { display: block; font-weight: 700; }

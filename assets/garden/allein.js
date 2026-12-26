@@ -234,17 +234,17 @@
     if (los && e.war) { li.forEach(function (x) { x.__w = parseInt(x.getAttribute("data-soll"), 10); x.__b[x.__w].setAttribute("aria-pressed", "true"); }); aufloesen(); }
   });
 
-  /* Fehlertext: falsche Sätze antippen. data-falsch ist der berichtigte Satz, data-warum gehört zu richtigen Sätzen. */
+  /* Fehlertext: falsche Sätze antippen. Mit data-treffer="Zucker gefunden." werden gesuchte Wörter gesammelt. data-falsch ist der berichtigte Satz, data-warum gehört zu richtigen Sätzen. */
   $$("[data-fehlertext]", haupt).forEach(function (w) {
-    var s = $$(".al-satz", w), falsch = s.filter(function (x) { return x.hasAttribute("data-falsch"); }), sag = rm(w), da = 0;
+    var wort = w.getAttribute("data-treffer"), s = $$(".al-satz", w), falsch = s.filter(function (x) { return x.hasAttribute("data-falsch"); }), sag = rm(w), da = 0;
     s.forEach(function (x) {
       x.type = "button";
       x.addEventListener("click", function () {
-        if (!x.hasAttribute("data-falsch")) { sag("Dieser Satz stimmt. " + (x.getAttribute("data-warum") || ""), "nochmal"); return; }
-        var alt = x.textContent, d = neu("del", "", alt); x.textContent = ""; x.appendChild(d); x.appendChild(document.createTextNode(" ")); x.appendChild(neu("ins", "", x.getAttribute("data-falsch")));
+        if (!x.hasAttribute("data-falsch")) { sag((wort ? "" : "Dieser Satz stimmt. ") + (x.getAttribute("data-warum") || ""), "nochmal"); return; }
+        var alt = x.textContent, d = neu(wort ? "span" : "del", "", alt); x.textContent = ""; x.appendChild(d); x.appendChild(document.createTextNode(wort ? ": " : " ")); x.appendChild(neu("ins", "", x.getAttribute("data-falsch")));
         x.className = "al-satz gut"; x.disabled = true; da++;
-        if (da < falsch.length) sag("Fehler gefunden. " + da + " von " + falsch.length + ".", "gut");
-        else { sag("Alle " + da + " Fehler gefunden. " + (w.getAttribute("data-gut") || ""), "gut"); geloest(w); }
+        if (da < falsch.length) sag((wort || "Fehler gefunden.") + " " + da + " von " + falsch.length + ".", "gut");
+        else { sag("Alle " + da + (wort ? " gefunden. " : " Fehler gefunden. ") + (w.getAttribute("data-gut") || ""), "gut"); geloest(w); }
       });
     });
   });
@@ -266,6 +266,40 @@
     }
     p.appendChild(k); p.appendChild(o); w.insertBefore(p, w.querySelector(".al-rm")); stand(ges);
     if (e.war) { o.hidden = true; }
+  });
+
+  /* Bildregler: Bilder einer Bewegung in .al-film, der Regler blättert. data-von und data-bis sind die gesuchten Bilder (ab 0). */
+  $$("[data-bildregler]", haupt).forEach(function (w) {
+    var b = $$(".al-film img", w), r = w.querySelector("input[type=range]"), sag = rm(w), e = einstieg(w), p = neu("p", "al-knoepfe"),
+      von = parseInt(w.getAttribute("data-von"), 10), bis = parseInt(w.getAttribute("data-bis"), 10);
+    function zeig() { var i = parseInt(r.value, 10); b.forEach(function (x, j) { x.style.visibility = i === j ? "visible" : "hidden"; }); }
+    function gut() { k.hidden = true; sag(w.getAttribute("data-gut"), "gut"); e.fertig(); }
+    var k = knopf(w.getAttribute("data-knopf"), "knopf voll", function () {
+      var i = parseInt(r.value, 10);
+      if (i < von || i > bis) sag(w.getAttribute("data-tipp"), "nochmal"); else gut();
+    });
+    p.appendChild(k); w.insertBefore(p, w.querySelector(".al-rm"));
+    r.max = b.length - 1;
+    r.addEventListener("input", function () { zeig(); if (!k.hidden) sag(""); });
+    if (w.hasAttribute("data-einstieg") && e.war) { r.value = von; gut(); }
+    zeig();
+  });
+
+  /* Falten: Ein Band liegt in einem Kasten von 10 cm mal 3 cm. Mehr Falten, mehr Band. Nur zum Ausprobieren. */
+  $$("[data-falten]", haupt).forEach(function (w) {
+    var r = w.querySelector("input[type=range]"), band = w.querySelector(".al-band"), aus = w.querySelector("output");
+    function zeig() {
+      var n = parseInt(r.value, 10), i, x, s = 1000 / Math.max(n, 1), u = s / 4, d = "M0 300", l = 10;
+      if (!n) d += "H1000";
+      else {
+        /* Jede Falte: gerade hoch, Bogen, gerade herunter, zur nächsten Falte */
+        for (i = 0; i < n; i++) { x = i * s; d += "H" + (x + u) + "V" + u + "A" + u + " " + u + " 0 0 1 " + (x + 3 * u) + " " + u + "V300H" + (x + s); }
+        l = n * (2 * (300 - u) + Math.PI * u + 2 * u) / 100;
+      }
+      band.setAttribute("d", d);
+      aus.textContent = n + (n === 1 ? " Falte: " : " Falten: ") + Math.round(l) + " cm Band auf 10 cm";
+    }
+    r.addEventListener("input", zeig); zeig();
   });
 
   /* Enthüllen: Ein Knopf zeigt, was danach passiert ist */
