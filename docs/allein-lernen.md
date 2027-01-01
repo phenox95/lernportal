@@ -74,7 +74,7 @@ Nicht jeder Lernweg beginnt mit einer Schätzfrage. Mit `data-einstieg` und eine
 - `data-fehlertext` mit `data-treffer="Zucker gefunden."`: gesuchte Wörter sammeln statt Fehler.
 - `data-falten`: Band im Kasten, zeigt große Oberfläche auf wenig Platz (nur zum Ausprobieren).
 
-Beispiele: Stoffwechsel (Bio 7), alle Stunden, Zelle (Bio 7), alle Stunden, und Hundezuchtverein (Bio 10), alle Stunden. Lernwege verraten die Lösung der Stunde nicht.
+Beispiele, alle Stunden der Reihe: Stoffwechsel (Bio 7), Zelle (Bio 7), Hundezuchtverein (Bio 10) und Gesundheit (Bio 9). Lernwege verraten die Lösung der Stunde nicht.
 
 Aufgabe 4 in Klasse 10 verlangt Daten und ein eigenes Urteil: Hypothesen an einer Tabelle prüfen (`mutagene/allein/`), ein Diagramm gegen eine Werbung halten (`genmutation/allein/`), eine Regel mit eigenen Kriterien entwickeln (`autosomal-gonosomal/allein/`).
 
