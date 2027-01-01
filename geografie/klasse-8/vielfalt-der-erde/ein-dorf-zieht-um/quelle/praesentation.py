@@ -107,7 +107,7 @@ FOLIEN = [
 
 SPIEL = {"titel": "Permafrost und Geofaktoren", "geprueft": False, "paare": [
     ["Permafrost", "Boden, der das ganze Jahr gefroren ist"], ["Geofaktor", "Teil eines Raumes, zum Beispiel Klima oder Boden"], ["Wirkungsgefüge", "Karten und Pfeile zeigen Ursachen und Folgen"], ["Relief", "Form der Erdoberfläche"],
-    ["Meereis", "Gefrorenes Wasser auf dem Meer"], ["Tundra", "Kalte Landschaft ohne Bäume, mit Gras und Moosen"]]}
+    ["Meereis", "Gefrorenes Wasser auf dem Meer"], ["Tundra", "Kalte Landschaft ohne Bäume, mit Gras und Moosen"], ["Ursache", "Grund für eine Veränderung, hier beginnt der Pfeil", "Ur-sa-che"], ["Folge", "Das passiert wegen der Ursache, hier zeigt die Pfeilspitze hin.", "Fol-ge"]]}
 
 if __name__ == "__main__":
     da = os.path.exists(os.path.join(R.REPO, R.ORDNER, "ein-dorf-zieht-um/praesentation/index.html"))

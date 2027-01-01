@@ -112,7 +112,9 @@ SPIEL = {"titel": "Speichel und Enzyme", "geprueft": False, "paare": [
     ["Enzym", "Zerlegt oder verändert einen Stoff und bleibt selbst gleich", "En-zym"],
     ["Amylase", "Enzym im Speichel, zerlegt Stärke in Zucker", "A-my-la-se"],
     ["Stärke", "Lange Kette aus vielen Zucker-Teilchen, schmeckt nicht süß", "Stär-ke"],
-    ["Schlüssel und Schloss", "Bild dafür, dass nur ein Stoff genau in das Enzym passt", "Schlüs-sel und Schloss"]]}
+    ["Schlüssel und Schloss", "Bild dafür, dass nur ein Stoff genau in das Enzym passt", "Schlüs-sel und Schloss"],
+    ["Iodlösung", "Sie färbt Stärke blau-schwarz.", "Iod-lö-sung"],
+    ["Zucker", "Er entsteht, wenn Amylase Stärke zerlegt. Er schmeckt süß.", "Zu-cker"]]}
 
 if __name__ == "__main__":
     R.zeige("raetsel-im-mund", "Das Rätsel im Mund (Bio 7)", "Präsentation Biologie Klasse 7: Warum wird Brot beim Kauen süß? Mit einem Versuch zu Speichel und Stärke und einem Film aus Messdaten.", FOLIEN, SPIEL, STIL)

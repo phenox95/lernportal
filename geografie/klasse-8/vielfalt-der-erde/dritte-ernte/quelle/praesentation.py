@@ -81,7 +81,7 @@ FOLIEN = [
 
 SPIEL = {"titel": "Boden im Regenwald", "geprueft": False, "paare": [
     ["Humus", "Dunkle Schicht aus alten Pflanzenresten"], ["Nährstoffe", "Stoffe, die Pflanzen zum Wachsen brauchen"], ["auswaschen", "Regen spült Stoffe tief in den Boden"], ["Brandrodung", "Wald fällen und verbrennen, um ein Feld anzulegen"],
-    ["Asche", "Rest nach dem Verbrennen, enthält Nährstoffe"], ["Hektar", "Fläche von 100 m mal 100 m"]]}
+    ["Asche", "Rest nach dem Verbrennen, enthält Nährstoffe"], ["Hektar", "Fläche von 100 m mal 100 m"], ["Modell", "Versuch im Glas, der den Boden in der Natur nachstellt", "Mo-dell"], ["Kalzium", "Ein Nährstoff. Im Wald steckt viel davon in den Bäumen.", "Kal-zi-um"]]}
 
 if __name__ == "__main__":
     da = os.path.exists(os.path.join(R.REPO, R.ORDNER, "dritte-ernte/praesentation/index.html"))

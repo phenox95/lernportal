@@ -108,7 +108,8 @@ SPIEL = {"titel": "Nährstoffe", "geprueft": False, "paare": [
     ["Eiweiße", "Baustoff zum Beispiel für Muskeln", "Ei-wei-ße"],
     ["Stärke", "Kohlenhydrat in Kartoffeln und Brot", "Stär-ke"],
     ["Iodlösung", "Braune Flüssigkeit, färbt Stärke blau-schwarz", "Iod-lö-sung"],
-    ["Fettprobe", "Ein Fleck auf Papier bleibt nach dem Trocknen.", "Fett-pro-be"]]}
+    ["Fettprobe", "Ein Fleck auf Papier bleibt nach dem Trocknen.", "Fett-pro-be"],
+    ["Stärkeprobe", "Versuch mit Iodlösung, der Stärke nachweist", "Stär-ke-pro-be"]]}
 
 if __name__ == "__main__":
     R.zeige("schwarzer-apfel", "Der schwarze Apfel (Bio 7)", "Präsentation Biologie Klasse 7: Welche Nährstoffe stecken im Essen? Mit zwei Versuchen zum Nachweis von Stärke und Fett.", FOLIEN, SPIEL, STIL)

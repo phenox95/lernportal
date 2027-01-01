@@ -125,7 +125,8 @@ SPIEL = {"titel": "Der Magen", "geprueft": False, "paare": [
     ["Enzym", "Stoff, der andere Stoffe im Körper schneller zerlegt oder umbaut", "En-zym"],
     ["Verdauung", "Der Körper zerlegt Nahrung in kleine Teile.", "Ver-dau-ung"],
     ["Muskelschicht", "Knetet das Essen im Magen durch", "Mus-kel-schicht"],
-    ["Magenausgang", "Öffnung vom Magen in den Dünndarm", "Ma-gen-aus-gang"]]}
+    ["Magenausgang", "Öffnung vom Magen in den Dünndarm", "Ma-gen-aus-gang"],
+    ["Schleim", "Er schützt die Magenwand vor der Säure.", "Schleim"]]}
 
 if __name__ == "__main__":
     R.zeige("loch-im-magen", "Der Fall St. Martin (Bio 7)", "Präsentation Biologie Klasse 7: Was passiert mit dem Essen im Magen? Mit den Versuchen von William Beaumont aus dem Jahr 1825.", FOLIEN, SPIEL, STIL)

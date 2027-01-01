@@ -120,7 +120,9 @@ SPIEL = {"titel": "Herz und Blut", "geprueft": False, "paare": [
     ["Lunge", "Hier nimmt das Blut Sauerstoff auf.", "Lun-ge"],
     ["Sauerstoff", "Gas aus der Luft, das die Muskeln brauchen", "Sau-er-stoff"],
     ["Kohlenstoffdioxid", "Gas, das wir ausatmen", "Koh-len-stoff-di-oxid"],
-    ["Blutkreislauf", "Weg des Blutes vom Herzen durch den Körper und zurück", "Blut-kreis-lauf"]]}
+    ["Blutkreislauf", "Weg des Blutes vom Herzen durch den Körper und zurück", "Blut-kreis-lauf"],
+    ["Herzhälfte", "Das Herz hat 2 davon, eine rechte und eine linke.", "Herz-hälf-te"],
+    ["Muskel", "Er braucht Sauerstoff und gibt Kohlenstoffdioxid ab.", "Mus-kel"]]}
 
 if __name__ == "__main__":
     R.zeige("fuenf-liter", "Fünf Liter (Bio 7)", "Präsentation Biologie Klasse 7: Wie kommt der Sauerstoff zu den Muskeln? Mit Pulsmessung, Herzfilm und einem Blutkreislauf zum Durchlaufen.", FOLIEN, SPIEL, STIL)

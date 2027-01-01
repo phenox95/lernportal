@@ -90,7 +90,9 @@ SPIEL = {"titel": "Die Atmung", "geprueft": False, "paare": [
     ["Brustkorb", "Raum aus Rippen, in dem Lunge und Herz liegen", "Brust-korb"],
     ["Luftröhre", "Rohr, durch das die Luft in die Lunge kommt", "Luft-röh-re"],
     ["einatmen", "Die Lunge wird größer und Luft strömt hinein.", "ein-at-men"],
-    ["ausatmen", "Die Lunge wird kleiner und Luft strömt hinaus.", "aus-at-men"]]}
+    ["ausatmen", "Die Lunge wird kleiner und Luft strömt hinaus.", "aus-at-men"],
+    ["Rippen", "Knochen am Brustkorb, du kannst sie mit der Hand fühlen.", "Rip-pen"],
+    ["Modell", "Nachbau, hier eine Flasche mit Ballons für die Atmung", "Mo-dell"]]}
 
 if __name__ == "__main__":
     R.zeige("luft-ohne-pumpe", "Luft ohne Pumpe (Bio 7)", "Präsentation Biologie Klasse 7: Wie kommt die Luft in die Lunge? Mit einem echten MRT-Film und einem Gerät zum Tüfteln.", FOLIEN, SPIEL, STIL)

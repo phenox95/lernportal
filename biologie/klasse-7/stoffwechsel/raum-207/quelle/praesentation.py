@@ -104,7 +104,9 @@ SPIEL = {"titel": "Die Zellatmung", "geprueft": False, "paare": [
     ["Zucker", "Nährstoff, der aus der Stärke im Brot entsteht", "Zu-cker"],
     ["Sauerstoff", "Gas, das aus der Lunge in das Blut kommt", "Sau-er-stoff"],
     ["Kohlenstoffdioxid", "Gas, das bei der Zellatmung entsteht", "Koh-len-stoff-di-oxid"],
-    ["Wärme", "Ein großer Teil der Energie wird dazu.", "Wär-me"]]}
+    ["Wärme", "Ein großer Teil der Energie wird dazu.", "Wär-me"],
+    ["Energie", "Sie wird bei der Zellatmung frei.", "E-ner-gie"],
+    ["Wasser", "Flüssigkeit, die bei der Zellatmung entsteht", "Was-ser"]]}
 
 if __name__ == "__main__":
     R.zeige("raum-207", "Raum 207 (Bio 7)", "Präsentation Biologie Klasse 7: Warum wird es in einem Klassenraum ohne Heizung warm? Ein Mystery zur Zellatmung.", FOLIEN, SPIEL, STIL)

@@ -119,7 +119,9 @@ SPIEL = {"titel": "Zucker im Alltag", "geprueft": False, "paare": [
     ["Karies", "Krankheit, die Löcher in die Zähne macht", "Ka-ri-es"],
     ["Steuer", "Geld, das der Staat bekommt", "Steu-er"],
     ["Argument", "Begründung für eine Meinung", "Ar-gu-ment"],
-    ["Kriterium", "Maßstab, nach dem du etwas beurteilst", "Kri-te-ri-um"]]}
+    ["Kriterium", "Maßstab, nach dem du etwas beurteilst", "Kri-te-ri-um"],
+    ["Urteil", "Deine Entscheidung, die du mit Kriterien begründest", "Ur-teil"],
+    ["Positionslinie", "Linie im Raum, auf der du deine Meinung mit deinem Platz zeigst", "Po-si-ti-ons-li-nie"]]}
 
 if __name__ == "__main__":
     R.zeige("suesse-rechnung", "Süße Rechnung (Bio 7)", "Präsentation Biologie Klasse 7: Ist eine Steuer auf süße Getränke eine gute Idee? Mit Positionslinie und Fishbowl.", FOLIEN, SPIEL, STIL)
