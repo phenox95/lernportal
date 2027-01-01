@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raum 207 (Bio 7)</title>
+<meta name="description" content="Präsentation Biologie Klasse 7: Warum wird es in einem Klassenraum ohne Heizung warm? Ein Mystery zur Zellatmung.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-lernen.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-ueben.css">
+<script src="../../../../../assets/garden/garden.js"></script>
+<style>
+.ge-dicht h2 { font-size: 44px; margin: 2px 0 16px; }
+.ge-dicht .pr-auftrag { max-width: none; font-size: 22px; line-height: 1.32; margin-bottom: 10px; }
+.ge-dicht .pr-nr { width: auto; min-width: 32px; padding-right: 8px; font-size: 26px; }
+.ge-dicht .pr-niveau { margin-top: 1px; font-size: 17px; }
+.ge-dicht .pr-hilfe { max-width: none; margin-top: 10px; padding: 10px 16px; font-size: 20px; line-height: 1.35; }
+.ge-dicht .pr-tipp { font-size: 18px; margin-top: 8px; }
+.ge-zwei { display: grid; grid-gap: 32px; -webkit-align-items: start; align-items: start; }
+.ge-text { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.38; }
+.ge-text h3 { margin: 0 0 8px; font-size: 24px; }
+.ge-text p { margin: 0 0 8px; }
+.ge-text p:last-child { margin-bottom: 0; }
+.ge-kette { margin: 0; font-size: 20px; }
+.pr-nachweis.ge-fest { position: static; margin-top: 10px; }
+.pr-folie sup { font-size: .65em; line-height: 0; }
+.pr-dunkel .ge-text { background: rgba(255, 255, 255, .09); color: var(--color-tinte-ink); }
+.pr-dunkel .ge-text b, .pr-dunkel .ge-text h3 { color: var(--color-tinte-kopf); }
+.mi-wort { white-space: nowrap; }
+.mi-satz { margin: 14px 0 6px; font-size: 27px; line-height: 2.25; color: var(--color-ink); }
+.mi-satz .ub-ziel { display: inline-block; min-width: 190px; height: 50px; margin: 0 4px; vertical-align: middle; line-height: 1.3; }
+.mi-satz .ub-ziel .ub-karte { width: 100%; min-height: 46px; padding: 2px 10px; text-align: center; font-weight: 700; }
+html.lp-lesen-schmal .pr-folie .mi-satz .ub-ziel.ub-ziel { min-width: 130px !important; }
+html.lp-lesen-schmal .pr-titelfolie h1 { font-size: 44px !important; }
+.sw-magen { display: block; width: 100%; height: auto; }
+
+.sw-weg { display: block; margin: 0 auto; width: auto; max-width: 100%; height: 470px; }
+html.lp-lesen-schmal .pr-folie .sw-weg { width: 100%; height: auto; }
+.pr-titelfolie h1 { font-size: 72px; }
+.sw-rollen { display: grid; grid-gap: 16px; margin: 0 0 18px; padding: 0; list-style: none; }
+.sw-rollen li { padding: 14px 18px; border: 1px solid var(--color-rule); font-size: 23px; line-height: 1.35; }
+.sw-rollen b { display: block; margin: 0 0 4px; font-size: 27px; }
+.sw-kreis { display: block; width: auto; max-width: 100%; height: 500px; margin: 0 auto; }
+html.lp-lesen-schmal .pr-folie .sw-kreis { width: 100%; height: auto; }
+.sw-mrt, .sw-flasche { display: block; width: 100%; height: auto; }
+.sw-saetze { margin: 0 0 18px; padding: 0; list-style: none; }
+.sw-saetze li { padding: 12px 0; border-bottom: 1px solid var(--color-rule); font-size: 28px; line-height: 1.35; }
+html.lp-lesen-schmal .pr-folie .sw-rollen { grid-template-columns: 1fr !important; }
+.sw-gross .pr-auftrag { font-size: 27px; margin-bottom: 16px; }
+.sw-gross .pr-hilfe { margin-bottom: 16px; font-size: 22px; line-height: 1.45; }
+.rz-uhr { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 24px; margin: 0 0 18px; }
+.rz-uhr p { margin: 0; padding: 0 0 12px; border-bottom: 1px solid var(--color-rule); font-size: 27px; line-height: 1.35; }
+.rz-uhr b { display: block; }
+.rz-uhr .rz-grad { font-size: 84px; line-height: 1.15; }
+.rz-bild { display: block; width: 100%; height: auto; }
+.rz-liste { margin: 0 0 14px; padding: 0 0 0 32px; font-size: 26px; line-height: 1.4; }
+.rz-liste li { margin: 0 0 7px; }
+.rz-drei { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 26px; margin: 0 0 14px; }
+.rz-drei figure { margin: 0; }
+.rz-drei .rz-rahmen { height: 300px; display: flex; align-items: center; justify-content: center; }
+.rz-drei img { display: block; width: 100%; height: 300px; object-fit: cover; }
+.rz-drei img.rz-frei { width: auto; height: 300px; object-fit: contain; }
+.rz-drei figcaption { margin: 10px 0 0; font-size: 25px; line-height: 1.35; }
+.rz-gleichung { display: grid; grid-template-columns: 1fr 40px 1fr 60px 1.25fr 40px 1fr; grid-gap: 10px; align-items: end; margin: 26px 0 22px; font-size: 38px; font-weight: 700; text-align: center; }
+.rz-gleichung small { display: block; min-height: 58px; margin: 0 0 8px; font-size: 21px; font-weight: 400; line-height: 1.3; }
+.rz-gleichung .ub-ziel, .rz-frei-energie .ub-ziel { display: block; min-height: 58px; font-size: 24px; font-weight: 400; }
+.rz-gleichung > span { padding-bottom: 6px; }
+.rz-frei-energie { margin: 0 0 20px; font-size: 32px; }
+.rz-frei-energie .ub-ziel { display: inline-block !important; min-width: 220px !important; vertical-align: middle; }
+html.lp-lesen-schmal .pr-folie .rz-drei, html.lp-lesen-schmal .pr-folie .rz-gleichung { grid-template-columns: 1fr; }
+html.lp-lesen-schmal .pr-folie .rz-gleichung small { min-height: 0; }
+html.lp-lesen-schmal .pr-folie .rz-gleichung { font-size: 26px; }
+html.lp-lesen-schmal .pr-folie .rz-uhr .rz-grad { font-size: 48px; }
+html.lp-lesen-schmal .pr-folie .rz-drei img.rz-frei { width: auto !important; height: 280px !important; }
+html.lp-lesen-schmal .pr-folie p.rz-frei-energie .ub-ziel { display: inline-block !important; min-width: 130px !important; min-height: 44px !important; }
+</style>
+</head>
+<body class="pr-body pr-bio" data-speicher="praes-b7-sw-raum-207" data-root="../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Biologie, Klasse 7, Stoffwechsel</span></p><h1>Raum 207</h1><p class="pr-lead">Stoffwechsel, Stunde 8</p></div><figure class="pr-titel-foto"><img src="../../bilder/fenster-nass.webp" width="960" height="720" alt="Eine Fensterscheibe von innen, voller kleiner Wassertropfen." loading="lazy" decoding="async"><figcaption>Was ist hier passiert? Foto: Doggo19292, gemeinfrei, <a href="https://commons.wikimedia.org/wiki/File:Condensation_Windows1.jpg" rel="noopener">Wikimedia Commons</a></figcaption></figure></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, ins Heft</span></p><h2>Der Kreislauf aus dem Kopf</h2><p class="pr-auftrag"><span class="pr-nr">→</span><span><b>Zeichne</b> den Weg des Blutes mit Pfeilen. Benutze diese 4 Wörter.<span class="pr-niveau">●○○ E</span></span></p><p class="rz-frei-energie"><b>rechte Herzhälfte · Lunge · linke Herzhälfte · Muskel</b></p><details class="pr-loesung"><summary>Lösung prüfen</summary><div class="rz-loesung"><svg class="sw-kreis" style="height:325px" viewBox="-90 0 1180 1130" role="img" aria-label="Schema vom Blutkreislauf. Blut mit wenig Sauerstoff fließt aus Muskel und Dünndarm zur rechten Herzhälfte und weiter zur Lunge. Blut mit viel Sauerstoff fließt von der Lunge zur linken Herzhälfte und weiter zu Muskel und Dünndarm."><defs><marker id="kr-fn" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#d5343a"/></marker><marker id="kb-fn" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2458b8"/></marker></defs><path d="M400 445C400 390 290 390 290 300V210H345" fill="none" stroke="#2458b8" stroke-width="13" stroke-linejoin="round" stroke-dasharray="26 13" marker-end="url(#kb-fn)"/><path d="M655 210H710V300C710 390 600 390 600 445" fill="none" stroke="#d5343a" stroke-width="13" stroke-linejoin="round" marker-end="url(#kr-fn)"/><path d="M610 600C700 610 780 640 780 700V830H575" fill="none" stroke="#d5343a" stroke-width="13" stroke-linejoin="round" marker-end="url(#kr-fn)"/><path d="M780 830V1000H620" fill="none" stroke="#d5343a" stroke-width="13" stroke-linejoin="round" marker-end="url(#kr-fn)"/><path d="M425 830H220V700C220 640 300 610 385 600" fill="none" stroke="#2458b8" stroke-width="13" stroke-linejoin="round" stroke-dasharray="26 13" marker-end="url(#kb-fn)"/><path d="M380 1000H220V850" fill="none" stroke="#2458b8" stroke-width="13" stroke-linejoin="round" stroke-dasharray="26 13" marker-end="url(#kb-fn)"/><image href="../../bilder/lunge-modell.webp" x="355" y="10" width="290" height="271"/><image href="../../bilder/herz-schnitt.webp" x="380" y="395" width="240" height="250" preserveAspectRatio="xMidYMid meet"/><g transform="translate(590 790) rotate(90)"><image href="../../bilder/muskel-modell.webp" x="0" y="0" width="28" height="170" preserveAspectRatio="none" transform="scale(2.6 1)"/></g><image href="../../bilder/bauch-modell.webp" x="420" y="880" width="160" height="205" preserveAspectRatio="xMidYMid meet"/><text x="250" y="545" text-anchor="end" font-size="36" font-weight="700" fill="currentColor"><tspan>rechte</tspan><tspan x="250" dy="41">Herzhälfte</tspan></text><text x="690" y="130" text-anchor="start" font-size="36" font-weight="700" fill="currentColor"><tspan>Lunge</tspan></text><text x="750" y="545" text-anchor="start" font-size="36" font-weight="700" fill="currentColor"><tspan>linke</tspan><tspan x="750" dy="41">Herzhälfte</tspan></text><text x="500" y="770" text-anchor="middle" font-size="36" font-weight="700" fill="currentColor"><tspan>Muskel</tspan></text><text x="500" y="1118" text-anchor="middle" font-size="36" font-weight="700" fill="currentColor"><tspan>Dünndarm</tspan></text></svg><p class="pr-nachweis ge-fest">3D-Modell: Human Reference Atlas (HuBMAP), CC BY 4.0, <a href="https://github.com/hubmapconsortium/ccf-3d-reference-object-library" rel="noopener">GitHub</a>, eingefärbt und neu berechnet</p></div></details><p class="pr-tipp">Du darfst dir die Aufgabe vorlesen lassen.</p></section>
+<section class="pr-folie ge-dicht" aria-label="Impuls" data-aufbau data-einfach><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle, erst still lesen</span></p><h2>Montag im Januar, die Heizung ist kaputt</h2><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 470px"><div><div class="rz-uhr"><p><b>8:00 Uhr</b><b class="rz-grad">14 °C</b>Alle sitzen in ihrer Jacke da. Die Scheiben sind trocken.</p><p class="pr-schritt" data-s="1"><b>8:45 Uhr</b><b class="rz-grad">19 °C</b>Mika zieht die Jacke aus. Die Scheiben sind nass.</p></div><p class="pr-hilfe pr-schritt" data-s="1" style="margin-bottom:0"><b>Niemand hat geheizt.</b> Der Fall ist erfunden. So etwas passiert aber in vielen Räumen.</p></div><div><img class="rz-bild" src="../../bilder/fenster-nass.webp" width="960" height="720" alt="Eine Fensterscheibe von innen. Sie ist voller kleiner Wassertropfen, einige Tropfen laufen nach unten."></div></div><p class="pr-nachweis ge-fest">Foto: Doggo19292, gemeinfrei, <a href="https://commons.wikimedia.org/wiki/File:Condensation_Windows1.jpg" rel="noopener">Wikimedia Commons</a></p></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was fällt euch auf?|Was überrascht euch?|Was wollt ihr herausfinden?">Was fällt euch auf?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Vermutung"><p class="pr-phase"><span>Vermutung</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">allein, dann zu zweit</span></p><h2>Woher kommt die Wärme?</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 380px"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Stelle</b> eine Vermutung <b>auf</b>: Warum ist es in Raum 207 wärmer geworden?<span class="pr-niveau">●○○ E</span></span></p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Unsere Vermutung" data-platzhalter="In Raum 207 ist es wärmer, weil …" style="min-height:170px"></div></div><div><p class="pr-hilfe" style="margin:0"><b>Das wissen wir:</b><br>Die Heizung ist kaputt.<br>26 Personen sitzen im Raum.<br>Fenster und Tür sind zu.<br>8:00 Uhr: 14 °C<br>8:45 Uhr: 19 °C</p></div></div></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Mystery"><p class="pr-phase"><span>Mystery</span><button type="button" class="pr-zeit" data-min="14" aria-label="14 Minuten. Antippen startet die Uhr.">14 Min.</button><span class="pr-form">zu viert</span></p><h2>18 Karten, ein Rätsel</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 420px"><div><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Ordnet</b> die Karten so, dass sie das Rätsel lösen. <b>Verbindet</b> sie mit Pfeilen.<span class="pr-niveau">●●○ F</span></span></p><ol class="rz-liste"><li>Verteilt die Karten. Jede Person liest ihre Karten laut vor.</li><li>Legt Karten weg, die nicht helfen.</li><li>Legt die anderen auf das große Papier.</li><li>Zeichnet Pfeile. Schreibt an jeden Pfeil ein Wort, zum Beispiel: <b>darum</b>, <b>bringt</b>, <b>braucht</b>.</li></ol></div><div><p class="pr-hilfe" style="margin:0 0 12px"><b>Fertig seid ihr, wenn …</b><br>ein Weg vom Frühstück bis zur nassen Scheibe führt.</p><details class="pr-loesung ub-kurz"><summary>Tipp 1, nach 4 Minuten</summary><p>Beginnt mit der Karte vom Frühstück. Was passiert mit dem Zucker?</p></details><details class="pr-loesung ub-kurz"><summary>Tipp 2, nach 7 Minuten</summary><p>Sucht die Karte mit dem Wort Zellatmung. Was geht hinein? Was kommt heraus?</p></details><details class="pr-loesung ub-kurz"><summary>Tipp 3, nach 10 Minuten</summary><p>Von der Zellatmung gehen 2 Wege ab: einer zur Wärme und einer zur nassen Scheibe.</p></details></div></div></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Die verdeckte Karte"><p class="pr-phase"><span>Auswertung</span><button type="button" class="pr-zeit" data-min="5" aria-label="5 Minuten. Antippen startet die Uhr.">5 Min.</button><span class="pr-form">Gruppen tauschen die Plätze</span></p><h2>Die verdeckte Karte</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Untersucht</b> das Netz der anderen Gruppe. <b>Begründet</b>, was auf der verdeckten Karte steht.<span class="pr-niveau">●●○ F</span></span></p><ul class="sw-rollen" style="grid-template-columns:repeat(3,minmax(0,1fr))"><li><b>1. Verdecken</b>Dreht in eurem Netz eine wichtige Karte um. Verratet nichts.</li><li><b>2. Tauschen</b>Geht zum Netz der anderen Gruppe. Lest die Pfeile rund um die verdeckte Karte.</li><li><b>3. Aufdecken</b>Sagt eure Lösung. Dreht dann die Karte um.</li></ul><p class="pr-hilfe" style="margin-bottom:0"><b>So könnt ihr beginnen:</b><br>Vor der Karte steht … Danach kommt … Darum muss hier stehen, dass …</p></section>
+<section class="pr-folie ge-dicht" aria-label="In der Zelle"><p class="pr-phase"><span>Erarbeitung</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle, M2 zu zweit</span></p><h2>Wo die Wärme entsteht</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div class="rz-drei"><figure><div class="rz-rahmen"><img class="rz-frei" src="../../bilder/muskel-modell.webp" width="120" height="730" alt="Ein Muskel mit Sehne"></div><figcaption><b>Muskel</b></figcaption></figure><figure><img src="../../bilder/muskel-mikroskop.webp" width="720" height="720" alt="Muskel unter dem Mikroskop: lange, rosa gefärbte Zellen mit feinen Streifen"><figcaption><b>Muskelzellen</b> unter dem Mikroskop</figcaption></figure><figure><img src="../../bilder/mitochondrien.webp" width="680" height="680" alt="Graues Bild: zwei runde Körper mit vielen Falten im Inneren"><figcaption><b>Mitochondrien</b>, sehr stark vergrößert (hier aus der Lunge)</figcaption></figure></div><p class="pr-hilfe" style="margin-bottom:0"><b>Mitochondrien</b> sind in fast allen Körperzellen. In ihnen läuft der größte Teil der <b>Zellatmung</b> ab.</p><p class="pr-nachweis ge-fest">3D-Modell: Human Reference Atlas (HuBMAP), CC BY 4.0, <a href="https://github.com/hubmapconsortium/ccf-3d-reference-object-library" rel="noopener">GitHub</a>, eingefärbt und neu berechnet · Mikroskop-Bild: Department of Histology, Jagiellonian University Medical College, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Skeletal_muscle_-_longitudinal_section.jpg" rel="noopener">Wikimedia Commons</a>, Ausschnitt · Mikroskop-Bild: Louisa Howard, Dartmouth College, gemeinfrei, <a href="https://commons.wikimedia.org/wiki/File:Mitochondria,_mammalian_lung_-_TEM.jpg" rel="noopener">Wikimedia Commons</a>, Ausschnitt</p></section>
+<section class="pr-folie ge-dicht" aria-label="Sicherung"><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">alle, ins Heft</span></p><h2>Die Zellatmung</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div data-ablegen><p class="pr-auftrag"><span class="pr-nr">4</span><span><b>Ergänzt</b> die Wortgleichung. Zwei Wörter passen nicht.<span class="pr-niveau">●●○ E</span></span></p><div class="rz-gleichung"><div><small>aus dem Dünndarm</small><span class="ub-ziel" data-ok="Zucker" tabindex="0" role="button" aria-label="aus dem Dünndarm"></span></div><span>+</span><div><small>aus der Lunge</small><span class="ub-ziel" data-ok="Sauerstoff" tabindex="0" role="button" aria-label="aus der Lunge"></span></div><span>→</span><div><small>Gas, das wir ausatmen</small><span class="ub-ziel" data-ok="Kohlenstoffdioxid" tabindex="0" role="button" aria-label="Gas, das wir ausatmen"></span></div><span>+</span><div><small>Flüssigkeit</small><span class="ub-ziel" data-ok="Wasser" tabindex="0" role="button" aria-label="Flüssigkeit"></span></div></div><p class="rz-frei-energie">Dabei wird <span class="ub-ziel" data-ok="Energie" tabindex="0" role="button" aria-label="Dabei wird frei"></span> frei. Ein großer Teil davon ist Wärme.</p><div class="ub-vorrat"><button type="button" class="ub-karte" data-w="Wasser">Wasser</button><button type="button" class="ub-karte" data-w="Speichel">Speichel</button><button type="button" class="ub-karte" data-w="Sauerstoff">Sauerstoff</button><button type="button" class="ub-karte" data-w="Energie">Energie</button><button type="button" class="ub-karte" data-w="Zucker">Zucker</button><button type="button" class="ub-karte" data-w="Magensaft">Magensaft</button><button type="button" class="ub-karte" data-w="Kohlenstoffdioxid">Kohlenstoffdioxid</button></div><div class="ub-knoepfe"><button type="button" class="knopf voll ub-pruefen">Prüfen</button><button type="button" class="knopf ub-neu">Neu</button><button type="button" class="knopf ub-loesen">Lösung</button><span class="ub-stand" role="status"></span></div></div></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Transfer"><p class="pr-phase"><span>Transfer</span><button type="button" class="pr-zeit" data-min="5" aria-label="5 Minuten. Antippen startet die Uhr.">5 Min.</button><span class="pr-form">zu zweit</span></p><h2>Warum zittern wir?</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 380px"><div><p class="pr-impuls" style="margin:0 0 20px;font-size:29px">Um 8:00 Uhr zittert Mika. Beim Zittern bewegen sich viele Muskeln sehr schnell.</p><p class="pr-auftrag"><span class="pr-nr">5</span><span><b>Erkläre</b>, warum Zittern gegen Kälte hilft.<span class="pr-niveau">●●○ F</span></span></p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Unsere Erklärung" data-platzhalter="Beim Zittern arbeiten die … Darum läuft mehr …" style="min-height:90px"></div><div style="height:12px"></div><p class="pr-auftrag"><span class="pr-nr">+</span><span>Fertig? <b>Vergleiche</b> die Zellatmung mit einer brennenden Kerze.<span class="pr-niveau">●●● F–G</span></span></p><details class="pr-loesung ub-kurz"><summary>Abgleich</summary><p>Gleich: Beide brauchen Sauerstoff. Es entstehen Kohlenstoffdioxid, Wasser und Wärme. Verschieden: Die Kerze hat eine Flamme und verbrennt Wachs. In der Zelle gibt es keine Flamme, der Zucker wird in kleinen Schritten abgebaut.</p></details></div><div><p class="pr-hilfe" style="margin-top:0"><b>Wortspeicher:</b><br><span class="mi-wort">die Muskeln</span> · <span class="mi-wort">die Zellatmung</span> · <span class="mi-wort">der Zucker</span> · <span class="mi-wort">der Sauerstoff</span> · <span class="mi-wort">die Wärme</span></p></div></div></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Reflexion"><p class="pr-phase"><span>Reflexion</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">allein</span></p><h2>Eine Nachricht an Mika</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><p class="pr-auftrag"><span class="pr-nr">→</span><span>Mika schreibt dir: „Warum war es plötzlich warm? Die Heizung war doch kaputt!“ <b>Erkläre</b> es Mika in höchstens 20 Wörtern.<span class="pr-niveau">●●○ F</span></span></p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Deine Nachricht" data-platzhalter="Hey Mika, das lag an …" style="min-height:170px"></div></section>
+</div>
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../assets/garden/praes.js" defer></script>
+<script type="application/json" id="lp-spiel-daten">
+{
+ "titel": "Die Zellatmung",
+ "geprueft": false,
+ "paare": [
+  [
+   "Zellatmung",
+   "Zucker und Sauerstoff reagieren in der Zelle, Energie wird frei.",
+   "Zell-at-mung"
+  ],
+  [
+   "Mitochondrien",
+   "Winzige Kraftwerke in der Zelle",
+   "Mi-to-chon-dri-en"
+  ],
+  [
+   "Zucker",
+   "Nährstoff, der aus der Stärke im Brot entsteht",
+   "Zu-cker"
+  ],
+  [
+   "Sauerstoff",
+   "Gas, das aus der Lunge in das Blut kommt",
+   "Sau-er-stoff"
+  ],
+  [
+   "Kohlenstoffdioxid",
+   "Gas, das bei der Zellatmung entsteht",
+   "Koh-len-stoff-di-oxid"
+  ],
+  [
+   "Wärme",
+   "Ein großer Teil der Energie wird dazu.",
+   "Wär-me"
+  ]
+ ]
+}
+</script>
+<script src="../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../assets/garden/praes-extra.js" defer></script>
+<script src="../../../../../assets/garden/praes-ueben.js" defer></script>
+</body>
+</html>

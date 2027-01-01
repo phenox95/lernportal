@@ -10,7 +10,8 @@
 // Auf Wunsch merkt sich das Gerät das Passwort (localStorage), damit es am iPad nicht jedes Mal nötig ist.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { webcrypto as c } from "node:crypto";
-import { dirname } from "node:path";
+import { dirname, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const [, , quelle, ziel] = process.argv;
 const pw = process.env.LP_PASSWORT;
@@ -25,6 +26,9 @@ const key = await c.subtle.deriveKey({ name: "PBKDF2", salt, iterations: RUNDEN,
 const enc = await c.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(readFileSync(quelle, "utf8")));
 const daten = JSON.stringify({ s: b64(salt), i: b64(iv), r: RUNDEN, d: b64(new Uint8Array(enc)) });
 
+// Weg von der Zieldatei zur Wurzel des Repositorys: Die Hülle und die entschlüsselte Seite laden dort Garden-CSS und Skript.
+const wurzel = "../".repeat(relative(resolve(dirname(fileURLToPath(import.meta.url)), ".."), resolve(dirname(ziel))).split(/[\\/]/).filter(Boolean).length);
+
 const huelle = `<!doctype html>
 <html lang="de">
 <head>
@@ -32,20 +36,15 @@ const huelle = `<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>Lehrkraft</title>
-<style>
-:root{--bg:#f6f5f1;--c:#fff;--ink:#1b1b1b;--m:#555;--line:#d6d3ca;--g:#1f6b4a;--bad:#9b2c1d}
-@media(prefers-color-scheme:dark){:root{--bg:#16181a;--c:#202325;--ink:#eee;--m:#aaa;--line:#3a3d40;--g:#6fcf9f;--bad:#f08a7a}}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:18px/1.45 system-ui,sans-serif;padding:16px}
-form{background:var(--c);border:2px solid var(--line);border-radius:14px;padding:20px;max-width:380px;width:100%}
-h1{font-size:22px;margin:0 0 6px}p{color:var(--m);margin:0 0 14px}label{display:block;margin:0 0 6px}
-input[type=password]{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-.merk{display:flex;gap:8px;align-items:center;margin:12px 0;color:var(--m)}.merk input{width:22px;height:22px}
-button{font:inherit;width:100%;padding:12px;border:2px solid var(--g);border-radius:10px;background:var(--g);color:var(--c);min-height:48px}
-#f{color:var(--bad);min-height:1.5em;margin:10px 0 0}
-</style>
+<link rel="icon" href="${wurzel}assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="${wurzel}assets/garden/garden.css">
+<link rel="stylesheet" href="${wurzel}assets/garden/begleit.css">
+<script src="${wurzel}assets/garden/begleit.js"></script>
 </head>
-<body>
+<body class="lb lb-tor">
+<main>
 <form id="fm">
+<p class="lb-meta">Lernportal</p>
 <h1>Lehrkraft</h1>
 <p>Dieser Bereich ist verschlüsselt. Bitte Passwort eingeben.</p>
 <label for="pw">Passwort</label>
@@ -53,7 +52,9 @@ button{font:inherit;width:100%;padding:12px;border:2px solid var(--g);border-rad
 <label class="merk"><input id="mk" type="checkbox"> Auf diesem Gerät merken</label>
 <button type="submit">Öffnen</button>
 <p id="f" role="alert"></p>
+<p><a href="${wurzel}">Zum Portal</a></p>
 </form>
+</main>
 <script type="application/json" id="daten">${daten}</script>
 <script>
 (function(){
@@ -66,7 +67,7 @@ async function auf(pw){
   return new TextDecoder().decode(t);
 }
 async function los(pw,merken){
-  var f=document.getElementById("f");f.textContent="";
+  var f=document.getElementById("f");f.textContent="Wird geöffnet …";
   if(!(window.crypto&&crypto.subtle)){f.textContent="Dieser Browser kann nicht entschlüsseln. Bitte die Seite über https öffnen.";return}
   try{var h=await auf(pw)}catch(e){f.textContent="Das Passwort stimmt nicht.";try{localStorage.removeItem(K)}catch(x){}return}
   if(merken){try{localStorage.setItem(K,pw)}catch(x){}}

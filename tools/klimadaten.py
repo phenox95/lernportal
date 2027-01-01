@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Echte Daten für die Diagramm-Werkzeuge: python3 klimadaten.py <Zwischenordner>
 
-Schreibt daten/klimastreifen.json, daten/klimaorte.json und daten/laender-co2.json.
+Schreibt daten/klimastreifen.json, werkzeuge/klimadiagramm/orte.js und daten/laender-co2.json.
 Quellen: GHCN-Daily (NOAA, Tageswerte je Station), NASA GISTEMP v4 (über github.com/datasets/global-temp),
 Our World in Data (github.com/owid/co2-data: Global Carbon Budget, Maddison Project Database 2023, Bevölkerung).
 Tagesmittel = (Tageshöchstwert + Tagestiefstwert) / 2. Der Deutsche Wetterdienst mittelt anders, deshalb weichen die Werte etwas ab.
@@ -66,10 +66,15 @@ def schreibe(name, d):
 erde = [[int(z["Year"]), round(float(z["Mean"]), 2)] for z in csv.DictReader(lade("https://raw.githubusercontent.com/datasets/global-temp/master/data/annual.csv", "erde.csv")) if z["Source"] == "GISTEMP" and int(z["Year"]) <= 2025]
 schreibe("klimastreifen.json", {"potsdam": jahresmittel(station("GM000003342")[0]), "erde": erde})
 
-# Name, Station, Breite, Länge, Höhe in m (aus ghcnd-stations.txt)
-ORTE = (("Berlin-Dahlem", "GM000003319", 52.46, 13.30, 51), ("Málaga (Spanien)", "SP000006155", 36.67, -4.49, 7), ("Jakutsk (Russland)", "RSM00024959", 62.02, 129.72, 98),
-        ("Alice Springs (Australien)", "ASN00015590", -23.80, 133.89, 546), ("Darwin (Australien)", "ASN00014015", -12.42, 130.89, 30), ("Hilo (Hawaii)", "USW00021504", 19.72, -155.05, 9))
-schreibe("klimaorte.json", {"zeitraum": f"{VON} bis {BIS}", "orte": [dict(zip(("ort", "t", "n"), (o, *normal(nr))), lage=[b, l, h]) for o, nr, b, l, h in ORTE]})
+# Kürzel, Name, Land, Station, Breite, Länge, Höhe in m (aus ghcnd-stations.txt)
+# Tamanrasset: Reihe endet 2004, je Monat 8 bis 13 gültige Jahre. Cayenne: Temperatur aus 10 bis 12 Jahren.
+ORTE = (("spitzbergen", "Spitzbergen", "Norwegen", "SV000001008", 78.25, 15.47, 28), ("jakutsk", "Jakutsk", "Russland", "RSM00024959", 62.02, 129.72, 98),
+        ("berlin", "Berlin-Dahlem", "Deutschland", "GM000003319", 52.46, 13.30, 51), ("newyork", "New York", "USA", "USW00094728", 40.78, -73.97, 40),
+        ("malaga", "Málaga", "Spanien", "SP000006155", 36.67, -4.49, 7), ("tamanrasset", "Tamanrasset", "Algerien", "AG000060680", 22.80, 5.43, 1362),
+        ("cayenne", "Cayenne", "Französisch-Guayana", "FG000081405", 4.83, -52.37, 9), ("darwin", "Darwin", "Australien", "ASN00014015", -12.42, 130.89, 30),
+        ("alice", "Alice Springs", "Australien", "ASN00015590", -23.80, 133.89, 546), ("perth", "Perth", "Australien", "ASN00009021", -31.93, 115.98, 15))
+zeilen_js = [json.dumps(dict(zip(("id", "ort", "land", "t", "n"), (k, o, land, *normal(nr))), lage=[b, l, h]), ensure_ascii=False, separators=(",", ":")) for k, o, land, nr, b, l, h in ORTE]
+(ZIEL.parent / "werkzeuge/klimadiagramm/orte.js").write_text(f"/* Mittel {VON} bis {BIS} aus GHCN-Daily (NOAA), gerechnet mit tools/klimadaten.py. t in °C, n in mm, lage: Breite, Länge, Höhe in m */\nwindow.KLIMAORTE = [\n  " + ",\n  ".join(zeilen_js) + "\n];\n", encoding="utf-8")
 
 JAHR = "2022"  # letztes Jahr mit Wirtschaftsdaten im Maddison-Datensatz
 EU = "Deutschland:DEU Frankreich:FRA Polen:POL Schweden:SWE Norwegen:NOR Schweiz:CHE Spanien:ESP Italien:ITA Vereinigtes_Königreich:GBR Ukraine:UKR Russland:RUS"

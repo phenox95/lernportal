@@ -14,6 +14,18 @@
    [data-gleich="a"] Eingabefelder mit gleichem Namen zeigen denselben Text (Leitfrage auf zwei Folien)
    [data-haken]      Knöpfe .ub-haken zum Abhaken; data-haken="eins": nur einer ist hervorgehoben
    [data-reiter]     Knöpfe [data-r] schalten die Felder .ub-feld um
+   [data-pyramide]   Bevölkerungspyramide (SVG mit rect[data-m], rect[data-f] aus geografie/klasse-8/migration/quelle/reihe.py). data-reihen: {Name: [{j: Jahr, n: Millionen, m: [21 Werte], f: [21 Werte]}]}, data-skala: Pixel je Prozent, data-mitte.
+                     Regler input[type=range] geht durch die Stände, Knöpfe [data-land] wechseln das Land, .ub-film spielt ab, .py-jahr und .py-mio zeigen die Werte
+   [data-rechner]    Zeilen .re-zeile mit zwei Eingaben (Geburtenrate, Sterberate): rechnet .re-wert und zeichnet .re-balken
+   [data-schieber]   Zwei gleich große Bilder übereinander, .ub-oben liegt auf dem unteren Bild. Der Regler input[type=range] (0 bis 100) zeigt links das obere Bild
+   [data-lupe]       Bilder img übereinander in .ub-lupe, von grob nach fein. data-o="x% y%": dorthin zoomt das Bild. Der Regler zoomt hinein und blendet zum nächsten Bild. data-texte (Liste) schreibt .ub-lupe-text
+   [data-einzeln]    Von mehreren Lösungen (details) ist immer nur eine offen
+   [data-liest-vor]   Knopf liest die Absätze aus .ub-lesetext derselben Folie vor (Sprachausgabe des Geräts, nichts wird gesendet)
+   [data-mikro]      Mikroskop-Trainer: Bilder img[data-o="4|10|40"] im Kreis, Knöpfe button[data-o], Regler input[type=range] stellt scharf. .mk-gv Gesamtvergrößerung, .mk-fd Sichtfeld (Okular 10×, 18 mm), Hinweise in .ub-stand
+   [data-folge]      Schritte .ub-schritt[data-pos] der Reihe nach antippen. Knöpfe .ub-pruefen, .ub-neu, .ub-loesen
+   [data-matrix]     Tabelle mit Knöpfen .ub-mx je Zeile, .ub-summe zählt die Kreuze der Zeile
+   [data-entdecker]  Punkte [data-n][data-t] antippen zeigt Name und Text in .en-name und .en-text, .en-zahl zählt. Mit Knöpfen [data-bild] und Feldern .en-bild[data-welt] zum Umschalten
+   [data-kette]      Menschenkette (SVG aus tools/praes_uebung.py: kette), Knopf .ub-signal winkelt alle Arme gleichzeitig an
    [data-schalter]   Knöpfe [data-k] zeigen Teile mit data-teil=k, .ub-alle schaltet alle; .ub-film spielt das Video im Abschnitt von vorn */
 (function () {
   "use strict";
@@ -227,6 +239,7 @@
   document.addEventListener("keydown", function (e) {
     var d = document.querySelector(".ub-buch[open]"); if (!d) return;
     if (e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); buchZu(d); }
+    else if (e.target && e.target.tagName === "INPUT") return;
     else if (/^(Arrow|Page)/.test(e.key)) d.open = false;
   }, true);
 
@@ -262,6 +275,151 @@
     K.forEach(function (b, k) { b.addEventListener("click", function () { auf(k); }); }); auf(0);
   });
 
+  alle("[data-pyramide]").forEach(function (root) {
+    var R = JSON.parse(root.getAttribute("data-reihen")), mitte = +root.getAttribute("data-mitte"), skala = +root.getAttribute("data-skala"), land, uhr = 0,
+      regler = root.querySelector("input[type=range]"), L = alle("[data-land]", root), M = alle("rect[data-m]", root), F = alle("rect[data-f]", root), jahr = root.querySelector(".py-jahr"), mio = root.querySelector(".py-mio");
+    for (land in R) break;
+    function mal() {
+      var S = R[land], t = regler.value / regler.max * (S.length - 1), i = Math.min(Math.floor(t), S.length - 2), r = t - i, a = S[i], b = S[i + 1], j;
+      function w(x, y) { return x + (y - x) * r; }
+      M.forEach(function (e, k) { var v = w(a.m[k], b.m[k]) * skala; e.setAttribute("width", v.toFixed(1)); e.setAttribute("x", (mitte - v).toFixed(1)); });
+      F.forEach(function (e, k) { e.setAttribute("width", (w(a.f[k], b.f[k]) * skala).toFixed(1)); });
+      if (jahr) { j = Math.round(w(a.j, b.j)); jahr.textContent = j + (j > 2023 ? " (Vorausberechnung)" : ""); }
+      if (mio) mio.textContent = Math.round(w(a.n, b.n)).toString().replace(/(\d)(?=\d{3}$)/, "$1.") + " Mio. Menschen";
+    }
+    function halt() { clearInterval(uhr); uhr = 0; }
+    regler.addEventListener("touchstart", function (e) { e.stopPropagation(); });
+    regler.addEventListener("input", function () { halt(); mal(); });
+    L.forEach(function (b) { b.addEventListener("click", function () { land = b.getAttribute("data-land"); L.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); mal(); }); });
+    knopf(root, ".ub-film", function () {
+      if (uhr) { halt(); return; }
+      if (+regler.value >= +regler.max) regler.value = 0;
+      uhr = setInterval(function () { regler.value = +regler.value + 1; mal(); if (+regler.value >= +regler.max) halt(); }, 6000 / regler.max);
+    });
+    mal();
+  });
+
+  alle("[data-rechner]").forEach(function (root) {
+    function zahl(f) { return f.value.replace(/\s/g, "").replace(",", "."); }
+    alle(".re-zeile", root).forEach(function (z) {
+      var E = alle("input", z), wert = z.querySelector(".re-wert"), bal = z.querySelector(".re-balken i");
+      function rechne() {
+        var a = zahl(E[0]), b = zahl(E[1]), d = a - b, gut = a !== "" && b !== "" && isFinite(d);
+        wert.textContent = gut ? (d > 0 ? "+" : d < 0 ? "−" : "") + Math.abs(d).toFixed(1).replace(".", ",") + " ‰" : "–";
+        bal.style.width = gut ? Math.min(50, Math.abs(d) * 2.2) + "%" : 0;
+        bal.style.left = gut && d < 0 ? 50 - Math.min(50, -d * 2.2) + "%" : "50%";
+        kl(bal, "minus", gut && d < 0);
+      }
+      E.forEach(function (f) { f.addEventListener("input", rechne); });
+    });
+  });
+
+  alle("[data-schieber]").forEach(function (root) {
+    var regler = root.querySelector("input[type=range]"), oben = root.querySelector(".ub-oben"), bild = oben.querySelector("img"), kante = root.querySelector(".ub-kante");
+    function mal() { oben.style.width = kante.style.left = regler.value + "%"; bild.style.width = 10000 / Math.max(1, regler.value) + "%"; oben.style.visibility = +regler.value ? "visible" : "hidden"; }
+    regler.addEventListener("touchstart", function (e) { e.stopPropagation(); });
+    regler.addEventListener("input", mal);
+    mal();
+  });
+
+  alle("[data-lupe]").forEach(function (root) {
+    var B = alle(".ub-lupe img", root), regler = root.querySelector("input[type=range]"), text = root.querySelector(".ub-lupe-text"), T = JSON.parse(root.getAttribute("data-texte") || "[]");
+    B.forEach(function (b) { var o = b.getAttribute("data-o") || "50% 50%"; b.style.webkitTransformOrigin = o; b.style.transformOrigin = o; });
+    function mal() {
+      var t = regler.value / regler.max * (B.length - 1), i = Math.min(Math.floor(t), B.length - 2), f = t - i, da = Math.max(0, Math.min(1, (f - .55) / .35));
+      B.forEach(function (b, k) {
+        b.style.opacity = k === i ? 1 : k === i + 1 ? da : 0;
+        tf(b, "scale(" + (k === i ? 1 + 5 * f * f : k === i + 1 ? .7 + .3 * f : 1) + ")");
+      });
+      if (text) text.textContent = T[Math.round(t)] || "";
+    }
+    regler.addEventListener("touchstart", function (e) { e.stopPropagation(); });
+    regler.addEventListener("input", mal);
+    mal();
+  });
+
+  alle("[data-mikro]").forEach(function (root) {
+    var B = alle("img[data-o]", root), K = alle("button[data-o]", root), regler = root.querySelector("input[type=range]"), gv = root.querySelector(".mk-gv"), fd = root.querySelector(".mk-fd"), obj = "4", ziel = 0, scharf = {};
+    function abstand() {
+      var d = Math.abs(+regler.value - ziel), w = d <= 4 ? "none" : "blur(" + Math.min(16, d / 4).toFixed(1) + "px)";
+      B.forEach(function (b) { b.style.webkitFilter = w; b.style.filter = w; }); return d;
+    }
+    function melde() {
+      if (abstand() <= 4) { scharf[obj] = true; stand(root, "Das Bild ist scharf.", true); }
+      else { stand(root, "Drehe am Feintrieb, bis das Bild scharf ist.", true); root.querySelector(".ub-stand").className = "ub-stand"; }
+    }
+    function waehle(o) {
+      var zuFrueh = o === "40" && !scharf["4"], mm = 18 / +o;
+      obj = o; ziel = 30 + Math.round(Math.random() * 50); if (Math.abs(+regler.value - ziel) < 12) ziel = ziel > 55 ? ziel - 25 : ziel + 25;
+      K.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-o") === o ? "true" : "false"); });
+      B.forEach(function (b) { kl(b, "an", b.getAttribute("data-o") === o); });
+      gv.textContent = (+o * 10) + "-fach"; fd.textContent = mm.toFixed(mm >= 1 ? 1 : 2).replace(".", ",") + " mm";
+      if (zuFrueh) { abstand(); stand(root, "Tipp: Beginne immer mit dem kleinsten Objektiv (4×). Suche dort das Objekt und stelle scharf.", false); } else melde();
+    }
+    K.forEach(function (b) { b.addEventListener("click", function () { waehle(b.getAttribute("data-o")); }); });
+    regler.addEventListener("touchstart", function (e) { e.stopPropagation(); });
+    regler.addEventListener("input", melde);
+    waehle("4");
+  });
+
+  alle("[data-folge]").forEach(function (root) {
+    var S = alle(".ub-schritt", root), folge = [];
+    function mal() { S.forEach(function (b) { var n = folge.indexOf(b); b.querySelector(".ub-platz").textContent = n < 0 ? "" : n + 1; b.setAttribute("aria-pressed", n < 0 ? "false" : "true"); kl(b, "richtig", false); kl(b, "falsch", false); }); stand(root, ""); }
+    S.forEach(function (b) { b.addEventListener("click", function () { var n = folge.indexOf(b); if (n < 0) folge.push(b); else folge.splice(n, 1); mal(); }); });
+    knopf(root, ".ub-neu", function () { folge = []; mal(); });
+    knopf(root, ".ub-loesen", function () { folge = S.slice().sort(function (a, b) { return a.getAttribute("data-pos") - b.getAttribute("data-pos"); }); mal(); });
+    knopf(root, ".ub-pruefen", function () {
+      if (folge.length < S.length) { stand(root, "Tippe zuerst alle " + S.length + " an.", false); return; }
+      var gut = 0; folge.forEach(function (b, i) { var ok = +b.getAttribute("data-pos") === i + 1; if (ok) gut++; kl(b, "richtig", ok); kl(b, "falsch", !ok); });
+      stand(root, gut === S.length ? "Alles richtig." : gut + " von " + S.length + " stehen richtig. Tippe eine falsche Zahl an, um sie zu löschen.", gut === S.length);
+    });
+    mal();
+  });
+
+  alle("[data-matrix]").forEach(function (root) {
+    alle("tbody tr", root).forEach(function (z) {
+      var K = alle(".ub-mx", z), summe = z.querySelector(".ub-summe");
+      function mal() { summe.textContent = K.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; }).length; }
+      K.forEach(function (b) { b.addEventListener("click", function () { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); mal(); }); });
+      root.addEventListener("ub-neu", function () { K.forEach(function (b) { b.setAttribute("aria-pressed", "false"); }); mal(); });
+      mal();
+    });
+    knopf(root, ".ub-neu", function () { var e = document.createEvent("Event"); e.initEvent("ub-neu", false, false); root.dispatchEvent(e); });
+  });
+
+  alle("[data-entdecker]").forEach(function (root) {
+    var name = root.querySelector(".en-name"), text = root.querySelector(".en-text"), zahl = root.querySelector(".en-zahl"), F = alle(".en-bild", root), K = alle("[data-bild]", root), auftakt = [name.textContent, text.textContent];
+    function zeige(f) {
+      F.forEach(function (x) { kl(x, "an", x === f); }); K.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-bild") === f.getAttribute("data-welt") ? "true" : "false"); });
+      name.textContent = auftakt[0]; text.textContent = auftakt[1]; alle("[data-n]", f).forEach(function (p) { kl(p, "an", false); }); zaehle(f);
+    }
+    function zaehle(f) { var P = alle("[data-n]", f); zahl.textContent = P.filter(function (p) { return p.classList.contains("gesehen"); }).length + " von " + P.length + " entdeckt"; }
+    F.forEach(function (f) {
+      var P = alle("[data-n]", f);
+      function tipp(p) { P.forEach(function (x) { kl(x, "an", x === p); }); kl(p, "gesehen", true); name.textContent = p.getAttribute("data-n"); text.textContent = p.getAttribute("data-t"); zaehle(f); }
+      P.forEach(function (p) { p.addEventListener("click", function () { tipp(p); }); p.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); tipp(p); } }); });
+    });
+    K.forEach(function (b) { b.addEventListener("click", function () { F.forEach(function (f) { if (f.getAttribute("data-welt") === b.getAttribute("data-bild")) zeige(f); }); }); });
+    zeige(F[0]);
+  });
+
+  alle("[data-kette]").forEach(function (root) {
+    var P = alle(".ke-person", root), knopfS = root.querySelector(".ub-signal"), mass = root.querySelector(".ke-mass"), t = 0, ziel = 0, laeuft = false, MITTE = 600;
+    function mal() {
+      var halb = 26 + 104 - 46 * t, n = P.length, x0;
+      P.forEach(function (p, i) {
+        var x = MITTE + (i - (n - 1) / 2) * 2 * halb, hx = halb, hy = 26 * (1 - t) - 6 * t, a = 54, dx = hx - 26, dy = hy, d = Math.sqrt(dx * dx + dy * dy), h = Math.sqrt(Math.max(0, a * a - d * d / 4)), ex = 26 + dx / 2 - dy / d * h, ey = dy / 2 + dx / d * h, w = "M26 0L" + ex.toFixed(1) + " " + ey.toFixed(1) + "L" + hx.toFixed(1) + " " + hy.toFixed(1);
+        p.setAttribute("transform", "translate(" + x.toFixed(1) + " 170)");
+        alle("path.ke-arm", p).forEach(function (q) { q.setAttribute("d", w); }); alle("circle.ke-hand", p).forEach(function (q) { q.setAttribute("cx", hx.toFixed(1)); q.setAttribute("cy", hy.toFixed(1)); });
+        if (!i) x0 = x - halb;
+      });
+      mass.setAttribute("d", "M" + x0.toFixed(1) + " 440H" + (2 * MITTE - x0).toFixed(1) + "M" + x0.toFixed(1) + " 424v32M" + (2 * MITTE - x0).toFixed(1) + " 424v32");
+    }
+    function los() { t += (ziel - t) * .12; if (Math.abs(ziel - t) < .004) { t = ziel; laeuft = false; } mal(); if (laeuft) requestAnimationFrame(los); }
+    knopfS.addEventListener("click", function () { ziel = ziel ? 0 : 1; knopfS.textContent = ziel ? "Arme wieder strecken" : "Signal: Arme anwinkeln!"; if (!laeuft) { laeuft = true; requestAnimationFrame(los); } });
+    mal();
+  });
+
   alle("[data-schalter]").forEach(function (root) {
     var K = alle("[data-k]", root), v = root.querySelector("video");
     function setze(b, an) { b.setAttribute("aria-pressed", an ? "true" : "false"); alle('[data-teil="' + b.getAttribute("data-k") + '"]', root).forEach(function (t) { kl(t, "an", an); }); }
@@ -276,5 +434,21 @@
     if (!box) return;
     knopf(box, ".ub-sb-pruefen", function () { var r = s.check(); stand(box.querySelector(".ub-sb"), r.ok === r.total ? "Alles richtig." : r.ok + " von " + r.total + " richtig. Prüfe die gestrichelten Symbole.", r.ok === r.total); });
     knopf(box, ".ub-sb-neu", function () { s.reset(); stand(box.querySelector(".ub-sb"), ""); });
+  });
+
+  alle("[data-einzeln]").forEach(function (root) {
+    var D = alle("details", root);
+    D.forEach(function (d) { d.addEventListener("toggle", function () { if (d.open) D.forEach(function (x) { if (x !== d) x.open = false; }); }); });
+  });
+
+  alle("[data-liest-vor]").forEach(function (b) {
+    var name = b.textContent, folie = ueber(b, "pr-folie");
+    if (!("speechSynthesis" in window)) { b.hidden = true; return; }
+    b.addEventListener("click", function () {
+      if (speechSynthesis.speaking) { speechSynthesis.cancel(); b.textContent = name; return; }
+      var u = new SpeechSynthesisUtterance(alle(".ub-lesetext p", folie).map(function (p) { return p.textContent; }).join(" "));
+      u.lang = "de-DE"; u.rate = 0.9; u.onend = function () { b.textContent = name; };
+      speechSynthesis.speak(u); b.textContent = "Vorlesen stoppen";
+    });
   });
 })();

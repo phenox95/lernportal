@@ -1,0 +1,269 @@
+/* Seiten „Allein lernen“: ein Lernweg in vier Schritten für zu Hause. Gehört zu allein.js, Aufbau in docs/allein-lernen.md.
+   Regeln für ältere Boards wie in garden.css: kein color-mix(), kein :has(), kein inset, grid-gap statt gap. */
+/* Nur die Schrittleiste bleibt stehen, die Kopfzeile des Portals rollt hier weg */
+.al-seite .kopf { position: static; }
+.al-leiste { position: sticky; top: 0; z-index: 5; background: var(--color-paper); border-bottom: 1px solid var(--color-rule-2); }
+.al-wege { display: -webkit-flex; display: flex; margin: 0; padding: var(--space-xs) 0; list-style: none; counter-reset: weg; }
+.al-wege li { -webkit-flex: 1 1 0; flex: 1 1 0; margin: 0; }
+.al-wege button { width: 100%; min-height: 3rem; padding: var(--space-xs) 2px; border: 0; border-bottom: 4px solid var(--color-rule); background: transparent; color: var(--color-ink-2); font: inherit; cursor: pointer; }
+.al-wege li + li button { margin-left: 0; }
+.al-wege li { padding-right: 6px; }
+.al-wege li:last-child { padding-right: 0; }
+.al-wege button.fertig { border-bottom-color: var(--color-accent); }
+.al-wege button[aria-current="step"] { background: var(--color-paper-3); color: var(--color-ink); font-weight: 700; border-bottom-color: var(--color-ink); }
+.al-haken { color: var(--color-accent); font-weight: 700; }
+
+.js .al-schritt { display: none; }
+.js .al-schritt.an { display: block; }
+.al-schritt { padding: var(--space-lg) 0; }
+[data-allein] > .titel { padding-top: var(--space-md); padding-bottom: 0; margin-top: 0; }
+[data-allein] > .titel .titel-text { margin: 0; padding-bottom: var(--space-md); }
+.al-schritt > h2 { margin: 0 0 var(--space-sm); }
+.al-schritt > h2:focus { outline: none; }
+.al-zwei { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-lg); }
+@media (min-width: 52em) { .al-zwei { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); -webkit-align-items: start; align-items: start; } }
+/* Auftrag steht im HTML zuerst, breit aber rechts neben dem Spiel */
+@media (min-width: 52em) {
+  .al-spiel-links { grid-template-rows: auto 1fr; }
+  .al-spiel-links > .al-auftrag { grid-column: 2; grid-row: 1; }
+  .al-spiel-links > [data-nach-wette] { grid-column: 2; grid-row: 2; margin-top: 0; }
+  .al-spiel-links > .al-spielfeld, .al-spiel-links > [data-schaetzen] { grid-column: 1; grid-row: 1 / span 2; }
+}
+.al-text { max-width: 38em; }
+.al-weiter { margin: var(--space-xl) 0 0; padding-top: var(--space-md); border-top: 1px solid var(--color-rule); }
+.al-weiter .knopf { margin: 0 var(--space-md) var(--space-xs) 0; }
+.al-hinweis { margin: var(--space-md) 0 0; }
+
+/* Aufgaben */
+.al-aufgabe { margin: 0 0 var(--space-xl); max-width: 46em; }
+.al-vorrat, .al-feld { margin-top: var(--space-xs); }
+[data-nach-wette] { margin-top: var(--space-lg); }
+.al-aufgabe:first-of-type { margin-top: var(--space-md); }
+.al-rm { min-height: 1.6em; margin: var(--space-sm) 0; padding-left: var(--space-sm); border-left: 4px solid transparent; }
+.al-rm.gut { border-left-color: var(--color-accent); }
+.al-rm.nochmal { border-left-color: var(--color-reiz); }
+.al-knoepfe .knopf { margin: 0 var(--space-md) var(--space-xs) 0; }
+.al-wahl { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-xs); margin: var(--space-sm) 0; padding: 0; list-style: none; }
+.al-wahl li { margin: 0; }
+/* Kurze Antworten nebeneinander, damit Bild und Knöpfe zusammen auf das iPad passen */
+@media (min-width: 52em) { .al-reihe { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.al-wahl button, .al-karte { display: block; width: 100%; min-height: 3rem; padding: var(--space-sm) var(--space-md); border: 2px solid var(--color-rule-2); border-radius: 2px; background: var(--color-druck-papier); color: var(--color-ink); font: inherit; text-align: left; cursor: pointer; }
+.al-wahl button[aria-pressed="true"] { border-color: var(--color-ink); background: var(--color-paper-3); font-weight: 700; }
+.al-wahl button.gut { border-color: var(--color-accent); background: var(--color-moos); }
+.al-wahl button.nochmal { border-color: var(--color-reiz); border-style: dashed; }
+.al-wahl button[disabled] { color: var(--color-ink); cursor: default; }
+.al-feld { width: 7rem; min-height: 3rem; padding: var(--space-xs) var(--space-sm); border: 2px solid var(--color-ink); border-radius: 2px; background: var(--color-druck-papier); color: var(--color-ink); font: inherit; text-align: right; }
+
+/* Schätzen */
+.al-foto-wahl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.al-foto-wahl button { padding: 0 0 var(--space-sm); text-align: center; }
+.al-foto-wahl img { display: block; width: 100%; height: 30vh; min-height: 9rem; max-height: 17rem; object-fit: cover; margin-bottom: var(--space-sm); }
+.al-foto-wahl b { display: block; }
+.al-hundert { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); grid-gap: 4px; margin: var(--space-sm) 0; }
+.al-hundert i { display: block; height: 2.1rem; border: 2px solid var(--color-rule-2); border-top: 0; border-radius: 0 0 5px 5px; background: transparent; }
+.al-hundert i.voll { border-color: var(--color-accent); background: linear-gradient(to bottom, transparent 18%, var(--color-accent) 18%); }
+.al-hundert i.zuviel { border-color: var(--color-reiz); border-style: dashed; border-top: 0; }
+.al-felder i { height: 1.5rem; border: 2px solid var(--color-rule-2); border-radius: 2px; }
+.al-felder i.voll { background: var(--color-accent); }
+.al-felder i.zuviel { border: 2px dashed var(--color-reiz); }
+.al-schieber { display: block; width: 100%; height: 3rem; margin: 0; accent-color: var(--color-accent); }
+.al-gross { font-size: var(--text-xl, 1.7rem); font-weight: 700; }
+.al-auswahl { min-height: 3rem; max-width: 100%; padding: var(--space-xs); border: 2px solid var(--color-ink); border-radius: 2px; background: var(--color-druck-papier); color: var(--color-ink); font: inherit; }
+.al-karten { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-md); margin: var(--space-sm) 0; }
+.al-karten figure { margin: 0; }
+.al-karten svg { display: block; width: 100%; height: auto; }
+@media (min-width: 40em) { .al-karten { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (max-width: 40em) { .al-hundert { grid-template-columns: repeat(10, minmax(0, 1fr)); } .al-hundert i { height: 1.35rem; } .al-foto-wahl img { height: 9rem; } }
+
+/* Kette legen */
+.al-vorrat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: var(--space-xs); }
+.al-vorrat .al-karte { padding: var(--space-xs) var(--space-sm); }
+.al-karte b { display: block; }
+.al-mini { display: block; width: 100%; height: auto; }
+.al-kette .al-mini { display: inline-block; width: 7rem; vertical-align: middle; }
+.al-karte[hidden] { display: none; }
+.al-kette { margin: var(--space-sm) 0; padding: 0; list-style: none; counter-reset: platz; }
+.al-kette li { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin: 0 0 4px; counter-increment: platz; }
+.al-kette li:before { content: counter(platz); -webkit-flex: none; flex: none; width: 2.2rem; font-weight: 700; }
+.al-kette .al-karte { padding: var(--space-xs) var(--space-sm); min-height: 2.75rem; }
+.al-kette .al-karte b { display: inline; margin-right: .5em; }
+.al-kette .al-karte.nochmal { border-color: var(--color-reiz); border-style: dashed; }
+.al-kette .al-karte.gut { border-color: var(--color-accent); }
+.al-frei { display: block; width: 100%; min-height: 2.75rem; padding: var(--space-xs) var(--space-sm); border: 2px dashed var(--color-rule-2); color: var(--color-muted); }
+@media (min-width: 40em) { .al-vorrat { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Vergleich mit einer Beispielantwort */
+.al-muster { margin: var(--space-md) 0 0; padding: var(--space-md); background: var(--color-paper-2); }
+.al-muster ul { margin: var(--space-sm) 0 0; padding: 0; list-style: none; }
+.al-muster label { display: -webkit-flex; display: flex; -webkit-align-items: flex-start; align-items: flex-start; padding: var(--space-xs) 0; cursor: pointer; }
+.al-muster input { -webkit-flex: none; flex: none; width: 1.4rem; height: 1.4rem; margin-right: var(--space-xs); vertical-align: -.25em; accent-color: var(--color-accent); }
+
+/* Bild antippen */
+.al-tipp { position: relative; margin: 0; }
+.al-tipp > img, .al-tipp > svg { display: block; width: 100%; height: auto; }
+.al-tipp.al-hoch { max-width: 21rem; }
+.al-punkt { position: absolute; width: 2.75rem; height: 2.75rem; margin: -1.375rem 0 0 -1.375rem; padding: 0; border: 3px solid #fff; border-radius: 50%; background: #0b2413; color: #fff; font: inherit; font-weight: 700; line-height: 1; cursor: pointer; -ms-touch-action: manipulation; touch-action: manipulation; }
+.al-punkt.gut { background: var(--color-accent); }
+.al-suche { margin: var(--space-sm) 0 0; padding: 0; list-style: none; }
+.al-suche li { margin: 0; padding: var(--space-xs) 0; border-bottom: 1px solid var(--color-rule); }
+.al-suche li.gut { color: var(--color-muted); }
+.al-suche li.gut b { color: var(--color-accent); }
+@media (min-width: 52em) {
+  .al-aufgabe .al-nebenbild { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-gap: var(--space-lg); -webkit-align-items: start; align-items: start; }
+  .al-aufgabe .al-nebenbild .al-suche { margin-top: 0; }
+}
+
+/* Vorhersagen */
+.al-dinge { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-xs); margin: var(--space-sm) 0; padding: 0; list-style: none; }
+.al-dinge > li { position: relative; margin: 0; padding: 0 0 var(--space-xs) 6.2rem; min-height: 5.6rem; border-bottom: 1px solid var(--color-rule); }
+.al-dinge > li > img, .al-dinge > li > svg { position: absolute; left: 0; top: 0; width: 5.4rem; height: 5.4rem; object-fit: cover; }
+/* al-ganz: breite Bilder ohne Zuschnitt, am Handy über dem Text */
+.al-dinge.al-ganz > li { padding-left: 0; }
+.al-dinge.al-ganz > li > img { position: static; width: 100%; height: auto; margin-bottom: 4px; }
+.al-dinge b { display: block; }
+.al-dinge .al-nach, .al-dinge > li[data-offen] .al-vor { display: none; }
+.al-dinge > li[data-offen] .al-nach { display: block; }
+.al-zweier { display: -webkit-flex; display: flex; margin: 4px 0 0; }
+.al-zweier button { -webkit-flex: 1 1 0; flex: 1 1 0; min-width: 0; min-height: 2.75rem; margin: 0 4px 0 0; padding: 2px 0; border: 2px solid var(--color-rule-2); border-radius: 2px; background: var(--color-druck-papier); color: var(--color-ink); font: inherit; font-size: .94em; cursor: pointer; }
+.al-zweier button[aria-pressed="true"] { border-color: var(--color-ink); background: var(--color-paper-3); font-weight: 700; }
+.al-zweier button.gut { border-color: var(--color-accent); background: var(--color-moos); font-weight: 700; }
+.al-zweier button[disabled] { color: var(--color-ink); cursor: default; }
+.al-zweier button[disabled][aria-pressed="true"]:not(.gut) { font-weight: 400; text-decoration: line-through; }
+.al-warum { display: block; margin: 4px 0 0; font-size: var(--text-sm); }
+@media (min-width: 52em) {
+  .al-dinge { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-gap: var(--space-sm); }
+  .al-dinge.al-vier { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .al-dinge > li { padding: 0; border: 0; }
+  .al-dinge.al-drei { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .al-dinge.al-zweidinge { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .al-dinge.al-lang2 b { min-height: 3em; }
+  .al-dinge > li > img, .al-dinge > li > svg { position: static; width: 100%; height: 8.5rem; margin-bottom: 4px; }
+  .al-dinge.al-flach > li > img { height: 6.5rem; }
+  .al-dinge.al-ganz > li > img { height: auto; }
+  .al-zweier { display: block; }
+  .al-zweier button { display: block; width: 100%; margin: 0 0 4px; }
+}
+
+/* Fehlertext */
+.al-satz { display: block; width: 100%; margin: 0 0 4px; padding: var(--space-xs) var(--space-sm); min-height: 2.75rem; border: 2px solid var(--color-rule-2); border-radius: 2px; background: var(--color-druck-papier); color: var(--color-ink); font: inherit; text-align: left; cursor: pointer; }
+.al-satz.gut { border-color: var(--color-accent); cursor: default; }
+.al-satz ins { display: block; font-weight: 700; text-decoration: none; }
+
+/* Stoppuhr, Enthüllen */
+.al-uhr { display: block; margin: var(--space-xs) 0; font-size: 4rem; line-height: 1.1; font-weight: 700; }
+.al-uhr-bild { display: block; width: 100%; height: 22vh; min-height: 9rem; max-height: 14rem; object-fit: cover; }
+.al-vorhernach { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-gap: var(--space-sm); }
+.al-vorhernach { margin-bottom: var(--space-sm); }
+.al-vorhernach figure { margin: 0; }
+.al-vorhernach img { display: block; width: 100%; height: auto; }
+
+/* Stationen ansehen */
+.al-station { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-md); }
+.al-stationen { margin: 0; padding: 0; list-style: none; }
+.js .al-stationen > li { display: none; }
+.js .al-stationen > li.an { display: block; }
+.al-stationen > li { margin: 0 0 var(--space-lg); }
+.al-stationen figure { margin: 0; }
+.al-s-bild { display: block; width: 100%; height: 22rem; max-height: 46vh; object-fit: cover; background: #fff; }
+.al-stationen h3 { margin: var(--space-sm) 0 0; }
+.al-stationen p { margin: var(--space-xs) 0 0; }
+.al-punkte { display: -webkit-flex; display: flex; margin: 0 0 var(--space-sm); }
+.al-punkte button { -webkit-flex: 1 1 0; flex: 1 1 0; min-width: 0; min-height: 2.75rem; margin-right: 4px; padding: 0; border: 0; border-bottom: 4px solid var(--color-rule-2); background: transparent; color: var(--color-ink); font: inherit; cursor: pointer; }
+.al-punkte button:last-child { margin-right: 0; }
+.al-punkte button.gesehen { border-bottom-color: var(--color-accent); }
+.al-punkte button[aria-current="true"] { background: var(--color-ink); color: var(--color-paper); font-weight: 700; }
+/* Breit: Bild links, Text rechts, damit Bild, Text und Knopf zusammen auf den Bildschirm passen */
+@media (min-width: 52em) {
+  .js .al-stationen > li.an { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-gap: var(--space-lg); }
+  .js .al-stationen > li.an > * { grid-column: 2; -webkit-align-self: start; align-self: start; }
+  .js .al-stationen > li.an > figure { grid-column: 1; grid-row: 1 / span 3; }
+  .al-stationen > li { margin-bottom: var(--space-md); }
+  .al-stationen h3 { margin-top: 0; }
+}
+@media (max-width: 40em) { .al-s-bild { height: 15rem; } .al-wege { font-size: var(--text-sm); } }
+
+/* Selbsttest */
+.al-frage { max-width: 40em; }
+.al-stand { margin: 0 0 var(--space-xs); color: var(--color-muted); }
+.al-listen { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-lg); }
+@media (min-width: 52em) { .al-listen { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.al-listen ul { margin: var(--space-xs) 0 0; padding: 0; list-style: none; }
+.al-listen li { margin: 0; padding: var(--space-xs) 0; border-bottom: 1px solid var(--color-rule); }
+
+/* Schein-Wette */
+.al-spiel { position: relative; }
+.al-spiel svg { display: block; width: 100%; height: auto; max-height: 27rem; background: #6FA6DC; }
+@media (min-width: 52em) { .al-spiel svg { height: 35vh; min-height: 16rem; } }
+.al-spiel-knopf { display: block; width: 100%; min-height: 4.5rem; margin: var(--space-xs) 0 0; border: 0; border-radius: 2px; background: var(--color-accent); color: var(--color-accent-ink); font: inherit; font-weight: 700; font-size: var(--text-lg, 1.35rem); cursor: pointer; -ms-touch-action: manipulation; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.al-spiel-knopf.wartet { background: var(--color-ink); }
+
+/* Messwerte für zu Hause */
+.al-mess { margin: var(--space-xs) 0 var(--space-md); width: 100%; max-width: 34em; border-collapse: collapse; }
+.al-mess th, .al-mess td { padding: var(--space-xs) var(--space-sm) var(--space-xs) 0; border-bottom: 1px solid var(--color-rule); text-align: left; }
+.al-mess .al-feld { width: 5.5rem; }
+.al-mess .al-lang { width: 100%; max-width: 16rem; text-align: left; }
+.al-breit { display: block; width: 100%; max-width: 40em; height: auto; }
+.al-breit-tab { max-width: 46em; }
+.al-breit-tab th, .al-breit-tab td { vertical-align: top; }
+@media (max-width: 40em) { .al-breit-tab { table-layout: fixed; font-size: var(--text-sm); } .al-breit-tab th:first-child { width: 4.8rem; } .al-breit-tab td { overflow-wrap: break-word; } }
+.al-quelle { margin: var(--space-xs) 0 0; font-size: var(--text-sm); color: var(--color-muted); }
+
+/* Startseite: angefangene Lernwege */
+.al-offen { padding-top: var(--space-md); padding-bottom: var(--space-md); }
+.al-offen a { font-weight: 700; }
+.al-feld { margin-right: 0.4em; }
+@media print { .js .al-schritt, .js .al-stationen > li { display: block; } .al-leiste, .al-knoepfe, .al-weiter { display: none; } }
+
+/* „Zu Hause lernen“ (zuhause/) und der Einstieg auf der Startseite */
+.zh-start h2 { margin: 0 0 var(--space-xs); font-size: 1.4rem; }
+.zh-start a, .zh-modus a { display: block; padding: var(--space-sm) var(--space-md); border: 2px solid var(--color-ink); border-radius: 2px; background: var(--color-druck-papier); color: var(--color-ink); text-decoration: none; }
+.zh-start a { margin: 0 0 var(--space-xs); }
+.zh-start b, .zh-modus b { display: block; font-size: 1.15rem; }
+.zh-start a:hover b, .zh-modus a:hover b { text-decoration: underline; }
+@media (min-width: 62em) {
+  .sx-start .sx-hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); grid-gap: var(--space-xl); align-items: end; }
+}
+@media (max-width: 62em) { .zh-start { margin-top: var(--space-md); } }
+@media (max-width: 40em) {
+  .zh-start { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-gap: var(--space-xs); }
+  .zh-start h2 { grid-column: 1 / -1; margin: 0; }
+  .zh-start a { margin: 0; padding: var(--space-xs) var(--space-sm); }
+  .zh-start a span { display: none; }
+}
+.zh-modus { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-gap: var(--space-sm); max-width: 46rem; margin: var(--space-md) 0 var(--space-lg); }
+.zh-modus a[aria-current] { background: var(--color-ink); color: var(--color-paper); }
+.zh-frage { margin: 0 0 var(--space-lg); }
+.zh-frage h2 { margin: 0 0 var(--space-xs); font-size: 1.3rem; }
+.zh-reihe { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; }
+.zh-k { min-height: 3rem; min-width: 3.5rem; margin: 0 var(--space-xs) var(--space-xs) 0; padding: var(--space-xs) var(--space-md); border: 2px solid var(--color-rule-2); border-radius: 2px; background: var(--color-druck-papier); color: var(--color-ink); font: inherit; cursor: pointer; }
+.zh-k[aria-pressed="true"] { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-accent-ink); font-weight: 700; }
+.zh-spalte { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: var(--space-xs); }
+.zh-k.zh-lang { width: 100%; margin: 0; text-align: left; }
+.zh-k.zh-lang:before { content: "+"; display: inline-block; width: 1.4em; font-weight: 700; }
+.zh-k.zh-lang[aria-pressed="true"]:before { content: "✓"; }
+.zh-sicher { margin: var(--space-sm) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--color-rule); }
+.zh-sicher li { margin: 0; padding: var(--space-xs) 0; border-bottom: 1px solid var(--color-rule); }
+.zh-sicher span { display: block; margin-bottom: var(--space-xs); }
+.zh-sicher .zh-k { padding: var(--space-xs) var(--space-sm); margin-bottom: 0; }
+@media (min-width: 52em) {
+  .zh-paar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-gap: var(--space-lg); max-width: 46rem; }
+  .zh-spalte { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .zh-sicher li { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; grid-gap: var(--space-md); align-items: center; }
+  .zh-sicher span { margin: 0; }
+}
+.zh-plan { margin: 0 0 var(--space-lg); padding: var(--space-lg) 0 0; border-top: 2px solid var(--color-ink); }
+.zh-stunde { max-width: 46rem; margin: var(--space-lg) 0 0; }
+.zh-stunde h3 { margin: 0 0 var(--space-xs); }
+.zh-liste { margin: 0; padding: 0; list-style: none; }
+.zh-liste li { margin: 0; border-bottom: 1px solid var(--color-rule); }
+.zh-liste label { display: -webkit-flex; display: flex; -webkit-align-items: flex-start; align-items: flex-start; min-height: 3rem; padding: var(--space-xs) 0; }
+.zh-liste input { -webkit-flex: none; flex: none; width: 1.5rem; height: 1.5rem; margin: .1em var(--space-sm) 0 0; accent-color: var(--color-accent); }
+.zh-liste input:checked + span { color: var(--color-muted); }
+.zh-fuss { margin: 0 0 2.5rem; }
+.al-film { position: relative; max-width: 24rem; background: #000; }
+.al-film img { display: block; width: 100%; height: auto; }
+.al-film img + img { position: absolute; left: 0; top: 0; }
+@media (min-width: 44em) { .al-film { max-width: 36vh; } }
+.al-falten { margin: var(--space-sm) 0; }
+.al-falten svg { display: block; width: 100%; height: auto; background: var(--color-druck-papier); }
+.al-falten output { display: block; font-weight: 700; }

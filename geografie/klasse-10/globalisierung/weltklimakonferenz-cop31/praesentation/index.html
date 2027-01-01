@@ -1,233 +1,102 @@
-<!doctype html>
-<!-- Gestaltung nach dem Skill "unslop" von Damir Sokolovsky (@heydamir), CC BY 4.0, https://github.com/heydamir/unslop -->
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../../../assets/favicon/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../../../../assets/favicon/apple-touch-icon.png">
-<title>Weltklimakonferenz COP31: Entwurf und Interessen</title>
-<meta name="description" content="Geografie Klasse 10, Globalisierung: Zwei Entwürfe der COP31 vergleichen, Interessen von vier Stimmen erschließen und die These beurteilen, ob ein schwacher Beschluss besser ist als keiner.">
-<link rel="stylesheet" href="../../../../../assets/css/material.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation-design.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation.css">
-<script src="../../../../../assets/js/prefs.js"></script>
-<script src="../../../../../assets/js/material.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weltklimakonferenz COP31 (Geo 10)</title>
+<meta name="description" content="Präsentation Geografie Klasse 10: Zwei Entwürfe der COP31 vergleichen, Interessen erklären, eine These beurteilen.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-lernen.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-ueben.css">
+<script src="../../../../../assets/garden/garden.js"></script>
 <style>
-#nav{position:absolute;left:0;bottom:0;height:6px;width:100%;background:rgba(0,0,0,.08);z-index:6}
-#nav i{display:block;height:100%;width:0;background:var(--y);transition:width .25s}
-#notiz{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;padding:14px 28px;font-size:18px;line-height:1.45;max-height:34vh;overflow:auto;display:none;z-index:2000}
-#notiz.an{display:block}
-.mint{background:var(--mint);border-radius:16px}
-.shilfe.sm{font-size:22px;padding:12px 16px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.entwurf{border:2px solid var(--g);border-radius:16px;padding:22px 26px;background:#fff;color:var(--ink)}
-.entwurf h2{margin:0 0 10px;font-size:30px}
-.entwurf .zahl{font-size:76px;font-weight:500;line-height:1.05}
-.entwurf .z2{font-size:28px;margin-top:8px}
-.bar{height:26px;border-radius:8px;background:var(--g);margin-top:8px}
-.bar.k{background:var(--o)}
-.marken{display:flex;gap:8px;margin-top:10px;min-height:34px}
-.marke{background:#fff;color:#B3261E;border:2px solid #B3261E;border-radius:8px;padding:0 10px;font-weight:500;font-size:22px}
-.src{font-size:18px;line-height:1.35;color:var(--grey);margin:8px 0 0 110px}
-.slide.dark .src{color:#E6D3C8}
-.ja-nein{display:grid;gap:10px}
-.zeile{display:grid;grid-template-columns:240px 1fr 54px;gap:12px;align-items:center;font-size:27px}
-.zeile .eb{display:flex;gap:8px;flex-wrap:wrap}
-.zeile button,.wahl{font:inherit;font-weight:500;min-height:48px;padding:0 14px;border-radius:12px;border:2px solid var(--g);background:#fff;color:var(--ink);cursor:pointer;font-size:24px}
-.zeile button[aria-pressed=true]{background:var(--g);color:#fff}
-.zeile .erg{font-size:34px;font-weight:500;text-align:center}
-.btn{font:inherit;font-weight:500;font-size:24px;min-height:56px;padding:0 24px;border-radius:14px;border:0;background:var(--g);color:#fff;cursor:pointer}
-.btn.zweit{background:#fff;color:var(--ink);border:2px solid var(--g)}
-.show-no{display:none}.show-no.show{display:block}
-.schritte .task{font-size:26px;margin:0 0 10px}
-.tab{width:100%;border-collapse:collapse;font-size:24px}
-.tab th,.tab td{border:2px solid var(--g);padding:8px 12px;text-align:left;vertical-align:top}
-.tab th{background:var(--mint)}
-.tab td[contenteditable]{min-height:70px;outline:none}
-.tab td[contenteditable]:focus{background:#fff8dc}
-.linie{display:flex;align-items:center;gap:22px;margin:14px 70px 14px 0}
-.linie .strich{flex:1;border-top:6px solid var(--g);position:relative}
-.linie .strich:before,.linie .strich:after{content:"";position:absolute;top:-14px;width:6px;height:22px;background:var(--g)}
-.linie .strich:before{left:0}.linie .strich:after{right:0}
-.linie b{font-size:32px}
-.these{border:2px solid var(--g);border-radius:18px;padding:18px 26px;background:#fff;font-size:38px;font-weight:500;line-height:1.25;color:var(--ink)}
-.eingabe{border:2px dashed var(--g);border-radius:16px;padding:18px 24px;font-size:26px;line-height:1.6;min-height:300px;background:#fff;color:var(--ink)}
-.merk{font-size:40px;line-height:1.7;background:var(--mint);border-radius:18px;padding:26px 34px}
-.lueck{display:inline-block;min-width:170px;border-bottom:5px solid var(--g);text-align:center;font-weight:500;outline:none}
-.merk.auf .lueck{border-bottom:0;background:#fff;border-radius:8px;padding:0 10px}
-@media print{#nav,#notiz{display:none}}
+.ge-dicht h2 { font-size: 44px; margin: 2px 0 16px; }
+.ge-dicht .pr-auftrag { max-width: none; font-size: 22px; line-height: 1.32; margin-bottom: 10px; }
+.ge-dicht .pr-nr { width: auto; min-width: 32px; padding-right: 8px; font-size: 26px; }
+.ge-dicht .pr-niveau { margin-top: 1px; font-size: 17px; }
+.ge-dicht .pr-hilfe { max-width: none; margin-top: 10px; padding: 10px 16px; font-size: 20px; line-height: 1.35; }
+.ge-dicht .pr-tipp { font-size: 18px; margin-top: 8px; }
+.ge-zwei { display: grid; grid-gap: 32px; -webkit-align-items: start; align-items: start; }
+.ge-text { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.38; }
+.ge-text h3 { margin: 0 0 8px; font-size: 24px; }
+.ge-text p { margin: 0 0 8px; }
+.ge-text p:last-child { margin-bottom: 0; }
+.ge-kette { margin: 0; font-size: 20px; }
+.pr-nachweis.ge-fest { position: static; margin-top: 10px; }
+.pr-folie sup { font-size: .65em; line-height: 0; }
+.pr-dunkel .ge-text { background: rgba(255, 255, 255, .09); color: var(--color-tinte-ink); }
+.pr-dunkel .ge-text b, .pr-dunkel .ge-text h3 { color: var(--color-tinte-kopf); }
+.mi-wort { white-space: nowrap; }
+.mi-satz { margin: 14px 0 6px; font-size: 27px; line-height: 2.25; color: var(--color-ink); }
+.mi-satz .ub-ziel { display: inline-block; min-width: 190px; height: 50px; margin: 0 4px; vertical-align: middle; line-height: 1.3; }
+.mi-satz .ub-ziel .ub-karte { width: 100%; min-height: 46px; padding: 2px 10px; text-align: center; font-weight: 700; }
+html.lp-lesen-schmal .pr-folie .mi-satz .ub-ziel.ub-ziel { min-width: 130px !important; }
+html.lp-lesen-schmal .pr-titelfolie h1 { font-size: 44px !important; }
+.gb-felder { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 16px; }
+.gb-felder h3 { margin: 0 0 6px; font-size: 23px; }
+.gb-felder .ub-ziel { display: block; min-height: 190px; padding: 10px; }
+.gb-felder .ub-ziel .ub-karte { display: block; margin: 0 0 8px; }
+html.lp-lesen-schmal .pr-folie .gb-felder .ub-ziel { min-height: 90px; }
+.gb-foto { margin: 0; }
+.gb-foto img { display: block; width: 100%; height: auto; }
+.gb-wahl { display: grid; grid-gap: 16px; margin: 14px 0; }
+.gb-wahl > div { position: relative; background: var(--color-paper-2); }
+.gb-wahl .ub-zahl { display: block; width: 100%; min-height: 120px; padding: 8px 14px; text-align: center; font-size: 22px; font-weight: 700; line-height: 1.25; }
+.gb-wahl .ub-anz { display: block; min-height: 54px; font: 700 44px/54px Andika, sans-serif; color: #1F6A19; }
+.gb-wahl .ub-anz:empty::before { content: "0"; }
+.gb-wahl .ub-minus { position: absolute; right: 2px; top: 0; }
+.ge-zwei.en-zwei { -webkit-align-items: stretch; align-items: stretch; }
+.en-blatt { padding: 16px 22px 18px; background: rgba(255, 255, 255, .09); }
+.en-blatt h3 { margin: 0; font-size: 23px; color: var(--color-tinte-ink); }
+.en-zahl { margin: 0 0 8px; font: 700 50px/1.2 Andika, sans-serif; color: var(--color-tinte-kopf); }
+.en-blatt svg { display: block; width: 100%; height: auto; }
+.en-stellen { margin: 10px 0 0; font-size: 24px; color: var(--color-tinte-kopf); }
+.en-stellen b { color: var(--color-sonne); }
+.en-blatt [data-teil] { margin: 6px 0 0; font-size: 21px; text-decoration: line-through; color: #ffb4a6; }
+.we-reihe { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-gap: 16px; margin: 10px 0 6px; }
+.we-reihe p { margin: 0 0 6px; font-size: 24px; font-weight: 700; }
+.we-reihe .ub-ziel { display: block; min-height: 66px; padding: 6px; }
+.we-reihe .ub-karte { width: 100%; text-align: center; }
+.we-tab td { height: 74px; }
+.we-tab .pr-tab td:first-child { width: 70px; font-size: 26px; }
+.we-tab td[contenteditable] { background: #fff; border-left: 8px solid var(--color-paper); }
+.we-these { margin: 6px 0 18px; font: 600 42px/1.3 var(--font-display); color: var(--color-ink); }
+.we-linie .ub-linie { height: 120px; margin: 8px 0 14px; }
+.we-linie .ub-linie::before { top: 58px; }
+.we-linie .ub-linie::after { top: 41px; }
+.we-linie .ub-kreuz { top: 40px; }
+.we-linie .ub-enden { font-size: 24px; }
+.we-stand { min-height: 250px; font-size: 24px; line-height: 1.5; }
 </style>
-<style>/* Ich kann (wie stunde.css) */
-.ik-lead{font-size:24px;margin:0 0 12px}.sb{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;background:var(--mint);border-radius:14px;padding:10px 16px;margin-bottom:12px}.sb .t{font-size:24px;line-height:1.3}.sb .st{display:flex;gap:8px}.sb button{font:500 20px Andika,Verdana,sans-serif;min-width:150px;min-height:50px;border:2px solid var(--g);background:#fff;color:var(--dk);border-radius:12px;cursor:pointer;touch-action:manipulation}.sb button.an{background:var(--g);color:#fff}.sb button:nth-child(2).an{background:var(--y);color:var(--ink);border-color:var(--y)}.sb button:nth-child(3).an{background:var(--o,#E67E22);color:var(--ink);border-color:var(--o,#E67E22)}
-.slide>.phase[data-ph]{position:relative;z-index:1}</style>
-<style>/* Phasenschild ohne Platzbedarf */.slide .phase[data-ph]{position:absolute;top:10px;left:64px;margin:0;z-index:2}</style>
 </head>
-<body class="lp-pres" data-root="../../../../../" data-title="Weltklimakonferenz COP31: Entwurf und Interessen" data-subject="Geografie" data-grade="Klasse 10">
-<noscript><p class="lp-noscript"><a href="../../../../../">Zurück zum Portal</a> · Diese Seite benötigt JavaScript für die vollständige Darstellung.</p></noscript>
-<div id="buehne">
-<div id="stage">
-
-<!-- 1 Do Now -->
-<section class="slide" data-min="3">
-  <p class="phase" data-ph="dn">Einstieg · Do Now</p>
-  <h1>Do Now: Welche Ebene passt?</h1><span class="badge">3 Min. · allein</span>
-  <div class="mint pad">
-    <p class="task" style="margin-bottom:12px"><span class="snr">1</span><span><b>Ordne</b> jedes Beispiel einer Ebene der Globalisierung zu. Tippe an.</span><i class="lvl">E</i></p>
-    <div class="ja-nein" id="donow">
-      <div class="zeile" data-ok="Verkehr"><span>Container-Schiff</span><div class="eb"><button type="button">Politik</button><button type="button">Kultur</button><button type="button">Wirtschaft</button><button type="button">Verkehr</button></div><span class="erg" aria-live="polite"></span></div>
-      <div class="zeile" data-ok="Politik"><span>UNO-Konferenz</span><div class="eb"><button type="button">Politik</button><button type="button">Kultur</button><button type="button">Wirtschaft</button><button type="button">Verkehr</button></div><span class="erg" aria-live="polite"></span></div>
-      <div class="zeile" data-ok="Kultur"><span>Karneval</span><div class="eb"><button type="button">Politik</button><button type="button">Kultur</button><button type="button">Wirtschaft</button><button type="button">Verkehr</button></div><span class="erg" aria-live="polite"></span></div>
-      <div class="zeile" data-ok="Wirtschaft"><span>Börse</span><div class="eb"><button type="button">Politik</button><button type="button">Kultur</button><button type="button">Wirtschaft</button><button type="button">Verkehr</button></div><span class="erg" aria-live="polite"></span></div>
-    </div>
-  </div>
-  <p style="margin-top:14px"><button class="btn" id="pruefen" type="button">Prüfen</button> <button class="btn zweit" id="loesung" type="button">Lösung zeigen</button> <span class="shilfe sm" style="display:inline-block;margin-left:10px">Du darfst dir die Aufgabe vorlesen lassen.</span></p>
-  <div class="shilfe sm show-no" id="l1" style="margin-top:10px">Container-Schiff: Verkehr · UNO-Konferenz: Politik · Karneval: Kultur · Börse: Wirtschaft</div>
-</section>
-
-<!-- 2 Impuls -->
-<section class="slide dark" data-film data-folge data-min="5">
-  <p class="phase" data-ph="im">Einstieg · Impuls</p>
-  <h1>COP31 in Antalya: zwei Entwürfe</h1><span class="badge">5 Min. · Plenum, allein</span>
-  <div class="row2">
-    <div class="entwurf"><h2>Entwurf vom Montag, 16.11.</h2><div class="zahl">18 Seiten</div><div class="bar" style="width:100%" role="img" aria-label="Balken: 18 von 18 Seiten"></div><div class="z2">Fossile Brennstoffe: <b>2 Stellen</b></div><div class="marken" aria-hidden="true"><span class="marke">Ausstieg</span><span class="marke">Ausstieg</span></div></div>
-    <div class="entwurf"><h2>Entwurf vom Donnerstag, 19.11.</h2><div class="zahl" style="font-size:60px">halb so lang</div><div class="bar k" style="width:50%" role="img" aria-label="Balken: etwa halb so lang wie der Montags-Entwurf"></div><div class="z2">Fossile Brennstoffe: <b>0 Stellen</b></div></div>
-  </div>
-  <p class="task" style="margin-top:14px;color:#fff;font-size:26px"><span class="snr">1</span><span><b>Vergleiche</b> die Entwürfe. Nenne zwei Unterschiede (Aufgabe 1).</span><i class="lvl">E–F</i></p>
-  <p class="src">Quellen: Reuters, 16.11.2026; ORF.at, 19.11.2026. Beide Texte sind Entwürfe, kein Beschluss.</p>
-</section>
-<section class="slide" data-min="3">
-  <p class="phase" data-ph="im">Einstieg · Fragenentwicklung</p>
-  <h1>Eure Fragen</h1><span class="badge">3 Min. · erst zu zweit, dann Plenum</span>
-<div data-fragenfeld data-impulse="Was fällt euch auf?|Was überrascht euch?|Welche Frage stellt sich euch?"></div>
-</section>
-
-<!-- 3 Erarbeitung -->
-<section class="slide" data-min="12">
-  <p class="phase" data-ph="er">Erarbeitung</p>
-  <h1>M2 auswerten: Wer will was, und warum?</h1><span class="badge">12 Min. · Partner</span>
-  <div class="schritte">
-    <p class="task"><span class="snr">1</span><span><b>Lest</b> M2 zu zweit. Eine Person liest vor, die andere markiert Schlüsselwörter. (3 Min.)</span><i class="lvl">E</i></p>
-    <p class="task"><span class="snr">2</span><span><b>Erkläre</b> mit M2: Was sagt jede Stimme? Welches Interesse steckt dahinter? Aufgabe 2. (6 Min.)</span><i class="lvl">F</i></p>
-    <p class="task"><span class="snr">3</span><span><b>Verknüpfe</b> M1 und M2: Stelle eine begründete Vermutung auf, warum der neue Entwurf kürzer ist. Aufgabe 3. (3 Min.)</span><i class="lvl">F–G</i></p>
-  </div>
-  <div class="shilfe sm"><b>Satzbausteine:</b> Wer … verkauft, will …, weil … · Wer … fordert, will …, weil … · Die Verhandlungsleitung will …, weil …</div>
-</section>
-
-<!-- 4 Sicherung -->
-<section class="slide" data-min="6">
-  <p class="phase" data-ph="si">Sicherung</p>
-  <h1>Wir sammeln die Ergebnisse</h1><span class="badge">6 Min. · Plenum</span>
-  <table class="tab">
-    <tr><th style="width:90px">Wer?</th><th>Was sagt oder fordert sie?</th><th>Welches Interesse steckt dahinter?</th></tr>
-    <tr><td><b>A</b></td><td contenteditable="true" aria-label="A: Was"></td><td contenteditable="true" aria-label="A: Interesse"></td></tr>
-    <tr><td><b>B</b></td><td contenteditable="true" aria-label="B: Was"></td><td contenteditable="true" aria-label="B: Interesse"></td></tr>
-    <tr><td><b>C</b></td><td contenteditable="true" aria-label="C: Was"></td><td contenteditable="true" aria-label="C: Interesse"></td></tr>
-    <tr><td><b>D</b></td><td contenteditable="true" aria-label="D: Was"></td><td contenteditable="true" aria-label="D: Interesse"></td></tr>
-  </table>
-  <p class="shilfe sm" style="margin-top:14px"><b>Aufgabe 3:</b> Welche Vermutungen habt ihr, warum der neue Entwurf kürzer ist?</p>
-</section>
-
-<!-- 5 Urteilen -->
-<section class="slide" data-min="9">
-  <p class="phase" data-ph="er">Transfer · Urteil</p>
-  <h1>Beurteile die These</h1><span class="badge">9 Min. · allein, Plenum</span>
-  <div class="these">„Ein schwacher Beschluss ist besser als gar keiner.“</div>
-  <div class="linie"><b>Ich stimme nicht zu</b><span class="strich"></span><b>Ich stimme zu</b></div>
-  <div class="schritte">
-    <p class="task"><span class="snr">1</span><span><b>Beurteile</b> allein: Kreuze an und nenne ein Argument (Aufgabe 4a). (3 Min.)</span><i class="lvl">G–H</i></p>
-    <p class="task"><span class="snr">2</span><span>Stellt euch auf der Linie auf. Begründet abwechselnd von links und von rechts. (5 Min.)</span><i class="lvl">G–H</i></p>
-    <p class="task"><span class="snr">3</span><span><b>Nenne</b> ein Gegenargument, das du ernst nehmen musst (Aufgabe 4b). (1 Min.)</span><i class="lvl">G–H</i></p>
-  </div>
-  <div class="shilfe sm">Jede begründete Position gilt. Auch Skepsis ist ein Argument.</div>
-</section>
-
-<!-- 6 Merksatz -->
-<section class="slide" data-min="4">
-  <p class="phase" data-ph="si">Sicherung</p>
-  <h1>Merksatz</h1><span class="badge">4 Min. · allein</span>
-  <div class="merk" id="merk">Auf einer Klimakonferenz müssen <span class="lueck" data-w="alle" contenteditable="true">&nbsp;</span> Staaten zustimmen. Deshalb werden Beschlüsse oft <span class="lueck" data-w="schwächer" contenteditable="true">&nbsp;</span>, wenn Interessen sich <span class="lueck" data-w="widersprechen" contenteditable="true">&nbsp;</span>.</div>
-  <p class="shilfe sm" style="margin-top:18px">Schreibe zuerst deine Idee in die Lücken. Dann vergleichen wir.</p>
-  <p><button class="btn" id="mk" type="button">Vorschlag zeigen</button></p>
-</section>
-<section class="slide" data-min="2">
-<p class="phase" data-ph="re">Reflexion · Selbsteinschätzung</p>
-  <h1>Ich kann …</h1><span class="badge">2 Min. · allein</span>
-<div data-selbst><p class="ik-lead">Tippe an, wie sicher du dich fühlst. Das ist nur für dich.</p><div class="sb"><span class="t">Ich kann <b>erklären</b>, welche Interessen hinter den Stimmen in M2 stecken.</span><span class="st"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></span></div><div class="sb"><span class="t">Ich kann <b>erklären</b>, warum Beschlüsse auf Klimakonferenzen oft schwach ausfallen.</span><span class="st"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></span></div><div class="sb"><span class="t">Ich kann die These „Ein schwacher Beschluss ist besser als gar keiner“ <b>beurteilen</b>.</span><span class="st"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></span></div></div>
-</section>
-
-<!-- 7 Stand -->
-<section class="slide" data-min="6">
-  <p class="phase" data-ph="er">Erarbeitung</p>
-  <h1>Wie geht es in Antalya weiter?</h1><span class="badge">6 Min. · Plenum, allein</span>
-  <div class="eingabe" contenteditable="true" role="textbox" aria-label="Stand der COP31">Stand: Fr 20.11.2026, __:__ Uhr (eintragen)<br>Die Konferenz endet laut Plan am 20. November.<br>Letzter geprüfter Stand (19.11.): gekürzter Entwurf mit 9 Seiten, fossile Brennstoffe nicht mehr erwähnt, noch kein Beschluss.<br>Quellen: Reuters, ORF.at, Earth Negotiations Bulletin</div>
-  <p class="task" style="margin-top:16px"><span class="snr">1</span><span><b>Schreibe</b> ins Exit-Ticket: Eine Sache, die mich heute überrascht hat.</span><i class="lvl">E</i></p>
-</section>
-
-<div id="nav"><i></i></div>
-<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
+<body class="pr-body pr-geo" data-speicher="praes-g10-weltklimakonferenz-cop31" data-root="../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Geografie, Klasse 10, Globalisierung</span></p><h1 style="font-size:80px">Welt­klima­konferenz</h1><p class="pr-lead">COP31 in Antalya</p></div><figure class="pr-titel-foto"><img src="../../../../klasse-9/bilder/kemer.webp" width="964" height="580" alt="Küste mit Leuchtturm, Felsen und Meer bei Kemer" loading="lazy" decoding="async"><figcaption>Küste bei Kemer, Region Antalya, Türkei. Foto: Murat Güre, CC BY 2.0, <a href="https://www.flickr.com/photos/gcg72/13700252855" rel="noopener">Flickr</a>, Ausschnitt</figcaption></figure></section>
+<section class="pr-folie ge-dicht" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein</span></p><h2>Welche Ebene passt?</h2><div data-ablegen><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Ordne</b> jedes Beispiel einer Ebene der Globalisierung zu.<span class="pr-niveau">●●○ E</span></span></p><div class="we-reihe"><div><p>Container-Schiff</p><span class="ub-ziel" data-ok="Verkehr" tabindex="0" role="button" aria-label="Ebene für Container-Schiff"></span></div><div><p>UNO-Konferenz</p><span class="ub-ziel" data-ok="Politik" tabindex="0" role="button" aria-label="Ebene für UNO-Konferenz"></span></div><div><p>Karneval</p><span class="ub-ziel" data-ok="Kultur" tabindex="0" role="button" aria-label="Ebene für Karneval"></span></div><div><p>Börse</p><span class="ub-ziel" data-ok="Wirtschaft" tabindex="0" role="button" aria-label="Ebene für Börse"></span></div></div><div class="ub-vorrat"><button type="button" class="ub-karte" data-w="Politik">Politik</button><button type="button" class="ub-karte" data-w="Kultur">Kultur</button><button type="button" class="ub-karte" data-w="Wirtschaft">Wirtschaft</button><button type="button" class="ub-karte" data-w="Verkehr">Verkehr</button></div><div class="ub-knoepfe"><button type="button" class="knopf voll ub-pruefen">Prüfen</button><button type="button" class="knopf ub-neu">Neu</button><button type="button" class="knopf ub-loesen">Lösung</button><span class="ub-stand" role="status"></span></div></div><p class="pr-tipp" style="margin-top:16px">Karte ziehen oder antippen, dann das Feld antippen. Du darfst dir die Aufgabe vorlesen lassen.</p></section>
+<section class="pr-folie pr-dunkel ge-dicht" aria-label="Impuls"><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="5" aria-label="5 Minuten. Antippen startet die Uhr.">5 Min.</button><span class="pr-form">alle, dann allein</span></p><h2>COP31 in Antalya: zwei Entwürfe</h2><div class="ge-zwei en-zwei" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="en-blatt"><h3>Entwurf vom Montag, 16.11.</h3><p class="en-zahl">18 Seiten</p><svg viewBox="0 0 540 172" role="img" aria-label="18 kleine Seiten, auf 2 ein markierter Satz zu den Ausstieg"><rect x="4" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M10 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 18h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 24h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 31h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 37h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 44h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 50h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 56h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 63h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 69h38" stroke="#9AA69D" stroke-width="2.4"/><rect x="64" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M70 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 18h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 24h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 31h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 37h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 44h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 50h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 56h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 63h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 69h41" stroke="#9AA69D" stroke-width="2.4"/><rect x="124" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M130 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 18h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 24h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 31h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 37h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 44h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 50h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 56h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 63h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 69h24" stroke="#9AA69D" stroke-width="2.4"/><rect x="184" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M190 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 18h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 24h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 31h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 37h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 44h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 50h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 56h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 63h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 69h40" stroke="#9AA69D" stroke-width="2.4"/><rect x="244" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M250 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 18h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 24h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 31h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 37h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 44h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 50h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 56h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 63h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 69h38" stroke="#9AA69D" stroke-width="2.4"/><rect x="304" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M310 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 18h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 24h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 31h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 37h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 44h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 50h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 56h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 63h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 69h41" stroke="#9AA69D" stroke-width="2.4"/><rect x="364" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M370 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 18h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 24h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 31h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 37h41" stroke="#D6402B" stroke-width="5.6"/><path d="M370 44h41" stroke="#D6402B" stroke-width="5.6"/><path d="M370 50h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 56h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 63h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 69h24" stroke="#9AA69D" stroke-width="2.4"/><rect x="424" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M430 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 18h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 24h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 31h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 37h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 44h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 50h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 56h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 63h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 69h40" stroke="#9AA69D" stroke-width="2.4"/><rect x="484" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M490 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 18h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 24h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 31h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 37h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 44h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 50h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 56h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 63h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 69h38" stroke="#9AA69D" stroke-width="2.4"/><rect x="4" y="89" width="52" height="76" fill="#FCFBF5"/><path d="M10 98h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 104h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 110h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 117h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 123h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 130h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 136h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 142h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 149h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 155h41" stroke="#9AA69D" stroke-width="2.4"/><rect x="64" y="89" width="52" height="76" fill="#FCFBF5"/><path d="M70 98h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 104h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 110h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 117h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 123h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 130h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 136h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 142h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 149h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 155h24" stroke="#9AA69D" stroke-width="2.4"/><rect x="124" y="89" width="52" height="76" fill="#FCFBF5"/><path d="M130 98h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 104h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 110h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 117h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 123h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 130h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 136h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 142h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 149h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 155h40" stroke="#9AA69D" stroke-width="2.4"/><rect x="184" y="89" width="52" height="76" fill="#FCFBF5"/><path d="M190 98h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 104h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 110h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 117h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 123h41" stroke="#D6402B" stroke-width="5.6"/><path d="M190 130h41" stroke="#D6402B" stroke-width="5.6"/><path d="M190 136h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 142h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 149h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 155h38" stroke="#9AA69D" stroke-width="2.4"/><rect x="244" y="89" width="52" height="76" fill="#FCFBF5"/><path d="M250 98h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 104h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 110h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 117h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 123h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 130h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 136h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 142h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 149h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 155h41" stroke="#9AA69D" stroke-width="2.4"/><rect x="304" y="89" width="52" height="76" fill="#FCFBF5"/><path d="M310 98h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 104h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 110h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 117h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 123h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 130h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 136h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 142h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 149h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 155h24" stroke="#9AA69D" stroke-width="2.4"/><rect x="364" y="89" width="52" height="76" fill="#FCFBF5"/><path d="M370 98h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 104h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 110h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 117h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 123h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 130h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 136h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 142h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 149h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 155h40" stroke="#9AA69D" stroke-width="2.4"/><rect x="424" y="89" width="52" height="76" fill="#FCFBF5"/><path d="M430 98h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 104h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 110h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 117h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 123h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 130h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 136h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 142h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 149h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 155h38" stroke="#9AA69D" stroke-width="2.4"/><rect x="484" y="89" width="52" height="76" fill="#FCFBF5"/><path d="M490 98h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 104h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 110h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 117h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 123h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 130h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 136h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 142h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 149h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 155h41" stroke="#9AA69D" stroke-width="2.4"/></svg><p class="en-stellen">Fossile Brennstoffe: <b>2 Stellen</b> (rot)</p></div><div class="en-blatt"><h3>Entwurf vom Donnerstag, 19.11.</h3><p class="en-zahl">halb so lang</p><svg viewBox="0 0 540 172" role="img" aria-label="9 kleine Seiten, auf keiner ein markierter Satz zu den Ausstieg"><rect x="4" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M10 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 18h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 24h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 31h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 37h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 44h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 50h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 56h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 63h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M10 69h38" stroke="#9AA69D" stroke-width="2.4"/><rect x="64" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M70 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 18h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 24h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 31h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 37h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 44h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 50h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 56h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 63h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M70 69h41" stroke="#9AA69D" stroke-width="2.4"/><rect x="124" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M130 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 18h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 24h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 31h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 37h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 44h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 50h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 56h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 63h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M130 69h24" stroke="#9AA69D" stroke-width="2.4"/><rect x="184" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M190 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 18h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 24h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 31h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 37h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 44h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 50h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 56h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 63h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M190 69h40" stroke="#9AA69D" stroke-width="2.4"/><rect x="244" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M250 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 18h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 24h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 31h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 37h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 44h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 50h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 56h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 63h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M250 69h38" stroke="#9AA69D" stroke-width="2.4"/><rect x="304" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M310 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 18h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 24h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 31h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 37h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 44h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 50h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 56h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 63h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M310 69h41" stroke="#9AA69D" stroke-width="2.4"/><rect x="364" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M370 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 18h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 24h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 31h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 37h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 44h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 50h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 56h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 63h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M370 69h24" stroke="#9AA69D" stroke-width="2.4"/><rect x="424" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M430 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 18h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 24h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 31h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 37h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 44h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 50h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 56h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 63h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M430 69h40" stroke="#9AA69D" stroke-width="2.4"/><rect x="484" y="3" width="52" height="76" fill="#FCFBF5"/><path d="M490 12h26" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 18h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 24h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 31h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 37h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 44h38" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 50h41" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 56h24" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 63h40" stroke="#9AA69D" stroke-width="2.4"/><path d="M490 69h38" stroke="#9AA69D" stroke-width="2.4"/></svg><p class="en-stellen">Fossile Brennstoffe: <b>0 Stellen</b></p></div></div><div style="height:18px"></div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Vergleiche</b> die Entwürfe. Nenne zwei Unterschiede (Aufgabe 1).<span class="pr-niveau">●●○ E–F</span></span></p><p class="pr-tipp">Rot: Hier steht etwas zum Ausstieg aus Kohle, Öl und Gas.</p><p class="pr-nachweis ge-fest">Quellen: Reuters, 16.11.2026; ORF.at, 19.11.2026. Beide Texte sind Entwürfe, kein Beschluss. Blätter: Schema, eigene Zeichnung.</p></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was fällt euch auf?|Was überrascht euch?|Welche Frage stellt sich euch?">Was fällt euch auf?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie" aria-label="M2 auswerten"><p class="pr-phase"><span>Erarbeitung</span><button type="button" class="pr-zeit" data-min="12" aria-label="12 Minuten. Antippen startet die Uhr.">12 Min.</button><span class="pr-form">zu zweit</span></p><h2>Wer will was, und warum?</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Lest</b> M2 zu zweit. Eine Person liest vor, die andere markiert Schlüsselwörter. (3 Min.)<span class="pr-niveau">●●○ E</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Erkläre</b> mit M2: Was sagt jede Stimme? Welches Interesse steckt dahinter? Aufgabe 2. (6 Min.)<span class="pr-niveau">●●● F</span></span></p><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Verknüpfe</b> M1 und M2: Stelle eine begründete Vermutung auf, warum der neue Entwurf kürzer ist. Aufgabe 3. (3 Min.)<span class="pr-niveau">●●● F–G</span></span></p><p class="pr-hilfe" style="font-size:24px"><b>Satzbausteine:</b> Wer … verkauft, will …, weil … · Wer … fordert, will …, weil … · Die Verhandlungsleitung will …, weil …</p></section>
+<section class="pr-folie ge-dicht" aria-label="Ergebnisse"><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="6" aria-label="6 Minuten. Antippen startet die Uhr.">6 Min.</button><span class="pr-form">alle</span></p><h2>Wir sammeln die Ergebnisse</h2><div class="we-tab ub-voll"><table class="pr-tab"><thead><tr><th>Wer?</th><th>Was sagt oder fordert sie?</th><th>Welches Interesse steckt dahinter?</th></tr></thead><tbody><tr><td><b>A</b></td><td contenteditable="true" role="textbox" aria-label="Stimme A: Was sagt oder fordert sie?"></td><td contenteditable="true" role="textbox" aria-label="Stimme A: Interesse"></td></tr><tr><td><b>B</b></td><td contenteditable="true" role="textbox" aria-label="Stimme B: Was sagt oder fordert sie?"></td><td contenteditable="true" role="textbox" aria-label="Stimme B: Interesse"></td></tr><tr><td><b>C</b></td><td contenteditable="true" role="textbox" aria-label="Stimme C: Was sagt oder fordert sie?"></td><td contenteditable="true" role="textbox" aria-label="Stimme C: Interesse"></td></tr><tr><td><b>D</b></td><td contenteditable="true" role="textbox" aria-label="Stimme D: Was sagt oder fordert sie?"></td><td contenteditable="true" role="textbox" aria-label="Stimme D: Interesse"></td></tr></tbody></table></div><p class="pr-hilfe" style="margin-top:20px"><b>Aufgabe 3:</b> Welche Vermutungen habt ihr, warum der neue Entwurf kürzer ist?</p></section>
+<section class="pr-folie ge-dicht" aria-label="These"><p class="pr-phase"><span>Transfer, Urteil</span><button type="button" class="pr-zeit" data-min="9" aria-label="9 Minuten. Antippen startet die Uhr.">9 Min.</button><span class="pr-form">allein, dann alle</span></p><h2>Beurteile die These</h2><p class="we-these">„Ein schwacher Beschluss ist besser als gar keiner.“</p><div class="we-linie" data-linie="these"><p class="ub-enden"><span>Ich stimme nicht zu</span><span>Ich stimme zu</span></p><div class="ub-linie"></div></div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Beurteile</b> allein: Kreuze an und nenne ein Argument (Aufgabe 4a). (3 Min.)<span class="pr-niveau">●●● G–H</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Stellt</b> euch auf der Linie auf. <b>Begründet</b> abwechselnd von links und von rechts. (5 Min.)<span class="pr-niveau">●●● G–H</span></span></p><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Nenne</b> ein Gegenargument, das du ernst nehmen musst (Aufgabe 4b). (1 Min.)<span class="pr-niveau">●●● G–H</span></span></p><p class="pr-tipp">Jede begründete Position gilt. Auch Skepsis ist ein Argument.</p></section>
+<section class="pr-folie ge-dicht" aria-label="Merksatz"><p class="pr-phase"><span>Sicherung, Merksatz</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">allein</span></p><h2>Wir ergänzen den Merksatz</h2><div data-ablegen><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Schreibe</b> zuerst deine Idee ins Heft. <b>Ergänze</b> dann den Merksatz. Zwei Karten passen nicht.<span class="pr-niveau">●●○ E</span></span></p><p class="mi-satz">Auf einer Klimakonferenz müssen <span class="ub-ziel" data-ok="alle" tabindex="0" role="button" aria-label="Lücke 1"></span> Staaten zustimmen. Deshalb werden Beschlüsse oft <span class="ub-ziel" data-ok="schwächer" tabindex="0" role="button" aria-label="Lücke 2"></span>, wenn Interessen sich <span class="ub-ziel" data-ok="widersprechen" tabindex="0" role="button" aria-label="Lücke 3"></span>.</p><div class="ub-vorrat"><button type="button" class="ub-karte" data-w="widersprechen">widersprechen</button><button type="button" class="ub-karte" data-w="die meisten">die meisten</button><button type="button" class="ub-karte" data-w="schwächer">schwächer</button><button type="button" class="ub-karte" data-w="alle">alle</button><button type="button" class="ub-karte" data-w="strenger">strenger</button></div><div class="ub-knoepfe"><button type="button" class="knopf voll ub-pruefen">Prüfen</button><button type="button" class="knopf ub-neu">Neu</button><button type="button" class="knopf ub-loesen">Lösung</button><span class="ub-stand" role="status"></span></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Ich kann"><p class="pr-phase"><span>Reflexion</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">allein</span></p><h2>Was kann ich schon?</h2><p class="pr-tipp" style="margin:0 0 14px">Tippe an, wie sicher du dich fühlst. Das ist nur für dich.</p><div class="pr-selbst"><div class="pr-selbst-zeile"><p>Ich kann <b>erklären</b>, welche Interessen hinter den Stimmen in M2 stecken.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div><div class="pr-selbst-zeile"><p>Ich kann <b>erklären</b>, warum Beschlüsse auf Klimakonferenzen oft schwach ausfallen.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div><div class="pr-selbst-zeile"><p>Ich kann die These „Ein schwacher Beschluss ist besser als gar keiner“ <b>beurteilen</b>.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Stand in Antalya"><p class="pr-phase"><span>Ausblick</span><button type="button" class="pr-zeit" data-min="6" aria-label="6 Minuten. Antippen startet die Uhr.">6 Min.</button><span class="pr-form">alle, dann allein</span></p><h2>Wie geht es in Antalya weiter?</h2><div class="ub-schreib we-stand" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Stand der COP31, zum Ändern antippen"><b>Stand:</b> Fr 20.11.2026, __:__ Uhr (eintragen)<br>Die Konferenz endet laut Plan am 20. November.<br><b>Letzter geprüfter Stand (19.11.):</b> gekürzter Entwurf mit 9 Seiten, fossile Brennstoffe nicht mehr erwähnt, noch kein Beschluss.<br><b>Quellen:</b> Reuters, ORF.at, Earth Negotiations Bulletin</div><p class="pr-tipp" style="margin-bottom:20px">Der Text lässt sich antippen und ändern.</p><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Schreibe</b> ins Exit-Ticket: Eine Sache, die mich heute überrascht hat.<span class="pr-niveau">●●○ E</span></span></p></section>
 </div>
-</div>
-<div id="notiz"></div>
-
-<script>
-(function(){
-  var buehne=document.getElementById('buehne'),stage=document.getElementById('stage'),notiz=document.getElementById('notiz'),balken=document.querySelector('#nav i');
-  var slides=[].slice.call(document.querySelectorAll('.slide')),cur=0;
-  function fit(){var s=Math.min(buehne.clientWidth/1280,buehne.clientHeight/720);stage.style.transform='translate(-50%,-50%) scale('+s+')'}
-  function show(n){
-    cur=Math.max(0,Math.min(slides.length-1,n));
-    slides.forEach(function(s,i){s.classList.toggle('on',i===cur)});
-    balken.style.width=((cur+1)/slides.length*100)+'%';
-    document.getElementById('zur').disabled=cur===0;document.getElementById('vor').disabled=cur===slides.length-1;
-    notiz.textContent=slides[cur].getAttribute('data-notes')||'';
-    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
-  }
-  function tippt(t){return t&&(t.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(t.tagName))}
-  document.addEventListener('keydown',function(e){
-    if(tippt(e.target)||e.ctrlKey||e.metaKey||e.altKey)return;
-    if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&e.target.tagName!=='BUTTON')){e.preventDefault();show(cur+1)}
-    else if(e.key==='ArrowLeft'||e.key==='PageUp'){show(cur-1)}
-    else if(e.key==='n'||e.key==='N'){notiz.classList.toggle('an')}
-    else if(e.key==='f'||e.key==='F'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(x){}}
-  });
-  document.getElementById('vor').onclick=function(){show(cur+1)};
-  document.getElementById('zur').onclick=function(){show(cur-1)};
-  window.addEventListener('resize',fit);fit();
-
-  /* Do Now: Zuordnen */
-  var zeilen=[].slice.call(document.querySelectorAll('#donow .zeile'));
-  zeilen.forEach(function(z){
-    var bs=[].slice.call(z.querySelectorAll('button'));
-    bs.forEach(function(b){b.addEventListener('click',function(){
-      bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-      z.querySelector('.erg').textContent='';
-    })});
-  });
-  document.getElementById('pruefen').onclick=function(){
-    zeilen.forEach(function(z){
-      var b=z.querySelector('button[aria-pressed=true]'),erg=z.querySelector('.erg');
-      if(!b){erg.textContent='';return}
-      var ok=b.textContent===z.getAttribute('data-ok');
-      erg.innerHTML=ok?'<svg viewBox="0 0 24 24" aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.1em;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"><path d="M20 6 9 17l-5-5"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true" style="width:.9em;height:.9em;vertical-align:-.1em;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"><path d="M6 6l12 12M18 6 6 18"/></svg>';erg.style.color=ok?'#1B6E3C':'#B3261E';
-      erg.setAttribute('aria-label',ok?'richtig':'falsch');
-    });
-  };
-  document.getElementById('loesung').onclick=function(){document.getElementById('l1').classList.toggle('show')};
-
-  /* Merksatz: Vorschlag zeigen */
-  document.getElementById('mk').onclick=function(){
-    var m=document.getElementById('merk');m.classList.add('auf');
-    [].slice.call(m.querySelectorAll('.lueck')).forEach(function(l){l.textContent=l.getAttribute('data-w')});
-    this.style.display='none';
-  };
-
-  var h=parseInt((location.hash||'').replace('#',''),10);show(isNaN(h)?0:h-1);
-})();
-</script>
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../assets/garden/praes.js" defer></script>
 <script type="application/json" id="lp-spiel-daten">
 {
  "titel": "Weltklimakonferenz",
@@ -245,9 +114,8 @@
  "spiele": ["memory", "quiz", "zuordnen"]
 }
 </script>
-<script>/* Ich kann: eine Stufe je Zeile, nichts wird gespeichert */
-[].forEach.call(document.querySelectorAll("[data-selbst] .sb"),function(z){[].forEach.call(z.querySelectorAll("button"),function(b){b.addEventListener("click",function(){[].forEach.call(z.querySelectorAll("button"),function(x){x.classList.remove("an");x.setAttribute("aria-pressed","false")});b.classList.add("an");b.setAttribute("aria-pressed","true");b.blur()})})});</script>
-<script src="../../../../../assets/js/impulsfilm.js" defer></script>
-<script src="../../../../../assets/js/praesentation.js" defer></script>
+<script src="../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../assets/garden/praes-extra.js" defer></script>
+<script src="../../../../../assets/garden/praes-ueben.js" defer></script>
 </body>
 </html>

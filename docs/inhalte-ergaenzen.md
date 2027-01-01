@@ -79,7 +79,7 @@ Ein Listeneintrag pro Thema, dahinter eine Materialseite mit allen Dateien: Prä
 | `stufe` | nein | `1`, `2` oder `3`, angezeigt als ●○○ / ●●○ / ●●● (Mindest-/Regel-/Erweiterungsniveau) mit Text für Screenreader. Andere Werte werden ignoriert |
 | `sichtbar` | nein | `false` blendet die Zeile aus |
 
-Gruppen auf der Materialseite: **Zur Stunde** (Präsentation), **Arbeitsblätter**, **Üben** (Übung, Spiel), **Hilfen**, **Weitere Materialien**. Leere Gruppen fehlen. PDFs haben die Aktionen *Ansehen* (neuer Tab) und *Herunterladen*, Anwendungen öffnen im selben Tab. Bei Übung und Spiel steht der Hinweis, dass das Ergebnis nur auf dem Gerät bleibt.
+Auf der Materialseite stehen Präsentationen als große Knöpfe im Kopf, darunter die Gruppen **Arbeitsblätter**, **Üben** (Übung, Spiel), **Hilfen**, **Weitere Materialien**. Leere Gruppen fehlen. PDFs haben die Aktionen *Ansehen* (neuer Tab) und *Herunterladen*, Anwendungen öffnen im selben Tab. Bei Übung und Spiel steht der Hinweis, dass das Ergebnis nur auf dem Gerät bleibt.
 
 **Filter und Suche:** Die Arten eines Eintrags ergeben sich aus `type` und den `art`-Werten in `dateien`. Filter „Arbeitsblatt": mindestens ein Arbeitsblatt in `dateien`. Filter „Interaktiv": auch Einträge mit Übung oder Spiel. Filter „Präsentation": auch Einträge mit einer Präsentation. Die Suche findet zusätzlich `titel` und `art` der Dateien. Die Kartenzeile zeigt eine Inhaltsangabe, z. B. „Präsentation · 2 Arbeitsblätter · Übung · Spiel".
 
@@ -87,7 +87,7 @@ Gruppen auf der Materialseite: **Zur Stunde** (Präsentation), **Arbeitsblätter
 
 ```
 biologie/klasse-9/auge/
-├── index.html            Materialseite (aus vorlage/materialseite/ kopiert)
+├── index.html            Materialseite (schreibt tools/stundenseiten.py)
 ├── praesentation.pdf
 ├── arbeitsblatt-1.pdf    Niveau ●○○
 ├── arbeitsblatt-2.pdf    Niveau ●●○
@@ -97,8 +97,8 @@ biologie/klasse-9/auge/
 
 **Ablauf pro Thema in drei Schritten:**
 
-1. Ordner `vorlage/materialseite/` nach `biologie/klasse-N/thema/` kopieren, PDFs hineinlegen. In der kopierten `index.html` die Pfade um eine Ebene verlängern (aus `../../` wird `../../../`, fünf Stellen) und den Kommentar löschen. Anwendungen bekommen ihre Kopfleiste wie unter „Bestehende Anwendung einhängen".
-2. Eintrag mit `dateien` in `projects.json` ergänzen (`path` muss zum Ordner passen).
+1. Ordner `biologie/klasse-N/thema/` anlegen, PDFs und Präsentation hineinlegen und den Eintrag mit `dateien` in `projects.json` ergänzen (`path` muss zum Ordner passen).
+2. `python3 tools/stundenseiten.py biologie/klasse-N/thema` schreibt die `index.html`. Das Foto im Kopf kommt mit Bildnachweis von der Titelfolie der ersten Präsentation. Ohne Angabe eines Ordners schreibt das Skript alle Stundenseiten neu, zum Beispiel nach einer Änderung am Menü.
 3. Hochladen und kontrollieren. Änderungen können bis etwa 10 Minuten brauchen, bis sie sichtbar sind.
 
 **Wichtig:**
@@ -284,6 +284,12 @@ Die Zeiten der Folien (`data-min`) ergeben je Stunde etwa 90 Minuten. Die Spieli
 
 - **Nachhaltigkeitsziele:** `bne.json` enthält die 17 Ziele (UN-Agenda 2030) mit Kurztitel. Bezug im RLP: übergreifendes Thema „Nachhaltige Entwicklung/Lernen in globalen Zusammenhängen“ (Teil B). Die Zuordnung zu einem Material trägst du selbst über das Feld `bne` ein. Nichts wird automatisch zugeordnet. Kurztitel in `bne.json` vor der Veröffentlichung gegenlesen.
 - **Seite `bne/`:** kurze Erklärung (Ziele, BNE, Warum) oben, darunter die klickbare Grafik der 17 Ziele mit farbiger Zahl je Fach (grün Biologie, rot Geografie), unten „Nach Themenfeld“ (nur Themenfelder mit Material, je Zeile die Ziele als Chips). Die Frage je Ziel steht in `bne.json` (Feld `frage`) und erscheint auf der Zielseite. `bne/?ziel=13` zeigt die Materialien beider Fächer, nach Fach gruppiert. Das Ziel lässt sich auch über die Adresse vorbelegen (`alle/?bne=13`).
+- **Seite eines Themenfelds (`themenfeld/`):** Sie zeigt immer nur einen von drei Bereichen. **Stunden** (Materialseiten, Präsentationen, Arbeitsblätter, nach `reihe` und `folge`), **Üben** (Dateien der Art `Lernweg`, Einträge mit „Lerncheck“ am Anfang des Titels, Lernmodule, Übungen, Suchsel, Begriffe) und **Modelle und Filme**. Die Einordnung geschieht von selbst über `type` und `dateien`. Adressen: `#ueben`, `#ansehen`, `#st-zelle-3`.
+- **Hauptmenü (seit 26.12.2026):** In der Kopfzeile stehen nur Biologie, Geografie, Modelle und Filme, Material und „Mehr“. Die Links im HTML bleiben vollständig, `kurzesMenue()` in `assets/garden/garden.js` verschiebt Nachrichten, Begriffe, Kalender und Nachhaltigkeit unter „Mehr“. Neue Seiten brauchen daher nichts Eigenes.
+- **Neues Modell, neuer Film, neues Werkzeug (seit 26.12.2026):** Eintrag in `modelle.json` (`titel`, `art`, `fach`, `klasse`: „7/8“, „9/10“ oder „7 bis 10“, `pfad`, `worte` für die Suche, `bild`), Vorschaubild 480 x 270 px als WebP nach `assets/garden/bilder/modelle/`, dann `python3 tools/modelle.py`. Damit steht es auf der Seite `modelle/`, in der Suche und mit Bild auf Themen- und Stundenseiten. `werkzeuge/` und `filme/` leiten auf `modelle/` weiter, die einzelnen Seiten darunter bleiben.
+- **Stundenseite (seit 26.12.2026):** `materialseite.js` sortiert `dateien` in bis zu vier Felder: „Ansehen und ausprobieren“ (Pfad beginnt mit `werkzeuge/` oder `filme/`), „Arbeitsblätter“ (alles zum Drucken), „Üben“, „Allein lernen“. Gleicher Titel mit verschiedener `stufe` ergibt eine Zeile mit Knöpfen Basis, Regel, Erweiterung. Passt ein Modell zur Stunde, trage es dort unter `dateien` ein. Verwandtes und Meldungen stehen zugeklappt unter „Passt auch dazu“.
+- **Modell, Film oder Werkzeug einem Themenfeld zuordnen:** in `themenfelder.json` beim Themenfeld im Feld `ansehen` eintragen, z. B. `"ansehen": [{ "pfad": "werkzeuge/herz/", "art": "Modell", "titel": "Das Herz und der Blutkreislauf" }]`. Modelle und Filme aus `dateien` einer Stunde erscheinen auch ohne Eintrag.
+- **Große Schaustücke der Fachseiten** (Zoom, Mitose, Insel, Filme) stehen in `biologie/entdecken/` und `geografie/entdecken/`. Die Fachseite selbst zeigt nur Themenfelder, Suche, Links und Aktuelles.
 - **Themenfelder verbinden:** In `themenfelder.json` kann jedes Themenfeld das optionale Feld `bezuege` tragen, z. B. `"bezuege": [{ "fach": "Geografie", "nr": "3.6", "grund": "Ein Satz" }]`. Es genügt, die Verbindung an einem der beiden Themenfelder einzutragen, sie erscheint an beiden. Verbindungen nur eintragen, wenn sie fachlich gesichert sind.
 - **Darstellung:** Auf jeder Themenfeld-Seite zeigt die **Vernetzungskarte** das Themenfeld links und rechts Äste zu verbundenen Themenfeldern (auch des anderen Fachs) und zu den Nachhaltigkeitszielen seiner Materialien. Darunter sind die Materialien nach **Reihe** (Feld `reihe`) gruppiert, jede Reihe mit den Zielen ihrer Materialien. Die Seite `bne/` zeigt unten „Nach Themenfeld“ mit den Zielen je Themenfeld.
 - **Zuordnungsregel für `bne`:** Ein Ziel nur eintragen, wenn die Aufgabe oder das Urteil der Stunde es selbst behandelt, höchstens drei je Material. Materialien ohne Handlungs- oder Gesellschaftsbezug bekommen kein Ziel.

@@ -319,7 +319,7 @@ html.lp-lesen .lp-pr-minuten::before { content: none; }
 .lp-pr-aquarahmen[data-riff="gemalt"] .fisch .k { stroke: rgba(50, 25, 10, .5); stroke-width: .7; }
 .lp-pr-aquarahmen[data-riff="gemalt"] .fisch .streifen { stroke: #fffaf0; stroke-width: 2.6; opacity: .92; }
 
-/* Märchenriff: handgemalt, warm. Fische mit weichem Rand und kleinem Glanzlicht */
+/* Märchenriff (nur noch Ersatz, falls die Fotos fehlen). Fische mit weichem Rand und kleinem Glanzlicht */
 .lp-pr-aqua .fisch .glanz { display: none; fill: #fff; opacity: .28; }
 .lp-pr-aquarahmen[data-riff="maerchen"] .fisch .glanz { display: block; }
 .lp-pr-aquarahmen[data-riff="maerchen"] .fisch .k { stroke: rgba(20, 50, 60, .55); stroke-width: .8; }
@@ -327,11 +327,14 @@ html.lp-lesen .lp-pr-minuten::before { content: none; }
 .lp-pr-aquarahmen[data-riff="maerchen"] .fisch .band { stroke: #26334a; }
 .lp-pr-aquarahmen[data-riff="maerchen"] .fisch .auge { stroke: rgba(20, 50, 60, .5); stroke-width: .5; }
 
-/* Märchenriff mit Bildern: sanftes Auf und Ab der Tiere */
-.lp-pr-aqua .lp-pr-bob { animation: lp-pr-bob 3s ease-in-out infinite alternate; }
-@keyframes lp-pr-bob { from { transform: translateY(-2px); } to { transform: translateY(2px); } }
-.lp-pr-panel[data-stufe="1"] .lp-pr-aqua .lp-pr-bob { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .lp-pr-aqua .lp-pr-bob { animation: none; } }
+/* Echtes Riff: Fische aus Fotos auf einer Zeichenfläche (canvas) */
+.lp-pr-becken { display: none; }
+.lp-pr-aquarahmen[data-riff="echt"] .lp-pr-becken { display: block; }
+.lp-pr-aquarahmen[data-riff="echt"] { background: #0a6fb8; }
+.lp-pr-aquarahmen[data-riff="echt"] .blase { display: none; }
+.lp-pr-panel:not([data-ansicht="aqua"]) .lp-pr-fotos { display: none; }
+.lp-pr-fotos ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.45; }
+.lp-pr-fotos a { color: inherit; }
 .lp-pr-aquarahmen[data-riff="maerchen"] .blase { display: none; }
 
 /* ---------- Mini-Timer (schwebt über der Folie, solange der Timer läuft und das Fenster zu ist) ---------- */
@@ -385,7 +388,7 @@ html.lp-lesen .lp-pr-stunden-lesen a { border: 2px solid var(--lp-linie, #e1e2dc
 .lp-pr-notizfeld { width: 100%; min-height: 9em; font: 17px/1.4 var(--font-body); border: 2px solid var(--lp-pr-ink); border-radius: 0; padding: 8px 10px; resize: vertical; box-sizing: border-box; }
 .lp-pr-rahmen { display: flex; flex-direction: column; height: 640px; }
 .lp-pr-rahmen .lp-pr-inhalt { flex: 1; min-height: 0; padding: 0; display: flex; }
-.lp-pr-iframe { flex: 1; width: 100%; height: 100%; border: 0; background: #fff; border-radius: 0 0 11px 11px; }
+.lp-pr-iframe { flex: 1; width: 100%; height: 100%; border: 0; background: #F3F5E9; }
 @media print { .lp-pr-mini, .lp-pr-blende { display: none !important; } }
 html.lp-lesen .lp-pr-mini, html.lp-lesen .lp-pr-blende { display: none !important; }
 
@@ -516,6 +519,8 @@ html.lp-lesen #pr-stage { position: static; transform: none !important; width: v
 html.lp-lesen .pr-folie { position: relative; visibility: visible; opacity: 1; margin: 0 0 24px; box-shadow: 0 0 0 1px var(--color-rule); }
 html.lp-lesen .pr-folie:not(.pr-titelfolie):not(.pr-dunkel) { background: var(--color-paper); }
 html.lp-lesen .pr-folie .pr-s, html.lp-lesen .pr-schritt { opacity: 1 !important; visibility: visible !important; }
+/* Lesefassung am Handy: Aufbau-Schritte ganz zeigen, Frage und Antwort untereinander */
+html.lp-lesen .pr-folie:not([data-einfach]) .pr-schritt, html.lp-lesen .pr-schritt .pr-frage, html.lp-lesen .pr-schritt .pr-antwort { display: block; }
 html.lp-lesen-breit .pr-folie { height: 720px; }
 html.lp-lesen-schmal .pr-folie { width: auto; height: auto; min-height: 0; padding: 28px 22px 32px; overflow-wrap: break-word; }
 html.lp-lesen-schmal .pr-folie h1, html.lp-lesen-schmal .pr-folie h2 { -webkit-hyphens: auto; hyphens: auto; }

@@ -73,7 +73,7 @@ Stand: 18.11.2026. Diese Datei fasst zusammen, wie das Portal aufgebaut ist und 
 
 ## 6. Präsentationen (eine gemeinsame Datei für alle)
 
-- Bühne `#stage` 1280 × 720, Folien `.slide`. Werkzeuge aus **einer** Datei (`praesentation.js`), eine Änderung gilt für alle Präsentationen. Startpunkt: `vorlage/praesentation/index.html`.
+- Bühne `#stage` 1280 × 720, Folien `.slide`. Werkzeuge aus **einer** Datei (`praesentation.js`), eine Änderung gilt für alle Präsentationen. Das ist die ältere Technik. Neue Präsentationen: `vorlage/quelle/praesentation.py` kopieren (Garden-Stil, `docs/praesentationen.md`).
 - Dock am rechten Rand: Portal, Vollbild (F), QR-Code (Q), Stift (P), Timer (T), Lärmampel (L), **Weitere Werkzeuge (W)**, Leseansicht.
 - **Weitere Werkzeuge:** Blende (B, Milchglas, an allen Kanten ziehbar, verschwindet beim Folienwechsel), Wer ist dran? (Z, Nummern 1 bis N), Gruppen losen (G, Fenster mit drei Reitern), Stoppuhr (S), Notizzettel. Dazu der **Mini-Timer** (schwebt über der Folie, solange der Timer läuft und sein Fenster zu ist).
 - Minutenangaben auf Folien (`.badge`, `.meta span`, `[data-minuten]`, Text beginnt mit „N Min.“) sind antippbar und starten den Timer. In der Leseansicht sind die Werkzeuge bewusst aus.

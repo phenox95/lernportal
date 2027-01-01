@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Süße Rechnung (Bio 7)</title>
+<meta name="description" content="Präsentation Biologie Klasse 7: Ist eine Steuer auf süße Getränke eine gute Idee? Mit Positionslinie und Fishbowl.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-lernen.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-ueben.css">
+<script src="../../../../../assets/garden/garden.js"></script>
+<style>
+.ge-dicht h2 { font-size: 44px; margin: 2px 0 16px; }
+.ge-dicht .pr-auftrag { max-width: none; font-size: 22px; line-height: 1.32; margin-bottom: 10px; }
+.ge-dicht .pr-nr { width: auto; min-width: 32px; padding-right: 8px; font-size: 26px; }
+.ge-dicht .pr-niveau { margin-top: 1px; font-size: 17px; }
+.ge-dicht .pr-hilfe { max-width: none; margin-top: 10px; padding: 10px 16px; font-size: 20px; line-height: 1.35; }
+.ge-dicht .pr-tipp { font-size: 18px; margin-top: 8px; }
+.ge-zwei { display: grid; grid-gap: 32px; -webkit-align-items: start; align-items: start; }
+.ge-text { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.38; }
+.ge-text h3 { margin: 0 0 8px; font-size: 24px; }
+.ge-text p { margin: 0 0 8px; }
+.ge-text p:last-child { margin-bottom: 0; }
+.ge-kette { margin: 0; font-size: 20px; }
+.pr-nachweis.ge-fest { position: static; margin-top: 10px; }
+.pr-folie sup { font-size: .65em; line-height: 0; }
+.pr-dunkel .ge-text { background: rgba(255, 255, 255, .09); color: var(--color-tinte-ink); }
+.pr-dunkel .ge-text b, .pr-dunkel .ge-text h3 { color: var(--color-tinte-kopf); }
+.mi-wort { white-space: nowrap; }
+.mi-satz { margin: 14px 0 6px; font-size: 27px; line-height: 2.25; color: var(--color-ink); }
+.mi-satz .ub-ziel { display: inline-block; min-width: 190px; height: 50px; margin: 0 4px; vertical-align: middle; line-height: 1.3; }
+.mi-satz .ub-ziel .ub-karte { width: 100%; min-height: 46px; padding: 2px 10px; text-align: center; font-weight: 700; }
+html.lp-lesen-schmal .pr-folie .mi-satz .ub-ziel.ub-ziel { min-width: 130px !important; }
+html.lp-lesen-schmal .pr-titelfolie h1 { font-size: 44px !important; }
+.sw-magen { display: block; width: 100%; height: auto; }
+
+.sw-weg { display: block; margin: 0 auto; width: auto; max-width: 100%; height: 470px; }
+html.lp-lesen-schmal .pr-folie .sw-weg { width: 100%; height: auto; }
+.pr-titelfolie h1 { font-size: 72px; }
+.sw-rollen { display: grid; grid-gap: 16px; margin: 0 0 18px; padding: 0; list-style: none; }
+.sw-rollen li { padding: 14px 18px; border: 1px solid var(--color-rule); font-size: 23px; line-height: 1.35; }
+.sw-rollen b { display: block; margin: 0 0 4px; font-size: 27px; }
+.sw-kreis { display: block; width: auto; max-width: 100%; height: 500px; margin: 0 auto; }
+html.lp-lesen-schmal .pr-folie .sw-kreis { width: 100%; height: auto; }
+.sw-mrt, .sw-flasche { display: block; width: 100%; height: auto; }
+.sw-saetze { margin: 0 0 18px; padding: 0; list-style: none; }
+.sw-saetze li { padding: 12px 0; border-bottom: 1px solid var(--color-rule); font-size: 28px; line-height: 1.35; }
+html.lp-lesen-schmal .pr-folie .sw-rollen { grid-template-columns: 1fr !important; }
+.sw-gross .pr-auftrag { font-size: 27px; margin-bottom: 16px; }
+.sw-gross .pr-hilfe { margin-bottom: 16px; font-size: 22px; line-height: 1.45; }
+.sr-these { margin: 0 0 14px; font-size: 36px; font-weight: 700; line-height: 1.3; }
+.sr-bild { display: block; width: 100%; height: auto; }
+.sr-antworten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 18px; margin: 20px 0; }
+.sr-antworten p { margin: 0; padding: 26px 12px; border: 1px solid var(--color-rule); font-size: 34px; font-weight: 700; text-align: center; }
+.sr-gross { margin: 0 0 14px; font-size: 32px; line-height: 1.4; }
+.sr-tab { width: 100%; margin: 0 0 14px; border-collapse: collapse; font-size: 26px; }
+.sr-tab th, .sr-tab td { padding: 5px 12px; border-bottom: 1px solid var(--color-rule); text-align: left; vertical-align: middle; }
+.sr-tab .ub-ziel { display: inline-block !important; min-width: 130px; min-height: 42px; vertical-align: middle; }
+.sr-liste { margin: 0 0 14px; padding: 0 0 0 32px; font-size: 25px; line-height: 1.4; }
+.sr-liste li { margin: 0 0 7px; }
+.sr-plan { display: block; width: 100%; height: auto; }
+.sr-kette { margin: 6px 0 20px; font-size: 32px; font-weight: 700; line-height: 1.6; }
+html.lp-lesen-schmal .pr-folie .sr-antworten { grid-template-columns: 1fr; }
+html.lp-lesen-schmal .pr-folie .sr-antworten p { padding: 12px; font-size: 24px; }
+html.lp-lesen-schmal .pr-folie .sr-these { font-size: 25px; }
+html.lp-lesen-schmal .pr-folie .sr-tab { font-size: 16px; }
+html.lp-lesen-schmal .pr-folie .sr-tab th, html.lp-lesen-schmal .pr-folie .sr-tab td { padding: 6px 4px; }
+html.lp-lesen-schmal .pr-folie .sr-tab .ub-ziel { min-width: 62px !important; min-height: 40px !important; }
+html.lp-lesen-schmal .pr-folie .sr-tab .ub-karte { padding: 4px 8px; font-size: 16px; }
+html.lp-lesen-schmal .pr-folie .ub-enden { display: flex !important; flex-direction: row !important; justify-content: space-between; font-size: 17px !important; }
+html.lp-lesen-schmal .pr-folie .sr-kette { font-size: 24px; }
+</style>
+</head>
+<body class="pr-body pr-bio" data-speicher="praes-b7-sw-suesse-rechnung" data-root="../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Biologie, Klasse 7, Stoffwechsel</span></p><h1>Süße Rechnung</h1><p class="pr-lead">Stoffwechsel, Stunde 9</p></div><figure class="pr-titel-foto"><img src="../../bilder/zuckerwuerfel.webp" width="1090" height="890" alt="Viele weiße Stücke Würfelzucker auf schwarzem Grund." loading="lazy" decoding="async"><figcaption>Wo steckt so viel Zucker drin? Foto: Poyraz 72, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Sugar_cubes_V1.jpg" rel="noopener">Wikimedia Commons</a>, Ausschnitt</figcaption></figure></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, ins Heft</span></p><h2>Die Antwort ist da, die Frage fehlt</h2><p class="pr-auftrag"><span class="pr-nr">→</span><span><b>Formuliere</b> zu jeder Antwort eine passende Frage.<span class="pr-niveau">●○○ E</span></span></p><div class="sr-antworten"><p>Zellatmung</p><p>Kohlenstoffdioxid</p><p>Wärme</p></div><details class="pr-loesung ub-kurz"><summary>Beispiele zeigen</summary><p><b>Zellatmung:</b> Wie heißt es, wenn Zucker in der Zelle mit Sauerstoff reagiert? <b>Kohlenstoffdioxid:</b> Welches Gas entsteht dabei? <b>Wärme:</b> Was wird aus einem großen Teil der Energie?</p></details><p class="pr-tipp">Du darfst dir die Aufgabe vorlesen lassen.</p></section>
+<section class="pr-folie ge-dicht" aria-label="Impuls" data-aufbau data-einfach><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">erst schätzen, dann schauen</span></p><h2>1 Flasche Cola, 0,5 Liter</h2><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 560px"><div><p class="sr-gross">Wie viele Stücke Würfelzucker stecken darin? Schreibe deine Zahl auf. Halte sie hoch.</p><div class="pr-schritt" data-s="2"><p class="pr-hilfe" style="margin:0;font-size:26px"><b>Nachricht vom 18. Dezember 2026:</b><br>Der Bundesrat hat zugestimmt. Ab 2028 gibt es eine Steuer auf süße Getränke. Für diese Flasche sind das etwa <b>18 Cent</b>.</p></div></div><div><div class="pr-schritt" data-s="1"><img class="sr-bild" src="../../bilder/zucker-18.webp" width="1320" height="660" alt="18 Stücke Würfelzucker in 3 Reihen"><p class="sr-gross" style="margin:12px 0 0"><b>18 Stück</b>, zusammen 53 Gramm</p></div></div></div><p class="pr-nachweis ge-fest">Foto: Poyraz 72, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Sugar_cubes_V1.jpg" rel="noopener">Wikimedia Commons</a>, 18 Würfel neu zusammengesetzt</p></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was überrascht euch?|Wer findet die Steuer gut, wer nicht?|Was wollt ihr klären?">Was überrascht euch?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie ge-dicht" aria-label="Positionslinie"><p class="pr-phase"><span>Positionslinie</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle, im Stehen</span></p><h2>Wo stehst du?</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><p class="sr-these">„Die Steuer auf süße Getränke ist eine gute Idee.“</p><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Stelle</b> dich auf die Linie im Raum. <b>Begründe</b> deinen Platz einer Person neben dir.<span class="pr-niveau">●○○ E</span></span></p><div data-linie="anfang"><p class="ub-enden"><span>Ich stimme nicht zu</span><span>Ich stimme zu</span></p><div class="ub-linie" role="button" tabindex="0" aria-label="Positionslinie von „Ich stimme nicht zu“ bis „Ich stimme zu“"></div><div class="ub-knoepfe"><button type="button" class="knopf ub-rueck">Rückgängig</button><button type="button" class="knopf ub-neu">Kreuze löschen</button><span class="ub-wieviel"></span></div></div><p class="pr-hilfe" style="margin:12px 0 0">Es gibt kein Richtig und kein Falsch. Tippt an, wo die meisten stehen.</p></section>
+<section class="pr-folie ge-dicht" aria-label="Rechnung"><p class="pr-phase"><span>Erarbeitung</span><button type="button" class="pr-zeit" data-min="5" aria-label="5 Minuten. Antippen startet die Uhr.">5 Min.</button><span class="pr-form">zu zweit</span></p><h2>Wie viel Zucker steckt drin?</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div data-ablegen><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Berechnet</b> für jedes Getränk die Zahl der Würfel in 0,5 Litern. 1 Würfel wiegt 3 Gramm.<span class="pr-niveau">●●○ E</span></span></p><table class="sr-tab"><thead><tr><th>Getränk</th><th>Zucker in 100 ml</th><th>Würfel in 0,5 Liter</th><th>Steuer ab 2028</th></tr></thead><tbody><tr><td><b>Cola</b></td><td>10,6 g</td><td>18</td><td>18 Cent</td></tr><tr><td><b>Orangenlimo</b></td><td>7,6 g</td><td><span class="ub-ziel" data-ok="13" tabindex="0" role="button" aria-label="Orangenlimo"></span></td><td>15 Cent</td></tr><tr><td><b>Eistee</b></td><td>6,1 g</td><td><span class="ub-ziel" data-ok="10" tabindex="0" role="button" aria-label="Eistee"></span></td><td>13 Cent</td></tr><tr><td><b>Wasser</b></td><td>0 g</td><td><span class="ub-ziel" data-ok="0" tabindex="0" role="button" aria-label="Wasser"></span></td><td>keine</td></tr></tbody></table><div class="ub-vorrat"><button type="button" class="ub-karte" data-w="10">10</button><button type="button" class="ub-karte" data-w="0">0</button><button type="button" class="ub-karte" data-w="26">26</button><button type="button" class="ub-karte" data-w="13">13</button></div><div class="ub-knoepfe"><button type="button" class="knopf voll ub-pruefen">Prüfen</button><button type="button" class="knopf ub-neu">Neu</button><button type="button" class="knopf ub-loesen">Lösung</button><span class="ub-stand" role="status"></span></div></div><p class="pr-hilfe" style="margin:12px 0 0"><b>Zum Vergleich:</b> Empfohlen sind höchstens etwa 50 Gramm zugesetzter Zucker am Tag (WHO, bei 2.000 Kilokalorien).</p></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Rollen"><p class="pr-phase"><span>Vorbereitung</span><button type="button" class="pr-zeit" data-min="6" aria-label="6 Minuten. Antippen startet die Uhr.">6 Min.</button><span class="pr-form">5 Gruppen</span></p><h2>5 Stimmen zur Steuer</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Entwickelt</b> 2 starke Argumente für eure Rolle. Lest eure Rollenkarte und M2.<span class="pr-niveau">●●○ F</span></span></p><ul class="sw-rollen" style="grid-template-columns:repeat(3,minmax(0,1fr))"><li><b>Arztpraxis</b>Ihr seht jeden Tag kranke Zähne.</li><li><b>Getränkefirma</b>Ihr verkauft Limo und Cola.</li><li><b>Familie</b>Ihr habt wenig Geld.</li></ul><ul class="sw-rollen" style="grid-template-columns:repeat(2,minmax(0,1fr))"><li><b>Jugendliche</b>Ihr wollt selbst entscheiden.</li><li><b>Krankenkasse</b>Ihr bezahlt Behandlungen.</li></ul><div class="ge-zwei" style="grid-template-columns:1fr 1fr"><div><p class="pr-hilfe" style="margin:0"><b>So wird ein Argument stark:</b><br>Wir finden … Denn … Zum Beispiel …</p></div><div><p class="pr-hilfe" style="margin:0"><b>Wählt 1 Person</b> für den Stuhl in der Mitte. Sie spricht für die Rolle, nicht für sich.</p></div></div></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Fishbowl"><p class="pr-phase"><span>Fishbowl</span><button type="button" class="pr-zeit" data-min="11" aria-label="11 Minuten. Antippen startet die Uhr.">11 Min.</button><span class="pr-form">6 Stühle innen, alle anderen außen</span></p><h2>Die Diskussion</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 480px"><div><p class="pr-auftrag"><span class="pr-nr">4</span><span><b>Diskutiert</b> in der Mitte. <b>Notiert</b> außen 1 Argument dafür und 1 Argument dagegen.<span class="pr-niveau">●●○ F</span></span></p><ol class="sr-liste"><li>Jede Rolle sagt zuerst 1 Satz.</li><li>Dann sprecht ihr miteinander. Antwortet auf das, was die Person vor euch sagt.</li><li><b>Freier Stuhl:</b> Wer außen sitzt, darf sich kurz dazusetzen, 1 Argument sagen und wieder gehen.</li><li>Nach 5 Minuten wechseln die Personen in der Mitte.</li></ol><p class="pr-hilfe" style="margin-bottom:0"><b>So könnt ihr antworten:</b><br>Ich verstehe, dass … Trotzdem …<br>Da stimme ich zu, weil …</p></div><div><svg class="sr-plan" viewBox="0 0 560 500" role="img" aria-label="Sitzplan von oben. In der Mitte stehen 6 Stühle im Kreis: Arztpraxis, Getränkefirma, Familie, Jugendliche, Krankenkasse und ein freier Stuhl. Außen sitzt der große Kreis."><circle cx="280" cy="22" r="15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="359" cy="33" r="15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="430" cy="66" r="15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="486" cy="116" r="15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="523" cy="180" r="15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="535" cy="250" r="15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="523" cy="320" r="15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="486" cy="384" r="15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="430" cy="434" r="15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="359" cy="467" r="15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="280" cy="478" r="15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="201" cy="467" r="15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="130" cy="434" r="15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="74" cy="384" r="15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="37" cy="320" r="15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="25" cy="250" r="15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="37" cy="180" r="15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="74" cy="116" r="15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="130" cy="66" r="15" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="201" cy="33" r="15" fill="none" stroke="currentColor" stroke-width="3"/><rect x="212" y="75" width="136" height="54" rx="8" fill="#cfe3b8" stroke="currentColor" stroke-width="3"/><text x="280" y="110" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">Arztpraxis</text><rect x="332" y="149" width="136" height="54" rx="8" fill="#cfe3b8" stroke="currentColor" stroke-width="3"/><text x="400" y="184" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">Firma</text><rect x="332" y="297" width="136" height="54" rx="8" fill="#cfe3b8" stroke="currentColor" stroke-width="3"/><text x="400" y="332" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">Familie</text><rect x="212" y="371" width="136" height="54" rx="8" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="9 7"/><text x="280" y="406" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">frei</text><rect x="92" y="297" width="136" height="54" rx="8" fill="#cfe3b8" stroke="currentColor" stroke-width="3"/><text x="160" y="332" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">Jugend</text><rect x="92" y="149" width="136" height="54" rx="8" fill="#cfe3b8" stroke="currentColor" stroke-width="3"/><text x="160" y="184" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">Kasse</text></svg></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Positionslinie 2"><p class="pr-phase"><span>Positionslinie</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle, im Stehen</span></p><h2>Wo stehst du jetzt?</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><p class="sr-these">„Die Steuer auf süße Getränke ist eine gute Idee.“</p><p class="pr-auftrag"><span class="pr-nr">→</span><span><b>Stelle</b> dich noch einmal auf. <b>Nenne</b> das Argument, das dich bewegt oder bestärkt hat.<span class="pr-niveau">●●○ E</span></span></p><div data-linie="ende" data-alt="anfang"><p class="ub-enden"><span>Ich stimme nicht zu</span><span>Ich stimme zu</span></p><div class="ub-linie" role="button" tabindex="0" aria-label="Positionslinie von „Ich stimme nicht zu“ bis „Ich stimme zu“"></div><div class="ub-knoepfe"><button type="button" class="knopf ub-alt" aria-pressed="true">Anfang ein/aus</button><button type="button" class="knopf ub-rueck">Rückgängig</button><button type="button" class="knopf ub-neu">Kreuze löschen</button><span class="ub-wieviel"></span></div></div></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Urteil"><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="5" aria-label="5 Minuten. Antippen startet die Uhr.">5 Min.</button><span class="pr-form">allein, ins Heft</span></p><h2>Dein Urteil</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 400px"><div><p class="pr-auftrag"><span class="pr-nr">5</span><span><b>Beurteile</b>: Ist die Steuer auf süße Getränke eine gute Idee? Benutze mindestens 2 Kriterien.<span class="pr-niveau">●●○ F</span></span></p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Mein Urteil" data-platzhalter="Ich finde die Steuer …, weil … Dagegen spricht, dass … Wichtiger ist für mich …" style="min-height:170px"></div><div style="height:12px"></div><p class="pr-auftrag"><span class="pr-nr">+</span><span>Fertig? <b>Entwickle</b> einen eigenen Vorschlag: Wie trinken Jugendliche weniger Zucker, ohne Steuer?<span class="pr-niveau">●●● F–G</span></span></p></div><div><p class="pr-hilfe" style="margin-top:0"><b>Kriterien:</b><br>Gesundheit: Hilft es dem Körper?<br>Geld: Wer bezahlt?<br>Freiheit: Wer entscheidet?<br>Wirkung: Klappt es wirklich?</p></div></div></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Reflexion"><p class="pr-phase"><span>Reflexion</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle, reihum</span></p><h2>Die Reise vom Brot bis zur Bewegung</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><p class="pr-auftrag"><span class="pr-nr">→</span><span><b>Beschreibt</b> die Reise als Satzkette. Jede Person sagt 1 Satz. So endet unsere Reihe.<span class="pr-niveau">●●○ F</span></span></p><p class="sr-kette">Mund → Magen → Dünndarm → Blut → Herz → Zelle → Energie</p><p class="pr-hilfe"><b>So kann es anfangen:</b><br>Im Mund macht der Speichel aus Stärke Zucker. Danach …</p></section>
+</div>
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../assets/garden/praes.js" defer></script>
+<script type="application/json" id="lp-spiel-daten">
+{
+ "titel": "Zucker im Alltag",
+ "geprueft": false,
+ "paare": [
+  [
+   "Würfelzucker",
+   "1 Stück wiegt etwa 3 Gramm.",
+   "Wür-fel-zu-cker"
+  ],
+  [
+   "Insulin",
+   "Hormon, das Zucker aus dem Blut in die Zellen bringt",
+   "In-su-lin"
+  ],
+  [
+   "Karies",
+   "Krankheit, die Löcher in die Zähne macht",
+   "Ka-ri-es"
+  ],
+  [
+   "Steuer",
+   "Geld, das der Staat bekommt",
+   "Steu-er"
+  ],
+  [
+   "Argument",
+   "Begründung für eine Meinung",
+   "Ar-gu-ment"
+  ],
+  [
+   "Kriterium",
+   "Maßstab, nach dem du etwas beurteilst",
+   "Kri-te-ri-um"
+  ]
+ ]
+}
+</script>
+<script src="../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../assets/garden/praes-extra.js" defer></script>
+<script src="../../../../../assets/garden/praes-ueben.js" defer></script>
+</body>
+</html>

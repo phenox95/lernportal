@@ -1,0 +1,82 @@
+/* Stundenseite (<stunde>/index.html): Kopf mit Foto, darunter das Material in Feldern, die Reihe und zugeklappt Verwandtes.
+   Seite: tools/stundenseiten.py, Inhalt: assets/js/materialseite.js. Nach garden.css laden. */
+.sts-kopf { background: var(--fach, var(--color-accent)); color: var(--color-accent-ink); }
+.sts-kopf-innen { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: 1rem 3rem; padding-top: 1rem; padding-bottom: 1.25rem; }
+.sts-kopf a { color: var(--color-accent-ink); }
+.sts-kopf h1 { margin: 0; font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.08; color: var(--color-accent-ink); }
+.sts-meta { margin: 0 0 .5rem; font-size: 1.0625rem; line-height: 1.6; }
+.sts-meta a { display: inline-block; min-height: 2.75rem; line-height: 2.75rem; font-weight: 700; }
+.sts-meta .sts-wo { display: block; }
+.sts-start { min-height: 3.25rem; margin-top: 1.25rem; }
+.sts-start-titel { margin: 0 0 .5rem; font-weight: 700; color: var(--color-accent-ink); }
+.sts-start a, .sts-start button { display: inline-block; box-sizing: border-box; min-height: 3.25rem; margin: 0 .6rem .6rem 0; padding: .7rem 1.2rem; border: 2px solid var(--color-accent-ink); border-radius: 2px; background: none; font: 700 1.125rem/1.4 var(--font-body); color: var(--color-accent-ink); text-decoration: none; cursor: pointer; }
+.sts-start button { margin-right: 0; border-color: transparent; padding-left: .1rem; padding-right: .1rem; text-decoration: underline; text-underline-offset: .2em; }
+.sts-start a { background: var(--color-accent-ink); color: var(--fach, var(--color-accent)); }
+.sts-bild { margin: 0; }
+.sts-bild img { display: block; width: 100%; height: 9rem; object-fit: cover; }
+.sts-bild figcaption { margin-top: .5rem; font-size: .9375rem; line-height: 1.4; }
+@media (min-width: 56em) {
+  .sts-kopf-innen { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); -webkit-align-items: center; align-items: center; padding-top: 1.5rem; padding-bottom: 1.75rem; }
+  .sts-bild img { height: 15rem; }
+}
+
+.sts-inhalt { min-height: 16rem; padding-top: 2rem; padding-bottom: 3.5rem; }
+
+/* Material: bis zu vier Felder nebeneinander, jede Zeile ganz antippbar */
+.ms-felder { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: 2.25rem; margin: 0 0 2.5rem; }
+.ms-feldtitel { margin: 0 0 .75rem; font-size: 1.5rem; line-height: 1.2; }
+.ms-liste { margin: 0; padding: 0; list-style: none; }
+.ms-zeile { margin: 0 0 .6rem; background: var(--color-paper-2); }
+.ms-ziel { display: block; min-height: 3.25rem; box-sizing: border-box; padding: .75rem 1rem; color: var(--color-ink); text-decoration: none; }
+.ms-titel { display: block; margin: 0; max-width: none; font-size: 1.125rem; font-weight: 700; line-height: 1.35; color: var(--color-ink); }
+.ms-ziel .ms-titel, .ms-karte-ziel .ms-titel { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.ms-art { display: block; margin: .15rem 0 0; max-width: none; font-size: 1rem; line-height: 1.45; color: var(--color-muted); }
+.ms-niveau { margin-left: .5rem; font-weight: 400; letter-spacing: .08em; white-space: nowrap; }
+.ms-fassungen { padding: .75rem 1rem .5rem; }
+.ms-knoepfe { display: block; margin-top: .5rem; }
+.ms-btn { display: inline-block; box-sizing: border-box; min-height: 2.75rem; margin: 0 .4rem .4rem 0; padding: .4rem .8rem; border: 2px solid var(--color-ink); border-radius: 2px; background: var(--color-paper); font-size: 1rem; font-weight: 700; line-height: 1.5; color: var(--color-ink); text-decoration: none; }
+.ms-karte { margin: 0 0 .6rem; }
+.ms-karte-ziel { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; background: var(--color-paper-2); color: var(--color-ink); text-decoration: none; }
+.ms-karte img { display: block; -webkit-flex: none; flex: none; width: 7.5rem; height: 5.5rem; object-fit: cover; }
+.ms-karte-text { display: block; min-width: 0; padding: .5rem .9rem; }
+.ms-karte .ms-art { margin: 0; }
+.ms-feld-allein .ms-zeile { border-left: 4px solid var(--fach, var(--color-accent)); }
+.ms-link { font-weight: 700; color: var(--color-ink); }
+.ms-bne { margin: 0 0 .5rem; max-width: none; font-size: 1.0625rem; line-height: 1.9; }
+.ms-meldung { max-width: 36em; }
+@media (min-width: 44em) {
+  .ms-felder-2, .ms-felder-3, .ms-felder-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ms-felder-1 { max-width: 36rem; }
+}
+@media (min-width: 62em) {
+  .ms-felder-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Weiter und zurück in der Reihe, eine Zeile unter dem Material */
+.ms-reihe { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin: 0 0 1.5rem; border-top: 2px solid var(--color-ink); border-bottom: 1px solid var(--color-rule-2); }
+.ms-reihe-schritt { display: block; padding: .8rem .75rem .8rem 0; color: var(--color-ink); text-decoration: none; }
+.ms-reihe-nach { padding: .8rem 0 .8rem .75rem; text-align: right; }
+.ms-reihe-nr { display: block; font-size: 1rem; color: var(--color-muted); }
+.ms-reihe-titel { display: block; font-size: 1.125rem; font-weight: 700; line-height: 1.35; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.ms-reihe-alle { -webkit-order: 3; order: 3; grid-column: 1 / -1; display: block; padding: .7rem 0; border-top: 1px solid var(--color-rule-2); font-weight: 700; text-align: center; color: var(--color-ink); }
+@media (min-width: 44em) {
+  .ms-reihe { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); -webkit-align-items: center; align-items: center; }
+  .ms-reihe-alle { -webkit-order: 0; order: 0; grid-column: auto; padding: .8rem 1.5rem; border-top: 0; }
+}
+
+/* Verwandtes und Meldungen, zugeklappt */
+.ms-mehr > summary { min-height: 2.75rem; padding: .5rem 0; font-size: 1.125rem; font-weight: 700; line-height: 1.6; cursor: pointer; }
+.ms-mehr-zahl { margin-left: .25rem; font-weight: 400; color: var(--color-muted); }
+.ms-mehr-inhalt { padding-top: .75rem; }
+.ms-gruppe { margin: 0 0 1.5rem; }
+.ms-gruppentitel { margin: 0 0 .5rem; font-size: 1.25rem; }
+.ms-verweis { padding: .75rem 1rem; }
+@media (min-width: 56em) {
+  .ms-mehr-inhalt { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: 0 3rem; }
+}
+.lp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) {
+  .ms-btn:hover { background: var(--color-ink); color: var(--color-paper); }
+  .ms-ziel:hover .ms-titel, .ms-karte-ziel:hover .ms-titel, .ms-reihe-schritt:hover .ms-reihe-titel { text-decoration-thickness: 3px; }
+}
+@media print { .sts-kopf { background: none; color: #000; } .sts-kopf h1, .sts-kopf a { color: #000; } .sts-bild, .sts-start { display: none; } }

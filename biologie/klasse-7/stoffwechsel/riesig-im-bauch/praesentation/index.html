@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riesig im Bauch (Bio 7)</title>
+<meta name="description" content="Präsentation Biologie Klasse 7: Wie passt eine riesige Fläche in den Dünndarm? Mit einem Modell aus Papier und Fotos aus dem Mikroskop.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-lernen.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-ueben.css">
+<script src="../../../../../assets/garden/garden.js"></script>
+<style>
+.ge-dicht h2 { font-size: 44px; margin: 2px 0 16px; }
+.ge-dicht .pr-auftrag { max-width: none; font-size: 22px; line-height: 1.32; margin-bottom: 10px; }
+.ge-dicht .pr-nr { width: auto; min-width: 32px; padding-right: 8px; font-size: 26px; }
+.ge-dicht .pr-niveau { margin-top: 1px; font-size: 17px; }
+.ge-dicht .pr-hilfe { max-width: none; margin-top: 10px; padding: 10px 16px; font-size: 20px; line-height: 1.35; }
+.ge-dicht .pr-tipp { font-size: 18px; margin-top: 8px; }
+.ge-zwei { display: grid; grid-gap: 32px; -webkit-align-items: start; align-items: start; }
+.ge-text { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.38; }
+.ge-text h3 { margin: 0 0 8px; font-size: 24px; }
+.ge-text p { margin: 0 0 8px; }
+.ge-text p:last-child { margin-bottom: 0; }
+.ge-kette { margin: 0; font-size: 20px; }
+.pr-nachweis.ge-fest { position: static; margin-top: 10px; }
+.pr-folie sup { font-size: .65em; line-height: 0; }
+.pr-dunkel .ge-text { background: rgba(255, 255, 255, .09); color: var(--color-tinte-ink); }
+.pr-dunkel .ge-text b, .pr-dunkel .ge-text h3 { color: var(--color-tinte-kopf); }
+.mi-wort { white-space: nowrap; }
+.mi-satz { margin: 14px 0 6px; font-size: 27px; line-height: 2.25; color: var(--color-ink); }
+.mi-satz .ub-ziel { display: inline-block; min-width: 190px; height: 50px; margin: 0 4px; vertical-align: middle; line-height: 1.3; }
+.mi-satz .ub-ziel .ub-karte { width: 100%; min-height: 46px; padding: 2px 10px; text-align: center; font-weight: 700; }
+html.lp-lesen-schmal .pr-folie .mi-satz .ub-ziel.ub-ziel { min-width: 130px !important; }
+html.lp-lesen-schmal .pr-titelfolie h1 { font-size: 44px !important; }
+.sw-magen { display: block; width: 100%; height: auto; }
+
+.sw-weg { display: block; margin: 0 auto; width: auto; max-width: 100%; height: 470px; }
+html.lp-lesen-schmal .pr-folie .sw-weg { width: 100%; height: auto; }
+.pr-titelfolie h1 { font-size: 72px; }
+.sw-rollen { display: grid; grid-gap: 16px; margin: 0 0 18px; padding: 0; list-style: none; }
+.sw-rollen li { padding: 14px 18px; border: 1px solid var(--color-rule); font-size: 23px; line-height: 1.35; }
+.sw-rollen b { display: block; margin: 0 0 4px; font-size: 27px; }
+.sw-mrt, .sw-flasche { display: block; width: 100%; height: auto; }
+.sw-saetze { margin: 0 0 18px; padding: 0; list-style: none; }
+.sw-saetze li { padding: 12px 0; border-bottom: 1px solid var(--color-rule); font-size: 28px; line-height: 1.35; }
+html.lp-lesen-schmal .pr-folie .sw-rollen { grid-template-columns: 1fr !important; }
+.sw-gross .pr-auftrag { font-size: 27px; margin-bottom: 16px; }
+.sw-gross .pr-hilfe { margin-bottom: 16px; font-size: 22px; line-height: 1.45; }
+.rb-folge .ub-schritt { padding: 12px; font-size: 23px; }
+.rb-folge .ub-schritt img { display: block; width: 100%; height: auto; margin: 0 0 8px; }
+.rb-folge .ub-platz { z-index: 1; background: #fff; }
+.rb-regeln p { margin: 0 0 6px; font-size: 26px; }
+.rb-regeln ul { margin: 0 0 14px; padding: 0 0 0 30px; font-size: 26px; line-height: 1.4; }
+.rb-gross { display: grid; grid-template-columns: 600px minmax(0, 1fr); grid-gap: 48px; align-items: center; }
+.rb-gross img { display: block; width: 600px; height: 450px; object-fit: cover; }
+.rb-gross p { margin: 0 0 20px; font-size: 34px; line-height: 1.4; }
+.rb-zahlen { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 20px; margin: 0 0 18px; }
+.rb-zahlen p { margin: 0; padding: 14px 18px; border: 1px solid var(--color-rule); font-size: 24px; line-height: 1.35; }
+.rb-zahlen b { display: block; font-size: 40px; line-height: 1.2; }
+.rb-test { margin: 0 0 14px; padding: 0 0 0 32px; font-size: 26px; line-height: 1.35; }
+.rb-test li { margin: 0 0 8px; }
+.sw-zotten { display: block; width: 100%; height: auto; }
+.rb-schnitt img { display: block; width: 100%; height: auto; }
+.rb-schnitt p { margin: 6px 0 0; font-size: 22px; line-height: 1.3; }
+.rb-paare { margin: 0 0 14px; }
+.rb-paare > div { display: grid; grid-template-columns: minmax(0, 1fr) 420px; grid-gap: 24px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--color-rule); }
+.rb-paare p { margin: 0; font-size: 26px; line-height: 1.3; }
+.rb-paare .ub-ziel { display: block; min-height: 60px; }
+.rb-satz .pr-schritte li { padding: 9px 0; font-size: 25px; line-height: 1.35; }
+.rb-satz .pr-schritte li p { font-size: 25px; }
+.rb-zwei { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 28px; margin: 0 0 14px; }
+.rb-zwei img { display: block; width: 100%; height: 300px; object-fit: cover; object-position: 50% 30%; }
+.rb-zwei p { margin: 6px 0 0; font-size: 25px; }
+html.lp-lesen-schmal .pr-folie .rb-gross, html.lp-lesen-schmal .pr-folie .rb-zahlen, html.lp-lesen-schmal .pr-folie .rb-zwei, html.lp-lesen-schmal .pr-folie .rb-paare > div { grid-template-columns: 1fr; }
+html.lp-lesen-schmal .pr-folie .rb-gross img { width: 100%; height: auto; }
+</style>
+</head>
+<body class="pr-body pr-bio" data-speicher="praes-b7-sw-riesig-im-bauch" data-root="../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Biologie, Klasse 7, Stoffwechsel</span></p><h1>Riesig im Bauch</h1><p class="pr-lead">Stoffwechsel, Stunde 5</p></div><figure class="pr-titel-foto"><img src="../../bilder/badminton.webp" width="960" height="720" alt="Eine Sporthalle mit einem grünen Badmintonfeld." loading="lazy" decoding="async"><figcaption>Was hat dieses Feld mit dir zu tun? Foto: Ruturajpol, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Badminton_Court_at_IITD.jpg" rel="noopener">Wikimedia Commons</a></figcaption></figure></section>
+<section class="pr-folie ge-dicht" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, ins Heft</span></p><h2>Was passiert auf diesen Bildern?</h2><p class="pr-auftrag"><span class="pr-nr">→</span><span><b>Ordne</b> die Bilder und <b>beschreibe</b> eines davon in einem Satz.<span class="pr-niveau">●○○ D–E</span></span></p><div class="rb-folge"><div data-folge><div class="ub-folge" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button type="button" class="ub-schritt" data-pos="2" aria-pressed="false"><span class="ub-platz"></span><img src="../../bilder/amylase-2.webp" width="820" height="604" alt="Bild aus dem Film: ein graues Enzym und eine orange Stärkekette." loading="lazy" decoding="async">Die Stärke passt genau in die Amylase.</button><button type="button" class="ub-schritt" data-pos="3" aria-pressed="false"><span class="ub-platz"></span><img src="../../bilder/amylase-3.webp" width="820" height="604" alt="Bild aus dem Film: ein graues Enzym und eine orange Stärkekette." loading="lazy" decoding="async">Die Amylase schneidet ein Stück Zucker ab.</button><button type="button" class="ub-schritt" data-pos="1" aria-pressed="false"><span class="ub-platz"></span><img src="../../bilder/amylase-1.webp" width="820" height="604" alt="Bild aus dem Film: ein graues Enzym und eine orange Stärkekette." loading="lazy" decoding="async">Die Stärke kommt zur Amylase.</button></div><div class="ub-knoepfe"><button type="button" class="knopf voll ub-pruefen">Prüfen</button><button type="button" class="knopf ub-neu">Neu</button><button type="button" class="knopf ub-loesen">Lösung</button><span class="ub-stand" role="status"></span></div></div></div><p class="pr-tipp">Du darfst dir die Aufgabe vorlesen lassen.</p></section>
+<section class="pr-folie pr-dunkel ge-dicht" aria-label="Impuls" data-aufbau data-einfach><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle, erst still schauen</span></p><h2>Schaut genau hin</h2><div class="rb-gross"><div><img src="../../bilder/badminton.webp" width="960" height="720" alt="Eine Sporthalle mit einem grünen Badmintonfeld." loading="lazy" decoding="async"></div><div><p>Das ist ein Badmintonfeld.</p><p class="pr-schritt" data-s="1">In deinem Bauch steckt eine Fläche. Sie ist fast so groß wie <b>die Hälfte</b> von diesem Feld.</p></div></div><p class="pr-nachweis ge-fest">Foto: Ruturajpol, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Badminton_Court_at_IITD.jpg" rel="noopener">Wikimedia Commons</a> · Fläche: Helander und Fändriks (2014)</p></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was fällt euch auf?|Was überrascht euch?|Was wollt ihr herausfinden?">Was fällt euch auf?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Vermutung"><p class="pr-phase"><span>Vermutung</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, dann zu zweit</span></p><h2>Wie passt das in den Bauch?</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><p class="pr-hilfe" style="margin:0 0 16px">Die große Fläche ist die Innenseite vom <b>Dünndarm</b>. Er ist etwa 4 m lang und so dick wie ein Daumen.</p><div class="rb-zahlen"><p><b>5 Blätter A4</b>So groß wäre die Innenseite, wenn der Dünndarm ein glattes Rohr wäre.</p><p><b>480 Blätter A4</b>So groß ist die Innenseite wirklich, etwa 30 m².</p></div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Stelle</b> eine Vermutung <b>auf</b>: Wie passt die große Fläche in den Dünndarm?<span class="pr-niveau">●○○ E</span></span></p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Unsere Vermutung" data-platzhalter="Die Fläche passt hinein, weil …" style="min-height:84px"></div><p class="pr-nachweis ge-fest">Fläche: Helander und Fändriks (2014) · Glattes Rohr: eigene Rechnung</p></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Rekord"><p class="pr-phase"><span>Erarbeitung</span><button type="button" class="pr-zeit" data-min="11" aria-label="11 Minuten. Antippen startet die Uhr.">11 Min.</button><span class="pr-form">zu viert</span></p><h2>Der Papier-Rekord</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 420px"><div><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Stellt</b> die Darmwand mit Papier <b>dar</b>. Bringt so viel Papier wie möglich auf 10 cm unter.<span class="pr-niveau">●●○ E</span></span></p><div class="rb-regeln"><p><b>Die Regeln:</b></p><ul><li>Eure Linie ist genau 10 cm lang.</li><li>Das Papier ist 3 cm breit.</li><li>Nichts ragt höher als 3 cm.</li><li>Das Papier steht auf der Linie und hält allein.</li><li>Nach 7 Minuten ist Schluss. Dann zieht ihr das Papier auseinander und messt.</li></ul></div></div><div><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Vergleicht</b>: Wie viel Mal so lang wie die Linie ist euer Papier?<span class="pr-niveau">●●○ E</span></span></p><p class="pr-hilfe"><b>Rechenhilfe:</b><br>Länge vom Papier : 10 cm</p><p class="pr-hilfe"><b>Ihr braucht:</b> Papier, Pappe, Schere, Klebeband, Lineal</p><p class="pr-hilfe" style="margin-bottom:0"><b>Am Ende:</b> Schreibt euren Rekord an die Tafel.</p></div></div></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Zotten"><p class="pr-phase"><span>Erarbeitung</span><button type="button" class="pr-zeit" data-min="9" aria-label="9 Minuten. Antippen startet die Uhr.">9 Min.</button><span class="pr-form">zu zweit</span></p><h2>So sieht die Darmwand wirklich aus</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 720px"><div><p class="pr-auftrag"><span class="pr-nr">4</span><span><b>Beschreibe</b> die Innenseite vom Dünndarm.<span class="pr-niveau">●○○ E</span></span></p><p class="pr-auftrag"><span class="pr-nr">5</span><span><b>Erkläre</b> mit M2, wozu die Zotten gut sind.<span class="pr-niveau">●●○ F</span></span></p><p class="pr-auftrag"><span class="pr-nr">6</span><span><b>Beurteile</b> euer Modell: Was zeigt das Papier gut? Was zeigt es nicht?<span class="pr-niveau">●●● G</span></span></p><p class="pr-hilfe" style="margin-bottom:0"><b>Wortspeicher:</b> <span class="mi-wort">Zot-te</span> · <span class="mi-wort">Nähr-stof-fe</span> · <span class="mi-wort">auf-neh-men</span> · <span class="mi-wort">Ober-flä-che</span></p></div><div><div class="rb-schnitt" style="display:grid;grid-template-columns:270px minmax(0,1fr);grid-gap:16px"><div><img src="../../bilder/zotten-ratte.webp" width="800" height="800" alt="Runder Blick durch das Mikroskop: Von der Wand ragen viele lange, rosa Zotten in die Mitte." loading="lazy" decoding="async"><p>Dünndarm einer Ratte, quer durchgeschnitten</p></div><div><svg class="sw-zotten" viewBox="0 0 831 690" role="img" aria-label="Fünf Zotten nebeneinander, stark vergrößert. Jede sieht aus wie ein Finger. Außen ist eine dünne Wand, innen liegen viele feine Blutgefäße und ein Lymphgefäß."><rect width="831" height="690" fill="#fff"/><image href="../../bilder/zotten-zeichnung.webp" x="0" y="0" width="528" height="690"/><path d="M550 48L440 60" stroke="#fff" stroke-width="10" fill="none"/><path d="M550 48L440 60" stroke="#111" stroke-width="4" fill="none"/><circle cx="440" cy="60" r="8" fill="#111" stroke="#fff" stroke-width="3"/><text x="560" y="60" font-size="40" font-weight="700" fill="#111">Zotte</text><path d="M550 138L486 138" stroke="#fff" stroke-width="10" fill="none"/><path d="M550 138L486 138" stroke="#111" stroke-width="4" fill="none"/><circle cx="486" cy="138" r="8" fill="#111" stroke="#fff" stroke-width="3"/><text x="560" y="150" font-size="40" font-weight="700" fill="#111">dünne Wand</text><path d="M550 228L462 205" stroke="#fff" stroke-width="10" fill="none"/><path d="M550 228L462 205" stroke="#111" stroke-width="4" fill="none"/><circle cx="462" cy="205" r="8" fill="#111" stroke="#fff" stroke-width="3"/><text x="560" y="240" font-size="40" font-weight="700" fill="#111">Blutgefäße</text><path d="M550 318L440 290" stroke="#fff" stroke-width="10" fill="none"/><path d="M550 318L440 290" stroke="#111" stroke-width="4" fill="none"/><circle cx="440" cy="290" r="8" fill="#111" stroke="#fff" stroke-width="3"/><text x="560" y="330" font-size="40" font-weight="700" fill="#111">Lymphgefäß</text></svg><p>Zotten, stark vergrößert</p></div></div></div></div><p class="pr-nachweis ge-fest">Foto: Jamil Baza, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:Intestinal_villi_through_microscope.jpg" rel="noopener">Wikimedia Commons</a>, Ausschnitt · Zeichnung: Henry Vandyke Carter, Gray’s Anatomy (1918), gemeinfrei, <a href="https://commons.wikimedia.org/wiki/File:Gray1061.png" rel="noopener">Wikimedia Commons</a>, bearbeitet</p></section>
+<section class="pr-folie ge-dicht rb-satz" aria-label="Sicherung" data-aufbau><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">alle, ins Heft</span></p><h2>Der Dünndarm hat eine große Oberfläche</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 480px"><div><ol class="pr-schritte"><li class="pr-schritt" data-s="1"><p class="pr-frage">Was ist an der Innenseite?</p><p class="pr-antwort"><b>Falten und Zotten:</b> Die Wand hat Falten. Darauf sitzen viele kleine Zotten.</p></li><li class="pr-schritt" data-s="2"><p class="pr-frage">Was bringt das?</p><p class="pr-antwort"><b>Große Oberfläche:</b> Viel Fläche passt auf wenig Platz.</p></li><li class="pr-schritt" data-s="3"><p class="pr-frage">Wozu ist das gut?</p><p class="pr-antwort"><b>Aufnahme:</b> Viele Nährstoffe kommen gleichzeitig durch die dünne Wand.</p></li><li class="pr-schritt" data-s="4"><p class="pr-frage">Wohin gehen sie?</p><p class="pr-antwort"><b>Transport:</b> Das Blut bringt die Nährstoffe in den ganzen Körper.</p></li></ol></div><div><svg class="sw-zotten" viewBox="0 0 831 690" role="img" aria-label="Fünf Zotten nebeneinander, stark vergrößert. Jede sieht aus wie ein Finger. Außen ist eine dünne Wand, innen liegen viele feine Blutgefäße und ein Lymphgefäß."><rect width="831" height="690" fill="#fff"/><image href="../../bilder/zotten-zeichnung.webp" x="0" y="0" width="528" height="690"/><path d="M550 48L440 60" stroke="#fff" stroke-width="10" fill="none"/><path d="M550 48L440 60" stroke="#111" stroke-width="4" fill="none"/><circle cx="440" cy="60" r="8" fill="#111" stroke="#fff" stroke-width="3"/><text x="560" y="60" font-size="40" font-weight="700" fill="#111">Zotte</text><path d="M550 138L486 138" stroke="#fff" stroke-width="10" fill="none"/><path d="M550 138L486 138" stroke="#111" stroke-width="4" fill="none"/><circle cx="486" cy="138" r="8" fill="#111" stroke="#fff" stroke-width="3"/><text x="560" y="150" font-size="40" font-weight="700" fill="#111">dünne Wand</text><path d="M550 228L462 205" stroke="#fff" stroke-width="10" fill="none"/><path d="M550 228L462 205" stroke="#111" stroke-width="4" fill="none"/><circle cx="462" cy="205" r="8" fill="#111" stroke="#fff" stroke-width="3"/><text x="560" y="240" font-size="40" font-weight="700" fill="#111">Blutgefäße</text><path d="M550 318L440 290" stroke="#fff" stroke-width="10" fill="none"/><path d="M550 318L440 290" stroke="#111" stroke-width="4" fill="none"/><circle cx="440" cy="290" r="8" fill="#111" stroke="#fff" stroke-width="3"/><text x="560" y="330" font-size="40" font-weight="700" fill="#111">Lymphgefäß</text></svg></div></div><p class="pr-nachweis ge-fest">Zeichnung: Henry Vandyke Carter, Gray’s Anatomy (1918), gemeinfrei, <a href="https://commons.wikimedia.org/wiki/File:Gray1061.png" rel="noopener">Wikimedia Commons</a>, bearbeitet</p></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Sprechstunde, Bilder"><p class="pr-phase"><span>Transfer</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">zu dritt</span></p><h2>Ein Fall für die Arztpraxis</h2><div class="rb-zwei"><div><img src="../../bilder/zotten-gesund.webp" width="960" height="640" alt="Darmwand unter dem Mikroskop, lila gefärbt. Lange Zotten ragen nach oben." loading="lazy" decoding="async"><p><b>A</b> gesunder Dünndarm</p></div><div><img src="../../bilder/zotten-zoeliakie.webp" width="960" height="640" alt="Darmwand unter dem Mikroskop, rosa gefärbt. Die Zotten sind kurz und breit." loading="lazy" decoding="async"><p><b>B</b> Dünndarm bei Zöliakie</p></div></div><p class="pr-hilfe" style="margin:0"><b>Der Fall:</b> Kim ist 13 Jahre alt und oft müde. Kim isst genug, aber im Blut fehlen Nährstoffe. Bild B zeigt Kims Dünndarm. Kim hat <b>Zöliakie</b> (sprich: Zö-li-a-kie). Gluten aus Weizen schadet dabei den Zotten. Ohne Gluten erholen sie sich meist.</p><p class="pr-nachweis ge-fest">Foto: CoRus13, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Duodenal_biopsy,_intermed._mag.jpg" rel="noopener">Wikimedia Commons</a> · Foto: Nephron, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Celiac_disease_-_intermed_mag.jpg" rel="noopener">Wikimedia Commons</a> · Fall: ausgedacht · Text nach MSD Manual</p></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Sprechstunde"><p class="pr-phase"><span>Transfer</span><button type="button" class="pr-zeit" data-min="5" aria-label="5 Minuten. Antippen startet die Uhr.">5 Min.</button><span class="pr-form">zu dritt, Rollen tauschen</span></p><h2>Die Sprechstunde</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><p class="pr-auftrag"><span class="pr-nr">7</span><span><b>Erkläre</b> Kim mit A und B, warum Nährstoffe fehlen.<span class="pr-niveau">●●○ F</span></span></p><ul class="sw-rollen" style="grid-template-columns:repeat(3,minmax(0,1fr))"><li><b>Kim</b>Du fragst: Ich esse doch genug! Warum fehlt mir etwas? Was ist in meinem Darm anders? Wird das wieder gut?</li><li><b>Praxis</b>Du erklärst es Kim. Du zeigst dabei auf die Bilder A und B.</li><li><b>Beobachten</b>Du hakst ab, welche Wörter du hörst: Zotten, Oberfläche, Nährstoffe, Blut.</li></ul><p class="pr-hilfe" style="margin-bottom:0"><b>Satzbausteine für die Praxis:</b><br>Auf Bild A siehst du … Auf Bild B sind die Zotten …<br>Darum ist die Oberfläche … Deshalb kommen …</p></section>
+<section class="pr-folie" aria-label="Reflexion"><p class="pr-phase"><span>Reflexion</span><button type="button" class="pr-zeit" data-min="1" aria-label="1 Minuten. Antippen startet die Uhr.">1 Min.</button><span class="pr-form">allein</span></p><h2>Ich kann …</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div class="pr-selbst"><div class="pr-selbst-zeile"><p>Ich kann die Innenseite vom Dünndarm <b>beschreiben</b>.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div><div class="pr-selbst-zeile"><p>Ich kann mit Papier zeigen und <b>erklären</b>, wie viel Fläche auf wenig Platz passt.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div><div class="pr-selbst-zeile"><p>Ich kann einer anderen Person <b>erklären</b>, wozu die Zotten gut sind.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div></div></section>
+</div>
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../assets/garden/praes.js" defer></script>
+<script type="application/json" id="lp-spiel-daten">
+{
+ "titel": "Der Dünndarm",
+ "geprueft": false,
+ "paare": [
+  [
+   "Dünndarm",
+   "Nimmt Nährstoffe ins Blut auf, etwa 4 Meter lang",
+   "Dünn-darm"
+  ],
+  [
+   "Zotten",
+   "Winzige Finger an der Innenseite vom Dünndarm",
+   "Zot-ten"
+  ],
+  [
+   "Oberfläche",
+   "Außenseite oder Innenseite von etwas, als Fläche gemessen",
+   "Ober-flä-che"
+  ],
+  [
+   "Blutgefäße",
+   "Feine Röhren, in denen das Blut fließt",
+   "Blut-ge-fä-ße"
+  ],
+  [
+   "aufnehmen",
+   "Nährstoffe kommen durch die Darmwand in das Blut.",
+   "auf-neh-men"
+  ],
+  [
+   "Zöliakie",
+   "Krankheit, bei der Gluten den Zotten schadet",
+   "Zö-li-a-kie"
+  ]
+ ]
+}
+</script>
+<script src="../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../assets/garden/praes-extra.js" defer></script>
+<script src="../../../../../assets/garden/praes-ueben.js" defer></script>
+</body>
+</html>

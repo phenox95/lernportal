@@ -28,7 +28,7 @@ Werkzeug für alle Etappen: `tools/garden-uebernehmen.py` holt Seiten aus dem En
 ## Stand
 
 - Etappe 1: 21.12.2026, `werkzeuge/` mit 9 Werkzeugen (PR #405).
-- Etappe 2: 21.12.2026, 21 weitere Werkzeuge und Karteikasten, Übersicht nach Gruppen. Papierkarten: `inset` wird beim Übernehmen ausgeschrieben. Familiensprachen fehlen noch (Übersetzungen ungeprüft).
+- Etappe 2: 21.12.2026, 21 weitere Werkzeuge und Karteikasten, Übersicht nach Gruppen. Papierkarten: `inset` wird beim Übernehmen ausgeschrieben. Familiensprachen: seit 26.12.2026 unter `werkzeuge/begriffe-sprachen/`, siehe `tools/begriffe-sprachen/bauen.py`.
 - Etappe 3: 21.12.2026, `filme/` mit Übersicht und 4 Filmen (Reise zum Erdmittelpunkt, Jahreszeiten, Plattentektonik, Synapse), Namen im Bild, Regler, Aufgaben mit Lösung zum Aufklappen. Medien in `assets/garden/bilder/` (zusammen 3,6 MB), Skripte `film.js` und `erde.js`, CSS Abschnitte 40 und 41 in `garden.css`.
 - Etappe 4: 21.12.2026, `uebungen/` mit Übersicht nach Fach und Klasse und 18 Übungen und Lernmodulen. Eigene Dateien der Übungen (Skripte, Bilder) kommen von ihrem bisherigen Ort, Seiten-CSS wird beim Übernehmen auf `.ub-portal` begrenzt. Relative Links der alten Seiten (`../signalweg/`) werden zum Portal-Pfad aufgelöst und zeigen, wo vorhanden, auf die neue Fassung.
 
@@ -51,4 +51,5 @@ Werkzeug für alle Etappen: `tools/garden-uebernehmen.py` holt Seiten aus dem En
 - `alle/` („Material“) hat jetzt Kopf, Fuß, Lesemodus und Farben des Garden-Designs. Die Liste kommt weiter aus `assets/js/app.js` und `assets/css/styles.css`, das Aussehen gibt `assets/garden/material.css`. `alle/?q=Vulkan` übernimmt das Suchwort der Startseite.
 - Regeln für `garden.css`: `:hover` nur in `@media (hover: hover) and (pointer: fine)`. Bereiche, die `live.js` füllt, bekommen eine Mindesthöhe (`:empty`), damit die Seite beim Laden nicht springt (Abschnitt 45).
 - Am Handy sind die Themenfelder bei „Material“ eingeklappt, mit Filter offen, bei einer Suche erscheint die flache Trefferliste.
-- Noch im alten Design: `themenfeld/`, `labor/`, `offline.html`, einzelne Stunden- und Präsentationsseiten.
+- `themenfeld/` und alle Stundenseiten (Materialseiten) sind im Garden-Design: Kopf und Aussehen in `assets/garden/stundenseite.css`, Liste der Themenfelder wie bei „Material“, Stundenseiten schreibt `tools/stundenseiten.py`.
+- Noch im alten Design: `labor/`, `woche/`, `offline.html`, die einzelnen Suchsel-Seiten und einige Übungen (Quiz, Rollen, Stationen).

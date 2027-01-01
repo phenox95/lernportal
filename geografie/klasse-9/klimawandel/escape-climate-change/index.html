@@ -1,166 +1,98 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../../assets/favicon/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../../../assets/favicon/apple-touch-icon.png">
-<title>Escape Climate Change: Ein Klima-Escape-Spiel zum Selberbauen</title>
-<meta name="description" content="Vorstellung des frei verfügbaren Klima-Escape-Spiels Escape Climate Change (ECC DIY): Ablauf, Material und drei Ideen für die Umwelt-AG.">
-<link rel="stylesheet" href="../../../../assets/css/material.css">
-<link rel="stylesheet" href="../../../../assets/css/praesentation-design.css">
-<link rel="stylesheet" href="../../../../assets/css/praesentation.css">
-<script src="../../../../assets/js/prefs.js"></script>
-<script src="../../../../assets/js/material.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escape Climate Change: Vorschlag für die Umwelt-AG</title>
+<meta name="description" content="Präsentation Umwelt-AG, Klasse 9/10: ein Klima-Escape-Spiel zum Selberbauen, mit Ablauf, Material und drei Wegen für die AG.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../assets/garden/praes-lernen.css">
+<link rel="stylesheet" href="../../../../assets/garden/praes-ueben.css">
+<script src="../../../../assets/garden/garden.js"></script>
 <style>
-#nav{position:absolute;left:0;bottom:0;height:6px;width:100%;background:rgba(0,0,0,.08);z-index:6}
-#nav i{display:block;height:100%;width:0;background:var(--y);transition:width .25s}
-#notiz{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;padding:14px 28px;font-size:17px;line-height:1.45;max-height:34vh;overflow:auto;display:none;z-index:2000}
-#notiz.an{display:block}
-.grid2,.grid3{display:grid;gap:22px}
-.grid2{grid-template-columns:1fr 1fr}
-.grid3{grid-template-columns:repeat(3,1fr)}
-.karte{background:var(--mint);border-radius:16px;padding:20px 24px;color:var(--ink)}
-.karte h2{margin:0 0 8px;font-size:30px;line-height:1.2}
-.karte p{margin:0;font-size:24px;line-height:1.4}
-.karte ul{margin:0;padding-left:26px;font-size:25px;line-height:1.5}
-.karte .zahl{font-size:60px;font-weight:700;line-height:1.05;color:var(--g)}
-.karte .tag{font-size:19px;font-weight:700;letter-spacing:.06em;color:var(--g);margin:0 0 4px}
-.slide.dark .lead{font-size:34px}
-.klein{font-size:21px;line-height:1.4;color:var(--grey);margin:22px 0 0}
+.ge-dicht h2 { font-size: 44px; margin: 2px 0 16px; }
+.ge-dicht .pr-auftrag { max-width: none; font-size: 22px; line-height: 1.32; margin-bottom: 10px; }
+.ge-dicht .pr-nr { width: auto; min-width: 32px; padding-right: 8px; font-size: 26px; }
+.ge-dicht .pr-niveau { margin-top: 1px; font-size: 17px; }
+.ge-dicht .pr-hilfe { max-width: none; margin-top: 10px; padding: 10px 16px; font-size: 20px; line-height: 1.35; }
+.ge-dicht .pr-tipp { font-size: 18px; margin-top: 8px; }
+.ge-zwei { display: grid; grid-gap: 32px; -webkit-align-items: start; align-items: start; }
+.ge-text { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.38; }
+.ge-text h3 { margin: 0 0 8px; font-size: 24px; }
+.ge-text p { margin: 0 0 8px; }
+.ge-text p:last-child { margin-bottom: 0; }
+.ge-kette { margin: 0; font-size: 20px; }
+.pr-nachweis.ge-fest { position: static; margin-top: 10px; }
+.pr-folie sup { font-size: .65em; line-height: 0; }
+.pr-dunkel .ge-text { background: rgba(255, 255, 255, .09); color: var(--color-tinte-ink); }
+.pr-dunkel .ge-text b, .pr-dunkel .ge-text h3 { color: var(--color-tinte-kopf); }
+.mi-wort { white-space: nowrap; }
+.mi-satz { margin: 14px 0 6px; font-size: 27px; line-height: 2.25; color: var(--color-ink); }
+.mi-satz .ub-ziel { display: inline-block; min-width: 190px; height: 50px; margin: 0 4px; vertical-align: middle; line-height: 1.3; }
+.mi-satz .ub-ziel .ub-karte { width: 100%; min-height: 46px; padding: 2px 10px; text-align: center; font-weight: 700; }
+html.lp-lesen-schmal .pr-folie .mi-satz .ub-ziel.ub-ziel { min-width: 130px !important; }
+html.lp-lesen-schmal .pr-titelfolie h1 { font-size: 44px !important; }
+
+.ec-drei { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 22px; }
+.ec-drei > div { padding: 18px 22px; background: var(--color-paper-2); }
+.ec-drei h3, .ec-liste h3 { margin: 0 0 6px; font-size: 28px; }
+.ec-drei p { margin: 0; font-size: 23px; line-height: 1.38; }
+.ec-drei .zahl { font: 700 58px/1.15 Andika, sans-serif; color: var(--color-accent); }
+.ec-drei .weg { font-size: 21px; font-weight: 700; color: var(--color-accent); }
+.ec-satz { margin: 24px 0 0; font-size: 26px; line-height: 1.4; }
+.ec-foto img { display: block; width: 100%; height: auto; }
+.ec-stufen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 14px 18px; margin: 0; padding: 0; list-style: none; }
+.ec-stufen li { margin: 0; padding: 0; background: var(--color-paper-2); }
+.ec-stufen img { display: block; width: 100%; height: 104px; object-fit: cover; }
+.ec-stufen .ohne { display: block; height: 104px; padding: 12px 18px; box-sizing: border-box; background: var(--color-tinte); color: var(--color-tinte-kopf); }
+.ec-stufen .ohne b { display: block; font: 700 34px/1.2 Andika, sans-serif; }
+.ec-stufen .ohne span { font-size: 21px; }
+.ec-stufen div { padding: 8px 16px 12px; }
+.ec-stufen h3 { margin: 0; font-size: 24px; }
+.ec-stufen p { margin: 2px 0 0; font-size: 20px; line-height: 1.32; }
+.ec-stufen small { font-size: 18px; font-weight: 700; color: var(--color-accent); }
+.ec-liste ul { margin: 0; padding: 0 0 0 26px; }
+.ec-liste li { margin: 0 0 10px; font-size: 25px; line-height: 1.35; }
+.ec-material { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-gap: 14px; margin: 0 0 16px; }
+.ec-material img { display: block; width: 100%; height: 190px; object-fit: cover; }
+.ec-dateien { margin: 0; font-size: 24px; line-height: 1.35; }
+.ec-dateien b { display: block; font: 700 64px/1.1 Andika, sans-serif; color: var(--color-accent); }
+html.lp-lesen-schmal .pr-folie .ec-drei, html.lp-lesen-schmal .pr-folie .ec-stufen { grid-template-columns: 1fr !important; }
+html.lp-lesen-schmal .pr-folie .ec-stufen img { height: 104px !important; }
+html.lp-lesen-schmal .pr-folie .ec-material img { height: 130px !important; }
+html.lp-lesen-schmal .pr-folie .ec-material { grid-template-columns: 1fr 1fr !important; }
 </style>
 </head>
-<body class="lp-pres" data-root="../../../../" data-title="Escape Climate Change" data-subject="Geografie" data-grade="Klasse 9/10">
-<noscript><p class="lp-noscript"><a href="../../../../">Zurück zum Portal</a> · Diese Präsentation benötigt JavaScript für die vollständige Darstellung.</p></noscript>
-<div id="buehne">
-<div id="stage">
-
-<section class="slide dark">
-  <p class="lead" style="margin-top:150px;font-size:24px;letter-spacing:.1em;font-weight:700">UMWELT-AG · EIN VORSCHLAG</p>
-  <h1 style="font-size:84px;line-height:1.05">Escape Climate Change</h1>
-  <p class="lead">Ein Klima-Escape-Spiel zum Selberbauen. Wollen wir das machen?</p>
-</section>
-
-<section class="slide">
-  <h1>Eine Box, ein Tresor, 60 Minuten</h1>
-  <div class="grid3" style="margin-top:34px">
-    <div class="karte"><p class="zahl">60 Min.</p><h2>Spielzeit</h2><p>ab dem Öffnen des ersten Schlosses</p></div>
-    <div class="karte"><p class="zahl">10–30</p><h2>Personen</h2><p>empfohlen sind 15 bis 20</p></div>
-    <div class="karte"><p class="zahl">5 Teams</p><h2>Teamarbeit</h2><p>zeitweise arbeitet die Gruppe in 5 Teams</p></div>
-  </div>
-  <p class="lead" style="margin-top:34px">Kein Wettkampf: Alle Teams arbeiten zusammen und lösen gemeinsam einen Geheimcode.</p>
-</section>
-
-<section class="slide dark">
-  <h1 style="margin-top:80px">Ein Brief aus der Zukunft liegt auf der Box</h1>
-  <p class="lead">Die Gruppe knackt gemeinsam einen Geheimcode und öffnet den Tresor.</p>
-  <p class="lead" style="margin-top:30px">Im Tresor liegen Projektkärtchen mit Unterrichtsmodulen zum Klimaschutz. Die Klasse wählt eines aus und setzt es um.</p>
-</section>
-
-<section class="slide">
-  <h1>Sechs Stufen bis zum Tresor</h1>
-  <div class="grid3" style="margin-top:26px">
-    <div class="karte"><p class="tag">LEVEL 0</p><h2>Start</h2><p>Treibhausgase pro Kopf auf der Weltkarte ordnen</p></div>
-    <div class="karte"><p class="tag">LEVEL 1</p><h2>Treibhausgase</h2><p>Puzzleteile lösen, mit Infoheftchen pro Team</p></div>
-    <div class="karte"><p class="tag">LEVEL 2</p><h2>Klimabilanzen</h2><p>CO₂ von Personen berechnen, Länder mit Faden verbinden</p></div>
-    <div class="karte"><p class="tag">LEVEL 3</p><h2>Folgen</h2><p>Zeitungsartikel aus dem Jahr 2100 lesen und zuordnen</p></div>
-    <div class="karte"><p class="tag">LEVEL 4</p><h2>Alternativen</h2><p>Holzklötze ordnen, sinnvolle Handlungsalternativen wählen</p></div>
-    <div class="karte"><p class="tag">LEVEL 5</p><h2>Finale</h2><p>Tresor öffnen und ein Projekt aussuchen</p></div>
-  </div>
-</section>
-
-<section class="slide">
-  <h1>Fachlich ist viel drin</h1>
-  <div class="grid2" style="margin-top:34px">
-    <div class="karte"><h2>Themen</h2><ul>
-      <li>Treibhauseffekt und CO₂-Äquivalente</li>
-      <li>Klimagerechtigkeit: Wer verursacht, wer leidet?</li>
-      <li>Folgen des Klimawandels</li>
-      <li>Handlungsalternativen</li></ul></div>
-    <div class="karte"><h2>Fächer</h2><ul>
-      <li>Geografie (Schwerpunkt)</li>
-      <li>Physik und Chemie</li>
-      <li>Englisch, Deutsch, Kunst</li>
-      <li>Mathe: Rechnen mit Emissionen</li></ul></div>
-  </div>
-</section>
-
-<section class="slide">
-  <h1>Was wir zum Bauen brauchen</h1>
-  <div class="grid2" style="margin-top:26px;grid-template-columns:1.8fr 1fr">
-    <div class="karte"><h2>Material</h2><ul>
-      <li>4 Kartons in verschiedenen Größen</li>
-      <li>Kette (3 m) und Vorhängeschloss</li>
-      <li>Tresor mit vierstelligem Zahlenschloss</li>
-      <li>30 Holzklötze, 30 Saugnäpfe, 5 Papiertüten</li>
-      <li>Umschläge, Fäden, Whiteboard-Stifte</li>
-      <li>Drucker für A1 bis A7</li></ul></div>
-    <div class="karte"><p class="zahl" style="font-size:96px">45</p><h2>Dateien</h2><p>kostenlos zum Download: 44 PDFs und eine Übersichtstabelle</p></div>
-  </div>
-  <p class="klein">Die Bauanleitung empfiehlt: Das Spiel baut nicht die Gruppe, die es später spielt. Gedacht ist es für Jugendliche ab 14 Jahren.</p>
-</section>
-
-<section class="slide">
-  <h1>Drei Wege für die AG</h1>
-  <div class="grid3" style="margin-top:30px">
-    <div class="karte"><p class="tag">WEG A</p><h2>Selbst spielen</h2><p>Wir spielen das fertige Spiel. Dafür müsste es jemand anderes bauen, sonst kennen wir schon die Lösungen.</p></div>
-    <div class="karte"><p class="tag">WEG B</p><h2>Bauen und weitergeben</h2><p>Wir bauen die Box und leiten andere Klassen an. Die Älteren aus der AG übernehmen die Spielleitung.</p></div>
-    <div class="karte"><p class="tag">WEG C</p><h2>Eigene Version</h2><p>Wir nehmen die Idee und erfinden ein eigenes Escape-Spiel, zum Beispiel über unser Schulgelände.</p></div>
-  </div>
-  <p class="klein">Das sind nur Ideen zum Diskutieren. Es ist noch nichts entschieden.</p>
-</section>
-
-<section class="slide" data-min="10">
-  <h1>Was meint ihr?</h1><span class="badge">10 Min. · Plenum</span>
-  <div data-fragenfeld data-impulse="Was findet ihr spannend, was eher nicht?|Für wen sollten wir es bauen oder spielen?|Was würdet ihr anders machen?|Wer hätte Lust mitzubauen?"></div>
-</section>
-
-<section class="slide">
-  <h1>Woher das Material kommt</h1>
-  <div class="karte" style="margin-top:34px"><ul>
-    <li>Download-Seite: escape-climate-change.de (Bereich ECC DIY)</li>
-    <li>Herausgeber: ECOMOVE International e.V. und GEO°BOUND UG, © 2020</li>
-    <li>Die Seite nennt keine Lizenz. Vor einem Einsatz außerhalb der AG fragen wir nach.</li>
-    <li>Weitere Varianten: ECC Remote, Level Extensions, ECC Kleingruppen</li></ul></div>
-  <p class="klein"><a href="https://www.escape-climate-change.de/download-diy-dateiliste.html" rel="noopener">escape-climate-change.de: Download ECC DIY</a></p>
-</section>
-
-<div id="nav"><i></i></div>
-<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
+<body class="pr-body pr-geo" data-speicher="praes-ag-escape-climate-change" data-root="../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Umwelt-AG, ein Vorschlag</span></p><h1>Escape Climate Change</h1><p class="pr-lead">Ein Klima-Escape-Spiel zum Selberbauen. Wollen wir das machen?</p></div><figure class="pr-titel-foto"><img src="bilder/schloss.webp" width="768" height="940" alt="Vorhängeschloss mit vier Zahlenrädern" loading="lazy" decoding="async"><figcaption>Foto: rjp, CC BY 2.0, <a href="https://www.flickr.com/photos/zimpenfish/5655704124" rel="noopener">Flickr</a>, Ausschnitt</figcaption></figure></section>
+<section class="pr-folie" aria-label="Das Spiel"><p class="pr-phase"><span>Das Spiel</span><span class="pr-form">alle</span></p><h2>Eine Box, ein Tresor, 60 Minuten</h2><div class="ec-drei"><div><p class="zahl">60 Min.</p><h3>Spielzeit</h3><p>ab dem Öffnen des ersten Schlosses</p></div><div><p class="zahl">10–30</p><h3>Personen</h3><p>empfohlen sind 15 bis 20</p></div><div><p class="zahl">5 Teams</p><h3>Teamarbeit</h3><p>zeitweise arbeitet die Gruppe in 5 Teams</p></div></div><p class="ec-satz"><b>Kein Wettkampf:</b> Alle Teams arbeiten zusammen und lösen gemeinsam einen Geheimcode.</p></section>
+<section class="pr-folie pr-dunkel ge-dicht" aria-label="Der Anfang"><p class="pr-phase"><span>Das Spiel</span><span class="pr-form">alle</span></p><h2>Ein Brief aus der Zukunft liegt auf der Box</h2><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 480px"><div><div class="ec-foto"><img src="bilder/brief.webp" width="1024" height="585" alt="Rückseite eines alten, vergilbten Briefumschlags" loading="lazy" decoding="async"></div></div><div><p class="ec-satz" style="margin-top:0">Die Gruppe knackt gemeinsam einen Geheimcode und öffnet den Tresor.</p><p class="ec-satz">Im Tresor liegen Projektkärtchen mit Unterrichtsmodulen zum Klimaschutz. Die Klasse wählt eines aus und setzt es um.</p></div></div><p class="pr-nachweis ge-fest">Foto: Wystan, CC BY 2.0, <a href="https://www.flickr.com/photos/70251312@N00/14303647018" rel="noopener">Flickr</a></p></section>
+<section class="pr-folie ge-dicht" aria-label="Sechs Stufen"><p class="pr-phase"><span>Das Spiel</span><span class="pr-form">alle</span></p><h2>Sechs Stufen bis zum Tresor</h2><ol class="ec-stufen"><li><img src="../../../../assets/garden/bilder/weltkarte-relief.jpg" alt="Weltkarte mit Relief" width="1024" height="512"><div><small>Level 0</small><h3>Start</h3><p>Treibhausgase pro Kopf auf der Weltkarte ordnen</p></div></li><li><span class="ohne"><b>CO₂ · CH₄ · N₂O</b><span>wichtige Treibhausgase</span></span><div><small>Level 1</small><h3>Treibhausgase</h3><p>Puzzleteile lösen, mit Infoheftchen pro Team</p></div></li><li><span class="ohne"><b>? t CO₂</b><span>pro Person und Jahr</span></span><div><small>Level 2</small><h3>Klimabilanzen</h3><p>CO₂ von Personen berechnen, Länder mit Faden verbinden</p></div></li><li><span class="ohne"><b>2100</b><span>Nachrichten aus der Zukunft</span></span><div><small>Level 3</small><h3>Folgen</h3><p>Zeitungsartikel aus dem Jahr 2100 lesen und zuordnen</p></div></li><li><img src="bilder/holz.webp" width="1024" height="683" alt="Bunte Holzklötze in einer runden Dose" loading="lazy" decoding="async"><div><small>Level 4</small><h3>Alternativen</h3><p>Holzklötze ordnen, sinnvolle Handlungsalternativen wählen</p></div></li><li><img src="bilder/tresor.webp" width="766" height="1024" alt="Alte Tresortür mit Drehschloss" loading="lazy" decoding="async"><div><small>Level 5</small><h3>Finale</h3><p>Tresor öffnen und ein Projekt aussuchen</p></div></li></ol><p class="pr-nachweis ge-fest">Karte: eigene Karte, Höhen Mapzen (SRTM, GMTED2010, ETOPO1), Küsten Natural Earth · Foto: Suzette, CC BY 2.0, <a href="https://www.flickr.com/photos/suzettesuzette/4963232190" rel="noopener">Flickr</a> · Foto: Littletowngirl, CC BY 2.0, <a href="https://www.flickr.com/photos/9610720@N03/3445567628" rel="noopener">Flickr</a></p></section>
+<section class="pr-folie" aria-label="Themen"><p class="pr-phase"><span>Das Spiel</span><span class="pr-form">alle</span></p><h2>Fachlich ist viel drin</h2><div class="ge-zwei" style="grid-template-columns:1fr 1fr"><div><div class="ec-liste"><h3>Themen</h3><ul><li>Treibhauseffekt und CO₂-Äquivalente</li><li>Klimagerechtigkeit: Wer verursacht, wer leidet?</li><li>Folgen des Klimawandels</li><li>Handlungsalternativen</li></ul></div></div><div><div class="ec-liste"><h3>Fächer</h3><ul><li>Geografie (Schwerpunkt)</li><li>Physik und Chemie</li><li>Englisch, Deutsch, Kunst</li><li>Mathe: Rechnen mit Emissionen</li></ul></div></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Material"><p class="pr-phase"><span>Bauen</span><span class="pr-form">alle</span></p><h2>Was wir zum Bauen brauchen</h2><div class="ec-material"><img src="bilder/kisten.webp" width="1024" height="648" alt="Gestapelte Umzugskartons in einem Zimmer" loading="lazy" decoding="async"><img src="bilder/schloss.webp" width="768" height="940" alt="Vorhängeschloss mit vier Zahlenrädern" loading="lazy" decoding="async"><img src="bilder/tresor.webp" width="766" height="1024" alt="Alte Tresortür mit Drehschloss" loading="lazy" decoding="async"><img src="bilder/holz.webp" width="1024" height="683" alt="Bunte Holzklötze in einer runden Dose" loading="lazy" decoding="async"></div><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 500px"><div><div class="ec-liste"><ul><li>4 Kartons in verschiedenen Größen</li><li>Kette (3 m) und Vorhängeschloss</li><li>Tresor mit vierstelligem Zahlenschloss</li><li>30 Holzklötze, 30 Saugnäpfe, 5 Papiertüten</li><li>Umschläge, Fäden, Whiteboard-Stifte</li><li>Drucker für A1 bis A7</li></ul></div></div><div><p class="ec-dateien"><b>45</b> Dateien, kostenlos zum Download: 44 PDFs und eine Übersichtstabelle</p><p class="pr-tipp">Die Bauanleitung empfiehlt: Das Spiel baut nicht die Gruppe, die es später spielt. Gedacht ist es für Jugendliche ab 14 Jahren.</p></div></div><p class="pr-nachweis ge-fest">Foto: brownpau, CC BY 2.0, <a href="https://www.flickr.com/photos/brownpau/16943503132" rel="noopener">Flickr</a>, Ausschnitt · Foto: rjp, CC BY 2.0, <a href="https://www.flickr.com/photos/zimpenfish/5655704124" rel="noopener">Flickr</a>, Ausschnitt · Foto: Littletowngirl, CC BY 2.0, <a href="https://www.flickr.com/photos/9610720@N03/3445567628" rel="noopener">Flickr</a> · Foto: Suzette, CC BY 2.0, <a href="https://www.flickr.com/photos/suzettesuzette/4963232190" rel="noopener">Flickr</a></p></section>
+<section class="pr-folie" aria-label="Drei Wege"><p class="pr-phase"><span>Unsere AG</span><span class="pr-form">alle</span></p><h2>Drei Wege für die AG</h2><div class="ec-drei"><div><p class="weg">Weg A</p><h3>Selbst spielen</h3><p>Wir spielen das fertige Spiel. Dafür müsste es jemand anderes bauen, sonst kennen wir schon die Lösungen.</p></div><div><p class="weg">Weg B</p><h3>Bauen und weitergeben</h3><p>Wir bauen die Box und leiten andere Klassen an. Die Älteren aus der AG übernehmen die Spielleitung.</p></div><div><p class="weg">Weg C</p><h3>Eigene Version</h3><p>Wir nehmen die Idee und erfinden ein eigenes Escape-Spiel, zum Beispiel über unser Schulgelände.</p></div></div><p class="pr-tipp" style="margin-top:22px">Das sind nur Ideen zum Diskutieren. Es ist noch nichts entschieden.</p></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Gespräch</span><button type="button" class="pr-zeit" data-min="10" aria-label="10 Minuten. Antippen startet die Uhr.">10 Min.</button><span class="pr-form">alle</span></p><h2>Was meint ihr?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was findet ihr spannend, was eher nicht?|Für wen sollten wir es bauen oder spielen?|Was würdet ihr anders machen?|Wer hätte Lust mitzubauen?">Was findet ihr spannend, was eher nicht?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Idee eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Idee eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippt eure Ideen ein. So sehen alle, was schon da ist.</p></div></section>
+<section class="pr-folie" aria-label="Quelle"><p class="pr-phase"><span>Quelle</span><span class="pr-form">alle</span></p><h2>Woher das Material kommt</h2><div class="ec-liste"><ul><li>Download-Seite: escape-climate-change.de (Bereich ECC DIY)</li><li>Herausgeber: ECOMOVE International e.V. und GEO°BOUND UG, © 2020</li><li>Die Seite nennt keine Lizenz. Vor einem Einsatz außerhalb der AG fragen wir nach.</li><li>Weitere Varianten: ECC Remote, Level Extensions, ECC Kleingruppen</li></ul></div><p class="ec-satz"><a href="https://www.escape-climate-change.de/download-diy-dateiliste.html" rel="noopener">escape-climate-change.de: Download ECC DIY</a></p></section>
 </div>
-</div>
-<div id="notiz"></div>
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../../../">Zu Geografie</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../assets/garden/praes.js" defer></script>
 
-<script>
-(function(){
-  var buehne=document.getElementById('buehne'),stage=document.getElementById('stage'),notiz=document.getElementById('notiz'),balken=document.querySelector('#nav i');
-  var slides=[].slice.call(document.querySelectorAll('.slide')),cur=0;
-  function fit(){var s=Math.min(buehne.clientWidth/1280,buehne.clientHeight/720);stage.style.transform='translate(-50%,-50%) scale('+s+')'}
-  function show(n){
-    cur=Math.max(0,Math.min(slides.length-1,n));
-    slides.forEach(function(s,i){s.classList.toggle('on',i===cur)});
-    balken.style.width=((cur+1)/slides.length*100)+'%';
-    document.getElementById('zur').disabled=cur===0;document.getElementById('vor').disabled=cur===slides.length-1;
-    notiz.textContent=slides[cur].getAttribute('data-notes')||'';
-    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
-  }
-  function tippt(t){return t&&(t.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(t.tagName))}
-  document.addEventListener('keydown',function(e){
-    if(tippt(e.target)||e.ctrlKey||e.metaKey||e.altKey)return;
-    if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&e.target.tagName!=='BUTTON')){e.preventDefault();show(cur+1)}
-    else if(e.key==='ArrowLeft'||e.key==='PageUp'){show(cur-1)}
-    else if(e.key==='n'||e.key==='N'){notiz.classList.toggle('an')}
-    else if(e.key==='f'||e.key==='F'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(x){}}
-  });
-  document.getElementById('vor').onclick=function(){show(cur+1)};
-  document.getElementById('zur').onclick=function(){show(cur-1)};
-  window.addEventListener('resize',fit);fit();
-  var h=parseInt((location.hash||'').replace('#',''),10);show(isNaN(h)?0:h-1);
-})();
-</script>
-<script src="../../../../assets/js/praesentation.js" defer></script>
+<script src="../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../assets/garden/praes-extra.js" defer></script>
+<script src="../../../../assets/garden/praes-ueben.js" defer></script>
 </body>
 </html>

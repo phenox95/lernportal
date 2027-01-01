@@ -62,6 +62,37 @@
       var text = "Bildbreite: etwa " + laenge(Math.pow(10, p[1] + (q[1] - p[1]) * a));
       if (massEl.textContent !== text) massEl.textContent = text;
     }
+    /* Namen am Bildrand: Passt der Kasten nicht ins Bild (schmaler Film am iPad), klappt er auf die andere
+       Seite oder rückt nach innen. Liegt der Punkt selbst außerhalb, ist der Name aus. */
+    var seite = [], rand = [];
+    for (var e = 0; e < namen.length; e++) seite.push(namen[e].getAttribute("data-seite") || "mitte");
+    function setze(el, wert, dx) {
+      if (el.getAttribute("data-seite") !== wert) el.setAttribute("data-seite", wert);
+      el.querySelector("b").style.marginLeft = dx ? Math.round(dx) + "px" : "";
+    }
+    function passeEin(j) {
+      var el = namen[j], b = el.querySelector("b"), breit = bild.clientWidth;
+      if (!b || !breit) return;
+      var x = parseFloat(el.style.left) / 100 * breit, r = rand[j];
+      if (!r || r[2] !== breit) {
+        setze(el, seite[j], 0);
+        var punkt = el.getBoundingClientRect().left, k = b.getBoundingClientRect();
+        r = rand[j] = [k.left - punkt, k.right - punkt, breit];
+      }
+      var links = x + r[0], rechts = x + r[1], halb = (r[1] - r[0]) / 2;
+      if (links >= 0 && rechts <= breit) { setze(el, seite[j], 0); return; }
+      if (seite[j] === "links" || seite[j] === "rechts") {
+        if (x - r[1] >= 0 && x - r[0] <= breit) { setze(el, seite[j] === "links" ? "rechts" : "links", 0); return; }
+        links = x - halb; rechts = x + halb;
+        setze(el, parseFloat(el.style.top) / 100 * bild.clientHeight < 60 ? "unten" : "oben", links < 0 ? -links : Math.min(0, breit - rechts));
+        return;
+      }
+      setze(el, seite[j], links < 0 ? -links : breit - rechts);
+    }
+    function imBild(el) {
+      var x = parseFloat(el.style.left), y = parseFloat(el.style.top);
+      return !(x < 0 || x > 100 || y < 0 || y > 100);
+    }
     v.removeAttribute("controls"); steuer.hidden = false;
     bild.className += " js";
 
@@ -70,8 +101,9 @@
       if (v.duration) zeit.value = Math.round(t / v.duration * 1000);
       for (var j = 0; j < namen.length; j++) {
         var an = (t >= von[j] && t <= bis[j]) || (ende && bis[j] > 1e8);
-        namen[j].className = "bfilm-name" + (an ? " an" : "");
         if (an && bahnen[j]) lege(namen[j], bahnen[j], t);
+        if (an) { an = imBild(namen[j]); if (an) passeEin(j); } else rand[j] = null;
+        namen[j].className = "bfilm-name" + (an ? " an" : "");
       }
       if (massEl) messe(t);
       if (stand) stand.textContent = (Math.round(t * 10) / 10).toFixed(1).replace(".", ",") + " s";
@@ -118,6 +150,7 @@
       }, { threshold: 0.6 });
       io.observe(v);
     }
+    window.addEventListener("resize", zeige);
     zeige();
   }
   for (var k = 0; k < filme.length; k++) einrichten(filme[k]);

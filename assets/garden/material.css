@@ -50,3 +50,86 @@ body{background:var(--color-paper);color:var(--color-ink);font-size:1.0625rem}
 .mat-neu .tf-abschnitt.zu .tf-abschnitt-titel a{pointer-events:none}
 .mat-neu .tf-abschnitt.zu .tf-abschnitt-titel a span{text-decoration:none!important}
 }
+
+/* Themenfeld-Seite (themenfeld/): Kopf aus stundenseite.css, darunter Reihen und Stunden */
+.tf-seite .sts-bild img{height:14rem}
+.tf-seite .sts-kopf-innen{min-height:14rem}
+.tf-lang{margin:.75rem 0 0;max-width:30em;font-size:1.1875rem;line-height:1.5;color:var(--color-accent-ink)}
+@media(min-width:56em){.tf-seite .sts-bild img{height:18rem}.tf-seite .sts-kopf-innen{min-height:25rem}}
+.tf-seite .wrap{padding-top:1.5rem;padding-bottom:4rem}
+.tf-seite .tf-verbindungen{margin-top:0}
+.tf-seite .vn-details{border-color:var(--color-ink)}
+.tf-seite .vn-summary .vn-titel,.tf-seite .reihe-titel{font-family:var(--font-display);font-weight:600;letter-spacing:0}
+.tf-seite .vn-summary .vn-titel{font-size:1.375rem}
+.tf-seite #project-list .reihe-titel{font-size:1.75rem}
+.tf-seite .vn-count,.tf-seite .reihe-zahl,.tf-seite .vn-sub,.tf-seite .vn-legende,.tf-seite .vn-grund,.tf-seite .stunde-mehr summary{font-size:1rem}
+.tf-seite .vn-mitte,.tf-seite .vn-knoten,.tf-seite .vn-knoten .tf-icon,.tf-seite .empty-message{border-radius:2px}
+.tf-seite .bg-knopf{display:inline-block;box-sizing:border-box;min-height:2.75rem;padding:.5rem 1.1rem;border:2px solid var(--color-ink);border-radius:2px;background:none;color:var(--color-ink);font-weight:700;font-size:1.0625rem;line-height:1.5;text-decoration:none}
+.tf-seite .row-title{font-size:1.125rem}
+.tf-seite #tf-aktuell h2{font-family:var(--font-display);font-weight:600;font-size:1.75rem}
+.tf-seite #project-list.fertig{min-height:0}
+.tf-seite #tf-aktuell{margin-top:3rem}
+.tf-seite #tf-aktuell a{text-decoration:none}
+.tf-seite #tf-aktuell a .row-title,.tf-seite #tf-aktuell p a{text-decoration:underline;text-underline-offset:.2em}
+.mat-neu.tf-seite .wrap{max-width:var(--container)}
+.tf-seite .woche-hinweis,.tf-seite #tf-aktuell .row-meta,.tf-seite .news-ein,.tf-seite .news-ziele{font-size:1rem}
+
+/* Themenfeld-Seite: drei Bereiche (Stunden, Üben, Modelle und Filme), immer nur einer sichtbar. Inhalt: themenfeldBereiche() in app.js */
+.tf-seite .sts-kopf-innen{min-height:0;padding-top:1.25rem;padding-bottom:1.5rem}
+.tf-seite .sts-bild img{height:11rem}
+.tf-seite .tf-lang{margin-top:.5rem}
+.tfn-wahl{display:flex;flex-wrap:wrap;margin:0 0 2rem;border-bottom:2px solid var(--color-ink)}
+.tfn-wahl button{min-height:3.25rem;margin:0;padding:.5rem 1.4rem;border:0;border-radius:0;background:none;color:var(--color-ink);font:700 1.1875rem/1.3 var(--font-body);cursor:pointer}
+.tfn-wahl button[aria-selected=true]{background:var(--color-ink);color:var(--color-paper)}
+.tfn-wahl button:focus-visible,.tfn-zeile:focus-visible,.tfn-karte:focus-visible{outline:3px solid var(--color-focus);outline-offset:2px}
+.tfn-n{margin-left:.3rem;font-weight:400}
+.tfn-bereich:focus{outline:0}
+.tfn-reihe{margin:0 0 2.5rem;break-inside:avoid}
+.mat-neu #project-list .tfn-reihe h2{margin:0;font-size:1.625rem;line-height:1.2}
+.tfn-zahl{margin:.2rem 0 .75rem;font-size:1rem;color:var(--color-muted)}
+.tfn-liste{list-style:none;margin:0;padding:0;border-top:2px solid var(--color-ink)}
+.tfn-liste li{margin:0;border-bottom:1px solid var(--color-rule-2);scroll-margin-top:6rem;break-inside:avoid}
+.tfn-zeile{display:flex;align-items:center;min-height:3.25rem;padding:.55rem 0}
+.tfn-nr{flex:none;width:2.75rem;font-family:var(--font-display);font-weight:600;font-size:1.375rem;font-variant-numeric:lining-nums tabular-nums;color:var(--fach)}
+.tfn-text{min-width:0}
+.tfn-titel{display:block;font-size:1.125rem;font-weight:700;line-height:1.35;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.tfn-klein{display:block;margin-top:.1rem;font-size:1rem;line-height:1.4;color:var(--color-muted)}
+.tfn-karten{list-style:none;margin:0 0 2.5rem;padding:0;display:grid;grid-template-columns:minmax(0,1fr);grid-gap:.75rem}
+.tfn-karte{display:block;height:100%;box-sizing:border-box;padding:1rem;background:var(--color-paper-2)}
+.tfn-karte .tfn-klein{margin:0 0 .15rem}
+.tfn-karte .tfn-titel{font-family:var(--font-display);font-weight:600;font-size:1.25rem}
+.tfn-mehr{margin-top:1rem}
+.tfn-mehr .vn-details{margin:0;border-width:1px 0 0;border-color:var(--color-rule-2)}
+.tf-seite .tfn-mehr .vn-titel,.tf-seite .tfn-mehr #tf-aktuell h2{font-size:1.1875rem}
+.tf-seite .tfn-mehr #tf-aktuell{margin:0}
+@media (hover:hover) and (pointer:fine){.tfn-zeile:hover .tfn-titel,.tfn-karte:hover .tfn-titel{text-decoration-thickness:3px}}
+@media (min-width:40em){.tfn-karten{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:56em){
+.tf-seite .sts-bild img{height:13rem}
+.tfn-lang .tfn-liste{columns:2;column-gap:3rem}
+.tfn-zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:0 3rem;align-items:start}
+.tfn-zwei[hidden]{display:none}
+.tfn-zwei .tfn-lang{grid-column:1/-1}
+}
+@media (min-width:72em){.tfn-karten{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:40em){
+.tf-seite .sts-bild{display:none}
+.tfn-wahl{margin-bottom:1.5rem}
+.tfn-wahl button{flex:1 1 auto;padding:.5rem .4rem;font-size:1.0625rem}
+.tfn-breit{display:none}
+.tfn-liste{border-top:0}
+.tfn-liste li{margin:0 0 .6rem;border:1px solid var(--color-rule);background:var(--color-paper-2)}
+.tfn-zeile{padding:.6rem .9rem}
+.tfn-nr{width:2.25rem}
+}
+@media print{.tfn-wahl{display:none}.tfn-bereich[hidden]{display:block!important}}
+
+/* Karten mit Bild (modelle.json): Themenseite, Suche, Modelle und Filme */
+.tfn-karte.mit-bild{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:0;text-decoration:none;color:var(--color-ink)}
+.tfn-karte.mit-bild img{display:block;-webkit-flex:none;flex:none;width:7.5rem;height:5.5rem;object-fit:cover}
+.tfn-karte.mit-bild .tfn-karte-text{display:block;min-width:0;padding:.6rem .9rem}
+.tfn-karte.mit-bild .tfn-titel{font-size:1.125rem;line-height:1.3}
+.tfn-suche{margin:1.5rem 0 .75rem;font-size:1.5rem}
+@media (min-width:40em){.tfn-karte.mit-bild{display:block}.tfn-karte.mit-bild img{width:100%;height:auto}.tfn-karte.mit-bild .tfn-karte-text{padding:.8rem 1rem 1rem}}
+.mat-neu .filters[hidden]{display:none}
+.mat-filter-knopf{min-height:2.75rem;margin:.25rem 0 0;padding:.4rem 1rem;border:2px solid var(--color-ink);border-radius:2px;background:none;color:var(--color-ink);font:700 1rem/1.4 var(--font-body);cursor:pointer}

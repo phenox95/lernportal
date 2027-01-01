@@ -1,177 +1,93 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
-<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gruppen losen</title>
 <link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/favicon/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
-<title>Gruppen losen – Lernportal</title>
-<meta name="description" content="Zufallsgenerator für Gruppen mit Sitzplan: Plätze und Nummern frei einstellen, Gruppen losen, Gruppennummer am Platz ablesen. Nichts wird gesendet.">
-<style>
-@font-face{font-family:Andika;src:url(../../assets/fonts/andika-regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Andika;src:url(../../assets/fonts/andika-bold.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{--g:#2F6F5E;--dk:#1F4F42;--mint:#EAF2EF;--grey:#5B6A63;--ink:#1A2B24;--y:#F4B400;--line:#cfd5d2}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--ink);font-family:Andika,Verdana,sans-serif;font-size:19px;line-height:1.45;text-align:left;padding-bottom:env(safe-area-inset-bottom);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-header{background:var(--dk);color:#fff;padding:max(14px,env(safe-area-inset-top)) 16px 16px}
-header p{margin:0;font-size:15px;opacity:.9}
-header h1{margin:2px 0 0;font-size:26px;line-height:1.2}
-main{max-width:62rem;margin:0 auto;padding:14px 16px 40px}
-.feld{border:3px solid var(--g);border-radius:16px;padding:12px 14px;margin:0 0 14px;background:#fff}
-.feld h2{margin:0 0 6px;font-size:20px}
-.hint{font-size:15px;color:var(--grey);margin:6px 0 0}
-button,select{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--y);outline-offset:2px}
-.b{min-height:52px;border:0;border-radius:14px;background:var(--g);color:#fff;font-weight:700;font-size:19px;padding:0 18px}
-.b.sec{background:var(--grey)}
-.b.gross{width:100%;min-height:68px;font-size:24px}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.row>.b{flex:1;min-width:8em}
-.modus{display:flex;gap:8px;margin:0 0 10px}
-.modus button{flex:1;min-height:50px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font-weight:700;font-size:17px}
-.modus button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.stepper{display:flex;align-items:stretch;gap:8px}
-.stepper button{width:52px;min-height:52px;border:3px solid var(--ink);border-radius:14px;background:#fff;font-size:28px;font-weight:700;color:var(--ink)}
-.stepper input,input.txt,select{font:700 24px Andika,Verdana,sans-serif;border:3px solid var(--ink);border-radius:14px;min-height:52px;color:var(--ink);background:#fff;text-align:center;-moz-appearance:textfield}
-.stepper input{width:4em}
-input.txt{width:9em;text-align:left;font-size:19px;padding:0 10px}
-select{font-size:18px;padding:0 8px;text-align:left}
-.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.maße{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 10px}
-.maße label{display:block;font-size:15px;color:var(--grey);margin:0 0 4px}
-label.opt{display:flex;align-items:center;gap:10px;min-height:44px;font-size:18px;margin:6px 0 0}
-label.opt input{width:26px;height:26px;accent-color:var(--g)}
-.status{min-height:1.6em;margin:8px 0 0;font-size:17px;color:var(--grey)}
-.status.fehler{color:#9B1C1C;font-weight:700}
-.tafel{margin:0 auto 8px;max-width:30rem;text-align:center;background:var(--ink);color:#fff;border-radius:8px;font-size:15px;padding:3px 0;letter-spacing:.08em}
-.plan{display:grid;gap:6px;margin:0 auto 10px;max-width:56rem}
-.platz{aspect-ratio:1/.82;min-height:44px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:22px;line-height:1.05;padding:0}
-.platz.gang{border:2px dashed var(--line);background:transparent;color:transparent}
-.platz.wahl{outline:4px solid var(--y);outline-offset:1px}
-.plan.erg .platz{cursor:default;aspect-ratio:1/.9}
-.platz .gr{font-size:min(7vw,38px)}
-.platz .nr{font-size:14px;font-weight:400;opacity:.85}
-.platz.sp{border-width:5px}
-.platz.sp .nr::after{content:" ★"}
-.legende{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
-.legende span{border:2px solid var(--ink);border-radius:10px;padding:4px 10px;font-size:17px}
-.gruppe{border-radius:10px}
-[hidden]{display:none!important}
-html.eingebettet header{display:none}
-.reiter{display:none}
-/* Eingebettet (Fenster in der Präsentation): ein Schritt je Reiter, alles passt ohne Scrollen und folgt der Fenstergröße */
-html.eingebettet,html.eingebettet body{height:100%;overflow:hidden}
-html.eingebettet body{display:flex;flex-direction:column;font-size:16px;line-height:1.3}
-html.eingebettet main{flex:1;min-height:0;display:flex;flex-direction:column;padding:6px 10px 8px;max-width:none;width:100%}
-html.eingebettet .reiter{display:flex;gap:6px;margin:0 0 6px}
-html.eingebettet .reiter button{flex:1;min-height:40px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font-weight:700;font-size:15px;padding:0 6px}
-html.eingebettet .reiter button[aria-pressed="true"]{background:var(--ink);color:#fff}
-html.eingebettet .reiter button:disabled{opacity:.4;cursor:not-allowed}
-html.eingebettet [data-tab]{display:none}
-html[data-tab="plan"].eingebettet [data-tab~="plan"],html[data-tab="wie"].eingebettet [data-tab~="wie"],html[data-tab="erg"].eingebettet [data-tab~="erg"]{display:block}
-html.eingebettet .feld,html.eingebettet #ergebnis{border-width:2px;border-radius:12px;padding:6px 8px;margin:0 0 6px}
-html.eingebettet .feld[data-tab~="plan"]:not([hidden]),html.eingebettet #ergebnis:not([hidden]){flex:1;min-height:0}
-html[data-tab="plan"].eingebettet .feld[data-tab~="plan"],html[data-tab="erg"].eingebettet #ergebnis:not([hidden]){display:flex;flex-direction:column}
-html.eingebettet .feld h2,html.eingebettet #h-erg,html.eingebettet #ergebnis>.hint{display:none}
-html.eingebettet .maße{gap:10px;margin:0 0 6px;align-items:flex-end}
-html.eingebettet .maße label{display:inline;margin:0 6px 0 0;font-size:14px}
-html.eingebettet .maße>div{display:flex;align-items:center}
-html.eingebettet .stepper button{width:38px;min-height:38px;font-size:22px;border-width:2px;border-radius:10px}
-html.eingebettet .stepper input,html.eingebettet input.txt,html.eingebettet select{min-height:38px;font-size:18px;border-width:2px;border-radius:10px}
-html.eingebettet .stepper input{width:3em}
-html.eingebettet .modus{margin:0 0 6px}
-html.eingebettet .modus button{min-height:38px;font-size:14px;border-width:2px;border-radius:10px}
-html.eingebettet .hint{font-size:13px;margin:3px 0 0}
-html.eingebettet #b-hilfe{margin:0 0 4px!important}
-html.eingebettet .tafel{font-size:12px;margin:0 auto 4px}
-html.eingebettet .feld[data-tab~="plan"] .plan,html.eingebettet #planerg{flex:1;min-height:60px;gap:4px;margin:0 auto 4px;max-width:none;width:100%}
-html.eingebettet .plan .platz,html.eingebettet .plan.erg .platz{aspect-ratio:auto!important;min-height:0!important;font-size:clamp(12px,3.4vmin,26px);border-width:2px;border-radius:8px}
-html.eingebettet .platz .gr{font-size:clamp(14px,4.6vmin,34px)}
-html.eingebettet .platz .nr{font-size:clamp(10px,2.2vmin,14px)}
-html.eingebettet .b{min-height:40px;font-size:16px;border-radius:10px;padding:0 12px}
-html.eingebettet .b.gross{min-height:52px;font-size:20px}
-html.eingebettet .row{gap:6px}
-html.eingebettet #renum{flex:none}
-html.eingebettet .legende{gap:4px;margin:0 0 4px;max-height:24%;overflow:auto}
-html.eingebettet .legende span{font-size:14px;padding:2px 8px;border-width:2px}
-html.eingebettet .status{min-height:1.2em;margin:2px 0 0;font-size:14px}
-html.eingebettet label.opt{min-height:36px;font-size:16px;margin:2px 0 0}
-html.eingebettet .feld[data-tab~="plan"] .row+.row{margin-top:6px!important}
-
-.g1{background:#F6D7D7}.g2{background:#D7E6F6}.g3{background:#DDF0D2}.g4{background:#F9EBB8}.g5{background:#E6D9F3}.g6{background:#CFEFEA}.g7{background:#FADDC4}.g8{background:#E1E1E1}.g9{background:#F3D3E6}.g10{background:#D5E8C0}
-@media (max-width:30rem){.platz{font-size:18px;border-width:2px;border-radius:8px}.plan{gap:4px}.stepper button{width:46px}}
-@media print{header,.feld,.aktionen,#los,.status,.hint,.tafel+.plan:not(.erg){display:none}.platz{border-width:2px}}
-</style>
+<link rel="manifest" href="../../manifest.json">
+<script src="../../assets/garden/offline.js" defer></script>
+<meta name="description" content="Sitzplan einstellen, Gruppen auslosen und am Platz ablesen. Nichts wird gesendet.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../assets/garden/gruppen.css">
+<script>
+/* Im Fenster der Präsentation (?eingebettet=1) ohne Kopf, Lesemodus und Fuß */
+if (/[?&]eingebettet=1/.test(location.search)) document.documentElement.className += " eingebettet";
+else document.write('<script src="../../assets/garden/garden.js"><\/script>');
+</script>
 </head>
 <body>
-<script>if(/[?&]eingebettet=1/.test(location.search))document.documentElement.className+=" eingebettet";</script>
-<header>
-  <p>Werkzeug für den Unterricht</p>
-  <h1>Gruppen losen – mit Sitzplan</h1>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="../../">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="../../">Start</a><a href="../../biologie/">Biologie</a><a href="../../geografie/">Geografie</a><a href="../../modelle/">Modelle und Filme</a><a href="../../alle/">Material</a><a href="../../nachrichten/">Nachrichten</a><a href="../../begriffe/">Begriffe</a><a href="../../kalender/">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
 </header>
-<main>
-  <nav class="reiter" id="reiter" aria-label="Schritte"><button type="button" data-t="plan" aria-pressed="true">1 Sitzplan</button><button type="button" data-t="wie" aria-pressed="false">2 Einteilen</button><button type="button" data-t="erg" aria-pressed="false" disabled>3 Ergebnis</button></nav>
-  <section class="feld" data-tab="plan" aria-labelledby="h-plan">
-    <h2 id="h-plan">1 · Sitzplan einstellen</h2>
-    <div class="maße">
-      <div><label for="r-n">Reihen</label><div class="stepper"><button type="button" id="r-minus" aria-label="eine Reihe weniger">−</button><input id="r-n" type="number" inputmode="numeric" min="1" max="8" value="4"><button type="button" id="r-plus" aria-label="eine Reihe mehr">+</button></div></div>
-      <div><label for="c-n">Plätze pro Reihe</label><div class="stepper"><button type="button" id="c-minus" aria-label="einen Platz weniger pro Reihe">−</button><input id="c-n" type="number" inputmode="numeric" min="1" max="10" value="6"><button type="button" id="c-plus" aria-label="einen Platz mehr pro Reihe">+</button></div></div>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="../../">Start</a></li><li><a href="../../biologie/">Biologie</a></li><li><a href="../../geografie/">Geografie</a></li><li><a href="../../modelle/">Modelle und Filme</a></li><li><a href="../../alle/">Material</a></li><li><a href="../../nachrichten/">Nachrichten</a></li><li><a href="../../begriffe/">Begriffe</a></li><li><a href="../../kalender/">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+
+<main id="inhalt" class="gl">
+<section class="rahmen gl-titel" aria-labelledby="h-gl">
+  <p class="klein neben"><a href="../../fuer-lehrkraefte/">Für Lehrkräfte</a></p>
+  <h1 id="h-gl">Gruppen losen</h1>
+  <p class="lead">Sitzplan einstellen, losen, Gruppe am Platz ablesen.</p>
+</section>
+<div class="rahmen gl-werk">
+  <nav class="gl-reiter" id="reiter" aria-label="Schritte"><button type="button" data-t="plan" aria-pressed="true">Sitzplan</button><button type="button" data-t="wie" aria-pressed="false">Einteilen</button><button type="button" data-t="erg" aria-pressed="false" disabled>Ergebnis</button></nav>
+  <section class="gl-plan-feld" data-tab="plan" aria-labelledby="h-plan">
+    <h2 id="h-plan">Sitzplan</h2>
+    <div class="gl-zeile gl-masse">
+      <div class="gl-mass"><label for="r-n">Reihen</label><div class="gl-zahl"><button type="button" id="r-minus" aria-label="eine Reihe weniger">−</button><input id="r-n" type="number" inputmode="numeric" min="1" max="8" value="4"><button type="button" id="r-plus" aria-label="eine Reihe mehr">+</button></div></div>
+      <div class="gl-mass"><label for="c-n">Plätze pro Reihe</label><div class="gl-zahl"><button type="button" id="c-minus" aria-label="einen Platz weniger pro Reihe">−</button><input id="c-n" type="number" inputmode="numeric" min="1" max="10" value="6"><button type="button" id="c-plus" aria-label="einen Platz mehr pro Reihe">+</button></div></div>
     </div>
-    <div class="modus" role="group" aria-label="Bearbeitungsart">
-      <button type="button" id="b-platz" aria-pressed="true">Platz oder Gang</button>
-      <button type="button" id="b-tausch" aria-pressed="false">Nummern tauschen</button>
-    </div>
-    <p class="hint" id="b-hilfe" style="margin:0 0 8px">Tippe ein Feld an: Platz entfernen (Gang) oder wieder setzen.</p>
-    <div class="tafel">TAFEL (vorne)</div>
+    <div class="gl-wahl" role="group" aria-label="Bearbeitungsart"><button type="button" id="b-platz" aria-pressed="true">Platz oder Gang</button><button type="button" id="b-tausch" aria-pressed="false">Nummern tauschen</button></div>
+    <p class="gl-hinweis" id="b-hilfe">Tippe ein Feld an: Platz entfernen (Gang) oder wieder setzen.</p>
+    <div class="gl-tafel">Tafel</div>
     <div class="plan" id="plan" role="group" aria-label="Sitzplan bearbeiten"></div>
-    <p class="hint" id="p-info"></p>
-    <div class="row" style="margin-top:8px">
-      <button type="button" class="b sec" id="renum">Alle neu durchnummerieren</button>
-    </div>
-    <div class="row" style="margin-top:12px">
-      <input class="txt" id="pname" type="text" maxlength="24" placeholder="Klasse, z. B. 7a" aria-label="Name für den Plan" autocomplete="off">
-      <button type="button" class="b sec" id="speichern" style="flex:none">Speichern</button>
-      <select id="laden" aria-label="Gespeicherten Plan laden"><option value="">Plan laden …</option></select>
-      <button type="button" class="b sec" id="loeschen" style="flex:none">Löschen</button>
-    </div>
-    <p class="hint">Jede Nummer gehört zu einem Kind und bleibt beim Entfernen oder Tauschen von Plätzen bestehen. Lücken in der Nummerierung sind gewollt. Gespeichert werden nur Raster und Nummern in diesem Browser, keine Namen.</p>
+    <div class="gl-zeile gl-unter"><p class="gl-hinweis" id="p-info"></p><button type="button" class="gl-text" id="renum">Neu durchnummerieren</button></div>
   </section>
-
-  <section class="feld" data-tab="wie" aria-labelledby="h-wie">
-    <h2 id="h-wie">2 · Wie wird eingeteilt?</h2>
-    <div class="modus" role="group" aria-label="Einteilungsart">
-      <button type="button" id="e-anz" aria-pressed="true">Anzahl der Gruppen</button>
-      <button type="button" id="e-gr" aria-pressed="false">Größe der Gruppen</button>
-    </div>
-    <div class="stepper"><button type="button" id="g-minus" aria-label="weniger">−</button><input id="g-n" type="number" inputmode="numeric" min="2" max="26" value="4" aria-label="Wert"><button type="button" id="g-plus" aria-label="mehr">+</button></div>
-    <p class="hint" id="g-info"></p>
-    <div class="modus" role="group" aria-label="Verteilung" style="margin-top:10px">
-      <button type="button" id="v-zufall" aria-pressed="true">Zufällig mischen</button>
-      <button type="button" id="v-nachbar" aria-pressed="false">Sitznachbarn zusammen</button>
-    </div>
-    <label class="opt"><input type="checkbox" id="sprecher">In jeder Gruppe eine Sprecher-Nummer losen (★)</label>
+  <div class="gl-rechts">
+  <section class="gl-wie-feld" data-tab="wie" aria-labelledby="h-wie">
+    <h2 id="h-wie">Einteilen</h2>
+    <div class="gl-wahl" role="group" aria-label="Einteilungsart"><button type="button" id="e-anz" aria-pressed="true">Anzahl der Gruppen</button><button type="button" id="e-gr" aria-pressed="false">Größe der Gruppen</button></div>
+    <div class="gl-zeile"><div class="gl-zahl"><button type="button" id="g-minus" aria-label="weniger">−</button><input id="g-n" type="number" inputmode="numeric" min="2" max="26" value="4" aria-label="Wert"><button type="button" id="g-plus" aria-label="mehr">+</button></div><p class="gl-hinweis" id="g-info"></p></div>
+    <div class="gl-wahl" role="group" aria-label="Verteilung"><button type="button" id="v-zufall" aria-pressed="true">Zufällig mischen</button><button type="button" id="v-nachbar" aria-pressed="false">Sitznachbarn zusammen</button></div>
+    <label class="gl-haken"><input type="checkbox" id="sprecher"><span>In jeder Gruppe eine Sprecher-Nummer losen (★)</span></label>
   </section>
-
-  <button type="button" class="b gross" id="los" data-tab="wie">Gruppen losen</button>
+  <button type="button" class="gl-los" id="los" data-tab="wie">Gruppen losen</button>
   <p class="status" id="status" data-tab="plan wie erg" role="status" aria-live="polite"></p>
-
-  <section id="ergebnis" data-tab="erg" hidden aria-labelledby="h-erg">
-    <h2 id="h-erg" style="font-size:22px;margin:12px 0 8px">Ergebnis am Sitzplan</h2>
-    <p class="hint" style="margin:0 0 8px">Großer Buchstabe = Gruppe, kleine Zahl = Platznummer.</p>
-    <div class="tafel">TAFEL (vorne)</div>
+  <section class="gl-merken" data-tab="plan" aria-labelledby="h-merken">
+    <h2 id="h-merken">Plan merken</h2>
+    <div class="gl-zeile"><input class="gl-name" id="pname" type="text" maxlength="24" placeholder="Klasse, z. B. 7a" aria-label="Name für den Plan" autocomplete="off"><button type="button" class="gl-knopf" id="speichern">Speichern</button></div>
+    <div class="gl-zeile"><select id="laden" aria-label="Gespeicherten Plan laden"><option value="">Plan laden …</option></select><button type="button" class="gl-knopf" id="loeschen">Löschen</button></div>
+    <p class="gl-hinweis gl-nur-seite">Jede Nummer gehört zu einem Kind und bleibt auch beim Tauschen bestehen. Gespeichert werden nur Plätze und Nummern in diesem Browser, keine Namen.</p>
+  </section>
+  </div>
+  <section class="gl-ergebnis" id="ergebnis" data-tab="erg" hidden aria-labelledby="h-erg">
+    <h2 id="h-erg">Eure Gruppen</h2>
+    <p class="gl-hinweis gl-nur-seite">Großer Buchstabe: Gruppe. Kleine Zahl: Platznummer.</p>
+    <div class="gl-tafel">Tafel</div>
     <div class="plan erg" id="planerg" role="group" aria-label="Sitzplan mit Gruppen"></div>
     <div class="legende" id="legende"></div>
-    <div class="row aktionen">
-      <button type="button" class="b sec" id="neu">Neu mischen</button>
-      <button type="button" class="b sec" id="kopie">Als Text kopieren</button>
-      <button type="button" class="b sec" id="druck">Drucken</button>
-    </div>
+    <div class="gl-zeile aktionen"><button type="button" class="gl-knopf" id="neu">Neu mischen</button><button type="button" class="gl-knopf" id="kopie">Als Text kopieren</button><button type="button" class="gl-knopf" id="druck">Drucken</button></div>
   </section>
+</div>
 </main>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="../../stunden/">Alle Stunden</a></li><li><a href="../../alle/">Alle Materialien</a></li><li><a href="../../werkzeuge/karteikasten/">Karteikasten</a></li><li><a href="../../labor/begriffe-sprachen/">Begriffe in Familiensprachen</a></li><li><a href="../../suchsel/">Suchsel</a></li><li><a href="../../bne/">Nachhaltigkeit</a></li></ul>
+    <ul class="klein"><li><a href="../../hilfe/">Hilfe</a></li><li><a href="../../fuer-lehrkraefte/">Für Lehrkräfte</a></li><li><a href="../../werkzeuge/quellenblatt/">Quellenblatt</a></li><li><a href="../../impressum/">Impressum</a></li><li><a href="../../datenschutz/">Datenschutz</a></li><li><a href="../../assets/garden/LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
 <script>
 (function () {
   "use strict";

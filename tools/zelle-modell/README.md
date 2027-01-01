@@ -1,9 +1,12 @@
 # Zelle aufschneiden: so entstehen die Bilder
 
-**Tierzelle** (`echt/`): Fresszelle `jrc_macrophage-2` von OpenOrganelle (HHMI Janelia, CC BY 4.0). Alles im selben Arbeitsordner starten:
-1. `python3 lade.py jrc_macrophage-2 <Pfad im N5> s3 m3-<name>.npy` für em und die Masken nucleus, ne, nucleolus, mito, golgi, er, lyso, endo, ld
-2. `python3 feld2.py` macht daraus glatte Felder `f-*.npy`
-3. `python3 scheibe.py jrc_macrophage-2 <2 × (Schnitt + 34)> s2 e2-<Schnitt + 34>.npy` lädt die feinen Aufnahmen für jeden Schnitt
-4. `bash reihe.sh .8` rechnet `tier-0..6.png` (rund 5 Min.), `python3 mikro.py .` die grauen Schnitte daneben
+Je Zelle 25 Bilder: 0 ist die ganze Zelle, 1 bis 24 sind Schnitte von oben nach unten. Dazu 24 graue Schnitte.
 
-**Pflanzenzelle**: `python3 pflanze.py ORDNER 1600` (Abstandsfelder, rund 1 Min. je Schnitt). Chloroplasten gemalt nach EMPIAR-11831 (Tabakblatt, CC0).
+**Tierzelle** (`echt/`): Fresszelle `jrc_macrophage-2` von OpenOrganelle (HHMI Janelia, CC BY 4.0). Alles im selben Arbeitsordner:
+1. `bash hol.sh` lädt Aufnahme, Masken der Zellbestandteile und die feinen Schnitte (rund 3 GB, 5 Min.)
+2. `python3 feld2.py` macht daraus glatte Felder `f-*.npy`
+3. `bash reihe.sh` rechnet die Modelle (30 s je Schnitt), `python3 mikro.py ORDNER` die grauen Schnitte
+
+**Pflanzenzelle**: `zelle.py` baut die Formen als Abstandsfelder und malt die Schnittfläche nach echten Aufnahmen vom Tabakblatt (EMPIAR-11831, CC0).
+1. `python3 netze.py` macht daraus Netze für Zellwand und Haut der Vakuole, mit Farbmerkmalen je Punkt
+2. `bash reihe.sh` rechnet mit Blender (rund 1 Min. je Schnitt, Studiolicht `studio_small_09` von Poly Haven), `python3 mikro.py` die grauen Schnitte

@@ -1,24 +1,54 @@
-<!doctype html>
-<html lang="de" class="lp-vorlage">
+<!DOCTYPE html>
+<html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
-  <link rel="icon" href="../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="../../../../assets/favicon/favicon.ico" sizes="48x48">
-  <link rel="apple-touch-icon" href="../../../../assets/favicon/apple-touch-icon.png">
-  <title>Materialseite – Lernportal</title>
-  <link rel="stylesheet" href="../../../../assets/css/material.css">
-  <link rel="stylesheet" href="../../../../assets/css/materialseite.css">
-  <script src="../../../../assets/js/prefs.js"></script>
-  <script src="../../../../assets/js/material.js" defer></script>
-  <script src="../../../../assets/js/materialseite.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warum sind Zellen so unterschiedlich groß?: Lernportal</title>
+<link rel="icon" href="../../../../assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../../assets/favicon/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../../../assets/favicon/apple-touch-icon.png">
+<link rel="manifest" href="../../../../manifest.json">
+<script src="../../../../assets/garden/offline.js" defer></script>
+<link rel="preload" href="../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../assets/garden/stundenseite.css">
+<script src="../../../../assets/garden/garden.js"></script>
+<script src="../../../../assets/js/materialseite.js" defer></script>
 </head>
-<body class="lp-seite" data-root="../../../../" data-title="Materialseite">
-  <noscript><p class="lp-noscript"><a href="../../../../">Zurück zum Portal</a> · Diese Seite braucht JavaScript, um die Dateien anzuzeigen.</p></noscript>
-  <!-- Titel, Fach, Klasse und Dateiliste kommen aus dem Eintrag in projects.json (gleicher Pfad wie diese Seite, Feld "dateien"). Hier steht nichts, was gepflegt werden muss. -->
-  <main class="lp-inhalt">
-    <p class="ms-meldung">Dateien werden geladen …</p>
-  </main>
+<body data-root="../../../../" data-title="Warum sind Zellen so unterschiedlich groß?">
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="../../../../">Lernportal <span>Bio und Geo</span></a>
+    <nav class="hauptnav" aria-label="Hauptnavigation"><a href="../../../../">Start</a><a href="../../../../biologie/">Biologie</a><a href="../../../../geografie/">Geografie</a><a href="../../../../modelle/">Modelle und Filme</a><a href="../../../../alle/">Material</a><a href="../../../../nachrichten/">Nachrichten</a><a href="../../../../begriffe/">Begriffe</a><a href="../../../../kalender/">Kalender</a></nav>
+    <button class="knopf" type="button" data-oeffnet="feld-lesen" hidden>Lesen</button>
+    <button class="knopf knopf-menue" type="button" data-oeffnet="feld-menue" hidden>Menü</button>
+  </div>
+</header>
+<div class="feld" id="feld-menue"><div class="rahmen"><nav aria-label="Menü"><ul class="menue-liste"><li><a href="../../../../">Start</a></li><li><a href="../../../../biologie/">Biologie</a></li><li><a href="../../../../geografie/">Geografie</a></li><li><a href="../../../../modelle/">Modelle und Filme</a></li><li><a href="../../../../alle/">Material</a></li><li><a href="../../../../nachrichten/">Nachrichten</a></li><li><a href="../../../../begriffe/">Begriffe</a></li><li><a href="../../../../kalender/">Kalender</a></li></ul></nav></div></div>
+<div class="feld" id="feld-lesen" role="region" aria-label="Lesemodus"><div class="rahmen"><p class="klein neben" style="margin-bottom:1rem">Stelle ein, wie du am besten liest. Die Einstellung gilt für alle Seiten und bleibt nur auf diesem Gerät.</p><div class="lesen-gruppen" id="lesen-gruppen"></div></div></div>
+<!-- Geschrieben von tools/stundenseiten.py. Titel, Fach, Klasse und Dateien kommen aus projects.json (gleicher Pfad wie diese Seite, Feld "dateien"). -->
+<main id="inhalt" class="sts fach-bio">
+<section class="sts-kopf" aria-labelledby="sts-titel">
+  <div class="rahmen sts-kopf-innen">
+    <div class="sts-kopf-text">
+      <p class="sts-meta" id="sts-meta"></p>
+      <h1 id="sts-titel">Warum sind Zellen so unterschiedlich groß?</h1>
+      <div class="sts-start" id="sts-start"></div>
+    </div>
+    <figure class="sts-bild"><img src="../../../../biologie/klasse-7/zelle/bilder/strausseneier.webp" width="520" height="340" alt="Mehrere große, helle Straußeneier auf trockenem Boden" decoding="async"><figcaption>Straußeneier. Foto: JeffChristiansen, CC BY 2.0, <a href="https://www.flickr.com/photos/jeffchristiansen/13899272729" rel="noopener">Flickr</a>, Ausschnitt</figcaption></figure>
+  </div>
+</section>
+<div class="rahmen sts-inhalt" id="sts-inhalt"><p class="ms-meldung">Dateien werden geladen …</p></div>
+<noscript><p class="rahmen">Diese Seite braucht JavaScript, um die Dateien anzuzeigen. <a href="../../../../">Zurück zum Portal</a></p></noscript>
+</main>
+<footer class="fuss">
+  <div class="rahmen">
+    <div><p class="marke">Lernportal</p><p class="klein neben mass">Material für Biologie und Geografie, Klasse 7 bis 10. Frei nutzbar, ohne Anmeldung. Eingaben bleiben auf deinem Gerät.</p></div>
+    <ul class="klein"><li><a href="../../../../stunden/">Alle Stunden</a></li><li><a href="../../../../alle/">Alle Materialien</a></li><li><a href="../../../../werkzeuge/karteikasten/">Karteikasten</a></li><li><a href="../../../../labor/begriffe-sprachen/">Begriffe in Familiensprachen</a></li><li><a href="../../../../suchsel/">Suchsel</a></li><li><a href="../../../../bne/">Nachhaltigkeit</a></li></ul>
+    <ul class="klein"><li><a href="../../../../hilfe/">Hilfe</a></li><li><a href="../../../../fuer-lehrkraefte/">Für Lehrkräfte</a></li><li><a href="../../../../werkzeuge/quellenblatt/">Quellenblatt</a></li><li><a href="../../../../impressum/">Impressum</a></li><li><a href="../../../../datenschutz/">Datenschutz</a></li><li><a href="../../../../assets/garden/LIZENZEN.md">Bildnachweise und Lizenzen</a></li></ul>
+  </div>
+</footer>
 </body>
 </html>

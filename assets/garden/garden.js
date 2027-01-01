@@ -52,6 +52,50 @@
     return prefs.ruhe === "an" || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   };
 
+  /* Kurze Kopfzeile (Felix 26.12.2026): sichtbar bleiben Biologie, Geografie, Modelle und Filme, Material.
+     Der Rest steht unter „Mehr“. „Start“ ist der Schriftzug links. Die Links im HTML bleiben vollständig,
+     dort muss nichts geändert werden. Im Menü am Handy stehen weiter alle Seiten. */
+  var UNTER_MEHR = /(^|\/)(nachrichten|begriffe|kalender|bne)\/$/;
+  document.documentElement.className += " js-nav";
+  function kurzesMenue() {
+    var nav = document.querySelector(".hauptnav");
+    if (!nav) return;
+    var links = Array.prototype.filter.call(nav.children, function (a) { return UNTER_MEHR.test(a.getAttribute("href") || ""); });
+    if (!links.length) return;
+    var huelle = document.createElement("span"), knopf = document.createElement("button"), liste = document.createElement("span");
+    huelle.className = "nav-mehr";
+    knopf.type = "button";
+    knopf.className = "nav-mehr-knopf";
+    knopf.textContent = "Mehr";
+    knopf.setAttribute("aria-expanded", "false");
+    knopf.setAttribute("aria-controls", "nav-mehr-liste");
+    liste.className = "nav-mehr-liste";
+    liste.id = "nav-mehr-liste";
+    var hier = false;
+    links.forEach(function (a) { if (a.getAttribute("aria-current")) hier = true; liste.appendChild(a); });
+    if (!liste.querySelector('a[href$="bne/"]')) {
+      var n = document.createElement("a");
+      n.href = links[0].getAttribute("href").replace(/[a-z]+\/$/, "bne/");
+      n.textContent = "Nachhaltigkeit";
+      if (/\/bne\/(index\.html)?$/.test(location.pathname)) { n.setAttribute("aria-current", "page"); hier = true; }
+      liste.appendChild(n);
+    }
+    if (hier) knopf.className += " ist-hier";
+    function setzeOffen(auf) {
+      knopf.setAttribute("aria-expanded", auf ? "true" : "false");
+      huelle.className = auf ? "nav-mehr offen" : "nav-mehr";
+    }
+    knopf.addEventListener("click", function () { setzeOffen(knopf.getAttribute("aria-expanded") !== "true"); });
+    document.addEventListener("click", function (e) { if (!huelle.contains(e.target)) setzeOffen(false); });
+    huelle.addEventListener("focusout", function (e) { if (e.relatedTarget && !huelle.contains(e.relatedTarget)) setzeOffen(false); });
+    document.addEventListener("keydown", function (e) {
+      if ((e.key === "Escape" || e.key === "Esc") && huelle.className.indexOf("offen") > 0) { setzeOffen(false); knopf.focus(); }
+    });
+    huelle.appendChild(knopf);
+    huelle.appendChild(liste);
+    nav.appendChild(huelle);
+  }
+
   function felder() {
     var knoepfe = document.querySelectorAll("[data-oeffnet]");
     Array.prototype.forEach.call(knoepfe, function (k) {
@@ -328,13 +372,11 @@
     });
     liste.parentNode.insertBefore(b, liste.nextSibling);
   };
-  /* Fachseiten: die Schaustücke (Lineal, Mitose, Filme, Insel) beginnen am Handy geschlossen */
+  /* Zum Entdecken (biologie/entdecken/, geografie/entdecken/): die Schaustücke (Lineal, Mitose, Filme, Insel) beginnen am Handy geschlossen */
   function schaustuecke() {
-    if (document.body.getAttribute("data-live") === "fach") {
+    if (document.body.getAttribute("data-schau")) {
       var s = document.querySelectorAll("main > .reise, main > .abschnitt, main > .band > .rahmen");
-      gardenKlapp(Array.prototype.filter.call(s, function (x) {
-        return x.id !== "liste" && x.id !== "fach-aktuell" && !x.querySelector("#fach-themen");
-      }), ".reise-kopf, .abschnitt-kopf");
+      gardenKlapp(s, ".reise-kopf, .abschnitt-kopf");
     }
     /* Hilfe, Fakten-Check, Nachhaltigkeit, Für Lehrkräfte: Textblöcke beginnen am Handy als Überschriften */
     gardenKlapp(document.querySelectorAll(".hl-block, .f-gespraech > div, .f-fragen li > div, .bne-erkl > div"), "h3");
@@ -347,7 +389,7 @@
     window.addEventListener("hashchange", function () { gardenKlapp.ziel(location.hash); });
     if (location.hash) { var z = gardenKlapp.ziel(location.hash); if (z) z.scrollIntoView(); }
   }
-  function bauen() { seitenfach(); kopfzeile(); bildquellen(); schaustuecke(); felder(); lesemodus(); leiste(); nachladen(); window.gardenMerken(); }
+  function bauen() { kurzesMenue(); seitenfach(); kopfzeile(); bildquellen(); schaustuecke(); felder(); lesemodus(); leiste(); nachladen(); window.gardenMerken(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bauen);
   else bauen();
 })();

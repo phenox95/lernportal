@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der schwarze Apfel (Bio 7)</title>
+<meta name="description" content="Präsentation Biologie Klasse 7: Welche Nährstoffe stecken im Essen? Mit zwei Versuchen zum Nachweis von Stärke und Fett.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-lernen.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-ueben.css">
+<script src="../../../../../assets/garden/garden.js"></script>
+<style>
+.ge-dicht h2 { font-size: 44px; margin: 2px 0 16px; }
+.ge-dicht .pr-auftrag { max-width: none; font-size: 22px; line-height: 1.32; margin-bottom: 10px; }
+.ge-dicht .pr-nr { width: auto; min-width: 32px; padding-right: 8px; font-size: 26px; }
+.ge-dicht .pr-niveau { margin-top: 1px; font-size: 17px; }
+.ge-dicht .pr-hilfe { max-width: none; margin-top: 10px; padding: 10px 16px; font-size: 20px; line-height: 1.35; }
+.ge-dicht .pr-tipp { font-size: 18px; margin-top: 8px; }
+.ge-zwei { display: grid; grid-gap: 32px; -webkit-align-items: start; align-items: start; }
+.ge-text { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.38; }
+.ge-text h3 { margin: 0 0 8px; font-size: 24px; }
+.ge-text p { margin: 0 0 8px; }
+.ge-text p:last-child { margin-bottom: 0; }
+.ge-kette { margin: 0; font-size: 20px; }
+.pr-nachweis.ge-fest { position: static; margin-top: 10px; }
+.pr-folie sup { font-size: .65em; line-height: 0; }
+.pr-dunkel .ge-text { background: rgba(255, 255, 255, .09); color: var(--color-tinte-ink); }
+.pr-dunkel .ge-text b, .pr-dunkel .ge-text h3 { color: var(--color-tinte-kopf); }
+.mi-wort { white-space: nowrap; }
+.mi-satz { margin: 14px 0 6px; font-size: 27px; line-height: 2.25; color: var(--color-ink); }
+.mi-satz .ub-ziel { display: inline-block; min-width: 190px; height: 50px; margin: 0 4px; vertical-align: middle; line-height: 1.3; }
+.mi-satz .ub-ziel .ub-karte { width: 100%; min-height: 46px; padding: 2px 10px; text-align: center; font-weight: 700; }
+html.lp-lesen-schmal .pr-folie .mi-satz .ub-ziel.ub-ziel { min-width: 130px !important; }
+html.lp-lesen-schmal .pr-titelfolie h1 { font-size: 44px !important; }
+.sw-magen { display: block; width: 100%; height: auto; }
+
+.sw-weg { display: block; margin: 0 auto; width: auto; max-width: 100%; height: 470px; }
+html.lp-lesen-schmal .pr-folie .sw-weg { width: 100%; height: auto; }
+.pr-titelfolie h1 { font-size: 72px; }
+.sw-rollen { display: grid; grid-gap: 16px; margin: 0 0 18px; padding: 0; list-style: none; }
+.sw-rollen li { padding: 14px 18px; border: 1px solid var(--color-rule); font-size: 23px; line-height: 1.35; }
+.sw-rollen b { display: block; margin: 0 0 4px; font-size: 27px; }
+.sw-mrt, .sw-flasche { display: block; width: 100%; height: auto; }
+.sw-saetze { margin: 0 0 18px; padding: 0; list-style: none; }
+.sw-saetze li { padding: 12px 0; border-bottom: 1px solid var(--color-rule); font-size: 28px; line-height: 1.35; }
+html.lp-lesen-schmal .pr-folie .sw-rollen { grid-template-columns: 1fr !important; }
+.sw-gross .pr-auftrag { font-size: 27px; margin-bottom: 16px; }
+.sw-gross .pr-hilfe { margin-bottom: 16px; font-size: 22px; line-height: 1.45; }
+.sa-paar { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 40px; }
+.sa-paar > div { text-align: center; }
+.sa-paar img { display: block; width: auto; height: 380px; max-width: 100%; margin: 0 auto; background: #fff; }
+.sa-paar p { margin: 12px 0 0; font-size: 27px; line-height: 1.3; }
+.sa-essen { display: grid; grid-template-columns: repeat(5, 1fr); grid-gap: 16px; margin: 0 0 18px; padding: 0; list-style: none; text-align: center; }
+.sa-essen li { font-size: 24px; font-weight: 700; }
+.sa-essen img { display: block; width: 150px; height: 150px; margin: 0 auto 4px; border-radius: 50%; object-fit: cover; }
+.sa-test { margin: 0 0 14px; }
+.sa-test b.t { display: block; margin: 0 0 4px; font-size: 27px; }
+.sa-test ol { margin: 0; padding: 0 0 0 30px; font-size: 24px; line-height: 1.35; }
+.sa-test li { margin: 0 0 4px; }
+.sa-werte { width: 100%; border-collapse: collapse; margin: 0 0 14px; }
+.sa-werte th, .sa-werte td { padding: 7px 8px 7px 0; border-bottom: 1px solid var(--color-rule); text-align: left; font-size: 23px; }
+.sa-paare { margin: 0 0 14px; }
+.sa-paare > div { display: grid; grid-template-columns: 300px minmax(0, 1fr); grid-gap: 24px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--color-rule); }
+.sa-paare p { margin: 0; font-size: 26px; line-height: 1.3; }
+.sa-paare .ub-ziel { display: block; min-height: 66px; }
+.sa-apfel { display: grid; grid-template-columns: 330px minmax(0, 1fr); grid-gap: 36px; }
+.sa-apfel img { display: block; width: 330px; height: 330px; background: #fff; }
+.sa-satz .pr-schritte li { padding: 9px 0; font-size: 25px; line-height: 1.35; }
+.sa-satz .pr-schritte li p { font-size: 25px; }
+html.lp-lesen-schmal .pr-folie .sa-paar, html.lp-lesen-schmal .pr-folie .sa-apfel, html.lp-lesen-schmal .pr-folie .sa-paare > div { grid-template-columns: 1fr; }
+html.lp-lesen-schmal .pr-folie .sa-paar img { height: auto; width: 100%; }
+html.lp-lesen-schmal .pr-folie .sa-apfel img { width: 100%; height: auto; }
+html.lp-lesen-schmal .pr-folie .sa-essen { grid-template-columns: repeat(3, 1fr) !important; grid-gap: 10px; }
+html.lp-lesen-schmal .pr-folie .sa-essen img { width: 90px !important; height: 90px !important; }
+</style>
+</head>
+<body class="pr-body pr-bio" data-speicher="praes-b7-sw-schwarzer-apfel" data-root="../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Biologie, Klasse 7, Stoffwechsel</span></p><h1>Der schwarze Apfel</h1><p class="pr-lead">Stoffwechsel, Stunde 3</p></div><figure class="pr-titel-foto"><img src="../../bilder/chips.webp" width="960" height="720" alt="Viele goldgelbe Kartoffelchips." loading="lazy" decoding="async"><figcaption>Was steckt eigentlich in Chips? Foto: Evan-Amos, gemeinfrei, <a href="https://commons.wikimedia.org/wiki/File:Potato-Chips.jpg" rel="noopener">Wikimedia Commons</a></figcaption></figure></section>
+<section class="pr-folie ge-dicht" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, ins Heft</span></p><h2>Hier stimmt etwas nicht</h2><p class="pr-auftrag"><span class="pr-nr">→</span><span>In diesem Reisebericht sind 2 Fehler. <b>Berichtige</b> sie im Heft.<span class="pr-niveau">●○○ D–E</span></span></p><ul class="sw-saetze"><li>Zuerst ist die Kapsel im Mund.</li><li>Muskeln drücken sie durch die Speiseröhre in den Dickdarm.</li><li>Dort mischen Muskeln alles mit Magensaft.</li><li>Dann kommt der Dünndarm. Er ist etwa 40 cm lang.</li><li>Dort kommen die Nährstoffe in das Blut.</li></ul><details class="pr-loesung"><summary>Lösung prüfen</summary><p>Die Speiseröhre führt in den <b>Magen</b>. Der Dünndarm ist etwa <b>4 m</b> lang.</p></details><p class="pr-tipp">Du darfst dir die Aufgabe vorlesen lassen.</p></section>
+<section class="pr-folie pr-dunkel ge-dicht" aria-label="Impuls" data-aufbau data-einfach><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle, erst still schauen</span></p><h2>Schaut genau hin</h2><div class="sa-paar"><div><img src="../../bilder/apfel-frisch.webp" width="800" height="734" alt="Ein roter Apfel, längs durchgeschnitten. Das Fruchtfleisch ist weiß." loading="lazy" decoding="async"><p>So sieht ein Apfel innen aus.</p></div><div class="pr-schritt" data-s="1"><img src="../../bilder/apfel-iod.webp" width="800" height="800" alt="Ein quer durchgeschnittener Apfel. Außen ist das Fruchtfleisch fast schwarz. In der Mitte ist ein heller Stern." loading="lazy" decoding="async"><p>Eine Obstbäuerin tropft eine braune Flüssigkeit auf einen Apfel. Nach wenigen Minuten sieht er so aus.</p></div></div><p class="pr-nachweis ge-fest">Foto: Glenn, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Apple_red_delicius_cross-cut.jpg" rel="noopener">Wikimedia Commons</a> · Foto: Kopiersperre, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Iod-St%C3%A4rke-Test.jpg" rel="noopener">Wikimedia Commons</a></p></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was fällt euch auf?|Was überrascht euch?|Was wollt ihr herausfinden?">Was fällt euch auf?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Der Fall"><p class="pr-phase"><span>Der Fall</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">zu viert</span></p><h2>Wer war nachts in der Küche?</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><p class="pr-impuls" style="margin:0 0 16px;font-size:27px">Auf dem Küchenboden liegen feine Krümel. Das ist <b>Probe X</b>. Sie stammt von einem dieser 5 Lebensmittel.</p><ul class="sa-essen"><li><img src="../../bilder/kartoffel.webp" width="390" height="390" alt="" loading="lazy" decoding="async">Kartoffel</li><li><img src="../../bilder/brot.webp" width="480" height="480" alt="" loading="lazy" decoding="async">Brot</li><li><img src="../../bilder/kaese.webp" width="480" height="480" alt="" loading="lazy" decoding="async">Käse</li><li><img src="../../bilder/chips.webp" width="960" height="720" alt="" loading="lazy" decoding="async">Chips</li><li><img src="../../bilder/gurke.webp" width="330" height="326" alt="" loading="lazy" decoding="async">Gurke</li></ul><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 440px"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Stelle</b> Vermutungen <b>auf</b>: Welches Essen enthält Stärke? Welches Essen enthält Fett? Kreuze in M1 an.<span class="pr-niveau">●○○ E</span></span></p></div><div><p class="pr-hilfe" style="margin-top:0"><b>Das ist neu:</b><br>Die braune Flüssigkeit heißt <b>Iodlösung</b>. Sie färbt Stärke blau-schwarz.</p></div></div><p class="pr-nachweis ge-fest">Foto: University of Guelph, CC0, <a href="https://commons.wikimedia.org/wiki/File:Yukon-gold-potatoes.jpg" rel="noopener">Wikimedia Commons</a>, Ausschnitt · Foto: Friedrich Haag, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Brot_001_2016_07_03.jpg" rel="noopener">Wikimedia Commons</a>, Ausschnitt · Foto: Tiia Monto, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Emmental_slices.jpg" rel="noopener">Wikimedia Commons</a>, Ausschnitt · Foto: Evan-Amos, gemeinfrei, <a href="https://commons.wikimedia.org/wiki/File:Potato-Chips.jpg" rel="noopener">Wikimedia Commons</a> · Foto: CDC, gemeinfrei, <a href="https://commons.wikimedia.org/wiki/File:CDC_cuke2.jpg" rel="noopener">Wikimedia Commons</a>, Ausschnitt</p></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Labor"><p class="pr-phase"><span>Labor</span><button type="button" class="pr-zeit" data-min="14" aria-label="14 Minuten. Antippen startet die Uhr.">14 Min.</button><span class="pr-form">zu viert, 2 Teams</span></p><h2>Zwei Teams, ein Labor</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Untersucht</b> die 5 Lebensmittel und Probe X. <b>Notiert</b> eure Beobachtungen in M1.<span class="pr-niveau">●●○ E</span></span></p><div class="ge-zwei" style="grid-template-columns:1fr 1fr"><div><div class="sa-test"><b class="t">Team A: Fettprobe</b><ol><li>Reibt jede Probe auf Papier.</li><li>Tropft daneben einen Tropfen Wasser.</li><li>Lasst das Papier 5 Minuten trocknen.</li><li>Haltet es gegen das Licht: Bleibt ein Fleck?</li></ol></div></div><div><div class="sa-test"><b class="t">Team B: Stärkeprobe</b><ol><li>Legt von jeder Probe etwas auf den Teller.</li><li>Gebt 1 Tropfen Iodlösung darauf.</li><li>Wartet 1 Minute.</li><li>Welche Farbe seht ihr?</li></ol></div></div></div><p class="pr-hilfe" style="margin-bottom:0"><b>Danach:</b> Erklärt dem anderen Team eure Ergebnisse. <b>Sicherheit:</b> Schutzbrille auf. Nichts essen. Iodlösung macht Flecken. Danach Hände waschen.</p></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Gutachten"><p class="pr-phase"><span>Auswertung</span><button type="button" class="pr-zeit" data-min="7" aria-label="7 Minuten. Antippen startet die Uhr.">7 Min.</button><span class="pr-form">zu viert</span></p><h2>Euer Gutachten zu Probe X</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 540px"><div><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Beurteilt</b>: Von welchem Lebensmittel stammt Probe X? Begründet mit beiden Versuchen.<span class="pr-niveau">●●○ F</span></span></p><p class="pr-auftrag"><span class="pr-nr">4</span><span><b>Vergleiche</b> eure Ergebnisse mit M2. Wo passen sie, wo nicht?<span class="pr-niveau">●●○ E</span></span></p><p class="pr-auftrag"><span class="pr-nr">5</span><span><b>Erkläre</b>, warum ihr bei der Fettprobe auch Wasser auf das Papier tropft.<span class="pr-niveau">●●● F</span></span></p></div><div><table class="sa-werte"><tr><th>in 100 g</th><th>Kohlenhydrate</th><th>Fett</th><th>Eiweiß</th></tr><tr><td>Kartoffel</td><td>18 g</td><td>0 g</td><td>3 g</td></tr><tr><td>Brot</td><td>44 g</td><td>1 g</td><td>7 g</td></tr><tr><td>Käse</td><td>0 g</td><td>22 g</td><td>25 g</td></tr><tr><td>Chips</td><td>40 g</td><td>37 g</td><td>6 g</td></tr><tr><td>Gurke</td><td>2 g</td><td>0 g</td><td>1 g</td></tr></table><p class="pr-hilfe" style="margin:0">Stärke gehört zu den <b>Kohlenhydraten</b>.</p></div></div><p class="pr-nachweis ge-fest">Werte gerundet nach Bosch BKK, Nährwert-ABC</p></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Kreuzverhör"><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">2 Gruppen vorn, dann alle</span></p><h2>Das Kreuzverhör</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 440px"><div><p class="pr-auftrag"><span class="pr-nr">→</span><span><b>Prüft</b> das Gutachten: Eine Gruppe stellt es vor. Eine andere Gruppe fragt nach.<span class="pr-niveau">●●○ F</span></span></p><ul class="sw-saetze"><li>Woher wisst ihr, dass Fett darin ist?</li><li>Welche Farbe hatte die Iodlösung?</li><li>Welches Lebensmittel könnt ihr ausschließen? Warum?</li><li>Wie sicher seid ihr?</li></ul></div><div><p class="pr-hilfe" style="margin-top:0"><b>So antwortet ihr:</b><br>Wir haben beobachtet, dass …<br>Das zeigt, dass …<br>Es kann nicht … sein, weil …</p><p class="pr-hilfe" style="margin-bottom:0"><b>Alle anderen:</b> Daumen hoch, wenn euch der Beweis überzeugt.</p></div></div></section>
+<section class="pr-folie ge-dicht sa-satz" aria-label="Sicherung" data-aufbau><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">alle, ins Heft</span></p><h2>Die drei Nährstoffe</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><ol class="pr-schritte"><li class="pr-schritt" data-s="1"><p class="pr-frage">Wozu brauchen wir Kohlenhydrate?</p><p class="pr-antwort"><b>Kohlenhydrate:</b> Sie liefern schnell Energie. Beispiele sind Stärke und Zucker.</p></li><li class="pr-schritt" data-s="2"><p class="pr-frage">Wozu brauchen wir Fette?</p><p class="pr-antwort"><b>Fette:</b> Sie liefern sehr viel Energie. Der Körper kann sie speichern.</p></li><li class="pr-schritt" data-s="3"><p class="pr-frage">Wozu brauchen wir Eiweiße?</p><p class="pr-antwort"><b>Eiweiße:</b> Der Körper baut daraus zum Beispiel Muskeln.</p></li><li class="pr-schritt" data-s="4"><p class="pr-frage">Wie weisen wir Stärke nach?</p><p class="pr-antwort"><b>Stärkeprobe:</b> Iodlösung wird mit Stärke blau-schwarz.</p></li><li class="pr-schritt" data-s="5"><p class="pr-frage">Wie weisen wir Fett nach?</p><p class="pr-antwort"><b>Fettprobe:</b> Fett macht einen Fleck, der nicht trocknet.</p></li></ol></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Transfer"><p class="pr-phase"><span>Transfer</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">zu zweit, dann alle</span></p><h2>Das Rätsel vom schwarzen Apfel</h2><div class="sa-apfel"><div><img src="../../bilder/apfel-iod.webp" width="800" height="800" alt="Der Apfel mit Iodlösung: außen dunkel, in der Mitte ein heller Stern." loading="lazy" decoding="async"></div><div><p class="pr-impuls" style="margin:0 0 20px;font-size:29px">Ein Apfel reift. Dabei wird aus Stärke Zucker. Das beginnt in der Mitte.</p><p class="pr-auftrag"><span class="pr-nr">6</span><span><b>Erkläre</b>: Warum ist der Apfel außen schwarz und in der Mitte hell?<span class="pr-niveau">●●○ F</span></span></p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Unsere Erklärung" data-platzhalter="Außen ist noch … In der Mitte …" style="min-height:110px"></div></div></div><p class="pr-nachweis ge-fest">Foto: Kopiersperre, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Iod-St%C3%A4rke-Test.jpg" rel="noopener">Wikimedia Commons</a> · Nach DLR Rheinland-Pfalz, Reifetest Kernobst</p></section>
+<section class="pr-folie" aria-label="Reflexion"><p class="pr-phase"><span>Reflexion</span><button type="button" class="pr-zeit" data-min="1" aria-label="1 Minuten. Antippen startet die Uhr.">1 Min.</button><span class="pr-form">allein</span></p><h2>Ich kann …</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div class="pr-selbst"><div class="pr-selbst-zeile"><p>Ich kann Stärke und Fett in Lebensmitteln <b>untersuchen</b>.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div><div class="pr-selbst-zeile"><p>Ich kann mit Beobachtungen <b>beurteilen</b>, was eine Probe enthält.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div><div class="pr-selbst-zeile"><p>Ich kann <b>erklären</b>, warum der Apfel schwarz wird.</p><p class="pr-selbst-wahl" role="group" aria-label="Selbsteinschätzung"><button type="button" aria-pressed="false">kann ich</button><button type="button" aria-pressed="false">fast</button><button type="button" aria-pressed="false">noch nicht</button></p></div></div></section>
+</div>
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../assets/garden/praes.js" defer></script>
+<script type="application/json" id="lp-spiel-daten">
+{
+ "titel": "Nährstoffe",
+ "geprueft": false,
+ "paare": [
+  [
+   "Nährstoffe",
+   "Kohlenhydrate, Fette und Eiweiße im Essen",
+   "Nähr-stof-fe"
+  ],
+  [
+   "Kohlenhydrate",
+   "Liefern schnell Energie, zum Beispiel Stärke und Zucker",
+   "Koh-len-hy-dra-te"
+  ],
+  [
+   "Fette",
+   "Liefern sehr viel Energie, der Körper kann sie speichern",
+   "Fet-te"
+  ],
+  [
+   "Eiweiße",
+   "Baustoff zum Beispiel für Muskeln",
+   "Ei-wei-ße"
+  ],
+  [
+   "Stärke",
+   "Kohlenhydrat in Kartoffeln und Brot",
+   "Stär-ke"
+  ],
+  [
+   "Iodlösung",
+   "Braune Flüssigkeit, färbt Stärke blau-schwarz",
+   "Iod-lö-sung"
+  ],
+  [
+   "Fettprobe",
+   "Ein Fleck auf Papier bleibt nach dem Trocknen.",
+   "Fett-pro-be"
+  ]
+ ]
+}
+</script>
+<script src="../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../assets/garden/praes-extra.js" defer></script>
+<script src="../../../../../assets/garden/praes-ueben.js" defer></script>
+</body>
+</html>

@@ -1,184 +1,93 @@
-<!doctype html>
-<!-- Gestaltung nach dem Skill "unslop" von Damir Sokolovsky (@heydamir), CC BY 4.0, https://github.com/heydamir/unslop -->
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../../../assets/favicon/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../../../../assets/favicon/apple-touch-icon.png">
-<title>Doku: Fast Fashion – Nähen zum Überleben</title>
-<meta name="description" content="Geografie Klasse 10, Globalisierung: Letzte Stunde vor den Ferien. Zahlen-Impuls zum Lohn einer Näherin in Bangladesch, Doku (ZDF 37 Grad, 29 Min.) mit Beobachtungsauftrag, Gespräch und Standlinie zur Verantwortung. Mit Do Now und Fragenfeld.">
-<link rel="stylesheet" href="../../../../../assets/css/material.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation-design.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation.css">
-<link rel="stylesheet" href="../../../../../assets/css/stunde.css">
-<script src="../../../../../assets/js/prefs.js"></script>
-<script src="../../../../../assets/js/material.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doku Fast Fashion (Geo 10)</title>
+<meta name="description" content="Präsentation Geografie Klasse 10: Arbeit und Lohn von Näherinnen in Bangladesch, mit Film und Standlinie.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-lernen.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-ueben.css">
+<script src="../../../../../assets/garden/garden.js"></script>
 <style>
-/* Aussehen steht in praesentation-design.css (Fach Geografie). Hier nur, was diese Stunde zusätzlich braucht. */
-.zonen.drei{grid-template-columns:repeat(3,1fr)}
-.zone h3{font-size:24px;margin:0 0 6px}
-.jacke-szene{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
-.jacke-szene>div{display:block}
-.jacke-szene svg{width:100%;height:auto;max-height:470px}
-.etikett{background:#fff;color:var(--ink);border:2px solid var(--g);border-radius:16px;padding:20px 26px;font-size:30px;line-height:1.45}
-.etikett .gross{font-size:40px;line-height:1.2;margin:0 0 8px}
-.etikett small{display:block;font-size:20px;color:var(--ink3);margin-top:10px}
-.src{font-size:18px;line-height:1.35;color:var(--grey);margin:10px 0 0}
-.slide.dark .src{color:#E6D3C8}
-.stationen{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.st{background:#fff;border:2px solid var(--g);border-radius:14px;padding:12px 16px;font-size:23px;line-height:1.3;min-height:150px}
-.st b.bu{display:inline-block;min-width:38px;height:38px;line-height:38px;text-align:center;background:var(--g);color:#fff;border-radius:19px;font-weight:500;margin-bottom:6px}
-.kette{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.kg{background:#fff;border:2px solid var(--g);border-radius:14px;padding:10px 14px;font-size:22px;line-height:1.3;min-height:132px;position:relative}
-.kg .nr2{display:inline-block;min-width:34px;height:34px;line-height:34px;text-align:center;background:var(--g);color:#fff;border-radius:17px;font-weight:500;margin-right:6px}
-.kg .land{display:block;color:var(--dk);font-size:20px;margin-top:4px}
-.kg .tag{display:inline-block;margin-top:6px;border:2px solid var(--dk);border-radius:999px;padding:0 12px;font-size:19px;background:var(--mint)}
-.merk{font-size:34px;line-height:1.7;background:var(--mint);border-radius:18px;padding:22px 30px}
-.lueck.breit{min-width:250px}
-.merk.auf .lueck{border-bottom:0;background:#fff;border-radius:8px;padding:0 10px}
-.vermut{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:12px 0}
-.vermut button{font:inherit;font-weight:500;font-size:26px;min-height:70px;padding:8px 14px;border-radius:14px;border:2px solid var(--g);background:#fff;color:var(--ink);cursor:pointer;touch-action:manipulation}
-.vermut button[aria-pressed=true]{background:var(--g);color:#fff}
-.lfrage{border:2px dashed var(--g);border-radius:14px;padding:12px 20px;font-size:28px;min-height:64px;margin:0 0 18px;background:#fff}
-.klein{font-size:22px}
-.slide.dark .shilfe{background:rgba(255,255,255,.14);color:#fff}
-.slide.dark .task .snr,.slide.dark .task .lvl{color:#fff}
-.kette{grid-template-columns:repeat(3,1fr)!important}
-.strip{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin:18px 0}
-.strip div{border:2px solid var(--g);border-radius:12px;background:#fff;padding:10px 6px;text-align:center;font-size:20px;line-height:1.25;min-height:110px}
-.strip div b{display:block;font-size:26px}
-.strip div.heute{background:var(--g);color:#fff}
-.spalten{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.mt{background:#fff;border:2px solid var(--g);border-radius:14px;padding:14px 20px;font-size:23px;line-height:1.38}
-.mt h2{font-size:26px;margin:0 0 6px}
-.zl{color:var(--ink);display:grid;grid-template-columns:34px 1fr;gap:2px 10px;font-size:23px;line-height:1.35}
-.zl span:nth-child(odd){color:var(--grey);text-align:right;font-size:19px;padding-top:3px}
-.impuls-bild{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center}
-.impuls-bild svg{width:100%;height:auto;max-height:420px}
-.gross{font-size:56px;line-height:1.1;font-weight:500;margin:0 0 6px}
-.impuls-bild>div{display:block}
-@media print{#nav{display:none}}
-.preise{display:grid;grid-template-columns:1fr;gap:12px}
-.preis{display:grid;grid-template-columns:1fr 150px;gap:14px;align-items:center;font-size:26px;color:#fff}
-.preis .bal{height:34px;border-radius:8px;background:#fff;opacity:.85}
-.preis b{text-align:right;font-size:30px}
-.gross2{font-size:96px;line-height:1;font-weight:500;margin:0}
-.spalten3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.spalten3 .mt{min-height:150px}
-.linie{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0}
-.linie div{border:2px solid var(--g);border-radius:12px;background:#fff;padding:12px 8px;text-align:center;font-size:22px;line-height:1.25;min-height:84px}
-.slide.dark a.film{display:inline-block;background:#fff;color:var(--ink);border-radius:14px;padding:14px 26px;font-size:28px;font-weight:500;text-decoration:none;margin:8px 0 12px}
+.ge-dicht h2 { font-size: 44px; margin: 2px 0 16px; }
+.ge-dicht .pr-auftrag { max-width: none; font-size: 22px; line-height: 1.32; margin-bottom: 10px; }
+.ge-dicht .pr-nr { width: auto; min-width: 32px; padding-right: 8px; font-size: 26px; }
+.ge-dicht .pr-niveau { margin-top: 1px; font-size: 17px; }
+.ge-dicht .pr-hilfe { max-width: none; margin-top: 10px; padding: 10px 16px; font-size: 20px; line-height: 1.35; }
+.ge-dicht .pr-tipp { font-size: 18px; margin-top: 8px; }
+.ge-zwei { display: grid; grid-gap: 32px; -webkit-align-items: start; align-items: start; }
+.ge-text { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.38; }
+.ge-text h3 { margin: 0 0 8px; font-size: 24px; }
+.ge-text p { margin: 0 0 8px; }
+.ge-text p:last-child { margin-bottom: 0; }
+.ge-kette { margin: 0; font-size: 20px; }
+.pr-nachweis.ge-fest { position: static; margin-top: 10px; }
+.pr-folie sup { font-size: .65em; line-height: 0; }
+.pr-dunkel .ge-text { background: rgba(255, 255, 255, .09); color: var(--color-tinte-ink); }
+.pr-dunkel .ge-text b, .pr-dunkel .ge-text h3 { color: var(--color-tinte-kopf); }
+.mi-wort { white-space: nowrap; }
+.mi-satz { margin: 14px 0 6px; font-size: 27px; line-height: 2.25; color: var(--color-ink); }
+.mi-satz .ub-ziel { display: inline-block; min-width: 190px; height: 50px; margin: 0 4px; vertical-align: middle; line-height: 1.3; }
+.mi-satz .ub-ziel .ub-karte { width: 100%; min-height: 46px; padding: 2px 10px; text-align: center; font-weight: 700; }
+html.lp-lesen-schmal .pr-folie .mi-satz .ub-ziel.ub-ziel { min-width: 130px !important; }
+html.lp-lesen-schmal .pr-titelfolie h1 { font-size: 44px !important; }
+.gb-felder { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 16px; }
+.gb-felder h3 { margin: 0 0 6px; font-size: 23px; }
+.gb-felder .ub-ziel { display: block; min-height: 190px; padding: 10px; }
+.gb-felder .ub-ziel .ub-karte { display: block; margin: 0 0 8px; }
+html.lp-lesen-schmal .pr-folie .gb-felder .ub-ziel { min-height: 90px; }
+.gb-foto { margin: 0; }
+.gb-foto img { display: block; width: 100%; height: auto; }
+.gb-wahl { display: grid; grid-gap: 16px; margin: 14px 0; }
+.gb-wahl > div { position: relative; background: var(--color-paper-2); }
+.gb-wahl .ub-zahl { display: block; width: 100%; min-height: 120px; padding: 8px 14px; text-align: center; font-size: 22px; font-weight: 700; line-height: 1.25; }
+.gb-wahl .ub-anz { display: block; min-height: 54px; font: 700 44px/54px Andika, sans-serif; color: #1F6A19; }
+.gb-wahl .ub-anz:empty::before { content: "0"; }
+.gb-wahl .ub-minus { position: absolute; right: 2px; top: 0; }
+
+.ff-geld { display: grid; grid-template-columns: 150px 130px minmax(0, 1fr); grid-gap: 10px 18px; -webkit-align-items: center; align-items: center; font-size: 25px; color: var(--color-tinte-kopf); }
+.ff-geld img { display: block; width: 150px; height: 84px; object-fit: cover; }
+.ff-geld b { font: 700 30px/1.2 Andika, sans-serif; white-space: nowrap; }
+.ff-geld i { display: inline-block; height: 40px; margin-right: 14px; background: #8fb58a; vertical-align: middle; }
+.ff-geld .lohn i { background: var(--color-sonne); }
+.ff-geld .lohn b { font-size: 46px; color: var(--color-sonne); }
+.ff-drei { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 18px; margin-bottom: 20px; }
+.ff-drei .ge-text { font-size: 24px; }
+.ff-drei h3 { font-size: 32px; }
+.ff-film { display: grid; grid-template-columns: 150px minmax(0, 1fr); -webkit-align-items: center; align-items: center; margin: 20px 0; padding: 34px 40px; background: rgba(255, 255, 255, .09); color: var(--color-tinte-kopf); text-decoration: none; }
+.ff-film svg { display: block; width: 110px; height: 110px; }
+.ff-film b { display: block; font: 600 38px/1.25 var(--font-display); }
+.ff-film span { font-size: 22px; }
+.ff-satz { margin: 0 0 14px; font: 600 36px/1.32 var(--font-display); color: var(--color-ink); }
 </style>
 </head>
-<body class="lp-pres" data-root="../../../../../" data-title="Doku: Fast Fashion – Nähen zum Überleben" data-subject="Geografie" data-grade="Klasse 10">
-<noscript><p class="lp-noscript"><a href="../../../../../">Zurück zum Portal</a> · Diese Präsentation benötigt JavaScript für die vollständige Darstellung.</p></noscript>
-<div id="buehne">
-<div id="stage">
-
-<!-- 1 Do Now -->
-<section class="slide" data-min="3">
-<p class="phase" data-ph="dn">Einstieg · Do Now · Wiederholung</p>
-<h1 class="k" style="margin-bottom:6px">Do Now: Stimmt das?</h1>
-<span class="badge">3 Min. · allein, schriftlich</span>
-<div class="mint pad">
-<p class="task"><span class="snr">1</span><span><b>Entscheide</b> bei jeder Aussage: Stimmt sie oder nicht? Tippe die Zelle an (ja oder nein).</span><i class="lvl">D–E</i></p>
-<div data-jn class="tn"><table class="tab hoch"><thead><tr><th>Aussage zur Baumwolle von letzter Woche</th><th style="text-align:center;width:160px">Stimmt?</th></tr></thead><tbody>
-<tr><td>Baumwolle braucht sehr viel Wasser.</td><td class="jn" data-a="ja"></td></tr>
-<tr><td>Baumwolle wächst bei 5 °C am besten.</td><td class="jn" data-a="nein"></td></tr>
-<tr><td>Der Aralsee schrumpfte, weil Wasser auf Baumwollfelder geleitet wurde.</td><td class="jn" data-a="ja"></td></tr>
-<tr><td>Die größte Anbaufläche für Baumwolle hat Burkina Faso.</td><td class="jn" data-a="nein"></td></tr>
-</tbody></table>
-<div class="ctl" style="margin-top:8px"><button class="b chk">Prüfen</button><button class="b sec rst">Neu</button><button class="b lsg" style="background:var(--y);color:var(--ink)">Lösung</button><span class="fb"></span></div></div>
+<body class="pr-body pr-geo" data-speicher="praes-g10-doku-fast-fashion" data-root="../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Geografie, Klasse 10, Globalisierung</span></p><h1>Fast Fashion</h1><p class="pr-lead">Eine Doku über Näherinnen in Bangladesch</p></div><figure class="pr-titel-foto"><img src="../../bilder/kleiderberg.webp" width="1024" height="768" alt="Markthalle voller Kleidung in großen Haufen" loading="lazy" decoding="async"><figcaption>Gebrauchte Kleidung auf einem Markt in Malaysia. Foto: garycycles8, CC BY 2.0, <a href="https://www.flickr.com/photos/garycycles8/9208602569" rel="noopener">Flickr</a></figcaption></figure></section>
+<section class="pr-folie ge-dicht" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, schriftlich</span></p><h2>Stimmt das?</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Entscheide</b> bei jeder Aussage zur Baumwolle von letzter Woche: Stimmt sie oder nicht?<span class="pr-niveau">●●○ D–E</span></span></p><div data-jn><div class="ub-aussage" data-a="ja"><p class="ub-satz">Baumwolle braucht sehr viel Wasser.</p><p class="ub-jn"><button type="button" data-w="ja" aria-pressed="false">richtig</button><button type="button" data-w="nein" aria-pressed="false">falsch</button></p></div><div class="ub-aussage" data-a="nein"><p class="ub-satz">Baumwolle wächst bei 5 °C am besten.</p><p class="ub-jn"><button type="button" data-w="ja" aria-pressed="false">richtig</button><button type="button" data-w="nein" aria-pressed="false">falsch</button></p></div><div class="ub-aussage" data-a="ja"><p class="ub-satz">Der Aralsee schrumpfte, weil Wasser auf Baumwollfelder geleitet wurde.</p><p class="ub-jn"><button type="button" data-w="ja" aria-pressed="false">richtig</button><button type="button" data-w="nein" aria-pressed="false">falsch</button></p></div><div class="ub-aussage" data-a="nein"><p class="ub-satz">Die größte Anbaufläche für Baumwolle hat Burkina Faso.</p><p class="ub-jn"><button type="button" data-w="ja" aria-pressed="false">richtig</button><button type="button" data-w="nein" aria-pressed="false">falsch</button></p></div><div class="ub-knoepfe"><button type="button" class="knopf voll ub-pruefen">Prüfen</button><button type="button" class="knopf ub-neu">Neu</button><button type="button" class="knopf ub-loesen">Lösung</button><span class="ub-stand" role="status"></span></div></div><p class="pr-tipp" style="margin-top:16px">Still und allein. Du darfst dir die Aufgabe von deiner Nachbarin oder deinem Nachbarn vorlesen lassen.</p></section>
+<section class="pr-folie pr-dunkel ge-dicht" aria-label="Impuls"><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle</span></p><h2>Ein Monat Arbeit</h2><div class="ff-geld ub-geld"><img src="../../bilder/naehen.webp" width="1024" height="768" alt="Nähmaschine mit dunklem Stoff" loading="lazy" decoding="async"><span>Lohn im Monat</span><span class="lohn"><i style="width:56%"></i><b>70 €</b></span><img src="../../bilder/sneaker.webp" width="900" height="675" alt="Ein Paar weiße Sneaker" loading="lazy" decoding="async"><span>Sneaker</span><span><i style="width:72%"></i><b>90 €</b></span><img src="../../bilder/pullover.webp" width="1024" height="768" alt="Dunkler Strickpullover" loading="lazy" decoding="async"><span>Pullover</span><span><i style="width:32%"></i><b>40 €</b></span><img src="../../bilder/popcorn.webp" width="816" height="612" alt="Schüssel mit Popcorn" loading="lazy" decoding="async"><span>Kinokarte</span><span><i style="width:10%"></i><b>12 €</b></span></div><p style="margin:10px 0 8px;font-size:25px;color:var(--color-tinte-kopf)">Etwa 70 € verdient eine Näherin in Bangladesch im Monat.</p><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Vergleiche</b> die Beträge. Sammle Beobachtungen.<span class="pr-niveau">●●○ D–E</span></span></p><p class="pr-nachweis ge-fest">Lohn nach ZDF 37 Grad „Fast Fashion – Nähen zum Überleben“ (2023). Die drei Preise sind gerundete Beispiele.</p><p class="pr-nachweis ge-fest">Fotos: <a href="https://www.flickr.com/photos/tradlands/16698520412" rel="noopener">Tradlands</a> · <a href="https://www.flickr.com/photos/85835212@N00/4203287994" rel="noopener">BIG TOE</a> · <a href="https://www.flickr.com/photos/39908901@N06/6882006090" rel="noopener">m01229</a> · <a href="https://www.flickr.com/photos/teknokool/6020135612" rel="noopener">Jeff</a>, CC BY 2.0, Flickr, Ausschnitt</p></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was fällt euch auf?|Was überrascht euch?|Wie passt das zu unserer Jacke?|Welche Frage stellt sich euch?">Was fällt euch auf?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie ge-dicht" aria-label="Beobachtungsauftrag"><p class="pr-phase"><span>Erarbeitung, Beobachtungsauftrag</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">allein</span></p><h2>Was du beim Film beobachtest</h2><div class="ff-drei"><div class="ge-text"><h3>Wer?</h3><p>Wer näht? Wo? Wie alt? Wie lange am Tag?</p></div><div class="ge-text"><h3>Wie viel?</h3><p>Wie viel Geld gibt es? Wie viel Arbeitszeit?</p></div><div class="ge-text"><h3>Wofür?</h3><p>Wofür reicht das Geld? Wofür nicht?</p></div></div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Zeichne</b> auf dein Blatt eine Tabelle mit drei Spalten (Wer? Wie viel? Wofür?). <b>Notiere</b> beim Sehen Stichworte.<span class="pr-niveau">●●○ D–E</span></span></p><p class="pr-hilfe" style="margin-top:20px"><b>●○○</b> Eine Spalte genügt. <b>●●●</b> Notiere auch, wer sonst noch an der Kleidung verdient.</p><p class="pr-tipp" style="font-size:20px">Wenn dich etwas belastet, darfst du kurz wegschauen.</p></section>
+<section class="pr-folie pr-dunkel" aria-label="Film"><p class="pr-phase"><span>Erarbeitung, Film</span><button type="button" class="pr-zeit" data-min="29" aria-label="29 Minuten. Antippen startet die Uhr.">29 Min.</button><span class="pr-form">alle</span></p><h2>37 Grad: Fast Fashion</h2><a class="ff-film" href="https://www.zdf.de/video/reportage/37-grad-104/37-fast-fashion-100" target="_blank" rel="noopener"><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="50" fill="#E8A317"/><path d="M41 30l36 22-36 22z" fill="#072311"/></svg><span><b>Fast Fashion – Nähen zum Überleben</b>ZDF, 2023. Film in der ZDF-Mediathek öffnen</span></a><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Notiere</b> beim Sehen Stichworte in deiner Tabelle „Wer? Wie viel? Wofür?“.<span class="pr-niveau">●●○ D–E</span></span></p><p class="pr-tipp">Ton an. Der Film liegt beim ZDF und wird hier nur verlinkt.</p></section>
+<section class="pr-folie" aria-label="Gespräch"><p class="pr-phase"><span>Sicherung, Gespräch</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">zu zweit, dann alle</span></p><h2>Was bleibt?</h2><p class="pr-unsere" style="margin:0 0 12px">Unsere Frage für heute: <b data-leitfrage></b></p><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Beschreibe</b> mit deiner Tabelle: Was hat dich überrascht?<span class="pr-niveau">●●○ E</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Verknüpfe</b> den Film mit unserer Jacke: Von einer Jeans für 22,10 US-Dollar bleiben etwa 0,90 US-Dollar für die Herstellung (Diercke S. 100, M2). Was passt zusammen?<span class="pr-niveau">●●● F–G</span></span></p></section>
+<section class="pr-folie ge-dicht" aria-label="Standlinie"><p class="pr-phase"><span>Reflexion, Standlinie</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle, im Stehen</span></p><h2>Wer ist verantwortlich?</h2><p class="ff-satz">„Wir als Käuferinnen und Käufer sind dafür verantwortlich, dass Näherinnen mehr verdienen.“</p><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Beurteile</b>: Stelle dich auf die Linie und <b>begründe</b> mit einem Satz.<span class="pr-niveau">●●● G–H</span></span></p><div data-zaehlen="zahl"><div class="gb-wahl" style="grid-template-columns:repeat(5,minmax(0,1fr))"><div><button type="button" class="ub-zahl"><span class="ub-anz"></span><span>stimme voll zu</span></button><button type="button" class="ub-minus" title="Stimme zurück" aria-label="Stimme zurück bei stimme voll zu">−</button></div><div><button type="button" class="ub-zahl"><span class="ub-anz"></span><span>stimme eher zu</span></button><button type="button" class="ub-minus" title="Stimme zurück" aria-label="Stimme zurück bei stimme eher zu">−</button></div><div><button type="button" class="ub-zahl"><span class="ub-anz"></span><span>unentschieden</span></button><button type="button" class="ub-minus" title="Stimme zurück" aria-label="Stimme zurück bei unentschieden">−</button></div><div><button type="button" class="ub-zahl"><span class="ub-anz"></span><span>stimme eher nicht zu</span></button><button type="button" class="ub-minus" title="Stimme zurück" aria-label="Stimme zurück bei stimme eher nicht zu">−</button></div><div><button type="button" class="ub-zahl"><span class="ub-anz"></span><span>stimme gar nicht zu</span></button><button type="button" class="ub-minus" title="Stimme zurück" aria-label="Stimme zurück bei stimme gar nicht zu">−</button></div></div></div><p class="pr-tipp">Antippen zählt, wie viele dort stehen.</p><p class="pr-hilfe"><b>Satzbausteine:</b> Ich stimme zu, weil … · Ich stimme nicht zu, weil … · Verantwortlich sind auch Firmen und Staaten, denn …</p><p style="margin:18px 0 0;font-size:24px;font-weight:700">Frohe Weihnachten und erholsame Ferien!</p></section>
 </div>
-<div class="shilfe klein" style="margin-top:10px">Still und allein. Du darfst dir die Aufgabe von deiner Nachbarin oder deinem Nachbarn vorlesen lassen.</div>
-</section>
-
-<!-- 2 Impuls -->
-<section class="slide dark" data-film data-folge data-min="2">
-<p class="phase" data-ph="im">Einstieg · Impuls</p>
-<h1 class="k">Ein Monat Arbeit</h1>
-<span class="badge">2 Min. · Plenum</span>
-<div class="impuls-bild">
-<div>
-<p class="gross2">70 €</p>
-<p style="font-size:30px;margin:8px 0 0">verdient eine Näherin in Bangladesch im Monat, etwa.</p>
-</div>
-<div>
-<div class="preise" role="img" aria-label="Eigene Grafik: Beispielpreise im Vergleich. Sneaker 90 Euro, Pullover 40 Euro, Kinokarte 12 Euro.">
-<div class="preis"><span>Sneaker</span><b>90 €</b></div>
-<div class="preis"><span>Pullover</span><b>40 €</b></div>
-<div class="preis"><span>Kinokarte</span><b>12 €</b></div>
-</div>
-<p class="src">Zahl zum Lohn nach ZDF 37 Grad „Fast Fashion – Nähen zum Überleben“ (2023). Die drei Preise sind gerundete Beispiele. Eigene Grafik.</p>
-<p class="task" style="margin-top:14px;color:#fff;font-size:26px"><span class="snr">1</span><span><b>Vergleiche</b> die Beträge. Sammle Beobachtungen.</span><i class="lvl">D–E</i></p>
-</div>
-</div>
-</section>
-
-<!-- 3 Fragenentwicklung -->
-<section class="slide" data-min="3">
-<p class="phase" data-ph="im">Einstieg · Fragenentwicklung</p>
-<h1 class="k">Eure Fragen</h1>
-<span class="badge">3 Min. · erst zu zweit, dann Plenum</span>
-<div data-fragenfeld data-impulse="Was fällt euch auf?|Was überrascht euch?|Wie passt das zu unserer Jacke?|Welche Frage stellt sich euch?"></div>
-</section>
-
-<!-- 4 Beobachtungsauftrag -->
-<section class="slide" data-min="2">
-<p class="phase" data-ph="er">Erarbeitung · Beobachtungsauftrag</p>
-<h1 class="k">Was du beim Film beobachtest</h1>
-<span class="badge">2 Min. · allein</span>
-<div class="spalten3">
-<div class="mt"><h2>Wer?</h2>Wer näht? Wo? Wie alt? Wie lange am Tag?</div>
-<div class="mt"><h2>Wie viel?</h2>Wie viel Geld gibt es? Wie viel Arbeitszeit?</div>
-<div class="mt"><h2>Wofür?</h2>Wofür reicht das Geld? Wofür nicht?</div>
-</div>
-<p class="task" style="margin-top:18px"><span class="snr">1</span><span><b>Zeichne</b> auf dein Blatt eine Tabelle mit drei Spalten (Wer? Wie viel? Wofür?). <b>Notiere</b> beim Sehen Stichworte.</span><i class="lvl">D–E</i></p>
-<div class="shilfe klein" style="margin-top:10px"><b>Basis:</b> eine Spalte genügt. <b>Erweiterung:</b> Notiere auch, wer sonst noch an der Kleidung verdient. Wenn dich etwas belastet, darfst du kurz wegschauen.</div>
-</section>
-
-<!-- 5 Film -->
-<section class="slide dark" data-min="29">
-<p class="phase" data-ph="er">Erarbeitung · Film</p>
-<h1 class="k">37 Grad: Fast Fashion</h1>
-<span class="badge">29 Min. · Film</span>
-<p style="font-size:30px;margin:0 0 6px">„Fast Fashion – Nähen zum Überleben“ (ZDF, 2023)</p>
-<a class="film" href="https://www.zdf.de/video/reportage/37-grad-104/37-fast-fashion-100" target="_blank" rel="noopener">Film in der ZDF-Mediathek öffnen</a>
-<p class="src">Der Film liegt bei ZDF und wird hier nur verlinkt. Ton an. Tabelle „Wer? Wie viel? Wofür?“ ausfüllen.</p>
-</section>
-
-<!-- 6 Gespräch -->
-<section class="slide" data-min="3">
-<p class="phase" data-ph="si">Sicherung · Gespräch</p>
-<h1 class="k">Was bleibt?</h1>
-<span class="badge">3 Min. · Partner, Plenum</span>
-<p class="shilfe klein" style="margin:0 0 8px"><b>Unsere Frage für heute:</b></p>
-<div class="lfrage" data-leitfrage aria-live="polite"></div>
-<p class="task"><span class="snr">1</span><span><b>Beschreibe</b> mit deiner Tabelle: Was hat dich überrascht?</span><i class="lvl">E</i></p>
-<p class="task"><span class="snr">2</span><span><b>Verknüpfe</b> den Film mit unserer Jacke: Von einer Jeans für 22,10 US-Dollar bleiben etwa 0,90 US-Dollar für die Herstellung (Diercke S. 100, M2). Was passt zusammen?</span><i class="lvl">F–G</i></p>
-</section>
-
-<!-- 7 Standlinie -->
-<section class="slide" data-min="3">
-<p class="phase" data-ph="re">Reflexion · Standlinie</p>
-<h1 class="k">Wer ist verantwortlich?</h1>
-<span class="badge">3 Min. · Plenum, stehend</span>
-<p class="lead s" style="margin:0 0 6px">„Wir als Käuferinnen und Käufer sind dafür verantwortlich, dass Näherinnen mehr verdienen.“</p>
-<div class="linie"><div>stimme voll zu</div><div>stimme eher zu</div><div>unentschieden</div><div>stimme eher nicht zu</div><div>stimme gar nicht zu</div></div>
-<p class="task"><span class="snr">1</span><span><b>Beurteile</b>: Stelle dich auf die Linie und <b>begründe</b> mit einem Satz.</span><i class="lvl">G–H</i></p>
-<div class="shilfe klein" style="margin-top:8px"><b>Satzbausteine:</b> Ich stimme zu, weil … · Ich stimme nicht zu, weil … · Verantwortlich sind auch Firmen und Staaten, denn …</div>
-<p class="shilfe klein" style="margin-top:8px">Frohe Weihnachten und erholsame Ferien!</p>
-</section>
-
-<div id="nummer"></div>
-<div id="nav"><i></i></div>
-<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
-</div>
-</div>
-
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../assets/garden/praes.js" defer></script>
 <script type="application/json" id="lp-spiel-daten">
 {
  "titel": "Fast Fashion und Näherinnen",
@@ -196,20 +105,8 @@
  "spiele": ["memory", "quiz", "zuordnen"]
 }
 </script>
-<script>
-(function(){
-  /* Merksatz: Vorschlag zeigen */
-  var mk=document.getElementById('mk');
-  if(mk){mk.onclick=function(){var m=document.getElementById('merk');m.classList.add('auf');
-    [].forEach.call(m.querySelectorAll('.lueck'),function(l){l.textContent=l.getAttribute('data-w')});this.style.display='none'}}
-  /* Vermutung: eine Station wählen, nichts wird gespeichert */
-  var vm=document.getElementById('vm');
-  if(vm){var bs=[].slice.call(vm.querySelectorAll('button'));
-    bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})})})}
-})();
-</script>
-<script src="../../../../../assets/js/stunde.js" defer></script>
-<script src="../../../../../assets/js/impulsfilm.js" defer></script>
-<script src="../../../../../assets/js/praesentation.js" defer></script>
+<script src="../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../assets/garden/praes-extra.js" defer></script>
+<script src="../../../../../assets/garden/praes-ueben.js" defer></script>
 </body>
 </html>

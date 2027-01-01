@@ -34,7 +34,7 @@ Umgesetzt: `tools/daten-holen.py` mit den Befehlen `karte`, `laender`, `erdbeben
 
 | Prototyp | Idee | Kompetenz / Phase | Status |
 |---|---|---|---|
-| `assets/js/referent.js` (eingebunden in `vorlage/praesentation/`) | **Referentenansicht**: Zweitfenster mit nächster Folie, Hinweisen, Uhr, Blätterknöpfen. Taste R. Hält außerdem den Bildschirm wach | Unterrichtsführung, alle Phasen | ✅ getestet mit der Vorlage (zwei Fenster, Hinweise, Vorschau, Blättern) |
+| `assets/js/referent.js` (Garden-Fassung: `assets/garden/praes-extra.js`, in jeder Präsentation) | **Referentenansicht**: Zweitfenster mit nächster Folie, Hinweisen, Uhr, Blätterknöpfen. Taste R. Hält außerdem den Bildschirm wach | Unterrichtsführung, alle Phasen | ✅ getestet mit der Vorlage (zwei Fenster, Hinweise, Vorschau, Blättern) |
 | `labor/erdbeben/` | **Karte ohne Karte**: Erdbebenpunkte ohne Küsten, die Klasse beschreibt und fragt, dann Küsten, dann Plattengrenzen | Geografie 7 (Risikoräume), Impuls und Fragenentwicklung; Sich orientieren, Systeme erschließen | ✅, Daten **simuliert** (Netz in der Entwicklungsumgebung gesperrt). Echte Daten: `python3 tools/daten-holen.py erdbeben` |
 | `labor/laenderquiz/` | **Länder-Quiz** mit Namen in 8 Sprachen (Arabisch, Türkisch, Ukrainisch, Russisch, Polnisch, Persisch, Englisch) | Geografie, Sich orientieren D–E, DaZ | ✅ |
 | `labor/raeuber-beute/` | **Vermuten, simulieren, beurteilen** (Räuber-Beute-Modell) | Biologie 3.2, Mit Modellen umgehen, Erkenntnisse gewinnen | ✅ |
@@ -501,7 +501,7 @@ Quellen der Suche: [PhET Lizenz HTML](https://phet.colorado.edu/en/licensing/htm
 
 ### 12.2 Foto in die Folie (Idee der Lehrkraft, 17.11.2026)
 
-Statt Ergebnisse per QR zu scannen: Heft, Plakat oder Gruppenergebnis **abfotografieren und direkt auf der Folie zeigen**. Bausteinen: `assets/js/fotofolie.js` (in `vorlage/praesentation/` eingebunden). Taste B, Knopf „Foto“, Einfügen (Strg/Cmd+V) oder Datei auf die Folie ziehen. Das Bild bleibt im Browser, es wird nicht hochgeladen oder gespeichert. Drehen, Zoom 1x bis 3x, mehrere Fotos blättern, Esc schließt. Getestet im Browser mit Testdateien, **nicht** mit der echten Kamera, dem iPad oder dem Beamer.
+Statt Ergebnisse per QR zu scannen: Heft, Plakat oder Gruppenergebnis **abfotografieren und direkt auf der Folie zeigen**. Bausteinen: `assets/js/fotofolie.js` (Garden-Fassung in `assets/garden/praes-extra.js`, Taste F). Taste B, Knopf „Foto“, Einfügen (Strg/Cmd+V) oder Datei auf die Folie ziehen. Das Bild bleibt im Browser, es wird nicht hochgeladen oder gespeichert. Drehen, Zoom 1x bis 3x, mehrere Fotos blättern, Esc schließt. Getestet im Browser mit Testdateien, **nicht** mit der echten Kamera, dem iPad oder dem Beamer.
 
 Weg vom iPad zur Präsentation: läuft die Präsentation auf dem iPad selbst (Spiegelung aufs Board), öffnet „Foto“ direkt die Kamera. Läuft sie auf dem Laptop, hilft AirDrop, USB oder das Einfügen aus der Zwischenablage (Universal Clipboard, **ungeprüft**).
 
@@ -525,7 +525,7 @@ Alle unter `labor/`, im Browser getestet (Kamera, Standort, Sensoren und Spracha
 | Prototyp | Themenfeld | Anmerkung |
 |---|---|---|
 | `mikroskop/` | Bio 3.1 | Foto laden, zwei Punkte kalibrieren, messen. Rechenweg getestet (200 Pixel gleich 100 µm gibt 150 µm bei 300 Pixeln) |
-| `energiebilanz/` | Geo 3.6 | Ein-Schicht-Modell, Ausgangslage etwa 15 °C. Werte (Albedo 0,30, Rückhalt 0,78) sind gerundete Näherungen |
+| `energiebilanz/` | Geo 3.6 | Rechnet Jahr für Jahr, Ausgangslage 13,7 °C bei 280 ppm CO₂. Rechenweg in `tools/energie-modell/README.md` |
 | `kompass/` | Geo allgemein | `deviceorientation`, iPhone mit Freigabe, Regler als Rückfall |
 | `massstab/` | Geo allgemein | Maßstabsrechnung und Strecke per Standort (nur lokal, nur nach Antippen) |
 | `schatten/` | Geo, Bio | Sonnenhöhe, Azimut, Schattenlänge, Näherung etwa 1 Grad. Mittagshöhe stimmt mit 90 minus Breite plus Deklination überein |
@@ -535,7 +535,7 @@ Alle unter `labor/`, im Browser getestet (Kamera, Standort, Sensoren und Spracha
 | `zaehlbogen/` | Bio 3.2 | Zählen, QR, Summe der Gruppen. Rundlauf getestet |
 | `lesedarstellung/` | Querschnitt | Größe, Zeilen- und Textabstand, Hintergrund, Schrift, nur im Browser gemerkt |
 | `warming/` | Geo 3.6 | Beispielreihe **künstlich erzeugt**, eigene Daten einfügbar |
-| `klimadiagramm/` | Geo 3.3, 3.6 | Beispielwerte für Berlin **gerundet und nicht amtlich** |
+| `klimadiagramm/` | Geo 3.3, 3.6 | Echte Messwerte von zehn Orten, Mittel 1991 bis 2020 (GHCN-Daily, NOAA) |
 | `streuplot/` | Geo 3.4, 3.7 | Beispielländer **erfunden** |
 | `quellenblatt/` | Medienbildung | TULLU-Vermerk, sechs Lizenzfälle als Vereinfachung, keine Rechtsberatung |
 | `hilfen/` und `assets/js/hilfen.js` | Querschnitt | Drei Hilfestufen zum Aufdecken |

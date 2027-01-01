@@ -10,7 +10,7 @@ NAM=['nucleus','mito','golgi','er','lyso','endo','ld']
 zel=np.load('f-zelle.npy')
 # Naht der Aufnahme bei Schicht 400 überbrücken
 for i in range(393,408): zel[i]=(zel[392].astype('f4')*(408-i)+zel[408].astype('f4')*(i-392))/16
-zel=N.gaussian_filter1d(zel.astype('f4'),1.5,axis=1).astype('u1')   # Stufen der Schichten glätten
+zel=N.gaussian_filter1d(zel.astype("f4"),2.2,axis=1).astype('u1')   # Stufen der Schichten glätten
 F=np.stack([np.load(f'f-{n}.npy') for n in NAM])
 for i in range(1,len(NAM)): F[i][zel<100]=0
 F=np.moveaxis(F,0,-1).copy()            # z,k,x,klasse

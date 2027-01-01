@@ -1,0 +1,131 @@
+/* Lehrkraft-Begleitansicht (<stunde>/lehrkraft/, lehrkraft/): Aussehen der entschlüsselten Seite und der Passwort-Hülle.
+   Diese Datei ist öffentlich und enthält nur Gestaltung, nie Inhalte einer Stunde. Nach garden.css laden. */
+body.lb { --fach: var(--color-accent); min-height: 100vh; }
+body.lb.fach-geo { --fach: var(--color-geo); }
+.lb .rahmen { max-width: 80rem; padding: 0 1.25rem; }
+.lb button { cursor: pointer; }
+.lb h1, .lb h2, .lb h3 { -webkit-hyphens: manual; hyphens: manual; }
+
+/* Leiste: Phase, Restzeit, Gesamtzeit. Bleibt beim Scrollen stehen. */
+.lb-leiste { position: -webkit-sticky; position: sticky; top: 0; z-index: 20; background: var(--color-tinte); color: var(--color-tinte-ink); padding-top: env(safe-area-inset-top, 0px); }
+.lb-leiste .rahmen { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-items: center; align-items: center; padding-top: .5rem; padding-bottom: .5rem; }
+.lb-leiste button { min-height: 2.75rem; min-width: 2.75rem; margin: 0 .5rem 0 0; padding: .25rem .85rem; border: 1px solid var(--color-rule-2); border-radius: 2px; background: transparent; color: var(--color-tinte-ink); font: 700 1.0625rem/1.3 var(--font-body); }
+.lb-leiste button[disabled] { opacity: .4; cursor: default; }
+.lb-leiste .lb-wahl { -webkit-flex: 1 1 12rem; flex: 1 1 12rem; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-leiste .lb-wahl::after { content: " \25BE"; }
+.lb-leiste .lb-start { min-width: 6.5rem; border-color: var(--color-accent-2); background: var(--color-accent-2); color: #072311; }
+.lb-rest { min-width: 5.6rem; margin: 0 .75rem 0 .25rem; font: 700 1.875rem/1 var(--font-body); text-align: right; font-variant-numeric: tabular-nums lining-nums; color: var(--color-tinte-ink); }
+.lb-rest.ueber { color: #FFC9A8; }
+.lb-gesamt { margin-left: .25rem; font-size: .9375rem; line-height: 1.3; font-variant-numeric: tabular-nums lining-nums; }
+.lb-liste { position: absolute; left: 0; right: 0; max-height: 75vh; overflow-y: auto; -webkit-overflow-scrolling: touch; background: var(--color-paper); color: var(--color-ink); border-bottom: 2px solid var(--color-ink); }
+.lb-liste ol { max-width: 80rem; margin: 0 auto; padding: .5rem 1.25rem 1rem; list-style: none; }
+.lb-liste button { display: -webkit-flex; display: flex; width: 100%; min-height: 3rem; margin: 0; padding: .5rem 0; border: 0; border-bottom: 1px solid var(--color-rule); border-radius: 0; color: var(--color-ink); text-align: left; font-weight: 400; -webkit-align-items: center; align-items: center; }
+.lb-liste .nr { -webkit-flex: none; flex: none; width: 2.25rem; font-weight: 700; color: var(--fach); }
+.lb-liste .na { -webkit-flex: 1; flex: 1; }
+.lb-liste .mi { margin-left: 1rem; color: var(--color-muted); white-space: nowrap; }
+.lb-liste [aria-current="true"] .na { font-weight: 700; }
+
+/* Überblick und Phasen: immer genau ein Teil sichtbar */
+.lb-teil { display: none; padding: 1.5rem 0 4rem; scroll-margin-top: 5rem; }
+.lb-teil.an { display: block; }
+.lb-meta { margin: 0 0 .35rem; font-size: 1rem; color: var(--color-muted); max-width: none; }
+.lb-teil h1 { font-size: 2.25rem; line-height: 1.12; }
+.lb-teil h2 { font-size: 1.875rem; line-height: 1.15; }
+.lb-teil h3 { margin: 0 0 .4rem; font: 700 1.0625rem/1.35 var(--font-body); letter-spacing: 0; color: var(--fach); }
+.lb-teil ul { margin: 0; padding: 0 0 0 1.15rem; }
+.lb-teil li { margin: 0 0 .4rem; line-height: 1.5; }
+.lb-teil li::marker { color: var(--fach); }
+.lb-kasten { margin: 0 0 1.4rem; padding: .85rem 0 0; border-top: 1px solid var(--color-rule-2); }
+.lb-kasten.stark { padding: .9rem 1.1rem; border: 0; background: var(--color-moos); border-radius: 4px; }
+.lb-kasten.stark li { color: var(--color-ink); font-size: 1.1875rem; }
+.lb-leit { margin: 1.25rem 0; padding: 1rem 1.25rem 1.1rem; background: var(--color-moos); border-radius: 4px; }
+.lb-leit p { max-width: 46em; margin: 0; }
+.lb-leit .satz { margin-top: .2rem; font: 600 1.5rem/1.3 var(--font-display); color: var(--color-ink); }
+.lb-leit ul { margin-top: .6rem; }
+.lb-links { margin: 1rem 0 0; }
+.lb-links a, .lb-links button { display: inline-block; min-height: 2.75rem; margin: 0 .75rem .75rem 0; padding: .55rem 1.1rem; border: 1px solid var(--fach); border-radius: 2px; background: transparent; font: 700 1.0625rem/1.4 var(--font-body); color: var(--fach); text-decoration: none; }
+.lb-links .voll { background: var(--fach); color: var(--color-accent-ink); }
+.lb-spalten { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: 0 2.5rem; margin-top: 1rem; }
+@media (min-width: 52em) {
+  .lb-spalten { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); -webkit-align-items: start; align-items: start; }
+  .lb-spalten.drei { grid-template-rows: auto 1fr; }
+  .lb-spalten .lb-tun { grid-column: 2; grid-row: 1 / span 2; }
+  .lb-spalten .lb-antwort { grid-column: 1; grid-row: 2; }
+  .lb-spalten.gleich { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+.lb-loes { margin: 0 0 1.4rem; border: 1px solid var(--color-rule-2); border-radius: 4px; }
+.lb-loes summary { min-height: 3rem; padding: .7rem 1rem; font-weight: 700; color: var(--color-ink); cursor: pointer; }
+.lb-loes ul { padding: .25rem 1rem .75rem 2.1rem; }
+.lb-fuss { margin-top: 1.5rem; font-size: 1rem; color: var(--color-muted); max-width: none; }
+
+/* Folien der Phase */
+.lb-folie { margin: 0 0 1.4rem; }
+.lb-folie .bild { display: block; width: 100%; padding: 0; border: 1px solid var(--color-rule-2); border-radius: 4px; background: var(--color-paper-2); overflow: hidden; }
+.lb-folie .bild img { width: 100%; height: auto; }
+.lb-folie .bild img + img { display: none; }
+.lb-folie.offen .bild img + img { display: block; }
+.lb-folie.offen .bild img:first-child:not(:last-child) { display: none; }
+.lb-reiter { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: 0 0 .5rem; }
+.lb-reiter button, .lb-folie .unter button, .lb-folie .unter a { display: inline-block; min-height: 2.75rem; margin: 0 .5rem .5rem 0; padding: .5rem .9rem; border: 1px solid var(--color-rule-2); border-radius: 2px; background: transparent; font: 400 1rem/1.4 var(--font-body); color: var(--color-ink); text-decoration: none; }
+.lb-reiter button[aria-pressed="true"], .lb-folie .unter button[aria-pressed="true"] { border-color: var(--fach); background: var(--fach); color: var(--color-accent-ink); font-weight: 700; }
+.lb-folie .unter { margin-top: .5rem; }
+.lb-gross { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 40; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; width: 100%; padding: 1rem; border: 0; background: #072311; }
+.lb-gross img { max-width: 100%; max-height: 100%; width: 100%; object-fit: contain; }
+
+@media (max-width: 45em) {
+  .lb .rahmen { padding-left: 1rem; padding-right: 1rem; }
+  .lb-leiste button { margin-right: .4rem; padding: .25rem .6rem; }
+  .lb-leiste .lb-wahl { -webkit-flex-basis: 8rem; flex-basis: 8rem; }
+  .lb-leiste .umbruch { -webkit-flex-basis: 100%; flex-basis: 100%; height: .4rem; }
+  .lb-rest { margin-left: 0; text-align: left; font-size: 1.625rem; min-width: 5rem; }
+  .lb-leiste .lb-start { min-width: 5.25rem; }
+  .lb-teil h1 { font-size: 1.875rem; }
+  .lb-teil h2 { font-size: 1.625rem; }
+  .lb-leit .satz { font-size: 1.3125rem; }
+}
+
+/* Übersicht aller Stunden (lehrkraft/index.html) */
+.lb-ue { padding: 1.5rem 0 4rem; }
+.lb-ue h1 { font-size: 2.5rem; }
+.lb-ue .sub { margin: .5rem 0 1rem; max-width: none; }
+.lb-suche { position: -webkit-sticky; position: sticky; top: 0; z-index: 5; padding: .75rem 0; background: var(--color-paper); border-bottom: 1px solid var(--color-rule-2); }
+.lb-suche input { width: 100%; min-height: 3rem; padding: .5rem 1rem; border: 1px solid var(--color-muted); border-radius: 4px; background: var(--color-paper); color: var(--color-ink); }
+.lb-filter { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin-top: .6rem; }
+.lb-filter button { min-height: 2.75rem; margin: 0 .5rem .4rem 0; padding: .4rem 1rem; border: 1px solid var(--color-rule-2); border-radius: 2px; background: transparent; font-size: 1rem; }
+.lb-filter button[aria-pressed="true"] { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-accent-ink); font-weight: 700; }
+.lb-filter .trenn { width: 1px; margin: .25rem .75rem .6rem .25rem; background: var(--color-rule-2); }
+.lb-zuletzt { margin: 1.25rem 0; padding: .9rem 1.1rem .4rem; background: var(--color-moos); border-radius: 4px; }
+.lb-zuletzt h2 { font: 700 1.0625rem/1.35 var(--font-body); letter-spacing: 0; }
+.lb-ue ul { margin: 0; padding: 0; list-style: none; }
+.lb-ue li { margin: 0; border-top: 1px solid var(--color-rule); }
+.lb-gruppe { --fach: var(--color-accent); margin: 0; border-bottom: 1px solid var(--color-rule-2); }
+.lb-gruppe[data-fach="geografie"] { --fach: var(--color-geo); }
+.lb-gruppe summary { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; min-height: 3.75rem; padding: .5rem 0; cursor: pointer; list-style: none; }
+.lb-gruppe summary::-webkit-details-marker { display: none; }
+.lb-gruppe .gt { -webkit-flex: 1; flex: 1; font: 600 1.375rem/1.25 var(--font-display); color: var(--fach); }
+.lb-gruppe .z { margin-left: 1rem; font-size: 1rem; color: var(--color-muted); }
+.lb-gruppe summary::after { content: "+"; width: 1.5rem; margin-left: .75rem; font: 700 1.375rem/1 var(--font-body); text-align: center; color: var(--fach); }
+.lb-gruppe[open] summary::after { content: "\2212"; }
+.lb-ue li a, .lb-ue li.aus, .lb-ue .zeile-mehr { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-items: center; align-items: center; min-height: 3.25rem; padding: .4rem 0; color: var(--color-ink); text-decoration: none; }
+.lb-ue li a, .lb-ue li.aus { -webkit-flex-wrap: nowrap; flex-wrap: nowrap; }
+.lb-ue .nr { -webkit-flex: none; flex: none; width: 2.5rem; font-weight: 700; color: var(--fach, var(--color-accent)); }
+.lb-ue .t { -webkit-flex: 1; flex: 1; }
+.lb-ue a .t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.lb-ue .reihe { display: block; font-size: .9375rem; color: var(--color-muted); }
+.lb-ue li.aus, .lb-ue .aus2 { color: var(--color-muted); }
+.lb-ue em { font-style: normal; font-size: .9375rem; }
+.lb-ue .t2 { -webkit-flex: 1 1 12rem; flex: 1 1 12rem; }
+.lb-ue .teile { display: -webkit-flex; display: flex; }
+.lb-ue .teile a, .lb-ue .teile .aus2 { min-height: 2.75rem; margin-left: .5rem; padding: 0 1rem; border: 1px solid var(--fach); border-radius: 2px; }
+.lb-ue .teile a .t { text-decoration: none; }
+.lb-leer { display: none; padding: 1.25rem 0; }
+
+/* Passwort-Hülle (tools/lehrkraft-verschluesseln.mjs) */
+.lb-tor main { max-width: 27rem; margin: 0 auto; padding: 12vh 1.25rem 3rem; }
+.lb-tor h1 { margin: 0 0 1rem; font-size: 2.5rem; }
+.lb-tor label { display: block; margin: 1.5rem 0 .35rem; font-weight: 700; color: var(--color-ink); }
+.lb-tor input[type="password"] { width: 100%; min-height: 3rem; padding: .5rem .9rem; border: 1px solid var(--color-muted); border-radius: 4px; background: var(--color-paper); color: var(--color-ink); }
+.lb-tor .merk { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; min-height: 2.75rem; margin: .75rem 0; font-weight: 400; }
+.lb-tor .merk input { width: 1.5rem; height: 1.5rem; margin: 0 .75rem 0 0; accent-color: var(--color-accent); }
+.lb-tor button { width: 100%; min-height: 3.25rem; border: 0; border-radius: 2px; background: var(--color-accent); color: var(--color-accent-ink); font-weight: 700; }
+.lb-tor #f { min-height: 1.6em; margin: .75rem 0; font-weight: 700; color: var(--color-ink); }

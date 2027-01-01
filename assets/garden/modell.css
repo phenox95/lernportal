@@ -4,6 +4,7 @@
 .au-punkt{position:absolute;width:2.75rem;height:2.75rem;margin:-1.375rem 0 0 -1.375rem;padding:0;border:0;background:transparent;font:700 1rem/1.75rem var(--font-body);color:#072311;cursor:pointer;white-space:nowrap;z-index:1}
 .au-punkt::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:1.75rem;height:1.75rem;margin:-.875rem 0 0 -.875rem;border-radius:50%;background:#FBFCF6;border:2px solid #072311;box-sizing:border-box}
 .au-punkt[aria-pressed="true"]::before{background:#C3DBA6}
+.au-punkt[aria-pressed="false"]{z-index:3}
 @media (min-width:40.01em){.au-punkt[aria-pressed="true"]{width:auto;height:2rem;margin:-1rem 0 0 -1.375rem;padding:0 .6rem;line-height:2rem;background:#FBFCF6;border-radius:2px;z-index:2}.au-punkt[aria-pressed="true"]::before{display:none}.au-punkt[aria-pressed="true"]::after{content:" " attr(data-n)}}
 .au-geprueft{min-height:1.6em;margin:var(--space-xs) 0;font-weight:700;max-width:none}
 .au-woerter{margin:var(--space-sm) 0}
@@ -114,4 +115,149 @@ main .au-wahl{margin-top:var(--space-md)}
 @media (min-width:60em){.mb-rechts .eb-info{min-height:3.1em}.mb-rechts .eb-legende{display:flex;flex-wrap:wrap}.mb-rechts .eb-legende li{margin-right:var(--space-md)}.passt-modell .eb-taten{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-column-gap:var(--space-lg);max-width:none}}
 @media (min-width:62em){.passt-modell .eb-karte{max-width:calc((100vh - 36rem) * 1.54);min-width:70%}}
 /* Monsun: Karte passt mit auf den Bildschirm */
+@media (min-width:62em){.passt-modell .ze-paar .au-bild{max-width:max(calc((100vh - 26rem) * 1.778),24rem)}.passt-modell .ze-rund{max-width:min(32rem,calc(100vh - 28rem))}.passt-modell .ze-paar .au-stand{margin-top:var(--space-sm);min-height:0}}
 @media (min-width:62em){.passt-modell .mo-feld{max-width:calc((100vh - 21rem) * .961);min-width:60%}.passt-modell .mb-neben .mo-stand{min-height:0}.passt-modell+section .mo-legende{margin-top:0}}
+/* Herz und Blutkreislauf */
+.he-bild{display:block;width:100%;height:auto;aspect-ratio:.76}.he-rot{color:#A3240F}.he-blau{color:#1F4A8C}
+.he-text{margin:var(--space-xs) 0;min-height:4.8em;max-width:none}.he-tun{margin:0;max-width:none}.he-tun .knopf{margin:0 var(--space-md) 0 0}
+.he-organe caption{text-align:left;margin-bottom:.2rem}.he-zelle{width:42%}.eb-werte .he-zelle{padding-left:.6rem}.he-balken{display:block;height:1rem;background:#B3240F}
+@media (max-width:40em){.he-werte .he-organe{margin-top:var(--space-md)}}
+@media (min-width:62em){.passt-modell .he-paar{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.passt-modell .he-bild{width:auto;max-width:100%;height:max(calc(100vh - 26rem),24rem);margin:0 auto}.passt-modell .he-text{min-height:3.1em}.passt-modell .he-paar .bfilm-bild,.passt-modell .he-paar .au-bild{max-width:max(calc((100vh - 35rem) * 1.6),24rem)}}
+
+/* Blutzucker */
+.bz-paar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bz-bild{display:block;width:100%;height:auto;aspect-ratio:1.61;background:#F3F5E9}
+.bz-wahl,.bz-tun{margin:var(--space-sm) 0 0;max-width:none}.bz-wahl .knopf,.bz-tun .knopf{margin:0 var(--space-sm) var(--space-xs) 0}
+.bz-wahl .knopf[aria-pressed="true"]{border-bottom:3px solid var(--color-accent);color:var(--color-accent)}
+.bz-text{margin:var(--space-xs) 0;min-height:3.4em;max-width:none}.bz-werte{margin-top:var(--space-xs)}
+.bz-zelle{width:52%;padding-left:.6rem}.bz-balken{display:block;height:1rem;background:#1F4A8C}
+
+
+
+/* Alterspyramide */
+.bv-paar .mb-links h3{float:none}
+.bv-tun .knopf[aria-pressed="true"]{border-bottom:3px solid var(--color-accent);color:var(--color-accent)}
+.bv-bild{display:block;width:100%;height:auto;aspect-ratio:1.171;background:#F3F5E9;margin:0 0 var(--space-xs)}
+.bv-regler{margin:0 0 var(--space-xs);max-width:none;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem}
+.bv-regler label{flex:1 1 9rem;font-size:.95em}
+.bv-regler input[type=range]{flex:1 1 9rem;min-width:7rem}
+.bv-regler select{flex:1 1 9rem}
+.bv-regler output{flex:0 0 auto;font-weight:600;min-width:5rem}
+.bv-tun{margin:0 0 var(--space-xs);max-width:none}.bv-tun .knopf{margin:0 var(--space-xs) var(--space-xs) 0}
+.bv-text{margin:var(--space-xs) 0;min-height:7em;max-width:none}
+.bv-legende{list-style:none;margin:var(--space-sm) 0 0;padding:0;max-width:none}
+.bv-legende li{margin:0 0 .35rem;font-size:.95em;line-height:1.4}
+
+/* Hochwasser Spree */
+.hw-tun .knopf[aria-pressed="true"]{border-bottom:3px solid var(--color-accent);color:var(--color-accent)}
+.hw-bild{display:block;width:100%;height:auto;background:#F3F5E9;margin:0 0 var(--space-xs)}#hw-ufer{aspect-ratio:1.6}#hw-kurve{aspect-ratio:4.09;margin:0;cursor:pointer}#hw-karte{aspect-ratio:.6985;cursor:pointer}
+.hw-uhr{display:flex;align-items:center;max-width:none;margin:0 0 var(--space-xs)}.hw-uhr .knopf{flex:0 0 auto;margin:0 var(--space-md) 0 0}.hw-uhr label{flex:1 1 auto;margin:0}.hw-uhr input{display:block;width:100%}
+.hw-regler{margin:0 0 var(--space-sm);max-width:none;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between}.hw-regler label{margin-right:var(--space-sm)}.hw-regler output{font-weight:600;white-space:nowrap}.hw-regler input{flex:1 0 100%;width:100%}
+.hw-tun{margin:0;max-width:none}.hw-tun .knopf{margin:0 var(--space-sm) .2rem 0}.hw-name{display:block}
+.hw-text{margin:var(--space-xs) 0 0;min-height:3em;max-width:none}.hw-zeichen{margin:0;max-width:none}.hw-strich{display:inline-block;width:1.4rem;height:.3rem;background:#1F5FB0;vertical-align:.2em;margin-right:.35rem}.hw-mehr{height:.5rem;background:#7B4FA3;vertical-align:.08em;margin-left:.6rem}.hw-hoch{height:.75rem;background:#C8402F;vertical-align:-.05em;margin-left:.6rem}
+.hw-legende{margin:0;padding-left:1.1rem;max-width:none}.hw-legende li{margin:0 0 .35rem}
+@media (min-width:26em){.hw-zwei{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);grid-column-gap:var(--space-md);align-items:start}}
+@media (min-width:44em) and (max-width:61.99em){.hw-zwei{display:block}.hw-zwei #hw-karte{max-width:15rem}}
+@media (min-width:62em){#hw-ufer{max-width:max(calc((100vh - 35.5rem) * 1.6),26rem)}#hw-karte{max-width:max(calc((100vh - 26rem) * .6985),13rem)}}
+
+/* Vererbung */
+.vb-paar .mb-links h3{float:none}.vb-paar .bfilm-bild{width:100%}
+.vb-bild{display:block;width:100%;height:auto;aspect-ratio:1.61;background:#F3F5E9}
+.vb-tun{margin:var(--space-xs) 0 0;max-width:none}.vb-tun .knopf{margin:0 var(--space-sm) var(--space-xs) 0}
+.vb-text{margin:var(--space-xs) 0 0;min-height:5em;max-width:none}
+.vb-m{color:#A3240F;font-weight:700}.vb-v{color:#1F4A8C;font-weight:700}
+
+/* Enzyme */
+.ez-bild{display:block;width:100%;height:auto;aspect-ratio:1.39;background:#F3F5E9}
+.ez-wahl{margin:0 0 var(--space-xs);max-width:none}.ez-wahl .knopf{margin:0 var(--space-xs) var(--space-xs) 0}
+.ez-regler{display:flex;align-items:center;gap:.6rem;margin:.2rem 0;max-width:none}.ez-regler label{min-width:8.5rem}.ez-regler input{flex:1 1 auto;min-width:0}.ez-regler output{min-width:4.2rem;text-align:right;font-variant-numeric:tabular-nums}
+.ez-tun{margin:var(--space-xs) 0 0;max-width:none}.ez-tun .knopf{margin:0 var(--space-sm) 0 0}
+.ez-text{margin:var(--space-xs) 0 0;min-height:5.5em;max-width:none}
+.ez-paar .mb-links h3{float:none}.ez-paar .bfilm-bild{width:100%}
+.ez-wahl .knopf[aria-pressed="true"]{border-bottom:3px solid var(--color-accent);color:var(--color-accent)}
+
+/* Neue Modelle: Bild links, Regler und Erklaerung rechts, schon ab kleinen Tablets */
+.mb-neu h3{margin:0 0 var(--space-xs)}.mb-neu input[type=range]{accent-color:var(--color-accent)}.mn-knoepfe{margin:0 0 var(--space-xs);max-width:none}.mn-knoepfe .knopf{margin:0 var(--space-sm) .2rem 0}
+.mn-knoepfe .knopf[aria-pressed="true"]{border-bottom:3px solid var(--color-accent);color:var(--color-accent)}
+@media (min-width:44em){.mb-paar.mb-neu:not(.mb-drei){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-column-gap:var(--space-lg);align-items:start;width:94vw;max-width:104rem;margin-left:50%;transform:translateX(-50%)}.mb-paar.mb-neu:not(.mb-drei) .mb-links{display:block}.mb-paar.mb-neu>div+div{margin-top:0}}
+@media (min-width:62em){.mn-kurz .lead{max-width:none}.mn-kurz .passt{padding-top:var(--space-md)}.passt-modell .mb-neu h3{float:none;min-height:0;line-height:1.3;margin:0 0 var(--space-xs)}.passt-modell .mb-neu .mb-links h3{margin-right:0}}
+@media (min-width:62em){#bv-bild{max-width:max(calc((100vh - 25rem) * 1.171),26rem)}}
+.bv-uhr{display:flex;align-items:center;max-width:none;margin:var(--space-xs) 0}.bv-uhr .knopf{flex:0 0 auto;margin:0 var(--space-md) 0 0}.bv-uhr label{flex:1 1 auto;margin:0}.bv-uhr input{display:block;width:100%}
+
+
+/* Stadtklima */
+.sk-bild{display:block;width:100%;height:auto;aspect-ratio:1.2128;background:#DDE0D3;cursor:crosshair}
+@media (min-width:62em){.sk-paar .sk-bild,.sk-paar .sk-leiste,.sk-paar .sk-uhr{max-width:max(calc((100vh - 26rem) * 1.2128),26rem)}}
+.sk-leiste{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:var(--text-sm);line-height:1.5}
+.sk-farben{flex:0 0 100%;height:.8rem;margin-top:.35rem;background:linear-gradient(90deg,#2654A0,#7AAAD0 21%,#F6F0D6 42%,#F0AA60 65%,#CE4228 84%,#780E1A)}
+.sk-uhr{display:flex;align-items:center;margin-top:var(--space-xs)}.sk-uhr .knopf{margin:0 var(--space-md) 0 0;min-width:10rem}.sk-uhr label{flex:1 1 auto}
+.sk-kurve{display:block;width:100%;height:12.5rem}.sk-arten{list-style:none;margin:.2rem 0 var(--space-sm);padding:0;max-width:none;display:grid;grid-template-columns:1fr 1fr;grid-column-gap:var(--space-lg)}
+.sk-arten li{margin:0;padding:.15rem 0;display:flex;align-items:center;font-size:.95em}.sk-arten b{margin-left:auto;white-space:nowrap}.sk-strich{width:1.4rem;height:.3rem;margin-right:.5rem}
+.sk-text{margin:0 0 var(--space-xs);min-height:4.6em;max-width:none}.sk-vorrat{display:flex;align-items:center;margin:0 0 var(--space-xs);max-width:none}.sk-rinne{flex:1 1 auto;height:.7rem;margin:0 var(--space-md);background:#D9DECB}.sk-rinne span{display:block;height:100%;background:var(--color-accent)}
+.sk-folge caption{text-align:left;font-weight:700}.sk-folge thead th{font-size:var(--text-sm);border:0;padding:0;text-align:right}.sk-folge td.sk-kalt{color:#1F4A8C}.sk-folge td.sk-heiss{color:#A3240F}
+@media (max-width:43.99em){.sk-uhr{display:block}.sk-uhr .knopf{margin-bottom:var(--space-xs)}}
+
+
+@media (min-width:62em){#vb-bild{max-width:max(calc((100vh - 33rem) * 1.613),22rem)}}
+
+@media (min-width:62em){#ez-bild{max-width:max(calc((100vh - 32rem) * 1.387),22rem)}}
+
+
+/* Nahrungsnetz */
+.nn-bild{display:block;width:100%;height:auto;aspect-ratio:1.25;background:#F3F5E9;cursor:pointer}
+@media (min-width:62em){.nn-paar .nn-bild,.nn-paar .nn-uhr{max-width:max(calc((100vh - 23rem) * 1.25),26rem)}}
+.nn-lesen{margin:.2rem 0 var(--space-xs);max-width:none}.nn-uhr{display:flex;align-items:center}.nn-uhr[hidden]{display:none}.nn-uhr .knopf{margin:0 var(--space-md) 0 0;min-width:8rem}.nn-uhr label{flex:1 1 auto}
+.nn-tipp{margin:0 0 var(--space-xs);max-width:none}.nn-karte{display:grid;grid-template-columns:7rem minmax(0,1fr);grid-column-gap:var(--space-md);align-items:start;margin:0 0 var(--space-sm);padding-bottom:var(--space-sm);border-bottom:1px solid var(--color-rule-2)}.nn-karte[hidden]{display:none}
+.nn-karte img{width:7rem;height:7rem;border-radius:50%;object-fit:cover;display:block}.nn-karte p{margin:0 0 .3rem;max-width:none;line-height:1.45}.nn-karte .knopf{grid-column:2;justify-self:start;margin:.2rem 0 0}
+.nn-g{color:#1F5B22}.nn-r{color:#A3240F}.nn-wahl{margin:0 0 var(--space-xs);max-width:none;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}.nn-wahl label{min-height:2.75rem;line-height:2.75rem;cursor:pointer}.nn-wahl input{width:1.25rem;height:1.25rem;vertical-align:-.2em;margin-right:.3rem;accent-color:var(--color-accent)}
+.nn-frage ul{list-style:none;margin:0 0 var(--space-sm);padding:0;max-width:none}.nn-frage li{display:flex;align-items:center;margin:0;padding:.2rem 0;border-top:1px solid var(--color-rule-2)}.nn-frage li span{flex:1 1 auto}.nn-frage li .knopf{margin:0 0 0 var(--space-md)}.nn-frage .knopf[aria-pressed="true"]{border-bottom:3px solid var(--color-accent);color:var(--color-accent)}
+.nn-urteil{margin:0 0 var(--space-xs);max-width:none}.nn-liste{list-style:none;margin:0;padding:0;max-width:none}.nn-liste li{margin:0;padding:0;border-top:1px solid var(--color-rule-2)}
+.nn-liste button{display:grid;grid-template-columns:8.6rem 7.2rem minmax(0,1fr);width:100%;padding:.4rem 0;border:0;background:none;font:inherit;line-height:1.35;color:inherit;text-align:left;cursor:pointer}.nn-liste span{font-weight:700}.nn-liste i{font-style:normal}
+.nn-ring{display:inline-block;width:.9rem;height:.9rem;border-radius:50%;border:3px solid;vertical-align:-.1rem;margin-right:.3rem}.nn-pflanze{border-color:#3C6B2F}.nn-tier{border-color:#1F4A8C}.nn-zersetzer{border-color:#6B4A1F}
+.nn-legende{list-style:none;margin:var(--space-sm) 0 0;padding:0;max-width:none}.nn-legende li{margin:0 0 .35rem;padding:0;line-height:1.4}
+@media (max-width:61.99em){.nn-liste button{grid-template-columns:minmax(0,1fr) auto}.nn-liste i{grid-column:1/-1}.nn-frage li{flex-wrap:wrap}.nn-frage li span{flex:1 0 100%}.nn-frage li .knopf{margin:0 var(--space-md) 0 0}}
+
+@media (min-width:62em){.mb-paar.mb-neu.he-paar:not(.mb-drei){grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.passt-modell .he-paar .bfilm-bild,.passt-modell .he-paar .au-bild{max-width:max(calc((100vh - 35rem) * 1.778),26rem)}}
+@media (min-width:62em){.passt-modell .mb-neu.he-paar .mb-links h3{float:left;line-height:2.75rem}}
+
+
+/* Energiebilanz */
+.en-bild{position:relative;aspect-ratio:1.4516;overflow:hidden;background:linear-gradient(to bottom,#0d1a33 0,#1f4a80 14%,#7fb4da 38%,#dcebf2 70%)}.en-grund{position:absolute;left:0;right:0;bottom:0;height:56.45%;z-index:1}.en-grund canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.en-bild:before{content:"";position:absolute;left:0;right:0;top:0;height:78%;background:url(bilder/kueste/himmel.webp) 40% 100%/auto 70% repeat-x}.en-bild:after{content:"";position:absolute;left:0;right:0;top:0;height:78%;background:linear-gradient(to bottom,#0b1530 12%,rgba(20,50,100,.85) 30%,rgba(40,90,150,0) 75%)}
+#en-licht{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2}
+.en-uhr{display:flex;align-items:center;max-width:none;margin:var(--space-xs) 0}.en-uhr .knopf{flex:0 0 auto;margin:0 var(--space-md) 0 0;min-width:11.5rem}.en-uhr label{flex:1 1 auto;margin:0}.en-uhr input{display:block;width:100%}
+#en-kurve{display:block;width:100%;height:8.6rem;background:#FBFCF4;cursor:pointer;touch-action:none}
+.en-frage,.en-wahl{margin:0 0 var(--space-xs);max-width:none}.en-wahl label{cursor:pointer}.en-wahl input{width:1.25rem;height:1.25rem;vertical-align:-.2em;margin-right:.3rem;accent-color:var(--color-accent)}
+.en-text{margin:var(--space-xs) 0;min-height:4.6em;max-width:none}.en-zeichen{margin:0 0 var(--space-xs)}.en-zeichen i{display:inline-block;margin:0 .35rem 0 .7rem;vertical-align:.1em}.en-zeichen .en-rot{width:1.4rem;height:.25rem;background:#C22F1B;margin-left:0;vertical-align:.25em}.en-blau{width:.55rem;height:.55rem;border-radius:50%;background:#1F4A8C}.en-grau{width:1.2rem;height:.8rem;background:#D2DCC4}
+.en-waage p{display:flex;justify-content:space-between;margin:0;max-width:none}.en-waage b{white-space:nowrap}.en-rinne{height:.9rem;background:#D9DECB;margin:0 0 .25rem}.en-rinne i{display:block;height:100%}.en-b1{background:#E3A400}.en-b2{background:#C22F1B}
+.en-werte{margin-top:var(--space-xs)}.en-werte th,.en-werte td{padding:.2rem 0}.en-werte th i{display:inline-block;width:1.5rem;height:1.5rem;line-height:1.35rem;margin-right:.5rem;text-align:center;font-style:normal;font-weight:700;border:2px solid #1A2B24;border-radius:50%;background:#fff}
+@media (min-width:62em){.en-paar .en-bild,.en-paar .en-uhr,.en-paar #en-kurve{max-width:max(calc((100vh - 35.6rem) * 1.4516),26rem)}}
+
+/* Klimadiagramm */
+.kl-dia{display:block;width:100%;height:auto;aspect-ratio:1.42;background:#FBFCF4;cursor:pointer}.kl-malen{touch-action:none;cursor:ns-resize}
+.kl-titel{font-weight:700;margin:0 0 .2rem;max-width:none}.kl-stifte{margin:0 0 .2rem}
+.kl-gitter{stroke:#D3D9C6;stroke-width:1}.kl-stufe{stroke:#7C8C7E;stroke-dasharray:5 4}.kl-null{stroke:#1A2B24;stroke-width:2}
+.kl-dia text{font-family:Andika,Verdana,sans-serif;font-size:15px}.kl-achse.kl-warm{fill:#A3240F}.kl-achse.kl-kalt{fill:#1F4A8C}.kl-kopf{font-weight:700}
+.kl-name{fill:#1A2B24}.kl-dia .kl-jetzt{font-weight:700}.kl-monat{fill:#E3E9D3}
+.kl-saeule{fill:#3E86C6}.kl-viel{fill:#1F4A8C}.kl-saeule.kl-offen{fill:#9CC3E4;stroke:#1F4A8C;stroke-width:2;stroke-dasharray:5 3}
+.kl-hof{fill:none;stroke:#FBFCF4;stroke-width:7;stroke-linejoin:round}.kl-temp{fill:none;stroke:#B3261E;stroke-width:3.5;stroke-linejoin:round}
+.kl-punkt{fill:#B3261E;stroke:#FBFCF4;stroke-width:2}.kl-punkt.kl-offen{fill:#FBFCF4;stroke:#B3261E;stroke-width:3}
+.kl-neben{fill:none;stroke:#1A2B24;stroke-width:1.8}.kl-neben-t{stroke-width:2.6;stroke-dasharray:7 5}
+.kl-feucht{fill:#BFD9EE}.kl-trocken{fill:#F2D08A}.kl-lage{fill:#1A2B24}.kl-hilfe{stroke-width:1.5;stroke-dasharray:3 4}.kl-hilfe.kl-warm{stroke:#A3240F}.kl-hilfe.kl-kalt{stroke:#1F4A8C}
+.kl-schild{fill:#1A2B24}.kl-dia .kl-schildtext{fill:#fff;font-weight:700;font-size:17px}
+.kl-uhr{display:flex;align-items:center;max-width:none;margin:var(--space-xs) 0 0}.kl-uhr .knopf{flex:0 0 auto;margin:0 var(--space-md) 0 0;min-width:9.5rem}.kl-uhr .knopf[hidden]{display:none}.kl-uhr label{flex:1 1 auto;margin:0}.kl-uhr label[hidden]{display:none}.mb-links .kl-meldung{margin:0 0 .2rem}.kl-uhr input{display:block;width:100%}
+.kl-karte{position:relative;aspect-ratio:2.483;overflow:hidden;background:#0B1E3C;cursor:pointer}.kl-karte img{position:absolute;left:0;top:0;width:100%;height:100%;transition:opacity .5s}
+.kl-ort{position:absolute;width:0;height:0;padding:0;border:0;background:none;color:#fff;font:inherit;pointer-events:none}.kl-ort[hidden]{display:none}
+.kl-ort i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#FFD54A;border:2px solid #14231B}
+.kl-ort span{position:absolute;left:11px;top:-.75em;font-size:.82rem;line-height:1.5;font-weight:700;white-space:nowrap;text-shadow:0 0 3px #000,0 0 3px #000,0 0 5px #000}.kl-links span{left:auto;right:11px}
+.kl-an i{left:-11px;top:-11px;width:22px;height:22px;background:#E8432E;border-color:#fff;border-width:3px}.kl-an span{left:15px}.kl-an.kl-links span{left:auto;right:15px}.kl-eigen i{left:-11px;top:-11px;width:22px;height:22px;background:#E8432E;border:3px solid #fff}
+.kl-falsch i{background:#5F6B64}.kl-falsch span{text-decoration:line-through}.kl-ort:focus-visible{outline:none}.kl-ort:focus-visible i{outline:3px solid #fff;outline-offset:2px}
+.kl-kartentext{margin:.2rem 0 var(--space-xs);max-width:none}.kl-meldung{margin:0 0 var(--space-sm);min-height:3em;max-width:none}
+.kl-foto{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-column-gap:var(--space-md);align-items:start}.kl-foto[hidden]{display:none}.kl-foto img{display:block;width:100%;height:auto;aspect-ratio:1.5}.kl-foto p{margin:0 0 .35rem;max-width:none;line-height:1.45}
+.kl-tun{margin:var(--space-sm) 0 0;max-width:none}.kl-tun .knopf{margin:0 var(--space-md) 0 0}.kl-tun select,.kl-tun input{font:inherit;min-height:2.75rem;padding:0 .5rem;border:2px solid var(--color-ink,#1A2B24);background:#FBFCF4;color:inherit;max-width:12rem}
+.kl-tab{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:0}.kl-tab th,.kl-tab td{padding:.28rem .4rem;border:0;border-bottom:1px solid var(--color-rule-2);text-align:right;font-weight:400}.kl-tab th{text-align:left;font-weight:700}.kl-tab td+th{padding-left:1.4rem}
+.kl-tab .kl-ok{color:#1F5B22}.kl-tab .kl-ok:after{content:" ✓"}.kl-tab .kl-dran{font-weight:700}.kl-tab th.kl-jetzt{background:#E3E9D3}.kl-tab input{font:inherit;width:100%;min-width:0;min-height:2.4rem;padding:0 .3rem;text-align:right;border:1px solid #6B7A6E;background:#FBFCF4;color:inherit}
+.kl-tab tr:first-child td{font-size:var(--text-sm);padding-bottom:0}
+@media (max-width:61.99em){.kl-ort span{font-size:.7rem}.kl-foto{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:43.99em){.kl-ort span{font-size:.62rem}.kl-foto{display:block}.kl-foto img{margin-bottom:var(--space-xs)}.kl-tab th,.kl-tab td{padding:.28rem .15rem}.kl-tab td+th{padding-left:.6rem}.kl-dia{aspect-ratio:1.05}}
+@media (min-width:62em){.kl-paar .kl-dia,.kl-paar .kl-uhr{max-width:max(calc((100vh - 27rem) * 1.42),26rem)}}
+@media (min-width:62em){.kl-paar .kl-malen{max-width:max(calc((100vh - 31rem) * 1.42),26rem)}}

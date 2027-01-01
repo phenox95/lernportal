@@ -1,0 +1,108 @@
+/* Gruppen losen (interaktiv/gruppen/), Garden-Fassung seit 26.12.2026.
+   Teil 1: eigene Seite. Teil 2: Fenster in der Präsentation (html.eingebettet). Teil 3: Druck. */
+[hidden] { display: none !important; }
+.gl-titel { padding-top: var(--space-xl); padding-bottom: var(--space-lg); }
+.gl-titel h1 { margin: 0 0 var(--space-xs); }
+.gl-titel p { margin: 0 0 var(--space-xs); }
+.gl-reiter { display: none; }
+.gl-werk { padding-bottom: var(--space-2xl); }
+.gl h2 { margin: 0 0 var(--space-md); font-size: var(--text-title); }
+.gl-zeile { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-items: center; align-items: center; margin: 0 -0.75rem var(--space-xs) 0; }
+.gl-zeile > * { margin: 0 0.75rem 0.5rem 0; }
+.gl button, .gl select, .gl input { font: inherit; color: var(--color-ink); touch-action: manipulation; }
+.gl button { cursor: pointer; }
+.gl button:focus-visible, .gl input:focus-visible, .gl select:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.gl-mass label { display: block; margin-bottom: 0.25rem; font-weight: 700; }
+.gl-zahl { display: -webkit-inline-flex; display: inline-flex; border: 2px solid var(--color-ink); border-radius: 2px; background: var(--color-paper); }
+.gl-zahl button { width: 2.75rem; min-height: 2.75rem; padding: 0; border: 0; background: transparent; font-size: 1.5rem; line-height: 1; }
+.gl-zahl input { width: 3.25rem; min-height: 2.75rem; padding: 0; border: solid var(--color-ink); border-width: 0 1px; border-radius: 0; background: transparent; text-align: center; font-weight: 700; -moz-appearance: textfield; }
+.gl-zahl input::-webkit-outer-spin-button, .gl-zahl input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.gl-wahl { display: -webkit-flex; display: flex; margin: 0 0 var(--space-sm); border: 2px solid var(--color-ink); border-radius: 2px; }
+.gl-wahl button, .gl-reiter button { -webkit-flex: 1; flex: 1; min-height: 2.75rem; padding: 0.35rem 0.6rem; border: 0; background: var(--color-paper); font-weight: 700; line-height: 1.25; }
+.gl-wahl button + button, .gl-reiter button + button { border-left: 2px solid var(--color-ink); }
+.gl-wahl button[aria-pressed="true"], .gl-reiter button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
+.gl-hinweis { margin: 0 0 var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+.gl-tafel { width: 50%; margin: 0 auto 0.6rem; padding: 0.1rem 0; border-radius: 2px; background: var(--color-tinte); color: var(--color-tinte-ink); text-align: center; font-size: var(--text-sm); }
+.plan { display: grid; grid-gap: 0.4rem; margin: 0 0 var(--space-sm); }
+.gl .platz { display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; min-width: 0; min-height: 3.5rem; padding: 0; border: 1px solid var(--color-rule-2); border-radius: 2px; background: var(--color-paper-2); font-family: var(--font-body); font-weight: 700; font-size: 1.25rem; line-height: 1.05; }
+@media (hover: hover) and (pointer: fine) { .gl button.platz:hover { border-color: var(--color-ink); } }
+.gl .platz.gang { border-style: dashed; background: transparent; color: transparent; }
+.gl .erg .platz.gang { border-color: transparent; }
+.gl .platz.wahl { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.gl-text { min-height: 2.75rem; padding: 0; border: 0; background: transparent; font-weight: 700; text-decoration: underline; text-underline-offset: 0.25em; }
+.gl-unter { -webkit-justify-content: space-between; justify-content: space-between; }
+.gl-haken { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; min-height: 2.75rem; margin: 0 0 var(--space-sm); }
+.gl-haken input { -webkit-flex: none; flex: none; width: 1.5rem; height: 1.5rem; margin: 0 0.6rem 0 0; accent-color: var(--color-accent); }
+.gl .gl-los { display: block; width: 100%; min-height: 3.75rem; border: 0; border-radius: 2px; background: var(--color-accent); color: var(--color-accent-ink); font-weight: 700; font-size: 1.375rem; }
+@media (hover: hover) and (pointer: fine) { .gl .gl-los:hover { background: var(--color-ink); color: var(--color-paper); } .gl-knopf:hover { background: var(--color-paper-3); } }
+.gl-knopf, .gl-name, .gl select { min-height: 2.75rem; padding: 0.35rem 0.9rem; border: 2px solid var(--color-ink); border-radius: 2px; background: var(--color-paper); }
+.gl-knopf { font-weight: 700; }
+.gl-name, .gl select { -webkit-flex: 1; flex: 1; min-width: 9rem; }
+.gl .status { min-height: 1.6em; margin: 0.4rem 0; font-size: var(--text-sm); color: var(--color-muted); }
+.gl .status.fehler { color: var(--color-geo); font-weight: 700; }
+.gl-merken { margin-top: var(--space-md); padding-top: var(--space-lg); border-top: 1px solid var(--color-rule-2); }
+.gl-rechts { margin-top: var(--space-xl); }
+.gl-ergebnis { margin-top: var(--space-xl); padding-top: var(--space-xl); border-top: 4px solid var(--color-ink); scroll-margin-top: 5rem; }
+.gl-ergebnis h2 { font-size: var(--text-section); margin-bottom: var(--space-xs); }
+.erg .platz .gr { font-family: var(--font-display); font-weight: 600; font-size: 1.75rem; }
+.erg .platz .nr { font-size: 0.9375rem; font-weight: 400; }
+.gl .platz.sp { border: 3px solid var(--color-tinte); }
+.platz.sp .nr::after { content: " ★"; }
+.legende { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: 0 -0.5rem var(--space-md) 0; }
+.legende span { margin: 0 0.5rem 0.5rem 0; padding: 0.3rem 0.75rem; border-radius: 2px; }
+/* Gruppenfarben. Der Buchstabe trägt die Information, die Farbe hilft nur beim Suchen. Schrift immer dunkel. */
+.gl .g1, .gl .g2, .gl .g3, .gl .g4, .gl .g5, .gl .g6, .gl .g7, .gl .g8, .gl .g9, .gl .g10 { color: #072311; border-color: transparent; }
+.gl .g1 { background: #C3DBA6; } .gl .g2 { background: #F0BFA6; } .gl .g3 { background: #AFD3E4; } .gl .g4 { background: #F3D98A; } .gl .g5 { background: #D3C4E3; }
+.gl .g6 { background: #A5D6C5; } .gl .g7 { background: #EDBBC8; } .gl .g8 { background: #CFCFC4; } .gl .g9 { background: #DDC39B; } .gl .g10 { background: #B9C6EC; }
+:root[data-theme="kontrast"] .gl .platz, :root[data-theme="kontrast"] .legende span { border: 2px solid #050505; }
+@media (max-width: 40em) { .plan { grid-gap: 0.25rem; } .gl .platz { min-height: 3rem; font-size: 1.125rem; } .erg .platz .gr { font-size: 1.5rem; } }
+@media (min-width: 56em) {
+  .gl-werk { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); grid-column-gap: var(--space-2xl); -webkit-align-items: start; align-items: start; }
+  .gl-rechts { margin-top: 0; }
+  .gl-ergebnis { grid-column: 1 / -1; }
+  .gl .platz { min-height: 4.25rem; }
+  .erg .platz { min-height: 6rem; }
+  .erg .platz .gr { font-size: 2.75rem; }
+}
+
+/* 2  Fenster in der Präsentation: ein Schritt je Reiter, alles passt ohne Scrollen und folgt der Fenstergröße */
+html.eingebettet, html.eingebettet body { height: 100%; margin: 0; overflow: hidden; font-size: 16px; line-height: 1.3; }
+.eingebettet .sprung, .eingebettet .kopf, .eingebettet .feld, .eingebettet .fuss, .eingebettet .gl-titel, .eingebettet .gl-nur-seite, .eingebettet .gl h2 { display: none; }
+.eingebettet .gl { height: 100%; }
+.eingebettet .gl-werk { display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-align-items: stretch; align-items: stretch; height: 100%; max-width: none; padding: 10px 12px; }
+.eingebettet .gl-reiter { display: -webkit-flex; display: flex; -webkit-flex: none; flex: none; margin: 0 0 10px; border: 2px solid var(--color-ink); border-radius: 2px; }
+.gl-reiter button:disabled { color: var(--color-muted); cursor: not-allowed; }
+.eingebettet [data-tab] { display: none; }
+[data-tab="wie"].eingebettet [data-tab~="wie"], [data-tab="plan"].eingebettet .gl-merken, .eingebettet .gl .status { display: block; }
+[data-tab="plan"].eingebettet .gl-plan-feld, [data-tab="erg"].eingebettet .gl-ergebnis { display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-flex: 1; flex: 1; min-height: 0; }
+.eingebettet .gl-rechts { -webkit-flex: none; flex: none; margin: 0; }
+.eingebettet .gl-ergebnis { margin: 0; padding: 0; border: 0; }
+.eingebettet .gl-plan-feld > *, .eingebettet .gl-ergebnis > * { -webkit-flex: none; flex: none; }
+.eingebettet .gl .plan { -webkit-flex: 1; flex: 1; min-height: 60px; grid-gap: 4px; margin-bottom: 6px; }
+.eingebettet .gl .platz { min-height: 0; font-size: 16px; font-size: clamp(12px, 3.4vmin, 26px); }
+.eingebettet .erg .platz .gr { font-size: 22px; font-size: clamp(15px, 5.4vmin, 44px); }
+.eingebettet .erg .platz .nr { font-size: 12px; font-size: clamp(11px, 2.3vmin, 16px); }
+.eingebettet .gl-mass { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
+.eingebettet .gl-mass label { margin: 0 8px 0 0; font-size: 15px; }
+.eingebettet .gl-zahl button, .eingebettet .gl-zahl input { min-height: 40px; width: 40px; }
+.eingebettet .gl-zeile { margin-bottom: 0; }
+.eingebettet .gl-wahl { margin-bottom: 8px; }
+.eingebettet .gl-wahl button, .eingebettet .gl-reiter button { min-height: 40px; font-size: 15px; }
+.eingebettet .gl-hinweis { margin-bottom: 6px; font-size: 14px; }
+.eingebettet .gl-tafel { font-size: 13px; margin-bottom: 5px; }
+.eingebettet .gl-merken { margin: 0; padding: 8px 0 0; }
+.eingebettet .gl-merken .gl-zeile { display: -webkit-inline-flex; display: inline-flex; width: 49%; margin: 0; -webkit-flex-wrap: nowrap; flex-wrap: nowrap; }
+.eingebettet .gl-merken .gl-zeile > * { margin: 0 6px 0 0; }
+.eingebettet .gl-merken .gl-knopf { padding: 0 8px; font-size: 15px; }
+.eingebettet .gl-name, .eingebettet .gl select { min-width: 0; padding: 0 8px; font-size: 15px; }
+.eingebettet .gl .status { min-height: 0; margin: 4px 0 0; font-size: 14px; }
+.eingebettet .legende { max-height: 26%; margin-bottom: 4px; overflow: auto; }
+.eingebettet .legende span { margin: 0 5px 5px 0; padding: 3px 9px; font-size: 14px; }
+
+/* 3  Druck: nur das Ergebnis */
+@media print {
+  .gl-titel, .gl-plan-feld, .gl-rechts, .gl-reiter, .aktionen, .fuss, .gl-hinweis { display: none !important; }
+  .gl-tafel { border: 1px solid #0A0F0A; background: none; color: #0A0F0A; }
+  .gl-werk { display: block; } .gl-ergebnis { border: 0; margin: 0; padding: 0; }
+  .gl .erg .platz:not(.gang), .legende span { border: 1px solid #0A0F0A; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

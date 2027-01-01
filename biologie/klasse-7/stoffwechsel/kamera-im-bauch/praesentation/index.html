@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Kamera im Bauch (Bio 7)</title>
+<meta name="description" content="Präsentation Biologie Klasse 7: Welchen Weg nimmt das Essen durch den Körper? Mit einer Kamera, die man schlucken kann.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-lernen.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-ueben.css">
+<script src="../../../../../assets/garden/garden.js"></script>
+<style>
+.ge-dicht h2 { font-size: 44px; margin: 2px 0 16px; }
+.ge-dicht .pr-auftrag { max-width: none; font-size: 22px; line-height: 1.32; margin-bottom: 10px; }
+.ge-dicht .pr-nr { width: auto; min-width: 32px; padding-right: 8px; font-size: 26px; }
+.ge-dicht .pr-niveau { margin-top: 1px; font-size: 17px; }
+.ge-dicht .pr-hilfe { max-width: none; margin-top: 10px; padding: 10px 16px; font-size: 20px; line-height: 1.35; }
+.ge-dicht .pr-tipp { font-size: 18px; margin-top: 8px; }
+.ge-zwei { display: grid; grid-gap: 32px; -webkit-align-items: start; align-items: start; }
+.ge-text { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.38; }
+.ge-text h3 { margin: 0 0 8px; font-size: 24px; }
+.ge-text p { margin: 0 0 8px; }
+.ge-text p:last-child { margin-bottom: 0; }
+.ge-kette { margin: 0; font-size: 20px; }
+.pr-nachweis.ge-fest { position: static; margin-top: 10px; }
+.pr-folie sup { font-size: .65em; line-height: 0; }
+.pr-dunkel .ge-text { background: rgba(255, 255, 255, .09); color: var(--color-tinte-ink); }
+.pr-dunkel .ge-text b, .pr-dunkel .ge-text h3 { color: var(--color-tinte-kopf); }
+.mi-wort { white-space: nowrap; }
+.mi-satz { margin: 14px 0 6px; font-size: 27px; line-height: 2.25; color: var(--color-ink); }
+.mi-satz .ub-ziel { display: inline-block; min-width: 190px; height: 50px; margin: 0 4px; vertical-align: middle; line-height: 1.3; }
+.mi-satz .ub-ziel .ub-karte { width: 100%; min-height: 46px; padding: 2px 10px; text-align: center; font-weight: 700; }
+html.lp-lesen-schmal .pr-folie .mi-satz .ub-ziel.ub-ziel { min-width: 130px !important; }
+html.lp-lesen-schmal .pr-titelfolie h1 { font-size: 44px !important; }
+.sw-magen { display: block; width: 100%; height: auto; }
+
+.sw-weg { display: block; margin: 0 auto; width: auto; max-width: 100%; height: 470px; }
+html.lp-lesen-schmal .pr-folie .sw-weg { width: 100%; height: auto; }
+.pr-titelfolie h1 { font-size: 72px; }
+.sw-rollen { display: grid; grid-gap: 16px; margin: 0 0 18px; padding: 0; list-style: none; }
+.sw-rollen li { padding: 14px 18px; border: 1px solid var(--color-rule); font-size: 23px; line-height: 1.35; }
+.sw-rollen b { display: block; margin: 0 0 4px; font-size: 27px; }
+.sw-mrt, .sw-flasche { display: block; width: 100%; height: auto; }
+.sw-saetze { margin: 0 0 18px; padding: 0; list-style: none; }
+.sw-saetze li { padding: 12px 0; border-bottom: 1px solid var(--color-rule); font-size: 28px; line-height: 1.35; }
+html.lp-lesen-schmal .pr-folie .sw-rollen { grid-template-columns: 1fr !important; }
+.sw-gross .pr-auftrag { font-size: 27px; margin-bottom: 16px; }
+.sw-gross .pr-hilfe { margin-bottom: 16px; font-size: 22px; line-height: 1.45; }
+.kb-folge .ub-schritt { font-size: 24px; min-height: 92px; }
+.kb-reise .ge-zwei img { display: block; width: 100%; height: 230px; object-fit: cover; }
+.kb-gross { display: grid; grid-template-columns: 720px minmax(0, 1fr); grid-gap: 40px; align-items: center; }
+.kb-gross img { display: block; width: 720px; height: auto; max-height: 494px; object-fit: cover; object-position: 50% 100%; }
+.kb-gross p { margin: 0 0 18px; font-size: 32px; line-height: 1.4; }
+.kb-fotos { display: grid; grid-template-columns: repeat(3, 1fr); grid-gap: 14px; margin: 0 0 14px; }
+.kb-fotos figure { margin: 0; }
+.kb-fotos img { display: block; width: 100%; height: 190px; object-fit: cover; }
+.kb-fotos figcaption { margin: 4px 0 0; padding: 0; border: 0; font-size: 24px; font-weight: 700; text-align: center; }
+.kb-werte { width: 100%; border-collapse: collapse; margin: 0 0 16px; }
+.kb-werte th, .kb-werte td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--color-rule); text-align: left; font-size: 24px; }
+.kb-paare { margin: 0 0 14px; }
+.kb-paare > div { display: grid; grid-template-columns: minmax(0, 1fr) 300px; grid-gap: 24px; align-items: center; padding: 4px 0; border-bottom: 1px solid var(--color-rule); }
+.kb-paare p { margin: 0; font-size: 26px; line-height: 1.3; }
+.kb-paare .ub-ziel { display: block; min-height: 56px; }
+.kb-weg .pr-schritte li { padding: 5px 0; font-size: 22px; line-height: 1.25; }
+.kb-weg .pr-schritte li p { font-size: 22px; }
+.kb-iss { display: grid; grid-template-columns: 480px minmax(0, 1fr); grid-gap: 36px; }
+.kb-iss img { display: block; width: 480px; height: 320px; object-fit: cover; }
+.pr-titel-foto img { object-position: 50% 30%; }
+html.lp-lesen-schmal .pr-folie .kb-gross, html.lp-lesen-schmal .pr-folie .kb-iss { grid-template-columns: 1fr; }
+html.lp-lesen-schmal .pr-folie .kb-gross img, html.lp-lesen-schmal .pr-folie .kb-iss img { width: 100%; height: auto; }
+html.lp-lesen-schmal .pr-folie .kb-fotos { grid-template-columns: repeat(3, 1fr) !important; grid-gap: 8px; }
+html.lp-lesen-schmal .pr-folie .kb-fotos img { height: 100px !important; }
+html.lp-lesen-schmal .pr-folie .kb-paare > div { grid-template-columns: 1fr; grid-gap: 8px; }
+</style>
+</head>
+<body class="pr-body pr-bio" data-speicher="praes-b7-sw-kamera-im-bauch" data-root="../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Biologie, Klasse 7, Stoffwechsel</span></p><h1>Die Kamera im Bauch</h1><p class="pr-lead">Stoffwechsel, Stunde 2</p></div><figure class="pr-titel-foto"><img src="../../bilder/wandtafel.webp" width="1120" height="828" alt="Alte Zeichnung von Magen und Darm in feinen grauen Linien auf gelbem Papier." loading="lazy" decoding="async"><figcaption>Eine Wandtafel für den Unterricht, über 100 Jahre alt. Wandtafel: Émile Deyrolle, Universität Artois, gemeinfrei, <a href="https://commons.wikimedia.org/wiki/File:Deyrolle_948390.jpg" rel="noopener">Wikimedia Commons</a>, Ausschnitt</figcaption></figure></section>
+<section class="pr-folie ge-dicht" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, ins Heft</span></p><h2>Was passiert im Magen?</h2><p class="pr-auftrag"><span class="pr-nr">→</span><span><b>Ordne</b> die Sätze. Schreibe die Zahlen 1 bis 4 in der richtigen Reihenfolge auf.<span class="pr-niveau">●○○ D–E</span></span></p><div class="kb-folge"><div data-folge><div class="ub-folge" style="grid-template-columns:1fr 1fr"><button type="button" class="ub-schritt" data-pos="3" aria-pressed="false"><span class="ub-platz"></span>Pepsin zerlegt Eiweiße in kleinere Teile.</button><button type="button" class="ub-schritt" data-pos="1" aria-pressed="false"><span class="ub-platz"></span>Das Essen kommt in den Magen.</button><button type="button" class="ub-schritt" data-pos="4" aria-pressed="false"><span class="ub-platz"></span>Der Brei fließt in den Dünndarm.</button><button type="button" class="ub-schritt" data-pos="2" aria-pressed="false"><span class="ub-platz"></span>Muskeln mischen das Essen mit Magensaft.</button></div><div class="ub-knoepfe"><button type="button" class="knopf voll ub-pruefen">Prüfen</button><button type="button" class="knopf ub-neu">Neu</button><button type="button" class="knopf ub-loesen">Lösung</button><span class="ub-stand" role="status"></span></div></div></div><p class="pr-tipp">Du darfst dir die Aufgabe vorlesen lassen.</p></section>
+<section class="pr-folie pr-dunkel ge-dicht" aria-label="Impuls, Röntgenbild" data-aufbau data-einfach><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="1" aria-label="1 Minuten. Antippen startet die Uhr.">1 Min.</button><span class="pr-form">alle, erst still schauen</span></p><h2>Schaut genau hin</h2><div class="kb-gross"><div><img src="../../bilder/roentgen.webp" width="1280" height="877" alt="Röntgenbild von einem Bauch mit Wirbelsäule und Becken. Links leuchtet ein kleines, helles Ding." loading="lazy" decoding="async"></div><div class="pr-schritt" data-s="1"><p>Das ist der Bauch einer 18 Jahre alten Frau.</p></div></div><p class="pr-nachweis ge-fest">Röntgenbild: Hellerhoff, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Kapselendoskopie_im_Roentgenbild_18W_-_CR_ap_-_001.jpg" rel="noopener">Wikimedia Commons</a></p></section>
+<section class="pr-folie pr-dunkel ge-dicht" aria-label="Impuls, Kapsel" data-aufbau data-einfach><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="1" aria-label="1 Minuten. Antippen startet die Uhr.">1 Min.</button><span class="pr-form">alle</span></p><h2>Das helle Ding von nahem</h2><div class="kb-gross"><div><img src="../../bilder/kapsel.webp" width="960" height="822" alt="Eine Kapsel wie eine große Tablette liegt an einem Lineal. Sie ist etwa 26 Millimeter lang. Ein Ende ist durchsichtig." loading="lazy" decoding="async"></div><div class="pr-schritt" data-s="1"><p>Die Kapsel ist eine <b>Kamera</b>.</p><p>Man schluckt sie mit Wasser.</p><p>Unterwegs macht sie viele Tausend Fotos.</p></div></div><p class="pr-nachweis ge-fest">Foto: Euchiasmus, gemeinfrei, <a href="https://commons.wikimedia.org/wiki/File:CapsuleEndoscope.jpg" rel="noopener">Wikimedia Commons</a></p></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was fällt euch auf?|Was überrascht euch?|Was wollt ihr herausfinden?">Was fällt euch auf?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Vermutung"><p class="pr-phase"><span>Vermutung</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, dann zu zweit</span></p><h2>Was vermutet ihr?</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 340px"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Stelle</b> eine Vermutung <b>auf</b>: Durch welche Organe kommt die Kamera? Wie lang ist ihr Weg?<span class="pr-niveau">●○○ E</span></span></p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Unsere Vermutung" data-platzhalter="Mund → … → …" style="min-height:130px"></div><div style="height:14px"></div><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Unsere Schätzung" data-platzhalter="Der Weg ist etwa … Meter lang." style="min-height:72px"></div></div><div><p class="pr-hilfe" style="margin-top:0"><b>Satzbausteine:</b><br>Zuerst kommt die Kamera in …<br>Danach kommt sie in …<br>Am Ende …</p></div></div></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Erarbeitung 1"><p class="pr-phase"><span>Erarbeitung</span><button type="button" class="pr-zeit" data-min="8" aria-label="8 Minuten. Antippen startet die Uhr.">8 Min.</button><span class="pr-form">zu zweit</span></p><h2>Wo hat die Kamera fotografiert?</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 450px"><div><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Ordne</b> den Zahlen in M1 die Organe <b>zu</b>. Fahre den Weg mit dem Finger nach.<span class="pr-niveau">●○○ E</span></span></p><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Ordne</b> die Fotos A, B und C einem Organ <b>zu</b>. <b>Begründe</b> mit M3.<span class="pr-niveau">●●○ E</span></span></p><div class="kb-fotos"><figure><img src="../../bilder/dickdarm-innen.webp" width="371" height="371" alt="Rosa, glatte Wand mit vielen feinen roten Adern." loading="lazy" decoding="async"><figcaption>A</figcaption></figure><figure><img src="../../bilder/magen-innen.webp" width="890" height="785" alt="Rosa, glänzende Haut mit einer dunklen, runden Öffnung." loading="lazy" decoding="async"><figcaption>B</figcaption></figure><figure><img src="../../bilder/duenndarm-innen.webp" width="330" height="325" alt="Ein runder Gang. Die Wand ist mit vielen winzigen Zotten bedeckt." loading="lazy" decoding="async"><figcaption>C</figcaption></figure></div><p class="pr-hilfe" style="margin:0"><b>Satzbaustein:</b> Foto … zeigt …, weil man … sieht.</p></div><div><svg class="sw-weg" viewBox="-190 -20 1500 1660" role="img" aria-label="Der Weg der Nahrung durch den Körper: Mund, Speiseröhre, Magen, Dünndarm, Dickdarm, After."><image href="../../bilder/verdauung.webp" x="0" y="0" width="1128" height="1588"/><path d="M350 80L505 75" stroke="currentColor" stroke-width="5" fill="none"/><circle cx="505" cy="75" r="10" fill="currentColor"/><circle cx="304" cy="80" r="48" fill="#fff" stroke="currentColor" stroke-width="5"/><text x="304" y="103" text-anchor="middle" font-size="64" font-weight="700" fill="#111">1</text><path d="M785 310L635 310" stroke="currentColor" stroke-width="5" fill="none"/><circle cx="635" cy="310" r="10" fill="currentColor"/><circle cx="831" cy="310" r="48" fill="#fff" stroke="currentColor" stroke-width="5"/><text x="831" y="333" text-anchor="middle" font-size="64" font-weight="700" fill="#111">2</text><path d="M995 640L800 740" stroke="currentColor" stroke-width="5" fill="none"/><circle cx="800" cy="740" r="10" fill="currentColor"/><circle cx="1041" cy="640" r="48" fill="#fff" stroke="currentColor" stroke-width="5"/><text x="1041" y="663" text-anchor="middle" font-size="64" font-weight="700" fill="#111">3</text><path d="M-40 1240L330 1160" stroke="currentColor" stroke-width="5" fill="none"/><circle cx="330" cy="1160" r="10" fill="currentColor"/><circle cx="-86" cy="1240" r="48" fill="#fff" stroke="currentColor" stroke-width="5"/><text x="-86" y="1263" text-anchor="middle" font-size="64" font-weight="700" fill="#111">4</text><path d="M1185 1200L1055 1200" stroke="currentColor" stroke-width="5" fill="none"/><circle cx="1055" cy="1200" r="10" fill="currentColor"/><circle cx="1231" cy="1200" r="48" fill="#fff" stroke="currentColor" stroke-width="5"/><text x="1231" y="1223" text-anchor="middle" font-size="64" font-weight="700" fill="#111">5</text><path d="M765 1592L625 1545" stroke="currentColor" stroke-width="5" fill="none"/><circle cx="625" cy="1545" r="10" fill="currentColor"/><circle cx="811" cy="1592" r="48" fill="#fff" stroke="currentColor" stroke-width="5"/><text x="811" y="1615" text-anchor="middle" font-size="64" font-weight="700" fill="#111">6</text></svg></div></div><p class="pr-nachweis ge-fest">Wandtafel: Émile Deyrolle, Universität Artois, gemeinfrei, <a href="https://commons.wikimedia.org/wiki/File:Deyrolle_948390.jpg" rel="noopener">Wikimedia Commons</a>, freigestellt, eingefärbt, neu beschriftet · Foto: melvil, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Colonoscopy_splenic_flexure.jpg" rel="noopener">Wikimedia Commons</a>, Ausschnitt · Foto: Ignis, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:Stomach_endoscopy_1.jpg" rel="noopener">Wikimedia Commons</a>, Ausschnitt · Foto: Dr. H. H. Krause, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/wiki/File:D%C3%BCnndarm.PNG" rel="noopener">Wikimedia Commons</a></p></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Funkspruch"><p class="pr-phase"><span>Erarbeitung</span><button type="button" class="pr-zeit" data-min="9" aria-label="9 Minuten. Antippen startet die Uhr.">9 Min.</button><span class="pr-form">5 Gruppen, je 1 Organ</span></p><h2>Hier spricht die Kapsel</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 420px"><div><p class="pr-auftrag"><span class="pr-nr">4</span><span><b>Stellt</b> euer Organ mit einer Schnur <b>dar</b>. Schneidet die Schnur auf die richtige Länge.<span class="pr-niveau">●●○ E</span></span></p><p class="pr-auftrag"><span class="pr-nr">5</span><span><b>Verfasst</b> einen Funkspruch der Kapsel aus eurem Organ. Nutzt M2.<span class="pr-niveau">●●○ E</span></span></p><p class="pr-hilfe" style="margin-bottom:0"><b>So kann der Funkspruch klingen:</b><br>Hier spricht die Kapsel. Ich bin jetzt in …<br>Um mich herum sehe ich …<br>Hier passiert gerade …<br>Ich bleibe etwa … Dann geht es weiter in …</p></div><div><table class="kb-werte"><tr><th>Gruppe</th><th>Länge</th></tr><tr><td>Mund</td><td>kurz, ein Knoten</td></tr><tr><td>Speiseröhre</td><td>etwa 25 cm</td></tr><tr><td>Magen</td><td>etwa 25 cm</td></tr><tr><td>Dünndarm</td><td>etwa 4 m</td></tr><tr><td>Dickdarm</td><td>etwa 1,5 m</td></tr></table><p class="pr-hilfe" style="margin-bottom:0"><b>Ihr braucht:</b> Schnur, Schere, Maßband, Klebeband</p></div></div><p class="pr-nachweis ge-fest">Längen: gesundheit.gv.at · Zeiten: Nandhra u. a. (2023), Journal of Clinical Medicine 12, 5272</p></section>
+<section class="pr-folie ge-dicht sw-gross kb-reise" aria-label="Reise"><p class="pr-phase"><span>Vorstellung</span><button type="button" class="pr-zeit" data-min="7" aria-label="7 Minuten. Antippen startet die Uhr.">7 Min.</button><span class="pr-form">alle, im Stehen</span></p><h2>Die Kapsel reist durch die Klasse</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div class="ge-zwei" style="grid-template-columns:minmax(0,1fr) 420px"><div><ul class="sw-saetze"><li>Klebt die Schnüre in der richtigen Reihenfolge aneinander.</li><li>Stellt euch an euer Organ.</li><li>Gebt die Kapsel von Gruppe zu Gruppe weiter.</li><li>Wer die Kapsel hat, liest den Funkspruch vor.</li></ul><p class="pr-auftrag"><span class="pr-nr">6</span><span><b>Notiere</b> beim Zuhören zu jedem Organ, was dort passiert.<span class="pr-niveau">●○○ E</span></span></p><p class="pr-auftrag"><span class="pr-nr">7</span><span><b>Erkläre</b>, warum der Dünndarm so lang ist.<span class="pr-niveau">●●● F</span></span></p></div><div><div><img src="../../bilder/kapsel.webp" width="960" height="822" alt="Die Kapsel mit der Kamera neben einem Lineal." loading="lazy" decoding="async"></div><p class="pr-hilfe" style="margin-bottom:0"><b>Wortspeicher:</b> <span class="mi-wort">Zot-ten</span> · <span class="mi-wort">Nähr-stof-fe</span> · <span class="mi-wort">auf-neh-men</span></p></div></div><p class="pr-nachweis ge-fest">Foto: Euchiasmus, gemeinfrei, <a href="https://commons.wikimedia.org/wiki/File:CapsuleEndoscope.jpg" rel="noopener">Wikimedia Commons</a></p></section>
+<section class="pr-folie ge-dicht kb-weg" aria-label="Sicherung" data-aufbau><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">alle, ins Heft</span></p><h2>Der Weg der Nahrung</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><div class="ge-zwei" style="grid-template-columns:620px minmax(0,1fr)"><div><svg class="sw-weg" viewBox="-400 -20 2010 1660" role="img" aria-label="Der Weg der Nahrung durch den Körper: Mund, Speiseröhre, Magen, Dünndarm, Dickdarm, After."><image href="../../bilder/verdauung.webp" x="0" y="0" width="1128" height="1588"/><path d="M350 80L505 75" stroke="currentColor" stroke-width="5" fill="none"/><circle cx="505" cy="75" r="10" fill="currentColor"/><text x="330" y="100" text-anchor="end" font-size="62" font-weight="700" fill="currentColor">Mund</text><path d="M785 310L635 310" stroke="currentColor" stroke-width="5" fill="none"/><circle cx="635" cy="310" r="10" fill="currentColor"/><text x="800" y="330" text-anchor="start" font-size="62" font-weight="700" fill="currentColor">Speiseröhre</text><path d="M995 640L800 740" stroke="currentColor" stroke-width="5" fill="none"/><circle cx="800" cy="740" r="10" fill="currentColor"/><text x="1010" y="640" text-anchor="start" font-size="62" font-weight="700" fill="currentColor">Magen</text><path d="M-40 1240L330 1160" stroke="currentColor" stroke-width="5" fill="none"/><circle cx="330" cy="1160" r="10" fill="currentColor"/><text x="-60" y="1260" text-anchor="end" font-size="62" font-weight="700" fill="currentColor">Dünndarm</text><path d="M1185 1200L1055 1200" stroke="currentColor" stroke-width="5" fill="none"/><circle cx="1055" cy="1200" r="10" fill="currentColor"/><text x="1200" y="1220" text-anchor="start" font-size="62" font-weight="700" fill="currentColor">Dickdarm</text><path d="M765 1592L625 1545" stroke="currentColor" stroke-width="5" fill="none"/><circle cx="625" cy="1545" r="10" fill="currentColor"/><text x="780" y="1612" text-anchor="start" font-size="62" font-weight="700" fill="currentColor">After</text></svg></div><div><ol class="pr-schritte"><li class="pr-schritt" data-s="1"><p class="pr-frage">Was passiert im Mund?</p><p class="pr-antwort"><b>Mund:</b> Zähne zerkleinern das Essen. Speichel macht es feucht.</p></li><li class="pr-schritt" data-s="2"><p class="pr-frage">Was macht die Speiseröhre?</p><p class="pr-antwort"><b>Speiseröhre:</b> Muskeln drücken das Essen zum Magen.</p></li><li class="pr-schritt" data-s="3"><p class="pr-frage">Was macht der Magen?</p><p class="pr-antwort"><b>Magen:</b> Er mischt das Essen mit Magensaft.</p></li><li class="pr-schritt" data-s="4"><p class="pr-frage">Was macht der Dünndarm?</p><p class="pr-antwort"><b>Dünndarm:</b> Zotten nehmen Nährstoffe ins Blut auf.</p></li><li class="pr-schritt" data-s="5"><p class="pr-frage">Was macht der Dickdarm?</p><p class="pr-antwort"><b>Dickdarm:</b> Er nimmt Wasser auf. Der Rest verlässt den Körper durch den After.</p></li></ol></div></div><p class="pr-nachweis ge-fest">Wandtafel: Émile Deyrolle, Universität Artois, gemeinfrei, <a href="https://commons.wikimedia.org/wiki/File:Deyrolle_948390.jpg" rel="noopener">Wikimedia Commons</a>, freigestellt, eingefärbt, neu beschriftet</p></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Transfer"><p class="pr-phase"><span>Transfer</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">zu zweit, dann alle</span></p><h2>Essen ohne Schwerkraft</h2><div class="kb-iss"><div><img src="../../bilder/iss-essen.webp" width="960" height="639" alt="Ein roter Tisch in der Raumstation. Essen in Tüten klebt mit Bändern am Tisch, damit es nicht wegfliegt." loading="lazy" decoding="async"></div><div><p class="pr-impuls" style="margin:0 0 20px;font-size:29px">In der Raumstation ISS schwebt alles. Das Essen ist am Tisch festgeklebt.</p><p class="pr-auftrag"><span class="pr-nr">8</span><span><b>Begründe</b>: Warum kommt das Essen dort trotzdem im Magen an?<span class="pr-niveau">●●○ F</span></span></p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Unsere Begründung" data-platzhalter="Das Essen kommt im Magen an, weil …" style="min-height:120px"></div></div></div><p class="pr-nachweis ge-fest">Foto: NASA, gemeinfrei, <a href="https://commons.wikimedia.org/wiki/File:ISS-43_Food_table_in_the_Unity_module.jpg" rel="noopener">Wikimedia Commons</a></p></section>
+<section class="pr-folie ge-dicht sw-gross" aria-label="Reflexion"><p class="pr-phase"><span>Reflexion</span><button type="button" class="pr-zeit" data-min="1" aria-label="1 Minuten. Antippen startet die Uhr.">1 Min.</button><span class="pr-form">allein, dann zu zweit</span></p><h2>Ein Satz für zu Hause</h2><p class="pr-unsere">Unsere Frage für heute: <b data-leitfrage></b></p><p class="pr-auftrag"><span class="pr-nr">→</span><span><b>Beschreibe</b> in 1 oder 2 Sätzen, was heute die größte Überraschung war. Lies sie deinem Nachbarn oder deiner Nachbarin vor.<span class="pr-niveau">●○○ E</span></span></p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Mein Satz" data-platzhalter="Mich hat überrascht, dass …" style="min-height:180px"></div></section>
+</div>
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../assets/garden/praes.js" defer></script>
+<script type="application/json" id="lp-spiel-daten">
+{
+ "titel": "Der Weg der Nahrung",
+ "geprueft": false,
+ "paare": [
+  [
+   "Mund",
+   "Zähne zerkleinern hier das Essen.",
+   "Mund"
+  ],
+  [
+   "Speichel",
+   "Flüssigkeit im Mund, macht das Essen feucht",
+   "Spei-chel"
+  ],
+  [
+   "Speiseröhre",
+   "Drückt das Essen mit Muskeln zum Magen",
+   "Spei-se-röh-re"
+  ],
+  [
+   "Magen",
+   "Mischt das Essen mit Magensaft",
+   "Ma-gen"
+  ],
+  [
+   "Dünndarm",
+   "Nimmt Nährstoffe ins Blut auf, etwa 4 Meter lang",
+   "Dünn-darm"
+  ],
+  [
+   "Zotten",
+   "Winzige Ausstülpungen in der Wand des Dünndarms",
+   "Zot-ten"
+  ],
+  [
+   "Dickdarm",
+   "Nimmt vor allem Wasser auf",
+   "Dick-darm"
+  ],
+  [
+   "After",
+   "Ausgang, hier verlässt der Rest den Körper",
+   "Af-ter"
+  ]
+ ]
+}
+</script>
+<script src="../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../assets/garden/praes-extra.js" defer></script>
+<script src="../../../../../assets/garden/praes-ueben.js" defer></script>
+</body>
+</html>

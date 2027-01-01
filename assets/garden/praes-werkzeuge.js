@@ -420,7 +420,7 @@ var GARDEN_BASIS = (document.currentScript && document.currentScript.src || "").
      ===================================================================== */
   const tim = panelBauen("timer", "Timer", 60, 300);
   let rest = 300, gesamt = 300, uhr = null, ende = 0, audio = null;
-  const MIN_RE = /^\s*(\d+)\s*Min\./;
+  const MIN_RE = /^\s*(\d+(?:,\d+)?)\s*Min\./;
   const anzeige = neu("div", "lp-pr-zeit", "05:00");
   const status = neu("p", "lp-pr-hinweis", "");
   status.setAttribute("aria-live", "polite");
@@ -536,7 +536,7 @@ var GARDEN_BASIS = (document.currentScript && document.currentScript.src || "").
     if (el.children.length) return;
     const m = MIN_RE.exec(el.textContent);
     if (!m) return;
-    const c = { el, orig: el.textContent, sek: +m[1] * 60 };
+    const c = { el, orig: el.textContent, sek: Math.round(m[1].replace(",", ".") * 60) };
     chips.push(c);
     el.classList.add("lp-pr-minuten");
     el.setAttribute("aria-label", "Timer starten: " + m[1] + " Minuten");
@@ -659,7 +659,7 @@ var GARDEN_BASIS = (document.currentScript && document.currentScript.src || "").
 
   /* ---------- Aquarium-Ansicht: jeder Ruhe-Stern ist ein Fisch.
      Grün: die Fische schwimmen. Gelb: sie ruhen. Rot: sie verstecken sich. Verloren geht nichts.
-     Alles ist lokales Inline-SVG, keine Bilddatei, kein Fremdinhalt. ---------- */
+     „Gezeichnet“ und „Aquarell“ sind lokales Inline-SVG, „Echt“ nutzt eigene Bilddateien. Kein Fremdinhalt. ---------- */
   const NS = "http://www.w3.org/2000/svg";
   function svg(tag, attr, eltern) {
     const k = document.createElementNS(NS, tag);
@@ -718,7 +718,8 @@ var GARDEN_BASIS = (document.currentScript && document.currentScript.src || "").
   tank.innerHTML = '<g class="blase"></g>';
   tank.firstChild.innerHTML = '<circle cx="96" cy="150" r="3"/><circle cx="212" cy="140" r="2.5"/><circle cx="262" cy="130" r="2"/><circle cx="150" cy="120" r="2"/>';
   const tankRahmen = neu("div", "lp-pr-aquarahmen");
-  tankRahmen.appendChild(hg); tankRahmen.appendChild(tank);
+  const becken = document.createElement("canvas"); becken.className = "lp-pr-aqua lp-pr-becken"; becken.setAttribute("aria-hidden", "true");
+  tankRahmen.appendChild(hg); tankRahmen.appendChild(becken); tankRahmen.appendChild(tank);
   const fischSchicht = svg("g", {}, tank);
   fischSchicht.setAttribute("class", "fische");
   const fischText = neu("p", "lp-pr-fischzahl", "");
@@ -733,33 +734,165 @@ var GARDEN_BASIS = (document.currentScript && document.currentScript.src || "").
     { k: "a5", name: "Fahnenbarsch", svg: '<path class="k fl" d="M-14 0L-30-11L-25 0L-30 11z"/><path class="k fl" d="M-6-6L1-15L9-6z"/><ellipse class="k lb" rx="16" ry="6.5"/><path class="gelb" d="M-8 0H8"/>' + AUGE(11, -1.5, 2) }
   ];
   const ARTFOLGE = [0, 1, 2, 3, 4, 5, 1, 0, 2, 5, 3, 4, 1, 2, 0, 4, 5, 3, 2, 1];
-  /* Märchenriff mit Bildern (bilder/aquarium/, eigene Blender-Renders aus werkzeug/blender/riff.py): Hintergrund und 7 Tiere als WebP. Fehlen die Dateien, greift die Vektorzeichnung. */
+  /* Echtes Riff: Hintergrund und 10 Fischarten aus freien Fotos (assets/garden/bilder/aquarium/, Weg: tools/aquarium-fische/README.md).
+     Die Fische schwimmen auf einer Zeichenfläche: Jedes Bild wird in schmale Streifen zerlegt, durch die eine Welle vom Kopf zum Schwanz läuft.
+     Gerade Nummern schwimmen hinter dem vorderen Riff, ungerade davor. Fehlen die Dateien, greift die Vektorzeichnung. */
   const WURZEL = /^(\.\.\/|\.\/)+$/.test(document.body.dataset.root || "") ? document.body.dataset.root : "./";
   const BILDPFAD = GARDEN_BASIS + "bilder/aquarium/";  /* Portal: Bilder liegen neben diesem Skript (assets/garden/) */
-  const SPRITES = [   // Datei, Name, Breite und Höhe in Bildeinheiten (Seitenverhältnis der Datei)
-    ["clownfisch", "Clownfisch", 46.8, 25.6], ["riffbarsch", "Zweifarben-Zwergbarsch", 49.4, 18.2], ["falterfisch", "Fähnchen-Falterfisch", 39.0, 26.4],
-    ["kugelfisch", "Spitzkopfkugelfisch", 42.9, 19.7], ["kaiserfisch", "Imperator-Kaiserfisch", 41.6, 24.2], ["fahnenbarsch", "Fahnenbarsch", 49.4, 27.0], ["qualle", "Ohrenqualle", 30.0, 34.8]
+  const FISCHE = [   // Datei, Name, Länge (Becken = 360 breit), Biegung des Körpers, Schwanzschläge je Sekunde, Foto, Lizenz, Beobachtung auf iNaturalist
+    ["clownfisch", "Clownfisch", 38, 0.13, 1.7, "呂一起 (Lyu yi-chi)", "CC BY 4.0", 153814254],
+    ["doktorfisch", "Paletten-Doktorfisch", 54, 0.12, 1.5, "Jim Moore", "CC BY 4.0", 254019216],
+    ["falterfisch", "Fähnchen-Falterfisch", 47, 0.09, 1.5, "Darren Obbard", "CC BY 4.0", 263423438],
+    ["kaiserfisch", "Imperator-Kaiserfisch", 62, 0.09, 1.1, "Pauline Walsh Jacobson", "CC BY 4.0", 146563429],
+    ["fahnenbarsch", "Juwelen-Fahnenbarsch", 43, 0.15, 1.9, "Pauline Walsh Jacobson", "CC BY 4.0", 146562903],
+    ["kugelfisch", "Sattel-Spitzkopfkugelfisch", 38, 0.07, 1.6, "Pauline Walsh Jacobson", "CC BY 4.0", 189854433],
+    ["zwergbarsch", "Zwergbarsch", 36, 0.15, 1.8, "desertnaturalist", "CC BY 4.0", 331950327],
+    ["halfterfisch", "Halfterfisch", 52, 0.08, 1.3, "Bill Levine", "CC BY 4.0", 178743854],
+    ["segelflosser", "Gelber Segelflossen-Doktorfisch", 45, 0.1, 1.5, "Will Sides", "CC BY 4.0", 100468491],
+    ["picassofisch", "Picasso-Drückerfisch", 56, 0.08, 1.2, "Mike Bowie", "CC BY 4.0", 293633713]
   ];
-  const SPRFOLGE = [0, 1, 2, 3, 4, 5, 6, 2, 0, 4, 1, 5, 3, 6, 0, 2, 5, 1, 4, 3];
-  let bildFehler = false, aquaN = -1;
-  const spriteModus = () => tankRahmen.dataset.riff === "maerchen" && !bildFehler;
+  const RIFFFOTO = ["riff-echt", "Korallenriff", 0, 0, 0, "Ryan McMinds", "CC BY 4.0", 5606697];
+  const FISCHFOLGE = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 2, 0, 1, 4, 3, 6, 5, 8, 7, 4];
+  const echt = { an: false, fehler: false, geladen: false, bilder: [], riff: null, maske: null, vorn: null, b: 0, h: 0, fische: [], da: 0, zeit: 0, raf: 0 };
+  const echtModus = () => tankRahmen.dataset.riff === "echt" && !echt.fehler;
+  const zufall = (a, b) => a + Math.random() * (b - a);
+  function echtLaden() {
+    echt.an = true;
+    let offen = FISCHE.length + 2;
+    const hole = (datei) => {
+      const b = new Image();
+      b.onload = () => { if (--offen === 0) { echt.geladen = true; echtMasse(true); echtStart(); } };
+      b.onerror = () => {
+        if (echt.fehler) return;
+        echt.fehler = true;
+        if (tankRahmen.dataset.riff === "echt") { tankRahmen.dataset.riff = "maerchen"; hg.innerHTML = RIFFE.maerchenSvg; aquaN = -1; aquaZeigen(); }
+      };
+      b.src = BILDPFAD + datei + ".webp";
+      return b;
+    };
+    echt.riff = hole("riff-echt"); echt.maske = hole("riff-echt-vorn");
+    echt.bilder = FISCHE.map((f) => hole("fische-echt/" + f[0]));
+  }
+  function flaeche(b, h) { const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(b)); c.height = Math.max(1, Math.round(h)); return c; }
+  /* Fläche an die Fenstergröße anpassen und alle Bilder einmal in Zeigegröße vorbereiten (schärfer und schneller als jedes Mal zu verkleinern) */
+  function echtMasse(immer) {
+    if (!echt.geladen) return false;
+    const r = tankRahmen.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+    const b = Math.min(1920, Math.round(tankRahmen.clientWidth * d)), h = Math.round(b * tankRahmen.clientHeight / (tankRahmen.clientWidth || 1));
+    if (!r.width || !b || !h) return false;
+    if (!immer && b === echt.b && h === echt.h) return true;
+    echt.b = b; echt.h = h; becken.width = b; becken.height = h;
+    echt.vorn = flaeche(b, h);
+    const v = echt.vorn.getContext("2d");
+    v.drawImage(echt.maske, 0, 0, b, h); v.globalCompositeOperation = "source-in"; v.drawImage(echt.riff, 0, 0, b, h);
+    echt.klein = FISCHE.map((f, i) => [0.86, 1.06].map((mass, ebene) => {
+      const q = echt.bilder[i], l = f[2] * mass * b / 360, c = flaeche(l, l * q.height / q.width), x = c.getContext("2d");
+      x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high";
+      x.drawImage(q, 0, 0, c.width, c.height);
+      if (!ebene) { x.globalCompositeOperation = "source-atop"; x.fillStyle = "rgba(8,110,185,.2)"; x.fillRect(0, 0, c.width, c.height); }   // weiter weg: das Wasser färbt blau
+      return c;
+    }));
+    return true;
+  }
+  function echtFisch(i, n) {
+    const art = FISCHFOLGE[i % FISCHFOLGE.length], vorn = i % 2, rang = i >> 1, je = Math.max(1, Math.ceil(n / 2));
+    const lage = ((rang * 3) % je + 0.5) / je;               // Höhen gleichmäßig verteilen, damit sich wenige Fische verdecken
+    const f = { art, vorn, y0: vorn ? 92 + lage * 72 : 20 + lage * 52, richtung: i % 4 < 2 ? 1 : -1, phase: Math.random() * 6, takt: Math.random() * 6, tempo: zufall(7, 13), v: 0, vy: 0, wende: zufall(8, 26) };
+    f.dreh = f.richtung; f.y = f.y0; f.x = f.richtung > 0 ? -40 : 400;   // neue Fische schwimmen vom Rand herein
+    return f;
+  }
+  function echtSetzen(da, ziel) {
+    if (echt.ziel !== ziel) { echt.ziel = ziel; echt.fische = []; }
+    while (echt.fische.length > da) echt.fische.pop();
+    while (echt.fische.length < da) {
+      const f = echtFisch(echt.fische.length, ziel);
+      if (wenigBewegung() || (!echt.raf && da > 1)) { f.x = 40 + (echt.fische.length * 97) % 280; }
+      echt.fische.push(f);
+    }
+    echtStart();
+  }
+  function echtBewegen(f, dt) {
+    const st = lae.el.dataset.stufe, L = FISCHE[f.art][2] / 2, flucht = st === "2";
+    f.takt += dt; f.wende -= dt;
+    let ziel = f.tempo * (1 + 0.35 * Math.sin(f.takt * 0.7)), zy = f.y0 + 5 * Math.sin(f.takt * 0.45);
+    if (st === "1") ziel *= 0.12;                              // Gelb: fast stehen bleiben
+    if (flucht) {
+      if (f.vorn) { f.richtung = f.x < 180 ? -1 : 1; ziel = f.x < -60 || f.x > 420 ? 0 : 95; }   // Rot: seitlich weg
+      else { ziel = 14; zy = 178; }                            // oder hinter das Riff
+    } else {
+      if (f.x < L + 6) f.richtung = 1; else if (f.x > 354 - L) f.richtung = -1;
+      else if (f.wende < 0 && st !== "1") { f.richtung = -f.richtung; f.wende = zufall(12, 30); }
+      if (f.x < L - 4 || f.x > 364 - L) ziel = 38;             // zügig zurück ins Bild
+    }
+    f.dreh += Math.max(-dt * (flucht ? 9 : 2.6), Math.min(dt * (flucht ? 9 : 2.6), f.richtung - f.dreh));
+    f.v += (ziel - f.v) * Math.min(1, dt * (flucht ? 5 : 1.4));
+    const vy = Math.max(-30, Math.min(flucht ? 75 : 30, (zy - f.y) * (flucht ? 2.4 : 0.8)));
+    f.vy += (vy - f.vy) * Math.min(1, dt * 3);
+    f.x += f.v * f.dreh * dt; f.y += f.vy * dt;
+    f.phase += dt * FISCHE[f.art][4] * (0.55 + f.v / 22) * 6.283;
+  }
+  function echtMalen(x, f) {
+    const c = echt.klein[f.art][f.vorn], m = echt.b / 360, l = c.width, h = c.height, N = 28, sb = l / N;
+    const kraft = FISCHE[f.art][3] * l * Math.min(1.35, 0.55 + f.v / 28);
+    const dreh = Math.abs(f.dreh) < 0.14 ? (f.dreh < 0 ? -0.14 : 0.14) : f.dreh;   // beim Wenden kurz schmal, wie von vorn gesehen
+    x.save();
+    x.translate(f.x * m, f.y * m);
+    x.scale(dreh, 1);
+    x.rotate(Math.max(-0.3, Math.min(0.3, f.vy / Math.max(14, f.v + 14) * 0.45)));
+    /* Welle: am Kopf fast null, zum Schwanz hin größer. z ist die Auslenkung zum Betrachter hin; schräg gesehen verschiebt sie den Streifen, nah gesehen macht sie ihn höher. */
+    const ort = (s) => { const z = kraft * (0.04 + s * s) * Math.sin(f.phase - s * 4.2); return [l / 2 - s * l + z * 0.42, 1 + z / l * 0.55]; };
+    let a = ort(1);
+    for (let i = 0; i < N; i++) {                              // Streifen 0 ist die Schwanzspitze, das Bild schaut nach rechts
+      const e = ort(1 - (i + 1) / N), hh = h * (a[1] + e[1]) / 2;
+      const q = Math.min(l - i * sb, sb + 0.8), b = Math.max(0.5, e[0] - a[0]);
+      x.drawImage(c, i * sb, 0, q, h, a[0], -hh / 2, b * q / sb, hh);
+      a = e;
+    }
+    x.restore();
+  }
+  function echtBild(jetzt) {
+    echt.raf = 0;
+    if (lae.el.hidden || lae.el.dataset.ansicht !== "aqua" || !echtModus() || !echtMasse()) { echt.zeit = 0; return; }
+    const dt = echt.zeit ? Math.min(0.05, (jetzt - echt.zeit) / 1000) : 0.016, x = becken.getContext("2d");
+    echt.zeit = jetzt;
+    const ruhig = wenigBewegung(), weg = ruhig && lae.el.dataset.stufe === "2";
+    if (!ruhig) echt.fische.forEach((f) => echtBewegen(f, dt));
+    x.imageSmoothingEnabled = true;
+    x.drawImage(echt.riff, 0, 0, echt.b, echt.h);
+    if (!weg) echt.fische.forEach((f) => { if (!f.vorn) echtMalen(x, f); });
+    x.drawImage(echt.vorn, 0, 0);
+    if (!weg) echt.fische.forEach((f) => { if (f.vorn) echtMalen(x, f); });
+    if (!ruhig) echt.raf = requestAnimationFrame(echtBild);
+  }
+  function echtStart() {
+    if (lae.el.hidden || lae.el.dataset.ansicht !== "aqua" || !echtModus()) return;
+    if (!echt.an) echtLaden();                                 // Fotos erst holen, wenn das Aquarium offen ist
+    else if (!echt.raf && echt.geladen) echt.raf = requestAnimationFrame(echtBild);
+  }
+  /* Läuft nur, solange das Aquarium zu sehen ist */
+  if (window.MutationObserver) new MutationObserver(echtStart).observe(lae.el, { attributes: true });
+  addEventListener("resize", echtStart);
+  function fotoNachweis() {
+    const d = document.createElement("details"); d.className = "lp-pr-details lp-pr-fotos";
+    d.appendChild(neu("summary", "", "Fische und Fotos"));
+    const u = neu("ul");
+    FISCHE.concat([RIFFFOTO]).forEach((f) => {
+      const li = neu("li", "", f[1] + ": " + f[5] + ", " + f[6] + ", "), a = neu("a", "", "iNaturalist");
+      a.href = "https://www.inaturalist.org/observations/" + f[7]; a.target = "_blank"; a.rel = "noopener";
+      li.appendChild(a); u.appendChild(li);
+    });
+    d.appendChild(u); d.appendChild(neu("p", "lp-pr-hinweis", "Fische freigestellt, Farben und Riff bearbeitet."));
+    return d;
+  }
+  let aquaN = -1;
   function aquaBauen(n) {
     fischSchicht.textContent = "";
+    if (echtModus()) return;                                // Fische aus Fotos schwimmen auf der Zeichenfläche
     for (let i = 0; i < n; i++) {
       const links = i % 2 === 1, dauer = 16 + ((i * 5) % 9) * 1.4;
       const f = svg("g", { "class": "fisch", transform: "translate(0 " + (24 + (i * 37) % 96) + ")" }, fischSchicht);
       const sw = svg("g", { "class": "schwimm " + (links ? "l" : "r") }, f);
       sw.style.cssText = "--x0:" + (40 + (i * 53) % 280) + "px;animation-duration:" + dauer + "s;animation-delay:-" + ((i * 3.7) % dauer).toFixed(1) + "s";
-      if (spriteModus()) {
-        const sp = SPRITES[SPRFOLGE[i % SPRFOLGE.length]];
-        if (sp[0] === "qualle") sw.style.animationDuration = (dauer * 1.7) + "s";
-        const bob = svg("g", { "class": "lp-pr-bob" }, sw);
-        bob.style.animationDelay = "-" + ((i * 1.3) % 3).toFixed(1) + "s";
-        const d = svg("g", links ? { transform: "scale(-1 1)" } : {}, bob);
-        svg("image", { href: BILDPFAD + "fische/" + sp[0] + ".webp", x: -sp[2] / 2, y: -sp[3] / 2, width: sp[2], height: sp[3], "aria-hidden": "true" }, d);
-        svg("title", {}, f).textContent = sp[1];
-        continue;
-      }
       const d = svg("g", links ? { transform: "scale(-1 1)" } : {}, sw);
       const art = ARTEN[ARTFOLGE[i % ARTFOLGE.length]];
       f.classList.add(art.k);
@@ -772,6 +905,7 @@ var GARDEN_BASIS = (document.currentScript && document.currentScript.src || "").
     if (aquaN !== pk.ziel) { aquaN = pk.ziel; aquaBauen(pk.ziel); }
     const da = Math.min(sterne, pk.ziel);
     [].forEach.call(fischSchicht.children, (f, i) => f.classList.toggle("da", i < da));
+    if (echtModus()) echtSetzen(da, pk.ziel);
     fischText.textContent = da + " von " + pk.ziel + " Tieren" + (lae.el.dataset.stufe === "2" ? ". Sie verstecken sich." : "");
     tank.setAttribute("aria-label", "Aquarium mit " + da + " von " + pk.ziel + " Tieren");
   }
@@ -788,7 +922,7 @@ var GARDEN_BASIS = (document.currentScript && document.currentScript.src || "").
   aBtn.addEventListener("click", () => ansichtSetzen("ampel", true));
   qBtn.addEventListener("click", () => ansichtSetzen("aqua", true));
   const riffZeile = neu("div", "lp-pr-reihe lp-pr-riff");
-  const RIFFNAMEN = [["maerchen", "Märchen", "Märchenriff"], ["gezeichnet", "Gezeichnet", "Riff gezeichnet"], ["gemalt", "Aquarell", "Riff Aquarell"]];
+  const RIFFNAMEN = [["echt", "Echt", "Echtes Riff mit Fotos"], ["gezeichnet", "Gezeichnet", "Riff gezeichnet"], ["gemalt", "Aquarell", "Riff Aquarell"]];
   const riffKnoepfe = {};
   RIFFNAMEN.forEach(([id, text, label]) => {
     const k = knopf("lp-pr-klein", text, label);
@@ -796,13 +930,10 @@ var GARDEN_BASIS = (document.currentScript && document.currentScript.src || "").
     riffKnoepfe[id] = k; riffZeile.appendChild(k);
   });
   function riffSetzen(r, merken) {
-    if (!riffKnoepfe[r]) r = "maerchen";
+    if (!riffKnoepfe[r]) r = "echt";                         // auch für das frühere Märchenriff
     tankRahmen.dataset.riff = r;
-    if (r === "maerchen") {
-      bildFehler = false; hg.innerHTML = "";
-      const bild = svg("image", { href: BILDPFAD + "riff-maerchen.webp", x: 0, y: 0, width: 360, height: 200, preserveAspectRatio: "xMidYMid slice" }, hg);
-      bild.addEventListener("error", () => { bildFehler = true; hg.innerHTML = RIFFE.maerchenSvg; aquaN = -1; aquaZeigen(); });
-    } else { hg.innerHTML = RIFFE[r]; }
+    hg.innerHTML = r === "echt" ? "" : RIFFE[r];
+    echtStart();
     aquaN = -1; aquaZeigen();
     for (const id in riffKnoepfe) { riffKnoepfe[id].setAttribute("aria-pressed", String(id === r)); riffKnoepfe[id].classList.toggle("on", id === r); }
     if (merken) { cfg.riff = r; speichern(SCHL, cfg); }
@@ -1075,6 +1206,7 @@ var GARDEN_BASIS = (document.currentScript && document.currentScript.src || "").
     det.appendChild(hand);
     det.appendChild(neu("p", "lp-pr-hinweis", "Gezählt wird nur bei laufender Ampel und Grün. Bei Gelb pausiert der Balken, bei Rot beginnt er von vorn. Sterne gehen nie verloren, außer du nimmst sie weg."));
     z.appendChild(det);
+    z.appendChild(fotoNachweis());
     spielBtn.addEventListener("click", () => { sterne = 0; ruhe = 0; sterneZeigen(); spielStarten(); });
     sterneZeigen();
     grenzen(); ampelSetzen(0, true);
@@ -1358,7 +1490,7 @@ var GARDEN_BASIS = (document.currentScript && document.currentScript.src || "").
     if (gp.inhalt.firstChild) return;
     const f = document.createElement("iframe");
     f.className = "lp-pr-iframe"; f.title = "Gruppen losen mit Sitzplan";
-    f.src = "werkzeug-gruppen.html?eingebettet=1";   // Garden: Kopie von interaktiv/gruppen
+    f.src = GARDEN_BASIS + "../../interaktiv/gruppen/?eingebettet=1";
     gp.inhalt.appendChild(f);
   };
 

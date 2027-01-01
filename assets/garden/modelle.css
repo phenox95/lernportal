@@ -1,0 +1,32 @@
+/* Modelle und Filme (modelle/index.html, geschrieben von tools/modelle.py). Nach garden.css laden. */
+.mo-kopf { padding-top: 2rem; }
+.mo-kopf h1 { margin: 0; }
+.mo-kopf .lead { margin: .75rem 0 1.5rem; }
+.mo [hidden] { display: none !important; }
+.mo-wahl { display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: 1rem; }
+.mo-faecher { display: -webkit-flex; display: flex; }
+.mo-faecher button { min-height: 3rem; margin: 0 -2px 0 0; padding: .4rem 1.1rem; border: 2px solid var(--color-ink); border-radius: 0; background: var(--color-paper); font: 700 1.0625rem/1.4 var(--font-body); color: var(--color-ink); cursor: pointer; }
+.mo-faecher button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
+.mo-suche { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
+.mo-label { margin-right: .75rem; font-weight: 700; }
+.mo-suche input { -webkit-flex: 1 1 auto; flex: 1 1 auto; box-sizing: border-box; min-width: 0; min-height: 3rem; padding: .4rem .8rem; border: 2px solid var(--color-ink); border-radius: 2px; background: var(--color-surface, #fff); font: 400 1.0625rem/1.4 var(--font-body); color: var(--color-ink); }
+.mo-leer { margin: 1rem 0 0; }
+.mo-leer:empty { display: none; }
+.mo-gruppe { padding-top: 2.25rem; }
+.mo-gruppe h2 { margin: 0 0 1rem; font-size: 1.625rem; }
+.mo-liste { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); grid-gap: .75rem; }
+.mo-karte { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; box-sizing: border-box; height: 100%; background: var(--color-paper-2); color: var(--color-ink); text-decoration: none; }
+.mo-karte img { display: block; -webkit-flex: none; flex: none; width: 7.5rem; height: 5.5rem; object-fit: cover; }
+.mo-text { display: block; min-width: 0; padding: .5rem .9rem; }
+.mo-art { display: block; font-size: 1rem; line-height: 1.4; color: var(--color-muted); }
+.mo-titel { display: block; font-family: var(--font-display); font-size: 1.1875rem; font-weight: 600; line-height: 1.3; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.mo-mehr { padding-top: 2.5rem; padding-bottom: 3.5rem; }
+@media (hover: hover) and (pointer: fine) { .mo-karte:hover .mo-titel { text-decoration-thickness: 3px; } }
+@media (min-width: 40em) {
+  .mo-wahl { grid-template-columns: auto minmax(0, 22rem); grid-gap: 1rem 2rem; }
+  .mo-liste { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 1.25rem; }
+  .mo-karte { display: block; }
+  .mo-karte img { width: 100%; height: auto; }
+  .mo-text { padding: .7rem .9rem 1rem; }
+}
+@media (min-width: 62em) { .mo-liste { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

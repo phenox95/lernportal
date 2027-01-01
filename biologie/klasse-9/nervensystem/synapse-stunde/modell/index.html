@@ -1,128 +1,53 @@
-<!doctype html>
-<!-- Gestaltung nach dem Skill "unslop" von Damir Sokolovsky (@heydamir), CC BY 4.0, https://github.com/heydamir/unslop -->
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../../../assets/favicon/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../../../../assets/favicon/apple-touch-icon.png">
-<title>Nervensystem – Die Synapse im Modell</title>
-<meta name="description" content="Biologie Klasse 9, Themenfeld 3.6, Nr. 8 Teil 2: Modellkritik zur Synapse. Do Now, Impuls zwei Vergleiche, Fragenentwicklung, Modell beurteilen, eigenen Vergleich entwickeln, Tafelbild Stärken und Grenzen, Transfer Einbahnstraße.">
-<link rel="stylesheet" href="../../../../../assets/css/material.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation-design.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation.css">
-<link rel="stylesheet" href="../../../../../assets/css/stunde.css">
-<script src="../../../../../assets/js/prefs.js"></script>
-<script src="../../../../../assets/js/material.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Synapse im Modell (Bio 9)</title>
+<meta name="description" content="Präsentation Biologie Klasse 9: Vergleiche und Modell der Synapse prüfen, Stärken und Grenzen.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-lernen.css">
+<script src="../../../../../assets/garden/garden.js"></script>
 <style>
-.lf{font-size:30px;line-height:1.35;font-weight:500}
-.qrbox{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px;display:inline-block}
-.qrbox svg{display:block;width:180px;height:180px}
-.tab{width:100%;border-collapse:collapse;font-size:22px}
-.tab th,.tab td{border:1.5px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
-.abb{display:block;width:100%;height:auto}
-.abb text{font-family:inherit;fill:var(--ink)}
-.dunkel text{fill:#fff}
-.kette{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:stretch;margin:12px 0 18px}
-.kette .karte{padding:12px 10px;text-align:center;position:relative}
-.kette .karte p{margin:0;font-size:20px;line-height:1.3}
-.kette .karte b{display:block;font-size:21px;font-weight:500;color:var(--dk);margin-bottom:4px}
-.kette .karte+.karte::before{content:"";position:absolute;left:-10px;top:50%;width:10px;height:2px;background:var(--g)}
+.pr-titel-foto img { object-position: 100% 50%; }
+.sm-zwei { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: 40px; }
+.sm-person { margin: 0; }
+.sm-person img { display: block; width: 100%; height: 310px; object-fit: cover; }
+.sm-person figcaption { margin-top: 6px; font-size: 15px; }
+.sm-satz { margin-top: 14px; }
+.sm-satz b { color: var(--color-sonne); font-size: 26px; }
+.sm-satz p { margin: 4px 0 0; font-size: 29px; line-height: 1.35; color: var(--color-tinte-ink); }
+.sm-paar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: 18px; }
+.sm-paar .pr-foto img, .sm-paar .pr-grafik { width: 100%; height: 215px; object-fit: cover; }
+html.lp-lesen-schmal .pr-folie .sm-person img { height: auto; }
 </style>
 </head>
-<body class="lp-pres" data-root="../../../../../" data-title="Nervensystem – Die Synapse im Modell" data-subject="Biologie" data-grade="Klasse 9">
-<noscript><p style="padding:1rem;font-size:1rem;background:#fff">Diese Präsentation braucht JavaScript. Bitte aktiviere es im Browser.</p></noscript>
-<div id="buehne">
-<div id="stage">
-<section class="slide">
-<p class="phase">Themenfeld 3.6 · Bau und Funktion des Nervensystems</p>
-<h1 class="k" style="font-size:60px;margin-top:140px">Die Synapse im Modell</h1>
-<p class="lead">Biologie · Jahrgang 9 · Nr. 8, Teil 2</p>
-</section>
-<section class="slide" data-min="3">
-<p class="phase" data-ph="dn">Do Now · Wiederholung</p>
-<h1 class="k">Sechs Schritte</h1>
-<span class="badge">3 Min. · allein · Heft</span>
-<p class="task big"><span class="snr">1</span><span><b>Ordne</b> die Schritte an der Synapse: Rezeptoren · Signal am Endknöpfchen · Spalt · Bläschen · neues Signal · Transporter</span></p>
-<div class="wort"><span>Bläs-chen</span><span>Trans-mit-ter</span><span>Re-zep-tor</span><span>Trans-por-ter</span></div>
-<p class="tip" style="margin-top:20px">Du arbeitest allein und leise. Du darfst dir die Aufgabe vorlesen lassen.</p>
-<div style="margin-top:14px"><button class="b sec" data-zeige>Lösung prüfen</button></div>
-<div class="lsg-box" style="margin-top:12px"><div class="mint pad"><p>Signal am Endknöpfchen → Bläschen verschmelzen → Transmitter durch den Spalt → an Rezeptoren → neues Signal → Transporter holen Transmitter zurück.</p></div></div>
-</section>
-
-<section class="slide dark" data-film data-folge data-min="3">
-<p class="phase" data-ph="im">Impuls</p>
-<h1 class="k">Zwei Vergleiche</h1>
-<div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:24px">
-<div style="background:#fff;border-radius:16px;padding:22px 26px"><p style="font-size:22px;color:var(--ink3);margin:0 0 8px">Ali</p><p style="font-size:30px;line-height:1.35;margin:0;color:var(--ink)">„An der Synapse springt ein Funke über die Lücke. Wie beim Strom.“</p></div>
-<div style="background:#fff;border-radius:16px;padding:22px 26px"><p style="font-size:22px;color:var(--ink3);margin:0 0 8px">Sara</p><p style="font-size:30px;line-height:1.35;margin:0;color:var(--ink)">„An der Synapse ist es wie bei der Post. Ein Brief wird hinübergetragen.“</p></div>
+<body class="pr-body pr-bio" data-speicher="praes-b9-ns-synapse-stunde/modell" data-root="../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Biologie, Klasse 9, Nervensystem</span></p><h1>Die Synapse im Modell</h1><p class="pr-lead">Themenfeld 3.6, Nr. 8, Teil 2</p></div><figure class="pr-titel-foto"><img src="../../../../../assets/garden/bilder/synapse/modell.webp" width="1920" height="1080" alt="Modell einer Synapse mit Endknöpfchen, Bläschen und nächster Zelle." loading="lazy" decoding="async"><figcaption>Unser Modell. Eigene Zeichnung.</figcaption></figure></section>
+<section class="pr-folie" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, still, ins Heft</span></p><h2>Sechs Schritte</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Ordne</b> die Schritte an der Synapse: Rezeptoren, Signal am Endknöpfchen, Spalt, Bläschen, neues Signal, Transporter</span></p><p class="pr-wort"><span>Bläs-chen</span><span>Trans-mit-ter</span><span>Re-zep-tor</span><span>Trans-por-ter</span></p><p class="pr-tipp">Du arbeitest allein und leise. Du darfst dir die Aufgabe vorlesen lassen.</p><details class="pr-loesung"><summary>Lösung prüfen</summary><p>Signal am Endknöpfchen → Bläschen verschmelzen → Transmitter durch den Spalt → an Rezeptoren → neues Signal → Transporter holen Transmitter zurück.</p></details></section>
+<section class="pr-folie pr-dunkel" aria-label="Impuls"><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle, erst still lesen</span></p><h2>Zwei Vergleiche</h2><div class="sm-zwei"><div><figure class="sm-person"><img src="../../bilder/funke.webp" width="644" height="588" alt="Ein lila Blitz springt von einem Gerät mit grünem Licht durch die Luft." loading="lazy" decoding="async"><figcaption>Foto: Nikita, CC BY 2.0, <a href="https://www.flickr.com/photos/malfet/7232137352" rel="noopener">Flickr</a>, Ausschnitt</figcaption></figure><div class="sm-satz"><b>Ali</b><p>„An der Synapse springt ein Funke über die Lücke. Wie beim Strom.“</p></div></div><div><figure class="sm-person"><img src="../../bilder/briefkasten.webp" width="570" height="520" alt="Ein gelber Briefkasten mit dem Wort Post." loading="lazy" decoding="async"><figcaption>Foto: Håkan Dahlström, CC BY 2.0, <a href="https://www.flickr.com/photos/dahlstroms/1507010593" rel="noopener">Flickr</a>, Ausschnitt</figcaption></figure><div class="sm-satz"><b>Sara</b><p>„An der Synapse ist es wie bei der Post. Ein Brief wird hinübergetragen.“</p></div></div></div></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Wer hat recht?|Was passt bei Ali, was bei Sara?|Welche Frage stellt sich euch?">Wer hat recht?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie" aria-label="Erarbeitung"><p class="pr-phase"><span>Erarbeitung, Modellkritik</span><button type="button" class="pr-zeit" data-min="15" aria-label="15 Minuten. Antippen startet die Uhr.">15 Min.</button><span class="pr-form">zu zweit, ein Gerät</span></p><h2>Was zeigt unser Modell?</h2><div class="pr-qr-raster"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Beurteile</b> die Vergleiche von Ali und Sara mit dem Modell M1. Nenne je einen Grund.<span class="pr-niveau">●○○</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Beurteile</b> das Modell M1: Was zeigt es gut? Was zeigt es nicht oder falsch? Nenne zu beidem zwei Punkte (Aufgabe 4).<span class="pr-niveau">●●○</span></span></p><p class="pr-auftrag"><span class="pr-nr">3</span><span><b>Entwickle</b> einen eigenen Vergleich aus dem Alltag für die Synapse. Erkläre, wo er passt und wo nicht.<span class="pr-niveau">●●●</span></span></p><p class="pr-hilfe" style="font-size:23px">Denke an Größe, Tempo, Zahl der Transmitter, Farbe und daran, was nach dem Signal mit den Transmittern passiert.</p></div><div class="pr-qr-block"><div class="pr-qr" data-qr="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/synapse/" role="img" aria-label="QR-Code: Lernmodul im Portal"></div><a href="https://phenox95.github.io/lernportal/biologie/klasse-9/nervensystem/synapse/" target="_blank" rel="noopener">Lernmodul im Portal</a></div></div></section>
+<section class="pr-folie" aria-label="Sicherung" data-aufbau data-einfach><p class="pr-phase"><span>Sicherung</span><button type="button" class="pr-zeit" data-min="10" aria-label="10 Minuten. Antippen startet die Uhr.">10 Min.</button><span class="pr-form">alle, ins Heft</span></p><h2>Stärken und Grenzen des Modells</h2><p class="pr-auftrag pr-klein"><span class="pr-nr">1</span><span><b>Vergleiche</b> eure Punkte. Ergänzt die Tabelle im Heft.</span></p><div class="pr-halb" style="grid-template-columns:380px minmax(0,1fr)"><div class="sm-bilder"><figure class="pr-foto" style="margin:0"><svg class="pr-grafik" viewBox="150 40 1450 850" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Schnitt durch eine Synapse im Modell: links das Endknöpfchen mit Bläschen, dann ein heller Spalt, rechts die nächste Zelle mit Rezeptoren."><image xlink:href="../../../../../assets/garden/bilder/synapse/schnitt.webp" href="../../../../../assets/garden/bilder/synapse/schnitt.webp" x="0" y="0" width="1600" height="900"/></svg><figcaption><b>Modell.</b> Eigene Zeichnung.</figcaption></figure><figure class="pr-foto" style="margin:8px 0 0;width:225px"><img src="../../bilder/synapse-em.webp" width="952" height="714" alt="Echte Synapse im Elektronenmikroskop: Endknöpfchen mit vielen kleinen Bläschen." loading="lazy" decoding="async"><figcaption><b>Echt.</b> Foto: Harvard University und Google, CC BY 4.0, <a href="https://h01-release.storage.googleapis.com/landing.html" rel="noopener">H01</a></figcaption></figure></div><div><table class="pr-tab"><thead><tr><th style="width:45%">Das Modell zeigt gut …</th><th>Das Modell zeigt nicht oder falsch …</th></tr></thead><tbody><tr class="pr-schritt" data-s="1"><td style="font-weight:400">die Reihenfolge der Schritte</td><td>die echte Größe: der Spalt ist winzig</td></tr><tr class="pr-schritt" data-s="2"><td style="font-weight:400">dass Transmitter den Spalt überqueren</td><td>das Tempo: in echt dauert es nur Bruchteile einer Sekunde</td></tr><tr class="pr-schritt" data-s="3"><td style="font-weight:400">dass Transmitter an Rezeptoren passen</td><td>die Zahl: in echt sind es sehr viele Transmitter</td></tr></tbody></table><p class="pr-merk pr-schritt" data-s="4" style="margin-top:16px;font-size:24px">Ein <b>Modell</b> vereinfacht. Es hilft beim Erklären, aber es hat Grenzen. Ein Funke springt nicht über: Transmitter tragen das Signal.</p></div></div></section>
+<section class="pr-folie" aria-label="Transfer"><p class="pr-phase"><span>Transfer</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">allein, dann zu zweit</span></p><h2>Eine Einbahnstraße</h2><div class="pr-bild-raster"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Erkläre</b>, warum das Signal an der Synapse nur in eine Richtung läuft. Schau im Modell, wo die Bläschen und wo die Rezeptoren sitzen.<span class="pr-niveau">●●●</span></span></p><p class="pr-hilfe">Die Bläschen liegen nur im … Die Rezeptoren liegen nur an der … Deshalb …</p></div><figure class="pr-foto"><img src="../../../../../assets/garden/bilder/synapse/modell.webp" width="1920" height="1080" alt="Modell einer Synapse." loading="lazy" decoding="async"><figcaption>Unser Modell. Eigene Zeichnung.</figcaption></figure></div></section>
+<section class="pr-folie" aria-label="Reflexion"><p class="pr-phase"><span>Reflexion</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, Zettel</span></p><h2>Exit-Ticket</h2><p class="pr-leitfrage" data-leitfrage>Hier steht eure Frage aus dem Anfang der Stunde.</p><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Erkläre</b> in zwei Sätzen, wie das Signal über den Spalt kommt.</span></p><p class="pr-tipp">Neue Fragen kommen auf die Lernlandkarte.</p></section>
 </div>
-</section>
-<section class="slide" data-min="2">
-<p class="phase" data-ph="im">Fragenentwicklung</p>
-<h1 class="k">Welche Fragen stellen sich euch?</h1>
-<span class="badge">2 Min. · Plenum</span>
-<div data-fragenfeld data-impulse="Wer hat recht?|Was passt bei Ali, was bei Sara?|Welche Frage stellt sich euch?"></div>
-</section>
-
-<section class="slide" data-min="15">
-<p class="phase" data-ph="er">Erarbeitung I · Modellkritik</p>
-<h1 class="k">Was zeigt unser Modell?</h1>
-<span class="badge">15 Min. · Partner · ein Gerät</span>
-<div class="split" style="grid-template-columns:1.55fr 1fr;align-items:start">
-<div>
-<p class="task"><span class="snr">1</span><span><b>Beurteile</b> die Vergleiche von Ali und Sara mit dem Modell M1. Nenne je einen Grund.</span><i class="lvl">●○○</i></p>
-<p class="task"><span class="snr">2</span><span><b>Beurteile</b> das Modell M1: Was zeigt es gut? Was zeigt es nicht oder falsch? Nenne zu beidem zwei Punkte (Aufgabe 4).</span><i class="lvl">●●○</i></p>
-<p class="task"><span class="snr">3</span><span><b>Entwickle</b> einen eigenen Vergleich aus dem Alltag für die Synapse. Erkläre, wo er passt und wo nicht.</span><i class="lvl">●●●</i></p>
-
-<div class="shilfe" style="font-size:20px">Tipp: Denke an Größe, Tempo, Zahl der Transmitter, Farbe und daran, was nach dem Signal mit den Transmittern passiert.</div>
-</div>
-<div style="text-align:center"><div class="qrbox" data-qr="../../synapse/" role="img" aria-label="QR-Code: Lernmodul Synapsen-Baukasten"></div><p class="tip" style="margin-top:8px">Lernmodul im Portal</p></div>
-</div>
-</section>
-
-<section class="slide" data-min="10">
-<p class="phase" data-ph="si">Sicherung</p>
-<h1 class="k">Stärken und Grenzen des Modells</h1>
-<span class="badge">10 Min. · Plenum · Heft</span>
-<p class="task s"><span class="snr">1</span><span><b>Vergleiche</b> eure Punkte. Ergänzt die Tabelle im Heft.</span></p>
-<div data-aufbau>
-<table class="tab" style="font-size:21px">
-<thead><tr><th>Das Modell zeigt gut …</th><th>Das Modell zeigt nicht oder falsch …</th></tr></thead>
-<tbody>
-<tr data-s="1"><td>die Reihenfolge der Schritte</td><td>die echte Größe: der Spalt ist winzig</td></tr>
-<tr data-s="2"><td>dass Transmitter den Spalt überqueren</td><td>das Tempo: in echt dauert es nur Bruchteile einer Sekunde</td></tr>
-<tr data-s="3"><td>dass Transmitter an Rezeptoren passen</td><td>die Zahl: in echt sind es sehr viele Transmitter</td></tr>
-</tbody>
-</table>
-<div class="merk" data-s="4" style="font-size:24px">Ein <b>Modell</b> vereinfacht. Es hilft beim Erklären, aber es hat Grenzen. Ein Funke springt nicht über: Transmitter tragen das Signal.</div>
-</div>
-</section>
-
-<section class="slide" data-min="4">
-<p class="phase" data-ph="er">Transfer</p>
-<h1 class="k">Eine Einbahnstraße</h1>
-<span class="badge">4 Min. · allein, dann Partner</span>
-<p class="task"><span class="snr">1</span><span><b>Erkläre</b>, warum das Signal an der Synapse nur in eine Richtung läuft. Schau im Modell, wo die Bläschen und wo die Rezeptoren sitzen.</span><i class="lvl">●●●</i></p>
-
-<div class="shilfe" style="font-size:21px">Satzbaustein: Die Bläschen liegen nur im … Die Rezeptoren liegen nur an der … Deshalb …</div>
-</section>
-<section class="slide" data-min="3">
-<p class="phase" data-ph="re">Reflexion</p>
-<h1 class="k">Exit-Ticket</h1>
-<span class="badge">3 Min. · allein · Zettel</span>
-<div class="mint pad"><p class="lf" data-leitfrage></p></div>
-<p class="task big"><span class="snr">1</span><span><b>Erkläre</b> in zwei Sätzen, wie das Signal über den Spalt kommt.</span></p>
-<p class="tip">Neue Fragen kommen auf die Lernlandkarte.</p>
-</section>
-<div id="nummer"></div>
-<div id="nav"><i></i></div>
-<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
-</div>
-</div>
-
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../assets/garden/praes.js" defer></script>
 <script type="application/json" id="lp-spiel-daten">
 {
  "titel": "Die Synapse im Modell",
@@ -140,20 +65,7 @@
  "spiele": ["memory", "quiz", "zuordnen"]
 }
 </script>
-<script src="../../../../../assets/js/qrcode.js"></script>
-<script>
-(function () {
-  if (typeof qrcode !== "function" || !/^https?:/.test(location.protocol)) return;
-  [].forEach.call(document.querySelectorAll("[data-qr]"), function (ziel) {
-    try {
-      var url = new URL(ziel.getAttribute("data-qr"), location.href).href, q = qrcode(0, "M"); q.addData(url); q.make();
-      ziel.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
-    } catch (e) { /* ohne QR-Code bleibt der Hinweis */ }
-  });
-})();
-</script>
-<script src="../../../../../assets/js/stunde.js" defer></script>
-<script src="../../../../../assets/js/impulsfilm.js" defer></script>
-<script src="../../../../../assets/js/praesentation.js" defer></script>
+<script src="../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../assets/garden/praes-extra.js" defer></script>
 </body>
 </html>

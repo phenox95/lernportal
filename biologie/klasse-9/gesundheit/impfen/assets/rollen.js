@@ -65,7 +65,7 @@ window.IMPF_ROLLEN_2={
      q:'Was würden Sie den Eltern sagen, deren Kind nicht geimpft ist?'},
   D:{n:'Herr Okafor, Jurist',
      belege:['Kindergartenkinder in den USA: Impfquote 92,4 %. Das Ziel sind 95 %.',
-             'Ein Land verliert den Eliminationsstatus, wenn ein Virusstamm 12 Monate lang weitergegeben wird. Kanada und Großbritannien haben ihn verloren. Für die USA gibt es Medienberichte, die offizielle Bekanntgabe steht aus.'],
+             'Ein Land verliert den Eliminationsstatus, wenn ein Virusstamm 12 Monate lang weitergegeben wird. Kanada und Großbritannien haben ihn verloren. Die USA haben ihn im November 2026 auch verloren (PAHO).'],
      q:'Reicht gute Aufklärung, oder braucht es mehr als Aufklärung?'}
 };
 

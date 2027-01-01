@@ -1,211 +1,166 @@
-<!doctype html>
-<!-- Gestaltung nach dem Skill "unslop" von Damir Sokolovsky (@heydamir), CC BY 4.0, https://github.com/heydamir/unslop -->
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="../../../../../assets/favicon/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../../../../../assets/favicon/favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="../../../../../assets/favicon/apple-touch-icon.png">
-<title>Gesundheit – Krankheit – Übungsstunde: Erreger und Infektionen</title>
-<meta name="description" content="Biologie Klasse 9, Themenfeld 3.5 Gesundheit – Krankheit: Übungsstunde zur Rückgabe der Leistungsüberprüfung. Infektionsweg, nützliche und krankmachende Bakterien, Fehleranalyse, Tafelbild.">
-<link rel="stylesheet" href="../../../../../assets/css/material.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation-design.css">
-<link rel="stylesheet" href="../../../../../assets/css/praesentation.css">
-<link rel="stylesheet" href="../../../../../assets/css/stunde.css">
-<script src="../../../../../assets/js/prefs.js"></script>
-<script src="../../../../../assets/js/material.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erreger und Infektionen, Übungsstunde (Bio 9)</title>
+<meta name="description" content="Präsentation Biologie Klasse 9: Übungen zu Infektionswegen und Bakterien, dazu die Fehleranalyse nach der Leistungsüberprüfung.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../../../../../assets/fonts/andika-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../../../assets/garden/schrift/vollkorn-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../../../assets/garden/garden.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-werkzeuge.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-lernen.css">
+<link rel="stylesheet" href="../../../../../assets/garden/praes-ueben.css">
+<script src="../../../../../assets/garden/garden.js"></script>
 <style>
-.aus{border:2px solid var(--g);border-radius:14px;background:#fff;padding:14px 20px;font-size:26px;line-height:1.35}
-.aus .wer{display:block;font-size:18px;color:var(--grey);margin-bottom:4px;font-weight:500}
-.nu-l{font-size:22px;line-height:1.3;margin:0 0 6px}
-.ks.klein{font-size:17px;text-align:left;padding:4px 8px}
-.zonen.d3{grid-template-columns:repeat(3,1fr)}
-.zonen.d2{grid-template-columns:repeat(2,1fr)}
-.tally.f5{grid-template-columns:repeat(5,1fr)}
-.tally.f5 .tc{font-size:18px}
-.tally.f5 .tn{font-size:44px}
-.ketten{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.ketten ol{margin:0;padding-left:30px;font-size:25px;line-height:1.5}
+.ge-dicht h2 { font-size: 44px; margin: 2px 0 16px; }
+.ge-dicht .pr-auftrag { max-width: none; font-size: 22px; line-height: 1.32; margin-bottom: 10px; }
+.ge-dicht .pr-nr { width: auto; min-width: 32px; padding-right: 8px; font-size: 26px; }
+.ge-dicht .pr-niveau { margin-top: 1px; font-size: 17px; }
+.ge-dicht .pr-hilfe { max-width: none; margin-top: 10px; padding: 10px 16px; font-size: 20px; line-height: 1.35; }
+.ge-dicht .pr-tipp { font-size: 18px; margin-top: 8px; }
+.ge-zwei { display: grid; grid-gap: 32px; -webkit-align-items: start; align-items: start; }
+.ge-text { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.38; }
+.ge-text h3 { margin: 0 0 8px; font-size: 24px; }
+.ge-text p { margin: 0 0 8px; }
+.ge-text p:last-child { margin-bottom: 0; }
+.ge-kette { margin: 0; font-size: 20px; }
+.pr-nachweis.ge-fest { position: static; margin-top: 10px; }
+.pr-folie sup { font-size: .65em; line-height: 0; }
+.pr-dunkel .ge-text { background: rgba(255, 255, 255, .09); color: var(--color-tinte-ink); }
+.pr-dunkel .ge-text b, .pr-dunkel .ge-text h3 { color: var(--color-tinte-kopf); }
+.mi-wort { white-space: nowrap; }
+.mi-satz { margin: 14px 0 6px; font-size: 27px; line-height: 2.25; color: var(--color-ink); }
+.mi-satz .ub-ziel { display: inline-block; min-width: 190px; height: 50px; margin: 0 4px; vertical-align: middle; line-height: 1.3; }
+.mi-satz .ub-ziel .ub-karte { width: 100%; min-height: 46px; padding: 2px 10px; text-align: center; font-weight: 700; }
+html.lp-lesen-schmal .pr-folie .mi-satz .ub-ziel.ub-ziel { min-width: 130px !important; }
+html.lp-lesen-schmal .pr-titelfolie h1 { font-size: 44px !important; }
+
+.ze-foto img { display: block; width: 100%; height: auto; }
+.ze-foto p { margin: 0; padding: 6px 12px; background: var(--color-paper-2); font-size: 21px; font-weight: 700; }
+.pr-dunkel .ze-foto p { background: rgba(255, 255, 255, .09); color: var(--color-tinte-kopf); }
+.ze-prueft { margin-top: 14px; }
+.ze-prueft summary { font-size: 21px; font-weight: 700; cursor: pointer; }
+.ze-prueft .ub-haken { min-height: 44px; padding-top: 7px; padding-bottom: 7px; font-size: 20px; }
+.ze-prueft .ub-haken::before { top: 8px; }
+.ze-frei { min-height: 34px; }
+.ub-deck { display: block; width: 100%; min-height: 40px; padding: 4px 8px; background: var(--color-druck-papier); text-align: left; }
+.ub-deck.offen { background: none; }
+.pr-tab .ub-deck { font-size: inherit; }
+.gl-zeilen { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.36; }
+.gl-zeilen p { max-width: none; margin: 0 0 9px; }
+.gl-zeilen p:last-child { margin-bottom: 0; }
+.ze-gl { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-items: center; align-items: center; margin: 14px 0; font-size: 24px; font-weight: 700; }
+.ze-gl > * { margin: 4px 10px 4px 0; }
+.ze-gl i { font-style: normal; font-size: 28px; color: #1F6A19; }
+.ze-gl .ub-ziel { display: inline-block; min-width: 196px; height: 52px; }
+.ze-gl .ub-ziel .ub-karte, .ze-ueber .ub-ziel .ub-karte { width: 100%; min-height: 0; height: 100%; margin: 0; padding: 0 6px; text-align: center; font-weight: 700; }
+.ze-ueber { position: relative; background: #fff; }
+.ze-ueber > img, .ze-ueber > svg { display: block; width: 100%; height: auto; }
+.ze-ueber .ub-ziel { position: absolute; height: 40px; min-height: 0; padding: 0; margin: -20px 0 0; background: #fff; }
+.ze-ueber .ub-ziel .ub-karte { font-size: 19px; }
+.ze-weiss { padding: 8px; background: #fff; }
+.ze-weiss > img, .ze-weiss > svg { display: block; width: 100%; height: auto; }
+.ze-text { padding: 14px 20px; background: var(--color-paper-2); font-size: 20px; line-height: 1.38; }
+.ze-text p { max-width: none; margin: 0 0 9px; }
+.ze-text p:last-child { margin-bottom: 0; }
+.ze-vor { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin-top: 10px; }
+.ze-vor .knopf { margin-right: 14px; min-height: 42px; padding: 4px 16px; font-size: 18px; }
+.ze-vor .pr-tipp { margin: 0; }
+html.lp-lesen-schmal .pr-folie .ze-ueber .ub-ziel.ub-ziel { height: 26px !important; margin-top: -13px !important; min-width: 0 !important; }
+html.lp-lesen-schmal .pr-folie .ze-gl .ub-ziel.ub-ziel { min-width: 190px !important; }
+html.lp-lesen-schmal .pr-folie .ze-ueber .ub-ziel .ub-karte { min-height: 0; padding: 0; font-size: 11px; line-height: 1; }
+html.lp-lesen-schmal .pr-folie .ub-deck { min-height: 34px; padding: 2px 4px; }
+
+.gs-zitat { margin: 0; padding: 22px 28px; background: rgba(255, 255, 255, .09); font-size: 31px; line-height: 1.35; color: var(--color-tinte-kopf); }
+.gs-zitat small { display: block; margin-bottom: 8px; font-size: 20px; font-weight: 700; color: #F2B21B; }
+.gs-zitate { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: 24px; }
+.gs-zitate .ze-foto img { height: 300px; object-fit: cover; }
+.gs-vier { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-gap: 14px; }
+.gs-drei { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 16px; }
+.gs-korb > p { margin: 0 0 6px; font-size: 20px; font-weight: 700; }
+.gs-korb .ub-ziel { display: block; min-height: 150px; padding: 8px; }
+.gs-korb .ub-ziel .ub-karte { width: 100%; min-height: 42px; margin: 0 0 6px; padding: 4px 10px; font-size: 18px; line-height: 1.25; }
+.gs-pool .ub-karte { min-height: 44px; padding: 5px 14px; font-size: 19px; line-height: 1.25; text-align: left; }
+.gs-tab { width: 100%; border-collapse: collapse; }
+.gs-tab th, .gs-tab td { padding: 6px 10px 6px 0; border-bottom: 2px solid var(--color-line, #c9d0bf); font-size: 20px; text-align: left; vertical-align: middle; }
+.gs-tab .ub-schreib { font-size: 20px; }
+.ze-foto img[src*="freunde"] { object-position: 50% 14%; }
+.gs-zahl { display: grid; grid-gap: 12px; }
+.gs-zahl > div { position: relative; }
+.gs-zahl .ub-zahl { display: block; width: 100%; min-height: 104px; padding: 8px 12px; background: var(--color-paper-2); font-size: 20px; line-height: 1.25; color: var(--color-ink); }
+.gs-zahl .ub-anz { display: block; min-height: 48px; font-size: 38px; font-weight: 700; line-height: 48px; color: #1F6A19; }
+.gs-zahl .ub-anz:empty::after { content: "0"; }
+.gs-zahl .ub-minus { position: absolute; right: 0; top: 0; }
+.gs-eins > div { display: -webkit-flex; display: flex; }
+.gs-eins .ub-haken { width: auto; -webkit-flex: 1; flex: 1; margin-right: 10px; padding: 8px 10px; min-height: 52px; border: 2px solid var(--color-ink); background: #fff; font-size: 22px; text-align: center; }
+html.lp-lesen-schmal .pr-folie .gs-zahl.gs-zahl { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+html.lp-lesen-schmal .pr-folie .gs-zitate.gs-zitate, html.lp-lesen-schmal .pr-folie .gs-drei.gs-drei { grid-template-columns: minmax(0, 1fr) !important; }
+html.lp-lesen-schmal .pr-folie .gs-vier.gs-vier { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+html.lp-lesen-schmal .pr-folie .gs-korb .ub-ziel.ub-ziel { min-height: 64px !important; }
+html.lp-lesen-schmal .pr-folie .gs-zitat { font-size: 21px; }
+
+.lr-stufen { margin: 6px 0 16px; padding: 12px 20px; background: var(--color-paper-2); font-size: 28px; line-height: 1.6; }
+.lr-kreis { width: 26px; height: 26px; margin-right: 14px; vertical-align: -4px; }
+.gs-zitate .ze-foto img[src*="spruehflasche"] { object-position: 50% 12%; }
+.lr-stationen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: 24px; }
+.lr-stationen .ze-foto img { height: 300px; object-fit: cover; }
+.lr-stationen .ze-foto p b { margin-right: 10px; font-size: 30px; color: #1F6A19; }
+.lr-stationen .ze-foto p small { display: block; font-size: 19px; font-weight: 400; }
+.lr-paar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: 10px; }
+.lr-paar .ze-foto img { height: 300px; object-fit: cover; }
+.lr-zeilen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: 8px; }
+.lr-zeilen .ub-karte { width: 100%; min-height: 58px; margin: 0; }
+.lr-m { padding: 10px 16px; background: var(--color-paper-2); font-size: 20px; line-height: 1.4; }
+.lr-bakt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 10px; }
+.lr-bakt .ub-karte { width: 100%; margin: 0; padding: 0 0 6px; font-size: 18px; line-height: 1.2; text-align: center; }
+.lr-bakt .ub-karte img { display: block; width: 100%; height: 88px; margin-bottom: 4px; object-fit: cover; pointer-events: none; }
+.lr-bakt .ub-karte small { display: block; font-size: 15px; font-weight: 400; }
+.lr-korb .ub-ziel { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-items: flex-start; align-items: flex-start; }
+.lr-korb .ub-ziel .ub-karte { width: 47%; margin: 0 1.5% 8px; padding: 0 0 4px; font-size: 16px; text-align: center; }
+.lr-korb .ub-ziel .ub-karte img { display: block; width: 100%; height: 44px; object-fit: cover; }
+.lr-korb .ub-ziel .ub-karte small { display: none; }
+.lr-ketten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: 24px; }
+.lr-ketten > div { padding: 16px 26px; background: var(--color-paper-2); }
+.lr-ketten h3 { margin: 0 0 8px; font-size: 30px; }
+.lr-ketten ol { margin: 0; padding-left: 28px; font-size: 25px; line-height: 1.55; }
+html.lp-lesen-schmal .pr-folie .lr-kreis.lr-kreis { display: inline-block !important; width: 20px !important; height: 20px !important; }
+html.lp-lesen-schmal .pr-folie .lr-stationen.lr-stationen, html.lp-lesen-schmal .pr-folie .lr-ketten.lr-ketten { grid-template-columns: minmax(0, 1fr) !important; }
+html.lp-lesen-schmal .pr-folie .lr-paar.lr-paar { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+html.lp-lesen-schmal .pr-folie .lr-stationen .ze-foto img, html.lp-lesen-schmal .pr-folie .lr-paar .ze-foto img { height: 150px !important; }
+html.lp-lesen-schmal .pr-folie .lr-bakt.lr-bakt { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+html.lp-lesen-schmal .pr-folie .lr-bakt .ub-karte img { height: 80px !important; }
+html.lp-lesen-schmal .pr-folie .lr-korb .ub-ziel .ub-karte img { height: 40px !important; }
 </style>
 </head>
-<body class="lp-pres" data-root="../../../../../" data-title="Gesundheit – Krankheit – Übungsstunde: Erreger und Infektionen" data-subject="Biologie" data-grade="Klasse 9">
-<noscript><p style="padding:1rem;font-size:1rem;background:#fff">Diese Präsentation braucht JavaScript. Bitte aktiviere es im Browser.</p></noscript>
-<div id="buehne">
-<div id="stage">
-
-<section class="slide">
-<p class="phase">Themenfeld 3.5 · Gesundheit – Krankheit</p>
-<h1 class="k" style="font-size:60px;margin-top:140px">Erreger und Infektionen</h1>
-<p class="lead">Biologie · Jahrgang 9 · Übungsstunde nach der Leistungsüberprüfung</p>
-</section>
-
-<section class="slide" data-min="3">
-<p class="phase" data-ph="dn">Do Now · Wiederholung</p>
-<h1 class="k">Impfen</h1>
-<span class="badge">3 Min. · Einzelarbeit · Heft</span>
-<p class="task"><span class="snr">1</span><span><b>Erkläre</b> in zwei Sätzen, wie eine Impfung schützt.</span></p>
-<p class="tip">Die Anweisung darfst du dir vorlesen lassen.</p>
-<div style="margin-top:18px"><button class="b lz" data-zeige>Beispiel zeigen</button></div>
-<div class="lsg-box" style="margin-top:14px"><div class="mint pad"><p>Eine Impfung enthält ungefährliche Erreger oder Teile von ihnen. Das Immunsystem lernt sie kennen und bildet Gedächtniszellen. Bei einer echten Infektion wehrt es die Erreger schneller ab.</p></div></div>
-</section>
-
-<section class="slide" data-min="4">
-<p class="phase" data-ph="dn">LEK-Check · Teil A</p>
-<h1 class="k">Wie sicher warst du?</h1>
-<span class="badge">4 Min. · Einzelarbeit · Blatt</span>
-<p class="task"><span class="snr">1</span><span><b>Markiere</b> auf deinem Blatt bei jeder Aufgabe, wie sicher du warst.</span></p>
-<div class="mint pad" style="font-size:30px;line-height:1.7">● sicher<br>◐ unsicher<br>○ keine Ahnung</div>
-<p class="task" style="margin-top:14px"><span class="snr">2</span><span><b>Schätze</b>, wie viel Prozent du geschafft hast. Schreibe die Zahl auf.</span></p>
-<p class="tip">Die Arbeit bekommst du später. Dann vergleichst du mit deiner Schätzung.</p>
-</section>
-
-<section class="slide" data-film data-folge data-min="2">
-<p class="phase" data-ph="im">Impuls</p>
-<h1 class="k">Zwei Aussagen über Bakterien</h1>
-<span class="badge">2 Min. · Plenum</span>
-<div class="split eq2" style="margin-top:12px">
-<div class="aus"><span class="wer">Aussage aus der Werbung für Reinigungsmittel</span>„Tötet 99,9 % aller Bakterien ab.“</div>
-<div class="aus"><span class="wer">Aussage im Alltag</span>„Joghurt und Käse werden mit Bakterien hergestellt.“</div>
+<body class="pr-body pr-bio" data-speicher="praes-b9-gs-lek-rueckgabe" data-root="../../../../../">
+<main class="pr-buehne" id="pr-buehne">
+<div class="pr-stage" id="pr-stage">
+<section class="pr-folie pr-titelfolie pr-titel-bild" aria-label="Titel"><div><p class="pr-phase"><span>Biologie, Klasse 9, Gesundheit und Krankheit</span></p><h1>Erreger und Infektionen</h1><p class="pr-lead">Übungsstunde nach der Leistungsüberprüfung</p></div><figure class="pr-titel-foto"><img src="../../bilder/salmonellen.webp" width="960" height="805" alt="Salmonellen (rot) an menschlichen Zellen (gelb), Elektronenmikroskop, gefärbt" loading="lazy" decoding="async"><figcaption>Salmonellen (rot) an menschlichen Zellen, Farben ergänzt. Foto: Rocky Mountain Laboratories, NIAID, NIH, gemeinfrei, <a href="https://commons.wikimedia.org/wiki/File:SalmonellaNIAID.jpg" rel="noopener">Wikimedia Commons</a></figcaption></figure></section>
+<section class="pr-folie ge-dicht" aria-label="Do Now"><p class="pr-phase"><span>Do Now</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein, ins Heft</span></p><h2>Impfen</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Erkläre</b> in zwei Sätzen, wie eine Impfung schützt.<span class="pr-niveau">●●○ F</span></span></p><p class="pr-tipp">Du darfst dir die Aufgabe vorlesen lassen.</p><details class="pr-loesung ub-kurz"><summary>Beispiel zeigen</summary><p>Eine Impfung enthält ungefährliche Erreger oder Teile von ihnen. Das Immunsystem lernt sie kennen und bildet Gedächtniszellen. Bei einer echten Infektion wehrt es die Erreger schneller ab.</p></details></section>
+<section class="pr-folie ge-dicht" aria-label="LEK-Check A"><p class="pr-phase"><span>LEK-Check, Teil A</span><button type="button" class="pr-zeit" data-min="4" aria-label="4 Minuten. Antippen startet die Uhr.">4 Min.</button><span class="pr-form">allein, Blatt</span></p><h2>Wie sicher warst du?</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Markiere</b> auf deinem Blatt bei jeder Aufgabe, wie sicher du warst.</span></p><p class="lr-stufen"><svg class="lr-kreis" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#072311" stroke="#072311" stroke-width="2.5"/></svg>sicher<br><svg class="lr-kreis" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#072311" stroke-width="2.5"/><path d="M12 2.5 A9.5 9.5 0 0 0 12 21.5Z" fill="#072311"/></svg>unsicher<br><svg class="lr-kreis" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#072311" stroke-width="2.5"/></svg>keine Ahnung</p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Schätze</b>, wie viel Prozent du geschafft hast. Schreibe die Zahl auf.</span></p><p class="pr-tipp">Die Arbeit bekommst du später. Dann vergleichst du mit deiner Schätzung.</p></section>
+<section class="pr-folie ge-dicht pr-dunkel" aria-label="Impuls"><p class="pr-phase"><span>Impuls</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle, erst still lesen</span></p><h2>Zwei Aussagen über Bakterien</h2><div class="gs-zitate"><div><div class="ze-foto"><img src="../../bilder/spruehflasche.webp" width="763" height="900" alt="Sprühflasche" loading="lazy" decoding="async"></div><p class="gs-zitat"><small>Aus der Werbung für Reinigungsmittel</small>„Tötet 99,9 % aller Bakterien ab.“</p></div><div><div class="lr-paar"><div class="ze-foto"><img src="../../bilder/joghurt.webp" width="1024" height="768" alt="Joghurt in einem Becher" loading="lazy" decoding="async"></div><div class="ze-foto"><img src="../../bilder/kaese.webp" width="1024" height="720" alt="Käsebrett mit mehreren Sorten Käse" loading="lazy" decoding="async"></div></div><p class="gs-zitat"><small>Aussage im Alltag</small>„Joghurt und Käse werden mit Bakterien hergestellt.“</p></div></div><p class="pr-tipp">Was fällt dir auf?</p><p class="pr-nachweis ge-fest">Fotos: <a href="https://www.flickr.com/photos/alishav/3259545450" rel="noopener">Alisha Vargas</a> · <a href="https://www.flickr.com/photos/chriswaits/5712024628" rel="noopener">Chris Waits</a> · <a href="https://www.flickr.com/photos/kimberlykv/7231683588" rel="noopener">Kimberly Vardeman</a>, CC BY 2.0, Flickr</p></section>
+<section class="pr-folie" aria-label="Fragen entwickeln"><p class="pr-phase"><span>Fragen</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">alle</span></p><h2>Welche Fragen stellen sich euch?</h2><div class="pr-fragenfeld" data-fragenfeld><p class="pr-impulsfrage" data-impulse="Was fällt euch auf?|Was überrascht euch?|Wo sehen wir das im Alltag?|Welche Frage stellt sich euch?">Was fällt euch auf?</p><button type="button" class="knopf" data-impuls-weiter>Nächster Impuls</button><form class="pr-frage-neu" data-frage-form><label for="pr-frage-ein" class="vh">Frage eintippen</label><input id="pr-frage-ein" type="text" autocomplete="off" placeholder="Frage eintippen"><button type="submit" class="knopf voll">Dazu</button></form><ol class="pr-fragen" data-fragen></ol><p class="pr-tipp">Tippe eine Frage an. Sie wird eure Frage für heute.</p></div></section>
+<section class="pr-folie ge-dicht" aria-label="Plan"><p class="pr-phase"><span>Plan</span><span class="pr-form">alle</span></p><h2>Zwei Stationen, dann die Rückgabe</h2><div class="lr-stationen"><div class="ze-foto"><img src="../../bilder/nudelsalat.webp" width="1024" height="768" alt="Nudelsalat, ganz nah" loading="lazy" decoding="async"><p><b>C</b>Infektionsweg<small>Wandertag: Wie haben sich die Jugendlichen angesteckt?</small></p></div><div class="ze-foto"><img src="../../bilder/hautbakterien.webp" width="787" height="590" alt="Hautbakterien unter dem Elektronenmikroskop, gefärbt" loading="lazy" decoding="async"><p><b>D</b>Bakterien<small>Nützlich oder krankmachend?</small></p></div></div><p style="margin:16px 0 0;font-size:23px">Danach: Rückgabe und Fehleranalyse.</p><p class="pr-tipp">Ab Minute 6 darfst du die Lösungskarte am Pult holen. Kontrolliere mit einer anderen Farbe.</p><p class="pr-nachweis ge-fest">Foto: Heather, CC BY 2.0, <a href="https://www.flickr.com/photos/verybadlady/3813528998" rel="noopener">Flickr</a> · Foto: NIAID, CC BY 2.0, <a href="https://www.flickr.com/photos/niaid/5613984108" rel="noopener">Flickr</a>, Ausschnitt</p></section>
+<section class="pr-folie ge-dicht" aria-label="Station C"><p class="pr-phase"><span>Station C, Infektionsweg</span><button type="button" class="pr-zeit" data-min="9" aria-label="9 Minuten. Antippen startet die Uhr.">9 Min.</button><span class="pr-form">allein</span></p><h2>M1 Der Wandertag</h2><div data-ablegen><p class="lr-m"><b>1</b> Nach dem Wandertag erkranken 8 von 25 Jugendlichen. <b>2</b> Sie haben Durchfall und Bauchschmerzen.</p><div style="height:10px"></div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Ordne</b> die Zeilen 3 bis 8 <b>ein</b>: Beleg, Gegenhinweis oder schränkt ein.<span class="pr-niveau">●●○ F</span></span></p><div class="ub-vorrat gs-pool lr-zeilen"><button type="button" class="ub-karte" data-w="Beleg">3 Alle 8 Erkrankten haben Nudelsalat vom Buffet gegessen.</button><button type="button" class="ub-karte" data-w="Beleg">4 Eltern haben den Salat mit den Händen angerichtet.</button><button type="button" class="ub-karte" data-w="Beleg">5 Danach stand er 3 Stunden in der Sonne.</button><button type="button" class="ub-karte" data-w="schränkt ein">6 Auch 10 gesunde Jugendliche haben den Salat gegessen.</button><button type="button" class="ub-karte" data-w="Gegenhinweis">7 Nur 1 der Erkrankten hustet.</button><button type="button" class="ub-karte" data-w="Gegenhinweis">8 Die Erkrankten saßen an 4 verschiedenen Tischen.</button></div><div style="height:12px"></div><div class="gs-drei"><div class="gs-korb"><p>Beleg</p><span class="ub-ziel" data-ok="Beleg" tabindex="0" role="button" aria-label="Beleg" data-viele style="min-height:64px"></span></div><div class="gs-korb"><p>Gegenhinweis</p><span class="ub-ziel" data-ok="Gegenhinweis" tabindex="0" role="button" aria-label="Gegenhinweis" data-viele style="min-height:64px"></span></div><div class="gs-korb"><p>schränkt ein</p><span class="ub-ziel" data-ok="schränkt ein" tabindex="0" role="button" aria-label="schränkt ein" data-viele style="min-height:64px"></span></div></div><div class="ub-knoepfe"><button type="button" class="knopf voll ub-pruefen">Prüfen</button><button type="button" class="knopf ub-neu">Neu</button><button type="button" class="knopf ub-loesen">Lösung</button><span class="ub-stand" role="status"></span></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Schluss"><p class="pr-phase"><span>Station C, Schluss</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein</span></p><h2>Welchen Infektionsweg vermutest du?</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Entwickle</b> eine Vermutung zum Infektionsweg. <b>Begründe</b> sie mit zwei Belegen aus M1 (Z. 3 bis 5).<span class="pr-niveau">●●○ F</span></span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Überprüfe</b> die Zeilen 6 bis 8 und <b>ziehe</b> einen Schluss.<span class="pr-niveau">●●● F–G</span></span></p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Mein Schluss" data-platzhalter="Ich vermute …, weil … (Z. …) und … (Z. …). Z. … spricht dagegen, weil …" style="min-height:120px"></div><details class="pr-loesung ub-kurz"><summary>Beispiel-Schluss zeigen</summary><p><b>Schluss:</b> Ich vermute eine Schmier- oder Lebensmittelinfektion. Alle Erkrankten aßen den Salat (Z. 3). Er wurde mit den Händen angerichtet (Z. 4) und stand 3 Stunden in der Sonne (Z. 5). Z. 7 und 8 sprechen gegen eine Tröpfcheninfektion. Z. 6 schränkt ein: Nicht jeder wird krank.</p></details></section>
+<section class="pr-folie ge-dicht" aria-label="Station D"><p class="pr-phase"><span>Station D, Bakterien</span><button type="button" class="pr-zeit" data-min="9" aria-label="9 Minuten. Antippen startet die Uhr.">9 Min.</button><span class="pr-form">allein</span></p><h2>„Tötet 99,9 % aller Bakterien ab.“ Ist das sinnvoll?</h2><div data-ablegen><div class="ge-zwei" style="grid-template-columns:620px minmax(0,1fr)"><div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Ordne</b> jedes Bakterium <b>zu</b>: krankmachend oder nützlich.<span class="pr-niveau">●○○ E</span></span></p><div class="ub-vorrat lr-bakt"><button aria-label="Salmonellen: Durchfall, Erbrechen" type="button" class="ub-karte" data-w="krankmachend"><img src="../../bilder/salmonellen.webp" width="960" height="805" alt="" loading="lazy" decoding="async">Salmonellen<small>Durchfall, Erbrechen</small></button><button aria-label="Darmbakterien: unterstützen die Verdauung" type="button" class="ub-karte" data-w="nützlich"><img src="../../bilder/darmbakterien.webp" width="960" height="807" alt="" loading="lazy" decoding="async">Darmbakterien<small>unterstützen die Verdauung</small></button><button aria-label="Milchsäurebakterien: machen Joghurt und Käse" type="button" class="ub-karte" data-w="nützlich"><img src="../../bilder/milchsaeurebakterien.webp" width="500" height="398" alt="" loading="lazy" decoding="async">Milchsäurebakterien<small>machen Joghurt und Käse</small></button><button aria-label="Tetanusbakterien: Wundstarrkrampf" type="button" class="ub-karte" data-w="krankmachend"><img src="../../bilder/tetanus.webp" width="500" height="336" alt="" loading="lazy" decoding="async">Tetanusbakterien<small>Wundstarrkrampf</small></button><button aria-label="Hautbakterien: schützen die Haut" type="button" class="ub-karte" data-w="nützlich"><img src="../../bilder/hautbakterien.webp" width="787" height="590" alt="" loading="lazy" decoding="async">Hautbakterien<small>schützen die Haut</small></button><button aria-label="Bodenbakterien: bauen Abgestorbenes ab" type="button" class="ub-karte" data-w="nützlich"><img src="../../bilder/erde.webp" width="1024" height="768" alt="" loading="lazy" decoding="async">Bodenbakterien<small>bauen Abgestorbenes ab</small></button></div></div><div><div class="lr-korb"><div class="gs-zwei-koerbe"><div class="gs-korb"><p>krankmachend</p><span class="ub-ziel" data-ok="krankmachend" tabindex="0" role="button" aria-label="krankmachend" data-viele style="min-height:90px"></span></div><div class="gs-korb"><p>nützlich</p><span class="ub-ziel" data-ok="nützlich" tabindex="0" role="button" aria-label="nützlich" data-viele style="min-height:90px"></span></div></div></div><div class="ub-knoepfe"><button type="button" class="knopf voll ub-pruefen">Prüfen</button><button type="button" class="knopf ub-neu">Neu</button><button type="button" class="knopf ub-loesen">Lösung</button><span class="ub-stand" role="status"></span></div></div></div></div><p class="pr-nachweis ge-fest">Foto: Rocky Mountain Laboratories, NIAID, NIH, gemeinfrei, <a href="https://commons.wikimedia.org/wiki/File:SalmonellaNIAID.jpg" rel="noopener">Wikimedia Commons</a> · Foto: NIAID, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:E._coli_Bacteria_%287316101966%29.jpg" rel="noopener">Wikimedia Commons</a> · Foto: CDC, Mike Miller, gemeinfrei, <a href="https://commons.wikimedia.org/wiki/File:Lactobacillus_sp_01.png" rel="noopener">Wikimedia Commons</a> · Foto: CDC, gemeinfrei, <a href="https://commons.wikimedia.org/wiki/File:Clostridium_tetani_01.png" rel="noopener">Wikimedia Commons</a> · Foto: NIAID, CC BY 2.0, <a href="https://www.flickr.com/photos/niaid/5613984108" rel="noopener">Flickr</a>, Ausschnitt · Foto: Wellington Family Farm, CC BY 2.0, <a href="https://www.flickr.com/photos/wellingtonfamilyfarm/8639775118" rel="noopener">Flickr</a></p></section>
+<section class="pr-folie ge-dicht" aria-label="Urteil"><p class="pr-phase"><span>Station D, Urteil</span><span class="pr-form">allein</span></p><h2>Sollte man alle Bakterien abtöten?</h2><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Beurteile</b>, ob man alle Bakterien abtöten sollte. <b>Begründe</b> mit Beispiel, Funktion und Folge.<span class="pr-niveau">●●● G</span></span></p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Mein Urteil" data-platzhalter="Mein Urteil: …, weil …" style="min-height:130px"></div><details class="pr-loesung ub-kurz"><summary>Urteil zeigen</summary><p><b>Urteil:</b> Nein. Krankmachende Bakterien wie Salmonellen bekämpft man gezielt. Ohne Darmbakterien wäre die Verdauung gestört, ohne Hautbakterien hätte die Haut weniger Schutz. Deshalb ist die Werbung nicht sinnvoll.</p></details></section>
+<section class="pr-folie ge-dicht" aria-label="LEK-Check B"><p class="pr-phase"><span>Rückgabe, LEK-Check Teil B</span><button type="button" class="pr-zeit" data-min="10" aria-label="10 Minuten. Antippen startet die Uhr.">10 Min.</button><span class="pr-form">allein, dann Blitzlicht</span></p><h2>Analysiere deine Fehler</h2><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Ordne</b> jeder Aufgabe mit Fehler eine Ursache <b>zu</b>. Trage Prozent und Note ein und <b>vergleiche</b> mit deiner Schätzung.</span></p><p class="pr-auftrag"><span class="pr-nr">2</span><span><b>Nenne</b> im Blitzlicht deine häufigste Ursache. Die Klasse zählt mit (antippen).</span></p><div style="height:10px"></div><div data-zaehlen="zahl" class="gs-zahl" style="grid-template-columns:repeat(5,minmax(0,1fr))"><div><button type="button" class="ub-zahl"><span class="ub-anz"></span><b>F</b> Fachwissen fehlte</button><button type="button" class="ub-minus" aria-label="Eins weniger">−</button></div><div><button type="button" class="ub-zahl"><span class="ub-anz"></span><b>O</b> Operator nicht beachtet</button><button type="button" class="ub-minus" aria-label="Eins weniger">−</button></div><div><button type="button" class="ub-zahl"><span class="ub-anz"></span><b>B</b> Beleg oder Zeile fehlte</button><button type="button" class="ub-minus" aria-label="Eins weniger">−</button></div><div><button type="button" class="ub-zahl"><span class="ub-anz"></span><b>S</b> Sprache oder Schrift</button><button type="button" class="ub-minus" aria-label="Eins weniger">−</button></div><div><button type="button" class="ub-zahl"><span class="ub-anz"></span><b>Z</b> keine Zeit</button><button type="button" class="ub-minus" aria-label="Eins weniger">−</button></div></div></section>
+<section class="pr-folie ge-dicht" aria-label="Tafelbild" data-aufbau data-einfach><p class="pr-phase"><span>Sicherung, Tafelbild</span><button type="button" class="pr-zeit" data-min="2" aria-label="2 Minuten. Antippen startet die Uhr.">2 Min.</button><span class="pr-form">alle</span></p><h2>So begründe und beurteile ich</h2><div class="lr-ketten"><div class="pr-schritt" data-s="1"><h3>Begründen</h3><ol><li>Vermutung</li><li>Beleg 1 mit Zeile</li><li>Beleg 2 mit Zeile</li><li>Gegenhinweis prüfen</li><li>Schluss</li></ol></div><div class="pr-schritt" data-s="2"><h3>Beurteilen</h3><ol><li>Beispiel</li><li>Funktion</li><li>Folge</li><li>Urteil mit „deshalb“</li></ol></div></div><p class="pr-schritt" data-s="3" style="margin-top:18px;font-size:23px">Das gilt auch für die nächste Leistungsüberprüfung.</p></section>
+<section class="pr-folie ge-dicht" aria-label="Reflexion"><p class="pr-phase"><span>Reflexion, Hausaufgabe</span><button type="button" class="pr-zeit" data-min="3" aria-label="3 Minuten. Antippen startet die Uhr.">3 Min.</button><span class="pr-form">allein</span></p><h2>Was mache ich bei der nächsten LEK anders?</h2><p style="font-size:26px">Ich nehme mir vor:</p><div class="ub-schreib" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Mein Vorsatz" data-platzhalter="…" style="min-height:90px"></div><div style="height:18px"></div><p class="pr-auftrag"><span class="pr-nr">1</span><span><b>Berichtige</b> freiwillig zwei Aufgaben, bei denen du Punkte verloren hast.</span></p></section>
 </div>
-<p class="tip" style="margin-top:20px">Lies beide Aussagen still. Was fällt dir auf?</p>
-</section>
-
-<section class="slide" data-min="3">
-<p class="phase" data-ph="im">Fragenentwicklung</p>
-<h1 class="k">Eure Fragen</h1>
-<span class="badge">3 Min. · Plenum</span>
-<div data-fragenfeld data-impulse="Was fällt euch auf?|Was überrascht euch?|Wo sehen wir das im Alltag?|Welche Frage stellt sich euch?"></div>
-</section>
-
-<section class="slide">
-<p class="phase" data-ph="er">Plan</p>
-<h1 class="k">Zwei Stationen, dann die Rückgabe</h1>
-<span class="badge">Plenum</span>
-<div class="split eq2" style="margin-top:14px">
-<div class="mint pad"><h3 style="font-size:60px;margin:0">C</h3><h3>Infektionsweg</h3><p>Wandertag: Wie haben sich die Jugendlichen angesteckt?</p></div>
-<div class="mint pad"><h3 style="font-size:60px;margin:0">D</h3><h3>Bakterien</h3><p>Nützlich oder krankmachend?</p></div>
-</div>
-<p class="lead s" style="margin-top:18px">Danach: Rückgabe und Fehleranalyse.</p>
-<p class="tip">Ab Minute 6 darfst du die Lösungskarte am Pult holen. Kontrolliere mit einer anderen Farbe.</p>
-</section>
-
-<section class="slide" data-min="9">
-<p class="phase" data-ph="er">Station C · Infektionsweg</p>
-<h1 class="k" style="font-size:36px">M1 Der Wandertag</h1>
-<span class="badge">9 Min. · Einzelarbeit</span>
-<div data-sortieren>
-<div class="split" style="grid-template-columns:1.25fr 1fr;gap:24px">
-<div>
-<div class="mat" style="border:2px solid var(--g);border-radius:14px;background:#fff;padding:6px 12px;font-size:19px;line-height:1.3"><b>1</b> Nach dem Wandertag erkranken 8 von 25 Jugendlichen. <b>2</b> Sie haben Durchfall und Bauchschmerzen.</div>
-<div class="pool" style="min-height:60px;margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
-<div class="ks klein" data-ziel="beleg"><span>3 Alle 8 Erkrankten haben Nudelsalat vom Buffet gegessen.</span></div>
-<div class="ks klein" data-ziel="beleg"><span>4 Eltern haben den Salat mit den Händen angerichtet.</span></div>
-<div class="ks klein" data-ziel="beleg"><span>5 Danach stand er 3 Stunden in der Sonne.</span></div>
-<div class="ks klein" data-ziel="einschr"><span>6 Auch 10 gesunde Jugendliche haben den Salat gegessen.</span></div>
-<div class="ks klein" data-ziel="gegen"><span>7 Nur 1 der Erkrankten hustet.</span></div>
-<div class="ks klein" data-ziel="gegen"><span>8 Die Erkrankten saßen an 4 verschiedenen Tischen.</span></div>
-</div>
-</div>
-<div>
-<p class="task s"><span class="snr">1</span><span><b>Ordne</b> die Zeilen 3 bis 8 ein: Beleg, Gegenhinweis oder schränkt ein.</span></p>
-<p class="tip">Karten antippen oder ziehen, dann „Prüfen“. Zeilen 1 und 2 sind der Hintergrund.</p>
-</div>
-</div>
-<div class="zonen d3" style="margin-top:8px">
-<div class="zone" data-z="beleg" style="min-height:96px"><h3 style="font-size:20px">Beleg</h3><div class="inh" style="min-height:40px"></div></div>
-<div class="zone" data-z="gegen" style="min-height:96px"><h3 style="font-size:20px">Gegenhinweis</h3><div class="inh" style="min-height:40px"></div></div>
-<div class="zone" data-z="einschr" style="min-height:96px"><h3 style="font-size:20px">schränkt ein</h3><div class="inh" style="min-height:40px"></div></div>
-</div>
-<div class="ctl" style="margin-top:6px"><button class="b chk">Prüfen</button><button class="b sec rst">Neu</button><span class="fb"></span></div>
-</div>
-</section>
-
-<section class="slide" data-min="3">
-<p class="phase" data-ph="er">Station C · Schluss</p>
-<h1 class="k" style="font-size:36px">Welchen Infektionsweg vermutest du?</h1>
-<span class="badge">3 Min. · Einzelarbeit</span>
-<p class="task s"><span class="snr">1</span><span><b>Entwickle</b> eine Vermutung zum Infektionsweg. <b>Begründe</b> sie mit zwei Belegen aus M1 (Z. 3–5).</span></p>
-<p class="task s"><span class="snr">2</span><span><b>Überprüfe</b> die Zeilen 6 bis 8 und <b>ziehe</b> einen Schluss.</span></p>
-<div class="kasten" contenteditable="true" aria-label="Mein Schluss" style="min-height:110px"></div>
-<p class="tip">Satzstarter: Ich vermute … , weil … (Z. …) und … (Z. …). Z. … spricht dagegen, weil …</p>
-<div style="margin-top:12px"><button class="b lz" data-zeige style="background:var(--y);color:var(--ink)">Beispiel-Schluss zeigen</button></div>
-<div class="lsg-box" style="margin-top:10px"><div class="mint pad" style="font-size:22px;line-height:1.35"><b>Schluss:</b> Ich vermute eine Schmier- oder Lebensmittelinfektion. Alle Erkrankten aßen den Salat (Z. 3). Er wurde mit den Händen angerichtet (Z. 4) und stand 3 Stunden in der Sonne (Z. 5). Z. 7 und 8 sprechen gegen eine Tröpfcheninfektion. Z. 6 schränkt ein: Nicht jeder wird krank.</div></div>
-</section>
-
-<section class="slide" data-min="9">
-<p class="phase" data-ph="er">Station D · Bakterien</p>
-<h1 class="k" style="font-size:34px">„Tötet 99,9 % aller Bakterien ab.“ Ist das sinnvoll?</h1>
-<span class="badge">9 Min. · Einzelarbeit</span>
-<div data-sortieren>
-<div class="split" style="grid-template-columns:1.15fr 1fr;gap:24px">
-<div>
-<p class="task s"><span class="snr">1</span><span><b>Ordne</b> jedes Bakterium zu: krankmachend oder nützlich.</span></p>
-<div class="pool" style="min-height:60px">
-<div class="ks" data-ziel="kr"><span>Salmonellen</span><small>Durchfall, Erbrechen</small></div>
-<div class="ks" data-ziel="nu"><span>Darmbakterien</span><small>unterstützen die Verdauung</small></div>
-<div class="ks" data-ziel="nu"><span>Milchsäurebakterien</span><small>machen Joghurt und Käse</small></div>
-<div class="ks" data-ziel="kr"><span>Tetanusbakterien</span><small>Wundstarrkrampf</small></div>
-<div class="ks" data-ziel="nu"><span>Hautbakterien</span><small>schützen die Haut</small></div>
-<div class="ks" data-ziel="nu"><span>Bodenbakterien</span><small>bauen Abgestorbenes ab</small></div>
-</div>
-<div class="ctl" style="margin-top:4px;margin-bottom:6px"><button class="b chk">Prüfen</button><button class="b sec rst">Neu</button><span class="fb"></span></div>
-<div class="zonen d2">
-<div class="zone" data-z="kr" style="min-height:96px"><h3 style="font-size:20px">krankmachend</h3><div class="inh" style="min-height:50px"></div></div>
-<div class="zone" data-z="nu" style="min-height:96px"><h3 style="font-size:20px">nützlich</h3><div class="inh" style="min-height:50px"></div></div>
-</div>
-</div>
-<div>
-<p class="task s"><span class="snr">2</span><span><b>Beurteile</b>, ob man alle Bakterien abtöten sollte. <b>Begründe</b> mit Beispiel, Funktion und Folge.</span></p>
-<div class="kasten" contenteditable="true" aria-label="Mein Urteil" style="min-height:70px"></div>
-<div style="margin-top:10px"><button class="b lz" data-zeige style="background:var(--y);color:var(--ink)">Urteil zeigen</button></div>
-<div class="lsg-box" style="margin-top:8px"><div class="mint pad" style="font-size:19px;line-height:1.3"><b>Urteil:</b> Nein. Krankmachende Bakterien wie Salmonellen bekämpft man gezielt. Ohne Darmbakterien wäre die Verdauung gestört, ohne Hautbakterien hätte die Haut weniger Schutz. Deshalb ist die Werbung nicht sinnvoll.</div></div>
-</div>
-</div>
-</div>
-</section>
-
-<section class="slide" data-min="10">
-<p class="phase" data-ph="er">Rückgabe · LEK-Check Teil B</p>
-<h1 class="k">Analysiere deine Fehler</h1>
-<span class="badge">10 Min. · Einzelarbeit, dann Blitzlicht</span>
-<p class="task s"><span class="snr">1</span><span><b>Ordne</b> jeder Aufgabe mit Fehler eine Ursache zu. Trage Prozent und Note ein und vergleiche mit deiner Schätzung.</span></p>
-<p class="task s"><span class="snr">2</span><span><b>Nenne</b> im Blitzlicht deine häufigste Ursache. Die Klasse zählt mit (antippen).</span></p>
-<div class="tally f5" data-strich style="margin-top:10px">
-<div class="tc"><span class="tn">0</span><span>F · Fachwissen fehlte</span><button class="tm" title="Strich zurück" aria-label="Strich zurück">−</button></div>
-<div class="tc"><span class="tn">0</span><span>O · Operator nicht beachtet</span><button class="tm" title="Strich zurück" aria-label="Strich zurück">−</button></div>
-<div class="tc"><span class="tn">0</span><span>B · Beleg oder Zeile fehlte</span><button class="tm" title="Strich zurück" aria-label="Strich zurück">−</button></div>
-<div class="tc"><span class="tn">0</span><span>S · Sprache oder Schrift</span><button class="tm" title="Strich zurück" aria-label="Strich zurück">−</button></div>
-<div class="tc"><span class="tn">0</span><span>Z · keine Zeit</span><button class="tm" title="Strich zurück" aria-label="Strich zurück">−</button></div>
-</div>
-</section>
-
-<section class="slide" data-min="2" data-aufbau>
-<p class="phase" data-ph="si">Sicherung · Tafelbild</p>
-<h1 class="k">So begründe und beurteile ich</h1>
-<span class="badge">2 Min. · Plenum</span>
-<div class="ketten">
-<div class="karte" data-s="1"><h3>Begründen</h3><ol><li>Vermutung</li><li>Beleg 1 mit Zeile</li><li>Beleg 2 mit Zeile</li><li>Gegenhinweis prüfen</li><li>Schluss</li></ol></div>
-<div class="karte" data-s="2"><h3>Beurteilen</h3><ol><li>Beispiel</li><li>Funktion</li><li>Folge</li><li>Urteil mit „deshalb“</li></ol></div>
-</div>
-<p class="tip" style="margin-top:14px" data-s="3">Das gilt auch für die nächste Leistungsüberprüfung.</p>
-</section>
-
-<section class="slide" data-min="3">
-<p class="phase" data-ph="re">Reflexion · Hausaufgabe</p>
-<h1 class="k">Was mache ich bei der nächsten LEK anders?</h1>
-<span class="badge">3 Min. · allein</span>
-<div class="mint pad" style="font-size:28px;line-height:1.7"><p style="font-size:28px">Ich nehme mir vor: <span class="lueck" contenteditable="true" style="min-width:600px" aria-label="Mein Vorsatz"></span></p></div>
-<p class="task s" style="margin-top:16px"><span class="snr">1</span><span><b>Berichtige</b> freiwillig zwei Aufgaben, bei denen du Punkte verloren hast.</span></p>
-</section>
-
-<div id="nummer"></div>
-<div id="nav"><i></i></div>
-<button class="pfeil l" id="zur" aria-label="Vorherige Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg></button>
-<button class="pfeil r" id="vor" aria-label="Nächste Folie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg></button>
-</div>
-</div>
-
+<nav class="pr-leiste" aria-label="Folien">
+  <a class="pr-zurueck-link" href="../">Zur Stundenseite</a>
+  <p class="pr-nummer" id="pr-nummer"></p>
+  <button type="button" class="pr-pfeil" id="pr-zur" aria-label="Zurück"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" class="pr-pfeil" id="pr-vor" aria-label="Weiter"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="pr-fortschritt" aria-hidden="true"><i id="pr-fortschritt"></i></span>
+</nav>
+</main>
+<script src="../../../../../assets/js/qrcode.js" defer></script>
+<script src="../../../../../assets/garden/praes.js" defer></script>
 <script type="application/json" id="lp-spiel-daten">
 {
  "geprueft": true,
@@ -223,8 +178,8 @@
  "spiele": ["memory", "quiz"]
 }
 </script>
-<script src="../../../../../assets/js/stunde.js" defer></script>
-<script src="../../../../../assets/js/impulsfilm.js" defer></script>
-<script src="../../../../../assets/js/praesentation.js" defer></script>
+<script src="../../../../../assets/garden/praes-werkzeuge.js" defer></script>
+<script src="../../../../../assets/garden/praes-extra.js" defer></script>
+<script src="../../../../../assets/garden/praes-ueben.js" defer></script>
 </body>
 </html>
