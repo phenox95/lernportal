@@ -105,7 +105,9 @@ SPIEL = {"titel": "Der Dünndarm", "geprueft": False, "paare": [
     ["Oberfläche", "Außenseite oder Innenseite von etwas, als Fläche gemessen", "Ober-flä-che"],
     ["Blutgefäße", "Feine Röhren, in denen das Blut fließt", "Blut-ge-fä-ße"],
     ["aufnehmen", "Nährstoffe kommen durch die Darmwand in das Blut.", "auf-neh-men"],
-    ["Zöliakie", "Krankheit, bei der Gluten den Zotten schadet", "Zö-li-a-kie"]]}
+    ["Zöliakie", "Krankheit, bei der Gluten den Zotten schadet", "Zö-li-a-kie"],
+    ["Falten", "Die Wand vom Dünndarm hat sie. Darauf sitzen die Zotten.", "Fal-ten"],
+    ["Gluten", "Stoff aus Weizen, der bei Zöliakie den Zotten schadet", "Glu-ten"]]}
 
 if __name__ == "__main__":
     R.zeige("riesig-im-bauch", "Riesig im Bauch (Bio 7)", "Präsentation Biologie Klasse 7: Wie passt eine riesige Fläche in den Dünndarm? Mit einem Modell aus Papier und Fotos aus dem Mikroskop.", FOLIEN, SPIEL, STIL)

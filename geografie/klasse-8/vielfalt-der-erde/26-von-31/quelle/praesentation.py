@@ -112,7 +112,7 @@ FOLIEN = [
 
 SPIEL = {"titel": "Regenwald und Wasser", "geprueft": False, "paare": [
     ["Kronendach", "Dichte Schicht aus Baumkronen in 25 bis 45 m Höhe"], ["Baumriese", "Baum, der über das Kronendach ragt"], ["Unterholz", "Kleine Bäume und Sträucher im Schatten"], ["Wasserdampf", "Wasser als unsichtbares Gas in der Luft"],
-    ["Wasserkreislauf", "Wasser fällt als Regen, verdunstet und wird wieder zu Wolken"], ["Trockenzeit", "Monate mit wenig Regen"]]}
+    ["Wasserkreislauf", "Wasser fällt als Regen, verdunstet und wird wieder zu Wolken"], ["Trockenzeit", "Monate mit wenig Regen"], ["Stockwerke", "Die 4 Schichten im Regenwald, vom Boden bis zu den Baumriesen", "Stock-wer-ke"], ["Wurzeln", "Sie liegen flach im Boden und nehmen das Regenwasser auf.", "Wur-zeln"]]}
 
 if __name__ == "__main__":
     da = os.path.exists(os.path.join(R.REPO, R.ORDNER, "26-von-31/praesentation/index.html"))

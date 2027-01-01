@@ -119,7 +119,7 @@ FOLIEN = [
 
 SPIEL = {"titel": "Rodung im Regenwald", "geprueft": False, "paare": [
     ["roden", "Wald fällen oder verbrennen, um die Fläche zu nutzen"], ["Weide", "Fläche mit Gras, auf der Tiere fressen"], ["Wirkungsgefüge", "Karten und Pfeile zeigen Ursachen und Folgen"], ["verdunsten", "Wasser wird zu unsichtbarem Wasserdampf"],
-    ["Lebensraum", "Ort, an dem eine Tierart oder Pflanzenart lebt"], ["Kriterium", "Merkmal, nach dem du etwas beurteilst"]]}
+    ["Lebensraum", "Ort, an dem eine Tierart oder Pflanzenart lebt"], ["Kriterium", "Merkmal, nach dem du etwas beurteilst"], ["Satellitenbild", "Bild der Erde, aufgenommen aus dem Weltraum", "Sa-tel-li-ten-bild"], ["Kreis", "Ein Pfeil führt zurück zum Anfang. Der Vorgang wird immer stärker.", "Kreis"]]}
 
 if __name__ == "__main__":
     da = os.path.exists(os.path.join(R.REPO, R.ORDNER, "so-wenig-wie-nie/praesentation/index.html"))

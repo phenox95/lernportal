@@ -136,7 +136,7 @@ FOLIEN = [
 
 SPIEL = {"titel": "Sonne und Klima", "geprueft": False, "paare": [
     ["Sonnenhöhe", "Winkel zwischen dem Boden und der Sonne"], ["Äquator", "Dort steht die Sonne mittags sehr hoch"], ["Vermutung", "Antwort, die man vor dem Versuch aufschreibt"], ["Protokoll", "Aufgeschriebene Werte und Beobachtungen aus einem Versuch"],
-    ["Polarnacht", "Zeit, in der die Sonne den ganzen Tag nicht aufgeht"], ["Tagundnachtgleiche", "Tag, an dem es überall etwa 12 Stunden hell ist"]]}
+    ["Polarnacht", "Zeit, in der die Sonne den ganzen Tag nicht aufgeht"], ["Tagundnachtgleiche", "Tag, an dem es überall etwa 12 Stunden hell ist"], ["Klimazone", "Zum Beispiel Tropen oder Polarzone, vom Äquator zum Pol geordnet", "Kli-ma-zo-ne"], ["Tropen", "Klimazone am Äquator", "Tro-pen"]]}
 
 if __name__ == "__main__":
     da = os.path.exists(os.path.join(R.REPO, R.ORDNER, "gleicher-tag/praesentation/index.html"))
